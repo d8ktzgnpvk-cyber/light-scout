@@ -371,6 +371,7 @@ function wireProjSelect(sel, onPick) {
   };
 }
 function deletePkg(p) {
+  if (localStorage.getItem('ls.activePkg') === p.id) localStorage.removeItem('ls.activePkg');
   PKGS.list.splice(PKGS.list.indexOf(p), 1);
   PKGS.gone.push({ id: p.id, updated: Date.now() });
   savePkgs();
@@ -384,7 +385,7 @@ function addToPkg(p, id, qty = 1) {
   toast(`Added ${byId[id].model} to ${pkgTitle(p)}`);
 }
 // Bottom sheet: pick one of the saved packages (most recent first) or name a new one.
-function openPkgPicker({ title, has = () => 0, onPick }) {
+function openPkgPicker({ title, has = () => 0, onPick, cur = '' }) {
   const el = document.createElement('div');
   el.className = 'sheetwrap';
   const list = PKGS.list;
@@ -394,8 +395,8 @@ function openPkgPicker({ title, has = () => 0, onPick }) {
     <div class="sheethead"><b>${esc(title)}</b><button class="xbtn" data-s="close" aria-label="Close">×</button></div>
     <form class="pknew pknew2"><select class="pkpsel" id="pknewproj" aria-label="Project">${projOptions(lastProj())}</select>
       <span class="pknewrow"><input id="pknewname" placeholder="New package (e.g. Main unit)" autocomplete="off" enterkeyhint="done"><button class="btn" type="submit">+ New</button></span></form>
-    ${list.length ? `<div class="pklist">${groups.map(([gt, ps]) => `<div class="pklabel">${esc(gt)}</div>${ps.map((p) => { const n = has(p); return `<button class="sopt" data-pid="${p.id}">
-      <span class="sic">${pkgFixtures(p)}</span><span><b>${esc(pkgTitle(p))}</b><small>${pkgFixtures(p)} fixture${pkgFixtures(p) === 1 ? '' : 's'} · ${shortDate(p.updated)}${n ? ` · <span class="pkhas">already has ${n}</span>` : ''}</small></span></button>`; }).join('')}`).join('')}</div>` : '<p class="hint" style="margin:6px 2px 4px">No saved packages yet — name your first one above.</p>'}
+    ${list.length ? `<div class="pklist">${groups.map(([gt, ps]) => `<div class="pklabel">${esc(gt)}</div>${ps.map((p) => { const n = has(p); return `<button class="sopt${p.id === cur ? ' on' : ''}" data-pid="${p.id}">
+      <span class="sic">${p.id === cur ? '✓' : pkgFixtures(p)}</span><span><b>${esc(pkgTitle(p))}</b><small>${p.id === cur ? '<span class="pkhas">adding here · </span>' : ''}${pkgFixtures(p)} fixture${pkgFixtures(p) === 1 ? '' : 's'} · ${shortDate(p.updated)}${n ? ` · <span class="pkhas">already has ${n}</span>` : ''}</small></span></button>`; }).join('')}`).join('')}</div>` : '<p class="hint" style="margin:6px 2px 4px">No saved packages yet — name your first one above.</p>'}
   </div>`;
   document.body.appendChild(el);
   requestAnimationFrame(() => el.classList.add('open'));
@@ -413,15 +414,30 @@ function openPkgPicker({ title, has = () => 0, onPick }) {
     close(); onPick(pkgById(b.dataset.pid), false);
   };
 }
-const pickPkgFor = (id) => openPkgPicker({
-  title: `Add ${byId[id].model} to…`,
-  has: (p) => p.items.find((x) => x.id === id)?.qty || 0,
-  onPick: (p) => addToPkg(p, id),
+// The package that "+ Package" adds to. Shown under the account icon; tap it to switch.
+const activePkg = () => pkgById(localStorage.getItem('ls.activePkg') || '') || null;
+const setActivePkg = (p) => { try { localStorage.setItem('ls.activePkg', p ? p.id : ''); } catch { /* private mode */ } if (p && projOf(p)) setLastProj(projOf(p)); syncChrome(); };
+const pickPkgFor = (id) => {
+  const a = activePkg();
+  if (a) { addToPkg(a, id); return; }
+  openPkgPicker({
+    title: `Add ${byId[id].model} to…`,
+    has: (p) => p.items.find((x) => x.id === id)?.qty || 0,
+    onPick: (p) => { setActivePkg(p); addToPkg(p, id); },
+  });
+};
+const chooseActivePkg = () => openPkgPicker({
+  title: 'Add lights to…', cur: activePkg()?.id,
+  onPick: (p) => { setActivePkg(p); toast(`Adding lights to ${fullTitle(p)}`); },
 });
 
 function syncChrome() {
   $('#cmpBadge').textContent = CMP.length || '';
   $('#pkgBadge').textContent = PKGS.list.length || '';
+  const ap = activePkg(), chip = $('#actPkg');
+  chip.innerHTML = ap ? `<span class="apl">Adding to</span>${projOf(ap) ? `<span class="apj">${esc(projTitle(projById(projOf(ap))))}</span><span class="aps">›</span>` : ''}<b>${esc(pkgTitle(ap))}</b><span class="apc">▾</span>`
+    : `<span class="apl">${PKGS.list.length ? 'Choose a package' : 'No package yet'}</span><span class="apc">▾</span>`;
+  chip.classList.toggle('none', !ap);
   $('#units').textContent = imp() ? 'ft · lb' : 'm · kg';
   const tray = $('#tray');
   const showTray = CMP.length > 0 && currentRoute().name === 'catalog';
@@ -1236,6 +1252,7 @@ function versionsHtml(P) {
 
 function renderPackage(view, { id }) {
   const PKG = pkgById(id);
+  if (activePkg() !== PKG) setActivePkg(PKG);
   const savePkg = () => touchPkg(PKG);
   view.onclick = null;
   view.innerHTML = `
@@ -1736,6 +1753,7 @@ document.addEventListener('click', (e) => {
     if (t.hist) history.back(); else { NAV.length = 0; location.replace(t.hash); } // no trail: go up a level instead of looping
   }
 });
+$('#actPkg').onclick = () => chooseActivePkg();
 $('#units').onclick = () => { SET.units = imp() ? 'met' : 'imp'; save('ls.set', SET); const y = window.scrollY; render(); window.scrollTo(0, y); };
 window.addEventListener('hashchange', render);
 (async () => {

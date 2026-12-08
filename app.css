@@ -662,3 +662,17 @@ a.projname b::after { content: ' ›'; color: var(--accent); }
 .dsame summary { color: var(--dim); font-size: 13px; padding: 8px 2px; cursor: pointer; }
 .dsame .drow { opacity: .75; }
 .vhead h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .09em; color: var(--dim); font-weight: 650; }
+
+/* Package that "+ Package" adds to, under the account icon */
+.topbar { flex-wrap: wrap; row-gap: 6px; }
+.actpkg { margin-left: auto; max-width: 100%; display: flex; align-items: center; gap: 5px; background: none; border: 1px solid var(--line); border-radius: 99px; padding: 3px 10px; font-size: 11.5px; line-height: 1.3; color: var(--text); min-width: 0; }
+.actpkg > * { white-space: nowrap; }
+.actpkg .apl { color: var(--faint); }
+.actpkg .apj { color: var(--accent); font-weight: 650; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 0 1 auto; }
+.actpkg .aps { color: var(--faint); }
+.actpkg b { font-weight: 650; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 0 1 auto; }
+.actpkg .apc { color: var(--faint); font-size: 10px; }
+.actpkg.none { border-style: dashed; }
+.actpkg:active { border-color: var(--accent); }
+.sopt.on { border-color: var(--accent); }
+.tbbreak { flex-basis: 100%; height: 0; }
