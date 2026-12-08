@@ -171,9 +171,9 @@ function fidelityRank(a, b) { // buckets so small spec differences don't outrank
   const d = Math.abs(fa - fb);
   return d <= 2 ? 0 : d <= 5 ? 1 : 2;
 }
-function closestMatches(l, n = 8) {
+function closestMatches(l, n = 8, source = null) {
   const me = outputOf(l);
-  return LIGHTS.filter((x) => x.id !== l.id).map((x) => {
+  return LIGHTS.filter((x) => x.id !== l.id && (!source || x.source === source)).map((x) => {
     const stops = Math.log2(outputOf(x) / me);
     return { l: x, stops, type: typeRank(l, x), out: Math.round(Math.abs(stops) * 2), fid: fidelityRank(l, x), cd: cctDist(l, x) };
   }).sort((a, b) => a.type - b.type // 1. type of fixture
@@ -522,8 +522,20 @@ function renderDetail(view, { id }) {
 
   const groups = {};
   accs.forEach((a) => { (groups[a.type] = groups[a.type] || []).push(a); });
-  const matches = closestMatches(l);
-  const peers = LIGHTS.filter((x) => x.tier === l.tier && x.id !== l.id).sort((a, b) => (a.brand === l.brand) - (b.brand === l.brand));
+  // Closest matches of the same source first, then the other two sources (HMI → LED, Tungsten; Tungsten → LED, HMI; LED → HMI, Tungsten).
+  const OTHER_SRC = { HMI: ['LED', 'Tungsten'], Tungsten: ['LED', 'HMI'], LED: ['HMI', 'Tungsten'] };
+  const matchSets = [l.source, ...(OTHER_SRC[l.source] || [])].map((src) => ({ src, list: closestMatches(l, 6, src) })).filter((g) => g.list.length);
+  const matches = matchSets[0] ? matchSets[0].list : [];
+  const matchRow = (m) => `<div class="match">
+          <a class="mi" href="#/light/${m.l.id}"><img loading="lazy" src="${esc(imgOf(m.l.id))}" alt=""></a>
+          <a class="mt" href="#/light/${m.l.id}"><span class="faint">${esc(m.l.brand)}</span> <b>${esc(m.l.model)}</b>${lenTag(m.l)}
+            <span class="mo ${Math.abs(m.stops) < 0.25 ? 'same' : ''}">${stopsStr(m.stops)}</span>
+            <span class="mc"><span class="${m.type === 0 ? 'same' : ''}">${esc(FORM[m.l.form])}</span> · ${fidelity(m.l) != null ? `${m.l.tlci != null ? 'TLCI' : 'CRI'} ${fidelity(m.l)}` : 'Fidelity n/a'}</span>
+            <span class="mc">${esc(COLOR[m.l.color])} ${esc(cctStr(m.l))}</span>${cctBar(m.l, l)}</a>
+          <button class="btn small ghost" data-act="cmp" data-id="${m.l.id}">${CMP.includes(m.l.id) ? '✓' : '+'} Compare</button>
+        </div>`;
+  const matchBox = (list, head = '') => `<div class="box">${head}${list.slice(0, 3).map(matchRow).join('')}
+        ${list.length > 3 ? `<div class="moreitems">${list.slice(3).map(matchRow).join('')}</div><button type="button" class="morebtn" onclick="this.closest('.box').classList.toggle('open')"><span class="sm-more">Show ${list.length - 3} more</span><span class="sm-less">Show less</span></button>` : ''}</div>`;
 
   view.innerHTML = `
     ${backBtn()}
@@ -564,25 +576,10 @@ function renderDetail(view, { id }) {
       </div></div>`).join('') : '<div class="box"><div class="note">No dedicated modifiers in our list yet.</div></div>'}
     </div>
 
-    ${peers.length ? `<div class="section"><h2>Other ${esc(t.label)} lights</h2><div class="hscroll">
-      ${peers.map((p) => `<a class="mini" href="#/light/${p.id}"><div class="ai"><img loading="lazy" src="${esc(imgOf(p.id))}" alt=""></div>
-        <div class="t"><span class="faint">${esc(p.brand)}</span><b>${esc(p.model)}${lenTag(p)}</b>${esc(COLOR[p.color])} · ${esc(fmtKg(weightKg(p)))}</div></a>`).join('')}
-    </div></div>` : ''}
-
-    <div class="section"><h2>Closest comparison</h2>
-      <div class="box">
-        <div class="match me">${cctBar(l)}<span class="faint">${esc(nameTxt(l))} · ${esc(FORM[l.form])} · ${fidelity(l) != null ? `${l.tlci != null ? 'TLCI' : 'CRI'} ${fidelity(l)}` : 'fidelity n/a'} · ${esc(cctStr(l))}</span></div>
-        ${matches.map((m) => `<div class="match">
-          <a class="mi" href="#/light/${m.l.id}"><img loading="lazy" src="${esc(imgOf(m.l.id))}" alt=""></a>
-          <a class="mt" href="#/light/${m.l.id}"><span class="faint">${esc(m.l.brand)}</span> <b>${esc(m.l.model)}</b>${lenTag(m.l)}
-            <span class="mo ${Math.abs(m.stops) < 0.25 ? 'same' : ''}">${stopsStr(m.stops)}</span>
-            <span class="mc"><span class="${m.type === 0 ? 'same' : ''}">${esc(FORM[m.l.form])}</span> · ${fidelity(m.l) != null ? `${m.l.tlci != null ? 'TLCI' : 'CRI'} ${fidelity(m.l)}` : 'Fidelity n/a'}</span>
-            <span class="mc">${esc(COLOR[m.l.color])} ${esc(cctStr(m.l))}</span>${cctBar(m.l, l)}</a>
-          <button class="btn small ghost" data-act="cmp" data-id="${m.l.id}">${CMP.includes(m.l.id) ? '✓' : '+'} Compare</button>
-        </div>`).join('')}
-      </div>
-      <button class="btn" style="width:100%;margin-top:10px" data-act="cmp-set" data-ids="${[l.id, ...matches.slice(0, MAX_CMP - 1).map((m) => m.l.id)].join(',')}">Compare ${esc(l.model)} with top ${MAX_CMP - 1}</button>
-    </div>`;
+    ${matchSets.map((g, i) => `<div class="section"><h2>Closest ${g.src === 'Tungsten' ? 'tungsten' : g.src} comparison</h2>
+      ${matchBox(g.list, i === 0 ? `<div class="match me">${cctBar(l)}<span class="faint">${esc(nameTxt(l))} · ${esc(FORM[l.form])} · ${fidelity(l) != null ? `${l.tlci != null ? 'TLCI' : 'CRI'} ${fidelity(l)}` : 'fidelity n/a'} · ${esc(cctStr(l))}</span></div>` : '')}
+      ${i === 0 ? `<button class="btn" style="width:100%;margin-top:10px" data-act="cmp-set" data-ids="${[l.id, ...matches.slice(0, MAX_CMP - 1).map((m) => m.l.id)].join(',')}">Compare ${esc(l.model)} with top ${Math.min(matches.length, MAX_CMP - 1)}</button>` : ''}
+    </div>`).join('')}`;
 
   bindExpo(view, () => { const y = window.scrollY; renderDetail(view, { id }); window.scrollTo(0, y); });
 }
