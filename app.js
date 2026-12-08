@@ -401,12 +401,12 @@ function renderCatalog(view) {
       <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
         <input id="q" type="search" placeholder="Search lights…" value="${esc(F.q)}" autocomplete="off" enterkeyhint="search"></label>
     </div>
-    <div class="active" id="active" hidden></div>
     <div class="quick" id="quick">${TIERS.slice(1).map((t) => `<button type="button" class="chip" data-g="tier" data-v="${t.n}">${esc(t.label)}<small>${esc(t.eq)}</small></button>`).join('')}</div>
     <div class="srcbar">${[['Tungsten', 'TUNG'], ['HMI', 'HMI'], ['LED', 'LED']].map(([v, lab]) => `<button type="button" class="chip tc ${CHIPCLS.source[v]}" data-g="source" data-v="${v}" aria-label="${v} only">${lab}</button>`).join('')}</div>
     <div class="resultbar">
       <span class="fleft"><button class="fbtn${F.open ? ' on' : ''}" id="ftoggle" type="button" aria-expanded="${F.open}">
         <svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filters <span class="countpill" id="fcount"></span></button>
+        <span class="active" id="active" hidden></span>
         <span class="muted" id="rcount"></span></span>
       <span style="display:flex;gap:6px;align-items:center">
         <select id="sort" aria-label="Sort">${Object.entries(SORTS).map(([k, [lab]]) => `<option value="${k}"${F.sort === k ? ' selected' : ''}>${lab}</option>`).join('')}</select>
@@ -434,7 +434,7 @@ function renderCatalog(view) {
     const sel = GROUPS.filter((g) => !QUICK_GROUPS.includes(g.k)).flatMap((g) => F[g.k].map((v) => [g.k, v, (g.opts.find((o) => o[0] === v) || [v, v])[1]]));
     $('#active').hidden = !sel.length;
     $('#active').innerHTML = sel.map(([g, v, lab]) => `<button type="button" class="afilter" data-rm-g="${g}" data-rm-v="${esc(v)}" aria-label="Remove filter ${esc(lab)}">${esc(lab)}<span aria-hidden="true">×</span></button>`).join('')
-      + (sel.length > 1 ? '<button type="button" class="afilter clear" data-act="fclear">Clear all</button>' : '');
+      + (sel.length ? '<button type="button" class="afilter clear" data-act="fclear">Clear all</button>' : '');
     view.querySelectorAll('.chip[data-g]').forEach((c) => c.classList.toggle('on', F[c.dataset.g].includes(c.dataset.v)));
     syncChrome(); saveF();
   };
