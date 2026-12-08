@@ -12,7 +12,7 @@ const CIRCUIT_A = 16; // usable continuous amps on a 20A, 120V circuit (80% rule
 
 /* ---------- vocab ---------- */
 const TIERS = [null,
-  { n: 1, label: 'Practical / Accent', eq: '≈ 150–300W tungsten', use: 'Practicals, eye lights, accents, car interiors, hiding in frame.' },
+  { n: 1, label: 'Accent / Practical', eq: '≈ 150–300W tungsten', use: 'Practicals, eye lights, accents, car interiors, hiding in frame.' },
   { n: 2, label: 'Small Key', eq: '≈ 650W–1K tungsten', use: 'Close key or fill in small rooms, interviews, product tabletop.' },
   { n: 3, label: 'Medium Key', eq: '≈ 2K tungsten · 575–800W HMI', use: 'Key for most interiors, bouncing into a 4×4, through a medium softbox.' },
   { n: 4, label: 'Large Key', eq: '≈ 5K tungsten · 1.2–1.8K HMI', use: 'Big soft sources through 8×8 / 12×12, window punch, small exteriors.' },
