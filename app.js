@@ -242,10 +242,10 @@ function render() {
 // lights in this catalog that use each mix. RGB+ (mix not published) goes last. The "Emitter type" sort
 // follows the same order, then bi-color, daylight, tungsten.
 const EMITTERS = [
-  ['8-CH', 'NANLITE 8-channel · avg TLCI 98'], ['RGBWW', 'RGB + warm & cool white · avg TLCI 97'],
+  ['8-CH', 'NANLUX Nebula C8 · avg TLCI 98'], ['RGBWW', 'RGB + warm & cool white · avg TLCI 97'],
   ['BLAIR', 'Aputure: blue, lime, amber, indigo, red · avg TLCI 97'], ['RGBMA', 'Astera Titan: RGB + mint, amber · avg TLCI 96'],
-  ['6-CH', '6-color engine · avg TLCI 95'], ['RGBACL', 'RGB + amber, cyan, lime · avg TLCI 94'],
-  ['4-CH', 'NANLITE 4-channel · avg TLCI 94'], ['RGBW', 'RGB + white · avg TLCI 91'], ['RGB+', 'mix not published'],
+  ['6-CH', 'LiteGear Spectrum, ARRI Orbiter · avg TLCI 95'], ['RGBACL', 'RGB + amber, cyan, lime · avg TLCI 94'],
+  ['4-CH', 'NANLITE Nebula C4 · avg TLCI 94'], ['RGBW', 'RGB + white · avg TLCI 91'], ['RGB+', 'mix not published'],
 ];
 const EMIT_RANK = Object.fromEntries([...EMITTERS.map((e) => e[0]), 'bicolor', 'daylight', 'tungsten'].map((k, i) => [k, i]));
 const emitRank = (l) => EMIT_RANK[l.color === 'fullcolor' ? emitter(l) : l.color] ?? 99;
