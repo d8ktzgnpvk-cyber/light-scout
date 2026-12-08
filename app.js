@@ -335,6 +335,28 @@ function askText({ title, placeholder = '', value = '', ok = 'Save', hint = '' }
     el.onclick = (e) => { if (e.target === el || e.target.closest('[data-s="close"]')) close(null); };
   });
 }
+// In-app replacement for confirm(): native dialogs get auto-cancelled in some embedded browsers.
+function askConfirm({ title, body = '', ok = 'OK', danger = false }) {
+  return new Promise((resolve) => {
+    const el = document.createElement('div');
+    el.className = 'sheetwrap';
+    el.innerHTML = `<div class="sheet" role="alertdialog" aria-label="${esc(title)}">
+      <div class="sheethead"><b>${esc(title)}</b><button class="xbtn" data-s="close" aria-label="Close">×</button></div>
+      ${body ? `<p class="confirmbody">${esc(body)}</p>` : ''}
+      <div class="confirmrow"><button class="btn ghost" data-s="close">Cancel</button><button class="btn${danger ? ' danger' : ''}" data-s="ok">${esc(ok)}</button></div></div>`;
+    document.body.appendChild(el);
+    requestAnimationFrame(() => el.classList.add('open'));
+    setTimeout(() => el.querySelector('[data-s="ok"]').focus(), 250);
+    let done = false;
+    const close = (v) => { if (done) return; done = true; el.classList.remove('open'); setTimeout(() => el.remove(), 200); resolve(v); };
+    el.onclick = (e) => {
+      if (e.target.closest('[data-s="ok"]')) return close(true);
+      if (e.target === el || e.target.closest('[data-s="close"]')) close(false);
+    };
+    el.onkeydown = (e) => { if (e.key === 'Escape') close(false); };
+  });
+}
+const confirmDelPkg = (p) => askConfirm({ title: `Delete "${pkgTitle(p)}"?`, body: "This deletes the package and its version history. It can't be undone.", ok: 'Delete', danger: true });
 function chooseSheet(title, opts) {
   return new Promise((resolve) => {
     const el = document.createElement('div');
@@ -479,7 +501,7 @@ let lastRouteKey = '';
 // In-app navigation trail, so Back can say where it goes.
 const NAV = [];
 function routeLabel(r) {
-  return { catalog: 'Lights', detail: r.id && byId[r.id] ? byId[r.id].model : 'Light', photo: 'Photometrics', compare: 'Compare', package: 'Packages', pkgedit: r.id && pkgById(r.id) ? pkgTitle(pkgById(r.id)) : 'Package', shared: 'Shared package', account: 'Account',
+  return { catalog: 'Lights', detail: r.id && byId[r.id] ? byId[r.id].model : 'Light', photo: 'Photometrics', compare: 'Compare', package: 'Projects', pkgedit: r.id && pkgById(r.id) ? pkgTitle(pkgById(r.id)) : 'Package', shared: 'Shared package', account: 'Account',
     project: r.id && projById(r.id) ? projTitle(projById(r.id)) : 'Project', version: `Version ${r.n}`, vdiff: 'Compare versions' }[r.name];
 }
 function backTarget() {
@@ -1178,24 +1200,47 @@ function pkgItemHtml(it, idx, editable) {
   </div>`;
 }
 
+// Tap a package or project name on the Packages / project screens to rename it in place.
+function startRename(el) {
+  if (el.querySelector('input')) return;
+  const obj = el.dataset.ren === 'pkg' ? pkgById(el.dataset.id) : projById(el.dataset.id); if (!obj) return;
+  const label = el.querySelector('span');
+  const inp = document.createElement('input');
+  inp.className = 'reninput'; inp.value = obj.name || ''; inp.enterKeyHint = 'done';
+  inp.placeholder = el.dataset.ren === 'pkg' ? 'Untitled package' : 'Untitled project';
+  inp.setAttribute('aria-label', el.dataset.ren === 'pkg' ? 'Package name' : 'Project name');
+  el.classList.add('editing'); el.replaceChildren(inp); inp.focus(); inp.select();
+  let done = false;
+  const finish = (save) => {
+    if (done) return; done = true;
+    const v = inp.value.trim();
+    if (save && v !== (obj.name || '').trim()) { obj.name = v; obj.updated = Date.now(); savePkgs(); }
+    label.textContent = el.dataset.ren === 'pkg' ? pkgTitle(obj) : projTitle(obj);
+    el.classList.remove('editing'); el.replaceChildren(label);
+  };
+  inp.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); finish(true); } else if (e.key === 'Escape') finish(false); };
+  inp.onblur = () => finish(true);
+}
 function pkCardHtml(p) {
   const T = pkgTotals(p.items), lv = lastVer(p), sent = p.shares[p.shares.length - 1];
   const verLine = lv ? `v${isDirty(p) ? `${lv.n} + edits` : lv.n}${sent ? ` · sent ${shortDate(sent.at)}` : ' · not sent'}` : 'No versions yet';
   return `<div class="pkcard" data-pid="${p.id}">
     <a class="pkmain" href="#/package/${p.id}">
       <span class="pkthumbs">${p.items.length ? p.items.slice(0, 4).map((it) => `<img loading="lazy" src="${esc(imgOf(it.id))}" alt="">`).join('') : '<i>empty</i>'}</span>
-      <span class="pkinfo"><b>${esc(pkgTitle(p))}</b><small>${pkgFixtures(p)} fixture${pkgFixtures(p) === 1 ? '' : 's'}${T.acW ? ` · ${fmtW(T.acW)}` : ''}</small><small class="pkver">${esc(verLine)}</small><small class="faint">Edited ${shortDate(p.updated)}</small></span>
+      <span class="pkinfo"><b class="rename" data-ren="pkg" data-id="${p.id}" title="Rename"><span>${esc(pkgTitle(p))}</span></b><small>${pkgFixtures(p)} fixture${pkgFixtures(p) === 1 ? '' : 's'}${T.acW ? ` · ${fmtW(T.acW)}` : ''}</small><small class="pkver">${esc(verLine)}</small><small class="faint">Edited ${shortDate(p.updated)}</small></span>
     </a>
     <div class="pkacts"><button type="button" data-pk="dup">Duplicate</button><button type="button" data-pk="del" class="danger">Delete</button></div>
   </div>`;
 }
 // Duplicate / Delete buttons on package cards (Packages and project screens).
 function wirePkCards(view, redraw) {
-  view.onclick = (e) => {
+  view.onclick = async (e) => {
+    const ren = e.target.closest('.rename');
+    if (ren) { e.preventDefault(); startRename(ren); return; }
     const b = e.target.closest('[data-pk]'); if (!b) return;
     const p = pkgById(b.closest('.pkcard').dataset.pid); if (!p) return;
     if (b.dataset.pk === 'dup') { const c = createPkg(`${pkgTitle(p)} (copy)`, p, projOf(p)); toast(`Duplicated as ${pkgTitle(c)}`); redraw(); }
-    else if (b.dataset.pk === 'del' && confirm(`Delete "${pkgTitle(p)}" and its version history? This can't be undone.`)) { deletePkg(p); redraw(); }
+    else if (b.dataset.pk === 'del' && await confirmDelPkg(p)) { deletePkg(p); redraw(); }
   };
 }
 
@@ -1204,17 +1249,17 @@ function renderPackages(view) {
   const projHtml = (j) => {
     const ps = pkgsIn(j.id);
     return `<section class="projsec">
-      <div class="projhd"><a class="projname" href="#/project/${j.id}"><b>${esc(projTitle(j))}</b><small>${ps.length} package${ps.length === 1 ? '' : 's'} · edited ${shortDate(projActivity(j))}</small></a>
-        <button class="btn small ghost" data-jadd="${j.id}">+ Package</button></div>
+      <div class="projhd"><div class="projname"><a class="projlink" href="#/project/${j.id}"><b class="rename" data-ren="proj" data-id="${j.id}" title="Rename"><span>${esc(projTitle(j))}</span></b><i class="projgo" aria-label="Open project">›</i></a>
+        <span class="projmeta"><a href="#/project/${j.id}"><small>${ps.length} package${ps.length === 1 ? '' : 's'} · edited ${shortDate(projActivity(j))}</small></a><button class="addpk" data-jadd="${j.id}">+ Package</button></span></div></div>
       ${ps.length ? `<div class="pkcards">${ps.map(pkCardHtml).join('')}</div>` : '<p class="hint" style="margin:0 2px">No packages yet — add Main unit, 2nd unit, a stage or a location.</p>'}
     </section>`;
   };
   view.innerHTML = `
-    <div class="pkhead"><h1>Packages</h1><div class="pkheadbtns"><button class="btn small ghost" id="jnew">+ Project</button><button class="btn small" id="pnew">+ Package</button></div></div>
+    <div class="pkhead"><h1>Projects</h1><div class="pkheadbtns"><button class="btn small ghost" id="jnew">+ Project</button></div></div>
     ${projs.length || loose.length ? `${projs.map(projHtml).join('')}
-      ${loose.length ? `<section class="projsec"><div class="projhd"><span class="projname"><b class="noproj">No project</b><small>${loose.length} package${loose.length === 1 ? '' : 's'}</small></span></div>
-        <div class="pkcards">${loose.map(pkCardHtml).join('')}</div></section>` : ''}
-      <p class="hint">Projects hold the packages for one job: e.g. a commercial with Main unit, 2nd unit, Stage and location packages. Tap a package to edit or share it.</p>`
+      ${loose.length ? `<section class="projsec"><div class="projhd"><div class="projname"><b class="noproj">No project</b>
+        <span class="projmeta"><small>${loose.length} package${loose.length === 1 ? '' : 's'}</small><button class="addpk" data-jadd="">+ Package</button></span></div></div>
+        <div class="pkcards">${loose.map(pkCardHtml).join('')}</div></section>` : ''}`
     : `<div class="empty">No packages yet.<br>Start a project (e.g. a commercial), then add<br>a package for each unit, stage or location.<br><br><button class="btn" id="jnew2">+ New project</button><br><br><a class="linkbtn" href="#/">or browse lights first</a></div>`}`;
   const newProj = async () => {
     const name = await askText({ title: 'New project', placeholder: 'e.g. Taco Bell commercial', ok: 'Create' });
@@ -1227,10 +1272,9 @@ function renderPackages(view) {
     if (name === null) return;
     const p = createPkg(name, null, pid); location.hash = `#/package/${p.id}`;
   };
-  $('#pnew').onclick = () => newPkgIn(lastProj());
   wirePkCards(view, () => renderPackages(view));
   const cards = view.onclick;
-  view.onclick = (e) => { const a = e.target.closest('[data-jadd]'); if (a) { newPkgIn(a.dataset.jadd); return; } cards(e); };
+  view.onclick = (e) => { const a = e.target.closest('[data-jadd]'); if (a) { e.preventDefault(); newPkgIn(a.dataset.jadd); return; } cards(e); };
 }
 
 function renderProject(view, { id }) {
@@ -1361,7 +1405,7 @@ function renderPackage(view, { id }) {
     $('#pshare').onclick = () => openShareSheet(PKG);
   }
   $('#pdup').onclick = () => { const c = createPkg(`${pkgTitle(PKG)} (copy)`, PKG, projOf(PKG)); toast('Duplicated — now editing the copy'); location.hash = `#/package/${c.id}`; };
-  $('#pdel').onclick = () => { if (confirm(`Delete "${pkgTitle(PKG)}" and its version history? This can't be undone.`)) { deletePkg(PKG); location.replace(projOf(PKG) ? `#/project/${projOf(PKG)}` : '#/package'); } };
+  $('#pdel').onclick = async () => { if (await confirmDelPkg(PKG)) { deletePkg(PKG); location.replace(projOf(PKG) ? `#/project/${projOf(PKG)}` : '#/package'); } };
 }
 
 // One saved version, read-only. Swipe or use ‹ › to thumb through versions.
@@ -1400,8 +1444,8 @@ function renderVersion(view, { id, n }) {
     if (Math.abs(dx) > 70 && Math.abs(dy) < 50) go(dx < 0 ? next?.n : prev?.n);
   };
   const r = $('#vrestore');
-  if (r) r.onclick = () => {
-    if (!confirm(`Replace the current list with version ${n}? ${isDirty(P) ? 'Your unsaved edits are kept as a new version first.' : 'Every version stays in the history.'}`)) return;
+  if (r) r.onclick = async () => {
+    if (!await askConfirm({ title: `Restore version ${n}?`, body: `This replaces the current list with version ${n}. ${isDirty(P) ? 'Your unsaved edits are kept as a new version first.' : 'Every version stays in the history.'}`, ok: 'Restore' })) return;
     if (isDirty(P)) saveVersion(P, `Before restoring v${n}`);
     P.items = clone(V.items).filter((it) => byId[it.id]); P.notes = V.notes || '';
     touchPkg(P); toast(`v${n} is now the current list`);
@@ -1580,21 +1624,21 @@ function renderAccount(view) {
       <div class="pkfoot"><button class="linkbtn" id="adel" style="color:var(--warn)">Delete account…</button></div>`;
     $('#async').onclick = () => syncNow();
     $('#aout').onclick = async () => {
-      if (!confirm('Sign out? Your packages stay in your account and come back when you sign in again. They\'ll be removed from this device.')) return;
+      if (!await askConfirm({ title: 'Sign out?', body: 'Your packages stay in your account and come back when you sign in again. They\'ll be removed from this device.', ok: 'Sign out' })) return;
       await syncNow();
-      if (SYNC.state !== 'ok' && !confirm('Some changes haven\'t synced yet (no connection). Sign out anyway and lose them on this device?')) return;
+      if (SYNC.state !== 'ok' && !await askConfirm({ title: 'Sign out anyway?', body: 'Some changes haven\'t synced yet (no connection). Signing out loses them on this device.', ok: 'Sign out', danger: true })) return;
       await Cloud.signOut();
       PKGS.list = []; PKGS.gone = []; PKGS.projects = []; PKGS.goneProj = []; savePkgs(true); localStorage.removeItem('ls.syncedAt'); SYNC.at = 0; SYNC.state = 'idle';
       toast('Signed out'); render();
     };
     $('#adel').onclick = async () => {
-      if (!confirm('Delete your account? This permanently deletes your account and every package saved to it, on all devices. It can\'t be undone.')) return;
-      if (prompt('Type DELETE to confirm.') !== 'DELETE') return;
+      if (!await askConfirm({ title: 'Delete your account?', body: 'This permanently deletes your account and every package saved to it, on all devices. It can\'t be undone.', ok: 'Continue', danger: true })) return;
+      if (await askText({ title: 'Type DELETE to confirm', placeholder: 'DELETE', ok: 'Delete account' }) !== 'DELETE') return;
       try {
         await Cloud.deleteAccount();
         PKGS.list = []; PKGS.gone = []; PKGS.projects = []; PKGS.goneProj = []; savePkgs(true); localStorage.removeItem('ls.syncedAt'); SYNC.at = 0; SYNC.state = 'idle';
         toast('Account deleted'); render();
-      } catch (e) { alert(`Couldn't delete the account: ${e.message}`); }
+      } catch (e) { toast(`Couldn't delete the account: ${e.message}`); }
     };
     return;
   }
@@ -1642,7 +1686,7 @@ function renderAccount(view) {
 /* ---------- sharing ---------- */
 const copyText = async (txt, msg) => {
   try { await navigator.clipboard.writeText(txt); toast(msg); }
-  catch { window.prompt('Copy this:', txt); }
+  catch { askText({ title: 'Copy this', value: txt, ok: 'Done' }); }
 };
 const pdfName = (p, n) => `${(fullTitle(p) || 'Light package').replace(/ · /g, ' - ').replace(/[\\/:*?"<>|]+/g, '-').trim()}${n ? ` v${n}` : ''}.pdf`;
 

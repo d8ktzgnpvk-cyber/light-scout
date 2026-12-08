@@ -688,3 +688,26 @@ a.projname b::after { content: ' ›'; color: var(--accent); }
   border-bottom: 1px solid transparent; transition: border-color .15s, box-shadow .15s;
 }
 .resultbar.stuck { border-bottom-color: var(--line); box-shadow: 0 8px 16px -10px rgba(0,0,0,.6); }
+
+/* In-app confirm sheet (replaces native confirm()) */
+.confirmbody { margin: 0 2px 14px; color: var(--dim); font-size: 14px; line-height: 1.45; }
+.confirmrow { display: flex; gap: 8px; }
+.confirmrow .btn { flex: 1; }
+.btn.danger { background: var(--warn); color: #1a0d05; }
+
+/* Inline rename of package / project names */
+.rename { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; cursor: text; border-radius: 6px; }
+.rename > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rename.editing { display: flex; width: 100%; }
+.reninput { width: 100%; min-width: 0; font: inherit; font-weight: inherit; color: var(--text); background: var(--panel2);
+  border: 1px solid var(--accent); border-radius: 8px; padding: 2px 8px; margin: -3px 0; outline: none; }
+.projname b.rename, .pkinfo b.rename { display: flex; width: fit-content; }
+.projname b.rename.editing, .pkinfo b.rename.editing { display: flex; }
+a.projname b.rename.editing::after { content: none; }
+
+/* Projects page: project header with name, then count + "+ Package" on one line */
+.projlink { display: inline-flex; align-items: center; gap: 8px; max-width: 100%; }
+.projgo { font-style: normal; color: var(--accent); font-size: 22px; font-weight: 700; line-height: 1; }
+.projmeta { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; margin-top: 3px; }
+.addpk { background: none; border: 0; padding: 2px 0; font: inherit; font-size: 13px; font-weight: 650; color: var(--accent); cursor: pointer; }
+.addpk:hover { text-decoration: underline; text-underline-offset: 3px; }
