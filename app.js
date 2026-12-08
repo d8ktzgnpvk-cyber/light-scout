@@ -105,6 +105,10 @@ function emitter(l) {
   if (/Titan/.test(e)) return 'RGBMA';
   if (/BLAIR/.test(e)) return 'BLAIR';
   if (/Nebula C(\d)/.test(e)) return `${e.match(/Nebula C(\d)/)[1]}-CH`;
+  if (/Lustr X8/.test(e)) return '8-CH';
+  if (/x7 7-color/.test(e)) return '7-CH';
+  if (/^RGBIL/.test(e)) return 'RGBIL';
+  if (/^RGB-L/.test(e)) return 'RGBL';
   return 'RGB+';
 }
 // Output chip: footcandles at 10 ft (lux at 3 m in metric) on a greyscale, log-scaled across the catalog.
@@ -278,10 +282,11 @@ function render() {
 // lights in this catalog that use each mix. RGB+ (mix not published) goes last. The "Emitter type" sort
 // follows the same order, then bi-color, daylight, tungsten.
 const EMITTERS = [
-  ['8-CH', 'NANLUX Nebula C8 · avg TLCI 98'], ['RGBWW', 'RGB + warm & cool white · avg TLCI 97'],
+  ['8-CH', 'NANLUX Nebula C8, ETC Lustr X8 · avg TLCI 98'], ['RGBWW', 'RGB + warm & cool white · avg TLCI 97'],
   ['BLAIR', 'Aputure: blue, lime, amber, indigo, red · avg TLCI 97'], ['RGBMA', 'Astera Titan: RGB + mint, amber · avg TLCI 96'],
   ['6-CH', 'LiteGear Spectrum, ARRI Orbiter · avg TLCI 95'], ['RGBACL', 'RGB + amber, cyan, lime · avg TLCI 94'],
-  ['4-CH', 'NANLITE Nebula C4 · avg TLCI 94'], ['RGBW', 'RGB + white · avg TLCI 91'], ['RGB+', 'mix not published'],
+  ['4-CH', 'NANLITE Nebula C4 · avg TLCI 94'], ['RGBW', 'RGB + white · avg TLCI 91'], ['7-CH', 'ETC x7 (Lustr+ / Lustr) · CRI 90–93, no TLCI'],
+  ['RGBIL', 'ETC ColorSource V: RGB + indigo, lime · TLCI 68'], ['RGBL', 'ETC ColorSource: RGB + lime · TLCI 67'], ['RGB+', 'mix not published'],
 ];
 const EMIT_RANK = Object.fromEntries([...EMITTERS.map((e) => e[0]), 'bicolor', 'daylight', 'tungsten'].map((k, i) => [k, i]));
 const emitRank = (l) => EMIT_RANK[l.color === 'fullcolor' ? emitter(l) : l.color] ?? 99;
