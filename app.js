@@ -644,7 +644,7 @@ function renderDetail(view, { id }) {
         ${l.subtitle ? `<div class="sub">${esc(l.subtitle)}</div>` : ''}
         <div class="herotags">${tags(l)}</div>
         <div class="ltype">${esc(FORM[l.form])}</div>
-        <div class="tierbox"><div class="tierhd">Brightness</div>${bars(l.tier, true)}<p><b style="color:var(--text)">${esc(t.eq)}.</b> ${esc(t.use)}</p></div>
+        <div class="tierbox"><div class="tierhd">Brightness</div>${bars(l.tier, true)}<p><b style="color:var(--text)">${esc(t.eq)}.</b></p>${l.use ? `<p class="use">${esc(l.use)}</p>` : `<p>${esc(t.use)}</p>`}</div>
         <div class="actions">
           <button class="btn" data-act="pkg" data-id="${l.id}">+ Add to package</button>
           <button class="btn ghost" data-act="cmp" data-id="${l.id}">${CMP.includes(l.id) ? '✓ In compare' : 'Add to compare'}</button>

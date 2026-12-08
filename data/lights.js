@@ -35,7 +35,7 @@
 window.LIGHTS = [
   // ───────────────────────────── APUTURE ─────────────────────────────
   {
-    id: 'ap-storm-80c', brand: 'Aputure', model: 'STORM 80c', series: 'STORM',
+    id: 'ap-storm-80c', brand: 'Aputure', model: 'STORM 80c', series: 'STORM', use: 'Small weatherproof color point source; battery-friendly accent, eye light or hidden kicker.',
     source: 'LED', color: 'fullcolor', form: 'point',
     cct: [1800, 20000], cri: 97, tlci: 99, tm30: 96, gm: 'Full ±G', engine: 'BLAIR-CG',
     powerW: 100, battery: 'V-mount (14.4V), DC 12–19V, USB-C PD', ip: 'IP65',
@@ -50,7 +50,7 @@ window.LIGHTS = [
     url: 'https://www.aputure.com/en-US/products/storm-80c',
   },
   {
-    id: 'ap-storm-400x', brand: 'Aputure', model: 'STORM 400x', series: 'STORM',
+    id: 'ap-storm-400x', brand: 'Aputure', model: 'STORM 400x', series: 'STORM', use: 'Weatherproof bi-color point source; bounce or soft key on location, runs on battery.',
     source: 'LED', color: 'bicolor', form: 'point',
     cct: [2500, 10000], cri: 95, tlci: 95, tm30: 95, gm: 'Full ±G (ASC MITC)', engine: 'BLAIR',
     powerW: 500, battery: 'Battery mount on control box (14.4V)', ip: 'IP65',
@@ -66,7 +66,7 @@ window.LIGHTS = [
     url: 'https://www.aputure.com/en-US/products/storm-400x',
   },
   {
-    id: 'ap-storm-700x', brand: 'Aputure', model: 'STORM 700x', series: 'STORM',
+    id: 'ap-storm-700x', brand: 'Aputure', model: 'STORM 700x', series: 'STORM', use: 'Weatherproof bi-color workhorse; key through a big frame, bounce fill or window punch.',
     source: 'LED', color: 'bicolor', form: 'point',
     cct: [2500, 10000], cri: 95, tlci: 95, tm30: 95, gm: 'Full ±G (ASC MITC)', engine: 'BLAIR',
     powerW: 880, battery: null, ip: 'IP65',
@@ -83,7 +83,7 @@ window.LIGHTS = [
     url: 'https://www.aputure.com/en-US/products/storm-700x',
   },
   {
-    id: 'ap-storm-1000c', brand: 'Aputure', model: 'STORM 1000c', series: 'STORM',
+    id: 'ap-storm-1000c', brand: 'Aputure', model: 'STORM 1000c', series: 'STORM', use: 'Weatherproof full-color point source; big soft key or colored ambience on location.',
     source: 'LED', color: 'fullcolor', form: 'point',
     cct: [1800, 20000], cri: 97, tlci: 97, tm30: 96, gm: 'Full ±G', engine: 'BLAIR-CG',
     powerW: 1440, battery: null, ip: 'IP65',
@@ -99,7 +99,7 @@ window.LIGHTS = [
     url: 'https://www.aputure.com/en-US/products/storm-1000c',
   },
   {
-    id: 'ap-storm-1200x', brand: 'Aputure', model: 'STORM 1200x', series: 'STORM',
+    id: 'ap-storm-1200x', brand: 'Aputure', model: 'STORM 1200x', series: 'STORM', use: 'Weatherproof bi-color HMI replacement; through-window sun or large soft key.',
     source: 'LED', color: 'bicolor', form: 'point',
     cct: [2500, 10000], cri: 95, tlci: 95, tm30: 95, gm: 'Full ±G (ASC MITC)', engine: 'BLAIR',
     powerW: 1550, battery: null, ip: 'IP65',
@@ -115,7 +115,7 @@ window.LIGHTS = [
     url: 'https://www.aputure.com/en-US/products/storm-1200x',
   },
   {
-    id: 'ap-storm-cs32', brand: 'Aputure', model: 'STORM CS32', series: 'STORM',
+    id: 'ap-storm-cs32', brand: 'Aputure', model: 'STORM CS32', series: 'STORM', use: 'High-output full-color source; big bounces, color washes and exterior fill.',
     source: 'LED', color: 'fullcolor', form: 'point',
     cct: [1800, 20000], cri: 97, tlci: 98, tm30: 96, gm: 'Full ±G', engine: 'BLAIR-CG + Extended Red',
     powerW: 3200, battery: null, ip: 'IP65',
@@ -130,7 +130,7 @@ window.LIGHTS = [
     url: 'https://www.aputure.com/en-US/products/storm-cs32',
   },
   {
-    id: 'ap-storm-xt52', brand: 'Aputure', model: 'STORM XT52', series: 'STORM',
+    id: 'ap-storm-xt52', brand: 'Aputure', model: 'STORM XT52', series: 'STORM', use: 'Very high-output bi-color LED that stands in for an 18K HMI; exterior sun and big night ambience.',
     source: 'LED', color: 'bicolor', form: 'point',
     cct: [2500, 10000], cri: 96, tlci: 96, tm30: 96, gm: '±G', engine: 'BLAIR',
     powerW: 5600, battery: null, ip: 'IP65',
@@ -148,7 +148,7 @@ window.LIGHTS = [
     url: 'https://www.aputure.com/en-US/products/storm-xt52',
   },
   {
-    id: 'ap-electro-storm-cs15', brand: 'Aputure', model: 'Electro Storm CS15', series: 'Electro Storm',
+    id: 'ap-electro-storm-cs15', brand: 'Aputure', model: 'Electro Storm CS15', series: 'Electro Storm', use: 'Battery-capable full-color heavy hitter; large soft key or colored exterior fill.',
     source: 'LED', color: 'fullcolor', form: 'point',
     cct: [2000, 10000], cri: 98, tlci: 98, tm30: 93, gm: '±G',
     powerW: 2200, battery: 'Dual 48V DC inputs', ip: 'IP65',
@@ -164,7 +164,7 @@ window.LIGHTS = [
     url: 'https://www.aputure.com/en-US/products/electro-storm-cs15',
   },
   {
-    id: 'ap-electro-storm-xt26', brand: 'Aputure', model: 'Electro Storm XT26', series: 'Electro Storm',
+    id: 'ap-electro-storm-xt26', brand: 'Aputure', model: 'Electro Storm XT26', series: 'Electro Storm', use: 'Battery-capable bi-color heavy hitter; sun through windows, big bounce, night backlight.',
     source: 'LED', color: 'bicolor', form: 'point',
     cct: [2700, 6500], cri: 97, tlci: 98, tm30: 93, gm: '±G',
     powerW: 3500, battery: 'Dual 48V DC inputs', ip: 'IP65',
@@ -180,7 +180,7 @@ window.LIGHTS = [
     url: 'https://www.aputure.com/en-US/products/electro-storm-xt26',
   },
   {
-    id: 'ap-ls-60x', brand: 'Aputure', model: 'LS 60x', series: 'Light Storm',
+    id: 'ap-ls-60x', brand: 'Aputure', model: 'LS 60x', series: 'Light Storm', use: 'Tiny focusable bi-color spot; eye light, accents and small run-and-gun setups.',
     source: 'LED', color: 'bicolor', form: 'point',
     cct: [2700, 6500], cri: 96, tlci: 98, tm30: null, gm: null,
     powerW: 90, battery: 'Sony NP-F, DC 19V', ip: null,
@@ -194,7 +194,7 @@ window.LIGHTS = [
     url: 'https://www.aputure.com/en-US/products/ls-60x',
   },
   {
-    id: 'ap-ls-300x', brand: 'Aputure', model: 'LS 300x', series: 'Light Storm',
+    id: 'ap-ls-300x', brand: 'Aputure', model: 'LS 300x', series: 'Light Storm', use: 'Compact bi-color point source; interview key into a softbox or small bounce.',
     source: 'LED', color: 'bicolor', form: 'point',
     cct: [2700, 6500], cri: 96, tlci: 96, tm30: null, gm: null,
     powerW: 350, battery: 'V-mount / Gold mount on control box', ip: 'IP54',
@@ -209,7 +209,7 @@ window.LIGHTS = [
     url: 'https://www.aputure.com/en-US/products/ls-300x',
   },
   {
-    id: 'ap-ls-600x-pro', brand: 'Aputure', model: 'LS 600x Pro', series: 'Light Storm',
+    id: 'ap-ls-600x-pro', brand: 'Aputure', model: 'LS 600x Pro', series: 'Light Storm', use: 'Weatherproof bi-color workhorse; key through diffusion, bounce fill, small window punch.',
     source: 'LED', color: 'bicolor', form: 'point',
     cct: [2700, 6500], cri: 96, tlci: 98, tm30: 95, gm: null,
     powerW: 720, battery: 'V-mount / Gold mount (2× batteries, 48V)', ip: 'IP65',
@@ -225,7 +225,7 @@ window.LIGHTS = [
     url: 'https://www.aputure.com/en-US/products/ls-600x-pro',
   },
   {
-    id: 'ap-ls-600d-pro', brand: 'Aputure', model: 'LS 600d Pro', series: 'Light Storm',
+    id: 'ap-ls-600d-pro', brand: 'Aputure', model: 'LS 600d Pro', series: 'Light Storm', use: 'Daylight workhorse; key into a softbox, bounce fill or small window punch.',
     source: 'LED', color: 'daylight', form: 'point',
     cct: [5600, 5600], cri: 96, tlci: 96, tm30: null, gm: null,
     powerW: 720, battery: 'V-mount / Gold mount (2× batteries, 48V)', ip: 'IP54',
@@ -239,7 +239,7 @@ window.LIGHTS = [
     url: 'https://www.aputure.com/en-US/products/ls-600d-pro',
   },
   {
-    id: 'ap-ls-600c-pro-ii', brand: 'Aputure', model: 'LS 600c Pro II', series: 'Light Storm',
+    id: 'ap-ls-600c-pro-ii', brand: 'Aputure', model: 'LS 600c Pro II', series: 'Light Storm', use: 'Full-color workhorse; soft key, colored ambience or practical-motivated effects.',
     source: 'LED', color: 'fullcolor', form: 'point',
     cct: [2300, 10000], cri: 95, tlci: 98, tm30: 93, gm: '±G',
     powerW: 720, battery: 'V-mount / Gold mount (2× batteries, 48V)', ip: 'IP54',
@@ -255,7 +255,7 @@ window.LIGHTS = [
     url: 'https://www.aputure.com/en-US/products/ls-600c-pro-ii',
   },
   {
-    id: 'ap-ls-1200d-pro', brand: 'Aputure', model: 'LS 1200d Pro', series: 'Light Storm',
+    id: 'ap-ls-1200d-pro', brand: 'Aputure', model: 'LS 1200d Pro', series: 'Light Storm', use: 'Bright daylight point source; replaces a 1.2K–1.8K HMI for window punch or big soft key.',
     source: 'LED', color: 'daylight', form: 'point',
     cct: [5600, 5600], cri: 96, tlci: 98, tm30: 93, gm: null,
     powerW: 1440, battery: 'V-mount / Gold mount (48V)', ip: 'IP54',
@@ -269,7 +269,7 @@ window.LIGHTS = [
     url: 'https://www.aputure.com/en-US/products/ls-1200d-pro',
   },
   {
-    id: 'ap-nova-ii-1x1', brand: 'Aputure', model: 'NOVA II 1x1', series: 'NOVA',
+    id: 'ap-nova-ii-1x1', brand: 'Aputure', model: 'NOVA II 1x1', series: 'NOVA', use: 'Full-color soft panel; ready-made soft key, fill or colored top light.',
     source: 'LED', color: 'fullcolor', form: 'panel',
     cct: [1800, 20000], cri: 96, tlci: 96, tm30: 95, gm: 'Full ±G', engine: 'BLAIR-CG',
     powerW: 650, battery: null, ip: 'IP65',
@@ -283,7 +283,7 @@ window.LIGHTS = [
     url: 'https://www.aputure.com/en-US/products/nova-ii-1x1',
   },
   {
-    id: 'ap-nova-ii-2x1', brand: 'Aputure', model: 'NOVA II 2x1', series: 'NOVA',
+    id: 'ap-nova-ii-2x1', brand: 'Aputure', model: 'NOVA II 2x1', series: 'NOVA', use: 'Bright full-color panel; big soft key, overhead ambience or a large colored wash.',
     source: 'LED', color: 'fullcolor', form: 'panel',
     cct: [1800, 20000], cri: 95, tlci: 95, tm30: 95, gm: 'Full ±G', engine: 'BLAIR-CG',
     powerW: 1250, battery: null, ip: 'IP65',
@@ -298,7 +298,7 @@ window.LIGHTS = [
     url: 'https://www.aputure.com/en-US/products/nova-ii-2x1',
   },
   {
-    id: 'ap-nova-9-2x1', brand: 'Aputure', model: 'NOVA 9° 2x1', series: 'NOVA',
+    id: 'ap-nova-9-2x1', brand: 'Aputure', model: 'NOVA 9° 2x1', series: 'NOVA', use: 'Full-color panel with a tight 9° bare beam; punchy hard light or soft with the diffuser.',
     source: 'LED', color: 'fullcolor', form: 'panel',
     cct: [1800, 20000], cri: 95, tlci: 95, tm30: 95, gm: 'Full ±G', engine: 'BLAIR',
     powerW: 800, battery: null, ip: 'IP65',
@@ -313,7 +313,7 @@ window.LIGHTS = [
     url: 'https://www.aputure.com/en-US/products/nova-9-2x1',
   },
   {
-    id: 'ap-mc-pro', brand: 'Aputure', model: 'MC Pro', series: 'MC',
+    id: 'ap-mc-pro', brand: 'Aputure', model: 'MC Pro', series: 'MC', use: 'Pocket-size color light; car interiors, hidden accents and practical augmentation.',
     source: 'LED', color: 'fullcolor', form: 'pocket',
     cct: [2000, 10000], cri: 96, tlci: 97, tm30: null, gm: '±G',
     powerW: 7, battery: 'Internal battery, USB-C', ip: 'IP65',
@@ -327,7 +327,7 @@ window.LIGHTS = [
     url: 'https://www.aputure.com/en-US/products/mc-pro',
   },
   {
-    id: 'ap-mt-pro', brand: 'Aputure', model: 'MT Pro', series: 'MT',
+    id: 'ap-mt-pro', brand: 'Aputure', model: 'MT Pro', series: 'MT', use: 'Mini pixel tube; in-frame practical, tight hiding spots and small pixel effects.',
     source: 'LED', color: 'fullcolor', form: 'tube',
     cct: [2000, 10000], cri: 95, tlci: 98, tm30: 93, gm: '±G',
     lengthMm: 300, powerW: 9, battery: 'Internal battery (~2 hr), USB-C', ip: null,
@@ -340,7 +340,7 @@ window.LIGHTS = [
     url: 'https://www.aputure.com/en-US/products/mt-pro',
   },
   {
-    id: 'ap-infinibar-pb12', brand: 'Aputure', model: 'INFINIBAR PB12', series: 'INFINIBAR',
+    id: 'ap-infinibar-pb12', brand: 'Aputure', model: 'INFINIBAR PB12', series: 'INFINIBAR', use: 'Pixel bar for in-frame effects, edge lights and hidden linear accents.',
     source: 'LED', color: 'fullcolor', form: 'linear',
     cct: [2000, 10000], cri: 96, tlci: 98, tm30: 94, gm: '±G',
     lengthMm: 1204, powerW: 40, battery: 'Internal 59Wh battery (~80 min)', ip: null,
@@ -353,7 +353,7 @@ window.LIGHTS = [
     url: 'https://www.aputure.com/en-US/products/infinibar-pb12',
   },
   {
-    id: 'ap-infinimat-2x4', brand: 'Aputure', model: 'INFINIMAT 2x4', series: 'INFINIMAT',
+    id: 'ap-infinimat-2x4', brand: 'Aputure', model: 'INFINIMAT 2x4', series: 'INFINIMAT', use: 'Lightweight color mat in a softbox; soft key, top light or ceiling bounce replacement.',
     source: 'LED', color: 'fullcolor', form: 'mat',
     cct: [2000, 10000], cri: 96, tlci: 97, tm30: 92, gm: '±G',
     powerW: 400, battery: 'DC 12–16.8V or 22–33.6V (V-mount)', ip: 'IP65',
@@ -367,7 +367,7 @@ window.LIGHTS = [
     url: 'https://www.aputure.com/en-US/products/aputure-infinimat-2x4-with-clear-softbox',
   },
   {
-    id: 'ap-infinimat-4x4', brand: 'Aputure', model: 'INFINIMAT 4x4', series: 'INFINIMAT',
+    id: 'ap-infinimat-4x4', brand: 'Aputure', model: 'INFINIMAT 4x4', series: 'INFINIMAT', use: 'Large color mat in a softbox; big soft key, overhead ambience or window soft source.',
     source: 'LED', color: 'fullcolor', form: 'mat',
     cct: [2000, 10000], cri: 96, tlci: 97, tm30: 92, gm: '±G',
     powerW: 800, battery: 'DC 12–16.8V or 22–33.6V (V-mount)', ip: 'IP65',
@@ -383,7 +383,7 @@ window.LIGHTS = [
 
   // ───────────────────────────── NANLUX ─────────────────────────────
   {
-    id: 'nl-evoke-150c', brand: 'NANLUX', model: 'Evoke 150C', series: 'Evoke',
+    id: 'nl-evoke-150c', brand: 'NANLUX', model: 'Evoke 150C', series: 'Evoke', use: 'Small weatherproof color point source; accents, kickers and battery setups.',
     source: 'LED', color: 'fullcolor', form: 'point',
     cct: [1000, 20000], cri: 98, tlci: 98, tm30: 96, gm: '±200', engine: 'Nebula C8',
     powerW: 150, battery: 'DC 14.4–28V, USB-C PD (60W min)', ip: 'IP66',
@@ -399,7 +399,7 @@ window.LIGHTS = [
     url: 'https://www.nanlux.com/product-evoke-150c#/en',
   },
   {
-    id: 'nl-evoke-600c', brand: 'NANLUX', model: 'Evoke 600C', series: 'Evoke',
+    id: 'nl-evoke-600c', brand: 'NANLUX', model: 'Evoke 600C', series: 'Evoke', use: 'Weatherproof full-color point source; soft key, bounce fill and colored ambience.',
     source: 'LED', color: 'fullcolor', form: 'point',
     cct: [1000, 20000], cri: 98, tlci: 98, tm30: 96, gm: '±200', engine: 'Nebula C8',
     powerW: 600, battery: 'DC 48V (V-mount power station)', ip: 'IP66',
@@ -418,7 +418,7 @@ window.LIGHTS = [
     url: 'https://www.nanlux.com/product-evoke-600c#/en',
   },
   {
-    id: 'nl-evoke-900c', brand: 'NANLUX', model: 'Evoke 900C', series: 'Evoke',
+    id: 'nl-evoke-900c', brand: 'NANLUX', model: 'Evoke 900C', series: 'Evoke', use: 'Full-color HMI alternative; key through a frame, window punch or colored wash.',
     source: 'LED', color: 'fullcolor', form: 'point',
     cct: [1800, 20000], cri: 96, tlci: 96, tm30: 94, gm: '±200', engine: 'RGBLAC',
     powerW: 940, battery: 'DC 48V', ip: 'IP55',
@@ -433,7 +433,7 @@ window.LIGHTS = [
     url: 'https://www.nanlux.com/product-evoke-900c#/en',
   },
   {
-    id: 'nl-evoke-1200', brand: 'NANLUX', model: 'Evoke 1200', series: 'Evoke',
+    id: 'nl-evoke-1200', brand: 'NANLUX', model: 'Evoke 1200', series: 'Evoke', use: 'Bright daylight point source; replaces a 1.2K–1.8K HMI for window punch or soft key.',
     source: 'LED', color: 'daylight', form: 'point',
     cct: [5600, 5600], cri: 96, tlci: 97, tm30: null, gm: null,
     powerW: 1200, battery: 'DC 48V', ip: null,
@@ -451,7 +451,7 @@ window.LIGHTS = [
     url: 'https://www.nanlux.com/product-evoke-1200#/en',
   },
   {
-    id: 'nl-evoke-1200b', brand: 'NANLUX', model: 'Evoke 1200B', series: 'Evoke',
+    id: 'nl-evoke-1200b', brand: 'NANLUX', model: 'Evoke 1200B', series: 'Evoke', use: 'Bright bi-color point source; big soft key, bounce or through-window sun.',
     source: 'LED', color: 'bicolor', form: 'point',
     cct: [2700, 6500], cri: 96, tlci: 97, tm30: 95, gm: null,
     powerW: 1200, battery: 'DC 48V', ip: 'IP54',
@@ -466,7 +466,7 @@ window.LIGHTS = [
     url: 'https://www.nanlux.com/product-evoke-1200b#/en',
   },
   {
-    id: 'nl-evoke-2400b', brand: 'NANLUX', model: 'Evoke 2400B', series: 'Evoke',
+    id: 'nl-evoke-2400b', brand: 'NANLUX', model: 'Evoke 2400B', series: 'Evoke', use: 'Bi-color heavy hitter; sun through windows, big bounces, night exterior backlight.',
     source: 'LED', color: 'bicolor', form: 'point',
     cct: [2700, 6500], cri: 96, tlci: 97, tm30: 95, gm: '±80',
     powerW: 2400, battery: 'DC 48V ×2', ip: 'IP55',
@@ -483,7 +483,7 @@ window.LIGHTS = [
     url: 'https://www.nanlux.com/product-evoke-2400b#/en',
   },
   {
-    id: 'nl-evoke-5000b', brand: 'NANLUX', model: 'Evoke 5000B', series: 'Evoke',
+    id: 'nl-evoke-5000b', brand: 'NANLUX', model: 'Evoke 5000B', series: 'Evoke', use: 'Very high-output bi-color LED in the 6K–18K HMI class; exterior fill, sun, moonlight over large areas.',
     source: 'LED', color: 'bicolor', form: 'point',
     cct: [2700, 6500], cri: 97, tlci: 98, tm30: 96, gm: '±80', engine: 'Nebula B4',
     powerW: 5200, battery: null, ip: 'IP66',
@@ -499,7 +499,7 @@ window.LIGHTS = [
     url: 'https://www.nanlux.com/product-evoke-5000b#/en',
   },
   {
-    id: 'nl-evoke-5c', brand: 'NANLUX', model: 'Evoke 5C', series: 'Evoke',
+    id: 'nl-evoke-5c', brand: 'NANLUX', model: 'Evoke 5C', series: 'Evoke', use: 'Pocket weatherproof color light; hidden accents, car interiors and eye lights.',
     source: 'LED', color: 'fullcolor', form: 'pocket',
     cct: [1000, 20000], cri: 98, tlci: 98, tm30: 96, gm: '±200', engine: 'Nebula C8',
     powerW: 6, battery: 'Internal battery (50 min at full), USB-C', ip: 'IP67',
@@ -514,7 +514,7 @@ window.LIGHTS = [
     url: 'https://www.nanlux.com/product-evoke-5c#/en',
   },
   {
-    id: 'nl-dyno-650c', brand: 'NANLUX', model: 'Dyno 650C', series: 'Dyno',
+    id: 'nl-dyno-650c', brand: 'NANLUX', model: 'Dyno 650C', series: 'Dyno', use: 'Full-color soft panel; ready-made soft key, fill or overhead ambience.',
     source: 'LED', color: 'fullcolor', form: 'panel',
     cct: [2700, 20000], cri: 95, tlci: 95, tm30: null, gm: '±100',
     powerW: 650, battery: 'DC 48V', ip: null,
@@ -528,7 +528,7 @@ window.LIGHTS = [
     url: 'https://www.nanlux.com/product-dyno-650c-1200c#/en',
   },
   {
-    id: 'nl-dyno-1200c', brand: 'NANLUX', model: 'Dyno 1200C', series: 'Dyno',
+    id: 'nl-dyno-1200c', brand: 'NANLUX', model: 'Dyno 1200C', series: 'Dyno', use: 'Bright full-color soft panel; big soft key, overhead wash or colored ambience.',
     source: 'LED', color: 'fullcolor', form: 'panel',
     cct: [2700, 20000], cri: 95, tlci: 95, tm30: null, gm: '±100',
     powerW: 1200, battery: 'DC 48V', ip: null,
@@ -542,7 +542,7 @@ window.LIGHTS = [
     url: 'https://www.nanlux.com/product-dyno-650c-1200c#/en',
   },
   {
-    id: 'nl-tk-200', brand: 'NANLUX', model: 'TK-200', series: 'TK',
+    id: 'nl-tk-200', brand: 'NANLUX', model: 'TK-200', series: 'TK', use: 'Daylight soft panel with barndoors; controllable soft key or fill.',
     source: 'LED', color: 'daylight', form: 'panel',
     cct: [5600, 5600], cri: 96, tlci: 98, tm30: null, gm: null,
     powerW: 240, battery: 'DC 24V', ip: null,
@@ -553,7 +553,7 @@ window.LIGHTS = [
     url: 'https://www.nanlux.com/product-tk-200-450-140b-280b#/en',
   },
   {
-    id: 'nl-tk-450', brand: 'NANLUX', model: 'TK-450', series: 'TK',
+    id: 'nl-tk-450', brand: 'NANLUX', model: 'TK-450', series: 'TK', use: 'Large daylight soft panel; big soft key or broad fill.',
     source: 'LED', color: 'daylight', form: 'panel',
     cct: [5600, 5600], cri: 96, tlci: 98, tm30: null, gm: null,
     powerW: 455, battery: 'DC 48V', ip: null,
@@ -564,7 +564,7 @@ window.LIGHTS = [
     url: 'https://www.nanlux.com/product-tk-200-450-140b-280b#/en',
   },
   {
-    id: 'nl-tk-140b', brand: 'NANLUX', model: 'TK-140B', series: 'TK',
+    id: 'nl-tk-140b', brand: 'NANLUX', model: 'TK-140B', series: 'TK', use: 'Bi-color soft panel with barndoors; controllable soft key or fill.',
     source: 'LED', color: 'bicolor', form: 'panel',
     cct: [2700, 7500], cri: 95, tlci: 98, tm30: null, gm: null,
     powerW: 160, battery: 'DC 24V', ip: null,
@@ -575,7 +575,7 @@ window.LIGHTS = [
     url: 'https://www.nanlux.com/product-tk-200-450-140b-280b#/en',
   },
   {
-    id: 'nl-tk-280b', brand: 'NANLUX', model: 'TK-280B', series: 'TK',
+    id: 'nl-tk-280b', brand: 'NANLUX', model: 'TK-280B', series: 'TK', use: 'Large bi-color soft panel; broad soft key or fill.',
     source: 'LED', color: 'bicolor', form: 'panel',
     cct: [2700, 7500], cri: 95, tlci: 98, tm30: null, gm: null,
     powerW: 280, battery: 'DC 24V', ip: null,
@@ -586,7 +586,7 @@ window.LIGHTS = [
     url: 'https://www.nanlux.com/product-tk-200-450-140b-280b#/en',
   },
   {
-    id: 'nl-matrix-2500b', brand: 'NANLUX', model: 'Matrix 2500B', series: 'Matrix',
+    id: 'nl-matrix-2500b', brand: 'NANLUX', model: 'Matrix 2500B', series: 'Matrix', use: 'Weatherproof bi-color heavy hitter with motorized Fresnel; sun shafts, big backlight, exterior fill.',
     source: 'LED', color: 'bicolor', form: 'point',
     cct: [2700, 6500], cri: 98, tlci: 98, tm30: 95, gm: '±80', engine: 'Nebula B4',
     powerW: 2500, battery: null, ip: 'IP66',
@@ -601,7 +601,7 @@ window.LIGHTS = [
     url: 'https://www.nanlux.com/product-matrix-2500b-2500c#/en',
   },
   {
-    id: 'nl-matrix-2500c', brand: 'NANLUX', model: 'Matrix 2500C', series: 'Matrix',
+    id: 'nl-matrix-2500c', brand: 'NANLUX', model: 'Matrix 2500C', series: 'Matrix', use: 'Weatherproof full-color heavy hitter with motorized Fresnel; big colored washes and backlight.',
     source: 'LED', color: 'fullcolor', form: 'point',
     cct: [1000, 20000], cri: 98, tlci: 98, tm30: 96, gm: '±200', engine: 'Nebula C8',
     powerW: 2500, battery: null, ip: 'IP66',
@@ -617,7 +617,7 @@ window.LIGHTS = [
 
   // ───────────────────────────── ARRI LED ─────────────────────────────
   {
-    id: 'ar-skypanel-x21', brand: 'ARRI', model: 'SkyPanel X21', series: 'SkyPanel X',
+    id: 'ar-skypanel-x21', brand: 'ARRI', model: 'SkyPanel X21', series: 'SkyPanel X', use: 'Rugged full-color hard or soft source; key, punch or colored ambience indoors or out.',
     source: 'LED', color: 'fullcolor', form: 'panel',
     cct: [1500, 20000], cri: 99, tlci: 93, tm30: null, gm: 'Full ±G', engine: 'RGBACL',
     powerW: 800, battery: 'DC 48V input', ip: 'IP66',
@@ -631,7 +631,7 @@ window.LIGHTS = [
     url: 'https://www.arri.com/en/lighting/led-panel-lights/skypanel-x',
   },
   {
-    id: 'ar-skypanel-x22', brand: 'ARRI', model: 'SkyPanel X22', series: 'SkyPanel X',
+    id: 'ar-skypanel-x22', brand: 'ARRI', model: 'SkyPanel X22', series: 'SkyPanel X', use: 'Bright rugged full-color source; large soft key, top light or hard punch.',
     source: 'LED', color: 'fullcolor', form: 'panel',
     cct: [1500, 20000], cri: 99, tlci: 93, tm30: null, gm: 'Full ±G', engine: 'RGBACL',
     powerW: 1600, battery: 'DC 48V input ×2', ip: 'IP66',
@@ -645,7 +645,7 @@ window.LIGHTS = [
     url: 'https://www.arri.com/en/lighting/led-panel-lights/skypanel-x',
   },
   {
-    id: 'ar-skypanel-x23', brand: 'ARRI', model: 'SkyPanel X23', series: 'SkyPanel X',
+    id: 'ar-skypanel-x23', brand: 'ARRI', model: 'SkyPanel X23', series: 'SkyPanel X', use: 'Very bright full-color source; big soft overhead, exterior fill or hard punch.',
     source: 'LED', color: 'fullcolor', form: 'panel',
     cct: [1500, 20000], cri: 99, tlci: 93, tm30: null, gm: 'Full ±G', engine: 'RGBACL',
     powerW: 2400, battery: 'DC 48V input ×3', ip: 'IP66',
@@ -659,7 +659,7 @@ window.LIGHTS = [
     url: 'https://www.arri.com/en/lighting/led-panel-lights/skypanel-x',
   },
   {
-    id: 'ar-skypanel-s60-pro', brand: 'ARRI', model: 'SkyPanel S60 Pro', series: 'SkyPanel Pro',
+    id: 'ar-skypanel-s60-pro', brand: 'ARRI', model: 'SkyPanel S60 Pro', series: 'SkyPanel Pro', use: 'Industry-standard full-color soft panel; soft key, fill and color ambience.',
     source: 'LED', color: 'fullcolor', form: 'panel',
     cct: [2800, 10000], cri: 95, tlci: 90, tm30: 92, gm: 'Full ±G', engine: 'RGBW',
     powerW: 500, battery: 'DC 48–52V', ip: 'IP20',
@@ -675,7 +675,7 @@ window.LIGHTS = [
     url: 'https://www.arri.com/en/lighting/led-panel-lights/skypanel-pro',
   },
   {
-    id: 'ar-skypanel-s30-c', brand: 'ARRI', model: 'SkyPanel S30-C', series: 'SkyPanel Classic',
+    id: 'ar-skypanel-s30-c', brand: 'ARRI', model: 'SkyPanel S30-C', series: 'SkyPanel Classic', use: 'Small full-color soft panel; close soft key, fill or top light in tight spaces.',
     source: 'LED', color: 'fullcolor', form: 'panel',
     cct: [2800, 10000], cri: 95, tlci: 91, tm30: null, gm: 'Full ±G', engine: 'RGBW',
     powerW: 200, battery: 'DC 23–36V (full output)', ip: 'IP20',
@@ -692,7 +692,7 @@ window.LIGHTS = [
     url: 'https://www.arri.com/en/lighting/led-panel-lights/skypanel-classic/s30-c',
   },
   {
-    id: 'ar-skypanel-s60-c', brand: 'ARRI', model: 'SkyPanel S60-C', series: 'SkyPanel Classic',
+    id: 'ar-skypanel-s60-c', brand: 'ARRI', model: 'SkyPanel S60-C', series: 'SkyPanel Classic', use: 'Industry-standard full-color soft panel; soft key, fill, top light and color effects.',
     source: 'LED', color: 'fullcolor', form: 'panel',
     cct: [2800, 10000], cri: 95, tlci: 90, tm30: null, gm: 'Full ±G', engine: 'RGBW',
     powerW: 400, battery: 'DC 23–36V (full output)', ip: 'IP20',
@@ -709,7 +709,7 @@ window.LIGHTS = [
     url: 'https://www.arri.com/en/lighting/led-spotlights/discontinued/s60-c',
   },
   {
-    id: 'ar-skypanel-s120-c', brand: 'ARRI', model: 'SkyPanel S120-C', series: 'SkyPanel Classic',
+    id: 'ar-skypanel-s120-c', brand: 'ARRI', model: 'SkyPanel S120-C', series: 'SkyPanel Classic', use: 'Long full-color soft panel; wide soft key, overhead ambience or a big window.',
     source: 'LED', color: 'fullcolor', form: 'panel',
     cct: [2800, 10000], cri: 95, tlci: 90, tm30: null, gm: 'Full ±G', engine: 'RGBW',
     powerW: 400, battery: 'DC 23–36V (50% output)', ip: 'IP20',
@@ -726,7 +726,7 @@ window.LIGHTS = [
     url: 'https://www.arri.com/en/lighting/led-panel-lights/skypanel-classic/s120-c',
   },
   {
-    id: 'ar-skypanel-s360-c', brand: 'ARRI', model: 'SkyPanel S360-C', series: 'SkyPanel Classic',
+    id: 'ar-skypanel-s360-c', brand: 'ARRI', model: 'SkyPanel S360-C', series: 'SkyPanel Classic', use: 'Large full-color soft panel; big soft key, overhead ambience, broad colored wash.',
     source: 'LED', color: 'fullcolor', form: 'panel',
     cct: [2800, 10000], cri: 95, tlci: 90, tm30: null, gm: 'Full ±G', engine: 'RGBW',
     powerW: 1500, battery: null, ip: 'IP20',
@@ -742,7 +742,7 @@ window.LIGHTS = [
     url: 'https://www.arri.com/en/lighting/led-panel-lights/skypanel-classic/s360-c',
   },
   {
-    id: 'ar-orbiter', brand: 'ARRI', model: 'Orbiter', series: 'Orbiter',
+    id: 'ar-orbiter', brand: 'ARRI', model: 'Orbiter', series: 'Orbiter', use: 'Full-color point source with swappable optics; soft key, Fresnel-style or projected looks.',
     source: 'LED', color: 'fullcolor', form: 'point',
     cct: [2000, 20000], cri: 98, tlci: 95, tm30: 94, gm: 'Full ±G', engine: 'Spectra (6-color)',
     powerW: 500, battery: 'DC 48–52V', ip: 'IP20 (IP24 with rain cover)',
@@ -758,7 +758,7 @@ window.LIGHTS = [
     url: 'https://www.arri.com/en/lighting/led-spotlights/orbiter',
   },
   {
-    id: 'ar-l5-c-plus', brand: 'ARRI', model: 'L5-C Plus', series: 'L-Series Plus',
+    id: 'ar-l5-c-plus', brand: 'ARRI', model: 'L5-C Plus', series: 'L-Series Plus', use: 'Small full-color LED Fresnel; shaped accents, kickers and backlight.',
     source: 'LED', color: 'fullcolor', form: 'fresnel',
     cct: [2800, 10000], cri: 95, tlci: 92, tm30: null, gm: 'Full ±G', engine: 'RGBW',
     powerW: 135, battery: null, ip: 'IP20',
@@ -773,7 +773,7 @@ window.LIGHTS = [
     url: 'https://www.arri.com/en/lighting/led-spotlights/l-series-plus',
   },
   {
-    id: 'ar-l7-c-plus', brand: 'ARRI', model: 'L7-C Plus', series: 'L-Series Plus',
+    id: 'ar-l7-c-plus', brand: 'ARRI', model: 'L7-C Plus', series: 'L-Series Plus', use: 'Full-color LED Fresnel; controllable hard key, backlight or colored accents.',
     source: 'LED', color: 'fullcolor', form: 'fresnel',
     cct: [2800, 10000], cri: 95, tlci: 89, tm30: null, gm: 'Full ±G', engine: 'RGBW',
     powerW: 220, battery: null, ip: 'IP20',
@@ -790,7 +790,7 @@ window.LIGHTS = [
 
   // ───────────────────────────── ARRI HMI ─────────────────────────────
   {
-    id: 'ar-m8', brand: 'ARRI', model: 'M8', series: 'M-Series', subtitle: '800W HMI',
+    id: 'ar-m8', brand: 'ARRI', model: 'M8', series: 'M-Series', subtitle: '800W HMI', use: '800W HMI PAR; through a frame, bounce or window punch; runs on a house circuit.',
     source: 'HMI', color: 'daylight', form: 'openface',
     cct: [6000, 6000], cri: null, tlci: null, tm30: null, gm: null,
     powerW: 800, battery: null, ip: 'IP23',
@@ -807,7 +807,7 @@ window.LIGHTS = [
     url: 'https://www.arri.com/en/lighting/daylight/m-series/m8',
   },
   {
-    id: 'ar-m18', brand: 'ARRI', model: 'M18', series: 'M-Series', subtitle: '1.8K / 1.2K HMI',
+    id: 'ar-m18', brand: 'ARRI', model: 'M18', series: 'M-Series', subtitle: '1.8K / 1.2K HMI', use: '1.8K HMI PAR; window punch, big bounce or key through an 8×8; runs on a household outlet.',
     source: 'HMI', color: 'daylight', form: 'openface',
     cct: [6000, 6000], cri: null, tlci: null, tm30: null, gm: null,
     powerW: 1800, battery: null, ip: 'IP23',
@@ -824,7 +824,7 @@ window.LIGHTS = [
     url: 'https://www.arri.com/en/lighting/daylight-tungsten/daylight/m-series/m18',
   },
   {
-    id: 'ar-m40', brand: 'ARRI', model: 'M40', series: 'M-Series', subtitle: '4K / 2.5K HMI',
+    id: 'ar-m40', brand: 'ARRI', model: 'M40', series: 'M-Series', subtitle: '4K / 2.5K HMI', use: '4K HMI PAR; sun through windows, large bounces and night backlight.',
     source: 'HMI', color: 'daylight', form: 'openface',
     cct: [6000, 6000], cri: null, tlci: null, tm30: null, gm: null,
     powerW: 4000, battery: null, ip: 'IP23',
@@ -840,7 +840,7 @@ window.LIGHTS = [
     url: 'https://www.arri.com/en/lighting/daylight-tungsten/daylight/m-series/m40',
   },
   {
-    id: 'ar-m90', brand: 'ARRI', model: 'M90', series: 'M-Series', subtitle: '9K / 6K HMI',
+    id: 'ar-m90', brand: 'ARRI', model: 'M90', series: 'M-Series', subtitle: '9K / 6K HMI', use: '9K HMI PAR; daylight exterior fill, big sun effects and moonlight.',
     source: 'HMI', color: 'daylight', form: 'openface',
     cct: [6000, 6000], cri: null, tlci: null, tm30: null, gm: null,
     powerW: 9000, battery: null, ip: 'IP23',
@@ -857,7 +857,7 @@ window.LIGHTS = [
     url: 'https://www.arri.com/en/lighting/daylight-tungsten/daylight/m-series/m90',
   },
   {
-    id: 'ar-arrimax-18-12', brand: 'ARRI', model: 'ARRIMAX 18/12', series: 'M-Series', subtitle: '18K / 12K HMI',
+    id: 'ar-arrimax-18-12', brand: 'ARRI', model: 'ARRIMAX 18/12', series: 'M-Series', subtitle: '18K / 12K HMI', use: '18K HMI PAR; exterior sun, large-area fill and moonlight from a condor.',
     source: 'HMI', color: 'daylight', form: 'openface',
     cct: [6000, 6000], cri: null, tlci: null, tm30: null, gm: null,
     powerW: 18000, battery: null, ip: 'IP23',
@@ -872,7 +872,7 @@ window.LIGHTS = [
     url: 'https://www.arri.com/en/lighting/daylight/m-series/arrimax-18-12',
   },
   {
-    id: 'ar-d5', brand: 'ARRI', model: 'True Blue D5', series: 'True Blue D', subtitle: '575W HMI Fresnel',
+    id: 'ar-d5', brand: 'ARRI', model: 'True Blue D5', series: 'True Blue D', subtitle: '575W HMI Fresnel', use: '575W HMI Fresnel; daylight key, backlight or window effect in small spaces.',
     source: 'HMI', color: 'daylight', form: 'fresnel',
     cct: [6000, 6000], cri: null, tlci: null, tm30: null, gm: null,
     powerW: 575, battery: null, ip: 'IP23',
@@ -888,7 +888,7 @@ window.LIGHTS = [
     url: 'https://www.arri.com/en/lighting/daylight-tungsten/daylight/true-blue-d/d5',
   },
   {
-    id: 'ar-d12', brand: 'ARRI', model: 'True Blue D12', series: 'True Blue D', subtitle: '1.2K HMI Fresnel',
+    id: 'ar-d12', brand: 'ARRI', model: 'True Blue D12', series: 'True Blue D', subtitle: '1.2K HMI Fresnel', use: '1.2K HMI Fresnel; daylight key, hard backlight or window punch.',
     source: 'HMI', color: 'daylight', form: 'fresnel',
     cct: [6000, 6000], cri: null, tlci: null, tm30: null, gm: null,
     powerW: 1200, battery: null, ip: 'IP23',
@@ -904,7 +904,7 @@ window.LIGHTS = [
     url: 'https://www.arri.com/en/lighting/daylight-tungsten/daylight/true-blue-d/d12',
   },
   {
-    id: 'ar-d25', brand: 'ARRI', model: 'True Blue D25', series: 'True Blue D', subtitle: '2.5K HMI Fresnel',
+    id: 'ar-d25', brand: 'ARRI', model: 'True Blue D25', series: 'True Blue D', subtitle: '2.5K HMI Fresnel', use: '2.5K HMI Fresnel; sun through windows, hard backlight, large key.',
     source: 'HMI', color: 'daylight', form: 'fresnel',
     cct: [6000, 6000], cri: null, tlci: null, tm30: null, gm: null,
     powerW: 2500, battery: null, ip: 'IP23',
@@ -920,7 +920,7 @@ window.LIGHTS = [
     url: 'https://www.arri.com/en/lighting/daylight-tungsten/daylight/true-blue-d/d25',
   },
   {
-    id: 'ar-d40', brand: 'ARRI', model: 'True Blue D40', series: 'True Blue D', subtitle: '4K HMI Fresnel',
+    id: 'ar-d40', brand: 'ARRI', model: 'True Blue D40', series: 'True Blue D', subtitle: '4K HMI Fresnel', use: '4K HMI Fresnel; strong sun through windows and night exterior backlight.',
     source: 'HMI', color: 'daylight', form: 'fresnel',
     cct: [6000, 6000], cri: null, tlci: null, tm30: null, gm: null,
     powerW: 4000, battery: null, ip: 'IP23',
@@ -938,7 +938,7 @@ window.LIGHTS = [
 
   // ───────────────────────────── ARRI TUNGSTEN ─────────────────────────────
   {
-    id: 'ar-t1', brand: 'ARRI', model: 'True Blue T1', series: 'True Blue T', subtitle: '1K Tungsten Fresnel',
+    id: 'ar-t1', brand: 'ARRI', model: 'True Blue T1', series: 'True Blue T', subtitle: '1K Tungsten Fresnel', use: '1K tungsten Fresnel (Baby); hard key, backlight or kicker.',
     source: 'Tungsten', color: 'tungsten', form: 'fresnel',
     cct: [3200, 3200], cri: 100, tlci: null, tm30: null, gm: null,
     powerW: 1000, battery: null, ip: 'IP23',
@@ -953,7 +953,7 @@ window.LIGHTS = [
     url: 'https://www.arri.com/en/lighting/daylight-tungsten/tungsten/true-blue-t',
   },
   {
-    id: 'ar-t2', brand: 'ARRI', model: 'True Blue T2', series: 'True Blue T', subtitle: '2K Tungsten Fresnel',
+    id: 'ar-t2', brand: 'ARRI', model: 'True Blue T2', series: 'True Blue T', subtitle: '2K Tungsten Fresnel', use: '2K tungsten Fresnel (Junior); key through diffusion, backlight, window light.',
     source: 'Tungsten', color: 'tungsten', form: 'fresnel',
     cct: [3200, 3200], cri: 100, tlci: null, tm30: null, gm: null,
     powerW: 2000, battery: null, ip: 'IP23',
@@ -968,7 +968,7 @@ window.LIGHTS = [
     url: 'https://www.arri.com/en/lighting/daylight-tungsten/tungsten/true-blue-t',
   },
   {
-    id: 'ar-t5', brand: 'ARRI', model: 'True Blue T5', series: 'True Blue T', subtitle: '5K Tungsten Fresnel',
+    id: 'ar-t5', brand: 'ARRI', model: 'True Blue T5', series: 'True Blue T', subtitle: '5K Tungsten Fresnel', use: '5K tungsten Fresnel (Senior); big key through a frame or strong window light.',
     source: 'Tungsten', color: 'tungsten', form: 'fresnel',
     cct: [3200, 3200], cri: 100, tlci: null, tm30: null, gm: null,
     powerW: 5000, battery: null, ip: 'IP23',
@@ -985,7 +985,7 @@ window.LIGHTS = [
 
   // ───────────────────────────── LITEPANELS ─────────────────────────────
   {
-    id: 'lp-gemini-1x1-soft', brand: 'Litepanels', model: 'Gemini 1x1 Soft', series: 'Gemini',
+    id: 'lp-gemini-1x1-soft', brand: 'Litepanels', model: 'Gemini 1x1 Soft', series: 'Gemini', use: 'Full-color soft panel; soft key, fill and color effects.',
     source: 'LED', color: 'fullcolor', form: 'panel',
     cct: [2700, 10000], cri: 97, tlci: 94, tm30: null, gm: 'Full ±G', engine: 'RGBWW',
     powerW: 200, battery: 'Optional V-mount / Gold Mount battery bracket', ip: 'IP20',
@@ -998,7 +998,7 @@ window.LIGHTS = [
     url: 'https://www.litepanels.com/en/product/gemini-1x1-soft-rgbww-led-panel-standard-yoke-us-power-cable/',
   },
   {
-    id: 'lp-gemini-1x1-hard', brand: 'Litepanels', model: 'Gemini 1x1 Hard', series: 'Gemini',
+    id: 'lp-gemini-1x1-hard', brand: 'Litepanels', model: 'Gemini 1x1 Hard', series: 'Gemini', use: 'Full-color panel without diffusion; punchier key or light through a frame.',
     source: 'LED', color: 'fullcolor', form: 'panel',
     cct: [2700, 10000], cri: 98, tlci: 98, tm30: null, gm: 'Full ±G', engine: 'RGBWW',
     powerW: 200, battery: 'Optional V-mount / Gold Mount battery bracket', ip: 'IP22',
@@ -1012,7 +1012,7 @@ window.LIGHTS = [
     url: 'https://www.litepanels.com/en/product/gemini-1x1-hard-rgbww-led-panel-standard-yoke-us-power-cable/',
   },
   {
-    id: 'lp-gemini-2x1-soft', brand: 'Litepanels', model: 'Gemini 2x1 Soft', series: 'Gemini',
+    id: 'lp-gemini-2x1-soft', brand: 'Litepanels', model: 'Gemini 2x1 Soft', series: 'Gemini', use: 'Full-color soft panel; broad soft key, fill and top light.',
     source: 'LED', color: 'fullcolor', form: 'panel',
     cct: [2700, 10000], cri: 99, tlci: 99, tm30: null, gm: 'Full ±G', engine: 'RGBWW',
     powerW: 325, battery: 'DC input (block battery)', ip: 'IP20',
@@ -1026,7 +1026,7 @@ window.LIGHTS = [
     url: 'https://www.litepanels.com/en/product/gemini-2x1-soft-rgbww-led-panel-standard-yoke-us-power-cable/',
   },
   {
-    id: 'lp-gemini-2x1-hard', brand: 'Litepanels', model: 'Gemini 2x1 Hard', series: 'Gemini',
+    id: 'lp-gemini-2x1-hard', brand: 'Litepanels', model: 'Gemini 2x1 Hard', series: 'Gemini', use: 'Full-color hard panel; punch through diffusion or longer throws.',
     source: 'LED', color: 'fullcolor', form: 'panel',
     cct: [2700, 10000], cri: 95, tlci: 97, tm30: null, gm: 'Full ±G', engine: 'RGBWW',
     powerW: 500, battery: 'DC 26–33V (block battery)', ip: 'IP20',
@@ -1041,7 +1041,7 @@ window.LIGHTS = [
     url: 'https://www.litepanels.com/en/products/gemini-2x1-hard/',
   },
   {
-    id: 'lp-astra-ip-half', brand: 'Litepanels', model: 'Astra IP Half', series: 'Astra IP',
+    id: 'lp-astra-ip-half', brand: 'Litepanels', model: 'Astra IP Half', series: 'Astra IP', use: 'Small weatherproof bi-color panel; fill or accents in tight or wet spots.',
     source: 'LED', color: 'bicolor', form: 'panel',
     cct: [2700, 6500], cri: 95, tlci: null, tm30: null, gm: null,
     powerW: 63, battery: 'V-mount / Gold Mount / BP-U battery brackets', ip: 'IP65',
@@ -1054,7 +1054,7 @@ window.LIGHTS = [
     url: 'https://www.litepanels.com/en/product/astra-ip-half-bi-color-led-panel-standard-yoke-us-power-cable/',
   },
   {
-    id: 'lp-astra-ip-1x1', brand: 'Litepanels', model: 'Astra IP 1x1', series: 'Astra IP',
+    id: 'lp-astra-ip-1x1', brand: 'Litepanels', model: 'Astra IP 1x1', series: 'Astra IP', use: 'Weatherproof bi-color panel; fill, soft key and run-and-gun exteriors.',
     source: 'LED', color: 'bicolor', form: 'panel',
     cct: [2700, 6500], cri: 95, tlci: null, tm30: null, gm: null,
     powerW: 125, battery: 'V-mount / Gold Mount / BP-U battery brackets', ip: 'IP65',
@@ -1068,7 +1068,7 @@ window.LIGHTS = [
     url: 'https://www.litepanels.com/en/product/astra-ip-1x1-bi-color-led-panel-standard-yoke-us-power-cable/',
   },
   {
-    id: 'lp-astra-ip-2x1', brand: 'Litepanels', model: 'Astra IP 2x1', series: 'Astra IP',
+    id: 'lp-astra-ip-2x1', brand: 'Litepanels', model: 'Astra IP 2x1', series: 'Astra IP', use: 'Weatherproof bi-color panel; broader soft key or fill outdoors.',
     source: 'LED', color: 'bicolor', form: 'panel',
     cct: [2700, 6500], cri: 95, tlci: null, tm30: null, gm: null,
     powerW: 250, battery: 'V-mount / Gold Mount / BP-U battery brackets', ip: 'IP65',
@@ -1081,7 +1081,7 @@ window.LIGHTS = [
     url: 'https://www.litepanels.com/en/product/astra-ip-2x1-bi-color-led-panel-standard-yoke-us-power-cable/',
   },
   {
-    id: 'lp-astra-6x', brand: 'Litepanels', model: 'Astra 6X Bi-Color', series: 'Astra',
+    id: 'lp-astra-6x', brand: 'Litepanels', model: 'Astra 6X Bi-Color', series: 'Astra', use: 'Bi-color LED panel; interview key, fill and news-style setups.',
     source: 'LED', color: 'bicolor', form: 'panel',
     cct: [3200, 5600], cri: 97, tlci: 98, tm30: null, gm: null,
     powerW: 105, battery: 'Optional V-mount / Gold Mount battery bracket', ip: 'IP20',
@@ -1094,7 +1094,7 @@ window.LIGHTS = [
     url: 'https://www.litepanels.com/en/product/astra-6x-bi-color-led-panel/',
   },
   {
-    id: 'lp-studio-x2', brand: 'Litepanels', model: 'Studio X2 Bi-Color', series: 'Studio X',
+    id: 'lp-studio-x2', brand: 'Litepanels', model: 'Studio X2 Bi-Color', series: 'Studio X', use: 'Small bi-color LED Fresnel; studio accents, kickers and backlight.',
     source: 'LED', color: 'bicolor', form: 'fresnel',
     cct: [2700, 6500], cri: 97, tlci: null, tm30: null, gm: null,
     powerW: 60, battery: null, ip: 'IP20',
@@ -1109,7 +1109,7 @@ window.LIGHTS = [
     url: 'https://www.litepanels.com/en/product/studio-x2-bi-color-60w/',
   },
   {
-    id: 'lp-studio-x3', brand: 'Litepanels', model: 'Studio X3 Bi-Color', series: 'Studio X',
+    id: 'lp-studio-x3', brand: 'Litepanels', model: 'Studio X3 Bi-Color', series: 'Studio X', use: 'Bi-color LED Fresnel; studio and broadcast key, backlight or accents.',
     source: 'LED', color: 'bicolor', form: 'fresnel',
     cct: [2700, 6500], cri: 97, tlci: null, tm30: null, gm: null,
     powerW: 100, battery: null, ip: 'IP20',
@@ -1124,7 +1124,7 @@ window.LIGHTS = [
     url: 'https://www.litepanels.com/en/product/studio-x3-bi-color-100w/',
   },
   {
-    id: 'lp-studio-x4', brand: 'Litepanels', model: 'Studio X4 Bi-Color', series: 'Studio X',
+    id: 'lp-studio-x4', brand: 'Litepanels', model: 'Studio X4 Bi-Color', series: 'Studio X', use: 'Bi-color LED Fresnel; studio key or backlight.',
     source: 'LED', color: 'bicolor', form: 'fresnel',
     cct: [2700, 6500], cri: 97, tlci: null, tm30: null, gm: null,
     powerW: 150, battery: null, ip: 'IP20',
@@ -1139,7 +1139,7 @@ window.LIGHTS = [
     url: 'https://www.litepanels.com/en/product/studio-x4-bi-color-150w/',
   },
   {
-    id: 'lp-studio-x5', brand: 'Litepanels', model: 'Studio X5 Bi-Color', series: 'Studio X',
+    id: 'lp-studio-x5', brand: 'Litepanels', model: 'Studio X5 Bi-Color', series: 'Studio X', use: 'Bi-color LED Fresnel; studio key, backlight, set light.',
     source: 'LED', color: 'bicolor', form: 'fresnel',
     cct: [2700, 6500], cri: 97, tlci: null, tm30: null, gm: null,
     powerW: 200, battery: null, ip: 'IP20',
@@ -1154,7 +1154,7 @@ window.LIGHTS = [
     url: 'https://www.litepanels.com/en/product/studio-x5-bi-color-200w/',
   },
   {
-    id: 'lp-studio-x6', brand: 'Litepanels', model: 'Studio X6 Bi-Color', series: 'Studio X',
+    id: 'lp-studio-x6', brand: 'Litepanels', model: 'Studio X6 Bi-Color', series: 'Studio X', use: 'Bi-color LED Fresnel; studio key or backlight with a longer throw.',
     source: 'LED', color: 'bicolor', form: 'fresnel',
     cct: [2700, 6500], cri: 97, tlci: null, tm30: null, gm: null,
     powerW: 300, battery: null, ip: 'IP20',
@@ -1169,7 +1169,7 @@ window.LIGHTS = [
     url: 'https://www.litepanels.com/en/product/studio-x6-bi-color-300w/',
   },
   {
-    id: 'lp-studio-x7', brand: 'Litepanels', model: 'Studio X7 Bi-Color', series: 'Studio X',
+    id: 'lp-studio-x7', brand: 'Litepanels', model: 'Studio X7 Bi-Color', series: 'Studio X', use: 'Bright bi-color LED Fresnel; studio key or backlight.',
     source: 'LED', color: 'bicolor', form: 'fresnel',
     cct: [2700, 6500], cri: 97, tlci: null, tm30: null, gm: null,
     powerW: 360, battery: null, ip: 'IP20',
@@ -1186,7 +1186,7 @@ window.LIGHTS = [
 
   // ───────────────────────────── ASTERA ─────────────────────────────
   {
-    id: 'as-helios-tube', brand: 'Astera', model: 'Helios Tube', series: 'Tubes',
+    id: 'as-helios-tube', brand: 'Astera', model: 'Helios Tube', series: 'Tubes', use: 'Short battery pixel tube; in-frame practicals, hidden accents and color effects.',
     source: 'LED', color: 'fullcolor', form: 'tube',
     cct: [1750, 20000], cri: 96, tlci: 96, tm30: null, gm: 'Full ±G', engine: 'Titan LED Engine',
     lengthMm: 550, powerW: 30, battery: 'Built-in (up to 20 h)', ip: 'IP65',
@@ -1201,7 +1201,7 @@ window.LIGHTS = [
     url: 'https://astera-led.com/products/helios-tube/',
   },
   {
-    id: 'as-titan-tube', brand: 'Astera', model: 'Titan Tube', series: 'Tubes',
+    id: 'as-titan-tube', brand: 'Astera', model: 'Titan Tube', series: 'Tubes', use: 'Battery pixel tube; in-frame practical, edge light and pixel color effects.',
     source: 'LED', color: 'fullcolor', form: 'tube',
     cct: [1750, 20000], cri: 96, tlci: 96, tm30: null, gm: 'Full ±G', engine: 'Titan LED Engine',
     lengthMm: 1035, powerW: 48, battery: 'Built-in (up to 20 h)', ip: 'IP65',
@@ -1215,7 +1215,7 @@ window.LIGHTS = [
     url: 'https://astera-led.com/products/titan/',
   },
   {
-    id: 'as-hyperion-tube', brand: 'Astera', model: 'Hyperion Tube', series: 'Tubes',
+    id: 'as-hyperion-tube', brand: 'Astera', model: 'Hyperion Tube', series: 'Tubes', use: 'Long, bright battery pixel tube; soft edge light, in-frame effects, ambience.',
     source: 'LED', color: 'fullcolor', form: 'tube',
     cct: [1750, 20000], cri: 96, tlci: 96, tm30: null, gm: 'Full ±G', engine: 'Titan LED Engine',
     lengthMm: 2031, powerW: 96, battery: 'Built-in (up to 20 h)', ip: 'IP65',
@@ -1228,7 +1228,7 @@ window.LIGHTS = [
     url: 'https://astera-led.com/products/hyperion-tube/',
   },
   {
-    id: 'as-nyx-bulb', brand: 'Astera', model: 'NYX Bulb', series: 'Bulbs',
+    id: 'as-nyx-bulb', brand: 'Astera', model: 'NYX Bulb', series: 'Bulbs', use: 'Color-controllable household bulb; drop into practical fixtures.',
     source: 'LED', color: 'fullcolor', form: 'pocket',
     cct: [1750, 20000], cri: 96, tlci: 96, tm30: null, gm: 'Full ±G', engine: 'Titan LED Engine',
     powerW: 14, battery: 'DC 5–18V input (USB power bank)', ip: 'IP44',
@@ -1242,7 +1242,7 @@ window.LIGHTS = [
     url: 'https://astera-led.com/products/nyx-bulb/',
   },
   {
-    id: 'as-solabulb', brand: 'Astera', model: 'SolaBulb', series: 'Bulbs',
+    id: 'as-solabulb', brand: 'Astera', model: 'SolaBulb', series: 'Bulbs', use: 'Zoomable color bulb; makes practical fixtures throw shaped light.',
     source: 'LED', color: 'fullcolor', form: 'pocket',
     cct: [1750, 20000], cri: 96, tlci: 96, tm30: null, gm: 'Full ±G', engine: 'Titan LED Engine',
     powerW: 16.5, battery: 'DC 9–18V input', ip: 'IP44',
@@ -1258,7 +1258,7 @@ window.LIGHTS = [
     url: 'https://astera-led.com/products/solabulb/',
   },
   {
-    id: 'as-pixelbrick', brand: 'Astera', model: 'PixelBrick', series: 'Compact',
+    id: 'as-pixelbrick', brand: 'Astera', model: 'PixelBrick', series: 'Compact', use: 'Small battery color spot; uplighting, accents and hidden punch.',
     source: 'LED', color: 'fullcolor', form: 'pocket',
     cct: [1750, 20000], cri: 96, tlci: 96, tm30: null, gm: 'Full ±G', engine: 'Titan LED Engine',
     powerW: 20, battery: 'Built-in (up to 20 h)', ip: 'IP65',
@@ -1271,7 +1271,7 @@ window.LIGHTS = [
     url: 'https://astera-led.com/products/pixelbrick/',
   },
   {
-    id: 'as-hydrapanel', brand: 'Astera', model: 'HydraPanel', series: 'Compact',
+    id: 'as-hydrapanel', brand: 'Astera', model: 'HydraPanel', series: 'Compact', use: 'Tiny battery color panel; car interiors, hidden fill and accents.',
     source: 'LED', color: 'fullcolor', form: 'pocket',
     cct: [1750, 20000], cri: 96, tlci: 96, tm30: null, gm: 'Full ±G', engine: 'Titan LED Engine',
     powerW: 20, battery: 'Built-in (up to 20 h)', ip: 'IP65',
@@ -1285,7 +1285,7 @@ window.LIGHTS = [
     url: 'https://astera-led.com/products/hydrapanel/',
   },
   {
-    id: 'as-plutofresnel', brand: 'Astera', model: 'PlutoFresnel', series: 'Fresnels',
+    id: 'as-plutofresnel', brand: 'Astera', model: 'PlutoFresnel', series: 'Fresnels', use: 'Battery color Fresnel; accents, kickers and small key.',
     source: 'LED', color: 'fullcolor', form: 'fresnel',
     cct: [1750, 20000], cri: 96, tlci: 96, tm30: null, gm: 'Full ±G', engine: 'Titan LED Engine',
     powerW: 80, battery: 'Built-in (up to 20 h; 3 h at full)', ip: 'IP55',
@@ -1301,7 +1301,7 @@ window.LIGHTS = [
     url: 'https://astera-led.com/products/plutofresnel/',
   },
   {
-    id: 'as-leofresnel', brand: 'Astera', model: 'LeoFresnel', series: 'Fresnels',
+    id: 'as-leofresnel', brand: 'Astera', model: 'LeoFresnel', series: 'Fresnels', use: 'Battery color Fresnel; hard key, backlight or colored accents.',
     source: 'LED', color: 'fullcolor', form: 'fresnel',
     cct: [1750, 20000], cri: 96, tlci: 96, tm30: null, gm: 'Full ±G', engine: 'Titan LED Engine',
     powerW: 250, battery: 'Built-in (up to 20 h; 2 h at full) · DC 12–48V', ip: 'IP55',
@@ -1317,7 +1317,7 @@ window.LIGHTS = [
     url: 'https://astera-led.com/products/leofresnel/',
   },
   {
-    id: 'as-quikbeam', brand: 'Astera', model: 'QuikBeam', series: 'Quik Spotlights',
+    id: 'as-quikbeam', brand: 'Astera', model: 'QuikBeam', series: 'Quik Spotlights', use: 'Small battery zoom spot; accents, uplighting and hidden kickers.',
     source: 'LED', color: 'fullcolor', form: 'point',
     cct: [1750, 20000], cri: 96, tlci: 96, tm30: null, gm: 'Full ±G', engine: 'Titan LED Engine',
     powerW: 40, battery: 'Built-in (battery version) · PoE++', ip: 'IP65',
@@ -1330,7 +1330,7 @@ window.LIGHTS = [
     url: 'https://astera-led.com/products/quikbeam/',
   },
   {
-    id: 'as-quikspot', brand: 'Astera', model: 'QuikSpot', series: 'Quik Spotlights',
+    id: 'as-quikspot', brand: 'Astera', model: 'QuikSpot', series: 'Quik Spotlights', use: 'Battery zoom spot; shaped accents and hidden kickers.',
     source: 'LED', color: 'fullcolor', form: 'point',
     cct: [1750, 20000], cri: 96, tlci: 96, tm30: null, gm: 'Full ±G', engine: 'Titan LED Engine',
     powerW: 50, battery: 'Built-in (4.5 h at full)', ip: 'IP65',
@@ -1343,7 +1343,7 @@ window.LIGHTS = [
     url: 'https://astera-led.com/products/quikspot/',
   },
   {
-    id: 'as-quikpunch', brand: 'Astera', model: 'QuikPunch', series: 'Quik Spotlights',
+    id: 'as-quikpunch', brand: 'Astera', model: 'QuikPunch', series: 'Quik Spotlights', use: 'Brighter battery zoom spot; punchy accents and kickers.',
     source: 'LED', color: 'fullcolor', form: 'point',
     cct: [1750, 20000], cri: 96, tlci: 96, tm30: null, gm: 'Full ±G', engine: 'Titan LED Engine',
     powerW: 100, battery: 'Built-in (4.5 h at full)', ip: 'IP65',
@@ -1356,7 +1356,7 @@ window.LIGHTS = [
     url: 'https://astera-led.com/products/quikpunch/',
   },
   {
-    id: 'as-ax9-powerpar', brand: 'Astera', model: 'AX9 PowerPAR', series: 'PAR',
+    id: 'as-ax9-powerpar', brand: 'Astera', model: 'AX9 PowerPAR', series: 'PAR', use: 'Battery color PAR; uplighting, backgrounds and punchy accents.',
     source: 'LED', color: 'fullcolor', form: 'openface',
     cct: [1750, 20000], cri: 96, tlci: 96, tm30: null, gm: 'Full ±G', engine: 'Titan LED Engine',
     powerW: 110, battery: 'Built-in (up to 20 h)', ip: 'IP65',
@@ -1371,7 +1371,7 @@ window.LIGHTS = [
 
   // ───────────── LiteGear (Kino Flo / Chauvet) — 2023–2026 data sheets ─────────────
   {
-    id: 'lg-lm-spectrum-1',
+    id: 'lg-lm-spectrum-1', use: 'Thin color mat; car interiors, overheads and tight hiding spots.',
     brand: 'LiteGear',
     model: 'LiteMat Spectrum 1',
     series: 'LiteMat Spectrum',
@@ -1438,7 +1438,7 @@ window.LIGHTS = [
     url: 'https://kinoflo.com/litemat-spectrum-1-kit-2023/'
   },
   {
-    id: 'lg-lm-spectrum-2',
+    id: 'lg-lm-spectrum-2', use: 'Thin color mat; soft fill, overheads and car rigs.',
     brand: 'LiteGear',
     model: 'LiteMat Spectrum 2',
     series: 'LiteMat Spectrum',
@@ -1505,7 +1505,7 @@ window.LIGHTS = [
     url: 'https://kinoflo.com/litemat-spectrum-2-kit-2023/'
   },
   {
-    id: 'lg-lm-spectrum-2l',
+    id: 'lg-lm-spectrum-2l', use: 'Long thin color mat; edge light, overheads and car rigs.',
     brand: 'LiteGear',
     model: 'LiteMat Spectrum 2L',
     series: 'LiteMat Spectrum',
@@ -1572,7 +1572,7 @@ window.LIGHTS = [
     url: 'https://kinoflo.com/litemat-spectrum-2l-kit-2023/'
   },
   {
-    id: 'lg-lm-spectrum-3',
+    id: 'lg-lm-spectrum-3', use: 'Thin color mat; soft key or overhead in tight spaces.',
     brand: 'LiteGear',
     model: 'LiteMat Spectrum 3',
     series: 'LiteMat Spectrum',
@@ -1639,7 +1639,7 @@ window.LIGHTS = [
     url: 'https://kinoflo.com/litemat-spectrum-3-kit-2023/'
   },
   {
-    id: 'lg-lm-spectrum-4',
+    id: 'lg-lm-spectrum-4', use: 'Thin color mat; soft key, overhead ambience or car rigs.',
     brand: 'LiteGear',
     model: 'LiteMat Spectrum 4',
     series: 'LiteMat Spectrum',
@@ -1706,7 +1706,7 @@ window.LIGHTS = [
     url: 'https://kinoflo.com/litemat-spectrum-4-kit-2023/'
   },
   {
-    id: 'lg-lm-spectrum-8',
+    id: 'lg-lm-spectrum-8', use: 'Large thin color mat; big soft key or overhead ambience.',
     brand: 'LiteGear',
     model: 'LiteMat Spectrum 8',
     series: 'LiteMat Spectrum',
@@ -1773,7 +1773,7 @@ window.LIGHTS = [
     url: 'https://kinoflo.com/litemat-spectrum-8-kit-2023/'
   },
   {
-    id: 'lg-lm-plus-1',
+    id: 'lg-lm-plus-1', use: 'Thin bi-color mat; car interiors, overheads and tight spaces.',
     brand: 'LiteGear',
     model: 'LiteMat Plus 1',
     series: 'LiteMat Plus',
@@ -1827,7 +1827,7 @@ window.LIGHTS = [
     url: 'https://kinoflo.com/litemat-plus-1/'
   },
   {
-    id: 'lg-lm-plus-2',
+    id: 'lg-lm-plus-2', use: 'Thin bi-color mat; soft fill, overheads and car rigs.',
     brand: 'LiteGear',
     model: 'LiteMat Plus 2',
     series: 'LiteMat Plus',
@@ -1881,7 +1881,7 @@ window.LIGHTS = [
     url: 'https://kinoflo.com/litemat-plus-2-2/'
   },
   {
-    id: 'lg-lm-plus-2l',
+    id: 'lg-lm-plus-2l', use: 'Long thin bi-color mat; edge light and overheads.',
     brand: 'LiteGear',
     model: 'LiteMat Plus 2L',
     series: 'LiteMat Plus',
@@ -1935,7 +1935,7 @@ window.LIGHTS = [
     url: 'https://kinoflo.com/litemat-plus-2l-2/'
   },
   {
-    id: 'lg-lm-plus-3',
+    id: 'lg-lm-plus-3', use: 'Thin bi-color mat; soft key or overhead in tight spaces.',
     brand: 'LiteGear',
     model: 'LiteMat Plus 3',
     series: 'LiteMat Plus',
@@ -1989,7 +1989,7 @@ window.LIGHTS = [
     url: 'https://kinoflo.com/litemat-plus-3-2/'
   },
   {
-    id: 'lg-lm-plus-4',
+    id: 'lg-lm-plus-4', use: 'Thin bi-color mat; soft key or overhead ambience.',
     brand: 'LiteGear',
     model: 'LiteMat Plus 4',
     series: 'LiteMat Plus',
@@ -2043,7 +2043,7 @@ window.LIGHTS = [
     url: 'https://kinoflo.com/litemat-plus-4-2/'
   },
   {
-    id: 'lg-lm-plus-8',
+    id: 'lg-lm-plus-8', use: 'Large thin bi-color mat; big soft key or overhead ambience.',
     brand: 'LiteGear',
     model: 'LiteMat Plus 8',
     series: 'LiteMat Plus',
@@ -2097,7 +2097,7 @@ window.LIGHTS = [
     url: 'https://kinoflo.com/litemat-plus-8/'
   },
   {
-    id: 'lg-lt-spectrum-4',
+    id: 'lg-lt-spectrum-4', use: 'Foldable weatherproof color mat; soft key or overhead on location.',
     brand: 'LiteGear',
     model: 'LiteTile Spectrum 4',
     series: 'LiteTile Spectrum',
@@ -2148,7 +2148,7 @@ window.LIGHTS = [
     url: 'https://kinoflo.com/litetile-spectrum-4/'
   },
   {
-    id: 'lg-lt-spectrum-8',
+    id: 'lg-lt-spectrum-8', use: 'Large foldable color mat; big soft key or overhead ambience.',
     brand: 'LiteGear',
     model: 'LiteTile Spectrum 8',
     series: 'LiteTile Spectrum',
@@ -2199,7 +2199,7 @@ window.LIGHTS = [
     url: 'https://kinoflo.com/litetile-spectrum-8/'
   },
   {
-    id: 'lg-lt-plus-4',
+    id: 'lg-lt-plus-4', use: 'Foldable bi-color mat; soft key or overhead on location.',
     brand: 'LiteGear',
     model: 'LiteTile Plus 4',
     series: 'LiteTile Plus',
@@ -2243,7 +2243,7 @@ window.LIGHTS = [
     url: 'https://kinoflo.com/litetile-plus-4-hybrid/'
   },
   {
-    id: 'lg-lt-plus-8',
+    id: 'lg-lt-plus-8', use: 'Large foldable bi-color mat; big soft key or overhead ambience.',
     brand: 'LiteGear',
     model: 'LiteTile Plus 8',
     series: 'LiteTile Plus',
@@ -2287,7 +2287,7 @@ window.LIGHTS = [
     url: 'https://kinoflo.com/litetile-8-2x8/'
   },
   {
-    id: 'lg-auroris-x',
+    id: 'lg-auroris-x', use: '10×10 ft overhead color soft source; big top light over a set.',
     brand: 'LiteGear',
     model: 'Auroris X',
     series: 'Auroris',
@@ -2353,7 +2353,7 @@ window.LIGHTS = [
     url: 'https://kinoflo.com/auroris-x-head/'
   },
   {
-    id: 'lg-auroris-v',
+    id: 'lg-auroris-v', use: '5×10 ft overhead color soft source; top light over a set or table.',
     brand: 'LiteGear',
     model: 'Auroris V',
     series: 'Auroris',
@@ -2413,7 +2413,7 @@ window.LIGHTS = [
     boxKg: 0,
     noise: null,
     control: ['On-board', 'NANLINK app', 'DMX/RDM', 'NFC batch DMX addressing'],
-    id: 'nt-fc-1200b',
+    id: 'nt-fc-1200b', use: 'Bright bi-color point source; large soft key, bounce or window punch.',
     model: 'FC-1200B',
     series: 'FC',
     color: 'bicolor',
@@ -2441,7 +2441,7 @@ window.LIGHTS = [
     boxKg: 0,
     noise: null,
     control: ['On-board', 'NANLINK app', 'DMX/RDM', 'NFC batch DMX addressing'],
-    id: 'nt-fc-1200c',
+    id: 'nt-fc-1200c', use: 'Bright full-color point source; large soft key or colored ambience.',
     model: 'FC-1200C',
     series: 'FC',
     color: 'fullcolor',
@@ -2470,7 +2470,7 @@ window.LIGHTS = [
     boxKg: 2.12,
     noise: 26,
     control: ['On-board', 'NANLINK app', 'DMX/RDM', 'NFC batch DMX addressing'],
-    id: 'nt-fc-720b',
+    id: 'nt-fc-720b', use: 'Bi-color point source; key through diffusion, bounce or window light.',
     model: 'FC-720B',
     series: 'FC',
     color: 'bicolor',
@@ -2498,7 +2498,7 @@ window.LIGHTS = [
     boxKg: 2.12,
     noise: 26,
     control: ['On-board', 'NANLINK app', 'DMX/RDM', 'NFC batch DMX addressing'],
-    id: 'nt-fc-720c',
+    id: 'nt-fc-720c', use: 'Full-color point source; soft key, colored ambience or effects.',
     model: 'FC-720C',
     series: 'FC',
     color: 'fullcolor',
@@ -2526,7 +2526,7 @@ window.LIGHTS = [
     boxKg: 1.55,
     noise: null,
     control: ['On-board', 'Remote controller', 'NANLINK app', 'DMX/RDM', 'FC PowerController'],
-    id: 'nt-fc-500c',
+    id: 'nt-fc-500c', use: 'Full-color point source; soft key or colored ambience in mid-size rooms.',
     model: 'FC-500C',
     series: 'FC',
     color: 'fullcolor',
@@ -2554,7 +2554,7 @@ window.LIGHTS = [
     boxKg: null,
     noise: 27,
     control: ['On-board', 'Remote controller', 'NANLINK app', 'DMX/RDM'],
-    id: 'nt-fc-500b',
+    id: 'nt-fc-500b', use: 'Bi-color point source; key into a softbox or bounce fill.',
     model: 'FC-500B',
     series: 'FC',
     color: 'bicolor',
@@ -2582,7 +2582,7 @@ window.LIGHTS = [
     boxKg: null,
     noise: 23,
     control: ['On-board', 'Remote controller', 'NANLINK app', 'DMX/RDM'],
-    id: 'nt-fc-300b',
+    id: 'nt-fc-300b', use: 'Compact bi-color point source; interview key or small bounce.',
     model: 'FC-300B',
     series: 'FC',
     color: 'bicolor',
@@ -2610,7 +2610,7 @@ window.LIGHTS = [
     boxKg: 0.52,
     noise: null,
     control: ['On-board', 'Remote controller', 'NANLINK app', 'DMX/RDM'],
-    id: 'nt-fc-120c',
+    id: 'nt-fc-120c', use: 'Small full-color point source; accents, kickers and small softboxes.',
     model: 'FC-120C',
     series: 'FC',
     color: 'fullcolor',
@@ -2638,7 +2638,7 @@ window.LIGHTS = [
     boxKg: 0.52,
     noise: null,
     control: ['On-board', 'Remote controller', 'NANLINK app', 'DMX/RDM'],
-    id: 'nt-fc-120b',
+    id: 'nt-fc-120b', use: 'Small bi-color point source; accents, kickers and small softboxes.',
     model: 'FC-120B',
     series: 'FC',
     color: 'bicolor',
@@ -2666,7 +2666,7 @@ window.LIGHTS = [
     boxKg: 0.45,
     noise: null,
     control: ['On-board', 'Remote controller', 'NANLINK app', 'DMX/RDM'],
-    id: 'nt-fc-60b',
+    id: 'nt-fc-60b', use: 'Tiny bi-color point source; eye light, accents and battery setups.',
     model: 'FC-60B',
     series: 'FC',
     color: 'bicolor',
@@ -2694,7 +2694,7 @@ window.LIGHTS = [
     boxKg: 4.2,
     noise: null,
     control: ['On-board', '2.4G / Bluetooth (NANLINK app)', 'DMX/RDM'],
-    id: 'nt-forza-720',
+    id: 'nt-forza-720', use: 'Daylight point source; key through diffusion or bounce fill.',
     model: 'Forza 720',
     series: 'Forza',
     color: 'daylight',
@@ -2722,7 +2722,7 @@ window.LIGHTS = [
     boxKg: 4.2,
     noise: null,
     control: ['On-board', '2.4G / Bluetooth (NANLINK app)', 'DMX/RDM'],
-    id: 'nt-forza-720b',
+    id: 'nt-forza-720b', use: 'Bi-color point source; key through diffusion or bounce fill.',
     model: 'Forza 720B',
     series: 'Forza',
     color: 'bicolor',
@@ -2750,7 +2750,7 @@ window.LIGHTS = [
     boxKg: 3.58,
     noise: null,
     control: ['On-board', 'Remote controller', 'NANLINK app', 'DMX/RDM'],
-    id: 'nt-forza-500-ii',
+    id: 'nt-forza-500-ii', use: 'Daylight point source; softbox key or bounce in mid-size rooms.',
     model: 'Forza 500 II',
     series: 'Forza II',
     color: 'daylight',
@@ -2778,7 +2778,7 @@ window.LIGHTS = [
     boxKg: 3.58,
     noise: null,
     control: ['On-board', 'Remote controller', 'NANLINK app', 'DMX/RDM'],
-    id: 'nt-forza-500b-ii',
+    id: 'nt-forza-500b-ii', use: 'Bi-color point source; softbox key or bounce in mid-size rooms.',
     model: 'Forza 500B II',
     series: 'Forza II',
     color: 'bicolor',
@@ -2806,7 +2806,7 @@ window.LIGHTS = [
     boxKg: 2.45,
     noise: null,
     control: ['On-board', 'Remote controller', 'NANLINK app', 'DMX/RDM'],
-    id: 'nt-forza-300-ii',
+    id: 'nt-forza-300-ii', use: 'Compact daylight point source; interview key or small bounce.',
     model: 'Forza 300 II',
     series: 'Forza II',
     color: 'daylight',
@@ -2834,7 +2834,7 @@ window.LIGHTS = [
     boxKg: 2.75,
     noise: null,
     control: ['On-board', 'Remote controller', 'NANLINK app', 'DMX/RDM'],
-    id: 'nt-forza-300b-ii',
+    id: 'nt-forza-300b-ii', use: 'Compact bi-color point source; interview key or small bounce.',
     model: 'Forza 300B II',
     series: 'Forza II',
     color: 'bicolor',
@@ -2862,7 +2862,7 @@ window.LIGHTS = [
     boxKg: 2.26,
     noise: null,
     control: ['On-board', 'Remote controller', 'NANLINK app', 'DMX'],
-    id: 'nt-forza-200',
+    id: 'nt-forza-200', use: 'Small daylight point source; small softbox key or accents.',
     model: 'Forza 200',
     series: 'Forza',
     color: 'daylight',
@@ -2890,7 +2890,7 @@ window.LIGHTS = [
     boxKg: 0.64,
     noise: null,
     control: ['On-board', 'Remote controller', 'NANLINK app', 'DMX/RDM'],
-    id: 'nt-forza-150',
+    id: 'nt-forza-150', use: 'Small daylight point source; accents, kickers and small softboxes.',
     model: 'Forza 150',
     series: 'Forza',
     color: 'daylight',
@@ -2918,7 +2918,7 @@ window.LIGHTS = [
     boxKg: 0.67,
     noise: null,
     control: ['On-board', 'Remote controller', 'NANLINK app', 'DMX/RDM'],
-    id: 'nt-forza-150b',
+    id: 'nt-forza-150b', use: 'Small bi-color point source; accents, kickers and small softboxes.',
     model: 'Forza 150B',
     series: 'Forza',
     color: 'bicolor',
@@ -2946,7 +2946,7 @@ window.LIGHTS = [
     boxKg: 0.47,
     noise: null,
     control: ['On-board', 'Remote controller', 'NANLINK app', 'DMX/RDM', 'CRMX (60CR)'],
-    id: 'nt-forza-60c',
+    id: 'nt-forza-60c', use: 'Tiny full-color point source; accents, eye light and battery setups.',
     model: 'Forza 60C / 60CR',
     series: 'Forza',
     color: 'fullcolor',
@@ -2975,7 +2975,7 @@ window.LIGHTS = [
     boxKg: 0.45,
     noise: null,
     control: ['On-board', 'Remote controller', 'NANLINK app', 'DMX/RDM'],
-    id: 'nt-forza-60-ii',
+    id: 'nt-forza-60-ii', use: 'Tiny daylight point source; accents and run-and-gun.',
     model: 'Forza 60 II',
     series: 'Forza',
     color: 'daylight',
@@ -3003,7 +3003,7 @@ window.LIGHTS = [
     boxKg: 0.45,
     noise: null,
     control: ['On-board', 'Remote controller', 'NANLINK app', 'DMX/RDM'],
-    id: 'nt-forza-60b-ii',
+    id: 'nt-forza-60b-ii', use: 'Tiny bi-color point source; accents and run-and-gun.',
     model: 'Forza 60B II',
     series: 'Forza',
     color: 'bicolor',
@@ -3031,7 +3031,7 @@ window.LIGHTS = [
     boxKg: 0,
     noise: null,
     control: ['On-board', 'NANLINK app'],
-    id: 'nt-vela-300b',
+    id: 'nt-vela-300b', use: 'Bi-color point source; softbox key or bounce fill.',
     model: 'vela 300b',
     series: 'vela',
     color: 'bicolor',
@@ -3059,7 +3059,7 @@ window.LIGHTS = [
     boxKg: 0,
     noise: null,
     control: ['On-board', 'NANLINK app'],
-    id: 'nt-vela-300c',
+    id: 'nt-vela-300c', use: 'Full-color point source; softbox key or colored ambience.',
     model: 'vela 300c',
     series: 'vela',
     color: 'fullcolor',
@@ -3087,7 +3087,7 @@ window.LIGHTS = [
     boxKg: 0,
     noise: null,
     control: ['On-board', 'NANLINK app'],
-    id: 'nt-vela-150b',
+    id: 'nt-vela-150b', use: 'Small bi-color point source with Fresnel option; accents or small key.',
     model: 'vela 150b',
     series: 'vela',
     color: 'bicolor',
@@ -3115,7 +3115,7 @@ window.LIGHTS = [
     boxKg: 0,
     noise: null,
     control: ['On-board', 'NANLINK app'],
-    id: 'nt-vela-150c',
+    id: 'nt-vela-150c', use: 'Small full-color point source with Fresnel option; colored accents or small key.',
     model: 'vela 150c',
     series: 'vela',
     color: 'fullcolor',
@@ -3143,7 +3143,7 @@ window.LIGHTS = [
     boxKg: 0,
     noise: null,
     control: ['On-board', 'Remote controller', 'NANLINK app'],
-    id: 'nt-fs-300c',
+    id: 'nt-fs-300c', use: 'Budget full-color point source; softbox key or bounce.',
     model: 'FS-300C',
     series: 'FS',
     color: 'fullcolor',
@@ -3171,7 +3171,7 @@ window.LIGHTS = [
     boxKg: 0,
     noise: null,
     control: ['On-board', 'Remote controller', 'NANLINK app'],
-    id: 'nt-fs-300b',
+    id: 'nt-fs-300b', use: 'Budget bi-color point source; softbox key or bounce.',
     model: 'FS-300B',
     series: 'FS',
     color: 'bicolor',
@@ -3199,7 +3199,7 @@ window.LIGHTS = [
     boxKg: 0,
     noise: null,
     control: ['On-board', 'Remote controller', 'NANLINK app'],
-    id: 'nt-fs-60b',
+    id: 'nt-fs-60b', use: 'Tiny budget bi-color point source; accents and small softboxes.',
     model: 'FS-60B',
     series: 'FS',
     color: 'bicolor',
@@ -3227,7 +3227,7 @@ window.LIGHTS = [
     boxKg: 2.67,
     noise: null,
     control: ['On-board', 'Remote controller', 'NANLINK app', 'DMX/RDM', 'CRMX'],
-    id: 'nt-alien-300c',
+    id: 'nt-alien-300c', use: 'Weatherproof full-color panel; soft key or fill on location.',
     model: 'Alien 300C',
     series: 'Alien',
     color: 'fullcolor',
@@ -3256,7 +3256,7 @@ window.LIGHTS = [
     boxKg: 1.95,
     noise: null,
     control: ['On-board', 'Remote controller', 'NANLINK app', 'DMX/RDM', 'CRMX'],
-    id: 'nt-alien-150c',
+    id: 'nt-alien-150c', use: 'Compact weatherproof color panel; fill, accents and small key.',
     model: 'Alien 150C',
     series: 'Alien',
     color: 'fullcolor',
@@ -3285,7 +3285,7 @@ window.LIGHTS = [
     boxKg: 3.28,
     noise: null,
     control: ['On-board', 'Remote controller', 'NANLINK app', 'DMX/RDM', 'CRMX'],
-    id: 'nt-pavoslim-360c',
+    id: 'nt-pavoslim-360c', use: 'Ultra-slim 4×2 color panel; soft key, top light, rigs in tight spots.',
     model: 'PavoSlim 360C',
     series: 'PavoSlim',
     color: 'fullcolor',
@@ -3314,7 +3314,7 @@ window.LIGHTS = [
     boxKg: 2.76,
     noise: null,
     control: ['On-board', 'Remote controller', 'NANLINK app', 'DMX/RDM', 'CRMX'],
-    id: 'nt-pavoslim-240c',
+    id: 'nt-pavoslim-240c', use: 'Ultra-slim folding 2×2 color panel; soft key or fill.',
     model: 'PavoSlim 240C',
     series: 'PavoSlim',
     color: 'fullcolor',
@@ -3343,7 +3343,7 @@ window.LIGHTS = [
     boxKg: 2.65,
     noise: null,
     control: ['On-board', 'Remote controller', 'NANLINK app', 'DMX/RDM'],
-    id: 'nt-pavoslim-240b',
+    id: 'nt-pavoslim-240b', use: 'Ultra-slim folding 2×2 bi-color panel; soft key or fill.',
     model: 'PavoSlim 240B',
     series: 'PavoSlim',
     color: 'bicolor',
@@ -3371,7 +3371,7 @@ window.LIGHTS = [
     boxKg: 2.76,
     noise: null,
     control: ['On-board', 'Remote controller', 'NANLINK app', 'DMX/RDM', 'CRMX'],
-    id: 'nt-pavoslim-240cl',
+    id: 'nt-pavoslim-240cl', use: 'Ultra-slim 4×1 color panel; edge light, top light, long soft source.',
     model: 'PavoSlim 240CL',
     series: 'PavoSlim',
     color: 'fullcolor',
@@ -3399,7 +3399,7 @@ window.LIGHTS = [
     boxKg: 1.84,
     noise: null,
     control: ['On-board', 'Remote controller', 'NANLINK app', 'DMX/RDM', 'CRMX'],
-    id: 'nt-pavoslim-120c',
+    id: 'nt-pavoslim-120c', use: 'Ultra-slim 2×1 color panel; fill, car rigs and tight spaces.',
     model: 'PavoSlim 120C',
     series: 'PavoSlim',
     color: 'fullcolor',
@@ -3428,7 +3428,7 @@ window.LIGHTS = [
     boxKg: 1.84,
     noise: null,
     control: ['On-board', 'Remote controller', 'NANLINK app', 'DMX/RDM'],
-    id: 'nt-pavoslim-120b',
+    id: 'nt-pavoslim-120b', use: 'Ultra-slim 2×1 bi-color panel; fill, car rigs and tight spaces.',
     model: 'PavoSlim 120B',
     series: 'PavoSlim',
     color: 'bicolor',
@@ -3456,7 +3456,7 @@ window.LIGHTS = [
     boxKg: 1.37,
     noise: null,
     control: ['On-board', 'Remote controller', 'NANLINK app', 'DMX/RDM', 'CRMX'],
-    id: 'nt-pavoslim-60c',
+    id: 'nt-pavoslim-60c', use: 'Ultra-slim 1×1 color panel; small fill, car interiors, hiding spots.',
     model: 'PavoSlim 60C',
     series: 'PavoSlim',
     color: 'fullcolor',
@@ -3485,7 +3485,7 @@ window.LIGHTS = [
     boxKg: 1.37,
     noise: null,
     control: ['On-board', 'Remote controller', 'NANLINK app', 'DMX/RDM'],
-    id: 'nt-pavoslim-60b',
+    id: 'nt-pavoslim-60b', use: 'Ultra-slim 1×1 bi-color panel; small fill, car interiors, hiding spots.',
     model: 'PavoSlim 60B',
     series: 'PavoSlim',
     color: 'bicolor',
@@ -3513,7 +3513,7 @@ window.LIGHTS = [
     boxKg: 1.37,
     noise: null,
     control: ['On-board', 'Remote controller', 'NANLINK app', 'DMX/RDM', 'CRMX'],
-    id: 'nt-pavoslim-60cl',
+    id: 'nt-pavoslim-60cl', use: 'Ultra-slim narrow color strip; edge light and hidden accents.',
     model: 'PavoSlim 60CL',
     series: 'PavoSlim',
     color: 'fullcolor',
@@ -3542,7 +3542,7 @@ window.LIGHTS = [
     boxKg: 0.72,
     noise: null,
     control: ['On-board', 'Remote controller', 'NANLINK app', 'DMX'],
-    id: 'nt-mixpanel-150',
+    id: 'nt-mixpanel-150', use: 'Color panel with barndoors; soft fill, accents and colored effects.',
     model: 'MixPanel 150',
     series: 'MixPanel',
     color: 'fullcolor',
@@ -3570,7 +3570,7 @@ window.LIGHTS = [
     boxKg: 0.53,
     noise: null,
     control: ['On-board', 'Remote controller', 'NANLINK app', 'DMX'],
-    id: 'nt-mixpanel-60',
+    id: 'nt-mixpanel-60', use: 'Small color panel with barndoors; fill and accents.',
     model: 'MixPanel 60',
     series: 'MixPanel',
     color: 'fullcolor',
@@ -3598,7 +3598,7 @@ window.LIGHTS = [
     boxKg: 0.55,
     noise: null,
     control: ['On-board', 'Remote controller', 'NANLINK app', 'DMX/RDM', 'CRMX (XR)', 'Pixel control'],
-    id: 'nt-pavotube-ii-60x',
+    id: 'nt-pavotube-ii-60x', use: '8 ft pixel tube; soft edge light, in-frame effects and ambience.',
     model: 'PavoTube II 60X / 60XR',
     series: 'PavoTube',
     color: 'fullcolor',
@@ -3628,7 +3628,7 @@ window.LIGHTS = [
     boxKg: 0.27,
     noise: null,
     control: ['On-board', 'Remote controller', 'NANLINK app', 'DMX/RDM', 'CRMX (XR)', 'Pixel control'],
-    id: 'nt-pavotube-ii-30x',
+    id: 'nt-pavotube-ii-30x', use: '4 ft pixel tube; in-frame practical, edge light, pixel effects.',
     model: 'PavoTube II 30X / 30XR',
     series: 'PavoTube',
     color: 'fullcolor',
@@ -3658,7 +3658,7 @@ window.LIGHTS = [
     boxKg: 0.2,
     noise: null,
     control: ['On-board', 'Remote controller', 'NANLINK app', 'DMX/RDM', 'CRMX (XR)', 'Pixel control'],
-    id: 'nt-pavotube-ii-15x',
+    id: 'nt-pavotube-ii-15x', use: '2 ft pixel tube; hidden accents and in-frame effects.',
     model: 'PavoTube II 15X / 15XR',
     series: 'PavoTube',
     color: 'fullcolor',
@@ -3688,7 +3688,7 @@ window.LIGHTS = [
     boxKg: 0.2,
     noise: null,
     control: ['On-board', 'Remote controller', 'NANLINK app', 'DMX/RDM'],
-    id: 'nt-pavotube-ii-30c',
+    id: 'nt-pavotube-ii-30c', use: '4 ft color tube; edge light, in-frame practicals and effects.',
     model: 'PavoTube II 30C',
     series: 'PavoTube',
     color: 'fullcolor',
@@ -3717,7 +3717,7 @@ window.LIGHTS = [
     boxKg: 0.2,
     noise: null,
     control: ['On-board', 'Remote controller', 'NANLINK app', 'DMX/RDM'],
-    id: 'nt-pavotube-ii-15c',
+    id: 'nt-pavotube-ii-15c', use: '2 ft color tube; hidden accents and in-frame practicals.',
     model: 'PavoTube II 15C',
     series: 'PavoTube',
     color: 'fullcolor',
@@ -3746,7 +3746,7 @@ window.LIGHTS = [
     boxKg: 0,
     noise: null,
     control: ['On-board', 'Bluetooth (NANLINK app)', 'DMX/RDM', 'Pixel control'],
-    id: 'nt-pavotube-t8-7x',
+    id: 'nt-pavotube-t8-7x', use: 'Fluorescent-style pixel tube; replaces practical tubes in fixtures.',
     model: 'PavoTube T8-7X',
     series: 'PavoTube',
     color: 'fullcolor',
@@ -3775,7 +3775,7 @@ window.LIGHTS = [
     boxKg: 0,
     noise: null,
     control: ['On-board', '2.4G / Bluetooth (NANLINK app)'],
-    id: 'nt-pavotube-ii-6c',
+    id: 'nt-pavotube-ii-6c', use: 'Mini magnetic color tube; car interiors and tiny hiding spots.',
     model: 'PavoTube II 6C',
     series: 'PavoTube',
     color: 'fullcolor',
@@ -3795,7 +3795,7 @@ window.LIGHTS = [
   },
   // ---------------- Mole-Richardson (mole.com spec sheets + MoleLED catalog; centre-beam fc converted to lux) ----------------
   {
-    id: 'mr-vari-big-eye', brand: 'Mole-Richardson', model: '24" Vari-Big Eye LED', series: 'Vari LED', subtitle: 'Bi-color LED Fresnel',
+    id: 'mr-vari-big-eye', brand: 'Mole-Richardson', model: '24" Vari-Big Eye LED', series: 'Vari LED', subtitle: 'Bi-color LED Fresnel', use: 'Large bi-color LED Fresnel; strong hard key, window light and backlight.',
     source: 'LED', color: 'bicolor', form: 'fresnel',
     cct: [2700, 6500], cri: 95, tlci: 97, tm30: null, gm: '±G',
     powerW: 3000, battery: null, ip: 'IP30',
@@ -3813,7 +3813,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/big-eye-led',
   },
   {
-    id: 'mr-vari-tener', brand: 'Mole-Richardson', model: '14" Vari-Tener LED', series: 'Vari LED', subtitle: 'Bi-color LED Fresnel',
+    id: 'mr-vari-tener', brand: 'Mole-Richardson', model: '14" Vari-Tener LED', series: 'Vari LED', subtitle: 'Bi-color LED Fresnel', use: 'Big bi-color LED Fresnel; large hard key or window light.',
     source: 'LED', color: 'bicolor', form: 'fresnel',
     cct: [2700, 6500], cri: 95, tlci: 97, tm30: null, gm: '±G',
     powerW: 1500, battery: null, ip: 'IP30',
@@ -3829,7 +3829,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/vari-tener-led',
   },
   {
-    id: 'mr-vari-senior', brand: 'Mole-Richardson', model: '10" Vari-Senior LED', series: 'Vari LED', subtitle: 'Bi-color LED Fresnel',
+    id: 'mr-vari-senior', brand: 'Mole-Richardson', model: '10" Vari-Senior LED', series: 'Vari LED', subtitle: 'Bi-color LED Fresnel', use: 'Bi-color LED Fresnel; key through diffusion, backlight, window light.',
     source: 'LED', color: 'bicolor', form: 'fresnel',
     cct: [2700, 6500], cri: 95, tlci: 97, tm30: null, gm: '±G',
     powerW: 800, battery: null, ip: 'IP30',
@@ -3845,7 +3845,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/vari-senior-led',
   },
   {
-    id: 'mr-vari-studio-junior', brand: 'Mole-Richardson', model: '10" Vari-Studio Junior LED', series: 'Vari LED', subtitle: 'Bi-color LED Fresnel',
+    id: 'mr-vari-studio-junior', brand: 'Mole-Richardson', model: '10" Vari-Studio Junior LED', series: 'Vari LED', subtitle: 'Bi-color LED Fresnel', use: 'Bi-color LED Fresnel; studio key, backlight or kicker.',
     source: 'LED', color: 'bicolor', form: 'fresnel',
     cct: [2700, 6500], cri: 95, tlci: 97, tm30: null, gm: '±G',
     powerW: 250, battery: null, ip: 'IP30',
@@ -3861,7 +3861,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/vari-studio-junior-led',
   },
   {
-    id: 'mr-vari-junior', brand: 'Mole-Richardson', model: '8" Vari-Junior LED', series: 'Vari LED', subtitle: 'Bi-color LED Fresnel',
+    id: 'mr-vari-junior', brand: 'Mole-Richardson', model: '8" Vari-Junior LED', series: 'Vari LED', subtitle: 'Bi-color LED Fresnel', use: 'Bi-color LED Fresnel; key, backlight or kicker.',
     source: 'LED', color: 'bicolor', form: 'fresnel',
     cct: [2700, 6500], cri: 95, tlci: 97, tm30: null, gm: '±G',
     powerW: 180, battery: null, ip: 'IP30',
@@ -3877,7 +3877,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/vari-junior-led',
   },
   {
-    id: 'mr-vari-baby', brand: 'Mole-Richardson', model: '6" Vari-Baby LED', series: 'Vari LED', subtitle: 'Bi-color LED Fresnel',
+    id: 'mr-vari-baby', brand: 'Mole-Richardson', model: '6" Vari-Baby LED', series: 'Vari LED', subtitle: 'Bi-color LED Fresnel', use: 'Small bi-color LED Fresnel; kickers, backlight and accents.',
     source: 'LED', color: 'bicolor', form: 'fresnel',
     cct: [2700, 6500], cri: 95, tlci: 97, tm30: null, gm: '±G',
     powerW: 140, battery: null, ip: 'IP30',
@@ -3893,7 +3893,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/vari-baby-led',
   },
   {
-    id: 'mr-vari-space-900', brand: 'Mole-Richardson', model: '900W Vari-Space LED', series: 'Vari LED', subtitle: 'Bi-color LED space light',
+    id: 'mr-vari-space-900', brand: 'Mole-Richardson', model: '900W Vari-Space LED', series: 'Vari LED', subtitle: 'Bi-color LED space light', use: 'Hanging bi-color space light; overhead soft ambience for stages.',
     source: 'LED', color: 'bicolor', form: 'panel',
     cct: [2700, 5600], cri: 95, tlci: null, tm30: null, gm: '±G',
     powerW: 900, battery: null, ip: 'IP30',
@@ -3908,7 +3908,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/900w-varispace-led',
   },
   {
-    id: 'mr-vari-space-400', brand: 'Mole-Richardson', model: '400W Vari-Space LED', series: 'Vari LED', subtitle: 'Bi-color LED space light',
+    id: 'mr-vari-space-400', brand: 'Mole-Richardson', model: '400W Vari-Space LED', series: 'Vari LED', subtitle: 'Bi-color LED space light', use: 'Hanging bi-color space light; overhead ambience on smaller sets.',
     source: 'LED', color: 'bicolor', form: 'panel',
     cct: [2700, 5600], cri: 95, tlci: null, tm30: null, gm: '±G',
     powerW: 400, battery: null, ip: 'IP30',
@@ -3923,7 +3923,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/400w-varispace-led',
   },
   {
-    id: 'mr-vari-soft-panel', brand: 'Mole-Richardson', model: 'Vari-Soft Panel LED', series: 'Vari LED', subtitle: 'Bi-color LED soft light',
+    id: 'mr-vari-soft-panel', brand: 'Mole-Richardson', model: 'Vari-Soft Panel LED', series: 'Vari LED', subtitle: 'Bi-color LED soft light', use: 'Bi-color bounce soft light; wrap-around soft fill or key.',
     source: 'LED', color: 'bicolor', form: 'panel',
     cct: [2700, 6500], cri: 95, tlci: 97, tm30: null, gm: '±G',
     powerW: 400, battery: null, ip: 'IP30',
@@ -3938,7 +3938,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/vari-soft-panel',
   },
   {
-    id: 'mr-vari-soft-400', brand: 'Mole-Richardson', model: '400W Vari-Soft LED', series: 'Vari LED', subtitle: 'Bi-color LED soft light',
+    id: 'mr-vari-soft-400', brand: 'Mole-Richardson', model: '400W Vari-Soft LED', series: 'Vari LED', subtitle: 'Bi-color LED soft light', use: 'Bi-color soft light; broad soft fill or key.',
     source: 'LED', color: 'bicolor', form: 'panel',
     cct: [2700, 5600], cri: 95, tlci: null, tm30: null, gm: '±G',
     powerW: 400, battery: null, ip: 'IP30',
@@ -3955,7 +3955,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/400w-vari-soft-led',
   },
   {
-    id: 'mr-vari-soft-200', brand: 'Mole-Richardson', model: '200W Vari-Soft LED', series: 'Vari LED', subtitle: 'Bi-color LED soft light',
+    id: 'mr-vari-soft-200', brand: 'Mole-Richardson', model: '200W Vari-Soft LED', series: 'Vari LED', subtitle: 'Bi-color LED soft light', use: 'Smaller bi-color soft light; soft fill in tight rooms.',
     source: 'LED', color: 'bicolor', form: 'panel',
     cct: [2700, 5600], cri: 95, tlci: null, tm30: null, gm: '±G',
     powerW: 200, battery: null, ip: 'IP30',
@@ -3972,7 +3972,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/200w-vari-soft-led',
   },
   {
-    id: 'mr-vari-mole-200', brand: 'Mole-Richardson', model: '200W Vari-Mole LED', series: 'Vari LED', subtitle: 'Bi-color LED',
+    id: 'mr-vari-mole-200', brand: 'Mole-Richardson', model: '200W Vari-Mole LED', series: 'Vari LED', subtitle: 'Bi-color LED', use: 'Bi-color LED Mighty-Mole style; punch through diffusion or bounce.',
     source: 'LED', color: 'bicolor', form: 'point',
     cct: [2700, 5600], cri: 95, tlci: null, tm30: null, gm: '±G',
     powerW: 200, battery: null, ip: 'IP20',
@@ -3986,7 +3986,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/200w-vari-mole',
   },
   {
-    id: 'mr-vari-mole-100', brand: 'Mole-Richardson', model: '100W Vari-Mole LED', series: 'Vari LED', subtitle: 'Bi-color LED',
+    id: 'mr-vari-mole-100', brand: 'Mole-Richardson', model: '100W Vari-Mole LED', series: 'Vari LED', subtitle: 'Bi-color LED', use: 'Small bi-color LED Mighty-Mole style; accents or bounce.',
     source: 'LED', color: 'bicolor', form: 'point',
     cct: [2700, 5600], cri: 95, tlci: null, tm30: null, gm: '±G',
     powerW: 100, battery: null, ip: 'IP20',
@@ -4000,7 +4000,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/100w-vari-mole',
   },
   {
-    id: 'mr-tener-led-d', brand: 'Mole-Richardson', model: '1600W Tener LED Daylite', series: 'MoleLED Fresnel', subtitle: '1600W LED Fresnel · Daylite only',
+    id: 'mr-tener-led-d', brand: 'Mole-Richardson', model: '1600W Tener LED Daylite', series: 'MoleLED Fresnel', subtitle: '1600W LED Fresnel · Daylite only', use: 'Daylight LED Fresnel in the 10K class; big hard key or window sun.',
     source: 'LED', color: 'daylight', form: 'fresnel',
     cct: [5600, 5600], cri: 90, tlci: null, tm30: null, gm: null,
     powerW: 1600, battery: null, ip: 'IP30',
@@ -4015,7 +4015,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/tener-led',
   },
   {
-    id: 'mr-tener-led-t', brand: 'Mole-Richardson', model: '1600W Tener LED Tungsten', series: 'MoleLED Fresnel', subtitle: '1600W LED Fresnel · Tungsten only',
+    id: 'mr-tener-led-t', brand: 'Mole-Richardson', model: '1600W Tener LED Tungsten', series: 'MoleLED Fresnel', subtitle: '1600W LED Fresnel · Tungsten only', use: 'Tungsten LED Fresnel in the 10K class; big hard key or window light.',
     source: 'LED', color: 'tungsten', form: 'fresnel',
     cct: [3200, 3200], cri: 95, tlci: null, tm30: null, gm: null,
     powerW: 1600, battery: null, ip: 'IP30',
@@ -4030,7 +4030,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/tener-led',
   },
   {
-    id: 'mr-senior-led-d', brand: 'Mole-Richardson', model: '900W Senior LED Daylite', series: 'MoleLED Fresnel', subtitle: '900W LED Fresnel · Daylite only',
+    id: 'mr-senior-led-d', brand: 'Mole-Richardson', model: '900W Senior LED Daylite', series: 'MoleLED Fresnel', subtitle: '900W LED Fresnel · Daylite only', use: 'Daylight LED Fresnel in the 5K class; key, backlight, window punch.',
     source: 'LED', color: 'daylight', form: 'fresnel',
     cct: [5600, 5600], cri: 90, tlci: null, tm30: null, gm: null,
     powerW: 900, battery: null, ip: 'IP30',
@@ -4044,7 +4044,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/senior-led',
   },
   {
-    id: 'mr-senior-led-t', brand: 'Mole-Richardson', model: '900W Senior LED Tungsten', series: 'MoleLED Fresnel', subtitle: '900W LED Fresnel · Tungsten only',
+    id: 'mr-senior-led-t', brand: 'Mole-Richardson', model: '900W Senior LED Tungsten', series: 'MoleLED Fresnel', subtitle: '900W LED Fresnel · Tungsten only', use: 'Tungsten LED Fresnel in the 5K class; key, backlight, window light.',
     source: 'LED', color: 'tungsten', form: 'fresnel',
     cct: [3200, 3200], cri: 95, tlci: null, tm30: null, gm: null,
     powerW: 900, battery: null, ip: 'IP30',
@@ -4058,7 +4058,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/senior-led',
   },
   {
-    id: 'mr-studio-junior-led-d', brand: 'Mole-Richardson', model: '400W Studio Junior LED Daylite', series: 'MoleLED Fresnel', subtitle: '400W LED Fresnel · Daylite only',
+    id: 'mr-studio-junior-led-d', brand: 'Mole-Richardson', model: '400W Studio Junior LED Daylite', series: 'MoleLED Fresnel', subtitle: '400W LED Fresnel · Daylite only', use: 'Daylight LED Fresnel in the 2K class; key or backlight.',
     source: 'LED', color: 'daylight', form: 'fresnel',
     cct: [5600, 5600], cri: 90, tlci: null, tm30: null, gm: null,
     powerW: 400, battery: null, ip: 'IP30',
@@ -4072,7 +4072,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/studio-junior-led',
   },
   {
-    id: 'mr-studio-junior-led-t', brand: 'Mole-Richardson', model: '400W Studio Junior LED Tungsten', series: 'MoleLED Fresnel', subtitle: '400W LED Fresnel · Tungsten only',
+    id: 'mr-studio-junior-led-t', brand: 'Mole-Richardson', model: '400W Studio Junior LED Tungsten', series: 'MoleLED Fresnel', subtitle: '400W LED Fresnel · Tungsten only', use: 'Tungsten LED Fresnel in the 2K class; key or backlight.',
     source: 'LED', color: 'tungsten', form: 'fresnel',
     cct: [3200, 3200], cri: 95, tlci: null, tm30: null, gm: null,
     powerW: 400, battery: null, ip: 'IP30',
@@ -4086,7 +4086,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/studio-junior-led',
   },
   {
-    id: 'mr-junior-led-d', brand: 'Mole-Richardson', model: '200W Junior LED Daylite', series: 'MoleLED Fresnel', subtitle: '200W LED Fresnel · Daylite only',
+    id: 'mr-junior-led-d', brand: 'Mole-Richardson', model: '200W Junior LED Daylite', series: 'MoleLED Fresnel', subtitle: '200W LED Fresnel · Daylite only', use: 'Daylight LED Fresnel; key, kicker or backlight.',
     source: 'LED', color: 'daylight', form: 'fresnel',
     cct: [5600, 5600], cri: 90, tlci: null, tm30: null, gm: null,
     powerW: 200, battery: null, ip: 'IP30',
@@ -4100,7 +4100,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/junior-led',
   },
   {
-    id: 'mr-junior-led-t', brand: 'Mole-Richardson', model: '200W Junior LED Tungsten', series: 'MoleLED Fresnel', subtitle: '200W LED Fresnel · Tungsten only',
+    id: 'mr-junior-led-t', brand: 'Mole-Richardson', model: '200W Junior LED Tungsten', series: 'MoleLED Fresnel', subtitle: '200W LED Fresnel · Tungsten only', use: 'Tungsten LED Fresnel; key, kicker or backlight.',
     source: 'LED', color: 'tungsten', form: 'fresnel',
     cct: [3200, 3200], cri: 95, tlci: null, tm30: null, gm: null,
     powerW: 200, battery: null, ip: 'IP30',
@@ -4114,7 +4114,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/junior-led',
   },
   {
-    id: 'mr-baby-led-d', brand: 'Mole-Richardson', model: '150W Baby LED Daylite', series: 'MoleLED Fresnel', subtitle: '150W LED Fresnel · Daylite only',
+    id: 'mr-baby-led-d', brand: 'Mole-Richardson', model: '150W Baby LED Daylite', series: 'MoleLED Fresnel', subtitle: '150W LED Fresnel · Daylite only', use: 'Daylight LED Fresnel in the Baby class; kickers and backlight.',
     source: 'LED', color: 'daylight', form: 'fresnel',
     cct: [5600, 5600], cri: 90, tlci: null, tm30: null, gm: null,
     powerW: 150, battery: null, ip: 'IP30',
@@ -4128,7 +4128,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/baby-led',
   },
   {
-    id: 'mr-baby-led-t', brand: 'Mole-Richardson', model: '150W Baby LED Tungsten', series: 'MoleLED Fresnel', subtitle: '150W LED Fresnel · Tungsten only',
+    id: 'mr-baby-led-t', brand: 'Mole-Richardson', model: '150W Baby LED Tungsten', series: 'MoleLED Fresnel', subtitle: '150W LED Fresnel · Tungsten only', use: 'Tungsten LED Fresnel in the Baby class; kickers and backlight.',
     source: 'LED', color: 'tungsten', form: 'fresnel',
     cct: [3200, 3200], cri: 95, tlci: null, tm30: null, gm: null,
     powerW: 150, battery: null, ip: 'IP30',
@@ -4142,7 +4142,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/baby-led',
   },
   {
-    id: 'mr-tweenie-led-d', brand: 'Mole-Richardson', model: '100W Tweenie LED Daylite', series: 'MoleLED Fresnel', subtitle: '100W LED Fresnel · Daylite only',
+    id: 'mr-tweenie-led-d', brand: 'Mole-Richardson', model: '100W Tweenie LED Daylite', series: 'MoleLED Fresnel', subtitle: '100W LED Fresnel · Daylite only', use: 'Small daylight LED Fresnel; accents and kickers.',
     source: 'LED', color: 'daylight', form: 'fresnel',
     cct: [5600, 5600], cri: 90, tlci: null, tm30: null, gm: null,
     powerW: 100, battery: null, ip: 'IP30',
@@ -4156,7 +4156,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/tweenie-led',
   },
   {
-    id: 'mr-tweenie-led-t', brand: 'Mole-Richardson', model: '100W Tweenie LED Tungsten', series: 'MoleLED Fresnel', subtitle: '100W LED Fresnel · Tungsten only',
+    id: 'mr-tweenie-led-t', brand: 'Mole-Richardson', model: '100W Tweenie LED Tungsten', series: 'MoleLED Fresnel', subtitle: '100W LED Fresnel · Tungsten only', use: 'Small tungsten LED Fresnel; accents and kickers.',
     source: 'LED', color: 'tungsten', form: 'fresnel',
     cct: [3200, 3200], cri: 95, tlci: null, tm30: null, gm: null,
     powerW: 100, battery: null, ip: 'IP30',
@@ -4170,7 +4170,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/tweenie-led',
   },
   {
-    id: 'mr-maxi-led-12', brand: 'Mole-Richardson', model: 'Maxi-12 LED', series: 'Maxi LED', subtitle: 'Daylight LED Maxi',
+    id: 'mr-maxi-led-12', brand: 'Mole-Richardson', model: 'Maxi-12 LED', series: 'Maxi LED', subtitle: 'Daylight LED Maxi', use: 'Weatherproof daylight LED Maxi; long-throw punch, stadium-style fill, big bounce.',
     source: 'LED', color: 'daylight', form: 'openface',
     cct: [5600, 5600], cri: 96, tlci: 98, tm30: null, gm: null,
     powerW: 1500, battery: null, ip: 'IP66',
@@ -4182,7 +4182,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/maxi-led-12',
   },
   {
-    id: 'mr-maxi-led-6', brand: 'Mole-Richardson', model: 'Maxi-6 LED', series: 'Maxi LED', subtitle: 'Daylight LED Maxi',
+    id: 'mr-maxi-led-6', brand: 'Mole-Richardson', model: 'Maxi-6 LED', series: 'Maxi LED', subtitle: 'Daylight LED Maxi', use: 'Weatherproof daylight LED Maxi; long-throw punch and bounce.',
     source: 'LED', color: 'daylight', form: 'openface',
     cct: [5600, 5600], cri: 96, tlci: 98, tm30: null, gm: null,
     powerW: 750, battery: null, ip: 'IP66',
@@ -4194,7 +4194,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/maxi-led-6',
   },
   {
-    id: 'mr-maxi-led-3', brand: 'Mole-Richardson', model: 'Maxi-3 LED', series: 'Maxi LED', subtitle: 'Daylight LED Maxi',
+    id: 'mr-maxi-led-3', brand: 'Mole-Richardson', model: 'Maxi-3 LED', series: 'Maxi LED', subtitle: 'Daylight LED Maxi', use: 'Weatherproof daylight LED Maxi; punchy narrow beam for bounce or backlight.',
     source: 'LED', color: 'daylight', form: 'openface',
     cct: [5600, 5600], cri: 96, tlci: 98, tm30: null, gm: null,
     powerW: 375, battery: null, ip: 'IP66',
@@ -4206,7 +4206,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/maxi-led-3',
   },
   {
-    id: 'mr-20k', brand: 'Mole-Richardson', model: '20K Solarspot', series: 'Solarspot', subtitle: '20K Tungsten Fresnel',
+    id: 'mr-20k', brand: 'Mole-Richardson', model: '20K Solarspot', series: 'Solarspot', subtitle: '20K Tungsten Fresnel', use: '20K tungsten Fresnel; big sun effect or night exterior backlight.',
     source: 'Tungsten', color: 'tungsten', form: 'fresnel',
     cct: [3200, 3200], cri: 100, tlci: null, tm30: null, gm: null,
     powerW: 20000, battery: null, ip: null,
@@ -4221,7 +4221,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/4251-20k-solarspot',
   },
   {
-    id: 'mr-big-eye-tener', brand: 'Mole-Richardson', model: '"Big Eye" Tener', series: 'Solarspot', subtitle: '12K Tungsten Fresnel',
+    id: 'mr-big-eye-tener', brand: 'Mole-Richardson', model: '"Big Eye" Tener', series: 'Solarspot', subtitle: '12K Tungsten Fresnel', use: '12K tungsten Fresnel with a large lens; big key, sun and backlight.',
     source: 'Tungsten', color: 'tungsten', form: 'fresnel',
     cct: [3200, 3200], cri: 100, tlci: null, tm30: null, gm: null,
     powerW: 12000, battery: null, ip: null,
@@ -4238,7 +4238,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/4361-big-eye-tener-solarspot',
   },
   {
-    id: 'mr-tener', brand: 'Mole-Richardson', model: '20" Tener', series: 'Solarspot', subtitle: '12K Tungsten Fresnel',
+    id: 'mr-tener', brand: 'Mole-Richardson', model: '20" Tener', series: 'Solarspot', subtitle: '12K Tungsten Fresnel', use: '10K/12K tungsten Fresnel; sun through windows, large key, backlight.',
     source: 'Tungsten', color: 'tungsten', form: 'fresnel',
     cct: [3200, 3200], cri: 100, tlci: null, tm30: null, gm: null,
     powerW: 12000, battery: null, ip: null,
@@ -4250,7 +4250,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/4371-tener-solarspot',
   },
   {
-    id: 'mr-baby-12k', brand: 'Mole-Richardson', model: 'Baby 12K', series: 'Solarspot', subtitle: '12K Tungsten Fresnel',
+    id: 'mr-baby-12k', brand: 'Mole-Richardson', model: 'Baby 12K', series: 'Solarspot', subtitle: '12K Tungsten Fresnel', use: 'Compact 12K tungsten Fresnel; sun effect and large backlight.',
     source: 'Tungsten', color: 'tungsten', form: 'fresnel',
     cct: [3200, 3200], cri: 100, tlci: null, tm30: null, gm: null,
     powerW: 12000, battery: null, ip: null,
@@ -4264,7 +4264,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/4171-baby-twelver-solarspot',
   },
   {
-    id: 'mr-baby-tener', brand: 'Mole-Richardson', model: 'Baby Tener', series: 'Solarspot', subtitle: '10K Tungsten Fresnel',
+    id: 'mr-baby-tener', brand: 'Mole-Richardson', model: 'Baby Tener', series: 'Solarspot', subtitle: '10K Tungsten Fresnel', use: 'Compact 10K tungsten Fresnel; sun through windows and big backlight.',
     source: 'Tungsten', color: 'tungsten', form: 'fresnel',
     cct: [3200, 3200], cri: 100, tlci: null, tm30: null, gm: null,
     powerW: 10000, battery: null, ip: null,
@@ -4280,7 +4280,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/4181-baby-tener-solarspot',
   },
   {
-    id: 'mr-senior', brand: 'Mole-Richardson', model: '14" Senior', series: 'Solarspot', subtitle: '5,000W Tungsten Fresnel',
+    id: 'mr-senior', brand: 'Mole-Richardson', model: '14" Senior', series: 'Solarspot', subtitle: '5,000W Tungsten Fresnel', use: '5K tungsten Fresnel (Senior); big key through a frame or window light.',
     source: 'Tungsten', color: 'tungsten', form: 'fresnel',
     cct: [3200, 3200], cri: 100, tlci: null, tm30: null, gm: null,
     powerW: 5000, battery: null, ip: null,
@@ -4296,7 +4296,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/4351-senior-solarspot',
   },
   {
-    id: 'mr-baby-senior', brand: 'Mole-Richardson', model: 'Baby Senior', series: 'Solarspot', subtitle: '5,000W Tungsten Fresnel',
+    id: 'mr-baby-senior', brand: 'Mole-Richardson', model: 'Baby Senior', series: 'Solarspot', subtitle: '5,000W Tungsten Fresnel', use: 'Compact 5K tungsten Fresnel; big key or window light.',
     source: 'Tungsten', color: 'tungsten', form: 'fresnel',
     cct: [3200, 3200], cri: 100, tlci: null, tm30: null, gm: null,
     powerW: 5000, battery: null, ip: null,
@@ -4310,7 +4310,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/4191-baby-senior-solarspot',
   },
   {
-    id: 'mr-junior', brand: 'Mole-Richardson', model: '10" Junior', series: 'Solarspot', subtitle: '2,000W Tungsten Fresnel',
+    id: 'mr-junior', brand: 'Mole-Richardson', model: '10" Junior', series: 'Solarspot', subtitle: '2,000W Tungsten Fresnel', use: '2K tungsten Fresnel (Junior); key through diffusion, backlight.',
     source: 'Tungsten', color: 'tungsten', form: 'fresnel',
     cct: [3200, 3200], cri: 100, tlci: null, tm30: null, gm: null,
     powerW: 2000, battery: null, ip: null,
@@ -4322,7 +4322,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/4341-junior-solarspot',
   },
   {
-    id: 'mr-junior-8', brand: 'Mole-Richardson', model: '8" Junior', series: 'Solarspot', subtitle: '2,000W Tungsten Fresnel',
+    id: 'mr-junior-8', brand: 'Mole-Richardson', model: '8" Junior', series: 'Solarspot', subtitle: '2,000W Tungsten Fresnel', use: 'Compact 2K tungsten Fresnel; key or backlight.',
     source: 'Tungsten', color: 'tungsten', form: 'fresnel',
     cct: [3200, 3200], cri: 100, tlci: null, tm30: null, gm: null,
     powerW: 2000, battery: null, ip: null,
@@ -4337,7 +4337,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/5291-junior-solarspot',
   },
   {
-    id: 'mr-baby-junior', brand: 'Mole-Richardson', model: 'Baby Junior', series: 'Solarspot', subtitle: '2,000W Tungsten Fresnel',
+    id: 'mr-baby-junior', brand: 'Mole-Richardson', model: 'Baby Junior', series: 'Solarspot', subtitle: '2,000W Tungsten Fresnel', use: 'Compact 2K tungsten Fresnel; key or backlight in tight spots.',
     source: 'Tungsten', color: 'tungsten', form: 'fresnel',
     cct: [3200, 3200], cri: 100, tlci: null, tm30: null, gm: null,
     powerW: 2000, battery: null, ip: null,
@@ -4353,7 +4353,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/4131-baby-junior-solarspot',
   },
   {
-    id: 'mr-baby', brand: 'Mole-Richardson', model: '6" Baby', series: 'Solarspot', subtitle: '1,000W Tungsten Fresnel',
+    id: 'mr-baby', brand: 'Mole-Richardson', model: '6" Baby', series: 'Solarspot', subtitle: '1,000W Tungsten Fresnel', use: '1K tungsten Fresnel (Baby); hard key, kicker or backlight.',
     source: 'Tungsten', color: 'tungsten', form: 'fresnel',
     cct: [3200, 3200], cri: 100, tlci: null, tm30: null, gm: null,
     powerW: 1000, battery: null, ip: null,
@@ -4369,7 +4369,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/3801-baby-solarspot',
   },
   {
-    id: 'mr-baby-baby', brand: 'Mole-Richardson', model: 'Baby-Baby', series: 'Solarspot', subtitle: '1,000W Tungsten Fresnel',
+    id: 'mr-baby-baby', brand: 'Mole-Richardson', model: 'Baby-Baby', series: 'Solarspot', subtitle: '1,000W Tungsten Fresnel', use: 'Compact 1K tungsten Fresnel; kickers and backlight in tight spots.',
     source: 'Tungsten', color: 'tungsten', form: 'fresnel',
     cct: [3200, 3200], cri: 100, tlci: null, tm30: null, gm: null,
     powerW: 1000, battery: null, ip: null,
@@ -4383,7 +4383,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/2831-baby-baby-solarspot',
   },
   {
-    id: 'mr-tweenie-ii', brand: 'Mole-Richardson', model: 'Tweenie II', series: 'Solarspot', subtitle: '650W Tungsten Fresnel',
+    id: 'mr-tweenie-ii', brand: 'Mole-Richardson', model: 'Tweenie II', series: 'Solarspot', subtitle: '650W Tungsten Fresnel', use: '650W tungsten Fresnel; kickers, hair light and accents.',
     source: 'Tungsten', color: 'tungsten', form: 'fresnel',
     cct: [3200, 3200], cri: 100, tlci: null, tm30: null, gm: null,
     powerW: 650, battery: null, ip: null,
@@ -4397,7 +4397,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/4821-tweenie-ll',
   },
   {
-    id: 'mr-betweenie', brand: 'Mole-Richardson', model: 'Betweenie', series: 'Solarspot', subtitle: '300W Tungsten Fresnel',
+    id: 'mr-betweenie', brand: 'Mole-Richardson', model: 'Betweenie', series: 'Solarspot', subtitle: '300W Tungsten Fresnel', use: '300W tungsten Fresnel; accents, eye lights and small kickers.',
     source: 'Tungsten', color: 'tungsten', form: 'fresnel',
     cct: [3200, 3200], cri: 100, tlci: null, tm30: null, gm: null,
     powerW: 300, battery: null, ip: null,
@@ -4411,7 +4411,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/3131-betweenie',
   },
   {
-    id: 'mr-inbetweenie', brand: 'Mole-Richardson', model: 'InBetweenie', series: 'Solarspot', subtitle: '200W Tungsten Fresnel',
+    id: 'mr-inbetweenie', brand: 'Mole-Richardson', model: 'InBetweenie', series: 'Solarspot', subtitle: '200W Tungsten Fresnel', use: 'Tiny 200W tungsten Fresnel; accents in tight spaces.',
     source: 'Tungsten', color: 'tungsten', form: 'fresnel',
     cct: [3200, 3200], cri: 100, tlci: null, tm30: null, gm: null,
     powerW: 200, battery: null, ip: null,
@@ -4427,7 +4427,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/3101-inbetweenie',
   },
   {
-    id: 'mr-midget', brand: 'Mole-Richardson', model: 'Midget', series: 'Solarspot', subtitle: '200W Tungsten Fresnel',
+    id: 'mr-midget', brand: 'Mole-Richardson', model: 'Midget', series: 'Solarspot', subtitle: '200W Tungsten Fresnel', use: '200W tungsten Fresnel; accents and small kickers.',
     source: 'Tungsten', color: 'tungsten', form: 'fresnel',
     cct: [3200, 3200], cri: 100, tlci: null, tm30: null, gm: null,
     powerW: 200, battery: null, ip: null,
@@ -4441,7 +4441,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/2351-midget-solarspot',
   },
   {
-    id: 'mr-mini-mole', brand: 'Mole-Richardson', model: 'Mini-Mole', series: 'Solarspot', subtitle: '200W Tungsten Fresnel',
+    id: 'mr-mini-mole', brand: 'Mole-Richardson', model: 'Mini-Mole', series: 'Solarspot', subtitle: '200W Tungsten Fresnel', use: '200W tungsten Fresnel; accents and small kickers.',
     source: 'Tungsten', color: 'tungsten', form: 'fresnel',
     cct: [3200, 3200], cri: 100, tlci: null, tm30: null, gm: null,
     powerW: 200, battery: null, ip: null,
@@ -4455,7 +4455,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/2801-mini-solarspot',
   },
   {
-    id: 'mr-tiny-mole', brand: 'Mole-Richardson', model: 'Tiny-Mole', series: 'Solarspot', subtitle: '200W Tungsten Fresnel',
+    id: 'mr-tiny-mole', brand: 'Mole-Richardson', model: 'Tiny-Mole', series: 'Solarspot', subtitle: '200W Tungsten Fresnel', use: '200W tungsten Fresnel; accents in tight spaces.',
     source: 'Tungsten', color: 'tungsten', form: 'fresnel',
     cct: [3200, 3200], cri: 100, tlci: null, tm30: null, gm: null,
     powerW: 200, battery: null, ip: null,
@@ -4469,7 +4469,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/2901-tiny-solarspot',
   },
   {
-    id: 'mr-dfresnel-24k', brand: 'Mole-Richardson', model: '24K Daylite Fresnel', series: 'Daylite Fresnel', subtitle: '24K HMI Fresnel',
+    id: 'mr-dfresnel-24k', brand: 'Mole-Richardson', model: '24K Daylite Fresnel', series: 'Daylite Fresnel', subtitle: '24K HMI Fresnel', use: '24K HMI Fresnel; the biggest sun and moonlight source for exteriors.',
     source: 'HMI', color: 'daylight', form: 'fresnel',
     cct: [5600, 5600], cri: null, tlci: null, tm30: null, gm: null,
     powerW: 24000, battery: null, ip: null,
@@ -4483,7 +4483,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/6861-24k-daylite-fresnel',
   },
   {
-    id: 'mr-dfresnel-18k', brand: 'Mole-Richardson', model: '12K / 18K Daylite Fresnel', series: 'Daylite Fresnel', subtitle: '18K / 12K HMI Fresnel',
+    id: 'mr-dfresnel-18k', brand: 'Mole-Richardson', model: '12K / 18K Daylite Fresnel', series: 'Daylite Fresnel', subtitle: '18K / 12K HMI Fresnel', use: '18K HMI Fresnel; exterior sun, big backlight and moonlight.',
     source: 'HMI', color: 'daylight', form: 'fresnel',
     cct: [5600, 5600], cri: null, tlci: null, tm30: null, gm: null,
     powerW: 18000, battery: null, ip: null,
@@ -4499,7 +4499,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/6801-12k18k-daylite-fresnel',
   },
   {
-    id: 'mr-dpar-18k', brand: 'Mole-Richardson', model: '12K / 18K Daylite Par', series: 'Daylite Par', subtitle: '18K / 12K HMI PAR',
+    id: 'mr-dpar-18k', brand: 'Mole-Richardson', model: '12K / 18K Daylite Par', series: 'Daylite Par', subtitle: '18K / 12K HMI PAR', use: '18K HMI PAR; exterior sun, big bounce and fill.',
     source: 'HMI', color: 'daylight', form: 'openface',
     cct: [5600, 5600], cri: null, tlci: null, tm30: null, gm: null,
     powerW: 18000, battery: null, ip: null,
@@ -4517,7 +4517,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/6791-12k-18k-daylite-par',
   },
   {
-    id: 'mr-dpar-6k', brand: 'Mole-Richardson', model: '6K Daylite Par', series: 'Daylite Par', subtitle: '6K HMI PAR',
+    id: 'mr-dpar-6k', brand: 'Mole-Richardson', model: '6K Daylite Par', series: 'Daylite Par', subtitle: '6K HMI PAR', use: '6K HMI PAR; sun through windows, big bounce, exterior fill.',
     source: 'HMI', color: 'daylight', form: 'openface',
     cct: [5600, 5600], cri: null, tlci: null, tm30: null, gm: null,
     powerW: 6000, battery: null, ip: null,
@@ -4534,7 +4534,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/6651-6000w-daylite-par',
   },
   {
-    id: 'mr-dpar-4k', brand: 'Mole-Richardson', model: '2.5K / 4K Daylite Par', series: 'Daylite Par', subtitle: '4K / 2.5K HMI PAR',
+    id: 'mr-dpar-4k', brand: 'Mole-Richardson', model: '2.5K / 4K Daylite Par', series: 'Daylite Par', subtitle: '4K / 2.5K HMI PAR', use: '4K HMI PAR; window sun, large bounce, night backlight.',
     source: 'HMI', color: 'daylight', form: 'openface',
     cct: [5600, 5600], cri: null, tlci: null, tm30: null, gm: null,
     powerW: 4000, battery: null, ip: null,
@@ -4553,7 +4553,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/6641-2500w-4000w-daylite-par',
   },
   {
-    id: 'mr-dpar-1800', brand: 'Mole-Richardson', model: '1.2K / 1.8K Daylite Par', series: 'Daylite Par', subtitle: '1.8K / 1.2K HMI PAR',
+    id: 'mr-dpar-1800', brand: 'Mole-Richardson', model: '1.2K / 1.8K Daylite Par', series: 'Daylite Par', subtitle: '1.8K / 1.2K HMI PAR', use: '1.8K HMI PAR; window punch or bounce; runs on a household outlet.',
     source: 'HMI', color: 'daylight', form: 'openface',
     cct: [5600, 5600], cri: null, tlci: null, tm30: null, gm: null,
     powerW: 1800, battery: null, ip: null,
@@ -4572,7 +4572,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/6831-1200w-1800w-daylite-par',
   },
   {
-    id: 'mr-dpar-1200', brand: 'Mole-Richardson', model: '1.2K Daylite Par', series: 'Daylite Par', subtitle: '1.2K HMI PAR',
+    id: 'mr-dpar-1200', brand: 'Mole-Richardson', model: '1.2K Daylite Par', series: 'Daylite Par', subtitle: '1.2K HMI PAR', use: '1.2K HMI PAR; window punch or bounce.',
     source: 'HMI', color: 'daylight', form: 'openface',
     cct: [5600, 5600], cri: null, tlci: null, tm30: null, gm: null,
     powerW: 1200, battery: null, ip: null,
@@ -4589,7 +4589,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/6631-1200w-daylite-par',
   },
   {
-    id: 'mr-dpar-800', brand: 'Mole-Richardson', model: '800W Daylite Par', series: 'Daylite Par', subtitle: '800W HMI PAR',
+    id: 'mr-dpar-800', brand: 'Mole-Richardson', model: '800W Daylite Par', series: 'Daylite Par', subtitle: '800W HMI PAR', use: '800W HMI PAR; bounce, through a frame or small window punch.',
     source: 'HMI', color: 'daylight', form: 'openface',
     cct: [5600, 5600], cri: null, tlci: null, tm30: null, gm: null,
     powerW: 800, battery: null, ip: null,
@@ -4606,7 +4606,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/6821-800w-daylite-par',
   },
   {
-    id: 'mr-dpar-575', brand: 'Mole-Richardson', model: '575W Daylite Par', series: 'Daylite Par', subtitle: '575W HMI PAR',
+    id: 'mr-dpar-575', brand: 'Mole-Richardson', model: '575W Daylite Par', series: 'Daylite Par', subtitle: '575W HMI PAR', use: '575W HMI PAR; small window punch or bounce.',
     source: 'HMI', color: 'daylight', form: 'openface',
     cct: [5600, 5600], cri: null, tlci: null, tm30: null, gm: null,
     powerW: 575, battery: null, ip: null,
@@ -4623,7 +4623,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/6621-575w-daylite-par',
   },
   {
-    id: 'mr-molebeam-20k', brand: 'Mole-Richardson', model: '20K Molebeam', series: 'Molebeam', subtitle: '20K tungsten beam projector',
+    id: 'mr-molebeam-20k', brand: 'Mole-Richardson', model: '20K Molebeam', series: 'Molebeam', subtitle: '20K tungsten beam projector', use: '20K beam projector; hard parallel shafts of sun or moonlight.',
     source: 'Tungsten', color: 'tungsten', form: 'openface',
     cct: [3200, 3200], cri: 100, tlci: null, tm30: null, gm: null,
     powerW: 20000, battery: null, ip: null,
@@ -4638,7 +4638,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/8351-20000w-molebeam',
   },
   {
-    id: 'mr-molebeam-12k', brand: 'Mole-Richardson', model: '12K Daylite Molebeam', series: 'Molebeam', subtitle: '12K HMI beam projector',
+    id: 'mr-molebeam-12k', brand: 'Mole-Richardson', model: '12K Daylite Molebeam', series: 'Molebeam', subtitle: '12K HMI beam projector', use: '12K HMI beam projector; hard parallel sun shafts at long throw.',
     source: 'HMI', color: 'daylight', form: 'openface',
     cct: [5600, 5600], cri: null, tlci: null, tm30: null, gm: null,
     powerW: 12000, battery: null, ip: null,
@@ -4653,7 +4653,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/8341-12000w-daylight-molebeam',
   },
   {
-    id: 'mr-molebeam-10k', brand: 'Mole-Richardson', model: '10K Molebeam', series: 'Molebeam', subtitle: '10K tungsten beam projector',
+    id: 'mr-molebeam-10k', brand: 'Mole-Richardson', model: '10K Molebeam', series: 'Molebeam', subtitle: '10K tungsten beam projector', use: '10K beam projector; hard parallel sun or moon shafts.',
     source: 'Tungsten', color: 'tungsten', form: 'openface',
     cct: [3200, 3200], cri: 100, tlci: null, tm30: null, gm: null,
     powerW: 10000, battery: null, ip: null,
@@ -4668,7 +4668,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/8371-10000w-molebeam',
   },
   {
-    id: 'mr-molebeam-4k', brand: 'Mole-Richardson', model: '4K Daylite Molebeam', series: 'Molebeam', subtitle: '4K HMI beam projector',
+    id: 'mr-molebeam-4k', brand: 'Mole-Richardson', model: '4K Daylite Molebeam', series: 'Molebeam', subtitle: '4K HMI beam projector', use: '4K HMI beam projector; hard sun shafts through windows.',
     source: 'HMI', color: 'daylight', form: 'openface',
     cct: [5600, 5600], cri: null, tlci: null, tm30: null, gm: null,
     powerW: 4000, battery: null, ip: null,
@@ -4684,7 +4684,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/8361-2500w-4000w-daylight-molebeam',
   },
   {
-    id: 'mr-molebeam-5k', brand: 'Mole-Richardson', model: '5K Molebeam', series: 'Molebeam', subtitle: '5K tungsten beam projector',
+    id: 'mr-molebeam-5k', brand: 'Mole-Richardson', model: '5K Molebeam', series: 'Molebeam', subtitle: '5K tungsten beam projector', use: '5K beam projector; hard parallel shafts of light.',
     source: 'Tungsten', color: 'tungsten', form: 'openface',
     cct: [3200, 3200], cri: 100, tlci: null, tm30: null, gm: null,
     powerW: 5000, battery: null, ip: null,
@@ -4699,7 +4699,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/8331-5000w-molebeam',
   },
   {
-    id: 'mr-molebeam-2k', brand: 'Mole-Richardson', model: '2K Molebeam', series: 'Molebeam', subtitle: '2K tungsten beam projector',
+    id: 'mr-molebeam-2k', brand: 'Mole-Richardson', model: '2K Molebeam', series: 'Molebeam', subtitle: '2K tungsten beam projector', use: '2K beam projector; tight hard shafts and long-throw spot effects.',
     source: 'Tungsten', color: 'tungsten', form: 'openface',
     cct: [3200, 3200], cri: 100, tlci: null, tm30: null, gm: null,
     powerW: 2000, battery: null, ip: null,
@@ -4714,7 +4714,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/8311-2000w-molebeam',
   },
   {
-    id: 'mr-molebeam-1200', brand: 'Mole-Richardson', model: '1.2K Daylite Molebeam', series: 'Molebeam', subtitle: '1.2K HMI beam projector',
+    id: 'mr-molebeam-1200', brand: 'Mole-Richardson', model: '1.2K Daylite Molebeam', series: 'Molebeam', subtitle: '1.2K HMI beam projector', use: '1.2K HMI beam projector; hard daylight shafts.',
     source: 'HMI', color: 'daylight', form: 'openface',
     cct: [5600, 5600], cri: null, tlci: null, tm30: null, gm: null,
     powerW: 1200, battery: null, ip: null,
@@ -4729,7 +4729,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/8211-1200w-daylight-molebeam',
   },
   {
-    id: 'mr-skypan-20k', brand: 'Mole-Richardson', model: '20K Skypan', series: 'Skypan', subtitle: '20K open-face bounce',
+    id: 'mr-skypan-20k', brand: 'Mole-Richardson', model: '20K Skypan', series: 'Skypan', subtitle: '20K open-face bounce', use: '20K skypan; broad soft ambience for cycs and big sets.',
     source: 'Tungsten', color: 'tungsten', form: 'openface',
     cct: [3200, 3200], cri: 100, tlci: null, tm30: null, gm: null,
     powerW: 20000, battery: null, ip: null,
@@ -4743,7 +4743,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/3471-20k-skypan',
   },
   {
-    id: 'mr-skypan-10k', brand: 'Mole-Richardson', model: '10K Skypan', series: 'Skypan', subtitle: '10K open-face bounce',
+    id: 'mr-skypan-10k', brand: 'Mole-Richardson', model: '10K Skypan', series: 'Skypan', subtitle: '10K open-face bounce', use: '10K skypan; broad ambience for cycs and translights.',
     source: 'Tungsten', color: 'tungsten', form: 'openface',
     cct: [3200, 3200], cri: 100, tlci: null, tm30: null, gm: null,
     powerW: 10000, battery: null, ip: null,
@@ -4756,7 +4756,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/2461-10k-skypan',
   },
   {
-    id: 'mr-skypan-5k', brand: 'Mole-Richardson', model: '5K Skypan', series: 'Skypan', subtitle: '5K open-face bounce',
+    id: 'mr-skypan-5k', brand: 'Mole-Richardson', model: '5K Skypan', series: 'Skypan', subtitle: '5K open-face bounce', use: '5K skypan; broad soft fill for backings and cycs.',
     source: 'Tungsten', color: 'tungsten', form: 'openface',
     cct: [3200, 3200], cri: 100, tlci: null, tm30: null, gm: null,
     powerW: 5000, battery: null, ip: null,
@@ -4770,7 +4770,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/245-5k-skypan',
   },
   {
-    id: 'mr-spacelite-12k', brand: 'Mole-Richardson', model: '12K Spacelite', series: 'Spacelite', subtitle: '12K tungsten space light',
+    id: 'mr-spacelite-12k', brand: 'Mole-Richardson', model: '12K Spacelite', series: 'Spacelite', subtitle: '12K tungsten space light', use: 'Hanging 12K space light; big overhead soft ambience.',
     source: 'Tungsten', color: 'tungsten', form: 'panel',
     cct: [3200, 3200], cri: 100, tlci: null, tm30: null, gm: null,
     powerW: 12000, battery: null, ip: null,
@@ -4782,7 +4782,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/7281-12000w-spacelite',
   },
   {
-    id: 'mr-spacelite-6k', brand: 'Mole-Richardson', model: '6K Spacelite', series: 'Spacelite', subtitle: '6K tungsten space light',
+    id: 'mr-spacelite-6k', brand: 'Mole-Richardson', model: '6K Spacelite', series: 'Spacelite', subtitle: '6K tungsten space light', use: 'Hanging 6K space light; overhead soft ambience for stages.',
     source: 'Tungsten', color: 'tungsten', form: 'panel',
     cct: [3200, 3200], cri: 100, tlci: null, tm30: null, gm: null,
     powerW: 6000, battery: null, ip: null,
@@ -4794,7 +4794,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/7261-6000w-spacelite',
   },
   {
-    id: 'mr-spacelite-2k', brand: 'Mole-Richardson', model: '2K Spacelite', series: 'Spacelite', subtitle: '2K tungsten space light',
+    id: 'mr-spacelite-2k', brand: 'Mole-Richardson', model: '2K Spacelite', series: 'Spacelite', subtitle: '2K tungsten space light', use: 'Hanging 2K space light; overhead ambience on smaller sets.',
     source: 'Tungsten', color: 'tungsten', form: 'panel',
     cct: [3200, 3200], cri: 100, tlci: null, tm30: null, gm: null,
     powerW: 2000, battery: null, ip: null,
@@ -4806,7 +4806,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/7271-2000w-spacelite',
   },
   {
-    id: 'mr-spacelite-1k', brand: 'Mole-Richardson', model: '1K Spacelite', series: 'Spacelite', subtitle: '1K tungsten space light',
+    id: 'mr-spacelite-1k', brand: 'Mole-Richardson', model: '1K Spacelite', series: 'Spacelite', subtitle: '1K tungsten space light', use: 'Hanging 1K space light; soft overhead in tight sets.',
     source: 'Tungsten', color: 'tungsten', form: 'panel',
     cct: [3200, 3200], cri: 100, tlci: null, tm30: null, gm: null,
     powerW: 1000, battery: null, ip: null,
@@ -4818,7 +4818,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/7261-1000w-spacelite',
   },
   {
-    id: 'mr-moleeno-36', brand: 'Mole-Richardson', model: '36-Light Moleeno', series: 'Molepar', subtitle: '36K PAR array',
+    id: 'mr-moleeno-36', brand: 'Mole-Richardson', model: '36-Light Moleeno', series: 'Molepar', subtitle: '36K PAR array', use: '36-light PAR array; massive exterior fill and sun effects.',
     source: 'Tungsten', color: 'tungsten', form: 'openface',
     cct: [3200, 3200], cri: 100, tlci: null, tm30: null, gm: null,
     powerW: 36000, battery: null, ip: null,
@@ -4830,7 +4830,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/5791-36000w-36-light-moleeno',
   },
   {
-    id: 'mr-moleeno-24', brand: 'Mole-Richardson', model: '24-Light Moleeno', series: 'Molepar', subtitle: '24K PAR array',
+    id: 'mr-moleeno-24', brand: 'Mole-Richardson', model: '24-Light Moleeno', series: 'Molepar', subtitle: '24K PAR array', use: '24-light PAR array; very large exterior fill and sun effects.',
     source: 'Tungsten', color: 'tungsten', form: 'openface',
     cct: [3200, 3200], cri: 100, tlci: null, tm30: null, gm: null,
     powerW: 24000, battery: null, ip: null,
@@ -4842,7 +4842,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/5781-24000w-24-light-moleeno',
   },
   {
-    id: 'mr-moleeno-12', brand: 'Mole-Richardson', model: '12-Light Moleeno', series: 'Molepar', subtitle: '12K PAR array',
+    id: 'mr-moleeno-12', brand: 'Mole-Richardson', model: '12-Light Moleeno', series: 'Molepar', subtitle: '12K PAR array', use: '12-light PAR array; large fill and bounce.',
     source: 'Tungsten', color: 'tungsten', form: 'openface',
     cct: [3200, 3200], cri: 100, tlci: null, tm30: null, gm: null,
     powerW: 12000, battery: null, ip: null,
@@ -4854,7 +4854,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/5751-12000w-12-light-moleeno',
   },
   {
-    id: 'mr-molepar-9', brand: 'Mole-Richardson', model: '9-Light Molepar', series: 'Molepar', subtitle: '9K PAR array (Maxi)',
+    id: 'mr-molepar-9', brand: 'Mole-Richardson', model: '9-Light Molepar', series: 'Molepar', subtitle: '9K PAR array (Maxi)', use: '9-light PAR array (Maxi Brute); big punch, bounce and fill at distance.',
     source: 'Tungsten', color: 'tungsten', form: 'openface',
     cct: [3200, 3200], cri: 100, tlci: null, tm30: null, gm: null,
     powerW: 9000, battery: null, ip: null,
@@ -4866,7 +4866,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/5771-9000w-nine-light-molepar',
   },
   {
-    id: 'mr-molepar-6', brand: 'Mole-Richardson', model: '6-Light Molepar', series: 'Molepar', subtitle: '6K PAR array',
+    id: 'mr-molepar-6', brand: 'Mole-Richardson', model: '6-Light Molepar', series: 'Molepar', subtitle: '6K PAR array', use: '6-light PAR array; punch, bounce and exterior fill.',
     source: 'Tungsten', color: 'tungsten', form: 'openface',
     cct: [3200, 3200], cri: 100, tlci: null, tm30: null, gm: null,
     powerW: 6000, battery: null, ip: null,
@@ -4884,7 +4884,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/5761-6000w-six-light-molepar',
   },
   {
-    id: 'mr-molefay-12', brand: 'Mole-Richardson', model: '12-Light Molefay', series: 'Molefay', subtitle: '7.8K FAY array',
+    id: 'mr-molefay-12', brand: 'Mole-Richardson', model: '12-Light Molefay', series: 'Molefay', subtitle: '7.8K FAY array', use: '12-light FAY; big punchy fill and bounce.',
     source: 'Tungsten', color: 'tungsten', form: 'openface',
     cct: [3200, 3200], cri: 100, tlci: null, tm30: null, gm: null,
     powerW: 7800, battery: null, ip: null,
@@ -4896,7 +4896,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/5571-7800w-twelve-light-molefay',
   },
   {
-    id: 'mr-molefay-9', brand: 'Mole-Richardson', model: '9-Light Molefay', series: 'Molefay', subtitle: '5.85K FAY array',
+    id: 'mr-molefay-9', brand: 'Mole-Richardson', model: '9-Light Molefay', series: 'Molefay', subtitle: '5.85K FAY array', use: '9-light FAY; punchy fill, bounce and audience light.',
     source: 'Tungsten', color: 'tungsten', form: 'openface',
     cct: [3200, 3200], cri: 100, tlci: null, tm30: null, gm: null,
     powerW: 5850, battery: null, ip: null,
@@ -4912,7 +4912,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/5541-5850w-nine-light-molefay',
   },
   {
-    id: 'mr-molefay-6', brand: 'Mole-Richardson', model: '6-Light Molefay', series: 'Molefay', subtitle: '3.9K FAY array',
+    id: 'mr-molefay-6', brand: 'Mole-Richardson', model: '6-Light Molefay', series: 'Molefay', subtitle: '3.9K FAY array', use: '6-light FAY; bounce and punchy fill.',
     source: 'Tungsten', color: 'tungsten', form: 'openface',
     cct: [3200, 3200], cri: 100, tlci: null, tm30: null, gm: null,
     powerW: 3900, battery: null, ip: null,
@@ -4924,7 +4924,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/5591-3900w-six-light-molefay',
   },
   {
-    id: 'mr-molefay-4', brand: 'Mole-Richardson', model: '4-Light Molefay', series: 'Molefay', subtitle: '2.6K FAY array',
+    id: 'mr-molefay-4', brand: 'Mole-Richardson', model: '4-Light Molefay', series: 'Molefay', subtitle: '2.6K FAY array', use: '4-light FAY; bounce and fill.',
     source: 'Tungsten', color: 'tungsten', form: 'openface',
     cct: [3200, 3200], cri: 100, tlci: null, tm30: null, gm: null,
     powerW: 2600, battery: null, ip: null,
@@ -4936,7 +4936,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/5581-2600w-four-light-molefay',
   },
   {
-    id: 'mr-molefay-2', brand: 'Mole-Richardson', model: '2-Light Molefay', series: 'Molefay', subtitle: '1.3K FAY array',
+    id: 'mr-molefay-2', brand: 'Mole-Richardson', model: '2-Light Molefay', series: 'Molefay', subtitle: '1.3K FAY array', use: '2-light FAY; bounce and small fill.',
     source: 'Tungsten', color: 'tungsten', form: 'openface',
     cct: [3200, 3200], cri: 100, tlci: null, tm30: null, gm: null,
     powerW: 1300, battery: null, ip: null,
@@ -4952,7 +4952,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/5721-1300w-two-light-molefay',
   },
   {
-    id: 'mr-molefay-1', brand: 'Mole-Richardson', model: '1-Light Molefay', series: 'Molefay', subtitle: '650W FAY',
+    id: 'mr-molefay-1', brand: 'Mole-Richardson', model: '1-Light Molefay', series: 'Molefay', subtitle: '650W FAY', use: 'Single FAY; punchy accent or small bounce.',
     source: 'Tungsten', color: 'tungsten', form: 'openface',
     cct: [3200, 3200], cri: 100, tlci: null, tm30: null, gm: null,
     powerW: 650, battery: null, ip: null,
@@ -4967,7 +4967,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/5771-650w-molefay',
   },
   {
-    id: 'mr-moleparcan', brand: 'Mole-Richardson', model: 'Moleparcan', series: 'Molepar', subtitle: '1K PAR64 can',
+    id: 'mr-moleparcan', brand: 'Mole-Richardson', model: 'Moleparcan', series: 'Molepar', subtitle: '1K PAR64 can', use: '1K PAR64 can; punchy beams, backlight and stage effects.',
     source: 'Tungsten', color: 'tungsten', form: 'openface',
     cct: [3200, 3200], cri: 100, tlci: null, tm30: null, gm: null,
     powerW: 1000, battery: null, ip: null,
@@ -4983,7 +4983,7 @@ window.LIGHTS = [
     url: 'https://www.mole.com/3741-1000w-moleparcan',
   },
   {
-    id: 'mr-molepar-1k', brand: 'Mole-Richardson', model: '1K Molepar', series: 'Molepar', subtitle: '1K PAR64',
+    id: 'mr-molepar-1k', brand: 'Mole-Richardson', model: '1K Molepar', series: 'Molepar', subtitle: '1K PAR64', use: '1K PAR64 with intensifier; punchy beam or bounce.',
     source: 'Tungsten', color: 'tungsten', form: 'openface',
     cct: [3200, 3200], cri: 100, tlci: null, tm30: null, gm: null,
     powerW: 1000, battery: null, ip: null,
@@ -5001,7 +5001,7 @@ window.LIGHTS = [
   },
   // ---------------- ETC (etcconnect.com datasheets + photometry files; peak candela at 5600K converted to fc @ 10 ft) ----------------
   {
-    id: 'etc-fos4-fresnel-5-lustr', brand: 'ETC', model: 'fos/4 Fresnel 5" Lustr X8', series: 'fos/4', subtitle: 'Lustr X8 LED Fresnel',
+    id: 'etc-fos4-fresnel-5-lustr', brand: 'ETC', model: 'fos/4 Fresnel 5" Lustr X8', series: 'fos/4', subtitle: 'Lustr X8 LED Fresnel', use: 'Small full-color LED Fresnel; studio and stage accents, kickers.',
     source: 'LED', color: 'fullcolor', form: 'fresnel',
     cct: [1900, 10450], cri: 98, tlci: 99, tm30: null, gm: null, engine: 'Lustr X8 8-color: deep red, red, amber, lime, green, cyan, blue, indigo',
     powerW: 173.9, battery: 'DC 24–36V via 3-pin XLR', ip: 'IP20',
@@ -5017,7 +5017,7 @@ window.LIGHTS = [
     url: 'https://www.etcconnect.com/Products/Entertainment-Fixtures/fos/4-Fresnel/Features.aspx',
   },
   {
-    id: 'etc-fos4-fresnel-5-daylight', brand: 'ETC', model: 'fos/4 Fresnel 5" Daylight HDR', series: 'fos/4', subtitle: 'Daylight HDR LED Fresnel',
+    id: 'etc-fos4-fresnel-5-daylight', brand: 'ETC', model: 'fos/4 Fresnel 5" Daylight HDR', series: 'fos/4', subtitle: 'Daylight HDR LED Fresnel', use: 'Small white-tunable LED Fresnel; studio accents and kickers.',
     source: 'LED', color: 'bicolor', form: 'fresnel',
     cct: [1900, 10450], cri: 95, tlci: 98, tm30: null, gm: null, engine: 'Daylight HDR 6-color tunable white: deep red, red, mint, cyan, blue, indigo',
     powerW: 183, battery: 'DC 24–36V via 3-pin XLR', ip: 'IP20',
@@ -5033,7 +5033,7 @@ window.LIGHTS = [
     url: 'https://www.etcconnect.com/Products/Entertainment-Fixtures/fos/4-Fresnel/Features.aspx',
   },
   {
-    id: 'etc-fos4-fresnel-7-lustr', brand: 'ETC', model: 'fos/4 Fresnel 7" Lustr X8', series: 'fos/4', subtitle: 'Lustr X8 LED Fresnel',
+    id: 'etc-fos4-fresnel-7-lustr', brand: 'ETC', model: 'fos/4 Fresnel 7" Lustr X8', series: 'fos/4', subtitle: 'Lustr X8 LED Fresnel', use: 'Full-color LED Fresnel; studio and stage key or backlight.',
     source: 'LED', color: 'fullcolor', form: 'fresnel',
     cct: [1900, 10450], cri: 98, tlci: 99, tm30: null, gm: null, engine: 'Lustr X8 8-color: deep red, red, amber, lime, green, cyan, blue, indigo',
     powerW: 177.7, battery: 'DC 24–36V via 3-pin XLR', ip: 'IP20',
@@ -5048,7 +5048,7 @@ window.LIGHTS = [
     url: 'https://www.etcconnect.com/Products/Entertainment-Fixtures/fos/4-Fresnel/Features.aspx',
   },
   {
-    id: 'etc-fos4-fresnel-7-daylight', brand: 'ETC', model: 'fos/4 Fresnel 7" Daylight HDR', series: 'fos/4', subtitle: 'Daylight HDR LED Fresnel',
+    id: 'etc-fos4-fresnel-7-daylight', brand: 'ETC', model: 'fos/4 Fresnel 7" Daylight HDR', series: 'fos/4', subtitle: 'Daylight HDR LED Fresnel', use: 'White-tunable LED Fresnel; studio key or backlight.',
     source: 'LED', color: 'bicolor', form: 'fresnel',
     cct: [1900, 10450], cri: 95, tlci: 98, tm30: null, gm: null, engine: 'Daylight HDR 6-color tunable white: deep red, red, mint, cyan, blue, indigo',
     powerW: 219.8, battery: 'DC 24–36V via 3-pin XLR', ip: 'IP20',
@@ -5064,7 +5064,7 @@ window.LIGHTS = [
     url: 'https://www.etcconnect.com/Products/Entertainment-Fixtures/fos/4-Fresnel/Features.aspx',
   },
   {
-    id: 'etc-fos4-fresnel-10-lustr', brand: 'ETC', model: 'fos/4 Fresnel 10" Lustr X8', series: 'fos/4', subtitle: 'Lustr X8 LED Fresnel',
+    id: 'etc-fos4-fresnel-10-lustr', brand: 'ETC', model: 'fos/4 Fresnel 10" Lustr X8', series: 'fos/4', subtitle: 'Lustr X8 LED Fresnel', use: 'Larger full-color LED Fresnel; studio key or backlight.',
     source: 'LED', color: 'fullcolor', form: 'fresnel',
     cct: [1900, 10450], cri: 98, tlci: 99, tm30: null, gm: null, engine: 'Lustr X8 8-color: deep red, red, amber, lime, green, cyan, blue, indigo',
     powerW: 280.9, battery: 'DC 24–36V via 3-pin XLR', ip: 'IP20',
@@ -5079,7 +5079,7 @@ window.LIGHTS = [
     url: 'https://www.etcconnect.com/Products/Entertainment-Fixtures/fos/4-Fresnel/Features.aspx',
   },
   {
-    id: 'etc-fos4-fresnel-10-daylight', brand: 'ETC', model: 'fos/4 Fresnel 10" Daylight HDR', series: 'fos/4', subtitle: 'Daylight HDR LED Fresnel',
+    id: 'etc-fos4-fresnel-10-daylight', brand: 'ETC', model: 'fos/4 Fresnel 10" Daylight HDR', series: 'fos/4', subtitle: 'Daylight HDR LED Fresnel', use: 'Larger white-tunable LED Fresnel; studio key or backlight.',
     source: 'LED', color: 'bicolor', form: 'fresnel',
     cct: [1900, 10450], cri: 95, tlci: 98, tm30: null, gm: null, engine: 'Daylight HDR 6-color tunable white: deep red, red, mint, cyan, blue, indigo',
     powerW: 303.9, battery: 'DC 24–36V via 3-pin XLR', ip: 'IP20',
@@ -5095,7 +5095,7 @@ window.LIGHTS = [
     url: 'https://www.etcconnect.com/Products/Entertainment-Fixtures/fos/4-Fresnel/Features.aspx',
   },
   {
-    id: 'etc-fos4-panel-8-lustr', brand: 'ETC', model: 'fos/4 Panel Small Lustr X8', series: 'fos/4', subtitle: 'Lustr X8 LED soft panel',
+    id: 'etc-fos4-panel-8-lustr', brand: 'ETC', model: 'fos/4 Panel Small Lustr X8', series: 'fos/4', subtitle: 'Lustr X8 LED soft panel', use: 'Full-color soft panel; soft key, fill and color effects.',
     source: 'LED', color: 'fullcolor', form: 'panel',
     cct: [1900, 10450], cri: 96, tlci: 99, tm30: null, gm: null, engine: 'Lustr X8 8-color: deep red, red, amber, lime, green, cyan, blue, indigo',
     powerW: 475, battery: 'DC 24–36V input', ip: 'IP20',
@@ -5111,7 +5111,7 @@ window.LIGHTS = [
     url: 'https://www.etcconnect.com/Products/Entertainment-Fixtures/fos/4-Panels/Features.aspx',
   },
   {
-    id: 'etc-fos4-panel-8-daylight', brand: 'ETC', model: 'fos/4 Panel Small Daylight HDR', series: 'fos/4', subtitle: 'Daylight HDR LED soft panel',
+    id: 'etc-fos4-panel-8-daylight', brand: 'ETC', model: 'fos/4 Panel Small Daylight HDR', series: 'fos/4', subtitle: 'Daylight HDR LED soft panel', use: 'White-tunable soft panel; soft key and fill.',
     source: 'LED', color: 'bicolor', form: 'panel',
     cct: [1900, 10450], cri: 93, tlci: 95, tm30: null, gm: null, engine: 'Daylight HDR 6-color tunable white: deep red, red, mint, cyan, blue, indigo',
     powerW: 475, battery: 'DC 24–36V input', ip: 'IP20',
@@ -5128,7 +5128,7 @@ window.LIGHTS = [
     url: 'https://www.etcconnect.com/Products/Entertainment-Fixtures/fos/4-Panels/Features.aspx',
   },
   {
-    id: 'etc-fos4-panel-16-lustr', brand: 'ETC', model: 'fos/4 Panel Medium Lustr X8', series: 'fos/4', subtitle: 'Lustr X8 LED soft panel',
+    id: 'etc-fos4-panel-16-lustr', brand: 'ETC', model: 'fos/4 Panel Medium Lustr X8', series: 'fos/4', subtitle: 'Lustr X8 LED soft panel', use: 'Bright full-color soft panel; large soft key or overhead.',
     source: 'LED', color: 'fullcolor', form: 'panel',
     cct: [1900, 10450], cri: 96, tlci: 99, tm30: null, gm: null, engine: 'Lustr X8 8-color: deep red, red, amber, lime, green, cyan, blue, indigo',
     powerW: 955, battery: 'DC 24–36V input', ip: 'IP20',
@@ -5144,7 +5144,7 @@ window.LIGHTS = [
     url: 'https://www.etcconnect.com/Products/Entertainment-Fixtures/fos/4-Panels/Features.aspx',
   },
   {
-    id: 'etc-fos4-panel-16-daylight', brand: 'ETC', model: 'fos/4 Panel Medium Daylight HDR', series: 'fos/4', subtitle: 'Daylight HDR LED soft panel',
+    id: 'etc-fos4-panel-16-daylight', brand: 'ETC', model: 'fos/4 Panel Medium Daylight HDR', series: 'fos/4', subtitle: 'Daylight HDR LED soft panel', use: 'Bright white-tunable soft panel; large soft key or overhead.',
     source: 'LED', color: 'bicolor', form: 'panel',
     cct: [1900, 10450], cri: 93, tlci: 95, tm30: null, gm: null, engine: 'Daylight HDR 6-color tunable white: deep red, red, mint, cyan, blue, indigo',
     powerW: 955, battery: 'DC 24–36V input', ip: 'IP20',
@@ -5161,7 +5161,7 @@ window.LIGHTS = [
     url: 'https://www.etcconnect.com/Products/Entertainment-Fixtures/fos/4-Panels/Features.aspx',
   },
   {
-    id: 'etc-fos4-panel-24-lustr', brand: 'ETC', model: 'fos/4 Panel Large Lustr X8', series: 'fos/4', subtitle: 'Lustr X8 LED soft panel',
+    id: 'etc-fos4-panel-24-lustr', brand: 'ETC', model: 'fos/4 Panel Large Lustr X8', series: 'fos/4', subtitle: 'Lustr X8 LED soft panel', use: 'Large full-color soft panel; big soft key or overhead ambience.',
     source: 'LED', color: 'fullcolor', form: 'panel',
     cct: [1900, 10450], cri: 96, tlci: 99, tm30: null, gm: null, engine: 'Lustr X8 8-color: deep red, red, amber, lime, green, cyan, blue, indigo',
     powerW: 1475, battery: 'DC 24–36V input', ip: 'IP20',
@@ -5177,7 +5177,7 @@ window.LIGHTS = [
     url: 'https://www.etcconnect.com/Products/Entertainment-Fixtures/fos/4-Panels/Features.aspx',
   },
   {
-    id: 'etc-fos4-panel-24-daylight', brand: 'ETC', model: 'fos/4 Panel Large Daylight HDR', series: 'fos/4', subtitle: 'Daylight HDR LED soft panel',
+    id: 'etc-fos4-panel-24-daylight', brand: 'ETC', model: 'fos/4 Panel Large Daylight HDR', series: 'fos/4', subtitle: 'Daylight HDR LED soft panel', use: 'Large white-tunable soft panel; big soft key or overhead ambience.',
     source: 'LED', color: 'bicolor', form: 'panel',
     cct: [1900, 10450], cri: 93, tlci: 95, tm30: null, gm: null, engine: 'Daylight HDR 6-color tunable white: deep red, red, mint, cyan, blue, indigo',
     powerW: 1475, battery: 'DC 24–36V input', ip: 'IP20',
@@ -5194,7 +5194,7 @@ window.LIGHTS = [
     url: 'https://www.etcconnect.com/Products/Entertainment-Fixtures/fos/4-Panels/Features.aspx',
   },
   {
-    id: 'etc-s4-led-s3-lustr', brand: 'ETC', model: 'Source Four LED Series 3 Lustr X8', series: 'Source Four LED', subtitle: 'Lustr X8 LED ellipsoidal',
+    id: 'etc-s4-led-s3-lustr', brand: 'ETC', model: 'Source Four LED Series 3 Lustr X8', series: 'Source Four LED', subtitle: 'Lustr X8 LED ellipsoidal', use: 'Full-color LED ellipsoidal; sharp cuts, gobo patterns and pools of light.',
     source: 'LED', color: 'fullcolor', form: 'profile',
     cct: [1900, 10450], cri: 98, tlci: 97, tm30: null, gm: null, engine: 'Lustr X8 8-color: deep red, red, amber, lime, green, cyan, blue, indigo',
     powerW: 307, battery: null, ip: 'IP20',
@@ -5222,7 +5222,7 @@ window.LIGHTS = [
     url: 'https://www.etcconnect.com/Products/Entertainment-Fixtures/Source-Four-LED-Series-3/Features.aspx',
   },
   {
-    id: 'etc-s4-led-s3-daylight', brand: 'ETC', model: 'Source Four LED Series 3 Daylight HDR', series: 'Source Four LED', subtitle: 'Daylight HDR LED ellipsoidal',
+    id: 'etc-s4-led-s3-daylight', brand: 'ETC', model: 'Source Four LED Series 3 Daylight HDR', series: 'Source Four LED', subtitle: 'Daylight HDR LED ellipsoidal', use: 'White-tunable LED ellipsoidal; sharp cuts, gobos and shaped light.',
     source: 'LED', color: 'bicolor', form: 'profile',
     cct: [1900, 10450], cri: 95, tlci: 98, tm30: null, gm: null, engine: 'Daylight HDR 6-color tunable white: deep red, red, mint, cyan, blue, indigo',
     powerW: 340, battery: null, ip: 'IP20',
@@ -5250,7 +5250,7 @@ window.LIGHTS = [
     url: 'https://www.etcconnect.com/Products/Entertainment-Fixtures/Source-Four-LED-Series-3/Features.aspx',
   },
   {
-    id: 'etc-s4-led-s2-lustr', brand: 'ETC', model: 'Source Four LED Series 2 Lustr', series: 'Source Four LED', subtitle: 'Lustr x7 LED ellipsoidal',
+    id: 'etc-s4-led-s2-lustr', brand: 'ETC', model: 'Source Four LED Series 2 Lustr', series: 'Source Four LED', subtitle: 'Lustr x7 LED ellipsoidal', use: 'Full-color LED ellipsoidal; shaped light and gobo patterns.',
     source: 'LED', color: 'fullcolor', form: 'profile',
     cct: [2200, 6500], cri: 90, tlci: null, tm30: null, gm: null, engine: 'Lustr x7 7-color: red, amber, lime, green, cyan, blue, indigo',
     powerW: 167, battery: null, ip: 'IP20',
@@ -5276,7 +5276,7 @@ window.LIGHTS = [
     url: 'https://www.etcconnect.com/Products/Entertainment-Fixtures/Source-Four-LED-Series-2/Features.aspx',
   },
   {
-    id: 'etc-s4-mini-led', brand: 'ETC', model: 'Source Four Mini LED', series: 'Source Four Mini', subtitle: 'LED mini ellipsoidal',
+    id: 'etc-s4-mini-led', brand: 'ETC', model: 'Source Four Mini LED', series: 'Source Four Mini', subtitle: 'LED mini ellipsoidal', use: 'Tiny LED ellipsoidal; precise accents, product and set pinspots.',
     source: 'LED', color: 'daylight', form: 'pocket',
     cct: [2700, 5000], cctOpts: [2700, 3000, 4000, 5000], cri: 80, tlci: null, tm30: null, gm: null,
     powerW: 14, battery: null, ip: 'IP20',
@@ -5293,7 +5293,7 @@ window.LIGHTS = [
     url: 'https://www.etcconnect.com/Products/Entertainment-Fixtures/Source-Four-Mini/Features/',
   },
   {
-    id: 'etc-s4-750', brand: 'ETC', model: 'Source Four 750W', series: 'Source Four', subtitle: 'Tungsten ellipsoidal (HPL lamp)',
+    id: 'etc-s4-750', brand: 'ETC', model: 'Source Four 750W', series: 'Source Four', subtitle: 'Tungsten ellipsoidal (HPL lamp)', use: 'Tungsten ellipsoidal (Leko); sharp cuts, gobos and shaped light.',
     source: 'Tungsten', color: 'tungsten', form: 'profile',
     cct: [3250, 3250], cri: 100, tlci: null, tm30: null, gm: null,
     powerW: 750, battery: null, ip: 'IP20',
@@ -5319,7 +5319,7 @@ window.LIGHTS = [
     url: 'https://www.etcconnect.com/Products/Entertainment-Fixtures/Source-Four/',
   },
   {
-    id: 'etc-s4-par-750', brand: 'ETC', model: 'Source Four PAR 750W', series: 'Source Four', subtitle: 'Tungsten PAR (HPL lamp)',
+    id: 'etc-s4-par-750', brand: 'ETC', model: 'Source Four PAR 750W', series: 'Source Four', subtitle: 'Tungsten PAR (HPL lamp)', use: 'Tungsten PAR with swappable lenses; stage washes and punchy accents.',
     source: 'Tungsten', color: 'tungsten', form: 'openface',
     cct: [3250, 3250], cri: 100, tlci: null, tm30: null, gm: null,
     powerW: 750, battery: null, ip: 'IP20',
@@ -5337,7 +5337,7 @@ window.LIGHTS = [
     url: 'https://www.etcconnect.com/Products/Entertainment-Fixtures/Source-Four/',
   },
   {
-    id: 'etc-cs-par', brand: 'ETC', model: 'ColorSource PAR', series: 'ColorSource', subtitle: 'RGB-L LED PAR',
+    id: 'etc-cs-par', brand: 'ETC', model: 'ColorSource PAR', series: 'ColorSource', subtitle: 'RGB-L LED PAR', use: 'Color LED PAR; set and background washes, uplighting.',
     source: 'LED', color: 'fullcolor', form: 'openface',
     cct: [3200, 5600], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGB-L: red, green, blue, lime',
     powerW: 90, battery: null, ip: 'IP20',
@@ -5358,7 +5358,7 @@ window.LIGHTS = [
     url: 'https://www.etcconnect.com/Products/Entertainment-Fixtures/ColorSource-PAR/Features.aspx',
   },
   {
-    id: 'etc-cs-par-jr', brand: 'ETC', model: 'ColorSource PAR jr', series: 'ColorSource', subtitle: 'RGB-L compact LED PAR',
+    id: 'etc-cs-par-jr', brand: 'ETC', model: 'ColorSource PAR jr', series: 'ColorSource', subtitle: 'RGB-L compact LED PAR', use: 'Compact color LED PAR; uplighting and small washes.',
     source: 'LED', color: 'fullcolor', form: 'openface',
     cct: [3200, 5600], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGB-L: red, green, blue, lime',
     powerW: 72, battery: null, ip: 'IP20',
@@ -5379,7 +5379,7 @@ window.LIGHTS = [
     url: 'https://www.etcconnect.com/Products/Entertainment-Fixtures/ColorSource-PAR-jr/Features.aspx',
   },
   {
-    id: 'etc-cs-par-v-zoom', brand: 'ETC', model: 'ColorSource PAR V Zoom', series: 'ColorSource V', subtitle: 'Five-color LED PAR with zoom',
+    id: 'etc-cs-par-v-zoom', brand: 'ETC', model: 'ColorSource PAR V Zoom', series: 'ColorSource V', subtitle: 'Five-color LED PAR with zoom', use: 'Five-color zoom PAR; background and set washes.',
     source: 'LED', color: 'fullcolor', form: 'openface',
     cct: [3200, 5600], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBIL 5-color: red, green, blue, indigo, lime',
     powerW: 162, battery: null, ip: 'IP20',
@@ -5396,7 +5396,7 @@ window.LIGHTS = [
     url: 'https://www.etcconnect.com/Products/Entertainment-Fixtures/ColorSource-PAR-V-Zoom/Features.aspx',
   },
   {
-    id: 'etc-cs-fresnel-v', brand: 'ETC', model: 'ColorSource Fresnel V', series: 'ColorSource V', subtitle: 'Five-color LED Fresnel',
+    id: 'etc-cs-fresnel-v', brand: 'ETC', model: 'ColorSource Fresnel V', series: 'ColorSource V', subtitle: 'Five-color LED Fresnel', use: 'Five-color LED Fresnel; stage and studio color wash or key.',
     source: 'LED', color: 'fullcolor', form: 'fresnel',
     cct: [3200, 5600], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBIL 5-color: red, green, blue, indigo, lime',
     powerW: 148.4, battery: null, ip: 'IP20',
@@ -5413,7 +5413,7 @@ window.LIGHTS = [
     url: 'https://www.etcconnect.com/Products/Entertainment-Fixtures/ColorSource-Fresnel-V/Features.aspx',
   },
   {
-    id: 'etc-cs-fresnel-v-max', brand: 'ETC', model: 'ColorSource Fresnel V MAX', series: 'ColorSource V', subtitle: 'Five-color LED Fresnel',
+    id: 'etc-cs-fresnel-v-max', brand: 'ETC', model: 'ColorSource Fresnel V MAX', series: 'ColorSource V', subtitle: 'Five-color LED Fresnel', use: 'Brighter five-color LED Fresnel; stage and studio wash.',
     source: 'LED', color: 'fullcolor', form: 'fresnel',
     cct: [3200, 5600], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBIL 5-color: red, green, blue, indigo, lime',
     powerW: 208, battery: null, ip: 'IP20',
@@ -5430,7 +5430,7 @@ window.LIGHTS = [
     url: 'https://www.etcconnect.com/Products/Entertainment-Fixtures/ColorSource-Fresnel-V/Features.aspx',
   },
   {
-    id: 'etc-cs-fresnel-vxt-max', brand: 'ETC', model: 'ColorSource Fresnel VXT MAX', series: 'ColorSource V', subtitle: 'Five-color IP65 LED Fresnel',
+    id: 'etc-cs-fresnel-vxt-max', brand: 'ETC', model: 'ColorSource Fresnel VXT MAX', series: 'ColorSource V', subtitle: 'Five-color IP65 LED Fresnel', use: 'Weatherproof five-color LED Fresnel; outdoor stage or exterior color wash.',
     source: 'LED', color: 'fullcolor', form: 'fresnel',
     cct: [3200, 5600], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBIL 5-color: red, green, blue, indigo, lime',
     powerW: 216, battery: null, ip: 'IP65',
@@ -5447,7 +5447,7 @@ window.LIGHTS = [
     url: 'https://www.etcconnect.com/Products/Entertainment-Fixtures/ColorSource-Fresnel-VXT-MAX/Features.aspx',
   },
   {
-    id: 'etc-cs-spot-v', brand: 'ETC', model: 'ColorSource Spot V', series: 'ColorSource V', subtitle: 'Five-color LED ellipsoidal',
+    id: 'etc-cs-spot-v', brand: 'ETC', model: 'ColorSource Spot V', series: 'ColorSource V', subtitle: 'Five-color LED ellipsoidal', use: 'Five-color LED ellipsoidal; shaped color light and gobos.',
     source: 'LED', color: 'fullcolor', form: 'profile',
     cct: [3200, 5600], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBIL 5-color: red, green, blue, indigo, lime',
     powerW: 199, battery: null, ip: 'IP20',
@@ -5476,7 +5476,7 @@ window.LIGHTS = [
     url: 'https://www.etcconnect.com/Products/Entertainment-Fixtures/ColorSource-Spot-V/Features.aspx',
   },
   {
-    id: 'etc-cs-spot-vxt', brand: 'ETC', model: 'ColorSource Spot VXT', series: 'ColorSource V', subtitle: 'Five-color IP65 LED ellipsoidal',
+    id: 'etc-cs-spot-vxt', brand: 'ETC', model: 'ColorSource Spot VXT', series: 'ColorSource V', subtitle: 'Five-color IP65 LED ellipsoidal', use: 'Weatherproof five-color LED ellipsoidal; outdoor shaped light and gobos.',
     source: 'LED', color: 'fullcolor', form: 'profile',
     cct: [3200, 5600], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBIL 5-color: red, green, blue, indigo, lime',
     powerW: 240.8, battery: null, ip: 'IP65',
@@ -5505,7 +5505,7 @@ window.LIGHTS = [
     url: 'https://www.etcconnect.com/Products/Entertainment-Fixtures/ColorSource-Spot-VXT/Features.aspx',
   },
   {
-    id: 'etc-cs-spot-jr', brand: 'ETC', model: 'ColorSource Spot jr', series: 'ColorSource', subtitle: 'RGB-L LED zoom ellipsoidal',
+    id: 'etc-cs-spot-jr', brand: 'ETC', model: 'ColorSource Spot jr', series: 'ColorSource', subtitle: 'RGB-L LED zoom ellipsoidal', use: 'Compact color zoom ellipsoidal; small shaped accents.',
     source: 'LED', color: 'fullcolor', form: 'profile',
     cct: [3200, 5600], cri: 79, tlci: 67, tm30: null, gm: null, engine: 'RGB-L: red, green, blue, lime',
     powerW: 166, battery: null, ip: 'IP20',
@@ -5522,7 +5522,7 @@ window.LIGHTS = [
     url: 'https://www.etcconnect.com/Products/Entertainment-Fixtures/ColorSource-Spot-jr/Features.aspx',
   },
   {
-    id: 'etc-cs-cyc', brand: 'ETC', model: 'ColorSource CYC', series: 'ColorSource', subtitle: 'Five-color LED cyc light',
+    id: 'etc-cs-cyc', brand: 'ETC', model: 'ColorSource CYC', series: 'ColorSource', subtitle: 'Five-color LED cyc light', use: 'Five-color cyc light; even washes on cycs and backdrops.',
     source: 'LED', color: 'fullcolor', form: 'linear',
     cct: [3200, 5600], cri: 72, tlci: 68, tm30: null, gm: null, engine: 'RGBIL 5-color: red, green, blue, indigo, lime',
     powerW: 133, battery: null, ip: 'IP20',
@@ -5537,7 +5537,7 @@ window.LIGHTS = [
     url: 'https://www.etcconnect.com/Products/Entertainment-Fixtures/ColorSource-CYC/Features.aspx',
   },
   {
-    id: 'etc-cs-linear-1', brand: 'ETC', model: 'ColorSource Linear 1', series: 'ColorSource', subtitle: 'RGB-L LED batten (1 cell)',
+    id: 'etc-cs-linear-1', brand: 'ETC', model: 'ColorSource Linear 1', series: 'ColorSource', subtitle: 'RGB-L LED batten (1 cell)', use: 'Color LED batten; uplighting walls and backdrops.',
     source: 'LED', color: 'fullcolor', form: 'linear',
     cct: [3200, 5600], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGB-L: red, green, blue, lime',
     powerW: 115, battery: null, ip: 'IP20',
@@ -5555,7 +5555,7 @@ window.LIGHTS = [
     url: 'https://www.etcconnect.com/Products/Entertainment-Fixtures/ColorSource-Linear/Features.aspx',
   },
   {
-    id: 'etc-desire-d22', brand: 'ETC', model: 'Desire D22 Lustr+', series: 'Desire', subtitle: 'x7 LED wash (22 LEDs)',
+    id: 'etc-desire-d22', brand: 'ETC', model: 'Desire D22 Lustr+', series: 'Desire', subtitle: 'x7 LED wash (22 LEDs)', use: 'Small color LED wash; set and background accents.',
     source: 'LED', color: 'fullcolor', form: 'openface',
     cct: [2700, 6500], cri: null, tlci: null, tm30: null, gm: null, engine: 'Lustr+ x7 7-color: red, amber, green, cyan, blue, indigo, white',
     powerW: 56.5, battery: null, ip: 'IP20',
@@ -5574,7 +5574,7 @@ window.LIGHTS = [
     url: 'https://www.etcconnect.com/Products/Entertainment-Fixtures/Desire-D22/Features.aspx',
   },
   {
-    id: 'etc-desire-d40', brand: 'ETC', model: 'Desire D40 Lustr+', series: 'Desire', subtitle: 'x7 LED wash (40 LEDs)',
+    id: 'etc-desire-d40', brand: 'ETC', model: 'Desire D40 Lustr+', series: 'Desire', subtitle: 'x7 LED wash (40 LEDs)', use: 'Color LED wash; set washes and backgrounds.',
     source: 'LED', color: 'fullcolor', form: 'openface',
     cct: [2700, 6500], cri: 93, tlci: null, tm30: null, gm: null, engine: 'Lustr+ x7 7-color: red, amber, green, cyan, blue, indigo, white',
     powerW: 103, battery: null, ip: 'IP20',
@@ -5592,7 +5592,7 @@ window.LIGHTS = [
     url: 'https://www.etcconnect.com/Products/Entertainment-Fixtures/Desire-D40/Features.aspx',
   },
   {
-    id: 'etc-desire-d60', brand: 'ETC', model: 'Desire D60 Lustr+', series: 'Desire', subtitle: 'x7 LED wash (60 LEDs)',
+    id: 'etc-desire-d60', brand: 'ETC', model: 'Desire D60 Lustr+', series: 'Desire', subtitle: 'x7 LED wash (60 LEDs)', use: 'Brighter color LED wash; stage and set washes.',
     source: 'LED', color: 'fullcolor', form: 'openface',
     cct: [2700, 6500], cri: 93, tlci: null, tm30: null, gm: null, engine: 'Lustr+ x7 7-color: red, amber, green, cyan, blue, indigo, white',
     powerW: 161, battery: null, ip: 'IP20',
@@ -5610,7 +5610,7 @@ window.LIGHTS = [
     url: 'https://www.etcconnect.com/Products/Entertainment-Fixtures/Desire-D60/Features.aspx',
   },
   {
-    id: 'etc-desire-fresnel-5', brand: 'ETC', model: 'Desire Fresnel 5" Lustr X8', series: 'Desire', subtitle: 'Lustr X8 LED Fresnel',
+    id: 'etc-desire-fresnel-5', brand: 'ETC', model: 'Desire Fresnel 5" Lustr X8', series: 'Desire', subtitle: 'Lustr X8 LED Fresnel', use: 'Full-color LED Fresnel; stage and studio accents.',
     source: 'LED', color: 'fullcolor', form: 'fresnel',
     cct: [1900, 10450], cri: 98, tlci: 98, tm30: null, gm: null, engine: 'Lustr X8 8-color: deep red, red, amber, lime, green, cyan, blue, indigo',
     powerW: 163.3, battery: null, ip: 'IP20',
@@ -5625,7 +5625,7 @@ window.LIGHTS = [
     url: 'https://www.etcconnect.com/Products/Entertainment-Fixtures/Desire-Fresnel/Features/',
   },
   {
-    id: 'etc-desire-fresnel-7', brand: 'ETC', model: 'Desire Fresnel 7" Lustr X8', series: 'Desire', subtitle: 'Lustr X8 LED Fresnel',
+    id: 'etc-desire-fresnel-7', brand: 'ETC', model: 'Desire Fresnel 7" Lustr X8', series: 'Desire', subtitle: 'Lustr X8 LED Fresnel', use: 'Full-color LED Fresnel; stage and studio key or wash.',
     source: 'LED', color: 'fullcolor', form: 'fresnel',
     cct: [1900, 10450], cri: 98, tlci: 98, tm30: null, gm: null, engine: 'Lustr X8 8-color: deep red, red, amber, lime, green, cyan, blue, indigo',
     powerW: 138, battery: null, ip: 'IP20',
@@ -5641,7 +5641,7 @@ window.LIGHTS = [
   },
   // ---------------- FIILEX (fiilex.com product pages + data sheets; photometrics are Fiilex's published lux at 5600K) ----------------
   {
-    id: 'fx-p180s', brand: 'Fiilex', model: 'P180S', series: 'P180', subtitle: 'On-camera / ENG bi-color LED',
+    id: 'fx-p180s', brand: 'Fiilex', model: 'P180S', series: 'P180', subtitle: 'On-camera / ENG bi-color LED', use: 'On-camera bi-color light; ENG fill and run-and-gun eye light.',
     source: 'LED', color: 'bicolor', form: 'pocket',
     cct: [2800, 6500], cri: 96, tlci: null, tm30: null, gm: null,
     powerW: 40, battery: 'DC 12–24V (D-Tap cable)', ip: 'IP24',
@@ -5653,7 +5653,7 @@ window.LIGHTS = [
     url: 'https://www.fiilex.com/products/P180S.php',
   },
   {
-    id: 'fx-p3-color', brand: 'Fiilex', model: 'P3 COLOR', series: 'P3', subtitle: '90W full-color LED',
+    id: 'fx-p3-color', brand: 'Fiilex', model: 'P3 COLOR', series: 'P3', subtitle: '90W full-color LED', use: 'Small battery full-color source; accents, kickers and small key.',
     source: 'LED', color: 'fullcolor', form: 'point',
     cct: [2000, 10000], cri: 95, tlci: 90, tm30: null, gm: '±G/M', engine: 'DiCon Dense Matrix RGBW',
     powerW: 90, battery: 'DC 14–30V (barrel)', ip: 'IPX5',
@@ -5669,7 +5669,7 @@ window.LIGHTS = [
     url: 'https://www.fiilex.com/products/P3_Color.php',
   },
   {
-    id: 'fx-q3-color', brand: 'Fiilex', model: 'Q3 COLOR', series: 'Q', subtitle: '5" full-color LED Fresnel',
+    id: 'fx-q3-color', brand: 'Fiilex', model: 'Q3 COLOR', series: 'Q', subtitle: '5" full-color LED Fresnel', use: 'Small full-color LED Fresnel; accents, kickers and backlight.',
     source: 'LED', color: 'fullcolor', form: 'fresnel',
     cct: [2000, 10000], cri: 95, tlci: 90, tm30: null, gm: '±G/M', engine: 'DiCon Dense Matrix RGBW',
     powerW: 90, battery: 'DC 14–30V (barrel)', ip: 'IPX5',
@@ -5684,7 +5684,7 @@ window.LIGHTS = [
     url: 'https://www.fiilex.com/products/Q3_Color.php',
   },
   {
-    id: 'fx-motoq3', brand: 'Fiilex', model: 'MOTOQ3', series: 'MOTO', subtitle: 'Motorized 5" full-color LED Fresnel',
+    id: 'fx-motoq3', brand: 'Fiilex', model: 'MOTOQ3', series: 'MOTO', subtitle: 'Motorized 5" full-color LED Fresnel', use: 'Remote pan/tilt full-color Fresnel; hard-to-reach rigs and repositioning without a ladder.',
     source: 'LED', color: 'fullcolor', form: 'fresnel', moving: true,
     cct: [2000, 10000], cri: 95, tlci: 90, tm30: null, gm: '±G/M', engine: 'DiCon Dense Matrix RGBW',
     powerW: 100, battery: 'DC 14–30V', ip: 'IPX5',
@@ -5699,7 +5699,7 @@ window.LIGHTS = [
     url: 'https://www.fiilex.com/products/MOTOQ3.php',
   },
   {
-    id: 'fx-q5-color', brand: 'Fiilex', model: 'Q5 COLOR', series: 'Q', subtitle: '5" full-color LED Fresnel',
+    id: 'fx-q5-color', brand: 'Fiilex', model: 'Q5 COLOR', series: 'Q', subtitle: '5" full-color LED Fresnel', use: 'Full-color LED Fresnel; kickers, backlight and small key.',
     source: 'LED', color: 'fullcolor', form: 'fresnel',
     cct: [2000, 10000], cri: 95, tlci: 90, tm30: null, gm: '±G/M', engine: 'DiCon Dense Matrix RGBW',
     powerW: 175, battery: 'DC 24–48V (XLR-3)', ip: 'IPX5',
@@ -5714,7 +5714,7 @@ window.LIGHTS = [
     url: 'https://www.fiilex.com/products/Q5_Color.php',
   },
   {
-    id: 'fx-q6-color', brand: 'Fiilex', model: 'Q6 COLOR', series: 'Q', subtitle: '6" full-color LED Fresnel',
+    id: 'fx-q6-color', brand: 'Fiilex', model: 'Q6 COLOR', series: 'Q', subtitle: '6" full-color LED Fresnel', use: 'Full-color LED Fresnel; hard key, backlight or accents.',
     source: 'LED', color: 'fullcolor', form: 'fresnel',
     cct: [2000, 10000], cri: 95, tlci: 90, tm30: null, gm: '±G/M', engine: 'DiCon Dense Matrix RGBW',
     powerW: 175, battery: 'DC 24–48V (XLR-3)', ip: 'IPX5',
@@ -5728,7 +5728,7 @@ window.LIGHTS = [
     url: 'https://www.fiilex.com/products/Q6_Color.php',
   },
   {
-    id: 'fx-q8-color', brand: 'Fiilex', model: 'Q8 COLOR', series: 'Q', subtitle: '8" full-color LED Fresnel',
+    id: 'fx-q8-color', brand: 'Fiilex', model: 'Q8 COLOR', series: 'Q', subtitle: '8" full-color LED Fresnel', use: 'Full-color LED Fresnel; key or backlight in mid-size rooms.',
     source: 'LED', color: 'fullcolor', form: 'fresnel',
     cct: [2000, 10000], cri: 95, tlci: 90, tm30: null, gm: '±G/M', engine: 'DiCon Dense Matrix RGBW',
     powerW: 320, battery: 'DC 48V (XLR-3)', ip: 'IPX5',
@@ -5743,7 +5743,7 @@ window.LIGHTS = [
     url: 'https://www.fiilex.com/products/Q8_Color.php',
   },
   {
-    id: 'fx-q10-color', brand: 'Fiilex', model: 'Q10 COLOR', series: 'Q', subtitle: '10" full-color LED Fresnel',
+    id: 'fx-q10-color', brand: 'Fiilex', model: 'Q10 COLOR', series: 'Q', subtitle: '10" full-color LED Fresnel', use: 'Bright full-color LED Fresnel; strong hard key, window light or backlight.',
     source: 'LED', color: 'fullcolor', form: 'fresnel',
     cct: [2000, 10000], cri: 95, tlci: 90, tm30: null, gm: '±G/M', engine: 'DiCon Dense Matrix RGBW',
     powerW: 900, battery: 'DC 48V (powerCON 32A)', ip: 'IPX5',
@@ -5757,7 +5757,7 @@ window.LIGHTS = [
     url: 'https://www.fiilex.com/products/Q10_Color.php',
   },
   {
-    id: 'fx-g3-color', brand: 'Fiilex', model: 'G3 COLOR', series: 'G', subtitle: 'Full-color LED ellipsoidal',
+    id: 'fx-g3-color', brand: 'Fiilex', model: 'G3 COLOR', series: 'G', subtitle: 'Full-color LED ellipsoidal', use: 'Small full-color LED ellipsoidal; sharp cuts, gobos and pinspots.',
     source: 'LED', color: 'fullcolor', form: 'profile',
     cct: [2000, 10000], cri: 95, tlci: 90, tm30: null, gm: '±G/M', engine: 'DiCon Dense Matrix RGBW',
     powerW: 90, battery: 'DC 14–30V (barrel)', ip: 'IPX5',
@@ -5774,7 +5774,7 @@ window.LIGHTS = [
     url: 'https://www.fiilex.com/products/G3_Color.php',
   },
   {
-    id: 'fx-g6-color', brand: 'Fiilex', model: 'G6 COLOR', series: 'G', subtitle: 'Full-color LED ellipsoidal',
+    id: 'fx-g6-color', brand: 'Fiilex', model: 'G6 COLOR', series: 'G', subtitle: 'Full-color LED ellipsoidal', use: 'Full-color LED ellipsoidal; shaped light, cuts and gobo patterns.',
     source: 'LED', color: 'fullcolor', form: 'profile',
     cct: [2000, 10000], cri: 95, tlci: 90, tm30: null, gm: '±G/M', engine: 'DiCon Dense Matrix RGBW',
     powerW: 175, battery: 'DC 24–48V (XLR-3)', ip: 'IPX5',
@@ -5791,7 +5791,7 @@ window.LIGHTS = [
     url: 'https://www.fiilex.com/products/G6_Color.php',
   },
   {
-    id: 'fx-g9-color', brand: 'Fiilex', model: 'G9 COLOR', series: 'G', subtitle: 'Full-color LED ellipsoidal',
+    id: 'fx-g9-color', brand: 'Fiilex', model: 'G9 COLOR', series: 'G', subtitle: 'Full-color LED ellipsoidal', use: 'Bright full-color LED ellipsoidal; long-throw cuts and gobo patterns.',
     source: 'LED', color: 'fullcolor', form: 'profile',
     cct: [2000, 10000], cri: 95, tlci: 90, tm30: null, gm: '±G/M', engine: 'DiCon Dense Matrix RGBW',
     powerW: 400, battery: 'DC 48V (XLR-3)', ip: 'IPX5',
@@ -5805,7 +5805,7 @@ window.LIGHTS = [
     url: 'https://www.fiilex.com/products/G9_Color.php',
   },
   {
-    id: 'fx-matrix-color', brand: 'Fiilex', model: 'Matrix COLOR', series: 'Matrix', subtitle: '320W full-color LED',
+    id: 'fx-matrix-color', brand: 'Fiilex', model: 'Matrix COLOR', series: 'Matrix', subtitle: '320W full-color LED', use: 'Full-color point source; softbox key, bounce or Fresnel-style accents.',
     source: 'LED', color: 'fullcolor', form: 'point',
     cct: [2000, 10000], cri: 95, tlci: 90, tm30: null, gm: '±G/M', engine: 'DiCon Dense Matrix RGBW',
     powerW: 320, battery: 'DC 48V (XLR-3)', ip: 'IPX5',
@@ -5821,7 +5821,7 @@ window.LIGHTS = [
     url: 'https://www.fiilex.com/products/Matrix_Color.php',
   },
   {
-    id: 'fx-quad-color', brand: 'Fiilex', model: 'QUAD COLOR', series: 'QUAD', subtitle: '1360W four-head LED punch light',
+    id: 'fx-quad-color', brand: 'Fiilex', model: 'QUAD COLOR', series: 'QUAD', subtitle: '1360W four-head LED punch light', use: 'Four-head full-color punch light; window punch, big bounce, distance throws.',
     source: 'LED', color: 'fullcolor', form: 'openface', bt: 'multipar',
     cct: [2000, 10000], cri: 95, tlci: 90, tm30: null, gm: '±G/M', engine: 'DiCon Dense Matrix RGBW',
     powerW: 1360, battery: null, ip: 'IPX5',
@@ -5837,7 +5837,7 @@ window.LIGHTS = [
     url: 'https://www.fiilex.com/products/QUAD_Color.php',
   },
   {
-    id: 'fx-motoquad', brand: 'Fiilex', model: 'MOTOQUAD', series: 'MOTO', subtitle: 'Motorized 1360W four-head LED punch light',
+    id: 'fx-motoquad', brand: 'Fiilex', model: 'MOTOQUAD', series: 'MOTO', subtitle: 'Motorized 1360W four-head LED punch light', use: 'Remote pan/tilt four-head punch light; big repositionable sources in hard-to-reach rigs.',
     source: 'LED', color: 'fullcolor', form: 'openface', bt: 'multipar', moving: true,
     cct: [2000, 10000], cri: 95, tlci: 90, tm30: null, gm: '±G/M', engine: 'DiCon Dense Matrix RGBW',
     powerW: 1360, battery: null, ip: 'IPX5',
@@ -5854,7 +5854,7 @@ window.LIGHTS = [
     url: 'https://www.fiilex.com/products/MOTOQUAD.php',
   },
   {
-    id: 'fx-k10-color', brand: 'Fiilex', model: 'K10 COLOR', series: 'K', subtitle: '900W full-color LED punch light',
+    id: 'fx-k10-color', brand: 'Fiilex', model: 'K10 COLOR', series: 'K', subtitle: '900W full-color LED punch light', use: 'Full-color punch light; narrow long-throw beam for bounce, window or backlight.',
     source: 'LED', color: 'fullcolor', form: 'openface', bt: 'beam',
     cct: [2000, 10000], cri: 95, tlci: 90, tm30: null, gm: '±G/M', engine: 'DiCon Dense Matrix RGBW',
     powerW: 900, battery: null, ip: 'IPX5',
@@ -5871,7 +5871,7 @@ window.LIGHTS = [
     url: 'https://www.fiilex.com/products/K10_Color.php',
   },
   {
-    id: 'fx-motok10', brand: 'Fiilex', model: 'MOTOK10', series: 'MOTO', subtitle: 'Motorized 900W LED punch light',
+    id: 'fx-motok10', brand: 'Fiilex', model: 'MOTOK10', series: 'MOTO', subtitle: 'Motorized 900W LED punch light', use: 'Remote pan/tilt punch light; long-throw beam you can reaim from the ground.',
     source: 'LED', color: 'fullcolor', form: 'openface', bt: 'beam', moving: true,
     cct: [2000, 10000], cri: 95, tlci: 90, tm30: null, gm: '±G/M', engine: 'DiCon Dense Matrix RGBW',
     powerW: 900, battery: null, ip: 'IPX5',
@@ -5889,7 +5889,7 @@ window.LIGHTS = [
     url: 'https://www.fiilex.com/products/MOTOK10.php',
   },
   {
-    id: 'fx-kb4-color', brand: 'Fiilex', model: 'KB4 COLOR', series: 'K', subtitle: '900W linear LED punch light',
+    id: 'fx-kb4-color', brand: 'Fiilex', model: 'KB4 COLOR', series: 'K', subtitle: '900W linear LED punch light', use: 'Linear full-color punch light; long-throw shafts, wide bounces and backlight.',
     source: 'LED', color: 'fullcolor', form: 'openface', bt: 'beam',
     cct: [2000, 10000], cri: 95, tlci: 90, tm30: null, gm: '±G/M', engine: 'DiCon Dense Matrix RGBW',
     powerW: 900, battery: null, ip: 'IPX5', lengthMm: 659,
@@ -5906,7 +5906,7 @@ window.LIGHTS = [
     url: 'https://www.fiilex.com/products/KB4_Color.php',
   },
   {
-    id: 'fx-k40-color', brand: 'Fiilex', model: 'K40 COLOR', series: 'K', subtitle: '3200W full-color LED punch light',
+    id: 'fx-k40-color', brand: 'Fiilex', model: 'K40 COLOR', series: 'K', subtitle: '3200W full-color LED punch light', use: 'High-output full-color punch light; sun through windows, big bounces, night backlight.',
     source: 'LED', color: 'fullcolor', form: 'openface', bt: 'beam',
     cct: [2000, 10000], cri: 95, tlci: 90, tm30: null, gm: '±G/M', engine: 'DiCon Dense Matrix RGBW',
     powerW: 3200, battery: null, ip: 'IPX5',
@@ -5923,7 +5923,7 @@ window.LIGHTS = [
     url: 'https://www.fiilex.com/products/K40_Color.php',
   },
   {
-    id: 'fx-motok40', brand: 'Fiilex', model: 'MOTOK40', series: 'MOTO', subtitle: 'Motorized 3200W LED punch light',
+    id: 'fx-motok40', brand: 'Fiilex', model: 'MOTOK40', series: 'MOTO', subtitle: 'Motorized 3200W LED punch light', use: 'Remote pan/tilt high-output punch light; big sun or backlight from rooftops and lifts.',
     source: 'LED', color: 'fullcolor', form: 'openface', bt: 'beam', moving: true,
     cct: [2000, 10000], cri: 95, tlci: 90, tm30: null, gm: '±G/M', engine: 'DiCon Dense Matrix RGBW',
     powerW: 3200, battery: null, ip: 'IPX4',
@@ -5941,7 +5941,7 @@ window.LIGHTS = [
   },
   // ---------------- ROBE (robe.cz product data + Robe photometric reports; lux at 5 m as Robe publishes it) ----------------
   {
-    id: 'rb-arianne-12', brand: 'Robe', model: 'Arianne 12', series: 'Arianne', subtitle: '1320W full-color LED moving wash',
+    id: 'rb-arianne-12', brand: 'Robe', model: 'Arianne 12', series: 'Arianne', subtitle: '1320W full-color LED moving wash', use: 'Weatherproof large moving wash; big stage, arena and outdoor color washes. Effect light, not a key.',
     source: 'LED', color: 'fullcolor', form: 'movewash', moving: true,
     cct: [1800, 10000], cri: 86, tlci: null, tm30: null, gm: null, engine: 'RGBL multichip',
     powerW: 1320, battery: null, ip: 'IP65',
@@ -5958,7 +5958,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/arianne-12',
   },
   {
-    id: 'rb-arianne-2', brand: 'Robe', model: 'Arianne 2', series: 'Arianne', subtitle: '330W full-color LED moving wash',
+    id: 'rb-arianne-2', brand: 'Robe', model: 'Arianne 2', series: 'Arianne', subtitle: '330W full-color LED moving wash', use: 'Weatherproof small moving wash; stage and event color washes.',
     source: 'LED', color: 'fullcolor', form: 'movewash', moving: true,
     cct: [1800, 10000], cri: 86, tlci: null, tm30: null, gm: null, engine: 'RGBL multichip',
     powerW: 330, battery: null, ip: 'IP65',
@@ -5972,7 +5972,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/arianne-2',
   },
   {
-    id: 'rb-arianne-4', brand: 'Robe', model: 'Arianne 4', series: 'Arianne', subtitle: '550W full-color LED moving wash',
+    id: 'rb-arianne-4', brand: 'Robe', model: 'Arianne 4', series: 'Arianne', subtitle: '550W full-color LED moving wash', use: 'Weatherproof moving wash; stage, event and outdoor color washes.',
     source: 'LED', color: 'fullcolor', form: 'movewash', moving: true,
     cct: [1800, 10000], cri: 86, tlci: null, tm30: null, gm: null, engine: 'RGBL multichip',
     powerW: 550, battery: null, ip: 'IP65',
@@ -5986,7 +5986,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/arianne-4',
   },
   {
-    id: 'rb-arianne-6', brand: 'Robe', model: 'Arianne 6', series: 'Arianne', subtitle: '750W full-color LED moving wash',
+    id: 'rb-arianne-6', brand: 'Robe', model: 'Arianne 6', series: 'Arianne', subtitle: '750W full-color LED moving wash', use: 'Weatherproof moving wash; stage and outdoor color washes.',
     source: 'LED', color: 'fullcolor', form: 'movewash', moving: true,
     cct: [1800, 10000], cri: 86, tlci: null, tm30: null, gm: null, engine: 'RGBL multichip',
     powerW: 750, battery: null, ip: 'IP65',
@@ -6002,7 +6002,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/arianne-6',
   },
   {
-    id: 'rb-cuete', brand: 'Robe', model: 'CUETE', series: 'CUETE', subtitle: '220W white LED + CMY moving profile',
+    id: 'rb-cuete', brand: 'Robe', model: 'CUETE', series: 'CUETE', subtitle: '220W white LED + CMY moving profile', use: 'Compact moving profile; small stages, TV studios and remote followspot work.',
     source: 'LED', color: 'fullcolor', form: 'movespot', moving: true,
     cct: [3000, 6700], cri: null, tlci: null, tm30: null, gm: null, engine: 'White LED + CMY / CTO',
     powerW: 220, battery: null, ip: 'IP20',
@@ -6017,7 +6017,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/cuete',
   },
   {
-    id: 'rb-esprite', brand: 'Robe', model: 'ESPRITE', series: 'ESPRITE', subtitle: '950W white LED + CMY moving profile',
+    id: 'rb-esprite', brand: 'Robe', model: 'ESPRITE', series: 'ESPRITE', subtitle: '950W white LED + CMY moving profile', use: 'Moving profile with gobos and shutters; theatre, touring and broadcast stage looks.',
     source: 'LED', color: 'fullcolor', form: 'movespot', moving: true,
     cct: [3000, 6700], cri: 90, tlci: null, tm30: null, gm: null, engine: 'White LED + CMY / CTO',
     powerW: 950, battery: null, ip: 'IP20',
@@ -6035,7 +6035,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/esprite',
   },
   {
-    id: 'rb-esprite-fs', brand: 'Robe', model: 'ESPRITE FS', series: 'ESPRITE', subtitle: '950W white LED + CMY moving profile',
+    id: 'rb-esprite-fs', brand: 'Robe', model: 'ESPRITE FS', series: 'ESPRITE', subtitle: '950W white LED + CMY moving profile', use: 'Moving profile with framing shutters; theatre, touring and TV stage looks.',
     source: 'LED', color: 'fullcolor', form: 'movespot', moving: true,
     cct: [3000, 6700], cri: 90, tlci: null, tm30: null, gm: null, engine: 'White LED + CMY / CTO',
     powerW: 950, battery: null, ip: 'IP20',
@@ -6053,7 +6053,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/esprite-fs',
   },
   {
-    id: 'rb-esprite-fresnel', brand: 'Robe', model: 'ESPRITE Fresnel', series: 'ESPRITE', subtitle: '950W white LED + CMY moving wash',
+    id: 'rb-esprite-fresnel', brand: 'Robe', model: 'ESPRITE Fresnel', series: 'ESPRITE', subtitle: '950W white LED + CMY moving wash', use: 'Moving Fresnel wash; theatre and TV stage washes and soft-edge key on performers.',
     source: 'LED', color: 'fullcolor', form: 'movewash', moving: true,
     cct: [3000, 6700], cri: 90, tlci: null, tm30: null, gm: null, engine: 'White LED + CMY / CTO',
     powerW: 950, battery: null, ip: 'IP20',
@@ -6071,7 +6071,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/esprite-fresnel',
   },
   {
-    id: 'rb-esprite-pc', brand: 'Robe', model: 'ESPRITE PC', series: 'ESPRITE', subtitle: '950W white LED + CMY moving wash',
+    id: 'rb-esprite-pc', brand: 'Robe', model: 'ESPRITE PC', series: 'ESPRITE', subtitle: '950W white LED + CMY moving wash', use: 'Moving PC wash; theatre and broadcast stage washes.',
     source: 'LED', color: 'fullcolor', form: 'movewash', moving: true,
     cct: [3000, 6700], cri: 90, tlci: null, tm30: null, gm: null, engine: 'White LED + CMY / CTO',
     powerW: 950, battery: null, ip: 'IP20',
@@ -6089,7 +6089,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/esprite-pc',
   },
   {
-    id: 'rb-footsie1', brand: 'Robe', model: 'FOOTSIE1', series: 'FOOTSIE1', subtitle: '45W full-color LED batten',
+    id: 'rb-footsie1', brand: 'Robe', model: 'FOOTSIE1', series: 'FOOTSIE1', subtitle: '45W full-color LED batten', use: 'Small color footlight batten; stage edges, set uplighting and in-frame accents.',
     source: 'LED', color: 'fullcolor', form: 'linear',
     cct: [2700, 8000], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBW single-chip LED (also WW / TW versions)',
     powerW: 45, battery: null, ip: 'IP65',
@@ -6103,7 +6103,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/footsie1',
   },
   {
-    id: 'rb-footsie1-mc', brand: 'Robe', model: 'FOOTSIE1 MC', series: 'FOOTSIE1', subtitle: '45W full-color LED batten',
+    id: 'rb-footsie1-mc', brand: 'Robe', model: 'FOOTSIE1 MC', series: 'FOOTSIE1', subtitle: '45W full-color LED batten', use: 'Small color footlight batten (multi-cell); stage edges and set uplighting.',
     source: 'LED', color: 'fullcolor', form: 'linear',
     cct: [2700, 8000], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBA multichip (RGBW version available)',
     powerW: 45, battery: null, ip: 'IP65',
@@ -6117,7 +6117,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/footsie1-mc',
   },
   {
-    id: 'rb-footsie1-slim', brand: 'Robe', model: 'FOOTSIE1 Slim', series: 'FOOTSIE1', subtitle: '45W full-color LED batten',
+    id: 'rb-footsie1-slim', brand: 'Robe', model: 'FOOTSIE1 Slim', series: 'FOOTSIE1', subtitle: '45W full-color LED batten', use: 'Slim color footlight batten; stage edges and hidden set uplighting.',
     source: 'LED', color: 'fullcolor', form: 'linear',
     cct: [2700, 8000], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBW single-chip LED (also WW / TW versions)',
     powerW: 45, battery: null, ip: 'IP65',
@@ -6131,7 +6131,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/footsie1-slim',
   },
   {
-    id: 'rb-footsie2', brand: 'Robe', model: 'FOOTSIE2', series: 'FOOTSIE2', subtitle: '85W full-color LED batten',
+    id: 'rb-footsie2', brand: 'Robe', model: 'FOOTSIE2', series: 'FOOTSIE2', subtitle: '85W full-color LED batten', use: 'Color footlight batten; stage edges and set uplighting.',
     source: 'LED', color: 'fullcolor', form: 'linear',
     cct: [2700, 8000], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBW single-chip LED (also WW / TW versions)',
     powerW: 85, battery: null, ip: 'IP65',
@@ -6145,7 +6145,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/footsie2',
   },
   {
-    id: 'rb-footsie2-mc', brand: 'Robe', model: 'FOOTSIE2 MC', series: 'FOOTSIE2', subtitle: '85W full-color LED batten',
+    id: 'rb-footsie2-mc', brand: 'Robe', model: 'FOOTSIE2 MC', series: 'FOOTSIE2', subtitle: '85W full-color LED batten', use: 'Color footlight batten (multi-cell); stage edges and set uplighting.',
     source: 'LED', color: 'fullcolor', form: 'linear',
     cct: [2700, 8000], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBA multichip (RGBW version available)',
     powerW: 85, battery: null, ip: 'IP65',
@@ -6157,7 +6157,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/footsie2-mc',
   },
   {
-    id: 'rb-footsie2-slim', brand: 'Robe', model: 'FOOTSIE2 Slim', series: 'FOOTSIE2', subtitle: '85W full-color LED batten',
+    id: 'rb-footsie2-slim', brand: 'Robe', model: 'FOOTSIE2 Slim', series: 'FOOTSIE2', subtitle: '85W full-color LED batten', use: 'Slim color footlight batten; stage edges and hidden set uplighting.',
     source: 'LED', color: 'fullcolor', form: 'linear',
     cct: [2700, 8000], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBW single-chip LED (also WW / TW versions)',
     powerW: 85, battery: null, ip: 'IP65',
@@ -6171,7 +6171,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/footsie2-slim',
   },
   {
-    id: 'rb-forte', brand: 'Robe', model: 'FORTE', series: 'FORTE', subtitle: '1250W white LED + CMY moving profile',
+    id: 'rb-forte', brand: 'Robe', model: 'FORTE', series: 'FORTE', subtitle: '1250W white LED + CMY moving profile', use: 'Bright moving profile; gobos, beams and big stage looks on tours and TV. Effect light.',
     source: 'LED', color: 'fullcolor', form: 'movespot', moving: true,
     cct: [3000, 6700], cri: 80, tlci: null, tm30: null, gm: null, engine: 'White LED + CMY / CTO',
     powerW: 1250, battery: null, ip: 'IP20',
@@ -6189,7 +6189,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/forte',
   },
   {
-    id: 'rb-forte-fs', brand: 'Robe', model: 'FORTE FS', series: 'FORTE', subtitle: '1250W white LED + CMY moving profile',
+    id: 'rb-forte-fs', brand: 'Robe', model: 'FORTE FS', series: 'FORTE', subtitle: '1250W white LED + CMY moving profile', use: 'Bright moving profile with framing shutters; theatre, TV and touring stage looks.',
     source: 'LED', color: 'fullcolor', form: 'movespot', moving: true,
     cct: [3000, 6700], cri: 80, tlci: null, tm30: null, gm: null, engine: 'White LED + CMY / CTO',
     powerW: 1250, battery: null, ip: 'IP20',
@@ -6207,7 +6207,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/forte-fs',
   },
   {
-    id: 'rb-forte-fresnel', brand: 'Robe', model: 'FORTE Fresnel', series: 'FORTE', subtitle: '1250W white LED + CMY moving wash',
+    id: 'rb-forte-fresnel', brand: 'Robe', model: 'FORTE Fresnel', series: 'FORTE', subtitle: '1250W white LED + CMY moving wash', use: 'Bright moving Fresnel wash; big theatre and TV stage washes.',
     source: 'LED', color: 'fullcolor', form: 'movewash', moving: true,
     cct: [3000, 6700], cri: 80, tlci: null, tm30: null, gm: null, engine: 'White LED + CMY / CTO',
     powerW: 1250, battery: null, ip: 'IP20',
@@ -6225,7 +6225,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/forte-fresnel',
   },
   {
-    id: 'rb-forte-pc', brand: 'Robe', model: 'FORTE PC', series: 'FORTE', subtitle: '1250W white LED + CMY moving wash',
+    id: 'rb-forte-pc', brand: 'Robe', model: 'FORTE PC', series: 'FORTE', subtitle: '1250W white LED + CMY moving wash', use: 'Bright moving PC wash; theatre and broadcast stage washes.',
     source: 'LED', color: 'fullcolor', form: 'movewash', moving: true,
     cct: [3000, 6700], cri: 80, tlci: null, tm30: null, gm: null, engine: 'White LED + CMY / CTO',
     powerW: 1250, battery: null, ip: 'IP20',
@@ -6242,7 +6242,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/forte-pc',
   },
   {
-    id: 'rb-gigapointe', brand: 'Robe', model: 'GigaPointe', series: 'GigaPointe', subtitle: '500W laser-phosphor moving beam / hybrid',
+    id: 'rb-gigapointe', brand: 'Robe', model: 'GigaPointe', series: 'GigaPointe', subtitle: '500W laser-phosphor moving beam / hybrid', use: 'Laser-phosphor beam/spot hybrid; long-distance beams and aerial effects in arenas.',
     source: 'LED', color: 'fullcolor', form: 'movebeam', moving: true,
     cct: [7000, 7000], cri: 70, tlci: null, tm30: null, gm: null, engine: 'Laser-phosphor white + CMY',
     powerW: 500, battery: null, ip: 'IP65',
@@ -6257,7 +6257,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/gigapointe',
   },
   {
-    id: 'rb-holypatt', brand: 'Robe', model: 'HolyPATT', series: 'HolyPATT', subtitle: '4W daylight LED decorative effect',
+    id: 'rb-holypatt', brand: 'Robe', model: 'HolyPATT', series: 'HolyPATT', subtitle: '4W daylight LED decorative effect', use: 'Tiny decorative PATT-style fixture; in-frame set dressing and retro eye candy.',
     source: 'LED', color: 'daylight', form: 'decor', cctOpts: [1800],
     cct: [1800, 1800], cri: null, tlci: null, tm30: null, gm: null, engine: 'Tungsten-look LED bulb',
     powerW: 4, battery: null, ip: 'IP20',
@@ -6269,7 +6269,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/holypatt',
   },
   {
-    id: 'rb-ledbeam-150', brand: 'Robe', model: 'LEDBeam 150', series: 'LEDBeam', subtitle: '220W full-color LED moving wash',
+    id: 'rb-ledbeam-150', brand: 'Robe', model: 'LEDBeam 150', series: 'LEDBeam', subtitle: '220W full-color LED moving wash', use: 'Small fast moving wash; TV studio backlight, stage color and in-frame beams.',
     source: 'LED', color: 'fullcolor', form: 'movewash', moving: true,
     cct: [2700, 8000], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBW multichip',
     powerW: 220, battery: null, ip: 'IP20',
@@ -6285,7 +6285,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/ledbeam-150',
   },
   {
-    id: 'rb-ledbeam-150-fwq', brand: 'Robe', model: 'LEDBeam 150 FWQ', series: 'LEDBeam', subtitle: '220W full-color LED moving wash',
+    id: 'rb-ledbeam-150-fwq', brand: 'Robe', model: 'LEDBeam 150 FWQ', series: 'LEDBeam', subtitle: '220W full-color LED moving wash', use: 'Small fast moving wash with RGBW; TV studio backlight and stage color.',
     source: 'LED', color: 'fullcolor', form: 'movewash', moving: true,
     cct: [2700, 8000], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBW multichip',
     powerW: 220, battery: null, ip: 'IP20',
@@ -6299,7 +6299,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/ledbeam-150-fwq',
   },
   {
-    id: 'rb-ledbeam-200', brand: 'Robe', model: 'LEDBeam 200', series: 'LEDBeam', subtitle: '330W full-color LED moving wash',
+    id: 'rb-ledbeam-200', brand: 'Robe', model: 'LEDBeam 200', series: 'LEDBeam', subtitle: '330W full-color LED moving wash', use: 'Small moving wash; TV and stage backlight, color and beam effects.',
     source: 'LED', color: 'fullcolor', form: 'movewash', moving: true,
     cct: [1800, 10000], cri: 86, tlci: null, tm30: null, gm: null, engine: 'RGBL multichip',
     powerW: 330, battery: null, ip: 'IP20',
@@ -6313,7 +6313,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/ledbeam-200',
   },
   {
-    id: 'rb-ledbeam-350', brand: 'Robe', model: 'LEDBeam 350', series: 'LEDBeam', subtitle: '450W full-color LED moving wash',
+    id: 'rb-ledbeam-350', brand: 'Robe', model: 'LEDBeam 350', series: 'LEDBeam', subtitle: '450W full-color LED moving wash', use: 'Moving wash/beam; stage washes, aerial beams and TV backlight.',
     source: 'LED', color: 'fullcolor', form: 'movewash', moving: true,
     cct: [2700, 8000], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBW multichip',
     powerW: 450, battery: null, ip: 'IP20',
@@ -6329,7 +6329,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/ledbeam-350',
   },
   {
-    id: 'rb-ledbeam-350-fw', brand: 'Robe', model: 'LEDBeam 350 FW', series: 'LEDBeam', subtitle: '450W full-color LED moving wash',
+    id: 'rb-ledbeam-350-fw', brand: 'Robe', model: 'LEDBeam 350 FW', series: 'LEDBeam', subtitle: '450W full-color LED moving wash', use: 'Moving wash/beam with white; stage washes and TV backlight.',
     source: 'LED', color: 'fullcolor', form: 'movewash', moving: true,
     cct: [2700, 8000], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBW multichip',
     powerW: 450, battery: null, ip: 'IP20',
@@ -6343,7 +6343,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/ledbeam-350-fw',
   },
   {
-    id: 'rb-ledbeam-400', brand: 'Robe', model: 'LEDBeam 400', series: 'LEDBeam', subtitle: '550W full-color LED moving wash',
+    id: 'rb-ledbeam-400', brand: 'Robe', model: 'LEDBeam 400', series: 'LEDBeam', subtitle: '550W full-color LED moving wash', use: 'Moving wash/beam; stage washes and aerial beam effects.',
     source: 'LED', color: 'fullcolor', form: 'movewash', moving: true,
     cct: [1800, 10000], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBL multichip',
     powerW: 550, battery: null, ip: 'IP20',
@@ -6357,7 +6357,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/ledbeam-400',
   },
   {
-    id: 'rb-ledbeam-600', brand: 'Robe', model: 'LEDBeam 600', series: 'LEDBeam', subtitle: '800W full-color LED moving wash',
+    id: 'rb-ledbeam-600', brand: 'Robe', model: 'LEDBeam 600', series: 'LEDBeam', subtitle: '800W full-color LED moving wash', use: 'Bright moving wash/beam; large stage washes and aerial effects.',
     source: 'LED', color: 'fullcolor', form: 'movewash', moving: true,
     cct: [1800, 10000], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBL multichip',
     powerW: 800, battery: null, ip: 'IP20',
@@ -6371,7 +6371,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/ledbeam-600',
   },
   {
-    id: 'rb-ledpointe', brand: 'Robe', model: 'LedPOINTE', series: 'LedPOINTE', subtitle: '400W white LED + CMY moving beam / hybrid',
+    id: 'rb-ledpointe', brand: 'Robe', model: 'LedPOINTE', series: 'LedPOINTE', subtitle: '400W white LED + CMY moving beam / hybrid', use: 'LED beam/spot hybrid; aerial beams, gobos and fast concert effects.',
     source: 'LED', color: 'fullcolor', form: 'movebeam', moving: true,
     cct: [6500, 6500], cri: null, tlci: null, tm30: null, gm: null, engine: 'White LED + CMY / CTO',
     powerW: 400, battery: null, ip: 'IP20',
@@ -6387,7 +6387,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/ledpointe',
   },
   {
-    id: 'rb-megapointe', brand: 'Robe', model: 'MegaPointe', series: 'MegaPointe', subtitle: '670W discharge-lamp moving beam / hybrid',
+    id: 'rb-megapointe', brand: 'Robe', model: 'MegaPointe', series: 'MegaPointe', subtitle: '670W discharge-lamp moving beam / hybrid', use: 'Discharge-lamp beam/spot hybrid; tight aerial beams and gobos for concerts and TV.',
     source: 'HMI', color: 'fullcolor', form: 'movebeam', moving: true,
     cct: [6300, 6300], cri: 80, tlci: null, tm30: null, gm: null, engine: 'Discharge lamp + CMY',
     powerW: 670, battery: null, ip: 'IP20',
@@ -6401,7 +6401,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/megapointe',
   },
   {
-    id: 'rb-molypatt', brand: 'Robe', model: 'MolyPATT', series: 'MolyPATT', subtitle: '4W daylight LED decorative effect',
+    id: 'rb-molypatt', brand: 'Robe', model: 'MolyPATT', series: 'MolyPATT', subtitle: '4W daylight LED decorative effect', use: 'Tiny decorative PATT-style fixture; in-frame set dressing and eye candy.',
     source: 'LED', color: 'daylight', form: 'decor', cctOpts: [1800],
     cct: [1800, 1800], cri: null, tlci: null, tm30: null, gm: null, engine: 'Tungsten-look LED bulb',
     powerW: 4, battery: null, ip: 'IP20',
@@ -6413,7 +6413,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/molypatt',
   },
   {
-    id: 'rb-painte', brand: 'Robe', model: 'PAINTE', series: 'PAINTE', subtitle: '440W white LED + CMY moving profile',
+    id: 'rb-painte', brand: 'Robe', model: 'PAINTE', series: 'PAINTE', subtitle: '440W white LED + CMY moving profile', use: 'Compact moving profile; theatre, TV studios and small stages.',
     source: 'LED', color: 'fullcolor', form: 'movespot', moving: true,
     cct: [3000, 6700], cri: null, tlci: null, tm30: null, gm: null, engine: 'White LED + CMY / CTO',
     powerW: 440, battery: null, ip: 'IP20',
@@ -6430,7 +6430,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/painte',
   },
   {
-    id: 'rb-painte-fresnel', brand: 'Robe', model: 'PAINTE Fresnel', series: 'PAINTE', subtitle: '440W white LED + CMY moving wash',
+    id: 'rb-painte-fresnel', brand: 'Robe', model: 'PAINTE Fresnel', series: 'PAINTE', subtitle: '440W white LED + CMY moving wash', use: 'Compact moving Fresnel wash; theatre and TV studio washes.',
     source: 'LED', color: 'fullcolor', form: 'movewash', moving: true,
     cct: [3000, 6700], cri: null, tlci: null, tm30: null, gm: null, engine: 'White LED + CMY / CTO',
     powerW: 440, battery: null, ip: 'IP20',
@@ -6446,7 +6446,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/painte-fresnel',
   },
   {
-    id: 'rb-painte-spot', brand: 'Robe', model: 'PAINTE Spot', series: 'PAINTE', subtitle: '440W white LED + CMY moving profile',
+    id: 'rb-painte-spot', brand: 'Robe', model: 'PAINTE Spot', series: 'PAINTE', subtitle: '440W white LED + CMY moving profile', use: 'Compact moving spot; gobos and shaped light on small stages and TV.',
     source: 'LED', color: 'fullcolor', form: 'movespot', moving: true,
     cct: [3000, 6700], cri: null, tlci: null, tm30: null, gm: null, engine: 'White LED + CMY / CTO',
     powerW: 440, battery: null, ip: 'IP20',
@@ -6463,7 +6463,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/painte-spot',
   },
   {
-    id: 'rb-patt-2013', brand: 'Robe', model: 'PATT 2013', series: 'PATT', subtitle: '750W tungsten decorative effect',
+    id: 'rb-patt-2013', brand: 'Robe', model: 'PATT 2013', series: 'PATT', subtitle: '750W tungsten decorative effect', use: 'Retro tungsten decorative fixture; in-frame set piece and warm eye candy.',
     source: 'Tungsten', color: 'tungsten', form: 'decor',
     cct: [3050, 3050], cri: null, tlci: null, tm30: null, gm: null, engine: null,
     powerW: 750, battery: null, ip: 'IP20',
@@ -6475,7 +6475,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/patt-2013',
   },
   {
-    id: 'rb-patt-2017', brand: 'Robe', model: 'PATT 2017', series: 'PATT', subtitle: '240W full-color LED decorative effect',
+    id: 'rb-patt-2017', brand: 'Robe', model: 'PATT 2017', series: 'PATT', subtitle: '240W full-color LED decorative effect', use: 'Full-color LED decorative fixture; in-frame retro set piece with color.',
     source: 'LED', color: 'fullcolor', form: 'decor',
     cct: [2700, 8000], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBW multichip',
     powerW: 240, battery: null, ip: 'IP20',
@@ -6487,7 +6487,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/patt-2017',
   },
   {
-    id: 'rb-parfect-150-fwq-rgba', brand: 'Robe', model: 'ParFect 150 FWQ RGBA', series: 'ParFect', subtitle: '220W full-color LED PAR / flood',
+    id: 'rb-parfect-150-fwq-rgba', brand: 'Robe', model: 'ParFect 150 FWQ RGBA', series: 'ParFect', subtitle: '220W full-color LED PAR / flood', use: 'Zoom color PAR wash; stage, set and background washes.',
     source: 'LED', color: 'fullcolor', form: 'openface',
     cct: [2700, 8000], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBA multichip',
     powerW: 220, battery: null, ip: 'IP20',
@@ -6501,7 +6501,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/parfect-150-fwq-rgba',
   },
   {
-    id: 'rb-parfect-150-fwq-rgbw', brand: 'Robe', model: 'ParFect 150 FWQ RGBW', series: 'ParFect', subtitle: '220W full-color LED PAR / flood',
+    id: 'rb-parfect-150-fwq-rgbw', brand: 'Robe', model: 'ParFect 150 FWQ RGBW', series: 'ParFect', subtitle: '220W full-color LED PAR / flood', use: 'Zoom color PAR wash; stage, set and background washes.',
     source: 'LED', color: 'fullcolor', form: 'openface',
     cct: [2700, 8000], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBW multichip',
     powerW: 220, battery: null, ip: 'IP20',
@@ -6515,7 +6515,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/parfect-150-fwq-rgbw',
   },
   {
-    id: 'rb-parfect-150-rgba', brand: 'Robe', model: 'ParFect 150 RGBA', series: 'ParFect', subtitle: '220W full-color LED PAR / flood',
+    id: 'rb-parfect-150-rgba', brand: 'Robe', model: 'ParFect 150 RGBA', series: 'ParFect', subtitle: '220W full-color LED PAR / flood', use: 'Zoom color PAR wash; stage and set washes.',
     source: 'LED', color: 'fullcolor', form: 'openface',
     cct: [2700, 8000], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBA multichip',
     powerW: 220, battery: null, ip: 'IP20',
@@ -6529,7 +6529,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/parfect-150-rgba',
   },
   {
-    id: 'rb-parfect-150-rgbw', brand: 'Robe', model: 'ParFect 150 RGBW', series: 'ParFect', subtitle: '220W full-color LED PAR / flood',
+    id: 'rb-parfect-150-rgbw', brand: 'Robe', model: 'ParFect 150 RGBW', series: 'ParFect', subtitle: '220W full-color LED PAR / flood', use: 'Zoom color PAR wash; stage and set washes.',
     source: 'LED', color: 'fullcolor', form: 'openface',
     cct: [2700, 8000], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBW multichip',
     powerW: 220, battery: null, ip: 'IP20',
@@ -6545,7 +6545,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/parfect-150-rgbw',
   },
   {
-    id: 'rb-svb1', brand: 'Robe', model: 'SVB1', series: 'SVB1', subtitle: '330W full-color LED strobe',
+    id: 'rb-svb1', brand: 'Robe', model: 'SVB1', series: 'SVB1', subtitle: '330W full-color LED strobe', use: 'Color strobe/blinder; flashes, audience blinders and stage hits.',
     source: 'LED', color: 'fullcolor', form: 'strobe',
     cct: [2700, 8000], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBW multichip + white strobe',
     powerW: 330, battery: null, ip: 'IP20',
@@ -6561,7 +6561,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/svb1',
   },
   {
-    id: 'rb-svopatt', brand: 'Robe', model: 'SVOPATT', series: 'SVOPATT', subtitle: '2400W full-color LED strobe',
+    id: 'rb-svopatt', brand: 'Robe', model: 'SVOPATT', series: 'SVOPATT', subtitle: '2400W full-color LED strobe', use: 'Large decorative strobe/blinder; in-frame set piece and big flash effects.',
     source: 'LED', color: 'fullcolor', form: 'strobe',
     cct: [2700, 8000], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBW multichip + white strobe',
     powerW: 2400, battery: null, ip: 'IP20',
@@ -6575,7 +6575,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/svopatt',
   },
   {
-    id: 'rb-svopatt-classic', brand: 'Robe', model: 'SVOPATT Classic', series: 'SVOPATT', subtitle: '2275W full-color LED strobe',
+    id: 'rb-svopatt-classic', brand: 'Robe', model: 'SVOPATT Classic', series: 'SVOPATT', subtitle: '2275W full-color LED strobe', use: 'Large decorative strobe/blinder; in-frame set piece and flash effects.',
     source: 'LED', color: 'fullcolor', form: 'strobe',
     cct: [2700, 8000], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBA multichip',
     powerW: 2275, battery: null, ip: 'IP20',
@@ -6589,7 +6589,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/svopatt-classic',
   },
   {
-    id: 'rb-silverscan', brand: 'Robe', model: 'SilverScan', series: 'SilverScan', subtitle: '400W white LED + CMY moving profile',
+    id: 'rb-silverscan', brand: 'Robe', model: 'SilverScan', series: 'SilverScan', subtitle: '400W white LED + CMY moving profile', use: 'Moving-mirror scanner; fast gobo and beam effects with a retro look.',
     source: 'LED', color: 'fullcolor', form: 'movespot', moving: true,
     cct: [3000, 6700], cri: null, tlci: null, tm30: null, gm: null, engine: 'White LED + CMY / CTO',
     powerW: 400, battery: null, ip: 'IP20',
@@ -6601,7 +6601,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/silverscan',
   },
   {
-    id: 'rb-spiider', brand: 'Robe', model: 'Spiider', series: 'Spiider', subtitle: '660W full-color LED moving wash',
+    id: 'rb-spiider', brand: 'Robe', model: 'Spiider', series: 'Spiider', subtitle: '660W full-color LED moving wash', use: 'Moving wash with flower effect; stage color washes and eye-candy looks.',
     source: 'LED', color: 'fullcolor', form: 'movewash', moving: true,
     cct: [2700, 8000], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBW multichip',
     powerW: 660, battery: null, ip: 'IP20',
@@ -6617,7 +6617,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/spiider',
   },
   {
-    id: 'rb-spikie-plus', brand: 'Robe', model: 'Spikie+', series: 'Spikie+', subtitle: '100W full-color LED moving beam / hybrid',
+    id: 'rb-spikie-plus', brand: 'Robe', model: 'Spikie+', series: 'Spikie+', subtitle: '100W full-color LED moving beam / hybrid', use: 'Small beam/wash/flower mover; eye candy and fast beam effects.',
     source: 'LED', color: 'fullcolor', form: 'movebeam', moving: true,
     cct: [2700, 8000], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBW multichip',
     powerW: 100, battery: null, ip: 'IP20',
@@ -6633,7 +6633,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/spikie-plus',
   },
   {
-    id: 'rb-tdot5-profile', brand: 'Robe', model: 'T.5 Profile', series: 'T.5', subtitle: '480W full-color LED moving profile',
+    id: 'rb-tdot5-profile', brand: 'Robe', model: 'T.5 Profile', series: 'T.5', subtitle: '480W full-color LED moving profile', use: 'Quiet high-CRI moving profile; theatre, TV studios and stage key light.',
     source: 'LED', color: 'fullcolor', form: 'movespot', moving: true,
     cct: [2700, 8000], cri: 95, tlci: 94, tm30: null, gm: null, engine: 'MSL multi-spectral LED',
     powerW: 480, battery: null, ip: 'IP20',
@@ -6650,7 +6650,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/tdot5-profile',
   },
   {
-    id: 'rb-t1-fresnel', brand: 'Robe', model: 'T1 Fresnel', series: 'T1', subtitle: '750W full-color LED moving wash',
+    id: 'rb-t1-fresnel', brand: 'Robe', model: 'T1 Fresnel', series: 'T1', subtitle: '750W full-color LED moving wash', use: 'Quiet high-CRI moving Fresnel; theatre and TV stage key and wash.',
     source: 'LED', color: 'fullcolor', form: 'movewash', moving: true,
     cct: [2700, 8000], cri: 95, tlci: 94, tm30: null, gm: null, engine: 'MSL multi-spectral LED',
     powerW: 750, battery: null, ip: 'IP20',
@@ -6667,7 +6667,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/t1-fresnel',
   },
   {
-    id: 'rb-t1-pc', brand: 'Robe', model: 'T1 PC', series: 'T1', subtitle: '750W full-color LED moving wash',
+    id: 'rb-t1-pc', brand: 'Robe', model: 'T1 PC', series: 'T1', subtitle: '750W full-color LED moving wash', use: 'Quiet high-CRI moving PC; theatre and TV stage key and wash.',
     source: 'LED', color: 'fullcolor', form: 'movewash', moving: true,
     cct: [2700, 8000], cri: 95, tlci: 94, tm30: null, gm: null, engine: 'MSL multi-spectral LED',
     powerW: 750, battery: null, ip: 'IP20',
@@ -6684,7 +6684,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/t1-pc',
   },
   {
-    id: 'rb-t1-profile', brand: 'Robe', model: 'T1 Profile', series: 'T1', subtitle: '750W full-color LED moving profile',
+    id: 'rb-t1-profile', brand: 'Robe', model: 'T1 Profile', series: 'T1', subtitle: '750W full-color LED moving profile', use: 'Quiet high-CRI moving profile; theatre and TV key light with shutters and gobos.',
     source: 'LED', color: 'fullcolor', form: 'movespot', moving: true,
     cct: [2700, 8000], cri: 95, tlci: null, tm30: null, gm: null, engine: 'MSL multi-spectral LED',
     powerW: 750, battery: null, ip: 'IP20',
@@ -6701,7 +6701,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/t1-profile',
   },
   {
-    id: 'rb-t1-profile-fs', brand: 'Robe', model: 'T1 Profile FS', series: 'T1', subtitle: '750W full-color LED moving profile',
+    id: 'rb-t1-profile-fs', brand: 'Robe', model: 'T1 Profile FS', series: 'T1', subtitle: '750W full-color LED moving profile', use: 'Quiet high-CRI moving profile with framing shutters; theatre and TV key light.',
     source: 'LED', color: 'fullcolor', form: 'movespot', moving: true,
     cct: [2700, 8000], cri: 95, tlci: 94, tm30: null, gm: null, engine: 'MSL multi-spectral LED',
     powerW: 750, battery: null, ip: 'IP20',
@@ -6718,7 +6718,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/t1-profile-fs',
   },
   {
-    id: 'rb-t1dot5-profile', brand: 'Robe', model: 'T1.5 Profile', series: 'T1.5', subtitle: '830W full-color LED moving profile',
+    id: 'rb-t1dot5-profile', brand: 'Robe', model: 'T1.5 Profile', series: 'T1.5', subtitle: '830W full-color LED moving profile', use: 'Quiet high-CRI moving profile; theatre and TV key light.',
     source: 'LED', color: 'fullcolor', form: 'movespot', moving: true,
     cct: [1800, 10000], cri: null, tlci: 94, tm30: null, gm: null, engine: 'MSL multi-spectral LED',
     powerW: 830, battery: null, ip: 'IP20',
@@ -6730,7 +6730,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/t1dot5-profile',
   },
   {
-    id: 'rb-t10-fresnel', brand: 'Robe', model: 'T10 Fresnel', series: 'T10', subtitle: '275W full-color LED Fresnel',
+    id: 'rb-t10-fresnel', brand: 'Robe', model: 'T10 Fresnel', series: 'T10', subtitle: '275W full-color LED Fresnel', use: 'Static full-color LED Fresnel; theatre and TV studio wash or key.',
     source: 'LED', color: 'fullcolor', form: 'fresnel',
     cct: [2700, 8000], cri: 95, tlci: 91, tm30: null, gm: null, engine: 'MSL multi-spectral LED',
     powerW: 275, battery: null, ip: 'IP20',
@@ -6747,7 +6747,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/t10-fresnel',
   },
   {
-    id: 'rb-t10-pc', brand: 'Robe', model: 'T10 PC', series: 'T10', subtitle: '275W full-color LED Fresnel',
+    id: 'rb-t10-pc', brand: 'Robe', model: 'T10 PC', series: 'T10', subtitle: '275W full-color LED Fresnel', use: 'Static full-color LED PC; theatre and TV studio wash or key.',
     source: 'LED', color: 'fullcolor', form: 'fresnel',
     cct: [2700, 8000], cri: 95, tlci: 91, tm30: null, gm: null, engine: 'MSL multi-spectral LED',
     powerW: 275, battery: null, ip: 'IP20',
@@ -6764,7 +6764,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/t10-pc',
   },
   {
-    id: 'rb-t10-profile', brand: 'Robe', model: 'T10 Profile', series: 'T10', subtitle: '275W full-color LED ellipsoidal / profile',
+    id: 'rb-t10-profile', brand: 'Robe', model: 'T10 Profile', series: 'T10', subtitle: '275W full-color LED ellipsoidal / profile', use: 'Static full-color LED profile; theatre and TV shaped light and gobos.',
     source: 'LED', color: 'fullcolor', form: 'profile',
     cct: [2700, 8000], cri: 95, tlci: 91, tm30: null, gm: null, engine: 'MSL multi-spectral LED',
     powerW: 275, battery: null, ip: 'IP20',
@@ -6781,7 +6781,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/t10-profile',
   },
   {
-    id: 'rb-t11-fresnel', brand: 'Robe', model: 'T11 Fresnel', series: 'T11', subtitle: '420W full-color LED Fresnel',
+    id: 'rb-t11-fresnel', brand: 'Robe', model: 'T11 Fresnel', series: 'T11', subtitle: '420W full-color LED Fresnel', use: 'Static full-color LED Fresnel; theatre and TV studio key or wash.',
     source: 'LED', color: 'fullcolor', form: 'fresnel',
     cct: [2700, 8000], cri: 95, tlci: 91, tm30: null, gm: null, engine: 'MSL multi-spectral LED',
     powerW: 420, battery: null, ip: 'IP20',
@@ -6798,7 +6798,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/t11-fresnel',
   },
   {
-    id: 'rb-t11-pc', brand: 'Robe', model: 'T11 PC', series: 'T11', subtitle: '420W full-color LED Fresnel',
+    id: 'rb-t11-pc', brand: 'Robe', model: 'T11 PC', series: 'T11', subtitle: '420W full-color LED Fresnel', use: 'Static full-color LED PC; theatre and TV studio key or wash.',
     source: 'LED', color: 'fullcolor', form: 'fresnel',
     cct: [2700, 8000], cri: 95, tlci: 91, tm30: null, gm: null, engine: 'MSL multi-spectral LED',
     powerW: 420, battery: null, ip: 'IP20',
@@ -6815,7 +6815,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/t11-pc',
   },
   {
-    id: 'rb-t11-profile', brand: 'Robe', model: 'T11 Profile', series: 'T11', subtitle: '420W full-color LED ellipsoidal / profile',
+    id: 'rb-t11-profile', brand: 'Robe', model: 'T11 Profile', series: 'T11', subtitle: '420W full-color LED ellipsoidal / profile', use: 'Static full-color LED profile; theatre and TV shaped light.',
     source: 'LED', color: 'fullcolor', form: 'profile',
     cct: [2700, 8000], cri: 95, tlci: 91, tm30: null, gm: null, engine: 'MSL multi-spectral LED',
     powerW: 420, battery: null, ip: 'IP20',
@@ -6832,7 +6832,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/t11-profile',
   },
   {
-    id: 'rb-t14-fresnel', brand: 'Robe', model: 'T14 Fresnel', series: 'T14', subtitle: '275W full-color LED Fresnel',
+    id: 'rb-t14-fresnel', brand: 'Robe', model: 'T14 Fresnel', series: 'T14', subtitle: '275W full-color LED Fresnel', use: 'Static full-color LED Fresnel; theatre and studio wash.',
     source: 'LED', color: 'fullcolor', form: 'fresnel',
     cct: [2700, 8000], cri: 95, tlci: 91, tm30: null, gm: null, engine: 'MSL multi-spectral LED',
     powerW: 275, battery: null, ip: 'IP20',
@@ -6848,7 +6848,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/t14-fresnel',
   },
   {
-    id: 'rb-t15-fresnel', brand: 'Robe', model: 'T15 Fresnel', series: 'T15', subtitle: '440W full-color LED Fresnel',
+    id: 'rb-t15-fresnel', brand: 'Robe', model: 'T15 Fresnel', series: 'T15', subtitle: '440W full-color LED Fresnel', use: 'Static full-color LED Fresnel; theatre and studio wash or key.',
     source: 'LED', color: 'fullcolor', form: 'fresnel',
     cct: [2700, 8000], cri: 95, tlci: 91, tm30: null, gm: null, engine: 'MSL multi-spectral LED',
     powerW: 440, battery: null, ip: 'IP20',
@@ -6864,7 +6864,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/t15-fresnel',
   },
   {
-    id: 'rb-t15-pc', brand: 'Robe', model: 'T15 PC', series: 'T15', subtitle: '440W full-color LED Fresnel',
+    id: 'rb-t15-pc', brand: 'Robe', model: 'T15 PC', series: 'T15', subtitle: '440W full-color LED Fresnel', use: 'Static full-color LED PC; theatre and studio wash or key.',
     source: 'LED', color: 'fullcolor', form: 'fresnel',
     cct: [2700, 8000], cri: 95, tlci: 91, tm30: null, gm: null, engine: 'MSL multi-spectral LED',
     powerW: 440, battery: null, ip: 'IP20',
@@ -6880,7 +6880,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/t15-pc',
   },
   {
-    id: 'rb-t2-fresnel', brand: 'Robe', model: 'T2 Fresnel', series: 'T2', subtitle: '1150W full-color LED moving wash',
+    id: 'rb-t2-fresnel', brand: 'Robe', model: 'T2 Fresnel', series: 'T2', subtitle: '1150W full-color LED moving wash', use: 'Quiet bright moving Fresnel; large theatre and TV stage key and wash.',
     source: 'LED', color: 'fullcolor', form: 'movewash', moving: true,
     cct: [2700, 8000], cri: 95, tlci: 94, tm30: null, gm: null, engine: 'MSL multi-spectral LED',
     powerW: 1150, battery: null, ip: 'IP20',
@@ -6897,7 +6897,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/t2-fresnel',
   },
   {
-    id: 'rb-t2-pc', brand: 'Robe', model: 'T2 PC', series: 'T2', subtitle: '1150W full-color LED moving wash',
+    id: 'rb-t2-pc', brand: 'Robe', model: 'T2 PC', series: 'T2', subtitle: '1150W full-color LED moving wash', use: 'Quiet bright moving PC; large theatre and TV stage key and wash.',
     source: 'LED', color: 'fullcolor', form: 'movewash', moving: true,
     cct: [2700, 8000], cri: 95, tlci: 94, tm30: null, gm: null, engine: 'MSL multi-spectral LED',
     powerW: 1150, battery: null, ip: 'IP20',
@@ -6914,7 +6914,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/t2-pc',
   },
   {
-    id: 'rb-t2-profile', brand: 'Robe', model: 'T2 Profile', series: 'T2', subtitle: '1150W full-color LED moving profile',
+    id: 'rb-t2-profile', brand: 'Robe', model: 'T2 Profile', series: 'T2', subtitle: '1150W full-color LED moving profile', use: 'Quiet bright moving profile; theatre and TV key light with shutters.',
     source: 'LED', color: 'fullcolor', form: 'movespot', moving: true,
     cct: [2700, 8000], cri: 95, tlci: null, tm30: null, gm: null, engine: 'MSL multi-spectral LED',
     powerW: 1150, battery: null, ip: 'IP20',
@@ -6931,7 +6931,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/t2-profile',
   },
   {
-    id: 'rb-t2-profile-fs', brand: 'Robe', model: 'T2 Profile FS', series: 'T2', subtitle: '1150W full-color LED moving profile',
+    id: 'rb-t2-profile-fs', brand: 'Robe', model: 'T2 Profile FS', series: 'T2', subtitle: '1150W full-color LED moving profile', use: 'Quiet bright moving profile with framing shutters; theatre and TV key light.',
     source: 'LED', color: 'fullcolor', form: 'movespot', moving: true,
     cct: [2700, 8000], cri: 95, tlci: null, tm30: null, gm: null, engine: 'MSL multi-spectral LED',
     powerW: 1150, battery: null, ip: 'IP20',
@@ -6948,7 +6948,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/t2-profile-fs',
   },
   {
-    id: 'rb-t3-fresnel', brand: 'Robe', model: 'T3 Fresnel', series: 'T3', subtitle: '1700W full-color LED moving wash',
+    id: 'rb-t3-fresnel', brand: 'Robe', model: 'T3 Fresnel', series: 'T3', subtitle: '1700W full-color LED moving wash', use: 'Quiet very bright moving Fresnel; big theatre and TV stage key and wash.',
     source: 'LED', color: 'fullcolor', form: 'movewash', moving: true,
     cct: [2700, 8000], cri: 95, tlci: 94, tm30: null, gm: null, engine: 'MSL multi-spectral LED',
     powerW: 1700, battery: null, ip: 'IP20',
@@ -6964,7 +6964,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/t3-fresnel',
   },
   {
-    id: 'rb-t3-pc', brand: 'Robe', model: 'T3 PC', series: 'T3', subtitle: '1700W full-color LED moving wash',
+    id: 'rb-t3-pc', brand: 'Robe', model: 'T3 PC', series: 'T3', subtitle: '1700W full-color LED moving wash', use: 'Quiet very bright moving PC; big theatre and TV stage key and wash.',
     source: 'LED', color: 'fullcolor', form: 'movewash', moving: true,
     cct: [2700, 8000], cri: 95, tlci: 94, tm30: null, gm: null, engine: 'MSL multi-spectral LED',
     powerW: 1700, battery: null, ip: 'IP20',
@@ -6980,7 +6980,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/t3-pc',
   },
   {
-    id: 'rb-t3-profile', brand: 'Robe', model: 'T3 Profile', series: 'T3', subtitle: '1700W full-color LED moving profile',
+    id: 'rb-t3-profile', brand: 'Robe', model: 'T3 Profile', series: 'T3', subtitle: '1700W full-color LED moving profile', use: 'Quiet very bright moving profile; long-throw theatre and TV key light.',
     source: 'LED', color: 'fullcolor', form: 'movespot', moving: true,
     cct: [2700, 8000], cri: 95, tlci: 94, tm30: null, gm: null, engine: 'MSL multi-spectral LED',
     powerW: 1700, battery: null, ip: 'IP20',
@@ -6996,7 +6996,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/t3-profile',
   },
   {
-    id: 'rb-t3-profile-fs', brand: 'Robe', model: 'T3 Profile FS', series: 'T3', subtitle: '1700W full-color LED moving profile',
+    id: 'rb-t3-profile-fs', brand: 'Robe', model: 'T3 Profile FS', series: 'T3', subtitle: '1700W full-color LED moving profile', use: 'Quiet very bright moving profile with framing shutters; long-throw stage key.',
     source: 'LED', color: 'fullcolor', form: 'movespot', moving: true,
     cct: [2700, 8000], cri: 95, tlci: 94, tm30: null, gm: null, engine: 'MSL multi-spectral LED',
     powerW: 1700, battery: null, ip: 'IP20',
@@ -7008,7 +7008,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/t3-profile-fs',
   },
   {
-    id: 'rb-t31-cyc', brand: 'Robe', model: 'T31 Cyc', series: 'T31', subtitle: '270W full-color LED batten',
+    id: 'rb-t31-cyc', brand: 'Robe', model: 'T31 Cyc', series: 'T31', subtitle: '270W full-color LED batten', use: 'Color cyc light; even washes on cycs and backdrops.',
     source: 'LED', color: 'fullcolor', form: 'linear',
     cct: [2700, 8000], cri: 96, tlci: 97, tm30: null, gm: null, engine: 'MSL multi-spectral LED (RGBBAL)',
     powerW: 270, battery: null, ip: 'IP20',
@@ -7020,7 +7020,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/t31-cyc',
   },
   {
-    id: 'rb-t31-cyc-slim', brand: 'Robe', model: 'T31 Cyc Slim', series: 'T31', subtitle: '270W full-color LED batten',
+    id: 'rb-t31-cyc-slim', brand: 'Robe', model: 'T31 Cyc Slim', series: 'T31', subtitle: '270W full-color LED batten', use: 'Slim color cyc light; cyc and backdrop washes from tight spots.',
     source: 'LED', color: 'fullcolor', form: 'linear',
     cct: [2700, 8000], cri: 96, tlci: 97, tm30: null, gm: null, engine: 'MSL multi-spectral LED (RGBBAL)',
     powerW: 270, battery: null, ip: 'IP20',
@@ -7034,7 +7034,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/t31-cyc-slim',
   },
   {
-    id: 'rb-t32-cyc', brand: 'Robe', model: 'T32 Cyc', series: 'T32', subtitle: '500W full-color LED batten',
+    id: 'rb-t32-cyc', brand: 'Robe', model: 'T32 Cyc', series: 'T32', subtitle: '500W full-color LED batten', use: 'Bright color cyc light; washes on large cycs and backdrops.',
     source: 'LED', color: 'fullcolor', form: 'linear',
     cct: [2700, 8000], cri: 96, tlci: 97, tm30: null, gm: null, engine: 'MSL multi-spectral LED (RGBBAL)',
     powerW: 500, battery: null, ip: 'IP20',
@@ -7048,7 +7048,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/t32-cyc',
   },
   {
-    id: 'rb-t32-cyc-slim', brand: 'Robe', model: 'T32 Cyc Slim', series: 'T32', subtitle: '500W full-color LED batten',
+    id: 'rb-t32-cyc-slim', brand: 'Robe', model: 'T32 Cyc Slim', series: 'T32', subtitle: '500W full-color LED batten', use: 'Slim bright color cyc light; large cyc and backdrop washes.',
     source: 'LED', color: 'fullcolor', form: 'linear',
     cct: [2700, 8000], cri: 96, tlci: 97, tm30: null, gm: null, engine: 'MSL multi-spectral LED (RGBBAL)',
     powerW: 500, battery: null, ip: 'IP20',
@@ -7060,7 +7060,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/t32-cyc-slim',
   },
   {
-    id: 'rb-tx1-posiprofile', brand: 'Robe', model: 'TX1 PosiProfile', series: 'TX1', subtitle: '640W daylight LED moving profile',
+    id: 'rb-tx1-posiprofile', brand: 'Robe', model: 'TX1 PosiProfile', series: 'TX1', subtitle: '640W daylight LED moving profile', use: 'Motorized daylight profile; remote-positioned key and specials in theatre and TV.',
     source: 'LED', color: 'daylight', form: 'movespot', moving: true, cctOpts: [3200],
     cct: [3200, 3200], cri: 95, tlci: 91, tm30: null, gm: null, engine: 'MSL white LED (3200K)',
     powerW: 640, battery: null, ip: 'IP20',
@@ -7077,7 +7077,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/tx1-posiprofile',
   },
   {
-    id: 'rb-tarrantula', brand: 'Robe', model: 'Tarrantula', series: 'Tarrantula', subtitle: '1000W full-color LED moving wash',
+    id: 'rb-tarrantula', brand: 'Robe', model: 'Tarrantula', series: 'Tarrantula', subtitle: '1000W full-color LED moving wash', use: 'Large moving wash with zoom; big stage washes and aerial looks.',
     source: 'LED', color: 'fullcolor', form: 'movewash', moving: true,
     cct: [2700, 8000], cri: 76, tlci: null, tm30: null, gm: null, engine: 'RGBW multichip',
     powerW: 1000, battery: null, ip: 'IP20',
@@ -7093,7 +7093,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/tarrantula',
   },
   {
-    id: 'rb-tetra1', brand: 'Robe', model: 'Tetra1', series: 'Tetra1', subtitle: '300W full-color LED batten',
+    id: 'rb-tetra1', brand: 'Robe', model: 'Tetra1', series: 'Tetra1', subtitle: '300W full-color LED batten', use: 'Color beam batten; aerial beam walls and stage eye candy.',
     source: 'LED', color: 'fullcolor', form: 'linear',
     cct: [2700, 8000], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBW multichip',
     powerW: 300, battery: null, ip: 'IP20',
@@ -7109,7 +7109,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/tetra1',
   },
   {
-    id: 'rb-tetra2', brand: 'Robe', model: 'Tetra2', series: 'Tetra2', subtitle: '600W full-color LED batten',
+    id: 'rb-tetra2', brand: 'Robe', model: 'Tetra2', series: 'Tetra2', subtitle: '600W full-color LED batten', use: 'Color beam batten with tilt; aerial beam walls and stage effects.',
     source: 'LED', color: 'fullcolor', form: 'linear',
     cct: [2700, 8000], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBW multichip',
     powerW: 600, battery: null, ip: 'IP20',
@@ -7125,7 +7125,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/tetra2',
   },
   {
-    id: 'rb-tetrax', brand: 'Robe', model: 'TetraX', series: 'TetraX', subtitle: '320W full-color LED moving beam / hybrid',
+    id: 'rb-tetrax', brand: 'Robe', model: 'TetraX', series: 'TetraX', subtitle: '320W full-color LED moving beam / hybrid', use: 'Moving color beam batten; aerial beam effects and eye candy.',
     source: 'LED', color: 'fullcolor', form: 'movebeam', moving: true,
     cct: [2700, 8000], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBW multichip',
     powerW: 320, battery: null, ip: 'IP20',
@@ -7141,7 +7141,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/tetrax',
   },
   {
-    id: 'rb-wtf', brand: 'Robe', model: 'WTF!', series: 'WTF!', subtitle: '1400W full-color LED strobe',
+    id: 'rb-wtf', brand: 'Robe', model: 'WTF!', series: 'WTF!', subtitle: '1400W full-color LED strobe', use: 'Weatherproof strobe/blinder; flashes, lightning and audience hits.',
     source: 'LED', color: 'fullcolor', form: 'strobe',
     cct: [2700, 8000], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBW multichip + white strobe',
     powerW: 1400, battery: null, ip: 'IP65',
@@ -7153,7 +7153,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/wtf',
   },
   {
-    id: 'rb-ibolt', brand: 'Robe', model: 'iBOLT', series: 'iBOLT', subtitle: '700W laser-phosphor moving beam / hybrid',
+    id: 'rb-ibolt', brand: 'Robe', model: 'iBOLT', series: 'iBOLT', subtitle: '700W laser-phosphor moving beam / hybrid', use: 'Weatherproof ultra-narrow beam; searchlight-style beams at very long throws.',
     source: 'LED', color: 'fullcolor', form: 'movebeam', moving: true,
     cct: [10000, 10000], cri: 70, tlci: null, tm30: null, gm: null, engine: 'Laser-phosphor white + CMY',
     powerW: 700, battery: null, ip: 'IP65',
@@ -7168,7 +7168,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/ibolt',
   },
   {
-    id: 'rb-ibar-15', brand: 'Robe', model: 'iBar 15', series: 'iBar', subtitle: '170W full-color LED batten',
+    id: 'rb-ibar-15', brand: 'Robe', model: 'iBar 15', series: 'iBar', subtitle: '170W full-color LED batten', use: 'Weatherproof color batten; uplighting, backgrounds and stage edges.',
     source: 'LED', color: 'fullcolor', form: 'linear',
     cct: [2700, 8000], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBW multichip',
     powerW: 170, battery: null, ip: 'IP65',
@@ -7182,7 +7182,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/ibar-15',
   },
   {
-    id: 'rb-ibeam-350', brand: 'Robe', model: 'iBeam 350', series: 'iBeam', subtitle: '450W full-color LED moving wash',
+    id: 'rb-ibeam-350', brand: 'Robe', model: 'iBeam 350', series: 'iBeam', subtitle: '450W full-color LED moving wash', use: 'Weatherproof moving wash/beam; outdoor stage washes and aerial beams.',
     source: 'LED', color: 'fullcolor', form: 'movewash', moving: true,
     cct: [2700, 8000], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBW multichip',
     powerW: 450, battery: null, ip: 'IP65',
@@ -7198,7 +7198,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/ibeam-350',
   },
   {
-    id: 'rb-iesprite', brand: 'Robe', model: 'iESPRITE', series: 'iESPRITE', subtitle: '950W white LED + CMY moving profile',
+    id: 'rb-iesprite', brand: 'Robe', model: 'iESPRITE', series: 'iESPRITE', subtitle: '950W white LED + CMY moving profile', use: 'Weatherproof moving profile; outdoor stages and festivals.',
     source: 'LED', color: 'fullcolor', form: 'movespot', moving: true,
     cct: [3000, 6700], cri: 70, tlci: null, tm30: null, gm: null, engine: 'White LED + CMY / CTO',
     powerW: 950, battery: null, ip: 'IP65',
@@ -7216,7 +7216,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/iesprite',
   },
   {
-    id: 'rb-iesprite-fresnel', brand: 'Robe', model: 'iESPRITE Fresnel', series: 'iESPRITE', subtitle: '950W white LED + CMY moving wash',
+    id: 'rb-iesprite-fresnel', brand: 'Robe', model: 'iESPRITE Fresnel', series: 'iESPRITE', subtitle: '950W white LED + CMY moving wash', use: 'Weatherproof moving Fresnel wash; outdoor stage washes.',
     source: 'LED', color: 'fullcolor', form: 'movewash', moving: true,
     cct: [3000, 6700], cri: null, tlci: null, tm30: null, gm: null, engine: 'White LED + CMY / CTO',
     powerW: 950, battery: null, ip: 'IP65',
@@ -7228,7 +7228,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/iesprite-fresnel',
   },
   {
-    id: 'rb-iesprite-ltl-fs', brand: 'Robe', model: 'iESPRITE LTL FS', series: 'iESPRITE', subtitle: '950W white LED + CMY moving profile',
+    id: 'rb-iesprite-ltl-fs', brand: 'Robe', model: 'iESPRITE LTL FS', series: 'iESPRITE', subtitle: '950W white LED + CMY moving profile', use: 'Weatherproof long-throw moving profile; arenas and outdoor stages.',
     source: 'LED', color: 'fullcolor', form: 'movespot', moving: true,
     cct: [3000, 6700], cri: null, tlci: null, tm30: null, gm: null, engine: 'White LED + CMY / CTO',
     powerW: 950, battery: null, ip: 'IP65',
@@ -7246,7 +7246,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/iesprite-ltl-fs',
   },
   {
-    id: 'rb-iesprite-ltl-wb', brand: 'Robe', model: 'iESPRITE LTL WB', series: 'iESPRITE', subtitle: '950W white LED + CMY moving wash',
+    id: 'rb-iesprite-ltl-wb', brand: 'Robe', model: 'iESPRITE LTL WB', series: 'iESPRITE', subtitle: '950W white LED + CMY moving wash', use: 'Weatherproof long-throw moving wash/beam; arenas and outdoor stages.',
     source: 'LED', color: 'fullcolor', form: 'movewash', moving: true,
     cct: [3000, 6700], cri: null, tlci: null, tm30: null, gm: null, engine: 'White LED + CMY / CTO',
     powerW: 950, battery: null, ip: 'IP65',
@@ -7264,7 +7264,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/iesprite-ltl-wb',
   },
   {
-    id: 'rb-iforte', brand: 'Robe', model: 'iFORTE', series: 'iFORTE', subtitle: '1250W white LED + CMY moving profile',
+    id: 'rb-iforte', brand: 'Robe', model: 'iFORTE', series: 'iFORTE', subtitle: '1250W white LED + CMY moving profile', use: 'Weatherproof bright moving profile; outdoor stages and festivals. Effect light.',
     source: 'LED', color: 'fullcolor', form: 'movespot', moving: true,
     cct: [3000, 6700], cri: 70, tlci: null, tm30: null, gm: null, engine: 'White LED + CMY / CTO',
     powerW: 1250, battery: null, ip: 'IP65',
@@ -7282,7 +7282,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/iforte',
   },
   {
-    id: 'rb-iforte-fs', brand: 'Robe', model: 'iFORTE FS', series: 'iFORTE', subtitle: '1250W white LED + CMY moving profile',
+    id: 'rb-iforte-fs', brand: 'Robe', model: 'iFORTE FS', series: 'iFORTE', subtitle: '1250W white LED + CMY moving profile', use: 'Weatherproof bright moving profile with shutters; outdoor stages.',
     source: 'LED', color: 'fullcolor', form: 'movespot', moving: true,
     cct: [3000, 6700], cri: 70, tlci: null, tm30: null, gm: null, engine: 'White LED + CMY / CTO',
     powerW: 1250, battery: null, ip: 'IP65',
@@ -7300,7 +7300,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/iforte-fs',
   },
   {
-    id: 'rb-iforte-fresnel', brand: 'Robe', model: 'iFORTE Fresnel', series: 'iFORTE', subtitle: '1250W white LED + CMY moving wash',
+    id: 'rb-iforte-fresnel', brand: 'Robe', model: 'iFORTE Fresnel', series: 'iFORTE', subtitle: '1250W white LED + CMY moving wash', use: 'Weatherproof bright moving Fresnel; outdoor stage washes.',
     source: 'LED', color: 'fullcolor', form: 'movewash', moving: true,
     cct: [3000, 6700], cri: 70, tlci: null, tm30: null, gm: null, engine: 'White LED + CMY / CTO',
     powerW: 1250, battery: null, ip: 'IP65',
@@ -7317,7 +7317,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/iforte-fresnel',
   },
   {
-    id: 'rb-iforte-ltx-fs', brand: 'Robe', model: 'iFORTE LTX FS', series: 'iFORTE', subtitle: '1250W white LED + CMY moving profile',
+    id: 'rb-iforte-ltx-fs', brand: 'Robe', model: 'iFORTE LTX FS', series: 'iFORTE', subtitle: '1250W white LED + CMY moving profile', use: 'Weatherproof long-throw moving profile; arena and stadium stages.',
     source: 'LED', color: 'fullcolor', form: 'movespot', moving: true,
     cct: [3000, 6700], cri: 80, tlci: 97, tm30: null, gm: null, engine: 'White LED + CMY / CTO',
     powerW: 1250, battery: null, ip: 'IP65',
@@ -7335,7 +7335,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/iforte-ltx-fs',
   },
   {
-    id: 'rb-iforte-ltx-wb', brand: 'Robe', model: 'iFORTE LTX WB', series: 'iFORTE', subtitle: '1250W white LED + CMY moving wash',
+    id: 'rb-iforte-ltx-wb', brand: 'Robe', model: 'iFORTE LTX WB', series: 'iFORTE', subtitle: '1250W white LED + CMY moving wash', use: 'Weatherproof long-throw moving wash/beam; arena, stadium and festival washes. Effect light, not a key.',
     source: 'LED', color: 'fullcolor', form: 'movewash', moving: true,
     cct: [3000, 6700], cri: 80, tlci: 97, tm30: null, gm: null, engine: 'White LED + CMY / CTO',
     powerW: 1250, battery: null, ip: 'IP65',
@@ -7353,7 +7353,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/iforte-ltx-wb',
   },
   {
-    id: 'rb-ipainte', brand: 'Robe', model: 'iPAINTE', series: 'iPAINTE', subtitle: '440W white LED + CMY moving profile',
+    id: 'rb-ipainte', brand: 'Robe', model: 'iPAINTE', series: 'iPAINTE', subtitle: '440W white LED + CMY moving profile', use: 'Weatherproof compact moving profile; outdoor and small stages.',
     source: 'LED', color: 'fullcolor', form: 'movespot', moving: true,
     cct: [3000, 6700], cri: 96, tlci: null, tm30: null, gm: null, engine: 'White LED + CMY / CTO',
     powerW: 440, battery: null, ip: 'IP65',
@@ -7369,7 +7369,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/ipainte',
   },
   {
-    id: 'rb-ipainte-ltm-wb', brand: 'Robe', model: 'iPAINTE LTM WB', series: 'iPAINTE', subtitle: '750W white LED + CMY moving wash',
+    id: 'rb-ipainte-ltm-wb', brand: 'Robe', model: 'iPAINTE LTM WB', series: 'iPAINTE', subtitle: '750W white LED + CMY moving wash', use: 'Weatherproof moving wash/beam; outdoor stage washes and beams.',
     source: 'LED', color: 'fullcolor', form: 'movewash', moving: true,
     cct: [3000, 6700], cri: null, tlci: null, tm30: null, gm: null, engine: 'White LED + CMY / CTO',
     powerW: 750, battery: null, ip: 'IP65',
@@ -7386,7 +7386,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/ipainte-ltm-wb',
   },
   {
-    id: 'rb-iparfect-150-fwq-rgba', brand: 'Robe', model: 'iParFect 150 FWQ RGBA', series: 'iParFect', subtitle: '220W full-color LED PAR / flood',
+    id: 'rb-iparfect-150-fwq-rgba', brand: 'Robe', model: 'iParFect 150 FWQ RGBA', series: 'iParFect', subtitle: '220W full-color LED PAR / flood', use: 'Weatherproof zoom color PAR; outdoor washes and uplighting.',
     source: 'LED', color: 'fullcolor', form: 'openface',
     cct: [2700, 8000], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBA multichip',
     powerW: 220, battery: null, ip: 'IP65',
@@ -7400,7 +7400,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/iparfect-150-fwq-rgba',
   },
   {
-    id: 'rb-iparfect-150-fwq-rgbw', brand: 'Robe', model: 'iParFect 150 FWQ RGBW', series: 'iParFect', subtitle: '220W full-color LED PAR / flood',
+    id: 'rb-iparfect-150-fwq-rgbw', brand: 'Robe', model: 'iParFect 150 FWQ RGBW', series: 'iParFect', subtitle: '220W full-color LED PAR / flood', use: 'Weatherproof zoom color PAR; outdoor washes and uplighting.',
     source: 'LED', color: 'fullcolor', form: 'openface',
     cct: [2700, 8000], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBW multichip',
     powerW: 220, battery: null, ip: 'IP65',
@@ -7414,7 +7414,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/iparfect-150-fwq-rgbw',
   },
   {
-    id: 'rb-ispiiderx', brand: 'Robe', model: 'iSpiiderX', series: 'iSpiiderX', subtitle: '700W full-color LED moving wash',
+    id: 'rb-ispiiderx', brand: 'Robe', model: 'iSpiiderX', series: 'iSpiiderX', subtitle: '700W full-color LED moving wash', use: 'Weatherproof moving wash with flower effect; outdoor stage color and eye candy.',
     source: 'LED', color: 'fullcolor', form: 'movewash', moving: true,
     cct: [2700, 8000], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBW multichip',
     powerW: 700, battery: null, ip: 'IP65',
@@ -7430,7 +7430,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/ispiiderx',
   },
   {
-    id: 'rb-it10-profile', brand: 'Robe', model: 'iT10 Profile', series: 'iT10', subtitle: '350W full-color LED ellipsoidal / profile',
+    id: 'rb-it10-profile', brand: 'Robe', model: 'iT10 Profile', series: 'iT10', subtitle: '350W full-color LED ellipsoidal / profile', use: 'Weatherproof static LED profile; outdoor shaped light and gobos.',
     source: 'LED', color: 'fullcolor', form: 'profile',
     cct: [2700, 8000], cri: 95, tlci: 91, tm30: null, gm: null, engine: 'MSL multi-spectral LED',
     powerW: 350, battery: null, ip: 'IP65',
@@ -7442,7 +7442,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/it10-profile',
   },
   {
-    id: 'rb-it12-fresnel', brand: 'Robe', model: 'iT12 Fresnel', series: 'iT12', subtitle: '600W full-color LED Fresnel',
+    id: 'rb-it12-fresnel', brand: 'Robe', model: 'iT12 Fresnel', series: 'iT12', subtitle: '600W full-color LED Fresnel', use: 'Weatherproof static LED Fresnel; outdoor key or wash.',
     source: 'LED', color: 'fullcolor', form: 'fresnel',
     cct: [2700, 8000], cri: 95, tlci: 91, tm30: null, gm: null, engine: 'MSL multi-spectral LED',
     powerW: 600, battery: null, ip: 'IP65',
@@ -7458,7 +7458,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/it12-fresnel',
   },
   {
-    id: 'rb-it12-pc', brand: 'Robe', model: 'iT12 PC', series: 'iT12', subtitle: '600W full-color LED Fresnel',
+    id: 'rb-it12-pc', brand: 'Robe', model: 'iT12 PC', series: 'iT12', subtitle: '600W full-color LED Fresnel', use: 'Weatherproof static LED PC; outdoor key or wash.',
     source: 'LED', color: 'fullcolor', form: 'fresnel',
     cct: [2700, 8000], cri: 95, tlci: 91, tm30: null, gm: null, engine: 'MSL multi-spectral LED',
     powerW: 600, battery: null, ip: 'IP65',
@@ -7474,7 +7474,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/it12-pc',
   },
   {
-    id: 'rb-it12-profile', brand: 'Robe', model: 'iT12 Profile', series: 'iT12', subtitle: '600W full-color LED ellipsoidal / profile',
+    id: 'rb-it12-profile', brand: 'Robe', model: 'iT12 Profile', series: 'iT12', subtitle: '600W full-color LED ellipsoidal / profile', use: 'Weatherproof static LED profile; outdoor shaped light and gobos.',
     source: 'LED', color: 'fullcolor', form: 'profile',
     cct: [2700, 8000], cri: 95, tlci: 91, tm30: null, gm: null, engine: 'MSL multi-spectral LED',
     powerW: 600, battery: null, ip: 'IP65',
@@ -7491,7 +7491,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/it12-profile',
   },
   {
-    id: 'rb-itetra2', brand: 'Robe', model: 'iTetra2', series: 'iTetra2', subtitle: '600W full-color LED batten',
+    id: 'rb-itetra2', brand: 'Robe', model: 'iTetra2', series: 'iTetra2', subtitle: '600W full-color LED batten', use: 'Weatherproof color beam batten; outdoor aerial beam walls.',
     source: 'LED', color: 'fullcolor', form: 'linear',
     cct: [2700, 8000], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBW multichip',
     powerW: 600, battery: null, ip: 'IP65',
@@ -7507,7 +7507,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/itetra2',
   },
   {
-    id: 'rb-minipointe', brand: 'Robe', model: 'miniPointe', series: 'miniPointe', subtitle: '260W discharge-lamp moving beam / hybrid',
+    id: 'rb-minipointe', brand: 'Robe', model: 'miniPointe', series: 'miniPointe', subtitle: '260W discharge-lamp moving beam / hybrid', use: 'Small discharge-lamp beam/spot; tight aerial beams and gobos.',
     source: 'HMI', color: 'daylight', form: 'movebeam', moving: true,
     cct: [8000, 8000], cri: 65, tlci: null, tm30: null, gm: null, engine: 'Discharge lamp + color wheel',
     powerW: 260, battery: null, ip: 'IP20',
@@ -7521,7 +7521,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/minipointe',
   },
   {
-    id: 'rb-mysvopatt', brand: 'Robe', model: 'mySVOPATT', series: 'mySVOPATT', subtitle: '2300W full-color LED strobe',
+    id: 'rb-mysvopatt', brand: 'Robe', model: 'mySVOPATT', series: 'mySVOPATT', subtitle: '2300W full-color LED strobe', use: 'Moving decorative strobe/blinder; in-frame set piece and flash effects.',
     source: 'LED', color: 'fullcolor', form: 'strobe', moving: true,
     cct: [2700, 8000], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBW multichip + white strobe',
     powerW: 2300, battery: null, ip: 'IP20',
@@ -7535,7 +7535,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/mysvopatt',
   },
   {
-    id: 'rb-onepatt', brand: 'Robe', model: 'onePATT', series: 'onePATT', subtitle: '240W full-color LED decorative effect',
+    id: 'rb-onepatt', brand: 'Robe', model: 'onePATT', series: 'onePATT', subtitle: '240W full-color LED decorative effect', use: 'Full-color LED decorative fixture; in-frame retro set piece with color.',
     source: 'LED', color: 'fullcolor', form: 'decor',
     cct: [2700, 8000], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBW multichip',
     powerW: 240, battery: null, ip: 'IP20',
@@ -7547,7 +7547,7 @@ window.LIGHTS = [
     url: 'https://www.robe.cz/onepatt',
   },
   {
-    id: 'rb-picklepatt', brand: 'Robe', model: 'picklePATT', series: 'picklePATT', subtitle: '575W tungsten decorative effect',
+    id: 'rb-picklepatt', brand: 'Robe', model: 'picklePATT', series: 'picklePATT', subtitle: '575W tungsten decorative effect', use: 'Tungsten decorative fixture; in-frame retro set piece and warm eye candy.',
     source: 'Tungsten', color: 'tungsten', form: 'decor',
     cct: [3050, 3050], cri: null, tlci: null, tm30: null, gm: null, engine: null,
     powerW: 575, battery: null, ip: 'IP20',
@@ -7560,7 +7560,7 @@ window.LIGHTS = [
   },
   // ---------------- MARTIN (martin.com product pages; lux at 3 m converted from peak candela in Martin IES files) ----------------
   {
-    id: 'mt-atomic-3000-led', brand: 'Martin', model: 'Atomic 3000 LED', series: 'Atomic', subtitle: '740W daylight LED strobe',
+    id: 'mt-atomic-3000-led', brand: 'Martin', model: 'Atomic 3000 LED', series: 'Atomic', subtitle: '740W daylight LED strobe', use: 'LED strobe/blinder; flashes, lightning effects and audience hits.',
     source: 'LED', color: 'daylight', form: 'strobe',
     cct: [5700, 5700], cri: null, tlci: null, tm30: null, gm: null, engine: null,
     powerW: 740, battery: null, ip: 'IP20',
@@ -7574,7 +7574,7 @@ window.LIGHTS = [
     url: 'https://www.martin.com/en-US/products/atomic-3000-led',
   },
   {
-    id: 'mt-elp-cl', brand: 'Martin', model: 'ELP CL', series: 'ELP', subtitle: '259W full-color LED ellipsoidal / profile',
+    id: 'mt-elp-cl', brand: 'Martin', model: 'ELP CL', series: 'ELP', subtitle: '259W full-color LED ellipsoidal / profile', use: 'Full-color LED ellipsoidal; shaped light, cuts and gobos.',
     source: 'LED', color: 'fullcolor', form: 'profile',
     cct: [2000, 10000], cri: 85, tlci: null, tm30: null, gm: null, engine: 'RGBAL (red, green, blue, amber, lime)',
     powerW: 259, battery: null, ip: 'IP20',
@@ -7593,7 +7593,7 @@ window.LIGHTS = [
     url: 'https://www.martin.com/en-US/products/elp-cl',
   },
   {
-    id: 'mt-elp-cl-ip', brand: 'Martin', model: 'ELP CL IP', series: 'ELP', subtitle: '259W full-color LED ellipsoidal / profile',
+    id: 'mt-elp-cl-ip', brand: 'Martin', model: 'ELP CL IP', series: 'ELP', subtitle: '259W full-color LED ellipsoidal / profile', use: 'Weatherproof full-color LED ellipsoidal; outdoor shaped light and gobos.',
     source: 'LED', color: 'fullcolor', form: 'profile',
     cct: [2000, 10000], cri: 85, tlci: null, tm30: null, gm: null, engine: 'RGBAL (red, green, blue, amber, lime)',
     powerW: 259, battery: null, ip: 'IP65',
@@ -7611,7 +7611,7 @@ window.LIGHTS = [
     url: 'https://www.martin.com/en-US/products/elp-cl-ip',
   },
   {
-    id: 'mt-elp-manet-8f', brand: 'Martin', model: 'ELP MANET 8f', series: 'ELP', subtitle: '530W full-color LED Fresnel',
+    id: 'mt-elp-manet-8f', brand: 'Martin', model: 'ELP MANET 8f', series: 'ELP', subtitle: '530W full-color LED Fresnel', use: 'Full-color LED Fresnel; theatre and studio key or wash.',
     source: 'LED', color: 'fullcolor', form: 'fresnel',
     cct: [1850, 12500], cri: 90, tlci: 98, tm30: null, gm: null, engine: 'RGBALC COB (red, green, blue, amber, lime, cyan)',
     powerW: 530, battery: null, ip: 'IP20',
@@ -7628,7 +7628,7 @@ window.LIGHTS = [
     url: 'https://www.martin.com/en-US/products/elp-manet-8f',
   },
   {
-    id: 'mt-elp-par', brand: 'Martin', model: 'ELP PAR', series: 'ELP', subtitle: '300W full-color LED PAR / flood',
+    id: 'mt-elp-par', brand: 'Martin', model: 'ELP PAR', series: 'ELP', subtitle: '300W full-color LED PAR / flood', use: 'Zoom color LED PAR; theatre and set washes, backgrounds.',
     source: 'LED', color: 'fullcolor', form: 'openface',
     cct: [1800, 12850], cri: 70, tlci: 61, tm30: null, gm: null, engine: 'RGBW multichip',
     powerW: 300, battery: null, ip: 'IP20',
@@ -7644,7 +7644,7 @@ window.LIGHTS = [
     url: 'https://www.martin.com/en-US/products/elp-par',
   },
   {
-    id: 'mt-elp-par-ip', brand: 'Martin', model: 'ELP PAR IP', series: 'ELP', subtitle: '300W full-color LED PAR / flood',
+    id: 'mt-elp-par-ip', brand: 'Martin', model: 'ELP PAR IP', series: 'ELP', subtitle: '300W full-color LED PAR / flood', use: 'Weatherproof zoom color PAR; outdoor washes and uplighting.',
     source: 'LED', color: 'fullcolor', form: 'openface',
     cct: [1800, 12850], cri: 70, tlci: 61, tm30: null, gm: null, engine: 'RGBW multichip',
     powerW: 300, battery: null, ip: 'IP65',
@@ -7660,7 +7660,7 @@ window.LIGHTS = [
     url: 'https://www.martin.com/en-US/products/elp-par-ip',
   },
   {
-    id: 'mt-era-150-wash', brand: 'Martin', model: 'ERA 150 Wash', series: 'ERA', subtitle: '315W full-color LED moving wash',
+    id: 'mt-era-150-wash', brand: 'Martin', model: 'ERA 150 Wash', series: 'ERA', subtitle: '315W full-color LED moving wash', use: 'Small moving wash; stage and TV color washes, backlight.',
     source: 'LED', color: 'fullcolor', form: 'movewash', moving: true,
     cct: [1800, 12850], cri: 70, tlci: 56, tm30: null, gm: null, engine: 'RGBW multichip',
     powerW: 315, battery: null, ip: 'IP20',
@@ -7676,7 +7676,7 @@ window.LIGHTS = [
     url: 'https://www.martin.com/en-US/products/era-150-wash',
   },
   {
-    id: 'mt-era-300-profile', brand: 'Martin', model: 'ERA 300 Profile', series: 'ERA', subtitle: '374W white LED + CMY moving profile',
+    id: 'mt-era-300-profile', brand: 'Martin', model: 'ERA 300 Profile', series: 'ERA', subtitle: '374W white LED + CMY moving profile', use: 'Compact moving profile; small stages, TV and events.',
     source: 'LED', color: 'fullcolor', form: 'movespot', moving: true,
     cct: [6500, 6500], cri: 70, tlci: null, tm30: null, gm: null, engine: 'White LED + CMY / CTO',
     powerW: 374, battery: null, ip: 'IP20',
@@ -7688,7 +7688,7 @@ window.LIGHTS = [
     url: 'https://www.martin.com/en-US/products/era-300-profile',
   },
   {
-    id: 'mt-era-400-performance-cld', brand: 'Martin', model: 'ERA 400 Performance CLD', series: 'ERA', subtitle: '455W white LED + CMY moving profile',
+    id: 'mt-era-400-performance-cld', brand: 'Martin', model: 'ERA 400 Performance CLD', series: 'ERA', subtitle: '455W white LED + CMY moving profile', use: 'Moving profile with shutters; theatre, TV and mid-size stages.',
     source: 'LED', color: 'fullcolor', form: 'movespot', moving: true,
     cct: [6500, 6500], cri: 70, tlci: null, tm30: null, gm: null, engine: 'White LED + CMY / CTO',
     powerW: 455, battery: null, ip: 'IP20',
@@ -7704,7 +7704,7 @@ window.LIGHTS = [
     url: 'https://www.martin.com/en-US/products/era-400-performance-cld',
   },
   {
-    id: 'mt-era-600-performance', brand: 'Martin', model: 'ERA 600 Performance', series: 'ERA', subtitle: '856W white LED + CMY moving profile',
+    id: 'mt-era-600-performance', brand: 'Martin', model: 'ERA 600 Performance', series: 'ERA', subtitle: '856W white LED + CMY moving profile', use: 'Moving profile with shutters; theatre, touring and TV stage looks.',
     source: 'LED', color: 'fullcolor', form: 'movespot', moving: true,
     cct: [2700, 6500], cri: 70, tlci: null, tm30: null, gm: null, engine: 'White LED + CMY / CTO',
     powerW: 856, battery: null, ip: 'IP20',
@@ -7721,7 +7721,7 @@ window.LIGHTS = [
     url: 'https://www.martin.com/en-US/products/era-600-performance',
   },
   {
-    id: 'mt-era-600-profile', brand: 'Martin', model: 'ERA 600 Profile', series: 'ERA', subtitle: '856W white LED + CMY moving profile',
+    id: 'mt-era-600-profile', brand: 'Martin', model: 'ERA 600 Profile', series: 'ERA', subtitle: '856W white LED + CMY moving profile', use: 'Moving profile with gobos; touring and TV stage looks.',
     source: 'LED', color: 'fullcolor', form: 'movespot', moving: true,
     cct: [2700, 6500], cri: 70, tlci: null, tm30: null, gm: null, engine: 'White LED + CMY / CTO',
     powerW: 856, battery: null, ip: 'IP20',
@@ -7738,7 +7738,7 @@ window.LIGHTS = [
     url: 'https://www.martin.com/en-US/products/era-600-profile',
   },
   {
-    id: 'mt-era-700-performance-ip', brand: 'Martin', model: 'ERA 700 Performance IP', series: 'ERA', subtitle: '990W white LED + CMY moving profile',
+    id: 'mt-era-700-performance-ip', brand: 'Martin', model: 'ERA 700 Performance IP', series: 'ERA', subtitle: '990W white LED + CMY moving profile', use: 'Weatherproof moving profile with shutters; outdoor stages and festivals.',
     source: 'LED', color: 'fullcolor', form: 'movespot', moving: true,
     cct: [2700, 6500], cri: 90, tlci: 73, tm30: null, gm: null, engine: 'White LED + CMY / CTO',
     powerW: 990, battery: null, ip: 'IP65',
@@ -7754,7 +7754,7 @@ window.LIGHTS = [
     url: 'https://www.martin.com/en-US/products/era-700-performance-ip',
   },
   {
-    id: 'mt-era-800-performance', brand: 'Martin', model: 'ERA 800 Performance', series: 'ERA', subtitle: '1397W white LED + CMY moving profile',
+    id: 'mt-era-800-performance', brand: 'Martin', model: 'ERA 800 Performance', series: 'ERA', subtitle: '1397W white LED + CMY moving profile', use: 'Bright moving profile with shutters; large theatre, touring and TV stages.',
     source: 'LED', color: 'fullcolor', form: 'movespot', moving: true,
     cct: [2700, 6500], cri: 70, tlci: null, tm30: null, gm: null, engine: 'White LED + CMY / CTO',
     powerW: 1397, battery: null, ip: 'IP20',
@@ -7771,7 +7771,7 @@ window.LIGHTS = [
     url: 'https://www.martin.com/en-US/products/era-800-performance',
   },
   {
-    id: 'mt-mac-aura-pxl', brand: 'Martin', model: 'MAC Aura PXL', series: 'MAC Aura', subtitle: '560W full-color LED moving wash',
+    id: 'mt-mac-aura-pxl', brand: 'Martin', model: 'MAC Aura PXL', series: 'MAC Aura', subtitle: '560W full-color LED moving wash', use: 'Pixel moving wash; stage color washes and in-frame eye candy.',
     source: 'LED', color: 'fullcolor', form: 'movewash', moving: true,
     cct: [2000, 10000], cri: 73, tlci: 61, tm30: null, gm: null, engine: 'RGBW multichip',
     powerW: 560, battery: null, ip: 'IP20',
@@ -7787,7 +7787,7 @@ window.LIGHTS = [
     url: 'https://www.martin.com/en-US/products/mac-aura-pxl',
   },
   {
-    id: 'mt-mac-aura-raven-xip', brand: 'Martin', model: 'MAC Aura Raven XIP', series: 'MAC Aura', subtitle: '1120W full-color LED moving wash',
+    id: 'mt-mac-aura-raven-xip', brand: 'Martin', model: 'MAC Aura Raven XIP', series: 'MAC Aura', subtitle: '1120W full-color LED moving wash', use: 'Weatherproof bright moving wash; large and outdoor stage washes.',
     source: 'LED', color: 'fullcolor', form: 'movewash', moving: true,
     cct: [2000, 12850], cri: 82, tlci: 84, tm30: null, gm: null, engine: 'RGBL multichip',
     powerW: 1120, battery: null, ip: 'IP54',
@@ -7803,7 +7803,7 @@ window.LIGHTS = [
     url: 'https://www.martin.com/en-US/products/mac-aura-raven-xip',
   },
   {
-    id: 'mt-mac-aura-xb', brand: 'Martin', model: 'MAC Aura XB', series: 'MAC Aura', subtitle: '400W full-color LED moving wash',
+    id: 'mt-mac-aura-xb', brand: 'Martin', model: 'MAC Aura XB', series: 'MAC Aura', subtitle: '400W full-color LED moving wash', use: 'Popular moving wash; stage color washes, backlight and in-frame glow.',
     source: 'LED', color: 'fullcolor', form: 'movewash', moving: true,
     cct: [2500, 10000], cri: 67, tlci: 48, tm30: null, gm: null, engine: 'RGBW multichip',
     powerW: 400, battery: null, ip: 'IP20',
@@ -7819,7 +7819,7 @@ window.LIGHTS = [
     url: 'https://www.martin.com/en-US/products/mac-aura-xb',
   },
   {
-    id: 'mt-mac-aura-xip', brand: 'Martin', model: 'MAC Aura XIP', series: 'MAC Aura', subtitle: '340W full-color LED moving wash',
+    id: 'mt-mac-aura-xip', brand: 'Martin', model: 'MAC Aura XIP', series: 'MAC Aura', subtitle: '340W full-color LED moving wash', use: 'Weatherproof moving wash; outdoor stage color washes.',
     source: 'LED', color: 'fullcolor', form: 'movewash', moving: true,
     cct: [2000, 12850], cri: 71, tlci: 57, tm30: null, gm: null, engine: 'RGBW multichip',
     powerW: 340, battery: null, ip: 'IP54',
@@ -7835,7 +7835,7 @@ window.LIGHTS = [
     url: 'https://www.martin.com/en-US/products/mac-aura-xip',
   },
   {
-    id: 'mt-mac-encore-performance-cld', brand: 'Martin', model: 'MAC Encore Performance CLD', series: 'MAC Encore', subtitle: '596W white LED + CMY moving profile',
+    id: 'mt-mac-encore-performance-cld', brand: 'Martin', model: 'MAC Encore Performance CLD', series: 'MAC Encore', subtitle: '596W white LED + CMY moving profile', use: 'Quiet moving profile with shutters; theatre and TV key and specials.',
     source: 'LED', color: 'fullcolor', form: 'movespot', moving: true,
     cct: [2700, 6000], cri: 80, tlci: 70, tm30: null, gm: null, engine: 'White LED + CMY / CTO',
     powerW: 596, battery: null, ip: 'IP20',
@@ -7851,7 +7851,7 @@ window.LIGHTS = [
     url: 'https://www.martin.com/en-US/products/mac-encore-performance-cld',
   },
   {
-    id: 'mt-mac-encore-performance-wrm', brand: 'Martin', model: 'MAC Encore Performance WRM', series: 'MAC Encore', subtitle: '596W full-color LED moving profile',
+    id: 'mt-mac-encore-performance-wrm', brand: 'Martin', model: 'MAC Encore Performance WRM', series: 'MAC Encore', subtitle: '596W full-color LED moving profile', use: 'Quiet warm-white moving profile; theatre and TV key and specials.',
     source: 'LED', color: 'fullcolor', form: 'movespot', moving: true,
     cct: [3000, 7000], cri: 90, tlci: 90, tm30: null, gm: null, engine: 'Warm white LED (3000K) + CMY / CTB',
     powerW: 596, battery: null, ip: 'IP20',
@@ -7867,7 +7867,7 @@ window.LIGHTS = [
     url: 'https://www.martin.com/en-US/products/mac-encore-performance-wrm',
   },
   {
-    id: 'mt-mac-encore-two', brand: 'Martin', model: 'MAC Encore Two', series: 'MAC Encore', subtitle: '1040W white LED + CMY moving profile',
+    id: 'mt-mac-encore-two', brand: 'Martin', model: 'MAC Encore Two', series: 'MAC Encore', subtitle: '1040W white LED + CMY moving profile', use: 'Quiet bright moving profile; theatre and broadcast key light.',
     source: 'LED', color: 'fullcolor', form: 'movespot', moving: true,
     cct: [2600, 5600], cri: 90, tlci: 90, tm30: null, gm: null, engine: 'White LED + CMY / CTO',
     powerW: 1040, battery: null, ip: 'IP20',
@@ -7885,7 +7885,7 @@ window.LIGHTS = [
     url: 'https://www.martin.com/en-US/products/mac-encore-two',
   },
   {
-    id: 'mt-mac-encore-wash-cld', brand: 'Martin', model: 'MAC Encore Wash CLD', series: 'MAC Encore', subtitle: '596W white LED + CMY moving wash',
+    id: 'mt-mac-encore-wash-cld', brand: 'Martin', model: 'MAC Encore Wash CLD', series: 'MAC Encore', subtitle: '596W white LED + CMY moving wash', use: 'Quiet moving wash; theatre and TV stage washes.',
     source: 'LED', color: 'fullcolor', form: 'movewash', moving: true,
     cct: [2700, 6000], cri: 80, tlci: 70, tm30: null, gm: null, engine: 'White LED + CMY / CTO',
     powerW: 596, battery: null, ip: 'IP20',
@@ -7904,7 +7904,7 @@ window.LIGHTS = [
     url: 'https://www.martin.com/en-US/products/mac-encore-wash-cld',
   },
   {
-    id: 'mt-mac-encore-wash-wrm', brand: 'Martin', model: 'MAC Encore Wash WRM', series: 'MAC Encore', subtitle: '596W full-color LED moving wash',
+    id: 'mt-mac-encore-wash-wrm', brand: 'Martin', model: 'MAC Encore Wash WRM', series: 'MAC Encore', subtitle: '596W full-color LED moving wash', use: 'Quiet warm-white moving wash; theatre and TV stage washes.',
     source: 'LED', color: 'fullcolor', form: 'movewash', moving: true,
     cct: [3000, 7000], cri: 90, tlci: 90, tm30: null, gm: null, engine: 'Warm white LED (3000K) + CMY / CTB',
     powerW: 596, battery: null, ip: 'IP20',
@@ -7923,7 +7923,7 @@ window.LIGHTS = [
     url: 'https://www.martin.com/en-US/products/mac-encore-wash-wrm',
   },
   {
-    id: 'mt-mac-one', brand: 'Martin', model: 'MAC One', series: 'MAC One', subtitle: '180W full-color LED moving wash',
+    id: 'mt-mac-one', brand: 'Martin', model: 'MAC One', series: 'MAC One', subtitle: '180W full-color LED moving wash', use: 'Small moving wash; stage backlight, color washes and in-frame looks.',
     source: 'LED', color: 'fullcolor', form: 'movewash', moving: true,
     cct: [2000, 12850], cri: 77, tlci: 68, tm30: null, gm: null, engine: 'RGBL LED',
     powerW: 180, battery: null, ip: 'IP20',
@@ -7939,7 +7939,7 @@ window.LIGHTS = [
     url: 'https://www.martin.com/en-US/products/mac-one',
   },
   {
-    id: 'mt-mac-one-beam', brand: 'Martin', model: 'MAC One Beam', series: 'MAC One', subtitle: '55W laser-phosphor moving beam / hybrid',
+    id: 'mt-mac-one-beam', brand: 'Martin', model: 'MAC One Beam', series: 'MAC One', subtitle: '55W laser-phosphor moving beam / hybrid', use: 'Tiny laser-phosphor beam mover; razor-thin aerial beams and eye candy.',
     source: 'LED', color: 'fullcolor', form: 'movebeam', moving: true,
     cct: [2000, 12850], cri: 72, tlci: 37, tm30: null, gm: null, engine: 'Laser-illuminated white + CMY',
     powerW: 55, battery: null, ip: 'IP20',
@@ -7953,7 +7953,7 @@ window.LIGHTS = [
     url: 'https://www.martin.com/en-US/products/mac-one-beam',
   },
   {
-    id: 'mt-mac-quantum-xip', brand: 'Martin', model: 'MAC Quantum XIP', series: 'MAC Quantum', subtitle: '708W white LED + CMY moving profile',
+    id: 'mt-mac-quantum-xip', brand: 'Martin', model: 'MAC Quantum XIP', series: 'MAC Quantum', subtitle: '708W white LED + CMY moving profile', use: 'Weatherproof moving profile; outdoor stages and festivals.',
     source: 'LED', color: 'fullcolor', form: 'movespot', moving: true,
     cct: [2000, 12850], cri: 71, tlci: 47, tm30: null, gm: null, engine: 'White LED + CMY / CTO',
     powerW: 708, battery: null, ip: 'IP54',
@@ -7971,7 +7971,7 @@ window.LIGHTS = [
     url: 'https://www.martin.com/en-US/products/mac-quantum-xip',
   },
   {
-    id: 'mt-mac-ultra-performance', brand: 'Martin', model: 'MAC Ultra Performance', series: 'MAC Ultra', subtitle: '1450W white LED + CMY moving profile',
+    id: 'mt-mac-ultra-performance', brand: 'Martin', model: 'MAC Ultra Performance', series: 'MAC Ultra', subtitle: '1450W white LED + CMY moving profile', use: 'Very bright moving profile with shutters; arena, touring and TV stages. Effect light.',
     source: 'LED', color: 'fullcolor', form: 'movespot', moving: true,
     cct: [2850, 5800], cri: 66, tlci: null, tm30: null, gm: null, engine: 'White LED + CMY / CTO',
     powerW: 1450, battery: null, ip: 'IP20',
@@ -7985,7 +7985,7 @@ window.LIGHTS = [
     url: 'https://www.martin.com/en-US/products/mac-ultra-performance',
   },
   {
-    id: 'mt-mac-ultra-wash', brand: 'Martin', model: 'MAC Ultra Wash', series: 'MAC Ultra', subtitle: '1450W white LED + CMY moving wash',
+    id: 'mt-mac-ultra-wash', brand: 'Martin', model: 'MAC Ultra Wash', series: 'MAC Ultra', subtitle: '1450W white LED + CMY moving wash', use: 'Very bright moving wash; arena and TV stage washes. Effect light, not a key.',
     source: 'LED', color: 'fullcolor', form: 'movewash', moving: true,
     cct: [2850, 5800], cri: 66, tlci: null, tm30: null, gm: null, engine: 'White LED + CMY / CTO',
     powerW: 1450, battery: null, ip: 'IP20',
@@ -8002,7 +8002,7 @@ window.LIGHTS = [
     url: 'https://www.martin.com/en-US/products/mac-ultra-wash',
   },
   {
-    id: 'mt-mac-viper-xip', brand: 'Martin', model: 'MAC Viper XIP', series: 'MAC Viper', subtitle: '1040W white LED + CMY moving profile',
+    id: 'mt-mac-viper-xip', brand: 'Martin', model: 'MAC Viper XIP', series: 'MAC Viper', subtitle: '1040W white LED + CMY moving profile', use: 'Weatherproof moving profile; outdoor stages and festivals.',
     source: 'LED', color: 'fullcolor', form: 'movespot', moving: true,
     cct: [2850, 5800], cri: 68, tlci: 44, tm30: null, gm: null, engine: 'White LED + CMY / CTO',
     powerW: 1040, battery: null, ip: 'IP54',
@@ -8020,7 +8020,7 @@ window.LIGHTS = [
     url: 'https://www.martin.com/en-US/products/mac-viper-xip',
   },
   {
-    id: 'mt-vdo-atomic-bold', brand: 'Martin', model: 'VDO Atomic Bold', series: 'VDO Atomic', subtitle: '400W full-color LED strobe',
+    id: 'mt-vdo-atomic-bold', brand: 'Martin', model: 'VDO Atomic Bold', series: 'VDO Atomic', subtitle: '400W full-color LED strobe', use: 'Weatherproof strobe/blinder; flashes, audience hits and pixel effects.',
     source: 'LED', color: 'fullcolor', form: 'strobe',
     cct: [2000, 11000], cri: 83, tlci: 85, tm30: null, gm: null, engine: 'RGB LED',
     powerW: 400, battery: null, ip: 'IP65',
@@ -8035,7 +8035,7 @@ window.LIGHTS = [
     url: 'https://www.martin.com/en-US/products/vdo-atomic-bold',
   },
   {
-    id: 'mt-vdo-atomic-dot-cld', brand: 'Martin', model: 'VDO Atomic Dot CLD', series: 'VDO Atomic', subtitle: '55W full-color LED strobe',
+    id: 'mt-vdo-atomic-dot-cld', brand: 'Martin', model: 'VDO Atomic Dot CLD', series: 'VDO Atomic', subtitle: '55W full-color LED strobe', use: 'Small weatherproof strobe dot; in-frame eye candy and flashes.',
     source: 'LED', color: 'fullcolor', form: 'strobe',
     cct: [2000, 11000], cri: 80, tlci: null, tm30: null, gm: null, engine: 'RGB + cool white LED',
     powerW: 55, battery: null, ip: 'IP65',
@@ -8050,7 +8050,7 @@ window.LIGHTS = [
     url: 'https://www.martin.com/en-US/products/vdo-atomic-dot-cld',
   },
   {
-    id: 'mt-vdo-atomic-dot-wrm', brand: 'Martin', model: 'VDO Atomic Dot WRM', series: 'VDO Atomic', subtitle: '55W full-color LED strobe',
+    id: 'mt-vdo-atomic-dot-wrm', brand: 'Martin', model: 'VDO Atomic Dot WRM', series: 'VDO Atomic', subtitle: '55W full-color LED strobe', use: 'Small weatherproof warm strobe dot; in-frame eye candy and tungsten-style flashes.',
     source: 'LED', color: 'fullcolor', form: 'strobe',
     cct: [2000, 11000], cri: 84, tlci: null, tm30: null, gm: null, engine: 'RGB + warm white LED',
     powerW: 55, battery: null, ip: 'IP65',
@@ -8065,7 +8065,7 @@ window.LIGHTS = [
     url: 'https://www.martin.com/en-US/products/vdo-atomic-dot-wrm',
   },
   {
-    id: 'mt-vdo-sceptron-xb', brand: 'Martin', model: 'VDO Sceptron XB', series: 'VDO Sceptron', subtitle: '30W full-color LED batten',
+    id: 'mt-vdo-sceptron-xb', brand: 'Martin', model: 'VDO Sceptron XB', series: 'VDO Sceptron', subtitle: '30W full-color LED batten', use: 'Weatherproof pixel batten; in-frame lines, set edges and video effects.',
     source: 'LED', color: 'fullcolor', form: 'linear',
     cct: [1800, 12850], cri: 78, tlci: 61, tm30: null, gm: null, engine: 'RGBW LED',
     powerW: 30, battery: null, ip: 'IP65',
@@ -8080,7 +8080,7 @@ window.LIGHTS = [
   },
   // ---------------- ELATION (elationlighting.com product pages + Elation photometric test reports; lux at 3 m from the report tables) ----------------
   {
-    id: 'el-artiste-mondrian', brand: 'Elation', model: 'Artiste Mondrian', series: 'Artiste', subtitle: '1500W white LED + CMY moving profile',
+    id: 'el-artiste-mondrian', brand: 'Elation', model: 'Artiste Mondrian', series: 'Artiste', subtitle: '1500W white LED + CMY moving profile', use: 'Bright moving profile with shutters; theatre, touring and TV stage looks.',
     source: 'LED', color: 'fullcolor', form: 'movespot', moving: true,
     cct: [2800, 6500], cri: 71, tlci: 48, tm30: null, gm: null, engine: 'White LED + CMY / CTO',
     powerW: 1500, battery: null, ip: 'IP20',
@@ -8097,7 +8097,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/artiste-mondrian',
   },
   {
-    id: 'el-artiste-monet', brand: 'Elation', model: 'Artiste Monet', series: 'Artiste', subtitle: '1400W white LED + CMY moving profile',
+    id: 'el-artiste-monet', brand: 'Elation', model: 'Artiste Monet', series: 'Artiste', subtitle: '1400W white LED + CMY moving profile', use: 'Bright moving profile with shutters; theatre and broadcast stage looks.',
     source: 'LED', color: 'fullcolor', form: 'movespot', moving: true,
     cct: [2700, 6500], cri: 73, tlci: 47, tm30: null, gm: null, engine: 'White LED + CMY / CTO',
     powerW: 1400, battery: null, ip: 'IP20',
@@ -8114,7 +8114,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/artiste-monet',
   },
   {
-    id: 'el-artiste-rembrandt', brand: 'Elation', model: 'Artiste Rembrandt', series: 'Artiste', subtitle: '1300W white LED + CMY moving wash',
+    id: 'el-artiste-rembrandt', brand: 'Elation', model: 'Artiste Rembrandt', series: 'Artiste', subtitle: '1300W white LED + CMY moving wash', use: 'Bright moving wash; theatre and TV stage washes.',
     source: 'LED', color: 'fullcolor', form: 'movewash', moving: true,
     cct: [2800, 6500], cri: 70, tlci: 44, tm30: null, gm: null, engine: 'White LED + CMY / CTO',
     powerW: 1300, battery: null, ip: 'IP20',
@@ -8132,7 +8132,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/artiste-rembrandt',
   },
   {
-    id: 'el-dartz-360', brand: 'Elation', model: 'DARTZ 360', series: 'DARTZ', subtitle: '154W full-color LED moving beam / hybrid',
+    id: 'el-dartz-360', brand: 'Elation', model: 'DARTZ 360', series: 'DARTZ', subtitle: '154W full-color LED moving beam / hybrid', use: 'Small beam mover with continuous rotation; aerial beams and eye candy.',
     source: 'LED', color: 'fullcolor', form: 'movebeam', moving: true,
     cct: [17400, 17400], cri: 82, tlci: null, tm30: null, gm: null, engine: 'RGB',
     powerW: 154, battery: null, ip: 'IP20',
@@ -8147,7 +8147,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/dartz-360',
   },
   {
-    id: 'el-dtw-blinder-350-ip', brand: 'Elation', model: 'DTW Blinder 350 IP', series: 'DTW', subtitle: '310W tungsten-balanced LED PAR / flood',
+    id: 'el-dtw-blinder-350-ip', brand: 'Elation', model: 'DTW Blinder 350 IP', series: 'DTW', subtitle: '310W tungsten-balanced LED PAR / flood', use: 'Weatherproof warm-dim blinder; audience hits and tungsten-style glow.',
     source: 'LED', color: 'tungsten', form: 'openface',
     cct: [2000, 3100], cri: null, tlci: null, tm30: null, gm: null, engine: 'Warm white + amber COB',
     powerW: 310, battery: null, ip: 'IP65',
@@ -8159,7 +8159,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/dtw-blinder-350-ip',
   },
   {
-    id: 'el-dtw-blinder-700-ip', brand: 'Elation', model: 'DTW Blinder 700 IP', series: 'DTW', subtitle: '680W tungsten-balanced LED PAR / flood',
+    id: 'el-dtw-blinder-700-ip', brand: 'Elation', model: 'DTW Blinder 700 IP', series: 'DTW', subtitle: '680W tungsten-balanced LED PAR / flood', use: 'Weatherproof warm-dim blinder; audience hits and big tungsten-style glow.',
     source: 'LED', color: 'tungsten', form: 'openface',
     cct: [2000, 3100], cri: null, tlci: null, tm30: null, gm: null, engine: 'Warm white + amber COB',
     powerW: 680, battery: null, ip: 'IP65',
@@ -8171,7 +8171,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/dtw-blinder-700-ip',
   },
   {
-    id: 'el-fuze-max-profile', brand: 'Elation', model: 'FUZE Max Profile', series: 'FUZE', subtitle: '1126W full-color LED moving profile',
+    id: 'el-fuze-max-profile', brand: 'Elation', model: 'FUZE Max Profile', series: 'FUZE', subtitle: '1126W full-color LED moving profile', use: 'Bright moving profile with shutters; touring and TV stages.',
     source: 'LED', color: 'fullcolor', form: 'movespot', moving: true,
     cct: [2400, 8500], cri: 92, tlci: 95, tm30: null, gm: null, engine: 'RGBMA (red, green, blue, mint, amber)',
     powerW: 1126, battery: null, ip: 'IP20',
@@ -8188,7 +8188,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/fuze-max-profile',
   },
   {
-    id: 'el-fuze-max-spot', brand: 'Elation', model: 'FUZE Max Spot', series: 'FUZE', subtitle: '1214W full-color LED moving profile',
+    id: 'el-fuze-max-spot', brand: 'Elation', model: 'FUZE Max Spot', series: 'FUZE', subtitle: '1214W full-color LED moving profile', use: 'Bright moving spot; gobos and stage looks for touring and TV.',
     source: 'LED', color: 'fullcolor', form: 'movespot', moving: true,
     cct: [2400, 8500], cri: 92, tlci: 95, tm30: null, gm: null, engine: 'RGBMA (red, green, blue, mint, amber)',
     powerW: 1214, battery: null, ip: 'IP20',
@@ -8205,7 +8205,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/fuze-max-spot',
   },
   {
-    id: 'el-fuze-pfx', brand: 'Elation', model: 'FUZE PFX', series: 'FUZE', subtitle: '600W white LED + CMY moving profile',
+    id: 'el-fuze-pfx', brand: 'Elation', model: 'FUZE PFX', series: 'FUZE', subtitle: '600W white LED + CMY moving profile', use: 'Moving profile with effects; gobos and stage looks.',
     source: 'LED', color: 'fullcolor', form: 'movespot', moving: true,
     cct: [2300, 6600], cri: 72, tlci: 49, tm30: null, gm: null, engine: 'White LED + CMY / CTO',
     powerW: 600, battery: null, ip: 'IP20',
@@ -8222,7 +8222,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/fuze-pfx',
   },
   {
-    id: 'el-fuze-profile-1', brand: 'Elation', model: 'FUZE PROFILE+', series: 'FUZE', subtitle: '781W full-color LED moving profile',
+    id: 'el-fuze-profile-1', brand: 'Elation', model: 'FUZE PROFILE+', series: 'FUZE', subtitle: '781W full-color LED moving profile', use: 'Moving profile with shutters; theatre and TV stage looks.',
     source: 'LED', color: 'fullcolor', form: 'movespot', moving: true,
     cct: [2400, 8500], cri: 92, tlci: null, tm30: null, gm: null, engine: 'RGBMA (red, green, blue, mint, amber)',
     powerW: 781, battery: null, ip: 'IP20',
@@ -8234,7 +8234,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/fuze-profile-1',
   },
   {
-    id: 'el-fuze-pendant', brand: 'Elation', model: 'FUZE Pendant', series: 'FUZE', subtitle: '230W full-color LED PAR / flood',
+    id: 'el-fuze-pendant', brand: 'Elation', model: 'FUZE Pendant', series: 'FUZE', subtitle: '230W full-color LED PAR / flood', use: 'Hanging color wash; house lights and overhead color in venues.',
     source: 'LED', color: 'fullcolor', form: 'openface',
     cct: [2400, 8500], cri: 88, tlci: 84, tm30: null, gm: null, engine: 'RGBWL (red, green, blue, white, lime)',
     powerW: 230, battery: null, ip: 'IP20',
@@ -8252,7 +8252,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/fuze-pendant',
   },
   {
-    id: 'el-fuze-pendant-compact', brand: 'Elation', model: 'FUZE Pendant Compact', series: 'FUZE', subtitle: '145W full-color LED PAR / flood',
+    id: 'el-fuze-pendant-compact', brand: 'Elation', model: 'FUZE Pendant Compact', series: 'FUZE', subtitle: '145W full-color LED PAR / flood', use: 'Compact hanging color wash; overhead color in smaller venues.',
     source: 'LED', color: 'fullcolor', form: 'openface',
     cct: [2400, 8500], cri: 90, tlci: 87, tm30: null, gm: null, engine: 'RGBWL (red, green, blue, white, lime)',
     powerW: 145, battery: null, ip: 'IP20',
@@ -8268,7 +8268,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/fuze-pendant-compact',
   },
   {
-    id: 'el-fuze-sfx', brand: 'Elation', model: 'FUZE SFX', series: 'FUZE', subtitle: '432W white LED + CMY moving beam / hybrid',
+    id: 'el-fuze-sfx', brand: 'Elation', model: 'FUZE SFX', series: 'FUZE', subtitle: '432W white LED + CMY moving beam / hybrid', use: 'Beam/spot hybrid; aerial beams and gobo effects.',
     source: 'LED', color: 'fullcolor', form: 'movebeam', moving: true,
     cct: [6600, 6600], cri: 68, tlci: 42, tm30: null, gm: null, engine: 'White LED + CMY / CTO',
     powerW: 432, battery: null, ip: 'IP20',
@@ -8285,7 +8285,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/fuze-sfx',
   },
   {
-    id: 'el-fuze-spot', brand: 'Elation', model: 'FUZE Spot', series: 'FUZE', subtitle: '466W full-color LED moving profile',
+    id: 'el-fuze-spot', brand: 'Elation', model: 'FUZE Spot', series: 'FUZE', subtitle: '466W full-color LED moving profile', use: 'Moving spot; gobos and stage looks for small and mid-size stages.',
     source: 'LED', color: 'fullcolor', form: 'movespot', moving: true,
     cct: [2400, 8500], cri: 91, tlci: 93, tm30: null, gm: null, engine: 'RGBMA (red, green, blue, mint, amber)',
     powerW: 466, battery: null, ip: 'IP20',
@@ -8301,7 +8301,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/fuze-spot',
   },
   {
-    id: 'el-fuze-teatro', brand: 'Elation', model: 'FUZE Teatro', series: 'FUZE', subtitle: '725W full-color LED moving profile',
+    id: 'el-fuze-teatro', brand: 'Elation', model: 'FUZE Teatro', series: 'FUZE', subtitle: '725W full-color LED moving profile', use: 'Quiet moving profile; theatre and TV stage light.',
     source: 'LED', color: 'fullcolor', form: 'movespot', moving: true,
     cct: [2400, 8500], cri: 93, tlci: 93, tm30: null, gm: null, engine: 'RGBMA (red, green, blue, mint, amber)',
     powerW: 725, battery: null, ip: 'IP20',
@@ -8317,7 +8317,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/fuze-teatro',
   },
   {
-    id: 'el-fuze-wash-250', brand: 'Elation', model: 'FUZE Wash 250', series: 'FUZE', subtitle: '350W full-color LED moving wash',
+    id: 'el-fuze-wash-250', brand: 'Elation', model: 'FUZE Wash 250', series: 'FUZE', subtitle: '350W full-color LED moving wash', use: 'Moving wash; stage color washes and backlight.',
     source: 'LED', color: 'fullcolor', form: 'movewash', moving: true,
     cct: [2400, 8500], cri: 93, tlci: 94, tm30: null, gm: null, engine: 'RGBMA (red, green, blue, mint, amber)',
     powerW: 350, battery: null, ip: 'IP20',
@@ -8333,7 +8333,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/fuze-wash-250',
   },
   {
-    id: 'el-fuze-wash-500', brand: 'Elation', model: 'FUZE Wash 500', series: 'FUZE', subtitle: '609W full-color LED moving wash',
+    id: 'el-fuze-wash-500', brand: 'Elation', model: 'FUZE Wash 500', series: 'FUZE', subtitle: '609W full-color LED moving wash', use: 'Brighter moving wash; stage color washes and backlight.',
     source: 'LED', color: 'fullcolor', form: 'movewash', moving: true,
     cct: [2400, 8500], cri: 92, tlci: 93, tm30: null, gm: null, engine: 'RGBMA (red, green, blue, mint, amber)',
     powerW: 609, battery: null, ip: 'IP20',
@@ -8349,7 +8349,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/fuze-wash-500',
   },
   {
-    id: 'el-kl-batten-12', brand: 'Elation', model: 'KL Batten 12', series: 'KL', subtitle: '200W full-color LED batten',
+    id: 'el-kl-batten-12', brand: 'Elation', model: 'KL Batten 12', series: 'KL', subtitle: '200W full-color LED batten', use: 'Weatherproof color batten; uplighting, cycs and set edges.',
     source: 'LED', color: 'fullcolor', form: 'linear',
     cct: [2400, 8500], cri: 95, tlci: null, tm30: null, gm: null, engine: 'RGBMA (red, green, blue, mint, amber)',
     powerW: 200, battery: null, ip: 'IP65',
@@ -8361,7 +8361,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/kl-batten-12',
   },
   {
-    id: 'el-kl-batten-48', brand: 'Elation', model: 'KL Batten 48', series: 'KL', subtitle: '800W full-color LED batten',
+    id: 'el-kl-batten-48', brand: 'Elation', model: 'KL Batten 48', series: 'KL', subtitle: '800W full-color LED batten', use: 'Weatherproof color batten; cyc and backdrop washes.',
     source: 'LED', color: 'fullcolor', form: 'linear',
     cct: [2400, 8500], cri: 95, tlci: null, tm30: null, gm: null, engine: 'RGBMA (red, green, blue, mint, amber)',
     powerW: 800, battery: null, ip: 'IP65',
@@ -8373,7 +8373,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/kl-batten-48',
   },
   {
-    id: 'el-kl-batten-72', brand: 'Elation', model: 'KL Batten 72', series: 'KL', subtitle: '1200W full-color LED batten',
+    id: 'el-kl-batten-72', brand: 'Elation', model: 'KL Batten 72', series: 'KL', subtitle: '1200W full-color LED batten', use: 'Weatherproof long color batten; large cyc and backdrop washes.',
     source: 'LED', color: 'fullcolor', form: 'linear',
     cct: [2400, 8500], cri: 95, tlci: null, tm30: null, gm: null, engine: 'RGBMA (red, green, blue, mint, amber)',
     powerW: 1200, battery: null, ip: 'IP65',
@@ -8385,7 +8385,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/kl-batten-72',
   },
   {
-    id: 'el-kl-core-ip', brand: 'Elation', model: 'KL Core IP', series: 'KL', subtitle: '520W full-color LED ellipsoidal / profile',
+    id: 'el-kl-core-ip', brand: 'Elation', model: 'KL Core IP', series: 'KL', subtitle: '520W full-color LED ellipsoidal / profile', use: 'Weatherproof full-color LED profile; outdoor shaped light and gobos.',
     source: 'LED', color: 'fullcolor', form: 'profile',
     cct: [2400, 8500], cri: 95, tlci: null, tm30: null, gm: null, engine: 'RGBMA (red, green, blue, mint, amber)',
     powerW: 520, battery: null, ip: 'IP65',
@@ -8397,7 +8397,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/kl-core-ip',
   },
   {
-    id: 'el-kl-cyc-l', brand: 'Elation', model: 'KL Cyc L', series: 'KL', subtitle: '196W full-color LED PAR / flood',
+    id: 'el-kl-cyc-l', brand: 'Elation', model: 'KL Cyc L', series: 'KL', subtitle: '196W full-color LED PAR / flood', use: 'Weatherproof color cyc light; even washes on cycs and backdrops.',
     source: 'LED', color: 'fullcolor', form: 'openface',
     cct: [7600, 7600], cri: 94, tlci: 86, tm30: null, gm: null, engine: 'RGBMA (red, green, blue, mint, amber)',
     powerW: 196, battery: null, ip: 'IP65',
@@ -8412,7 +8412,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/kl-cyc-l',
   },
   {
-    id: 'el-kl-cyc-s', brand: 'Elation', model: 'KL Cyc S', series: 'KL', subtitle: '100W full-color LED PAR / flood',
+    id: 'el-kl-cyc-s', brand: 'Elation', model: 'KL Cyc S', series: 'KL', subtitle: '100W full-color LED PAR / flood', use: 'Small weatherproof color cyc light; cyc and backdrop washes.',
     source: 'LED', color: 'fullcolor', form: 'openface',
     cct: [7800, 7800], cri: 94, tlci: 88, tm30: null, gm: null, engine: 'RGBMA (red, green, blue, mint, amber)',
     powerW: 100, battery: null, ip: 'IP65',
@@ -8427,7 +8427,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/kl-cyc-s',
   },
   {
-    id: 'el-kl-fresnel-4', brand: 'Elation', model: 'KL Fresnel 4', series: 'KL', subtitle: '50W white LED Fresnel',
+    id: 'el-kl-fresnel-4', brand: 'Elation', model: 'KL Fresnel 4', series: 'KL', subtitle: '50W white LED Fresnel', use: 'Small warm-white LED Fresnel; accents and kickers.',
     source: 'LED', color: 'tungsten', form: 'fresnel',
     cct: [3000, 3000], cri: 97, tlci: null, tm30: null, gm: null, engine: 'White LED',
     powerW: 50, battery: null, ip: 'IP30',
@@ -8442,7 +8442,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/kl-fresnel-4',
   },
   {
-    id: 'el-kl-fresnel-4-cw', brand: 'Elation', model: 'KL Fresnel 4 CW', series: 'KL', subtitle: '50W white LED Fresnel',
+    id: 'el-kl-fresnel-4-cw', brand: 'Elation', model: 'KL Fresnel 4 CW', series: 'KL', subtitle: '50W white LED Fresnel', use: 'Small tunable-white LED Fresnel; accents and kickers.',
     source: 'LED', color: 'daylight', form: 'fresnel',
     cct: [5600, 5600], cri: 97, tlci: 97, tm30: null, gm: null, engine: 'White LED',
     powerW: 50, battery: null, ip: 'IP20',
@@ -8457,7 +8457,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/kl-fresnel-4-cw',
   },
   {
-    id: 'el-kl-fresnel-4-fc', brand: 'Elation', model: 'KL Fresnel 4 FC', series: 'KL', subtitle: '85W full-color LED Fresnel',
+    id: 'el-kl-fresnel-4-fc', brand: 'Elation', model: 'KL Fresnel 4 FC', series: 'KL', subtitle: '85W full-color LED Fresnel', use: 'Small full-color LED Fresnel; accents and kickers.',
     source: 'LED', color: 'fullcolor', form: 'fresnel',
     cct: [2400, 8500], cri: 92, tlci: 92, tm30: null, gm: null, engine: 'RGBMA (red, green, blue, mint, amber)',
     powerW: 85, battery: null, ip: 'IP20',
@@ -8474,7 +8474,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/kl-fresnel-4-fc',
   },
   {
-    id: 'el-kl-fresnel-6', brand: 'Elation', model: 'KL Fresnel 6', series: 'KL', subtitle: '180W white LED Fresnel',
+    id: 'el-kl-fresnel-6', brand: 'Elation', model: 'KL Fresnel 6', series: 'KL', subtitle: '180W white LED Fresnel', use: 'Warm-white LED Fresnel; key, backlight or kicker.',
     source: 'LED', color: 'tungsten', form: 'fresnel',
     cct: [3000, 3000], cri: 96, tlci: null, tm30: null, gm: null, engine: 'White LED',
     powerW: 180, battery: null, ip: 'IP30',
@@ -8489,7 +8489,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/kl-fresnel-6',
   },
   {
-    id: 'el-kl-fresnel-6-cw', brand: 'Elation', model: 'KL Fresnel 6 CW', series: 'KL', subtitle: '180W white LED Fresnel',
+    id: 'el-kl-fresnel-6-cw', brand: 'Elation', model: 'KL Fresnel 6 CW', series: 'KL', subtitle: '180W white LED Fresnel', use: 'Tunable-white LED Fresnel; key, backlight or kicker.',
     source: 'LED', color: 'daylight', form: 'fresnel',
     cct: [5600, 5600], cri: 96, tlci: 97, tm30: null, gm: null, engine: 'White LED',
     powerW: 180, battery: null, ip: 'IP30',
@@ -8504,7 +8504,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/kl-fresnel-6-cw',
   },
   {
-    id: 'el-kl-fresnel-6-fc', brand: 'Elation', model: 'KL Fresnel 6 FC', series: 'KL', subtitle: '219W full-color LED Fresnel',
+    id: 'el-kl-fresnel-6-fc', brand: 'Elation', model: 'KL Fresnel 6 FC', series: 'KL', subtitle: '219W full-color LED Fresnel', use: 'Full-color LED Fresnel; key, backlight or colored accents.',
     source: 'LED', color: 'fullcolor', form: 'fresnel',
     cct: [2400, 8500], cri: 92, tlci: 92, tm30: null, gm: null, engine: 'RGBMA (red, green, blue, mint, amber)',
     powerW: 219, battery: null, ip: 'IP20',
@@ -8521,7 +8521,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/kl-fresnel-6-fc',
   },
   {
-    id: 'el-kl-fresnel-6-ip', brand: 'Elation', model: 'KL Fresnel 6 IP', series: 'KL', subtitle: '268W full-color LED Fresnel',
+    id: 'el-kl-fresnel-6-ip', brand: 'Elation', model: 'KL Fresnel 6 IP', series: 'KL', subtitle: '268W full-color LED Fresnel', use: 'Weatherproof full-color LED Fresnel; exterior key or backlight.',
     source: 'LED', color: 'fullcolor', form: 'fresnel',
     cct: [2400, 8500], cri: 94, tlci: null, tm30: null, gm: null, engine: 'RGBMA (red, green, blue, mint, amber)',
     powerW: 268, battery: null, ip: 'IP65',
@@ -8533,7 +8533,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/kl-fresnel-6-ip',
   },
   {
-    id: 'el-kl-fresnel-8-cw', brand: 'Elation', model: 'KL Fresnel 8 CW', series: 'KL', subtitle: '430W white LED Fresnel',
+    id: 'el-kl-fresnel-8-cw', brand: 'Elation', model: 'KL Fresnel 8 CW', series: 'KL', subtitle: '430W white LED Fresnel', use: 'Tunable-white LED Fresnel; hard key or backlight.',
     source: 'LED', color: 'daylight', form: 'fresnel',
     cct: [5600, 5600], cri: 97, tlci: 97, tm30: null, gm: null, engine: 'White LED',
     powerW: 430, battery: null, ip: 'IP20',
@@ -8548,7 +8548,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/kl-fresnel-8-cw',
   },
   {
-    id: 'el-kl-fresnel-8-fc', brand: 'Elation', model: 'KL Fresnel 8 FC', series: 'KL', subtitle: '514W full-color LED Fresnel',
+    id: 'el-kl-fresnel-8-fc', brand: 'Elation', model: 'KL Fresnel 8 FC', series: 'KL', subtitle: '514W full-color LED Fresnel', use: 'Full-color LED Fresnel; hard key, backlight or colored accents.',
     source: 'LED', color: 'fullcolor', form: 'fresnel',
     cct: [2400, 8500], cri: 92, tlci: 93, tm30: null, gm: null, engine: 'RGBMA (red, green, blue, mint, amber)',
     powerW: 514, battery: null, ip: 'IP20',
@@ -8565,7 +8565,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/kl-fresnel-8-fc',
   },
   {
-    id: 'el-kl-fresnel-8-ip', brand: 'Elation', model: 'KL Fresnel 8 IP', series: 'KL', subtitle: '551W full-color LED Fresnel',
+    id: 'el-kl-fresnel-8-ip', brand: 'Elation', model: 'KL Fresnel 8 IP', series: 'KL', subtitle: '551W full-color LED Fresnel', use: 'Weatherproof full-color LED Fresnel; exterior key or backlight.',
     source: 'LED', color: 'fullcolor', form: 'fresnel',
     cct: [2400, 8500], cri: 94, tlci: null, tm30: null, gm: null, engine: 'RGBMA (red, green, blue, mint, amber)',
     powerW: 551, battery: null, ip: 'IP65',
@@ -8577,7 +8577,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/kl-fresnel-8-ip',
   },
   {
-    id: 'el-kl-par-fc', brand: 'Elation', model: 'KL PAR FC', series: 'KL', subtitle: '284W full-color LED PAR / flood',
+    id: 'el-kl-par-fc', brand: 'Elation', model: 'KL PAR FC', series: 'KL', subtitle: '284W full-color LED PAR / flood', use: 'Full-color LED PAR; punch, bounce and colored accents.',
     source: 'LED', color: 'fullcolor', form: 'openface',
     cct: [2400, 8500], cri: 91, tlci: 94, tm30: null, gm: null, engine: 'RGBMA (red, green, blue, mint, amber)',
     powerW: 284, battery: null, ip: 'IP20',
@@ -8595,7 +8595,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/kl-par-fc',
   },
   {
-    id: 'el-kl-par-fc-ip', brand: 'Elation', model: 'KL PAR FC IP', series: 'KL', subtitle: '375W full-color LED PAR / flood',
+    id: 'el-kl-par-fc-ip', brand: 'Elation', model: 'KL PAR FC IP', series: 'KL', subtitle: '375W full-color LED PAR / flood', use: 'Weatherproof full-color LED PAR; exterior punch and bounce.',
     source: 'LED', color: 'fullcolor', form: 'openface',
     cct: [2400, 8500], cri: 95, tlci: null, tm30: null, gm: null, engine: 'RGBMA (red, green, blue, mint, amber)',
     powerW: 375, battery: null, ip: 'IP65',
@@ -8607,7 +8607,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/kl-par-fc-ip',
   },
   {
-    id: 'el-kl-par-ip-compact', brand: 'Elation', model: 'KL PAR IP Compact', series: 'KL', subtitle: '200W full-color LED PAR / flood',
+    id: 'el-kl-par-ip-compact', brand: 'Elation', model: 'KL PAR IP Compact', series: 'KL', subtitle: '200W full-color LED PAR / flood', use: 'Compact weatherproof color PAR; exterior accents and uplighting.',
     source: 'LED', color: 'fullcolor', form: 'openface',
     cct: [2400, 8500], cri: 89, tlci: 90, tm30: null, gm: null, engine: 'RGBMA (red, green, blue, mint, amber)',
     powerW: 200, battery: null, ip: 'IP65',
@@ -8624,7 +8624,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/kl-par-ip-compact',
   },
   {
-    id: 'el-kl-panel', brand: 'Elation', model: 'KL Panel', series: 'KL', subtitle: '295W full-color LED soft panel',
+    id: 'el-kl-panel', brand: 'Elation', model: 'KL Panel', series: 'KL', subtitle: '295W full-color LED soft panel', use: 'Full-color soft panel; soft key, fill and color ambience.',
     source: 'LED', color: 'fullcolor', form: 'panel',
     cct: [2000, 10000], cri: 92, tlci: 89, tm30: null, gm: null, engine: 'RGBWLC (red, green, blue, white, lime, cyan)',
     powerW: 295, battery: 'DC input (24–36 V)', ip: 'IP20',
@@ -8638,7 +8638,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/kl-panel',
   },
   {
-    id: 'el-kl-panel-xl', brand: 'Elation', model: 'KL Panel XL', series: 'KL', subtitle: '544W full-color LED soft panel',
+    id: 'el-kl-panel-xl', brand: 'Elation', model: 'KL Panel XL', series: 'KL', subtitle: '544W full-color LED soft panel', use: 'Large full-color soft panel; big soft key or overhead.',
     source: 'LED', color: 'fullcolor', form: 'panel',
     cct: [2000, 10000], cri: 94, tlci: 93, tm30: null, gm: null, engine: 'RGBWLC (red, green, blue, white, lime, cyan)',
     powerW: 544, battery: 'DC input (24–36 V)', ip: 'IP20',
@@ -8653,7 +8653,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/kl-panel-xl',
   },
   {
-    id: 'el-kl-panel-xl-ip', brand: 'Elation', model: 'KL Panel XL IP', series: 'KL', subtitle: '681W full-color LED soft panel',
+    id: 'el-kl-panel-xl-ip', brand: 'Elation', model: 'KL Panel XL IP', series: 'KL', subtitle: '681W full-color LED soft panel', use: 'Weatherproof large color soft panel; exterior soft key or overhead.',
     source: 'LED', color: 'fullcolor', form: 'panel',
     cct: [2000, 10000], cri: 92, tlci: 90, tm30: null, gm: null, engine: 'RGBWLC (red, green, blue, white, lime, cyan)',
     powerW: 681, battery: 'DC input (24–36 V)', ip: 'IP65',
@@ -8668,7 +8668,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/kl-panel-xl-ip',
   },
   {
-    id: 'el-kl-profile-compact', brand: 'Elation', model: 'KL Profile Compact', series: 'KL', subtitle: '290W full-color LED ellipsoidal / profile',
+    id: 'el-kl-profile-compact', brand: 'Elation', model: 'KL Profile Compact', series: 'KL', subtitle: '290W full-color LED ellipsoidal / profile', use: 'Compact full-color LED profile; shaped accents and gobos.',
     source: 'LED', color: 'fullcolor', form: 'profile',
     cct: [2400, 8500], cri: 90, tlci: 93, tm30: null, gm: null, engine: 'RGBMA (red, green, blue, mint, amber)',
     powerW: 290, battery: null, ip: 'IP20',
@@ -8685,7 +8685,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/kl-profile-compact',
   },
   {
-    id: 'el-kl-profile-fc', brand: 'Elation', model: 'KL Profile FC', series: 'KL', subtitle: '358W full-color LED ellipsoidal / profile',
+    id: 'el-kl-profile-fc', brand: 'Elation', model: 'KL Profile FC', series: 'KL', subtitle: '358W full-color LED ellipsoidal / profile', use: 'Full-color LED profile; sharp cuts and gobo patterns.',
     source: 'LED', color: 'fullcolor', form: 'profile',
     cct: [2400, 8500], cri: 93, tlci: 92, tm30: null, gm: null, engine: 'RGBMA (red, green, blue, mint, amber)',
     powerW: 358, battery: null, ip: 'IP20',
@@ -8703,7 +8703,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/kl-profile-fc',
   },
   {
-    id: 'el-kl-spot-ip', brand: 'Elation', model: 'KL Spot IP', series: 'KL', subtitle: '448W full-color LED ellipsoidal / profile',
+    id: 'el-kl-spot-ip', brand: 'Elation', model: 'KL Spot IP', series: 'KL', subtitle: '448W full-color LED ellipsoidal / profile', use: 'Weatherproof full-color LED profile; outdoor cuts and gobos.',
     source: 'LED', color: 'fullcolor', form: 'profile',
     cct: [2400, 8500], cri: 90, tlci: 91, tm30: null, gm: null, engine: 'RGBMA (red, green, blue, mint, amber)',
     powerW: 448, battery: null, ip: 'IP65',
@@ -8720,7 +8720,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/kl-spot-ip',
   },
   {
-    id: 'el-limelight-par-l', brand: 'Elation', model: 'LIMELIGHT PAR L', series: 'LIMELIGHT', subtitle: '570W full-color LED PAR / flood',
+    id: 'el-limelight-par-l', brand: 'Elation', model: 'LIMELIGHT PAR L', series: 'LIMELIGHT', subtitle: '570W full-color LED PAR / flood', use: 'Weatherproof zoom color PAR; outdoor washes and uplighting.',
     source: 'LED', color: 'fullcolor', form: 'openface',
     cct: [2400, 8500], cri: 72, tlci: 63, tm30: null, gm: null, engine: 'RGBL multichip',
     powerW: 570, battery: null, ip: 'IP65',
@@ -8737,7 +8737,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/limelight-par-l',
   },
   {
-    id: 'el-limelight-par-s', brand: 'Elation', model: 'LIMELIGHT PAR S', series: 'LIMELIGHT', subtitle: '332W full-color LED PAR / flood',
+    id: 'el-limelight-par-s', brand: 'Elation', model: 'LIMELIGHT PAR S', series: 'LIMELIGHT', subtitle: '332W full-color LED PAR / flood', use: 'Weatherproof zoom color PAR; outdoor washes and accents.',
     source: 'LED', color: 'fullcolor', form: 'openface',
     cct: [2400, 8500], cri: 76, tlci: 69, tm30: null, gm: null, engine: 'RGBL multichip',
     powerW: 332, battery: null, ip: 'IP65',
@@ -8754,7 +8754,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/limelight-par-s',
   },
   {
-    id: 'el-paladin-brick', brand: 'Elation', model: 'PALADIN Brick', series: 'PALADIN', subtitle: '390W full-color LED PAR / flood',
+    id: 'el-paladin-brick', brand: 'Elation', model: 'PALADIN Brick', series: 'PALADIN', subtitle: '390W full-color LED PAR / flood', use: 'Weatherproof wash/strobe; uplighting buildings and stage hits.',
     source: 'LED', color: 'fullcolor', form: 'openface',
     cct: [5400, 5400], cri: 84, tlci: 68, tm30: null, gm: null, engine: 'RGBW multichip',
     powerW: 390, battery: null, ip: 'IP65',
@@ -8769,7 +8769,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/paladin-brick',
   },
   {
-    id: 'el-paladin-cube', brand: 'Elation', model: 'PALADIN Cube', series: 'PALADIN', subtitle: '120W full-color LED PAR / flood',
+    id: 'el-paladin-cube', brand: 'Elation', model: 'PALADIN Cube', series: 'PALADIN', subtitle: '120W full-color LED PAR / flood', use: 'Small weatherproof wash/strobe; uplighting and accents.',
     source: 'LED', color: 'fullcolor', form: 'openface',
     cct: [5100, 5100], cri: 84, tlci: 78, tm30: null, gm: null, engine: 'RGBW multichip',
     powerW: 120, battery: null, ip: 'IP65',
@@ -8784,7 +8784,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/paladin-cube',
   },
   {
-    id: 'el-paladin-panel', brand: 'Elation', model: 'PALADIN Panel', series: 'PALADIN', subtitle: '800W full-color LED PAR / flood',
+    id: 'el-paladin-panel', brand: 'Elation', model: 'PALADIN Panel', series: 'PALADIN', subtitle: '800W full-color LED PAR / flood', use: 'Weatherproof wash/strobe panel; big washes, blinder and flash hits.',
     source: 'LED', color: 'fullcolor', form: 'openface',
     cct: [5800, 5800], cri: 84, tlci: 73, tm30: null, gm: null, engine: 'RGBW multichip',
     powerW: 800, battery: null, ip: 'IP65',
@@ -8799,7 +8799,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/paladin-panel',
   },
   {
-    id: 'el-pulse-bar-l', brand: 'Elation', model: 'PULSE Bar L', series: 'PULSE', subtitle: '1300W full-color LED strobe',
+    id: 'el-pulse-bar-l', brand: 'Elation', model: 'PULSE Bar L', series: 'PULSE', subtitle: '1300W full-color LED strobe', use: 'Weatherproof strobe bar; flashes, lightning and pixel effects.',
     source: 'LED', color: 'fullcolor', form: 'strobe',
     cct: [6500, 6500], cri: null, tlci: null, tm30: null, gm: null, engine: 'Cool-white strobe LEDs + RGB',
     powerW: 1300, battery: null, ip: 'IP65',
@@ -8812,7 +8812,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/pulse-bar-l',
   },
   {
-    id: 'el-pulse-bar-s', brand: 'Elation', model: 'PULSE Bar S', series: 'PULSE', subtitle: '750W full-color LED strobe',
+    id: 'el-pulse-bar-s', brand: 'Elation', model: 'PULSE Bar S', series: 'PULSE', subtitle: '750W full-color LED strobe', use: 'Weatherproof strobe bar; flashes and pixel effects.',
     source: 'LED', color: 'fullcolor', form: 'strobe',
     cct: [6500, 6500], cri: null, tlci: null, tm30: null, gm: null, engine: 'Cool-white strobe LEDs + RGB',
     powerW: 750, battery: null, ip: 'IP65',
@@ -8825,7 +8825,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/pulse-bar-s',
   },
   {
-    id: 'el-pulse-panel', brand: 'Elation', model: 'PULSE Panel', series: 'PULSE', subtitle: '1400W full-color LED strobe',
+    id: 'el-pulse-panel', brand: 'Elation', model: 'PULSE Panel', series: 'PULSE', subtitle: '1400W full-color LED strobe', use: 'Weatherproof strobe panel; flashes, blinder hits and lightning.',
     source: 'LED', color: 'fullcolor', form: 'strobe',
     cct: [6500, 6500], cri: null, tlci: null, tm30: null, gm: null, engine: 'Cool-white strobe LEDs + RGB',
     powerW: 1400, battery: null, ip: 'IP65',
@@ -8838,7 +8838,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/pulse-panel',
   },
   {
-    id: 'el-pulse-panel-fx', brand: 'Elation', model: 'PULSE Panel FX', series: 'PULSE', subtitle: '1750W full-color LED strobe',
+    id: 'el-pulse-panel-fx', brand: 'Elation', model: 'PULSE Panel FX', series: 'PULSE', subtitle: '1750W full-color LED strobe', use: 'Weatherproof tilting strobe panel; flashes, blinder hits and sweeps.',
     source: 'LED', color: 'fullcolor', form: 'strobe', moving: true,
     cct: [6500, 6500], cri: 70, tlci: null, tm30: null, gm: null, engine: 'Cool-white strobe LEDs + RGB',
     powerW: 1750, battery: null, ip: 'IP65',
@@ -8851,7 +8851,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/pulse-panel-fx',
   },
   {
-    id: 'el-paragon-lt', brand: 'Elation', model: 'Paragon LT', series: 'Paragon', subtitle: '1900W white LED + CMY moving profile',
+    id: 'el-paragon-lt', brand: 'Elation', model: 'Paragon LT', series: 'Paragon', subtitle: '1900W white LED + CMY moving profile', use: 'Very bright weatherproof long-throw profile; arenas and stadiums.',
     source: 'LED', color: 'fullcolor', form: 'movespot', moving: true,
     cct: [6500, 6500], cri: 78, tlci: null, tm30: null, gm: null, engine: 'White LED + CMY / CTO',
     powerW: 1900, battery: null, ip: 'IP54',
@@ -8863,7 +8863,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/paragon-lt',
   },
   {
-    id: 'el-paragon-m', brand: 'Elation', model: 'Paragon M', series: 'Paragon', subtitle: '1400W white LED + CMY moving profile',
+    id: 'el-paragon-m', brand: 'Elation', model: 'Paragon M', series: 'Paragon', subtitle: '1400W white LED + CMY moving profile', use: 'Bright weatherproof moving profile; large stages and TV.',
     source: 'LED', color: 'fullcolor', form: 'movespot', moving: true,
     cct: [2600, 6500], cri: 83, tlci: 77, tm30: null, gm: null, engine: 'White LED + CMY / CTO',
     powerW: 1400, battery: null, ip: 'IP54',
@@ -8881,7 +8881,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/paragon-m',
   },
   {
-    id: 'el-paragon-s', brand: 'Elation', model: 'Paragon S', series: 'Paragon', subtitle: '900W white LED + CMY moving profile',
+    id: 'el-paragon-s', brand: 'Elation', model: 'Paragon S', series: 'Paragon', subtitle: '900W white LED + CMY moving profile', use: 'Weatherproof moving profile; theatre and TV stages.',
     source: 'LED', color: 'fullcolor', form: 'movespot', moving: true,
     cct: [2600, 6500], cri: 81, tlci: 74, tm30: null, gm: null, engine: 'White LED + CMY / CTO',
     powerW: 900, battery: null, ip: 'IP54',
@@ -8899,7 +8899,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/paragon-s',
   },
   {
-    id: 'el-proteus-artemis-profile-l', brand: 'Elation', model: 'Proteus Artemis Profile L', series: 'Proteus', subtitle: '1750W white LED + CMY moving profile',
+    id: 'el-proteus-artemis-profile-l', brand: 'Elation', model: 'Proteus Artemis Profile L', series: 'Proteus', subtitle: '1750W white LED + CMY moving profile', use: 'Very bright weatherproof moving profile; stadium and outdoor stages.',
     source: 'LED', color: 'fullcolor', form: 'movespot', moving: true,
     cct: [6500, 6500], cri: 70, tlci: null, tm30: null, gm: null, engine: 'White LED + CMY / CTO',
     powerW: 1750, battery: null, ip: 'IP66',
@@ -8911,7 +8911,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/proteus-artemis-profile-l',
   },
   {
-    id: 'el-proteus-artemis-wash-7', brand: 'Elation', model: 'Proteus Artemis Wash 7', series: 'Proteus', subtitle: '1400W full-color LED moving wash',
+    id: 'el-proteus-artemis-wash-7', brand: 'Elation', model: 'Proteus Artemis Wash 7', series: 'Proteus', subtitle: '1400W full-color LED moving wash', use: 'Bright weatherproof moving wash; large outdoor stage washes.',
     source: 'LED', color: 'fullcolor', form: 'movewash', moving: true,
     cct: [2400, 8000], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBL multichip',
     powerW: 1400, battery: null, ip: 'IP66',
@@ -8923,7 +8923,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/proteus-artemis-wash-7',
   },
   {
-    id: 'el-proteus-atlas', brand: 'Elation', model: 'Proteus Atlas', series: 'Proteus', subtitle: '700W laser-phosphor moving beam / hybrid',
+    id: 'el-proteus-atlas', brand: 'Elation', model: 'Proteus Atlas', series: 'Proteus', subtitle: '700W laser-phosphor moving beam / hybrid', use: 'Weatherproof laser-phosphor beam; searchlight-style beams at long throw.',
     source: 'LED', color: 'fullcolor', form: 'movebeam', moving: true,
     cct: [9000, 9000], cri: 70, tlci: null, tm30: null, gm: null, engine: 'Laser-phosphor white + CMY',
     powerW: 700, battery: null, ip: 'IP66',
@@ -8938,7 +8938,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/proteus-atlas',
   },
   {
-    id: 'el-proteus-brutus', brand: 'Elation', model: 'Proteus Brutus', series: 'Proteus', subtitle: '1700W white LED + CMY moving wash',
+    id: 'el-proteus-brutus', brand: 'Elation', model: 'Proteus Brutus', series: 'Proteus', subtitle: '1700W white LED + CMY moving wash', use: 'Bright weatherproof moving wash; large outdoor stage washes.',
     source: 'LED', color: 'fullcolor', form: 'movewash', moving: true,
     cct: [2800, 6500], cri: 70, tlci: 50, tm30: null, gm: null, engine: 'White LED + CMY / CTO',
     powerW: 1700, battery: null, ip: 'IP65',
@@ -8955,7 +8955,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/proteus-brutus',
   },
   {
-    id: 'el-proteus-brutus-fs', brand: 'Elation', model: 'Proteus Brutus FS', series: 'Proteus', subtitle: '1500W white LED + CMY moving profile',
+    id: 'el-proteus-brutus-fs', brand: 'Elation', model: 'Proteus Brutus FS', series: 'Proteus', subtitle: '1500W white LED + CMY moving profile', use: 'Bright weatherproof moving profile; large outdoor stages.',
     source: 'LED', color: 'fullcolor', form: 'movespot', moving: true,
     cct: [6500, 6500], cri: 70, tlci: null, tm30: null, gm: null, engine: 'White LED + CMY / CTO',
     powerW: 1500, battery: null, ip: 'IP66',
@@ -8967,7 +8967,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/proteus-brutus-fs',
   },
   {
-    id: 'el-proteus-excalibur', brand: 'Elation', model: 'Proteus Excalibur', series: 'Proteus', subtitle: '800W discharge-lamp moving beam / hybrid',
+    id: 'el-proteus-excalibur', brand: 'Elation', model: 'Proteus Excalibur', series: 'Proteus', subtitle: '800W discharge-lamp moving beam / hybrid', use: 'Weatherproof discharge-lamp beam; very tight long-throw aerial beams.',
     source: 'HMI', color: 'fullcolor', form: 'movebeam', moving: true,
     cct: [7100, 7100], cri: 77, tlci: 52, tm30: null, gm: null, engine: 'Discharge lamp + CMY',
     powerW: 800, battery: null, ip: 'IP65',
@@ -8982,7 +8982,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/proteus-excalibur',
   },
   {
-    id: 'el-proteus-hybrid-max', brand: 'Elation', model: 'Proteus Hybrid Max', series: 'Proteus', subtitle: '800W discharge-lamp moving beam / hybrid',
+    id: 'el-proteus-hybrid-max', brand: 'Elation', model: 'Proteus Hybrid Max', series: 'Proteus', subtitle: '800W discharge-lamp moving beam / hybrid', use: 'Weatherproof discharge-lamp beam/spot/wash; outdoor concert effects.',
     source: 'HMI', color: 'fullcolor', form: 'movebeam', moving: true,
     cct: [6500, 6500], cri: null, tlci: null, tm30: null, gm: null, engine: 'Discharge lamp + CMY',
     powerW: 800, battery: null, ip: 'IP66',
@@ -8995,7 +8995,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/proteus-hybrid-max',
   },
   {
-    id: 'el-proteus-lucius', brand: 'Elation', model: 'Proteus Lucius', series: 'Proteus', subtitle: '1000W white LED + CMY moving profile',
+    id: 'el-proteus-lucius', brand: 'Elation', model: 'Proteus Lucius', series: 'Proteus', subtitle: '1000W white LED + CMY moving profile', use: 'Weatherproof moving profile; outdoor stages and festivals.',
     source: 'LED', color: 'fullcolor', form: 'movespot', moving: true,
     cct: [2900, 6500], cri: 71, tlci: 47, tm30: null, gm: null, engine: 'White LED + CMY / CTO',
     powerW: 1000, battery: null, ip: 'IP65',
@@ -9012,7 +9012,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/proteus-lucius',
   },
   {
-    id: 'el-proteus-maximus', brand: 'Elation', model: 'Proteus Maximus', series: 'Proteus', subtitle: '1400W white LED + CMY moving profile',
+    id: 'el-proteus-maximus', brand: 'Elation', model: 'Proteus Maximus', series: 'Proteus', subtitle: '1400W white LED + CMY moving profile', use: 'Bright weatherproof moving profile; outdoor and arena stages.',
     source: 'LED', color: 'fullcolor', form: 'movespot', moving: true,
     cct: [2700, 6500], cri: 70, tlci: 45, tm30: null, gm: null, engine: 'White LED + CMY / CTO',
     powerW: 1400, battery: null, ip: 'IP65',
@@ -9029,7 +9029,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/proteus-maximus',
   },
   {
-    id: 'el-proteus-odeon', brand: 'Elation', model: 'Proteus Odeon', series: 'Proteus', subtitle: '1500W white LED + CMY moving profile',
+    id: 'el-proteus-odeon', brand: 'Elation', model: 'Proteus Odeon', series: 'Proteus', subtitle: '1500W white LED + CMY moving profile', use: 'Weatherproof moving profile with shutters; outdoor theatre and stages.',
     source: 'LED', color: 'fullcolor', form: 'movespot', moving: true,
     cct: [6500, 6500], cri: 80, tlci: 66, tm30: null, gm: null, engine: 'White LED + CMY / CTO',
     powerW: 1500, battery: null, ip: 'IP66',
@@ -9046,7 +9046,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/proteus-odeon',
   },
   {
-    id: 'el-proteus-radius', brand: 'Elation', model: 'Proteus Radius', series: 'Proteus', subtitle: '300W laser-phosphor moving beam / hybrid',
+    id: 'el-proteus-radius', brand: 'Elation', model: 'Proteus Radius', series: 'Proteus', subtitle: '300W laser-phosphor moving beam / hybrid', use: 'Weatherproof laser-phosphor beam mover; tight aerial beams.',
     source: 'LED', color: 'fullcolor', form: 'movebeam', moving: true,
     cct: [6000, 6000], cri: 70, tlci: null, tm30: null, gm: null, engine: 'Laser-phosphor white + CMY',
     powerW: 300, battery: null, ip: 'IP66',
@@ -9058,7 +9058,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/proteus-radius',
   },
   {
-    id: 'el-proteus-rayzor-1960', brand: 'Elation', model: 'Proteus Rayzor 1960', series: 'Proteus', subtitle: '1600W full-color LED moving wash',
+    id: 'el-proteus-rayzor-1960', brand: 'Elation', model: 'Proteus Rayzor 1960', series: 'Proteus', subtitle: '1600W full-color LED moving wash', use: 'Weatherproof continuous-rotation moving wash; pixel looks and big washes.',
     source: 'LED', color: 'fullcolor', form: 'movewash', moving: true,
     cct: [2700, 8000], cri: 80, tlci: null, tm30: null, gm: null, engine: 'RGBW multichip',
     powerW: 1600, battery: null, ip: 'IP65',
@@ -9075,7 +9075,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/proteus-rayzor-1960',
   },
   {
-    id: 'el-proteus-rayzor-760', brand: 'Elation', model: 'Proteus Rayzor 760', series: 'Proteus', subtitle: '700W full-color LED moving wash',
+    id: 'el-proteus-rayzor-760', brand: 'Elation', model: 'Proteus Rayzor 760', series: 'Proteus', subtitle: '700W full-color LED moving wash', use: 'Weatherproof moving wash; outdoor color washes and pixel looks.',
     source: 'LED', color: 'fullcolor', form: 'movewash', moving: true,
     cct: [2700, 8000], cri: 80, tlci: null, tm30: null, gm: null, engine: 'RGBW multichip',
     powerW: 700, battery: null, ip: 'IP65',
@@ -9091,7 +9091,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/proteus-rayzor-760',
   },
   {
-    id: 'el-proteus-rayzor-blade-l', brand: 'Elation', model: 'Proteus Rayzor Blade L', series: 'Proteus', subtitle: '1400W full-color LED moving wash',
+    id: 'el-proteus-rayzor-blade-l', brand: 'Elation', model: 'Proteus Rayzor Blade L', series: 'Proteus', subtitle: '1400W full-color LED moving wash', use: 'Weatherproof tilting wash batten; beam walls and in-frame pixel lines.',
     source: 'LED', color: 'fullcolor', form: 'movewash', moving: true,
     cct: [2700, 8000], cri: 80, tlci: 79, tm30: null, gm: null, engine: 'RGBW multichip',
     powerW: 1400, battery: null, ip: 'IP65',
@@ -9105,7 +9105,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/proteus-rayzor-blade-l',
   },
   {
-    id: 'el-proteus-rayzor-blade-s', brand: 'Elation', model: 'Proteus Rayzor Blade S', series: 'Proteus', subtitle: '700W full-color LED moving wash',
+    id: 'el-proteus-rayzor-blade-s', brand: 'Elation', model: 'Proteus Rayzor Blade S', series: 'Proteus', subtitle: '700W full-color LED moving wash', use: 'Weatherproof tilting wash batten; beam walls and pixel effects.',
     source: 'LED', color: 'fullcolor', form: 'movewash', moving: true,
     cct: [2700, 8000], cri: 80, tlci: null, tm30: null, gm: null, engine: 'RGBW multichip',
     powerW: 700, battery: null, ip: 'IP65',
@@ -9117,7 +9117,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/proteus-rayzor-blade-s',
   },
   {
-    id: 'el-rebel-dartz', brand: 'Elation', model: 'REBEL DARTZ', series: 'REBEL', subtitle: '240W full-color LED moving beam / hybrid',
+    id: 'el-rebel-dartz', brand: 'Elation', model: 'REBEL DARTZ', series: 'REBEL', subtitle: '240W full-color LED moving beam / hybrid', use: 'Weatherproof beam mover; tight aerial beams outdoors.',
     source: 'LED', color: 'fullcolor', form: 'movebeam', moving: true,
     cct: [3200, 16000], cri: null, tlci: null, tm30: null, gm: null, engine: 'RBL (red, blue, lime)',
     powerW: 240, battery: null, ip: 'IP65',
@@ -9131,7 +9131,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/rebel-dartz',
   },
   {
-    id: 'el-rebel-line-16', brand: 'Elation', model: 'REBEL Line 16', series: 'REBEL', subtitle: '1690W full-color LED moving wash',
+    id: 'el-rebel-line-16', brand: 'Elation', model: 'REBEL Line 16', series: 'REBEL', subtitle: '1690W full-color LED moving wash', use: 'Weatherproof tilting batten; beam walls and big pixel washes.',
     source: 'LED', color: 'fullcolor', form: 'movewash', moving: true,
     cct: [2400, 8500], cri: 82, tlci: null, tm30: null, gm: null, engine: 'RGBL multichip',
     powerW: 1690, battery: null, ip: 'IP55',
@@ -9143,7 +9143,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/rebel-line-16',
   },
   {
-    id: 'el-rebel-line-8', brand: 'Elation', model: 'REBEL Line 8', series: 'REBEL', subtitle: '810W full-color LED moving wash',
+    id: 'el-rebel-line-8', brand: 'Elation', model: 'REBEL Line 8', series: 'REBEL', subtitle: '810W full-color LED moving wash', use: 'Weatherproof tilting batten; beam walls and pixel effects.',
     source: 'LED', color: 'fullcolor', form: 'movewash', moving: true,
     cct: [2400, 8500], cri: 82, tlci: null, tm30: null, gm: null, engine: 'RGBL multichip',
     powerW: 810, battery: null, ip: 'IP55',
@@ -9155,7 +9155,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/rebel-line-8',
   },
   {
-    id: 'el-rebel-profile', brand: 'Elation', model: 'REBEL Profile', series: 'REBEL', subtitle: '950W white LED + CMY moving profile',
+    id: 'el-rebel-profile', brand: 'Elation', model: 'REBEL Profile', series: 'REBEL', subtitle: '950W white LED + CMY moving profile', use: 'Weatherproof moving profile; outdoor stages and events.',
     source: 'LED', color: 'fullcolor', form: 'movespot', moving: true,
     cct: [2300, 6500], cri: 72, tlci: 49, tm30: null, gm: null, engine: 'White LED + CMY / CTO',
     powerW: 950, battery: null, ip: 'IP65',
@@ -9172,7 +9172,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/rebel-profile',
   },
   {
-    id: 'el-rebel-wash-12', brand: 'Elation', model: 'REBEL Wash 12', series: 'REBEL', subtitle: '730W full-color LED moving wash',
+    id: 'el-rebel-wash-12', brand: 'Elation', model: 'REBEL Wash 12', series: 'REBEL', subtitle: '730W full-color LED moving wash', use: 'Weatherproof moving wash; outdoor color washes.',
     source: 'LED', color: 'fullcolor', form: 'movewash', moving: true,
     cct: [2400, 8500], cri: 83, tlci: null, tm30: null, gm: null, engine: 'RGBL multichip',
     powerW: 730, battery: null, ip: 'IP65',
@@ -9184,7 +9184,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/rebel-wash-12',
   },
   {
-    id: 'el-rebel-wash-4', brand: 'Elation', model: 'REBEL Wash 4', series: 'REBEL', subtitle: '340W full-color LED moving wash',
+    id: 'el-rebel-wash-4', brand: 'Elation', model: 'REBEL Wash 4', series: 'REBEL', subtitle: '340W full-color LED moving wash', use: 'Small weatherproof moving wash; outdoor color washes.',
     source: 'LED', color: 'fullcolor', form: 'movewash', moving: true,
     cct: [2400, 8500], cri: 83, tlci: null, tm30: null, gm: null, engine: 'RGBL multichip',
     powerW: 340, battery: null, ip: 'IP65',
@@ -9196,7 +9196,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/rebel-wash-4',
   },
   {
-    id: 'el-seven-batten-14', brand: 'Elation', model: 'SEVEN Batten 14', series: 'SEVEN', subtitle: '201W full-color LED batten',
+    id: 'el-seven-batten-14', brand: 'Elation', model: 'SEVEN Batten 14', series: 'SEVEN', subtitle: '201W full-color LED batten', use: 'Color batten; uplighting and backdrop washes.',
     source: 'LED', color: 'fullcolor', form: 'linear',
     cct: [6500, 6500], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBAWL+UV 7-in-1',
     powerW: 201, battery: null, ip: 'IP20',
@@ -9209,7 +9209,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/seven-batten-14',
   },
   {
-    id: 'el-seven-batten-42', brand: 'Elation', model: 'SEVEN Batten 42', series: 'SEVEN', subtitle: '614W full-color LED batten',
+    id: 'el-seven-batten-42', brand: 'Elation', model: 'SEVEN Batten 42', series: 'SEVEN', subtitle: '614W full-color LED batten', use: 'Color batten; cyc and backdrop washes.',
     source: 'LED', color: 'fullcolor', form: 'linear',
     cct: [6500, 6500], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBAWL+UV 7-in-1',
     powerW: 614, battery: null, ip: 'IP20',
@@ -9222,7 +9222,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/seven-batten-42',
   },
   {
-    id: 'el-seven-batten-72', brand: 'Elation', model: 'SEVEN Batten 72', series: 'SEVEN', subtitle: '1000W full-color LED batten',
+    id: 'el-seven-batten-72', brand: 'Elation', model: 'SEVEN Batten 72', series: 'SEVEN', subtitle: '1000W full-color LED batten', use: 'Long color batten; large cyc and backdrop washes.',
     source: 'LED', color: 'fullcolor', form: 'linear',
     cct: [6500, 6500], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBAWL+UV 7-in-1',
     powerW: 1000, battery: null, ip: 'IP20',
@@ -9235,7 +9235,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/seven-batten-72',
   },
   {
-    id: 'el-seven-par-19ip', brand: 'Elation', model: 'SEVEN PAR 19IP', series: 'SEVEN', subtitle: '500W full-color LED PAR / flood',
+    id: 'el-seven-par-19ip', brand: 'Elation', model: 'SEVEN PAR 19IP', series: 'SEVEN', subtitle: '500W full-color LED PAR / flood', use: 'Weatherproof color PAR; washes and uplighting.',
     source: 'LED', color: 'fullcolor', form: 'openface',
     cct: [6500, 6500], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBAWL+UV 7-in-1',
     powerW: 500, battery: null, ip: 'IP65',
@@ -9250,7 +9250,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/seven-par-19ip',
   },
   {
-    id: 'el-seven-par-7ip', brand: 'Elation', model: 'SEVEN PAR 7IP', series: 'SEVEN', subtitle: '185W full-color LED PAR / flood',
+    id: 'el-seven-par-7ip', brand: 'Elation', model: 'SEVEN PAR 7IP', series: 'SEVEN', subtitle: '185W full-color LED PAR / flood', use: 'Small weatherproof color PAR; accents and uplighting.',
     source: 'LED', color: 'fullcolor', form: 'openface',
     cct: [6500, 6500], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBAWL+UV 7-in-1',
     powerW: 185, battery: null, ip: 'IP65',
@@ -9265,7 +9265,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/seven-par-7ip',
   },
   {
-    id: 'el-six-bar-l', brand: 'Elation', model: 'SIX+ Bar L', series: 'SIX+', subtitle: '210W full-color LED batten',
+    id: 'el-six-bar-l', brand: 'Elation', model: 'SIX+ Bar L', series: 'SIX+', subtitle: '210W full-color LED batten', use: 'Weatherproof color bar; uplighting walls and backdrops.',
     source: 'LED', color: 'fullcolor', form: 'linear',
     cct: [2400, 8500], cri: 90, tlci: 84, tm30: null, gm: null, engine: 'RGBLA+UV (red, green, blue, lime, amber, UV)',
     powerW: 210, battery: null, ip: 'IP65',
@@ -9281,7 +9281,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/six-bar-l',
   },
   {
-    id: 'el-six-bar-s', brand: 'Elation', model: 'SIX+ Bar S', series: 'SIX+', subtitle: '110W full-color LED batten',
+    id: 'el-six-bar-s', brand: 'Elation', model: 'SIX+ Bar S', series: 'SIX+', subtitle: '110W full-color LED batten', use: 'Short weatherproof color bar; uplighting and edges.',
     source: 'LED', color: 'fullcolor', form: 'linear',
     cct: [2400, 8500], cri: 90, tlci: 82, tm30: null, gm: null, engine: 'RGBLA+UV (red, green, blue, lime, amber, UV)',
     powerW: 110, battery: null, ip: 'IP65',
@@ -9299,7 +9299,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/six-bar-s',
   },
   {
-    id: 'el-six-par-l', brand: 'Elation', model: 'SIX+ PAR L', series: 'SIX+', subtitle: '165W full-color LED PAR / flood',
+    id: 'el-six-par-l', brand: 'Elation', model: 'SIX+ PAR L', series: 'SIX+', subtitle: '165W full-color LED PAR / flood', use: 'Weatherproof color PAR; uplighting and washes.',
     source: 'LED', color: 'fullcolor', form: 'openface',
     cct: [2400, 8500], cri: 90, tlci: 85, tm30: null, gm: null, engine: 'RGBLA+UV (red, green, blue, lime, amber, UV)',
     powerW: 165, battery: null, ip: 'IP65',
@@ -9317,7 +9317,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/six-par-l',
   },
   {
-    id: 'el-six-par-s', brand: 'Elation', model: 'SIX+ PAR S', series: 'SIX+', subtitle: '100W full-color LED PAR / flood',
+    id: 'el-six-par-s', brand: 'Elation', model: 'SIX+ PAR S', series: 'SIX+', subtitle: '100W full-color LED PAR / flood', use: 'Small weatherproof color PAR; uplighting and accents.',
     source: 'LED', color: 'fullcolor', form: 'openface',
     cct: [2400, 8500], cri: 89, tlci: 84, tm30: null, gm: null, engine: 'RGBLA+UV (red, green, blue, lime, amber, UV)',
     powerW: 100, battery: null, ip: 'IP65',
@@ -9335,7 +9335,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/six-par-s',
   },
   {
-    id: 'el-six-panel', brand: 'Elation', model: 'SIX+ Panel', series: 'SIX+', subtitle: '1300W full-color LED PAR / flood',
+    id: 'el-six-panel', brand: 'Elation', model: 'SIX+ Panel', series: 'SIX+', subtitle: '1300W full-color LED PAR / flood', use: 'Weatherproof color panel; big washes, blinder and flood.',
     source: 'LED', color: 'fullcolor', form: 'openface',
     cct: [2400, 8500], cri: 92, tlci: null, tm30: null, gm: null, engine: 'RGBLA+UV (red, green, blue, lime, amber, UV)',
     powerW: 1300, battery: null, ip: 'IP65',
@@ -9347,7 +9347,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/six-panel',
   },
   {
-    id: 'el-smarty-max', brand: 'Elation', model: 'SMARTY Max', series: 'SMARTY', subtitle: '700W discharge-lamp moving beam / hybrid',
+    id: 'el-smarty-max', brand: 'Elation', model: 'SMARTY Max', series: 'SMARTY', subtitle: '700W discharge-lamp moving beam / hybrid', use: 'Discharge-lamp beam/spot hybrid; aerial beams and gobos.',
     source: 'HMI', color: 'fullcolor', form: 'movebeam', moving: true,
     cct: [2600, 6900], cri: 77, tlci: 50, tm30: null, gm: null, engine: 'Discharge lamp + CMY',
     powerW: 700, battery: null, ip: 'IP20',
@@ -9364,7 +9364,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/smarty-max',
   },
   {
-    id: 'el-sol-i-acl', brand: 'Elation', model: 'SŌL I ACL', series: 'SŌL', subtitle: '154W full-color LED PAR / flood',
+    id: 'el-sol-i-acl', brand: 'Elation', model: 'SŌL I ACL', series: 'SŌL', subtitle: '154W full-color LED PAR / flood', use: 'Weatherproof zoom color beam; aerial ACL beams and accents.',
     source: 'LED', color: 'fullcolor', form: 'openface',
     cct: [1800, 8500], cri: 83, tlci: null, tm30: null, gm: null, engine: 'RGBLA (red, green, blue, lime, amber)',
     powerW: 154, battery: null, ip: 'IP65',
@@ -9376,7 +9376,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/sol-i-acl',
   },
   {
-    id: 'el-sol-i-blinder', brand: 'Elation', model: 'SŌL I Blinder', series: 'SŌL', subtitle: '285W full-color LED PAR / flood',
+    id: 'el-sol-i-blinder', brand: 'Elation', model: 'SŌL I Blinder', series: 'SŌL', subtitle: '285W full-color LED PAR / flood', use: 'Weatherproof color blinder; audience hits and flashes.',
     source: 'LED', color: 'fullcolor', form: 'openface',
     cct: [1800, 8500], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBLAW (red, green, blue, lime, amber, white)',
     powerW: 285, battery: null, ip: 'IP65',
@@ -9390,7 +9390,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/sol-i-blinder',
   },
   {
-    id: 'el-sol-i-strobe', brand: 'Elation', model: 'SŌL I Strobe', series: 'SŌL', subtitle: '267W full-color LED strobe',
+    id: 'el-sol-i-strobe', brand: 'Elation', model: 'SŌL I Strobe', series: 'SŌL', subtitle: '267W full-color LED strobe', use: 'Weatherproof color strobe; flashes and effects.',
     source: 'LED', color: 'fullcolor', form: 'strobe',
     cct: [1800, 8500], cri: null, tlci: null, tm30: null, gm: null, engine: 'Cool-white strobe LEDs + RGB',
     powerW: 267, battery: null, ip: 'IP65',
@@ -9402,7 +9402,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/sol-i-strobe',
   },
   {
-    id: 'el-sol-ii-blinder', brand: 'Elation', model: 'SŌL II Blinder', series: 'SŌL', subtitle: '650W full-color LED PAR / flood',
+    id: 'el-sol-ii-blinder', brand: 'Elation', model: 'SŌL II Blinder', series: 'SŌL', subtitle: '650W full-color LED PAR / flood', use: 'Weatherproof two-cell blinder; audience hits and flashes.',
     source: 'LED', color: 'fullcolor', form: 'openface',
     cct: [1800, 8500], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBLAW (red, green, blue, lime, amber, white)',
     powerW: 650, battery: null, ip: 'IP65',
@@ -9414,7 +9414,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/sol-ii-blinder',
   },
   {
-    id: 'el-sol-iv-blinder', brand: 'Elation', model: 'SŌL IV Blinder', series: 'SŌL', subtitle: '1300W full-color LED PAR / flood',
+    id: 'el-sol-iv-blinder', brand: 'Elation', model: 'SŌL IV Blinder', series: 'SŌL', subtitle: '1300W full-color LED PAR / flood', use: 'Weatherproof four-cell blinder; big audience hits and flashes.',
     source: 'LED', color: 'fullcolor', form: 'openface',
     cct: [1800, 8500], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBLAW (red, green, blue, lime, amber, white)',
     powerW: 1300, battery: null, ip: 'IP65',
@@ -9426,7 +9426,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/sol-iv-blinder',
   },
   {
-    id: 'el-volt-bar-s', brand: 'Elation', model: 'VOLT+ Bar S', series: 'VOLT+', subtitle: '110W full-color LED batten',
+    id: 'el-volt-bar-s', brand: 'Elation', model: 'VOLT+ Bar S', series: 'VOLT+', subtitle: '110W full-color LED batten', use: 'Weatherproof color bar; uplighting and edges.',
     source: 'LED', color: 'fullcolor', form: 'linear',
     cct: [2400, 8500], cri: 91, tlci: null, tm30: null, gm: null, engine: 'RGBLA+UV (red, green, blue, lime, amber, UV)',
     powerW: 110, battery: null, ip: 'IP65',
@@ -9438,7 +9438,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/volt-bar-s',
   },
   {
-    id: 'el-volt-par-l', brand: 'Elation', model: 'VOLT+ PAR L', series: 'VOLT+', subtitle: '160W full-color LED PAR / flood',
+    id: 'el-volt-par-l', brand: 'Elation', model: 'VOLT+ PAR L', series: 'VOLT+', subtitle: '160W full-color LED PAR / flood', use: 'Weatherproof color PAR; uplighting and washes.',
     source: 'LED', color: 'fullcolor', form: 'openface',
     cct: [2400, 8500], cri: 91, tlci: null, tm30: null, gm: null, engine: 'RGBLA+UV (red, green, blue, lime, amber, UV)',
     powerW: 160, battery: null, ip: 'IP65',
@@ -9450,7 +9450,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/volt-par-l',
   },
   {
-    id: 'el-volt-par-s', brand: 'Elation', model: 'VOLT+ PAR S', series: 'VOLT+', subtitle: '40W full-color LED PAR / flood',
+    id: 'el-volt-par-s', brand: 'Elation', model: 'VOLT+ PAR S', series: 'VOLT+', subtitle: '40W full-color LED PAR / flood', use: 'Small weatherproof color PAR; uplighting and accents.',
     source: 'LED', color: 'fullcolor', form: 'openface',
     cct: [2400, 8500], cri: 91, tlci: null, tm30: null, gm: null, engine: 'RGBLA+UV (red, green, blue, lime, amber, UV)',
     powerW: 40, battery: null, ip: 'IP65',
