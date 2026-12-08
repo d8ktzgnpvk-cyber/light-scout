@@ -533,7 +533,7 @@ main { overflow-x: clip; }
 .pkinfo b { font-size: 16px; overflow-wrap: anywhere; }
 .pkinfo small { font-size: 13px; color: var(--dim); }
 .pkinfo small.faint { color: var(--faint); font-size: 12px; }
-.pkacts { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
+.pkacts { display: grid; grid-template-columns: 1fr 1fr 1fr; border-top: 1px solid var(--line); }
 .pkacts button { background: none; border: 0; padding: 11px; font-size: 14px; color: var(--text); }
 .pkacts button + button { border-left: 1px solid var(--line); }
 .pkacts .danger { color: var(--warn); }
@@ -899,3 +899,57 @@ textarea.jnotes:focus, textarea.jnotes.has { height: 72px; overflow: auto; resiz
 .pkadd .pkl { grid-column: 1 / 3; min-width: 0; white-space: nowrap; }
 .pkadd i { display: none; }
 .pkadd .pkp { grid-column: 3; min-width: 0; }
+/* "Package" centered in its cell; the + keeps its spot on the right (where the stepper's + appears) */
+.pkadd .pkl { grid-column: 1 / 4; grid-row: 1; text-align: center; justify-self: stretch; }
+.pkadd .pkp { grid-column: 3; grid-row: 1; }
+
+/* Accessories under each light card */
+.accpanel { border-top: 1px solid var(--line); }
+.acctoggle { width: 100%; display: flex; align-items: center; gap: 6px; background: none; border: 0; padding: 8px 10px; font-size: 13px; color: var(--dim); cursor: pointer; text-align: left; }
+.acctoggle .faint { font-size: 12px; }
+.acctoggle .accin { margin-left: auto; font-size: 11px; font-weight: 700; color: var(--good); background: rgba(70, 200, 120, .1); border-radius: 99px; padding: 2px 8px; }
+.acctoggle i { font-style: normal; color: var(--faint); transition: transform .2s; }
+.acctoggle .faint + i, .acctoggle > i:only-of-type { margin-left: auto; }
+.acctoggle .accin + i { margin-left: 6px; }
+.accpanel.open .acctoggle i { transform: rotate(180deg); }
+.accpanel.open .acctoggle { color: var(--text); }
+.acclist { max-height: 320px; overflow-y: auto; border-top: 1px solid var(--line); }
+.accline { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+.accline:last-child { border-bottom: 0; }
+.accline img { width: 34px; height: 34px; object-fit: contain; flex: none; background: var(--panel2); border-radius: 6px; }
+.accnm { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.accnm b { font-size: 12.5px; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
+.accnm small { font-size: 11px; color: var(--faint); }
+.accstep { flex: none; display: grid; grid-template-columns: 30px 26px 30px; align-items: center; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; }
+.accstep.pkstep { border-color: rgba(70, 200, 120, .35); }
+.accstep button { background: none; border: 0; height: 30px; font-size: 17px; font-weight: 600; line-height: 1; color: var(--good); cursor: pointer; padding: 0; }
+.accstep b { text-align: center; font-size: 14px; color: var(--good); }
+.accstep.add { grid-template-columns: 30px; justify-self: end; margin-left: 56px; border-color: var(--line); }
+.accstep.add button { color: var(--accent); }
+.grid.list .card { flex-wrap: wrap; }
+.grid.list .accpanel { flex-basis: 100%; }
+.acctoggle > i { margin-left: auto; }
+.acctoggle .accin ~ i { margin-left: 6px; }
+.accpanel.none .acctoggle { color: var(--faint); cursor: default; font-size: 12px; }
+/* Accessories / Add note row: centered */
+.acctoggle { justify-content: center; text-align: center; position: relative; }
+.acctoggle > i { margin-left: 0; }
+.acctoggle .accin ~ i { margin-left: 0; }
+.acctoggle .accin { margin-left: 4px; }
+.accpanel.none .acctoggle { color: var(--dim); cursor: pointer; font-size: 13px; }
+.accpanel.none .acctoggle:hover { color: var(--text); }
+.lnote { color: var(--text); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+
+/* Projects page sort menu, beside + Project */
+.jsort { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 7px 8px; font-size: 14px; }
+
+/* Active-package tab: green like the package steppers; no callout/selection on long-press */
+.tabbar #curPkgTab { color: var(--good); -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+.tabbar #curPkgTab.on { color: var(--good); text-shadow: 0 0 10px rgba(95, 208, 138, .35); }
+
+/* Breadcrumb on the active package (the green tab's home) */
+.crumbs { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 14px; color: var(--faint); padding: 2px 0 10px; }
+.crumbs a { color: var(--accent); }
+/* Account opens like a sheet: title with a close × instead of Back */
+.modalhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.modalhead .xbtn { font-size: 28px; color: var(--dim); padding: 0 4px 4px; }
