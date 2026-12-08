@@ -510,8 +510,6 @@ function renderDetail(view, { id }) {
     </div></div>` : ''}
 
     <div class="section"><h2>Closest comparison</h2>
-      <p class="hint" style="margin:-4px 2px 9px">Ranked by fixture type, then total light output (power, adjusted for source type), then color fidelity (TLCI, or CRI), then how closely the color temperature range matches.
-        Bars show 1,000–20,000K; the outline is ${esc(l.model)}.</p>
       <div class="box">
         <div class="match me">${cctBar(l)}<span class="faint">${esc(nameTxt(l))} · ${esc(FORM[l.form])} · ${fidelity(l) != null ? `${l.tlci != null ? 'TLCI' : 'CRI'} ${fidelity(l)}` : 'fidelity n/a'} · ${esc(cctStr(l))}</span></div>
         ${matches.map((m) => `<div class="match">
