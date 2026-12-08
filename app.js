@@ -234,8 +234,8 @@ function syncChrome() {
 }
 
 /* ---------- routing ---------- */
-function currentRoute() {
-  const parts = (location.hash.replace(/^#\/?/, '') || '').split('/');
+function currentRoute(hash = location.hash) {
+  const parts = (hash.replace(/^#\/?/, '') || '').split('/');
   const [a, b] = parts;
   if (a === 'light' && byId[b] && parts[2] === 'photometrics') return { name: 'photo', id: b };
   if (a === 'light' && byId[b]) return { name: 'detail', id: b };
@@ -246,9 +246,23 @@ function currentRoute() {
 }
 const scrollMem = {};
 let lastRouteKey = '';
+// In-app navigation trail, so Back can say where it goes.
+const NAV = [];
+function routeLabel(r) {
+  return { catalog: 'Lights', detail: r.id && byId[r.id] ? byId[r.id].model : 'Light', photo: 'Photometrics', compare: 'Compare', package: 'Package', shared: 'Shared package' }[r.name];
+}
+function backTarget() {
+  if (NAV.length > 1) return { hash: NAV[NAV.length - 2], hist: true };
+  const r = currentRoute();
+  return { hash: r.name === 'photo' ? `#/light/${r.id}` : '#/', hist: false };
+}
+const backBtn = () => `<button class="back" data-act="back">‹ ${esc(routeLabel(currentRoute(backTarget().hash)))}</button>`;
 function render() {
   const r = currentRoute();
   const key = location.hash;
+  if (NAV[NAV.length - 1] !== key) {
+    if (NAV[NAV.length - 2] === key) NAV.pop(); else NAV.push(key);
+  }
   const view = $('#view');
   if (lastRouteKey) scrollMem[lastRouteKey] = window.scrollY;
   ({ catalog: renderCatalog, detail: renderDetail, photo: renderPhoto, compare: renderCompare, package: renderPackage, shared: renderShared })[r.name](view, r);
@@ -504,7 +518,7 @@ function renderDetail(view, { id }) {
   const peers = LIGHTS.filter((x) => x.tier === l.tier && x.id !== l.id).sort((a, b) => (a.brand === l.brand) - (b.brand === l.brand));
 
   view.innerHTML = `
-    <button class="back" data-act="back">‹ Back</button>
+    ${backBtn()}
     <div class="hero">
       <div class="hero-img"><img src="${esc(imgOf(l.id))}" alt="${esc(l.model)}"></div>
       <div>
@@ -639,7 +653,7 @@ function renderPhoto(view, { id }) {
   }).join('');
 
   view.innerHTML = `
-    <button class="back" data-act="back">‹ Back</button>
+    ${backBtn()}
     <div class="phead"><img src="${esc(imgOf(l.id))}" alt=""><div><div class="brand">${esc(l.brand)} · ${esc(l.series)}</div><h1>${esc(l.model)}${lenTag(l)}</h1><div class="faint" style="font-size:13px">Photometrics</div></div></div>
 
     <div class="box" id="expoBox">${expoControls()}</div>
@@ -1043,7 +1057,8 @@ document.addEventListener('click', (e) => {
   } else if (act === 'cmp-rm') {
     toggleCmp(id); render();
   } else if (act === 'back') {
-    if (history.length > 1) history.back(); else location.hash = '#/';
+    const t = backTarget();
+    if (t.hist) history.back(); else { NAV.length = 0; location.replace(t.hash); } // no trail: go up a level instead of looping
   }
 });
 $('#units').onclick = () => { SET.units = imp() ? 'met' : 'imp'; save('ls.set', SET); const y = window.scrollY; render(); window.scrollTo(0, y); };
