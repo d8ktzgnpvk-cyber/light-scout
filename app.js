@@ -86,6 +86,31 @@ const lenTxt = (l) => (l.lengthMm ? `${lenStr(l)} ${l.form === 'tube' ? 'tube' :
 const lenTag = (l) => (l.lengthMm ? ` <span class="len">${esc(lenTxt(l))}</span>` : '');
 const nameTxt = (l) => `${l.model}${l.lengthMm ? ` (${lenTxt(l)})` : ''}`;
 const colorStr = (l) => `${COLOR[l.color]} ${cctStr(l)}`;
+
+/* At-a-glance tags: light source + color type/range (with emitter mix where the maker publishes it). */
+const kShort = (k) => `${+(k / 1000).toFixed(1)}`;
+const cctShort = (l) => (l.cct[0] === l.cct[1] ? `${kShort(l.cct[0])}K` : `${kShort(l.cct[0])}–${kShort(l.cct[1])}K`);
+function emitter(l) {
+  const e = l.engine || '';
+  if (/RGBWW/.test(e)) return 'RGBWW';
+  if (/\bRGBW\b/.test(e)) return 'RGBW';
+  if (/RGB-?ACL|RGBACL|RGBLAC/.test(e)) return 'RGBACL';
+  if (/6-color/.test(e)) return '6-CH';
+  if (/Titan/.test(e)) return 'RGBMA';
+  if (/BLAIR/.test(e)) return 'BLAIR';
+  if (/Nebula C(\d)/.test(e)) return `${e.match(/Nebula C(\d)/)[1]}-CH`;
+  return 'RGB+';
+}
+function tags(l) {
+  const src = { LED: ['led', 'LED'], HMI: ['hmi', 'HMI'], Tungsten: ['tung', 'TUNG'] }[l.source] || ['led', l.source];
+  const col = {
+    daylight: ['day', `DAY ${cctShort(l)}`],
+    tungsten: ['t32', cctShort(l)],
+    bicolor: ['bi', `BI ${cctShort(l)}`],
+    fullcolor: ['full', `${emitter(l)} ${cctShort(l)}`],
+  }[l.color];
+  return `<span class="tags"><span class="tag ${src[0]}">${src[1]}</span><span class="tag ${col[0]}" title="${esc(colorStr(l))}${l.engine ? ' · ' + esc(l.engine) : ''}">${esc(col[1])}</span></span>`;
+}
 const bars = (n, big) => `<span class="tier${big ? ' big' : ''}"><span class="bars">${[1, 2, 3, 4, 5, 6].map((i) => `<i class="${i <= n ? 'f' : ''}"></i>`).join('')}</span>${esc(TIERS[n].label)}</span>`;
 
 /* Exposure: incident-meter equation E = C·N²/(t·ISO), C = 250 (lux). */
@@ -268,13 +293,14 @@ const saveF = () => save('ls.filters', F);
 function card(l) {
   const lx = lux3(l);
   const w = weightKg(l);
-  const specs = [colorStr(l), w != null ? fmtKg(w) : null, fmtW(l.powerW), l.battery ? 'Battery' : null].filter(Boolean).join(' · ');
+  const specs = [w != null ? fmtKg(w) : null, fmtW(l.powerW), l.battery ? 'Battery' : null].filter(Boolean).join(' · ');
   return `<article class="card" data-id="${l.id}">
     <span class="card-tick">✓</span>
     <a class="card-img" href="#/light/${l.id}"><img loading="lazy" src="${esc(imgOf(l.id))}" alt=""></a>
     <a class="card-body" href="#/light/${l.id}">
       <span class="brand">${esc(l.brand)} · ${esc(l.series)}</span>
       <span class="model">${esc(l.model)}${lenTag(l)}</span>
+      ${tags(l)}
       ${bars(l.tier)}
       <span class="specs">${esc(specs)}</span>
       ${F.view === 'list' && lx ? `<span class="out num">${fmtLux(lx)} ${at3()} <span class="faint">(${esc(stdPhoto(l).c)})</span></span>` : ''}
