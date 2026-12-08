@@ -110,11 +110,22 @@
     packages: 'id,name,notes,project,items,versions,shares,created,updated,deleted',
     projects: 'id,name,notes,created,updated,deleted',
   };
-  const pull = (table) => api(`/rest/v1/${table}?select=${COLS[table]}`, { auth: true });
-  const push = (table, rows) => (rows.length ? api(`/rest/v1/${table}?on_conflict=user_id,id`, {
-    method: 'POST', auth: true, body: rows.map((r) => ({ ...r, user_id: sess.user.id })),
-    headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
-  }) : Promise.resolve());
+  // projects.info (production details) needs supabase/schema.sql's newer migration. Until it has been run,
+  // sync carries on without that column and the details stay on the device.
+  let noInfo = false;
+  const missingInfo = (e) => /\binfo\b/.test(e.message || '') && /column|schema/i.test(e.message || '');
+  const cols = (table) => (table === 'projects' && !noInfo ? `${COLS[table]},info` : COLS[table]);
+  async function pull(table) {
+    try { return await api(`/rest/v1/${table}?select=${cols(table)}`, { auth: true }); }
+    catch (e) { if (table !== 'projects' || noInfo || !missingInfo(e)) throw e; noInfo = true; return pull(table); }
+  }
+  async function push(table, rows) {
+    if (!rows.length) return;
+    const body = rows.map((r) => { const o = { ...r, user_id: sess.user.id }; if (noInfo) delete o.info; return o; });
+    try {
+      await api(`/rest/v1/${table}?on_conflict=user_id,id`, { method: 'POST', auth: true, body, headers: { Prefer: 'resolution=merge-duplicates,return=minimal' } });
+    } catch (e) { if (table !== 'projects' || noInfo || !missingInfo(e)) throw e; noInfo = true; await push(table, rows); }
+  }
 
   window.Cloud = {
     enabled,

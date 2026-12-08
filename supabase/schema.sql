@@ -84,3 +84,6 @@ $$;
 
 revoke execute on function public.delete_my_account() from public, anon;
 grant execute on function public.delete_my_account() to authenticated;
+
+-- Production details per project (v104): company, PO / quote numbers, shoot dates, pickup or delivery.
+alter table public.projects add column if not exists info jsonb not null default '{}'::jsonb;

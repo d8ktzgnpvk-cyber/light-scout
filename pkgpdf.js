@@ -1,7 +1,7 @@
 /*
   Light Scout — tiny PDF writer for package sheets. No dependencies, works offline.
   window.PkgPDF.build(doc) -> Promise<Blob>
-  doc = { title, subtitle, stats: [[big, small]], alerts: [{ text, kind: 'info'|'warn' }],
+  doc = { title, subtitle, details: [[label, value]], noPhotos, stats: [[big, small]], alerts: [{ text, kind: 'info'|'warn' }],
           items: [{ img, title, lines: [text], meta: [text] }], notes, link, linkText }
   Uses the built-in Helvetica fonts (WinAnsi), so text is limited to Latin-1 plus a few typographic marks.
 */
@@ -73,7 +73,7 @@
   const n = (v) => +v.toFixed(2);
 
   async function build(doc) {
-    const photos = await Promise.all(doc.items.map((it) => photoJpeg(it.img)));
+    const photos = await Promise.all(doc.items.map((it) => (it.heading || doc.noPhotos ? null : photoJpeg(it.img))));
     const pages = []; let ops, y, annots;
     const newPage = () => { ops = []; annots = []; pages.push({ ops, annots }); y = H - M; };
     const text = (str, x, yy, size, { bold = false, color = '1b1c1f' } = {}) =>
@@ -84,11 +84,27 @@
 
     // Header
     rect(0, H - 6, W, 6, 'ffb43c');
-    text('LIGHT PACKAGE', M, y - 10, 9, { bold: true, color: 'b87400' });
+    text(doc.kicker || 'LIGHT PACKAGE', M, y - 10, 9, { bold: true, color: 'b87400' });
     y -= 36;
     for (const line of wrap(doc.title, 22, true, W - 2 * M)) { text(line, M, y, 22, { bold: true }); y -= 26; }
     if (doc.subtitle) { text(doc.subtitle, M, y + 4, 10, { color: '6b6e76' }); y -= 14; }
     y -= 10;
+
+    // Production details: label / value rows in a light box
+    if (doc.details?.length) {
+      const lw = 118, vw = W - 2 * M - lw - 24;
+      const rows = doc.details.map(([k, v]) => [k, wrap(String(v), 10, false, vw)]);
+      const h = rows.reduce((t, [, vl]) => t + vl.length * 13 + 3, 0) + 14;
+      ensure(h + 10);
+      rect(M, y - h, W - 2 * M, h, 'f6f6f8', 'e2e3e8');
+      let yy = y - 17;
+      rows.forEach(([k, vl]) => {
+        text(k.toUpperCase(), M + 12, yy, 8, { bold: true, color: '6b6e76' });
+        vl.forEach((l, j) => text(l, M + 12 + lw, yy - j * 13, 10, { bold: j === 0 && /date|company/i.test(k) }));
+        yy -= vl.length * 13 + 3;
+      });
+      y -= h + 14;
+    }
 
     // Stat boxes
     if (doc.stats?.length) {
@@ -113,21 +129,29 @@
     y -= 8;
 
     // Items
-    const img = 58, tx = M + img + 14, tw = W - M - tx;
+    const img = doc.noPhotos ? 0 : 58, tx = doc.noPhotos ? M : M + img + 14, tw = W - M - tx;
     const xobjs = [];
-    text('FIXTURES', M, y, 9, { bold: true, color: '6b6e76' }); y -= 10;
+    if (!doc.items[0]?.heading) { text('FIXTURES', M, y, 9, { bold: true, color: '6b6e76' }); y -= 10; }
     doc.items.forEach((it, i) => {
+      if (it.heading) { // section heading (e.g. one package within a project)
+        const hl = wrap(it.heading, 14, true, W - 2 * M), nl = (it.lines || []).flatMap((m) => wrap(m, 9.5, false, W - 2 * M));
+        ensure(40 + hl.length * 17 + nl.length * 12.5 + 70);
+        if (i) y -= 14;
+        hl.forEach((l) => { text(l, M, y - 4, 14, { bold: true, color: 'b87400' }); y -= 17; });
+        nl.forEach((l) => { text(l, M, y - 4, 9.5, { color: '5c5f66' }); y -= 12.5; });
+        y -= 8; return;
+      }
       const titleL = wrap(it.title, 12.5, true, tw);
       const metaL = (it.meta || []).flatMap((m) => wrap(m, 9.5, false, tw));
       const lineL = (it.lines || []).flatMap((m) => wrap(m, 9.5, false, tw));
-      const h = Math.max(img, titleL.length * 15 + (metaL.length + lineL.length) * 12.5) + 16;
+      const h = Math.max(img, titleL.length * 15 + (metaL.length + lineL.length) * 12.5) + (doc.noPhotos ? 10 : 16);
       ensure(h);
       ops.push(`${rgb('e2e3e8')} RG 0.6 w ${M} ${n(y)} m ${W - M} ${n(y)} l S`);
       const top = y - 8;
       if (photos[i]) {
         const name = 'Im' + i; xobjs.push({ name, ...photos[i] });
         ops.push(`q ${img} 0 0 ${img} ${M} ${n(top - img)} cm /${name} Do Q`);
-      } else rect(M, top - img, img, img, 'f1f1f3');
+      } else if (img) rect(M, top - img, img, img, 'f1f1f3');
       let yy = top - 12;
       titleL.forEach((l) => { text(l, tx, yy, 12.5, { bold: true }); yy -= 15; });
       metaL.forEach((l) => { text(l, tx, yy, 9.5, { color: '5c5f66' }); yy -= 12.5; });
@@ -141,7 +165,7 @@
     if (doc.notes) {
       const lines = wrap(doc.notes, 10.5, false, W - 2 * M);
       ensure(30 + Math.min(lines.length, 6) * 14);
-      text('NOTES FOR THE GAFFER', M, y, 9, { bold: true, color: '6b6e76' }); y -= 16;
+      text('NOTES', M, y, 9, { bold: true, color: '6b6e76' }); y -= 16;
       lines.forEach((l) => { ensure(14); text(l, M, y, 10.5); y -= 14; });
       y -= 10;
     }
