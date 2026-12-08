@@ -29,7 +29,7 @@ function resolveUrl(src) {
   if (src.includes('cdn.shopify.com')) {
     const u = new URL(src); u.searchParams.set('width', String(WIDTH)); return u.toString();
   }
-  if (src.includes('nanlux.com/release/')) {
+  if (src.includes('nanlux.com/release/') || src.includes('nanlite.com/release/')) {
     return src.split('?')[0] + `?x-oss-process=image/resize,w_${WIDTH}`;
   }
   return src;

@@ -94,8 +94,10 @@ const luxNeeded = () => (250 * SET.t * SET.t) / (shutterT() * SET.iso);
 const throwM = (lux3m) => 3 * Math.sqrt(lux3m / luxNeeded());
 
 function compatAccs(l) {
-  // An accessory fits if it names this light explicitly, or shares one of its mounts.
-  return ACCS.filter((a) => (a.fits && a.fits.includes(l.id)) || (a.mount && l.mount.includes(a.mount)));
+  // An accessory fits if it names this light explicitly, or shares one of its mounts
+  // (and the light is within the accessory's power rating, if it has one).
+  return ACCS.filter((a) => (a.fits && a.fits.includes(l.id))
+    || (a.mount && l.mount.includes(a.mount) && !(a.maxW && l.powerW > a.maxW)));
 }
 
 /* Closest comparison: rank by light output first, then color-temp range overlap.
@@ -213,7 +215,7 @@ function render() {
 /* ---------- catalog ---------- */
 const GROUPS = [
   { k: 'tier', label: 'Brightness', opts: TIERS.slice(1).map((t) => [String(t.n), t.label, t.eq]) },
-  { k: 'brand', label: 'Brand', opts: [['Aputure', 'Aputure'], ['NANLUX', 'NANLUX'], ['ARRI', 'ARRI'], ['Litepanels', 'Litepanels'], ['Astera', 'Astera'], ['LiteGear', 'LiteGear']] },
+  { k: 'brand', label: 'Brand', opts: [['Aputure', 'Aputure'], ['NANLUX', 'NANLUX'], ['ARRI', 'ARRI'], ['Litepanels', 'Litepanels'], ['Astera', 'Astera'], ['LiteGear', 'LiteGear'], ['NANLITE', 'NANLITE']] },
   { k: 'color', label: 'Color', opts: [['daylight', 'Daylight', '5600K fixed'], ['bicolor', 'Bi-color', 'tungsten ↔ daylight'], ['fullcolor', 'Full color', 'CCT + RGB / gels'], ['tungsten', 'Tungsten', '3200K']] },
   { k: 'cct', label: 'Color temperature range', opts: [['hi10000', 'Up to 10,000K+', 'overcast / blue hour'], ['hi15000', 'Up to 15,000K+', 'deep shade blue'], ['hi20000', 'Up to 20,000K+', 'extreme blue / moonlight'],
     ['lo2700', 'Down to 2,700K', 'household tungsten'], ['lo2000', '2,000K or warmer', 'candle / sodium vapor']] },
