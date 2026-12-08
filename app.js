@@ -457,7 +457,7 @@ function renderDetail(view, { id }) {
 
   const photoRows = l.photo.map((p) => {
     const lx = norm3(p);
-    return `<tr class="${p.std ? 'std' : ''}"><td>${esc(p.c)}<span class="faint" style="display:block;font-size:11px">${p.src ? `Published: ${esc(p.src)}` : p.d !== 3 ? `≈ converted from ${p.lux.toLocaleString()} lux @ ${p.d} m` : `${p.lux.toLocaleString()} lux @ 3 m`}</span></td>
+    return `<tr class="${p.std ? 'std' : ''}"><td>${esc(p.c)}<span class="faint" style="display:block;font-size:11px">${p.src ? `${esc(p.via || 'Published')}: ${esc(p.src)}` : p.d !== 3 ? `≈ converted from ${p.lux.toLocaleString()} lux @ ${p.d} m` : `${p.lux.toLocaleString()} lux @ 3 m`}</span></td>
       <td class="n num">${fmtAt3(lx)}</td><td class="n num">${fmtDist(throwM(lx))}</td></tr>`;
   }).join('');
 
