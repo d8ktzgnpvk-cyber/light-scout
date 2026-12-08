@@ -3664,6 +3664,5939 @@ window.MORE = {
 "CE | cETLus | IP65 | FCC | UKCA"
 ]
 ],
+"etc-cs-cyc": [
+[
+"Source",
+"LED details: 42 Lumileds LUXEON® C LEDs\nMax lumens: 4,117\nLumens per watt: 31\nL70 rating (hours to: 50,000 hours (estimate pending LM84\n70% output): test data)"
+],
+[
+"Color",
+"Colors used: Red, green, blue, indigo and lime\nColor temperature range: Variable\nCalibrated array: Yes\nRed shift: No"
+],
+[
+"Optical",
+"Beam angle range: N/A (asymmetrical)\nGate size: N/A\nAperture size: N/A\nPattern projection: No\nPattern size: N/A\nCamera flicker: 1,200 Hz (default) and 25,000 Hz (via\ncontrol/Hz range: RDM)\nNotes: The ColorSource CYC has a built in accessory for spill control"
+],
+[
+"Control",
+"Input method: DMX-512 via 5-pin XLR connector\nProtocols: DMX\nModes (Footprint): 5 channel- IRGBS (5) Direct- IRGBILS (7) 1 channel- I (1) RGB- RGB (3)\nRDM configuration: Yes\nUI type: 7-segment address display\nLocal control: Yes\nOnboard presets: Yes (12)\nOnboard sequences: Yes (5)\nOnboard effects: No\nFixture-to-fixture control: Yes"
+],
+[
+"Electrical",
+"Voltage range: 100–230 VAC, 50/60 Hz\nInput method: powerCON in and thru\nInrush: 39 A (first half-cycle) at 120 V 74 A (first half-cycle) at 230 V\nFixtures per circuit*: 9 using power thru connector (or 10 per 20 A switched circuit, R20 module or similar)\nWattage Typical/: 133 W / 1.4 W at 120 V\nStandby: 116 W / 1.2 W at 230 V\nCurrent draw: 1.11 A at 120 V 0.59 A at 230 V"
+],
+[
+"Thermal",
+"Ambient operating temp: 0°–40° C (32°–104° F)\nFan (controllable): No (N/A)\nDroop compensation: Yes\ndB range: 18.5 dBA average at 1 m\nBTUs/hour: 453"
+],
+[
+"Physical",
+"Materials: Die-cast aluminum and plastic\nColor options: Black, white, silver or custom color\nMounting options: Yoke and floor\nIP rating: IP20\nWeight: 10.3 lb (4.67 kg)\nIncluded accessories: Hanging yoke, power cable\nNotes: See accessories list for power cable options"
+],
+[
+"Warranty",
+"Fixture: 5 years\nLED array Regulatory and Compliance: 10 years\nApproved regulatory: cETLus to UL 1573\nstandards e. LED output will vary with thermal conditions. In individual situations, LEDs will be olor performance, necessitating slight adjustments to presets, cues or programs.: CSA C22.2 No. 166 CE Compliant EAC Compliant"
+]
+],
+"etc-cs-fresnel-v": [
+[
+"Source",
+"LED details: 44 Lumileds LUXEON® C LEDs\nMax lumens: 5330\nLumens per watt: 36\nL70 rating (hours to 70% output)*: 54,000 hours"
+],
+[
+"Color",
+"Colors used: Red, Green, Blue, Indigo , Lime\nColor temperature range: Color mixing\nCalibrated array: Yes\nRed shift: No"
+],
+[
+"Optical",
+"Beam angle range: 13°–44°\nGate size: N/A\nAperture size: 190 mm (7.48 in)\nPattern projection: No\nPattern size: N/A\nCamera flicker: 5,000 Hz (default) and 25,000 Hz (via\ncontrol/Hz range: RDM"
+],
+[
+"Control",
+"Input method: 5-Pin XLR, Multiverse wireless (optional), and NFC\nProtocols: DMX-512, RDM, City Theatrical Multiverse (optional), NFC\nModes (footprint): 9 modes, see page 6\nRDM configuration: Yes\nUI type: Seven-segment display, three-button interface, Focus encoder\nLocal control: Yes\nOnboard presets: Yes (12)\nOnboard sequences: Yes (5)\nOnboard effects: No\nFixtureLink: Yes\nNotes: 15-bit virtual dimming engine"
+],
+[
+"Wireless",
+"Band: 2.400–2.480 GHz\nRange: 100 m indoors, 500 m line of sight (subject to conditions)\nMax receivers: DMX: No limit RDM: Varies by transmitter used Multiverse SHoW Baby®: 585 Multiverse Transmitter: 5,000\nBroadcast power: 100 mW"
+],
+[
+"Electrical",
+"Voltage range: 100–240 VAC 50/60 Hz\nInput method: powerCON TRUE1 power in and thru\nInrush (first half-cycle): 120 V: 36 A 240 V: 57 A\nFixtures per circuit on: 9 (link up to 8 via Power Thru\nstandard R20 breaker: connector)* Note: TRUE1 connector rated for 20 A (120 V / 60 Hz) and 16 A (240 V / 50 Hz)\nWattage (typical): 120 V: 148.4 W 230 V: 147.0 W\nCurrent draw: 120 V: 1.28 A 230 V: 0.70 A"
+],
+[
+"Thermal",
+"Ambient operating temp: 0°C to 40° C (32°F to 104° F)\nFan (controllable): Yes (yes)\nDroop compensation: Yes\nAverage dB: 22.7 dBA\nBTUs/hour (120 V): 508"
+],
+[
+"Physical",
+"Materials: Cast and extruded aluminum\nColor options: Black, white, silver, or custom color\nMounting options: Yoke\nIP rating: IP20\nWeight: 6.24 kg (13.75 lb)\nIncluded accessories: Yoke, power cable"
+],
+[
+"Warranty",
+"Fixture: 5 years\nLED array Regulatory and Compliance: 10 years\nApproved regulatory: cETLus Listed\nstandards shift over time. LED output will vary with thermal conditions. In individual situations, LEDs will be used for different durations and levels. This can eventually lead to minor alterations in color performance, necessitating slight adjustments to presets, cues or programs.: Conforms to UL 1598 Complies to CSA C22.2 No. 250.0 and 141 CE & UKCA compliant"
+]
+],
+"etc-cs-fresnel-v-max": [
+[
+"Source",
+"LED details: 60 Lumileds LUXEON® C ES LEDs\nMax lumens: Field: 11,296 Sphere: 11,821\nLumens per watt: Field: 44.7 Sphere: 48.6\nL70 rating (hours to 70% output)*: 54,000 hours"
+],
+[
+"Color",
+"Colors used: Red, Green, Blue, Indigo, Lime\nColor temperature range: Color mixing\nCalibrated array: Yes\nRed shift: No"
+],
+[
+"Optical",
+"Beam angle range: 15°–40° (Beam) 25°–55° (Field)\nGate size: N/A\nAperture size: 190 mm (7.48 in)\nPattern projection: No\nPattern size: N/A\nCamera flicker: 5,000 Hz (default) and 25,000 Hz (via\ncontrol/Hz range: RDM"
+],
+[
+"Control",
+"Input method: 5-Pin XLR, Multiverse wireless, and NFC\nProtocols: DMX-512, RDM, City Theatrical Multiverse, NFC\nModes (footprint): 9 modes, see page 7\nRDM configuration: Yes\nUI type: Seven-segment display, three-button interface, Focus encoder\nLocal control: Yes\nOnboard presets: Yes (12)\nOnboard sequences: Yes (5)\nOnboard effects: No\nFixtureLink: Yes\nNotes: 15-bit virtual dimming engine"
+],
+[
+"Wireless",
+"Band: 2.400–2.480 GHz\nRange: 100 m indoors, 500 m line of sight (subject to conditions)\nMax receivers: DMX: No limit RDM: Varies by transmitter used Multiverse SHoW Baby®: 585 Multiverse Transmitter: 5,000\nBroadcast power: 100 mW"
+],
+[
+"Electrical",
+"Voltage range: 100–240 VAC 50/60 Hz\nInput method: powerCON TRUE1 power in and thru\nInrush (first half-cycle): 120 V: 36 A 240 V: 57 A\nFixtures per circuit on: 4 (link up to 3 via Power Thru\nstandard R20 breaker: connector)* Note: TRUE1 connector rated for 20 A (120 V / 60 Hz) and 16 A (240 V / 50 Hz)\nWattage (typical): 120 V: 208 W 230 V: 205 W\nCurrent draw: 120 V: 1.75 A 230 V: 0.95 A"
+],
+[
+"Thermal",
+"Ambient operating temp: 0°C–40° C (32°F–104° F)\nFan (controllable): Yes (yes)\nDroop compensation: Yes\nAverage dB: 23.6 dBA\nBTUs/hour (120 V): 709"
+],
+[
+"Physical",
+"Materials: Cast and extruded aluminum\nColor options: Black, white, silver, or custom color\nMounting options: Yoke\nIP rating: IP20\nWeight: 6.24 kg (13.75 lb)\nIncluded accessories: Yoke, power cable"
+],
+[
+"Warranty",
+"Fixture: 5 years\nLED array Regulatory and Compliance: 10 years\nApproved regulatory: cETLus Listed\nstandards Note: All LED sources experience some lessening of light output and some color shift over time. LED output will vary with thermal conditions. In individual situations, LEDs will be used for different durations and levels. This can eventually lead to minor alterations in color performance, necessitating slight adjustments to presets, cues or programs.: Conforms to UL 1598 Complies to CSA C22.2 No. 250.0 and 141 CE & UKCA compliant"
+]
+],
+"etc-cs-fresnel-vxt-max": [
+[
+"Source",
+"LED details: 60 Lumileds LUXEON® C ES LEDs\nMax lumens: Field: 11,296 Sphere: 11,821\nLumens per watt: 50.3\nL70 rating (hours to 70% output)*: 54,000 hours"
+],
+[
+"Color",
+"Colors used: Red, Green, Blue, Indigo, Lime\nColor temperature range: Color mixing\nCalibrated array: Yes\nRed shift: No"
+],
+[
+"Optical",
+"Beam/Field angle range: 15–40° (Beam) 25–55° (Field)\nGate size: N/A\nAperture size: 190 mm (7.48 in)\nPattern projection: No\nPattern size: N/A\nCamera flicker: 5,000 Hz (default) and 25,000 Hz (via\ncontrol/Hz range: RDM)"
+],
+[
+"Control",
+"Input method: 5-Pin XLR (outdoor rated), Multiverse wireless, and NFC\nProtocols: DMX-512, RDM, City Theatrical Multiverse, NFC\nModes (footprint): 9 modes, see page 7\nRDM configuration: Yes\nUI type: Seven-segment display, four-button interface\nLocal control: Yes\nOnboard presets: Yes (12)\nOnboard sequences: Yes (5)\nOnboard effects: No\nFixtureLink: Yes\nNotes: 16-bit dimming and color control"
+],
+[
+"Wireless",
+"Band: 2.400–2.480 GHz\nRange: 100 m indoors, 500 m line of sight (subject to conditions)\nMax receivers: DMX: No limit RDM: Varies by transmitter used Multiverse SHoW Baby®: 585 Multiverse Transmitter: 5,000\nBroadcast power: 100 mW"
+],
+[
+"Electrical",
+"Voltage range: 100–240 VAC 50/60 Hz\nInput method: Seetronic X Series IP65 input (powerCON TRUE1 compatible)\nInrush (first half-cycle): 120 V: 8 A 240 V: 14 A\nFixtures per circuit on: 4 (link up to 3 via Power Thru\nstandard R20 breaker: connector)* Note: TRUE1 connector rated for 20 A (120 V / 60 Hz) and 16 A (240 V / 50 Hz)\nWattage (typical): 120 V: 216 W 230 V: 210 W\nCurrent draw: 120 V: 2.2 A 230 V: 0.93 A"
+],
+[
+"Thermal",
+"Ambient operating temp: -20°C–40° C (-4°F–104° F)\nFan (controllable): Yes (yes)\nDroop compensation: Yes\nAverage dB: 33 dBA @ 1 m\nBTUs/hour (120 V): 737"
+],
+[
+"Physical",
+"Materials: Cast and extruded aluminum\nColor options: Black, white, silver, or custom color\nMounting options: Yoke\nIP rating: IP65\nWeight: 7.89 kg (17.4 lb)\nIncluded accessories: Yoke, power cable"
+],
+[
+"Warranty",
+"Fixture: 5 years\nLED array Regulatory and Compliance: 10 years\nApproved regulatory: cETLus Listed\nstandards shift over time. LED output will vary with thermal conditions. In individual situations, LEDs will be used for different durations and levels. This can eventually lead to minor alterations in color performance, necessitating slight adjustments to presets, cues or programs.: Conforms to UL 1598 Conforms to UL 8750, LED luminaire Complies to CSA C22.2 No. 250.0 CE & UKCA compliant"
+]
+],
+"etc-cs-linear-1": [
+[
+"Source",
+"LED details: 40 Lumileds LUXEON® Z LEDs (per segment)\nMax lumens: Linear 1: 3,039 Linear 1 DB: 2,978\nLumens per watt: Linear 1: 28.1 Linear 1 DB: 27.6\nL70 rating (hours to 70% output)*: 55,000 hours"
+],
+[
+"Color",
+"Colors used: Linear 1: Red, green, blue, lime Linear 1 DB: Red, green, indigo, lime\nColor temperature range: Color mixing fixture\nCalibrated array: Yes\nRed shift: No"
+],
+[
+"Optical",
+"Beam angle range: 15.6° (Secondary lenses available for multiple beam-spread options)\nGate size: N/A\nAperture size: 7.5 in / 190 mm\nPattern projection: No\nPattern size: N/A\nCamera flicker: 1,200 Hz (default) and 25,000 Hz (via\ncontrol/Hz range: RDM)"
+],
+[
+"Control",
+"Input method: DMX512 via 5-pin XLR connector\nProtocols: DMX512, RDM\nModes (footprint): 4 modes, see page 8\nRDM configuration: Yes\nUI type: Seven-segment, three-button interface\nLocal control: Yes\nOnboard presets: Yes (12)\nOnboard sequences: Yes (5)\nOnboard effects: No\nFixture-to-fixture control: Yes"
+],
+[
+"Electrical",
+"Voltage range: 100–240 VAC 50/60 Hz\nInput method: powerCON in and thru\nInrush: 35 A / 35.6 A / 67.5 A at 120 V\n(First half-cycle): 49 A / 85.6 A / 153 A at 240 V\nFixtures per circuit*: 9 cells (15 A power thru connector) or 10 cells (R20 module or similar)\nWattage: Linear 1: 115 W / 112 W\n(120 V / 240 V): Linear 2: 218 W / 213 W Linear 4: 438 W / 426 W Linear 1 DB: 110 W / 108 W Linear 2 DB: 218 W / 214 W Linear 4 DB: 440 W / 428 W\nCurrent draw: Linear 1: 0.95 A / 0.48 A\n(120 V / 240 V): Linear 2: 1.82 A / 0.91 A Linear 4: 3.68 A / 1.82 A Linear 1 DB: 0.92 A / 0.46 A Linear 2 DB: 1.82 A / 0.91 A Linear 4 DB: 3.70 A / 1.83 A"
+],
+[
+"Thermal",
+"Ambient operating temp: 0°C to 40°C (32°F to 104°F)\nFan (controllable): Yes (No)\nDroop compensation: Yes\ndB range (average at 1 m): Linear 1: 24.8 dBA Linear 2: 28.4 dBA Linear 4: 31.0 dBA\nBTUs/hour: Linear 1: 392.38 / 382.14\n(120 V / 240 V): Linear 2: 743.82 / 726.76 Linear 4: 1,494.46 / 1,453.51 Linear 1 DB: 375.32 / 368.50 Linear 2 DB: 743.82 / 730.19 Linear 4 DB: 1,501.28 / 1,460.34"
+],
+[
+"Physical",
+"Materials: Die-cast aluminum\nColor options: Black, white, silver, or custom color\nMounting options: Yoke (1 cell - optional), trunnions\nIP rating: IP20\nWeight: 5.1/9.2/17.1 kg (11.2/20.1/37.5 lb)\nIncluded accessories: Power cable, trunnions"
+],
+[
+"Warranty",
+"Fixture: 5 years\nLED array Regulatory and Compliance: 10 years\nApproved regulatory: cETLus Listed\nstandards: Conforms to UL 1573 Certified to CSA C22.2 No. 166 CE Compliant EAC Compliant"
+]
+],
+"etc-cs-par": [
+[
+"Source",
+"LED details: 40 Lumileds LUXEON® Z LED\nMax lumens: PAR: 3,039 PAR DB: 2,429\nLumens per watt: PAR: 28.1 PAR DB: 27.6\nL70 rating (hours to 70% output)*: 55,000 hours"
+],
+[
+"Color",
+"Colors used: PAR: red, green, blue, lime PAR Deep Blue: red, green, indigo, lime\nColor temperature range: Color mixing\nCalibrated array: Yes\nRed shift: No"
+],
+[
+"Optical",
+"Beam angle range: 15.3° (secondary lenses available for multiple beam-spread options)\nGate size: N/A\nAperture size: 7.5 in / 190 mm\nPattern projection: No\nPattern size: N/A\nCamera flicker: 1,200 Hz (default)\ncontrol/Hz range: 25,000 Hz (via RDM)"
+],
+[
+"Control",
+"Input method: DMX512 via 5-pin XLR connector\nProtocols: DMX512/RDM\nModes (footprint): 4 modes, see page 7\nRDM configuration: Yes\nUI type: Seven-segment, three-button interface\nLocal control: Yes\nOnboard presets: Yes (12)\nOnboard sequences: Yes (5)\nOnboard effects: No\nFixture-to-fixture control: Yes"
+],
+[
+"Electrical",
+"Voltage range: 100–240 VAC 50/60 Hz\nInput method: powerCON power in and thru\nInrush: 35 A at 120 V (First half-cycle) 49 A at 240 V (First half-cycle)\nFixtures per circuit*: 9 (15 A power thru connector) 10 (R20 module or similar)\nWattage typical: 90 W at 120 V 89 W at 240 V\nCurrent draw: 0.75 A at 120 V 0.40 A at 240 V"
+],
+[
+"Thermal",
+"Ambient operating temp: 0°–40° C (32°–104° F)\nFan (controllable): Yes (No)\nDroop compensation: Yes\ndB range: 24.8 dBA average at 1 m\nBTUs/hour (RGB-L / DB): 307 / 303"
+],
+[
+"Physical",
+"Materials: Die-cast, all metal housing\nColor options: Black, white, silver, or custom color\nMounting options: Yoke, floor stand yoke (available as an accessory)\nIP rating: IP20\nWeight: 3.77 kg (8.3 lb)\nIncluded accessories: Hanging yoke, power cable\nUser interface: Seven-segment, three-button interface"
+],
+[
+"Warranty",
+"Fixture: 5 years\nLED array Regulatory and Compliance: 10 years\nApproved regulatory: cETLus Listed\nstandards: Conforms to UL 1573 Listed Conforms to UL 924 Listed Certified to CSA C22.2 No. 166 Listed Certified to CSA C22.2 No. 141 Listed CE Compliant EAC Compliant"
+]
+],
+"etc-cs-par-jr": [
+[
+"Source",
+"LED details: 16 Lumileds LUXEON® C\nMax lumens: PAR jr: 2290 PAR jr DB: 2061\nLumens per watt: PAR jr: 31.8 PAR jr DB: 28.6\nL70 rating (hours to 70% output)*: 54,000 hours"
+],
+[
+"Color",
+"Colors used: PAR jr: Red, Green, Blue, Lime PAR jr Deep Blue: Red, Green, Indigo, Lime\nColor temperature range: Color mixing\nCalibrated array: Yes\nRed shift: No"
+],
+[
+"Optical",
+"Beam angle range: 15.3° (secondary lenses available for multiple beam-spread options)\nGate size: N/A\nAperture size: 127 mm (5 in)\nPattern projection: No\nPattern size: N/A\nCamera flicker control/Hz range: 1.2 kHz (default) and 25 kHz (via RDM)"
+],
+[
+"Control",
+"Input method: 5-Pin XLR\nProtocols: DMX-512, RDM\nModes (footprint): 4 modes (1–6 channels)\nRDM configuration: Yes\nUI type: Seven-segment, three-button interface\nLocal control: Yes\nOnboard presets: Yes (12)\nOnboard sequences: Yes (5)\nOnboard effects: No\nFixtureLink: Yes"
+],
+[
+"Electrical",
+"Voltage range: ETL:100–125 VAC 50/60 Hz CE:100–240 VAC 50/60 Hz\nInput method: AC via Neutrik powerCON®\nInrush (first half-cycle): 120 V: 14.5 A 240 V: 28.7 A\nFixtures per circuit on: 18 (link up to 17 via Power Thru\nstandard R20 breaker: connector)* Note: powerCON connector rated for 20 A (120 V / 60 Hz) and 16 A (240 V / 50 Hz)\nWattage (typical): 120 V: 72 W 240 V: 72 W\nCurrent draw: 120 V: 0.6 A 240 V: 0.3 A"
+],
+[
+"Thermal",
+"Ambient operating temp: 0°–40° C (32°–104° F)\nFan (controllable): No\nDroop compensation: Yes\ndB range: Fan-free\nBTUs/hour (120 V): 246"
+],
+[
+"Physical",
+"Materials: ABS plastic\nColor options: Black or white\nMounting options: Yoke (yoke with floor stand available as an optional accessory)\nIP rating: IP20\nWeight: 2.54 kg (5.6 lb)\nIncluded accessories: Yoke, power cable"
+],
+[
+"Warranty",
+"Fixture: 5 years\nLED array Regulatory and Compliance: 10 years\nApproved regulatory: cETLus Listed\nstandards shift over time. LED output will vary with thermal conditions. In individual situations, LEDs will be used for different durations and levels. This can eventually lead to minor alterations in color performance, necessitating slight adjustments to presets, cues or programs.: Conforms to UL 1598 Listed Certified to CAN/CSA C22.2 No. 250"
+]
+],
+"etc-cs-par-v-zoom": [
+[
+"Source",
+"LED details: 34 Lumileds LUXEON® C LEDs\nMax lumens: Field: 5,780 Sphere: 6,773\nLumens per watt: Field: 35.7 Sphere: 41.8\nL70 rating (hours to 70% output)*: 54,000 hours"
+],
+[
+"Color",
+"Colors used: Red, Green, Blue, Indigo , Lime\nColor temperature range: Color mixing\nCalibrated array: Yes\nRed shift: No"
+],
+[
+"Optical",
+"Beam angle range: 19°–41°\nGate size: N/A\nAperture size: 190 mm (7.48 in)\nPattern projection: No\nPattern size: N/A\nCamera flicker: 5,000 Hz (default) and 25,000 Hz (via\ncontrol/Hz range: RDM"
+],
+[
+"Control",
+"Input method: 5-Pin XLR, Multiverse wireless, and NFC\nProtocols: DMX-512, RDM, City Theatrical Multiverse, NFC\nModes (footprint): 9 modes, see page 6\nRDM configuration: Yes\nUI type: Seven-segment display, three-button interface\nLocal control: Yes\nOnboard presets: Yes (12)\nOnboard sequences: Yes (5)\nOnboard effects: No\nFixtureLink: Yes\nNotes: 15-bit virtual dimming engine"
+],
+[
+"Wireless",
+"Band: 2.400–2.480 GHz\nRange: 100 m indoors, 500 m line of sight (subject to conditions)\nMax receivers: DMX: No limit RDM: Varies by transmitter used Multiverse SHoW Baby®: 585 Multiverse Transmitter: 5,000\nBroadcast power: 100 mW"
+],
+[
+"Electrical",
+"Voltage range: 100–240 VAC 50/60 Hz\nInput method: powerCON TRUE1 power in and thru\nInrush (first half-cycle): 120 V: 31 A 240 V: 66 A\nFixtures per circuit on: 6 (link up to 5 via Power Thru\nstandard R20 breaker: connector)* Note: TRUE1 connector rated for 20 A (120 V / 60 Hz) and 16 A (240 V / 50 Hz)\nWattage (typical): 120 V: 162 W 230 V: 160 W\nCurrent draw: 120 V: 1.36 A 230 V: 0.74 A"
+],
+[
+"Thermal",
+"Ambient operating temp: 0°C–40° C (32°F–104° F)\nFan (controllable): Yes (yes)\nDroop compensation: Yes\nAverage dB: 23.9 dBA\nBTUs/hour (120 V): 512"
+],
+[
+"Physical",
+"Materials: Cast and extruded aluminum\nColor options: Black, white, silver, or custom color\nMounting options: Yoke\nIP rating: IP20\nWeight: 4.45 kg (9.8 lb)\nIncluded accessories: Yoke, power cable"
+],
+[
+"Warranty",
+"Approved regulatory: cETLus Listed\nstandards Note: All LED sources experience some lessening of light output and some color shift over time. LED output will vary with thermal conditions. In individual situations, LEDs will be used for different durations and levels. This can eventually lead to minor alterations in color performance, necessitating slight adjustments to presets, cues or programs.: Conforms to UL 1573 Complies to CSA C22.2 No. 166.0 CE & UKCA compliant"
+]
+],
+"etc-cs-spot-jr": [
+[
+"Source",
+"LED details: 52 Lumileds LUXEON® C LED\nMax lumens: Standard: 5,708 Deep Blue: 5,426\nMax lumens per watt: 44.8\nL70 rating (hours to 70% output)*: >54,000 hours (both variants)"
+],
+[
+"Color",
+"Colors used: Standard: Red, green, blue, lime Deep Blue: Red, green, indigo, lime\nColor temperature range: Color mixing\nCalibrated array: Yes\nRed shift: No"
+],
+[
+"Optical",
+"Beam angle range: Built in 25-50 degree zoom\nGate size: 50 mm\nAperture size: 102 mm (4 in)\nPattern projection: Yes\nPattern size: M (OD 66 mm, ID 48 mm), up to 2.03 mm (0.080 in) thick\nCamera flicker: 1,200 Hz (default) and 25,000 Hz (via\ncontrol/Hz range: RDM)"
+],
+[
+"Control",
+"Input method: DMX512 via 5-pin XLR\nProtocols: DMX512/RDM\nModes (footprint): 4 modes, see page 10\nRDM configuration: Yes\nUI type: Seven-segment, three-button interface\nLocal control: Yes\nOnboard presets: Yes (12)\nOnboard sequences: Yes (5)\nOnboard effects: No\nFixture-to-fixture control: Yes"
+],
+[
+"Electrical",
+"Voltage range: 100–240 VAC 50/60 Hz\nInput method: powerCON power in and thru\nInrush: 35 A at 120 V (First half-cycle) 45 A at 240 V (First half-cycle)\nFixtures per circuit: 7 fixtures (15 A power thru connector) or 8 fixtures (R20 module or similar)\nWattage typical/standby: 166 W / 2.6 W at 120 V 162 W / 2.0 W at 240 V\nCurrent draw: 1.40 A at 120 V 0.73 A at 240 V"
+],
+[
+"Thermal",
+"Ambient operating temp: 0°C to 40°C (32°F to 104°F)\nFan (controllable): Yes (no)\nDroop compensation: Yes\ndB range: 20.2 dBa\nBTUs/hour: 549"
+],
+[
+"Physical",
+"Materials: ABS plastic\nColor options: Black or white\nMounting options: Yoke\nIP rating: IP20\nWeight: 5.4 kg (12 lb)\nIncluded accessories: Hanging yoke, 1.5 m power cable\nNotes: See page 9 for power cable options"
+],
+[
+"Warranty",
+"Fixture: 5 years\nLED array Regulatory and Compliance: 10 years\nApproved regulatory: cETLus Listed\nstandards TC-Fixture-Ratings-and-Warranties-Extended.aspx. or shift over time. LED output will vary with thermal conditions. In . This can eventually lead to minor alterations in color performance,: Conforms to UL 1598 Listed Certified to CSA C22.2 No. 250 Listed CE Compliant EAC Compliant"
+]
+],
+"etc-cs-spot-v": [
+[
+"Source",
+"LED details: 60 Lumileds LUXEON® C and LUXEON Rebel LEDs\nMax lumens: 9,498\nLumens per watt: 48\nL70 rating (hours to 70% output)*: 54,000 hours"
+],
+[
+"Color",
+"Colors used: Red, green, blue, indigo, lime\nColor temperature range: Color mixing\nCalibrated array: Yes\nRed shift: No"
+],
+[
+"Optical",
+"Beam angle range: Swappable lens tubes, 5–90 degrees\nGate size: 80 mm\nAperture size: 6.25–14 in (depending on lens tube)\nPattern projection: Yes\nPattern size: A or B\nCamera flicker: 5,000 Hz (default) and 25,000 Hz (via\ncontrol/Hz range: RDM)\nNotes: Can be used with LED CYC and Fresnel adapters"
+],
+[
+"Control",
+"Input method: DMX512 via 5-pin XLR connector\nProtocols: DMX512/RDM\nModes (footprint): 9 modes, see page 5\nRDM configuration: Yes\nUI type: Seven-segment, three-button interface\nLocal control: Yes\nOnboard presets: Yes (12)\nOnboard sequences: Yes (5)\nOnboard effects: No\nFixtureLink: Yes\nNotes: 15-bit virtual dimming engine"
+],
+[
+"Wireless",
+"Band: 2.400–2.480 GHz\nRange: 100 m indoors, 500 m line of sight (subject to conditions)\nMax receivers: DMX: No limit RDM: Varies by transmitter used Multiverse SHoW Baby®: 585 Multiverse Transmitter: 5,000\nBroadcast power All LED sources experience some lessening of light output and some color shift over time used for different durations and levels. This can eventually lead to minor alterations in co: 100 mW"
+],
+[
+"Electrical",
+"Voltage range: 100–240 VAC 50/60 Hz\nInput method: powerCON TRUE1 power in and thru\nInrush: 55 A at 120 V (First half-cycle) 59 A at 240 V (First half-cycle)\nFixtures per circuit*: 8 fixtures (R20 module or similar)\nWattage typical / standby: 199 W / 2 W at 100 V 197 W / 2 W at 120 V 194 W / 2 W at 240 V\nCurrent draw typical /: 2 A / 0.07 A at 100 V\nstandby: 1.65 A / 0.08 A at 120 V 0.90 A / 0.10 A at 240 V"
+],
+[
+"Thermal",
+"Ambient operating temp: 0°C to 40°C (32°F to 104°F)\nFan (controllable): Yes (yes)\nDroop compensation: Yes\ndB range: 24.4 dBA average at 1 m\nBTUs/hour: 672"
+],
+[
+"Physical",
+"Materials: Die-cast, all metal housing\nColor options: Black, white, silver, or custom color\nMounting options: Yoke\nIP rating: IP20\nWeight: 7.7 kg (17 lb) (without lens)\nIncluded accessories: Hanging yoke, 1.5 m power cable, soft-focus diffuser in an A-size gobo holder\nNotes: See page 6 for power cable options"
+],
+[
+"Warranty",
+"Fixture: 5 years\nLED array Regulatory and Compliance: 10 years\nApproved regulatory: cETLus Listed\nstandards e. LED output will vary with thermal conditions. In individual situations, LEDs will be olor performance, necessitating slight adjustments to presets, cues or programs.: Conforms to UL 1598 Listed Conforms to UL 924 Listed Certified to CSA C22.2 No. 250 Listed Certified to CSA C22.2 No. 141 Listed CE, UKCA, RCM, and CCC Compliant"
+]
+],
+"etc-cs-spot-vxt": [
+[
+"Source",
+"LED details: 60 Lumileds LUXEON® C and LUXEON Rebel LEDs\nMax lumens: 8,896\nLumens per watt: 37.3\nL70 rating (hours to 70% output)*: 54,000 hours"
+],
+[
+"Color",
+"Colors used: Red, green, blue, indigo, lime\nColor temperature range: Color mixing\nCalibrated array: Yes\nRed shift: No"
+],
+[
+"Optical",
+"Beam angle range: Swappable lens tubes, 5–90 degrees\nGate size: 80 mm\nAperture size: 6.25–14 in (depending on lens tube)\nPattern projection: Yes\nPattern size: A or B\nCamera flicker: 5,000 Hz (default) and 25,000 Hz (via\ncontrol/Hz range: RDM)\nNotes: Can use LED CYC adapter Fresnel adapter NOT supported"
+],
+[
+"Control",
+"Input method: 5-Pin XLR (IP rated), Multiverse wireless and NFC\nProtocols: DMX-512, RDM, City Theatrical Multiverse, NFC\nModes (footprint): 9 modes, see page 5\nRDM configuration: Yes\nUI type: N/A\nLocal control: via Set Light only\nOnboard presets: Yes (12)\nOnboard sequences: Yes (5)\nOnboard effects: No\nFixtureLink: Yes\nNotes: 15-bit virtual dimming engine"
+],
+[
+"Wireless",
+"Band: 2.400–2.480 GHz\nRange: 100 m indoors, 500 m line of sight (subject to conditions)\nMax receivers: DMX: No limit RDM: Varies by transmitter used Multiverse SHoW Baby®: 585 Multiverse Transmitter: 5,000\nBroadcast power: 100 mW"
+],
+[
+"Electrical",
+"Voltage range: 100–240 VAC 50/60 Hz\nInput method: powerCON TRUE1 power in and thru\nInrush: 7.02 A at 120 V (First half-cycle) 19.5 A at 240 V (First half-cycle)\nFixtures per circuit*: 6 fixtures (R20 module or similar)\nWattage typical / standby: 240.8 W / 3.6 W at 100 V 238.5 W / 3.6 W at 120 V 236 W / 2.9 W at 240 V\nCurrent draw typical /: 2.45 A / 0.1 A at 100 V\nstandby: 2.02 A / 0.11 A at 120 V 1.06 A / 0.17 A at 240 V"
+],
+[
+"Thermal",
+"Ambient operating temp: -20°C to 40°C (-4°F to 104°F)\nFan (controllable): Yes (yes)\nDroop compensation: Yes\ndB range: 26.3 dBA average at 1 m\nBTUs/hour: 813"
+],
+[
+"Physical",
+"Materials: Die-cast, all metal housing\nColor options: Black, white, silver, or custom color\nMounting options: Yoke\nIP rating: IP65\nWeight: 10.8 kg (23.7 lb) (without lens)\nIncluded accessories: Hanging yoke, 1.5 m power cable, soft-focus diffuser in an A-size gobo holder\nNotes: See page 6 for power cable options"
+],
+[
+"Warranty",
+"Fixture: 5 years\nLED array Regulatory and Compliance: 10 years\nApproved regulatory: cULus Listed\nstandards All LED sources experience some lessening of light output and some color shift over time. LED output will vary with thermal conditions. In individual situations, LEDs will be used for different durations and levels. This can eventually lead to minor alterations in color performance, necessitating slight adjustments to presets, cues or programs.: CE and UKCA compliant"
+]
+],
+"etc-desire-d22": [
+[
+"Source",
+"LED details: 22 Lumileds LUXEON® Rebel LED\nMax lumens: Lustr+: 1,658 Studio Daylight: 3,029 Studio Tungsten: 4,264 Studio HD: 1,887\nLumens per watt: Lustr+: 31.5 Studio Daylight: 46.2 Studio Tungsten: 96.1 Studio HD: 35.3\nFootcandles/lux at: Lustr+: 434/4,672\n3 m (10 ft): Studio Daylight: 695/7,479 Studio Tungsten: 474/5,102 Studio HD: 419/4,509\nL70 rating (hours to 70% output): 50,000 hours"
+],
+[
+"Color",
+"Colors used: Lustr+: Red, Amber, Green, Cyan, Blue, Indigo, White Vivid: Red, Red-Orange, Amber, Green, Cyan, Blue, Indigo Studio HD: Red, Amber, Green/Cyan, Blue, Warm White, Cool White Studio Daylight: White Studio Tungsten: White\nColor temperature range: 2,700–6,500 K\nCalibrated array: Lustr+: Yes Studio Daylight: No Studio Tungsten: No Studio HD: Yes\nRed shift: Yes"
+],
+[
+"Optical",
+"Beam angle: 8°–71°\nAperture size: 6 in\nPattern projection: No\nCamera flicker control/Hz range: Yes: 900–25,000 Hz\nNotes: Secondary lenses available for multiple beam-spread options"
+],
+[
+"Control",
+"Input method: DMX512 via 5-pin XLR (portable only) Permanent power input cable\nProtocols: DMX-512/RDM\nModes (footprint): See page 5\nRDM configuration: Yes\nUI type: LCD\nLocal control: Yes\nOnboard presets: Yes\nOnboard sequences: Yes\nOnboard effects: No\nFixture-to-fixture control: Yes\nNotes: 15-bit virtual dimming engine\nFixture-to-fixture control: Yes\nNotes: 15-bit virtual dimming engine"
+],
+[
+"Electrical",
+"Voltage range: 100–240 VAC 50/60 Hz\nInput method Inrush (over first half-cycle) 17 A at 120 V: Requires power from a non-dimmable source Portable: Edison, Schuko or UK13A connector 25 A at 240 V\nFixtures per circuit*: 20 (R20 module or similar)\nWattage typical: 56.5\nCurrent draw: 0.58 A at 110 V 0.48 A at 120 V 0.29 A at 230 V 0.29 A at 240 V"
+],
+[
+"Thermal",
+"Ambient operating temp: 0°C to 40°C (32°F to 104°F)\nFan (controllable): No\nDroop compensation: Yes\ndB range: N/A\nBTUs/hour: 192.778"
+],
+[
+"Physical",
+"Materials: Die-cast, all metal housing\nColor options: Black, white, silver, or custom color\nMounting options: Portable, install canopy, or track-yoke\nIP rating: IP20 for portable and canopy versions IP40 for track version\nWeight: 3.13 kg (6.9 lb)\nIncluded accessories: Hanging yoke"
+],
+[
+"Warranty",
+"Fixture: 5 years\nLED array Regulatory and Compliance: 10 years\nApproved regulatory: UL 1573\nstandards Fixture-Ratings-and-Warranties-Extended.aspx. All LED sources experience some lessening of light output and some color shift over time. LED output will vary with thermal conditions. In individual situations, LEDs will be used for different durations and levels. This can eventually lead to minor alterations in color performance, necessitating slight adjustments to presets, cues or programs.: CSA C22.2 No. 166 CE Compliant EAC Compliant"
+]
+],
+"etc-desire-d40": [
+[
+"Source",
+"LED details: 40 Lumileds LUXEON® Rebel LED\nMax lumens: Lustr+: 2,593 Vivid: 2,252\nLumens per watt: Lustr+: 25.2 Vivid: 21.9\nL70 rating (hours to 70% output): 50,000 hours"
+],
+[
+"Color",
+"Colors used: Lustr+: Red, Amber, Green, Cyan, Blue, Indigo, White Vivid: Red, Red-Orange, Amber, Green, Cyan, Blue, Indigo\nColor temperature range: 2,700–6,500 K\nCalibrated array: Yes\nRed shift: Yes"
+],
+[
+"Optical",
+"Beam angle range: 10°–71°*\nAperture size: 7.5 in\nPattern projection: No\nPattern size: N/A\nCamera flicker control/Hz range: Yes: 900–25,000 Hz\nNotes: *Secondary lenses available for multiple beam-spread options"
+],
+[
+"Control",
+"Input method: DMX512 via 5-pin XLR\nProtocols: DMX-512/RDM\nModes (footprint): See page 5\nRDM configuration: Yes\nUI type: LCD\nLocal control: Yes\nOnboard presets: Yes\nOnboard sequences: Yes\nOnboard effects: No\nFixture-to-fixture control: Yes"
+],
+[
+"Electrical",
+"Voltage range: 100–240 VAC 50/60 Hz\nInput method: Neutrik powerCON in and thru\nInrush: 15 A at 120 V (First half-cycle) 40 A at 240 V (First half-cycle)\nFixtures per circuit*: 9 (15 A power thru connector) 10 (R20 module or similar)\nWattage typical: 103\nCurrent draw: 0.82 A at 120 V 0.40 A at 240 V"
+],
+[
+"Thermal",
+"Ambient operating temp: -20°–40°C (-4°–104°F)\nFan (controllable): No (N/A)\nDroop compensation: Yes\ndB range: N/A\nBTUs/hour: 351"
+],
+[
+"Physical",
+"Materials: Die-cast, all metal housing\nColor options: Black, white, silver, or custom color\nMounting options: Yoke\nIP rating: IP20\nWeight: 6.4 kg (14 lb)\nIncluded accessories: Hanging yoke, 5 ft power cord, media holder\nNotes: Easy access slots for secondary lenses and standard 7.5 inch PAR acessories"
+],
+[
+"Warranty",
+"Fixture: 5 years\nLED array Regulatory and Compliance: 10 years\nApproved regulatory: UL 1573\nstandards or shift over time. LED output will vary with thermal conditions. In . This can eventually lead to minor alterations in color performance,: CSA C22.2 No. 166 CE Compliant EAC Compliant"
+]
+],
+"etc-desire-d60": [
+[
+"Source",
+"LED details: 60 Lumileds LUXEON® Rebel LED\nMax lumens: Vivid: 3,760 Lustr+: 4,317\nLumens per watt: Vivid: 28.8 Lustr+: 33.33\nL70 rating (hours to 70% output): 50,000 hours"
+],
+[
+"Color",
+"Colors used: Lustr+: Red, Amber, Green, Cyan, Blue, Indigo, White Vivid: Red, Red-Orange, Amber, Green, Cyan, Blue, Indigo\nColor temperature range: 2700–6500 K\nCalibrated array: Yes\nRed shift: Yes"
+],
+[
+"Optical",
+"Beam angle range: 8°–71°\nAperture size: 9 in\nPattern projection: No\nPattern size: N/A\nCamera flicker control/Hz range: Yes: 900–25,000 Hz\nNotes: Secondary lenses available for multiple beam-spread options"
+],
+[
+"Control",
+"Input method: DMX512 via 5-pin XLR\nProtocols: DMX512/RDM\nModes (footprint): See page 6\nRDM configuration: Yes\nUI type: LCD\nLocal control: Yes\nOnboard presets: Yes\nOnboard sequences: Yes\nOnboard effects: No\nFixture-to-fixture control: Yes"
+],
+[
+"Electrical",
+"Voltage range: 100–240 VAC 50/60 Hz\nInput method: Neutrik powerCON® in and thru Requires power from non-dimmable source\nInrush: 15 A at 120 V (First half-cycle) 40 A at 240 V (First half-cycle)\nFixtures per circuit*: 9 (15 A via power thru) 10 (R20 via module or similar)\nWattage typical: 161 W\nCurrent draw: 1.21 A at 120 V 0.57 A at 240 V"
+],
+[
+"Thermal",
+"Ambient operating temp: -20°C to 40°C (-4°F to 104°F)\nFan (controllable): Yes (yes)\nDroop compensation: Yes\ndB range: 25 dBa average at 1 m (more details on page 8)\nBTUs/hour: 549"
+],
+[
+"Physical",
+"Materials: Die-cast, all metal housing\nColor options: Black, white, silver, or custom color\nMounting options: Yoke\nIP rating: IP20\nWeight: 8.7 kg (19.1 lb)\nIncluded accessories: Very Narrow Round diffuser, power cable (see page 7), optional yoke/floor stand"
+],
+[
+"Warranty",
+"Fixture: 5 years\nLED array Regulatory and Compliance: 10 years\nApproved regulatory: UL 1573\nstandards or shift over time. LED output will vary with thermal conditions. In . This can eventually lead to minor alterations in color performance,: CSA C22.2 No. 166 CE Compliant EAC Compliant"
+]
+],
+"etc-desire-fresnel-5": [
+[
+"Source",
+"LED details: Lumileds LUXEON® C\nMax lumens (5/7 inch): 5,158/6,176\nLumens per watt (5/7 inch): 31.6/54\nL70 rating (hours to 70% output)*: >54,000 hours"
+],
+[
+"Color",
+"Colors used: Deep Red, Red, Amber, Lime, Green, Cyan, Blue, Indigo\nColor temperature range: 1900–10450 K\nCalibrated array: Yes\nRed shift: Yes (selectable)"
+],
+[
+"Optical",
+"Beam angle range (5/7 inch): 14°–49°/13°–55°\nGate size: N/A\nAperture size: 127 mm (5 in) or 178 mm (7 in)\nPattern projection: No\nPattern size: N/A\nCamera flicker control/Hz range: Yes: 5 kHz, 25 kHz"
+],
+[
+"Control",
+"Input method: 5-Pin XLR, Multiverse wireless and NFC\nProtocols: DMX-512, RDM, City Theatrical Multiverse, NFC\nModes (footprint): 6 modes (1–12 channels)\nRDM configuration: Yes\nUI type: Full color display\nLocal control: Yes\nOnboard presets: Yes (12)\nOnboard sequences: Yes\nFixtureLink: Yes"
+],
+[
+"Wireless",
+"Band: 2.400–2.480 GHz\nRange: 100 m indoors, 500 m line of sight (subject to conditions)\nMax receivers: DMX: No limit RDM: Varies by transmitter used Multiverse SHoW Baby®: 585 Multiverse Transmitter: 5,000\nBroadcast power: 100 mW"
+],
+[
+"Electrical",
+"Voltage range: 100–230 VAC\nInput method: AC via powerCON® TRUE1® TOP\nInrush (first half-cycle): 120 V: 26 A/40 A (first half-cycle)\n(5/7 inch): 230 V: 55 A/77 A (first half-cycle)\nFixtures per circuit on: 7 (link up to 6 via Power Thru\nstandard R20 breaker*: connector) Note: TRUE1 connector rated for 20 A (120 V / 60 Hz) and 16 A (230 V / 50 Hz)\nWattage (typical): 120 V: 163.3 W/138 W\n(5/7 inch): 230 V: 160.7 W/132 W\nCurrent draw: 120 V: 1.39 A/1.2 A\n(5/7 inch): 230 V: 0.76 A/0.6 A"
+],
+[
+"Thermal",
+"Ambient operating temp: 0°–40° C (32°–104° F)\nFan (controllable): Yes (yes)\nDroop compensation: Yes\ndB range: 8.4–37.7 dBA\nBTUs/hour (120 V) (5/7 inch): 557/606"
+],
+[
+"Physical",
+"Materials: Cast and extruded aluminum\nColor options: Black, white or custom color\nMounting options: Yoke\nIP rating: IP20\nWeight (5/7 inch): 7.8 kg (17.2 lb)/10.8 kg (23.7 lb)\nIncluded accessories: Yoke, power cable"
+],
+[
+"Warranty",
+"Fixture: 5 years\nLED array Regulatory and Compliance: 10 years\nApproved regulatory: cETLus Listed\nstandards some color shift over time. LED output will vary with thermal conditions. In individual situations, LEDs will be used for different durations and levels. This can eventually lead to minor alterations in color performance, necessitating slight adjustments to presets, cues or programs.: CE Compliant FCC Compliant"
+]
+],
+"etc-desire-fresnel-7": [
+[
+"Source",
+"LED details: Lumileds LUXEON® C\nMax lumens (5/7 inch): 5,158/6,176\nLumens per watt (5/7 inch): 31.6/54\nL70 rating (hours to 70% output)*: >54,000 hours"
+],
+[
+"Color",
+"Colors used: Deep Red, Red, Amber, Lime, Green, Cyan, Blue, Indigo\nColor temperature range: 1900–10450 K\nCalibrated array: Yes\nRed shift: Yes (selectable)"
+],
+[
+"Optical",
+"Beam angle range (5/7 inch): 14°–49°/13°–55°\nGate size: N/A\nAperture size: 127 mm (5 in) or 178 mm (7 in)\nPattern projection: No\nPattern size: N/A\nCamera flicker control/Hz range: Yes: 5 kHz, 25 kHz"
+],
+[
+"Control",
+"Input method: 5-Pin XLR, Multiverse wireless and NFC\nProtocols: DMX-512, RDM, City Theatrical Multiverse, NFC\nModes (footprint): 6 modes (1–12 channels)\nRDM configuration: Yes\nUI type: Full color display\nLocal control: Yes\nOnboard presets: Yes (12)\nOnboard sequences: Yes\nFixtureLink: Yes"
+],
+[
+"Wireless",
+"Band: 2.400–2.480 GHz\nRange: 100 m indoors, 500 m line of sight (subject to conditions)\nMax receivers: DMX: No limit RDM: Varies by transmitter used Multiverse SHoW Baby®: 585 Multiverse Transmitter: 5,000\nBroadcast power: 100 mW"
+],
+[
+"Electrical",
+"Voltage range: 100–230 VAC\nInput method: AC via powerCON® TRUE1® TOP\nInrush (first half-cycle): 120 V: 26 A/40 A (first half-cycle)\n(5/7 inch): 230 V: 55 A/77 A (first half-cycle)\nFixtures per circuit on: 7 (link up to 6 via Power Thru\nstandard R20 breaker*: connector) Note: TRUE1 connector rated for 20 A (120 V / 60 Hz) and 16 A (230 V / 50 Hz)\nWattage (typical): 120 V: 163.3 W/138 W\n(5/7 inch): 230 V: 160.7 W/132 W\nCurrent draw: 120 V: 1.39 A/1.2 A\n(5/7 inch): 230 V: 0.76 A/0.6 A"
+],
+[
+"Thermal",
+"Ambient operating temp: 0°–40° C (32°–104° F)\nFan (controllable): Yes (yes)\nDroop compensation: Yes\ndB range: 8.4–37.7 dBA\nBTUs/hour (120 V) (5/7 inch): 557/606"
+],
+[
+"Physical",
+"Materials: Cast and extruded aluminum\nColor options: Black, white or custom color\nMounting options: Yoke\nIP rating: IP20\nWeight (5/7 inch): 7.8 kg (17.2 lb)/10.8 kg (23.7 lb)\nIncluded accessories: Yoke, power cable"
+],
+[
+"Warranty",
+"Fixture: 5 years\nLED array Regulatory and Compliance: 10 years\nApproved regulatory: cETLus Listed\nstandards some color shift over time. LED output will vary with thermal conditions. In individual situations, LEDs will be used for different durations and levels. This can eventually lead to minor alterations in color performance, necessitating slight adjustments to presets, cues or programs.: CE Compliant FCC Compliant"
+]
+],
+"etc-fos4-fresnel-10-daylight": [
+[
+"Source",
+"LED details: Lumileds LUXEON® C\nMax lumens (5/7/10 inch): Lustr X8: 5,591/7,714/9,974 Daylight HDR: 6,584/9,703/12,331\nLumens per watt: Lustr X8: 32.2/37.6/35.5\n(5/7/10 inch): Daylight HDR: 36/44.1/40.6\nL70 rating (hours to 70% output)*: >54,000 hours"
+],
+[
+"Color",
+"Colors used: Lustr X8: Deep Red, Red, Amber, Lime, Green, Cyan, Blue, Indigo Daylight HDR: Deep Red, Red, Mint, Cyan, Blue, Indigo\nColor temperature range: 1900–10450 K\nCalibrated array: Yes\nRed shift: Yes (selectable)"
+],
+[
+"Optical",
+"Beam angle range: 15–51°/13–55°/14–58°\nGate size: N/A\nAperture size: 127 mm (5 in)/178 mm (7 in)/\n(5/7/10 inch): 254 mm (10 in)\nPattern projection: No\nPattern size: N/A\nCamera flicker control/Hz range: Yes: 5 kHz, 25 kHz"
+],
+[
+"Control",
+"Input method: 5-Pin XLR, Multiverse wireless, NFC\nProtocols: DMX-512, RDM, Multiverse, NFC\nModes (footprint): 7 modes (1–12 channels)\nRDM configuration: Yes\nUI type: Full color display\nLocal control: Yes\nOnboard presets: Yes (12)\nOnboard sequences: Yes\nOnboard effects: Yes (12)\nFixtureLink: Yes"
+],
+[
+"Wireless",
+"Band: 2.400–2.480 GHz\nRange: 100 m indoors, 500 m line of sight (subject to conditions)\nMax receivers: DMX: No limit RDM: Varies by transmitter used Multiverse Show Baby®: 585 Multiverse Transmitter: 5,000\nBroadcast power Note: All LED sources experience some lessening of light output and some color shift over time. LED output will vary with thermal conditions. In individual situations, LEDs will be used for different durations and levels. This can eventually lead to minor alterations in color performance, necessitating slight adjustments to presets, cues or programs.: 100 mW"
+],
+[
+"Electrical",
+"Voltage range: 100–240 VAC 24–36 VDC\nInput method: AC via Neutrik TRUE1® TOP DC via 3-pin XLR\nInrush (first half-cycle): 120 V: 26.4 A/46.6 A/46.6 A\n(5/7/10 inch): 240 V: 54.8 A/110.2 A/110.2 A\nFixtures per circuit on: 7/7/5 (link up to 6/6/4 via Power Thru\nstandard R20 breaker*: connector)\n(5/7/10 inch): Note: TRUE1 connector rated for 20 A (120 V / 60 Hz) and 16 A (240 V / 50 Hz)\nWattage (Typical): Lustr X8:\n(5/7/10 inch): 120 V: 173.9 W/177.7 W/280.9 W 240 V: 171.1 W/172.9 W/275.6 W Daylight HDR: 120 V: 183 W/219.8 W/303.9 W 240 V: 180.1 W/219.9 W/298.5 W\nCurrent draw: Lustr X8:\n(5/7/10 inch): 120 V: 1.47 A/1.51 A/2.38 A 240 V: 0.81 A/0.7 A/1.23 A Daylight HDR: 120 V: 1.55 A/1.87 A/2.57 A 240 V: 0.84 A/0.99 A/1.33 A\nNote: Maximum fixture output may be reduced when powered by battery"
+],
+[
+"Thermal",
+"Ambient operating temp: 0°C to 40°C (32°F to 104°F)\nFan (controllable): Yes (yes)\nDroop compensation: Yes\ndB range: 8.4–37.7 dBA\nBTUs/hour (120 V) (5/7/10 in): 593/606/955"
+],
+[
+"Physical",
+"Materials: Cast and extruded aluminum\nColor options: Two-tone (black and studio gray)\nMounting options: Yoke\nIP rating: IP20\nWeight (5/7/10 in): 7.8 kg (17.2 lb)/11.1 kg (24.5 lb)/ 13.4 kg (29.5 lb)\nIncluded accessories: Yoke, color frame, laminated quick card, power cable and junior (28 mm) pin"
+],
+[
+"Warranty",
+"Fixture: 5 years\nLED array Regulatory and Compliance: 10 years\nApproved regulatory: cETLus Listed\nstandards: Conforms to UL 1573 Certified to CSA C22.2 No. 166 CE Compliant FCC Compliant"
+]
+],
+"etc-fos4-fresnel-10-lustr": [
+[
+"Source",
+"LED details: Lumileds LUXEON® C\nMax lumens (5/7/10 inch): Lustr X8: 5,591/7,714/9,974 Daylight HDR: 6,584/9,703/12,331\nLumens per watt: Lustr X8: 32.2/37.6/35.5\n(5/7/10 inch): Daylight HDR: 36/44.1/40.6\nL70 rating (hours to 70% output)*: >54,000 hours"
+],
+[
+"Color",
+"Colors used: Lustr X8: Deep Red, Red, Amber, Lime, Green, Cyan, Blue, Indigo Daylight HDR: Deep Red, Red, Mint, Cyan, Blue, Indigo\nColor temperature range: 1900–10450 K\nCalibrated array: Yes\nRed shift: Yes (selectable)"
+],
+[
+"Optical",
+"Beam angle range: 15–51°/13–55°/14–58°\nGate size: N/A\nAperture size: 127 mm (5 in)/178 mm (7 in)/\n(5/7/10 inch): 254 mm (10 in)\nPattern projection: No\nPattern size: N/A\nCamera flicker control/Hz range: Yes: 5 kHz, 25 kHz"
+],
+[
+"Control",
+"Input method: 5-Pin XLR, Multiverse wireless, NFC\nProtocols: DMX-512, RDM, Multiverse, NFC\nModes (footprint): 7 modes (1–12 channels)\nRDM configuration: Yes\nUI type: Full color display\nLocal control: Yes\nOnboard presets: Yes (12)\nOnboard sequences: Yes\nOnboard effects: Yes (12)\nFixtureLink: Yes"
+],
+[
+"Wireless",
+"Band: 2.400–2.480 GHz\nRange: 100 m indoors, 500 m line of sight (subject to conditions)\nMax receivers: DMX: No limit RDM: Varies by transmitter used Multiverse Show Baby®: 585 Multiverse Transmitter: 5,000\nBroadcast power Note: All LED sources experience some lessening of light output and some color shift over time. LED output will vary with thermal conditions. In individual situations, LEDs will be used for different durations and levels. This can eventually lead to minor alterations in color performance, necessitating slight adjustments to presets, cues or programs.: 100 mW"
+],
+[
+"Electrical",
+"Voltage range: 100–240 VAC 24–36 VDC\nInput method: AC via Neutrik TRUE1® TOP DC via 3-pin XLR\nInrush (first half-cycle): 120 V: 26.4 A/46.6 A/46.6 A\n(5/7/10 inch): 240 V: 54.8 A/110.2 A/110.2 A\nFixtures per circuit on: 7/7/5 (link up to 6/6/4 via Power Thru\nstandard R20 breaker*: connector)\n(5/7/10 inch): Note: TRUE1 connector rated for 20 A (120 V / 60 Hz) and 16 A (240 V / 50 Hz)\nWattage (Typical): Lustr X8:\n(5/7/10 inch): 120 V: 173.9 W/177.7 W/280.9 W 240 V: 171.1 W/172.9 W/275.6 W Daylight HDR: 120 V: 183 W/219.8 W/303.9 W 240 V: 180.1 W/219.9 W/298.5 W\nCurrent draw: Lustr X8:\n(5/7/10 inch): 120 V: 1.47 A/1.51 A/2.38 A 240 V: 0.81 A/0.7 A/1.23 A Daylight HDR: 120 V: 1.55 A/1.87 A/2.57 A 240 V: 0.84 A/0.99 A/1.33 A\nNote: Maximum fixture output may be reduced when powered by battery"
+],
+[
+"Thermal",
+"Ambient operating temp: 0°C to 40°C (32°F to 104°F)\nFan (controllable): Yes (yes)\nDroop compensation: Yes\ndB range: 8.4–37.7 dBA\nBTUs/hour (120 V) (5/7/10 in): 593/606/955"
+],
+[
+"Physical",
+"Materials: Cast and extruded aluminum\nColor options: Two-tone (black and studio gray)\nMounting options: Yoke\nIP rating: IP20\nWeight (5/7/10 in): 7.8 kg (17.2 lb)/11.1 kg (24.5 lb)/ 13.4 kg (29.5 lb)\nIncluded accessories: Yoke, color frame, laminated quick card, power cable and junior (28 mm) pin"
+],
+[
+"Warranty",
+"Fixture: 5 years\nLED array Regulatory and Compliance: 10 years\nApproved regulatory: cETLus Listed\nstandards: Conforms to UL 1573 Certified to CSA C22.2 No. 166 CE Compliant FCC Compliant"
+]
+],
+"etc-fos4-fresnel-5-daylight": [
+[
+"Source",
+"LED details: Lumileds LUXEON® C\nMax lumens (5/7/10 inch): Lustr X8: 5,591/7,714/9,974 Daylight HDR: 6,584/9,703/12,331\nLumens per watt: Lustr X8: 32.2/37.6/35.5\n(5/7/10 inch): Daylight HDR: 36/44.1/40.6\nL70 rating (hours to 70% output)*: >54,000 hours"
+],
+[
+"Color",
+"Colors used: Lustr X8: Deep Red, Red, Amber, Lime, Green, Cyan, Blue, Indigo Daylight HDR: Deep Red, Red, Mint, Cyan, Blue, Indigo\nColor temperature range: 1900–10450 K\nCalibrated array: Yes\nRed shift: Yes (selectable)"
+],
+[
+"Optical",
+"Beam angle range: 15–51°/13–55°/14–58°\nGate size: N/A\nAperture size: 127 mm (5 in)/178 mm (7 in)/\n(5/7/10 inch): 254 mm (10 in)\nPattern projection: No\nPattern size: N/A\nCamera flicker control/Hz range: Yes: 5 kHz, 25 kHz"
+],
+[
+"Control",
+"Input method: 5-Pin XLR, Multiverse wireless, NFC\nProtocols: DMX-512, RDM, Multiverse, NFC\nModes (footprint): 7 modes (1–12 channels)\nRDM configuration: Yes\nUI type: Full color display\nLocal control: Yes\nOnboard presets: Yes (12)\nOnboard sequences: Yes\nOnboard effects: Yes (12)\nFixtureLink: Yes"
+],
+[
+"Wireless",
+"Band: 2.400–2.480 GHz\nRange: 100 m indoors, 500 m line of sight (subject to conditions)\nMax receivers: DMX: No limit RDM: Varies by transmitter used Multiverse Show Baby®: 585 Multiverse Transmitter: 5,000\nBroadcast power Note: All LED sources experience some lessening of light output and some color shift over time. LED output will vary with thermal conditions. In individual situations, LEDs will be used for different durations and levels. This can eventually lead to minor alterations in color performance, necessitating slight adjustments to presets, cues or programs.: 100 mW"
+],
+[
+"Electrical",
+"Voltage range: 100–240 VAC 24–36 VDC\nInput method: AC via Neutrik TRUE1® TOP DC via 3-pin XLR\nInrush (first half-cycle): 120 V: 26.4 A/46.6 A/46.6 A\n(5/7/10 inch): 240 V: 54.8 A/110.2 A/110.2 A\nFixtures per circuit on: 7/7/5 (link up to 6/6/4 via Power Thru\nstandard R20 breaker*: connector)\n(5/7/10 inch): Note: TRUE1 connector rated for 20 A (120 V / 60 Hz) and 16 A (240 V / 50 Hz)\nWattage (Typical): Lustr X8:\n(5/7/10 inch): 120 V: 173.9 W/177.7 W/280.9 W 240 V: 171.1 W/172.9 W/275.6 W Daylight HDR: 120 V: 183 W/219.8 W/303.9 W 240 V: 180.1 W/219.9 W/298.5 W\nCurrent draw: Lustr X8:\n(5/7/10 inch): 120 V: 1.47 A/1.51 A/2.38 A 240 V: 0.81 A/0.7 A/1.23 A Daylight HDR: 120 V: 1.55 A/1.87 A/2.57 A 240 V: 0.84 A/0.99 A/1.33 A\nNote: Maximum fixture output may be reduced when powered by battery"
+],
+[
+"Thermal",
+"Ambient operating temp: 0°C to 40°C (32°F to 104°F)\nFan (controllable): Yes (yes)\nDroop compensation: Yes\ndB range: 8.4–37.7 dBA\nBTUs/hour (120 V) (5/7/10 in): 593/606/955"
+],
+[
+"Physical",
+"Materials: Cast and extruded aluminum\nColor options: Two-tone (black and studio gray)\nMounting options: Yoke\nIP rating: IP20\nWeight (5/7/10 in): 7.8 kg (17.2 lb)/11.1 kg (24.5 lb)/ 13.4 kg (29.5 lb)\nIncluded accessories: Yoke, color frame, laminated quick card, power cable and junior (28 mm) pin"
+],
+[
+"Warranty",
+"Fixture: 5 years\nLED array Regulatory and Compliance: 10 years\nApproved regulatory: cETLus Listed\nstandards: Conforms to UL 1573 Certified to CSA C22.2 No. 166 CE Compliant FCC Compliant"
+]
+],
+"etc-fos4-fresnel-5-lustr": [
+[
+"Source",
+"LED details: Lumileds LUXEON® C\nMax lumens (5/7/10 inch): Lustr X8: 5,591/7,714/9,974 Daylight HDR: 6,584/9,703/12,331\nLumens per watt: Lustr X8: 32.2/37.6/35.5\n(5/7/10 inch): Daylight HDR: 36/44.1/40.6\nL70 rating (hours to 70% output)*: >54,000 hours"
+],
+[
+"Color",
+"Colors used: Lustr X8: Deep Red, Red, Amber, Lime, Green, Cyan, Blue, Indigo Daylight HDR: Deep Red, Red, Mint, Cyan, Blue, Indigo\nColor temperature range: 1900–10450 K\nCalibrated array: Yes\nRed shift: Yes (selectable)"
+],
+[
+"Optical",
+"Beam angle range: 15–51°/13–55°/14–58°\nGate size: N/A\nAperture size: 127 mm (5 in)/178 mm (7 in)/\n(5/7/10 inch): 254 mm (10 in)\nPattern projection: No\nPattern size: N/A\nCamera flicker control/Hz range: Yes: 5 kHz, 25 kHz"
+],
+[
+"Control",
+"Input method: 5-Pin XLR, Multiverse wireless, NFC\nProtocols: DMX-512, RDM, Multiverse, NFC\nModes (footprint): 7 modes (1–12 channels)\nRDM configuration: Yes\nUI type: Full color display\nLocal control: Yes\nOnboard presets: Yes (12)\nOnboard sequences: Yes\nOnboard effects: Yes (12)\nFixtureLink: Yes"
+],
+[
+"Wireless",
+"Band: 2.400–2.480 GHz\nRange: 100 m indoors, 500 m line of sight (subject to conditions)\nMax receivers: DMX: No limit RDM: Varies by transmitter used Multiverse Show Baby®: 585 Multiverse Transmitter: 5,000\nBroadcast power Note: All LED sources experience some lessening of light output and some color shift over time. LED output will vary with thermal conditions. In individual situations, LEDs will be used for different durations and levels. This can eventually lead to minor alterations in color performance, necessitating slight adjustments to presets, cues or programs.: 100 mW"
+],
+[
+"Electrical",
+"Voltage range: 100–240 VAC 24–36 VDC\nInput method: AC via Neutrik TRUE1® TOP DC via 3-pin XLR\nInrush (first half-cycle): 120 V: 26.4 A/46.6 A/46.6 A\n(5/7/10 inch): 240 V: 54.8 A/110.2 A/110.2 A\nFixtures per circuit on: 7/7/5 (link up to 6/6/4 via Power Thru\nstandard R20 breaker*: connector)\n(5/7/10 inch): Note: TRUE1 connector rated for 20 A (120 V / 60 Hz) and 16 A (240 V / 50 Hz)\nWattage (Typical): Lustr X8:\n(5/7/10 inch): 120 V: 173.9 W/177.7 W/280.9 W 240 V: 171.1 W/172.9 W/275.6 W Daylight HDR: 120 V: 183 W/219.8 W/303.9 W 240 V: 180.1 W/219.9 W/298.5 W\nCurrent draw: Lustr X8:\n(5/7/10 inch): 120 V: 1.47 A/1.51 A/2.38 A 240 V: 0.81 A/0.7 A/1.23 A Daylight HDR: 120 V: 1.55 A/1.87 A/2.57 A 240 V: 0.84 A/0.99 A/1.33 A\nNote: Maximum fixture output may be reduced when powered by battery"
+],
+[
+"Thermal",
+"Ambient operating temp: 0°C to 40°C (32°F to 104°F)\nFan (controllable): Yes (yes)\nDroop compensation: Yes\ndB range: 8.4–37.7 dBA\nBTUs/hour (120 V) (5/7/10 in): 593/606/955"
+],
+[
+"Physical",
+"Materials: Cast and extruded aluminum\nColor options: Two-tone (black and studio gray)\nMounting options: Yoke\nIP rating: IP20\nWeight (5/7/10 in): 7.8 kg (17.2 lb)/11.1 kg (24.5 lb)/ 13.4 kg (29.5 lb)\nIncluded accessories: Yoke, color frame, laminated quick card, power cable and junior (28 mm) pin"
+],
+[
+"Warranty",
+"Fixture: 5 years\nLED array Regulatory and Compliance: 10 years\nApproved regulatory: cETLus Listed\nstandards: Conforms to UL 1573 Certified to CSA C22.2 No. 166 CE Compliant FCC Compliant"
+]
+],
+"etc-fos4-fresnel-7-daylight": [
+[
+"Source",
+"LED details: Lumileds LUXEON® C\nMax lumens (5/7/10 inch): Lustr X8: 5,591/7,714/9,974 Daylight HDR: 6,584/9,703/12,331\nLumens per watt: Lustr X8: 32.2/37.6/35.5\n(5/7/10 inch): Daylight HDR: 36/44.1/40.6\nL70 rating (hours to 70% output)*: >54,000 hours"
+],
+[
+"Color",
+"Colors used: Lustr X8: Deep Red, Red, Amber, Lime, Green, Cyan, Blue, Indigo Daylight HDR: Deep Red, Red, Mint, Cyan, Blue, Indigo\nColor temperature range: 1900–10450 K\nCalibrated array: Yes\nRed shift: Yes (selectable)"
+],
+[
+"Optical",
+"Beam angle range: 15–51°/13–55°/14–58°\nGate size: N/A\nAperture size: 127 mm (5 in)/178 mm (7 in)/\n(5/7/10 inch): 254 mm (10 in)\nPattern projection: No\nPattern size: N/A\nCamera flicker control/Hz range: Yes: 5 kHz, 25 kHz"
+],
+[
+"Control",
+"Input method: 5-Pin XLR, Multiverse wireless, NFC\nProtocols: DMX-512, RDM, Multiverse, NFC\nModes (footprint): 7 modes (1–12 channels)\nRDM configuration: Yes\nUI type: Full color display\nLocal control: Yes\nOnboard presets: Yes (12)\nOnboard sequences: Yes\nOnboard effects: Yes (12)\nFixtureLink: Yes"
+],
+[
+"Wireless",
+"Band: 2.400–2.480 GHz\nRange: 100 m indoors, 500 m line of sight (subject to conditions)\nMax receivers: DMX: No limit RDM: Varies by transmitter used Multiverse Show Baby®: 585 Multiverse Transmitter: 5,000\nBroadcast power Note: All LED sources experience some lessening of light output and some color shift over time. LED output will vary with thermal conditions. In individual situations, LEDs will be used for different durations and levels. This can eventually lead to minor alterations in color performance, necessitating slight adjustments to presets, cues or programs.: 100 mW"
+],
+[
+"Electrical",
+"Voltage range: 100–240 VAC 24–36 VDC\nInput method: AC via Neutrik TRUE1® TOP DC via 3-pin XLR\nInrush (first half-cycle): 120 V: 26.4 A/46.6 A/46.6 A\n(5/7/10 inch): 240 V: 54.8 A/110.2 A/110.2 A\nFixtures per circuit on: 7/7/5 (link up to 6/6/4 via Power Thru\nstandard R20 breaker*: connector)\n(5/7/10 inch): Note: TRUE1 connector rated for 20 A (120 V / 60 Hz) and 16 A (240 V / 50 Hz)\nWattage (Typical): Lustr X8:\n(5/7/10 inch): 120 V: 173.9 W/177.7 W/280.9 W 240 V: 171.1 W/172.9 W/275.6 W Daylight HDR: 120 V: 183 W/219.8 W/303.9 W 240 V: 180.1 W/219.9 W/298.5 W\nCurrent draw: Lustr X8:\n(5/7/10 inch): 120 V: 1.47 A/1.51 A/2.38 A 240 V: 0.81 A/0.7 A/1.23 A Daylight HDR: 120 V: 1.55 A/1.87 A/2.57 A 240 V: 0.84 A/0.99 A/1.33 A\nNote: Maximum fixture output may be reduced when powered by battery"
+],
+[
+"Thermal",
+"Ambient operating temp: 0°C to 40°C (32°F to 104°F)\nFan (controllable): Yes (yes)\nDroop compensation: Yes\ndB range: 8.4–37.7 dBA\nBTUs/hour (120 V) (5/7/10 in): 593/606/955"
+],
+[
+"Physical",
+"Materials: Cast and extruded aluminum\nColor options: Two-tone (black and studio gray)\nMounting options: Yoke\nIP rating: IP20\nWeight (5/7/10 in): 7.8 kg (17.2 lb)/11.1 kg (24.5 lb)/ 13.4 kg (29.5 lb)\nIncluded accessories: Yoke, color frame, laminated quick card, power cable and junior (28 mm) pin"
+],
+[
+"Warranty",
+"Fixture: 5 years\nLED array Regulatory and Compliance: 10 years\nApproved regulatory: cETLus Listed\nstandards: Conforms to UL 1573 Certified to CSA C22.2 No. 166 CE Compliant FCC Compliant"
+]
+],
+"etc-fos4-fresnel-7-lustr": [
+[
+"Source",
+"LED details: Lumileds LUXEON® C\nMax lumens (5/7/10 inch): Lustr X8: 5,591/7,714/9,974 Daylight HDR: 6,584/9,703/12,331\nLumens per watt: Lustr X8: 32.2/37.6/35.5\n(5/7/10 inch): Daylight HDR: 36/44.1/40.6\nL70 rating (hours to 70% output)*: >54,000 hours"
+],
+[
+"Color",
+"Colors used: Lustr X8: Deep Red, Red, Amber, Lime, Green, Cyan, Blue, Indigo Daylight HDR: Deep Red, Red, Mint, Cyan, Blue, Indigo\nColor temperature range: 1900–10450 K\nCalibrated array: Yes\nRed shift: Yes (selectable)"
+],
+[
+"Optical",
+"Beam angle range: 15–51°/13–55°/14–58°\nGate size: N/A\nAperture size: 127 mm (5 in)/178 mm (7 in)/\n(5/7/10 inch): 254 mm (10 in)\nPattern projection: No\nPattern size: N/A\nCamera flicker control/Hz range: Yes: 5 kHz, 25 kHz"
+],
+[
+"Control",
+"Input method: 5-Pin XLR, Multiverse wireless, NFC\nProtocols: DMX-512, RDM, Multiverse, NFC\nModes (footprint): 7 modes (1–12 channels)\nRDM configuration: Yes\nUI type: Full color display\nLocal control: Yes\nOnboard presets: Yes (12)\nOnboard sequences: Yes\nOnboard effects: Yes (12)\nFixtureLink: Yes"
+],
+[
+"Wireless",
+"Band: 2.400–2.480 GHz\nRange: 100 m indoors, 500 m line of sight (subject to conditions)\nMax receivers: DMX: No limit RDM: Varies by transmitter used Multiverse Show Baby®: 585 Multiverse Transmitter: 5,000\nBroadcast power Note: All LED sources experience some lessening of light output and some color shift over time. LED output will vary with thermal conditions. In individual situations, LEDs will be used for different durations and levels. This can eventually lead to minor alterations in color performance, necessitating slight adjustments to presets, cues or programs.: 100 mW"
+],
+[
+"Electrical",
+"Voltage range: 100–240 VAC 24–36 VDC\nInput method: AC via Neutrik TRUE1® TOP DC via 3-pin XLR\nInrush (first half-cycle): 120 V: 26.4 A/46.6 A/46.6 A\n(5/7/10 inch): 240 V: 54.8 A/110.2 A/110.2 A\nFixtures per circuit on: 7/7/5 (link up to 6/6/4 via Power Thru\nstandard R20 breaker*: connector)\n(5/7/10 inch): Note: TRUE1 connector rated for 20 A (120 V / 60 Hz) and 16 A (240 V / 50 Hz)\nWattage (Typical): Lustr X8:\n(5/7/10 inch): 120 V: 173.9 W/177.7 W/280.9 W 240 V: 171.1 W/172.9 W/275.6 W Daylight HDR: 120 V: 183 W/219.8 W/303.9 W 240 V: 180.1 W/219.9 W/298.5 W\nCurrent draw: Lustr X8:\n(5/7/10 inch): 120 V: 1.47 A/1.51 A/2.38 A 240 V: 0.81 A/0.7 A/1.23 A Daylight HDR: 120 V: 1.55 A/1.87 A/2.57 A 240 V: 0.84 A/0.99 A/1.33 A\nNote: Maximum fixture output may be reduced when powered by battery"
+],
+[
+"Thermal",
+"Ambient operating temp: 0°C to 40°C (32°F to 104°F)\nFan (controllable): Yes (yes)\nDroop compensation: Yes\ndB range: 8.4–37.7 dBA\nBTUs/hour (120 V) (5/7/10 in): 593/606/955"
+],
+[
+"Physical",
+"Materials: Cast and extruded aluminum\nColor options: Two-tone (black and studio gray)\nMounting options: Yoke\nIP rating: IP20\nWeight (5/7/10 in): 7.8 kg (17.2 lb)/11.1 kg (24.5 lb)/ 13.4 kg (29.5 lb)\nIncluded accessories: Yoke, color frame, laminated quick card, power cable and junior (28 mm) pin"
+],
+[
+"Warranty",
+"Fixture: 5 years\nLED array Regulatory and Compliance: 10 years\nApproved regulatory: cETLus Listed\nstandards: Conforms to UL 1573 Certified to CSA C22.2 No. 166 CE Compliant FCC Compliant"
+]
+],
+"etc-fos4-panel-16-daylight": [
+[
+"Source",
+"LED details: Lumileds LUXEON® C\nMax lumens (5600 K): 20,569/41,058/61,587\nLumens per watt (5600 K): 52.5/52.4/52.0\nL70 rating (hours to 70% output)*: >54,000 hours"
+],
+[
+"Color",
+"Colors used: Lustr X8: Deep Red, Red, Amber, Lime, Green, Cyan, Blue, Indigo Daylight HDR: Deep Red, Red, Mint, Cyan, Blue, Indigo\nColor temperature range: 1900–10450 K\nCalibrated array: Yes\nRed shift: Yes (selectable)"
+],
+[
+"Optical",
+"Beam angle range: 108° native with standard diffusion\nGate size: N/A\nAperture size: 203x610 mm (8x24 in) 406x610 mm (16x24 in) 610x610 mm (24x24 in)\nPattern projection: No\nPattern size: N/A\nCamera flicker control/Hz range: Yes: 5 kHz, 20 kHz"
+],
+[
+"Control",
+"Input method: 5-Pin XLR, Multiverse wireless and NFC\nProtocols: DMX-512, RDM, City Theatrical Multiverse, NFC\nModes (footprint): 5 modes (1–12 channels)\nRDM configuration: Yes\nUI type: Full color display\nLocal control: Yes\nOnboard presets: Yes (12)\nOnboard sequences: Yes\nOnboard effects: Yes (12)\nFixture-to-fixture control: Yes"
+],
+[
+"Wireless",
+"Band: 2.400-2.480 GHz\nRange: 100 m indoors, 500 m line of sight (subject to conditions)\nMax receivers: DMX: No limit RDM: Varies by transmitter used Multiverse SHoW Baby®: 585 Multiverse Transmitter: 5,000\nBroadcast power: 100 mW"
+],
+[
+"Electrical",
+"Voltage range: 100–240 VAC 24–36 VDC (battery input for the small and medium only)*\nInput method: AC via Neutrik TRUE1 TOP DC via 3-pin XLR Note: Small and medium models include power pass-thru.\nInrush (first half-cycle): 120 V: 33.4/51.0/67.8 A\n(Small/Medium/Large): 240 V: 57.0/94.4/155.0 A\nFixtures per circuit on: 4/2/1\nstandard R20 breaker: Note: TRUE1 connector rated for\n(Small/Medium/Large)*: 20 A (120 V/60 Hz) and 16 A (240 V/50 Hz).\nWattage (Typical): 120 V: 475/955/1,475 W\n(Small/Medium/Large): 230 V: 465/935/1,430 W\nCurrent draw: 120 V: 4.0/8.2/12.4 A\n(Small/Medium/Large): 230 V: 2.1/4.2/6.3 A reduced when powered by battery."
+],
+[
+"Thermal",
+"Ambient operating temp: 0°–40° C (32°–104° F)\nFan (controllable): Yes (yes)\nDroop compensation: Yes\ndB range: 22.4/24.5/26.5 dBA\nBTUs/hour (120 V): 1,620/3,257/5,030"
+],
+[
+"Physical",
+"Materials: Cast and extruded aluminum\nColor options: Two-tone (black and studio gray)\nMounting options: Yoke or Griprail (M6 standard T-nut)\nIP rating: IP20\nWeight: Small: 14.5 kg (32 lb) Medium: 25.4 kg (56 lb) Large: 35.8 kg (79 lb)\nIncluded accessories: Yoke, standard diffusion, laminated quick card, power cable and junior (28 mm) pin"
+],
+[
+"Warranty",
+"Fixture: 5 years\nLED array Regulatory and Compliance: 10 years\nApproved regulatory: cETLus Listed\nstandards Note: All LED sources experience some lessening of light output and some color shift over time. LED output will vary with thermal conditions. In individual situations, LEDs will be used for different durations and levels. This can eventually lead to minor alterations in color performance, necessitating slight adjustments to presets, cues or programs.: CE Compliant"
+]
+],
+"etc-fos4-panel-16-lustr": [
+[
+"Source",
+"LED details: Lumileds LUXEON® C\nMax lumens (5600 K): 20,569/41,058/61,587\nLumens per watt (5600 K): 52.5/52.4/52.0\nL70 rating (hours to 70% output)*: >54,000 hours"
+],
+[
+"Color",
+"Colors used: Lustr X8: Deep Red, Red, Amber, Lime, Green, Cyan, Blue, Indigo Daylight HDR: Deep Red, Red, Mint, Cyan, Blue, Indigo\nColor temperature range: 1900–10450 K\nCalibrated array: Yes\nRed shift: Yes (selectable)"
+],
+[
+"Optical",
+"Beam angle range: 108° native with standard diffusion\nGate size: N/A\nAperture size: 203x610 mm (8x24 in) 406x610 mm (16x24 in) 610x610 mm (24x24 in)\nPattern projection: No\nPattern size: N/A\nCamera flicker control/Hz range: Yes: 5 kHz, 20 kHz"
+],
+[
+"Control",
+"Input method: 5-Pin XLR, Multiverse wireless and NFC\nProtocols: DMX-512, RDM, City Theatrical Multiverse, NFC\nModes (footprint): 5 modes (1–12 channels)\nRDM configuration: Yes\nUI type: Full color display\nLocal control: Yes\nOnboard presets: Yes (12)\nOnboard sequences: Yes\nOnboard effects: Yes (12)\nFixture-to-fixture control: Yes"
+],
+[
+"Wireless",
+"Band: 2.400-2.480 GHz\nRange: 100 m indoors, 500 m line of sight (subject to conditions)\nMax receivers: DMX: No limit RDM: Varies by transmitter used Multiverse SHoW Baby®: 585 Multiverse Transmitter: 5,000\nBroadcast power: 100 mW"
+],
+[
+"Electrical",
+"Voltage range: 100–240 VAC 24–36 VDC (battery input for the small and medium only)*\nInput method: AC via Neutrik TRUE1 TOP DC via 3-pin XLR Note: Small and medium models include power pass-thru.\nInrush (first half-cycle): 120 V: 33.4/51.0/67.8 A\n(Small/Medium/Large): 240 V: 57.0/94.4/155.0 A\nFixtures per circuit on: 4/2/1\nstandard R20 breaker: Note: TRUE1 connector rated for\n(Small/Medium/Large)*: 20 A (120 V/60 Hz) and 16 A (240 V/50 Hz).\nWattage (Typical): 120 V: 475/955/1,475 W\n(Small/Medium/Large): 230 V: 465/935/1,430 W\nCurrent draw: 120 V: 4.0/8.2/12.4 A\n(Small/Medium/Large): 230 V: 2.1/4.2/6.3 A reduced when powered by battery."
+],
+[
+"Thermal",
+"Ambient operating temp: 0°–40° C (32°–104° F)\nFan (controllable): Yes (yes)\nDroop compensation: Yes\ndB range: 22.4/24.5/26.5 dBA\nBTUs/hour (120 V): 1,620/3,257/5,030"
+],
+[
+"Physical",
+"Materials: Cast and extruded aluminum\nColor options: Two-tone (black and studio gray)\nMounting options: Yoke or Griprail (M6 standard T-nut)\nIP rating: IP20\nWeight: Small: 14.5 kg (32 lb) Medium: 25.4 kg (56 lb) Large: 35.8 kg (79 lb)\nIncluded accessories: Yoke, standard diffusion, laminated quick card, power cable and junior (28 mm) pin"
+],
+[
+"Warranty",
+"Fixture: 5 years\nLED array Regulatory and Compliance: 10 years\nApproved regulatory: cETLus Listed\nstandards Note: All LED sources experience some lessening of light output and some color shift over time. LED output will vary with thermal conditions. In individual situations, LEDs will be used for different durations and levels. This can eventually lead to minor alterations in color performance, necessitating slight adjustments to presets, cues or programs.: CE Compliant"
+]
+],
+"etc-fos4-panel-24-daylight": [
+[
+"Source",
+"LED details: Lumileds LUXEON® C\nMax lumens (5600 K): 20,569/41,058/61,587\nLumens per watt (5600 K): 52.5/52.4/52.0\nL70 rating (hours to 70% output)*: >54,000 hours"
+],
+[
+"Color",
+"Colors used: Lustr X8: Deep Red, Red, Amber, Lime, Green, Cyan, Blue, Indigo Daylight HDR: Deep Red, Red, Mint, Cyan, Blue, Indigo\nColor temperature range: 1900–10450 K\nCalibrated array: Yes\nRed shift: Yes (selectable)"
+],
+[
+"Optical",
+"Beam angle range: 108° native with standard diffusion\nGate size: N/A\nAperture size: 203x610 mm (8x24 in) 406x610 mm (16x24 in) 610x610 mm (24x24 in)\nPattern projection: No\nPattern size: N/A\nCamera flicker control/Hz range: Yes: 5 kHz, 20 kHz"
+],
+[
+"Control",
+"Input method: 5-Pin XLR, Multiverse wireless and NFC\nProtocols: DMX-512, RDM, City Theatrical Multiverse, NFC\nModes (footprint): 5 modes (1–12 channels)\nRDM configuration: Yes\nUI type: Full color display\nLocal control: Yes\nOnboard presets: Yes (12)\nOnboard sequences: Yes\nOnboard effects: Yes (12)\nFixture-to-fixture control: Yes"
+],
+[
+"Wireless",
+"Band: 2.400-2.480 GHz\nRange: 100 m indoors, 500 m line of sight (subject to conditions)\nMax receivers: DMX: No limit RDM: Varies by transmitter used Multiverse SHoW Baby®: 585 Multiverse Transmitter: 5,000\nBroadcast power: 100 mW"
+],
+[
+"Electrical",
+"Voltage range: 100–240 VAC 24–36 VDC (battery input for the small and medium only)*\nInput method: AC via Neutrik TRUE1 TOP DC via 3-pin XLR Note: Small and medium models include power pass-thru.\nInrush (first half-cycle): 120 V: 33.4/51.0/67.8 A\n(Small/Medium/Large): 240 V: 57.0/94.4/155.0 A\nFixtures per circuit on: 4/2/1\nstandard R20 breaker: Note: TRUE1 connector rated for\n(Small/Medium/Large)*: 20 A (120 V/60 Hz) and 16 A (240 V/50 Hz).\nWattage (Typical): 120 V: 475/955/1,475 W\n(Small/Medium/Large): 230 V: 465/935/1,430 W\nCurrent draw: 120 V: 4.0/8.2/12.4 A\n(Small/Medium/Large): 230 V: 2.1/4.2/6.3 A reduced when powered by battery."
+],
+[
+"Thermal",
+"Ambient operating temp: 0°–40° C (32°–104° F)\nFan (controllable): Yes (yes)\nDroop compensation: Yes\ndB range: 22.4/24.5/26.5 dBA\nBTUs/hour (120 V): 1,620/3,257/5,030"
+],
+[
+"Physical",
+"Materials: Cast and extruded aluminum\nColor options: Two-tone (black and studio gray)\nMounting options: Yoke or Griprail (M6 standard T-nut)\nIP rating: IP20\nWeight: Small: 14.5 kg (32 lb) Medium: 25.4 kg (56 lb) Large: 35.8 kg (79 lb)\nIncluded accessories: Yoke, standard diffusion, laminated quick card, power cable and junior (28 mm) pin"
+],
+[
+"Warranty",
+"Fixture: 5 years\nLED array Regulatory and Compliance: 10 years\nApproved regulatory: cETLus Listed\nstandards Note: All LED sources experience some lessening of light output and some color shift over time. LED output will vary with thermal conditions. In individual situations, LEDs will be used for different durations and levels. This can eventually lead to minor alterations in color performance, necessitating slight adjustments to presets, cues or programs.: CE Compliant"
+]
+],
+"etc-fos4-panel-24-lustr": [
+[
+"Source",
+"LED details: Lumileds LUXEON® C\nMax lumens (5600 K): 20,569/41,058/61,587\nLumens per watt (5600 K): 52.5/52.4/52.0\nL70 rating (hours to 70% output)*: >54,000 hours"
+],
+[
+"Color",
+"Colors used: Lustr X8: Deep Red, Red, Amber, Lime, Green, Cyan, Blue, Indigo Daylight HDR: Deep Red, Red, Mint, Cyan, Blue, Indigo\nColor temperature range: 1900–10450 K\nCalibrated array: Yes\nRed shift: Yes (selectable)"
+],
+[
+"Optical",
+"Beam angle range: 108° native with standard diffusion\nGate size: N/A\nAperture size: 203x610 mm (8x24 in) 406x610 mm (16x24 in) 610x610 mm (24x24 in)\nPattern projection: No\nPattern size: N/A\nCamera flicker control/Hz range: Yes: 5 kHz, 20 kHz"
+],
+[
+"Control",
+"Input method: 5-Pin XLR, Multiverse wireless and NFC\nProtocols: DMX-512, RDM, City Theatrical Multiverse, NFC\nModes (footprint): 5 modes (1–12 channels)\nRDM configuration: Yes\nUI type: Full color display\nLocal control: Yes\nOnboard presets: Yes (12)\nOnboard sequences: Yes\nOnboard effects: Yes (12)\nFixture-to-fixture control: Yes"
+],
+[
+"Wireless",
+"Band: 2.400-2.480 GHz\nRange: 100 m indoors, 500 m line of sight (subject to conditions)\nMax receivers: DMX: No limit RDM: Varies by transmitter used Multiverse SHoW Baby®: 585 Multiverse Transmitter: 5,000\nBroadcast power: 100 mW"
+],
+[
+"Electrical",
+"Voltage range: 100–240 VAC 24–36 VDC (battery input for the small and medium only)*\nInput method: AC via Neutrik TRUE1 TOP DC via 3-pin XLR Note: Small and medium models include power pass-thru.\nInrush (first half-cycle): 120 V: 33.4/51.0/67.8 A\n(Small/Medium/Large): 240 V: 57.0/94.4/155.0 A\nFixtures per circuit on: 4/2/1\nstandard R20 breaker: Note: TRUE1 connector rated for\n(Small/Medium/Large)*: 20 A (120 V/60 Hz) and 16 A (240 V/50 Hz).\nWattage (Typical): 120 V: 475/955/1,475 W\n(Small/Medium/Large): 230 V: 465/935/1,430 W\nCurrent draw: 120 V: 4.0/8.2/12.4 A\n(Small/Medium/Large): 230 V: 2.1/4.2/6.3 A reduced when powered by battery."
+],
+[
+"Thermal",
+"Ambient operating temp: 0°–40° C (32°–104° F)\nFan (controllable): Yes (yes)\nDroop compensation: Yes\ndB range: 22.4/24.5/26.5 dBA\nBTUs/hour (120 V): 1,620/3,257/5,030"
+],
+[
+"Physical",
+"Materials: Cast and extruded aluminum\nColor options: Two-tone (black and studio gray)\nMounting options: Yoke or Griprail (M6 standard T-nut)\nIP rating: IP20\nWeight: Small: 14.5 kg (32 lb) Medium: 25.4 kg (56 lb) Large: 35.8 kg (79 lb)\nIncluded accessories: Yoke, standard diffusion, laminated quick card, power cable and junior (28 mm) pin"
+],
+[
+"Warranty",
+"Fixture: 5 years\nLED array Regulatory and Compliance: 10 years\nApproved regulatory: cETLus Listed\nstandards Note: All LED sources experience some lessening of light output and some color shift over time. LED output will vary with thermal conditions. In individual situations, LEDs will be used for different durations and levels. This can eventually lead to minor alterations in color performance, necessitating slight adjustments to presets, cues or programs.: CE Compliant"
+]
+],
+"etc-fos4-panel-8-daylight": [
+[
+"Source",
+"LED details: Lumileds LUXEON® C\nMax lumens (5600 K): 20,569/41,058/61,587\nLumens per watt (5600 K): 52.5/52.4/52.0\nL70 rating (hours to 70% output)*: >54,000 hours"
+],
+[
+"Color",
+"Colors used: Lustr X8: Deep Red, Red, Amber, Lime, Green, Cyan, Blue, Indigo Daylight HDR: Deep Red, Red, Mint, Cyan, Blue, Indigo\nColor temperature range: 1900–10450 K\nCalibrated array: Yes\nRed shift: Yes (selectable)"
+],
+[
+"Optical",
+"Beam angle range: 108° native with standard diffusion\nGate size: N/A\nAperture size: 203x610 mm (8x24 in) 406x610 mm (16x24 in) 610x610 mm (24x24 in)\nPattern projection: No\nPattern size: N/A\nCamera flicker control/Hz range: Yes: 5 kHz, 20 kHz"
+],
+[
+"Control",
+"Input method: 5-Pin XLR, Multiverse wireless and NFC\nProtocols: DMX-512, RDM, City Theatrical Multiverse, NFC\nModes (footprint): 5 modes (1–12 channels)\nRDM configuration: Yes\nUI type: Full color display\nLocal control: Yes\nOnboard presets: Yes (12)\nOnboard sequences: Yes\nOnboard effects: Yes (12)\nFixture-to-fixture control: Yes"
+],
+[
+"Wireless",
+"Band: 2.400-2.480 GHz\nRange: 100 m indoors, 500 m line of sight (subject to conditions)\nMax receivers: DMX: No limit RDM: Varies by transmitter used Multiverse SHoW Baby®: 585 Multiverse Transmitter: 5,000\nBroadcast power: 100 mW"
+],
+[
+"Electrical",
+"Voltage range: 100–240 VAC 24–36 VDC (battery input for the small and medium only)*\nInput method: AC via Neutrik TRUE1 TOP DC via 3-pin XLR Note: Small and medium models include power pass-thru.\nInrush (first half-cycle): 120 V: 33.4/51.0/67.8 A\n(Small/Medium/Large): 240 V: 57.0/94.4/155.0 A\nFixtures per circuit on: 4/2/1\nstandard R20 breaker: Note: TRUE1 connector rated for\n(Small/Medium/Large)*: 20 A (120 V/60 Hz) and 16 A (240 V/50 Hz).\nWattage (Typical): 120 V: 475/955/1,475 W\n(Small/Medium/Large): 230 V: 465/935/1,430 W\nCurrent draw: 120 V: 4.0/8.2/12.4 A\n(Small/Medium/Large): 230 V: 2.1/4.2/6.3 A reduced when powered by battery."
+],
+[
+"Thermal",
+"Ambient operating temp: 0°–40° C (32°–104° F)\nFan (controllable): Yes (yes)\nDroop compensation: Yes\ndB range: 22.4/24.5/26.5 dBA\nBTUs/hour (120 V): 1,620/3,257/5,030"
+],
+[
+"Physical",
+"Materials: Cast and extruded aluminum\nColor options: Two-tone (black and studio gray)\nMounting options: Yoke or Griprail (M6 standard T-nut)\nIP rating: IP20\nWeight: Small: 14.5 kg (32 lb) Medium: 25.4 kg (56 lb) Large: 35.8 kg (79 lb)\nIncluded accessories: Yoke, standard diffusion, laminated quick card, power cable and junior (28 mm) pin"
+],
+[
+"Warranty",
+"Fixture: 5 years\nLED array Regulatory and Compliance: 10 years\nApproved regulatory: cETLus Listed\nstandards Note: All LED sources experience some lessening of light output and some color shift over time. LED output will vary with thermal conditions. In individual situations, LEDs will be used for different durations and levels. This can eventually lead to minor alterations in color performance, necessitating slight adjustments to presets, cues or programs.: CE Compliant"
+]
+],
+"etc-fos4-panel-8-lustr": [
+[
+"Source",
+"LED details: Lumileds LUXEON® C\nMax lumens (5600 K): 20,569/41,058/61,587\nLumens per watt (5600 K): 52.5/52.4/52.0\nL70 rating (hours to 70% output)*: >54,000 hours"
+],
+[
+"Color",
+"Colors used: Lustr X8: Deep Red, Red, Amber, Lime, Green, Cyan, Blue, Indigo Daylight HDR: Deep Red, Red, Mint, Cyan, Blue, Indigo\nColor temperature range: 1900–10450 K\nCalibrated array: Yes\nRed shift: Yes (selectable)"
+],
+[
+"Optical",
+"Beam angle range: 108° native with standard diffusion\nGate size: N/A\nAperture size: 203x610 mm (8x24 in) 406x610 mm (16x24 in) 610x610 mm (24x24 in)\nPattern projection: No\nPattern size: N/A\nCamera flicker control/Hz range: Yes: 5 kHz, 20 kHz"
+],
+[
+"Control",
+"Input method: 5-Pin XLR, Multiverse wireless and NFC\nProtocols: DMX-512, RDM, City Theatrical Multiverse, NFC\nModes (footprint): 5 modes (1–12 channels)\nRDM configuration: Yes\nUI type: Full color display\nLocal control: Yes\nOnboard presets: Yes (12)\nOnboard sequences: Yes\nOnboard effects: Yes (12)\nFixture-to-fixture control: Yes"
+],
+[
+"Wireless",
+"Band: 2.400-2.480 GHz\nRange: 100 m indoors, 500 m line of sight (subject to conditions)\nMax receivers: DMX: No limit RDM: Varies by transmitter used Multiverse SHoW Baby®: 585 Multiverse Transmitter: 5,000\nBroadcast power: 100 mW"
+],
+[
+"Electrical",
+"Voltage range: 100–240 VAC 24–36 VDC (battery input for the small and medium only)*\nInput method: AC via Neutrik TRUE1 TOP DC via 3-pin XLR Note: Small and medium models include power pass-thru.\nInrush (first half-cycle): 120 V: 33.4/51.0/67.8 A\n(Small/Medium/Large): 240 V: 57.0/94.4/155.0 A\nFixtures per circuit on: 4/2/1\nstandard R20 breaker: Note: TRUE1 connector rated for\n(Small/Medium/Large)*: 20 A (120 V/60 Hz) and 16 A (240 V/50 Hz).\nWattage (Typical): 120 V: 475/955/1,475 W\n(Small/Medium/Large): 230 V: 465/935/1,430 W\nCurrent draw: 120 V: 4.0/8.2/12.4 A\n(Small/Medium/Large): 230 V: 2.1/4.2/6.3 A reduced when powered by battery."
+],
+[
+"Thermal",
+"Ambient operating temp: 0°–40° C (32°–104° F)\nFan (controllable): Yes (yes)\nDroop compensation: Yes\ndB range: 22.4/24.5/26.5 dBA\nBTUs/hour (120 V): 1,620/3,257/5,030"
+],
+[
+"Physical",
+"Materials: Cast and extruded aluminum\nColor options: Two-tone (black and studio gray)\nMounting options: Yoke or Griprail (M6 standard T-nut)\nIP rating: IP20\nWeight: Small: 14.5 kg (32 lb) Medium: 25.4 kg (56 lb) Large: 35.8 kg (79 lb)\nIncluded accessories: Yoke, standard diffusion, laminated quick card, power cable and junior (28 mm) pin"
+],
+[
+"Warranty",
+"Fixture: 5 years\nLED array Regulatory and Compliance: 10 years\nApproved regulatory: cETLus Listed\nstandards Note: All LED sources experience some lessening of light output and some color shift over time. LED output will vary with thermal conditions. In individual situations, LEDs will be used for different durations and levels. This can eventually lead to minor alterations in color performance, necessitating slight adjustments to presets, cues or programs.: CE Compliant"
+]
+],
+"etc-s4-750": [
+[
+"Physical",
+"Rugged die-cast aluminum construction\nRotating shutter assembly ±25°\n20-gauge stainless steel shutters in a tri-plane assembly\nInterchangeable lens tubes: 5°, 10°, 14°, 19°, 26°, 36°, 50°, 70°, 90° field (19°/26°/36°/50° EDLT optional)\nTwo accessory slots and top-mounted gel frame retainer\nSlot for glass or stainless steel patterns; wide accessory slot for motorized pattern devices or iris\nSteel yoke with two mounting positions\nWeight (19°): 14 lb / 6.4 kg incl. 2.3 lb C-clamp"
+],
+[
+"Optical",
+"Faceted borosilicate reflector with dichroic cold mirror (removes >90% of infrared heat)\nProjector-quality high-contrast aspheric lens\nTool-free X, Y and Z lamp centering\nBeam edge adjustable hard to soft"
+],
+[
+"Electrical",
+"115–240 V, 50/60 Hz\n3-conductor 36 in leads in glass-fiber sleeve\nSupports ETC Dimmer Doubling"
+],
+[
+"Lamp",
+"HPL, 750 W maximum (compact tungsten filament, krypton-filled quartz envelope)\nDie-cast aluminum heat-sink lamp base"
+],
+[
+"Included",
+"C-clamp, color frame and 3 ft leads"
+]
+],
+"etc-s4-led-s2-lustr": [
+[
+"Source",
+"LED details: 60 Lumileds LUXEON® Rebel LED\nMax lumens: Series 2 Lustr: 8,667 Series 2 Daylight HD: 13,060 Series 2 Tungsten HD: 11,512\nLumens per watt: Series 2 Lustr: 51.9 Series 2 Daylight HD: 52.7 Series 2 Tungsten HD: 55.3\nL70 rating (hours to 70%: Lustr: 54,000 hours\noutput): Daylight/Tungsten HD: >60,000 hours"
+],
+[
+"Color",
+"Colors used: Series 2 Lustr: Red, Amber, Lime, green, Cyan, Blue, Indigo Series 2 Daylight HD: Red, Mint, Blue, Indigo Series 2 Tungsten HD: Red, Red-Orange, Mint, Blue, Indigo\nColor temperature range: Series 2 Lustr: 2,200–6,500 K*\nCalibrated array: Yes\nRed shift suited for CT between 2700 and 4500 K.: Yes (can be disabled)"
+],
+[
+"Optical",
+"Beam angle range: Swappable lens tubes between 5°–90°\nGate size: 80 mm\nAperture size: 6.25–14 in (depending on lens tube)\nPattern projection: Yes\nPattern size: A or B\nCamera flicker control/Hz range: Yes: 900–25,000 Hz\nNotes: Can be used with LED CYC and Fresnel adapters"
+],
+[
+"Control",
+"Input method: DMX512 via 5-pin XLR\nProtocols: DMX512/RDM\nModes (footprint): See page 8\nRDM configuration: Yes\nUI type: LCD\nLocal control: Yes\nOnboard presets: Yes\nOnboard sequences: Yes\nOnboard effects: No\nFixtureLink: Yes"
+],
+[
+"Electrical",
+"Voltage range: 100–240 VAC 50/60 Hz\nInput method: Neutrik powerCON in and thru, requires power from a non-dimmable source\nInrush: 50 A at 120 V (First half-cycle) 107 A at 240 V (First half-cycle)\nFixtures per circuit*: 9 Lustr or 7 Daylight HD/Tungsten HD (15 A via power thru connector) 10 Lustr or 8 Daylight HD/Tungsten HD (via R20 module or Echo Relay Panel)\nWattage typical: Series 2 Lustr: 167 Series 2 Daylight HD: 248 Series 2 Tungsten HD: 208\nCurrent draw: Series 2 Lustr: 1.44 A at 120 V 0.78 A at 240 V Series 2 Daylight HD: 1.75 A at 120 V 0.93 A at 240 V Series 2 Tungsten HD: 2.08 A at 120 V 0.93 A at 240 V"
+],
+[
+"Thermal",
+"Ambient operating temp: 0°C to 40°C (32°F to 104°F)\nFan (controllable): Yes (yes)\nDroop compensation: Yes\ndB range: 22.5 dBA average at 1 m\nBTUs/hour: Series 2 Lustr: 569 Series 2 Daylight HD: 846 Series 2 Tungsten HD: 709"
+],
+[
+"Physical",
+"Materials: Die-cast, all metal housing\nColor options: Black, white, silver, or custom color\nMounting options: Yoke, cyc floor stand (sold separately)\nIP rating: IP20\nWeight: With barrel: 8.3 kg (18.3 lb) Without barrel: 6.5 kg (14.3 lb)\nIncluded accessories: Hanging yoke, 1.5 m power cable, soft- focus diffuser in an A-size gobo holder, gel frame\nNotes: - Positive locking double-clutch fixture body - Slot for glass or stainless steel patterns and soft focus diffuser - Wide accessory slot with sliding cover for motorized pattern device or iris"
+],
+[
+"Warranty",
+"Fixture: 5 years\nLED array Regulatory and Compliance: 10 years\nApproved regulatory: cETLus Listed\nstandards: Conforms to UL1573 Certified to C22.2 C22.#166 CE Compliant"
+]
+],
+"etc-s4-led-s3-daylight": [
+[
+"Source",
+"LED details: 90 Lumileds LUXEON­® C and CZ\nMax lumens: Lustr X8: 10,889 Daylight HDR: 14,214\nLumens per watt: Lustr X8: 35 Daylight HDR: 42\nL70 rating (hours to 70% output): >54,000"
+],
+[
+"Color",
+"Colors used: Lustr X8: Deep Red, Red, Amber, Lime, Green, Cyan, Blue, Indigo Daylight HDR: Deep Red, Red, Mint, Cyan, Blue, Indigo\nColor temperature range: 1900–10450 K\nCalibrated array: Yes\nRed shift: Yes (selectable)"
+],
+[
+"Optical",
+"Beam angle range: Swappable lens tubes between 5°–90°\nGate size: 80 mm\nAperture size: 6.25–17.5 in (depending on lens tube)\nPattern projection: Yes\nPattern size: A or B\nCamera flicker control/Hz range: Yes: 5 kHz, 25 kHz\nNotes: Can be used with LED CYC and Fresnel adapters"
+],
+[
+"Control",
+"Input method: 5-Pin XLR, Multiverse wireless and NFC\nProtocols: DMX-512, RDM, City Theatrical Multiverse, NFC\nModes (footprint): 5 modes (1–12 channels)\nRDM configuration: Yes\nUI type: Full color display\nLocal control: Yes\nOnboard presets: Yes (12)\nOnboard sequences: Yes\nOnboard effects: No\nFixtureLink: Yes"
+],
+[
+"Electrical",
+"Voltage range: 100–240 VAC 50/60 Hz\nInput method: AC via Neutrik powerCON TRUE1 TOP\nInrush: 40 A at 120 V (First half-cycle) 80 A at 230 V (First half-cycle)\nFixtures per circuit*: 5 (link up to 4 via Power Thru connector) Note: TRUE1 connector rated for 20 A (120 V/60 Hz) and 16 A (240 V/50 Hz)\nWattage typical: Lustr X8: 307 (6.3) W at120 V\nDirect at Full (Idle): 305 (4.7) W at 230 V Daylight HDR: 340 (6.3) W at 120 V 330 (4.7) W at 230 V\nCurrent draw: Lustr X8: 2.6 A at 120 V 1.35 A at 230 V Daylight HDR: 2.85 A at 120 V 1.5 A at 230 V"
+],
+[
+"Thermal",
+"Ambient operating temp: 0°C to 40°C (32°F to 104°F)\nFan (controllable): Yes (yes)\nDroop compensation: Yes\ndB range: 34 dBA average at 1 m\nBTUs/hour: Lustr X8: 1,047 Daylight HDR: 1,159"
+],
+[
+"Physical",
+"Materials: Die-cast, all metal housing\nColor options: Black, white, silver, or custom color\nMounting options: Yoke, cyc floor stand (sold separately)\nIP rating: IP20\nWeight: With barrel: 8.9 kg (19.6 lb) Without barrel: 6.8 kg (14.9 lb)\nIncluded accessories: Hanging yoke, 1.5 m power cable, A-size gobo holder\nNotes: - Positive locking double-clutch fixture body - Slot for glass or stainless steel patterns and soft focus diffuser - Wide accessory slot with sliding cover for motorized pattern device or iris"
+],
+[
+"Warranty",
+"Fixture: 5 years\nLED array Regulatory and Compliance: 10 years\nApproved regulatory: cETLus Listed\nstandards: Conforms to UL1573 Certified to C22.2 C22.#166 CE Compliant"
+]
+],
+"etc-s4-led-s3-lustr": [
+[
+"Source",
+"LED details: 90 Lumileds LUXEON­® C and CZ\nMax lumens: Lustr X8: 10,889 Daylight HDR: 14,214\nLumens per watt: Lustr X8: 35 Daylight HDR: 42\nL70 rating (hours to 70% output): >54,000"
+],
+[
+"Color",
+"Colors used: Lustr X8: Deep Red, Red, Amber, Lime, Green, Cyan, Blue, Indigo Daylight HDR: Deep Red, Red, Mint, Cyan, Blue, Indigo\nColor temperature range: 1900–10450 K\nCalibrated array: Yes\nRed shift: Yes (selectable)"
+],
+[
+"Optical",
+"Beam angle range: Swappable lens tubes between 5°–90°\nGate size: 80 mm\nAperture size: 6.25–17.5 in (depending on lens tube)\nPattern projection: Yes\nPattern size: A or B\nCamera flicker control/Hz range: Yes: 5 kHz, 25 kHz\nNotes: Can be used with LED CYC and Fresnel adapters"
+],
+[
+"Control",
+"Input method: 5-Pin XLR, Multiverse wireless and NFC\nProtocols: DMX-512, RDM, City Theatrical Multiverse, NFC\nModes (footprint): 5 modes (1–12 channels)\nRDM configuration: Yes\nUI type: Full color display\nLocal control: Yes\nOnboard presets: Yes (12)\nOnboard sequences: Yes\nOnboard effects: No\nFixtureLink: Yes"
+],
+[
+"Electrical",
+"Voltage range: 100–240 VAC 50/60 Hz\nInput method: AC via Neutrik powerCON TRUE1 TOP\nInrush: 40 A at 120 V (First half-cycle) 80 A at 230 V (First half-cycle)\nFixtures per circuit*: 5 (link up to 4 via Power Thru connector) Note: TRUE1 connector rated for 20 A (120 V/60 Hz) and 16 A (240 V/50 Hz)\nWattage typical: Lustr X8: 307 (6.3) W at120 V\nDirect at Full (Idle): 305 (4.7) W at 230 V Daylight HDR: 340 (6.3) W at 120 V 330 (4.7) W at 230 V\nCurrent draw: Lustr X8: 2.6 A at 120 V 1.35 A at 230 V Daylight HDR: 2.85 A at 120 V 1.5 A at 230 V"
+],
+[
+"Thermal",
+"Ambient operating temp: 0°C to 40°C (32°F to 104°F)\nFan (controllable): Yes (yes)\nDroop compensation: Yes\ndB range: 34 dBA average at 1 m\nBTUs/hour: Lustr X8: 1,047 Daylight HDR: 1,159"
+],
+[
+"Physical",
+"Materials: Die-cast, all metal housing\nColor options: Black, white, silver, or custom color\nMounting options: Yoke, cyc floor stand (sold separately)\nIP rating: IP20\nWeight: With barrel: 8.9 kg (19.6 lb) Without barrel: 6.8 kg (14.9 lb)\nIncluded accessories: Hanging yoke, 1.5 m power cable, A-size gobo holder\nNotes: - Positive locking double-clutch fixture body - Slot for glass or stainless steel patterns and soft focus diffuser - Wide accessory slot with sliding cover for motorized pattern device or iris"
+],
+[
+"Warranty",
+"Fixture: 5 years\nLED array Regulatory and Compliance: 10 years\nApproved regulatory: cETLus Listed\nstandards: Conforms to UL1573 Certified to C22.2 C22.#166 CE Compliant"
+]
+],
+"etc-s4-mini-led": [
+[
+"Source",
+"LED details: Lumileds 1204HD\nMax field lumens: 671 (5000 K, 50°)\nLumens per watt: 43.0\nL70 rating (hours to 70% output) LED Color Temperature Data: 35,000\nAvailable color temperature options: 2700 K / 3000 K / 4000 K / 5000 K\nCRI options: 90 CRI - 2700 K and 3000 K 80 CRI - 3000 K, 4000 K and 5000 K\nRed shift: No"
+],
+[
+"Optical",
+"Field angle options: 19° / 26° / 36° / 50°\nPattern projection: Yes\nPattern size: E (37.5 mm with a 25.4 mm image area). Holder included\nFront accessory slot: Dual, captive accessory slots with 70 mm (2.75 in) media frame (included)"
+],
+[
+"Electrical",
+"Voltage range: 100–120 V 50/60 Hz 230–240 V 50/60 Hz\nPower cord length (portable VAC variant only): 190 cm (75 in)\nTrack adapter: 120 V - OneTrack or DataTrack\n(Track variant only): 230 V - EUTRAC 3-circuit track adapter GLOBAL Trac Pro (GA69) or HALO Miniature Trac compatible adapters available on request. Note: HALO Miniature Trac adapter (AD1) is not compatible with Lazer-Trac or TEK track systems\nWattage typical/max: 12 W Typical / 14 W Max\nInrush (first half-cycle): 120 V - <1 A 230 V - <1 A\nDimming compatability: Forward and reverse phase (120/230 VAC versions)"
+],
+[
+"Thermal",
+"Ambient operating temp: 0°C to 40°C (32°F to 104°F)\nFan (controllable): No fan\nBTUs/hour: 40.95 typical / 47.77 max"
+],
+[
+"Physical",
+"Materials: Die-cast aluminum (A380 grade)\nColor options: Black, white, or custom color\nMounting options: Track, Portable, or Canopy\nTrack adapter/Canopy color: Color matched to fixture\nIP rating: IP20\nWeight: Track Mount: 1.1 kg (2.4 lb) Portable: 1.2 kg (2.6 lb) Canopy: 1.2 kg (2.6 lb)\nIncluded accessories: E-size pattern holder Media frame Included with lens tube (both sold separately)"
+],
+[
+"Warranty",
+"Fixture: 5 years\nLED array Approved Regulatory Standards: 10 years\nAll versions: cETLus Listed CE Compliant UKCA Compliant\nPortable version (including: Conforms to ANSI/UL STD.153\nF-Drive and standard models): Certified to CSA STD. C22.2 No: 250.4\nTrack versions: Conforms to ANSI/UL STD.1574 Certified to CSA STD. C22.2 No: 9.0\nCanopy version: Conforms to ANSI/UL STD.1598 Certified to CSA STD. C22.2 No: 250"
+]
+],
+"etc-s4-par-750": [],
+"fx-g3-color": [
+[
+"Control modes",
+"CCT, HSI, RGBW, GEL, CCTRGBW, CCTHSI, CIExy, ICTHS, and more"
+],
+[
+"Dimming",
+"100 - 0% flicker free"
+],
+[
+"Dimming modes / curve",
+"Smooth, Sharp / Linear, Gamma"
+],
+[
+"Power consumption",
+"90W max AC | 80W max DC"
+],
+[
+"Btus / hour",
+"307 (BTUs/hour) max"
+],
+[
+"Dc input",
+"14 - 30V DC (via 5.5mm x 2.5mm Barrel)"
+],
+[
+"Ac input",
+"100 - 240V AC, 50 ~ 60Hz"
+],
+[
+"Dmx / RDM port",
+"TRRS (XLR-5 via adapter)"
+],
+[
+"Wireless control",
+"Integrated LumenRadio CRMX TimoTwo"
+],
+[
+"Usb power output",
+"5V/1A (via USB-C)"
+],
+[
+"Weight with 19° / 26° / 36° / 50° lens tube",
+"Fixture: 6.7 lbs / 3.0 kg | Power adapter: 1.1 lbs / 0.5 kg"
+],
+[
+"Weight with 10° lens tube",
+"Fixture: 10.6 lbs / 4.8 kg | Power adapter: 1.1 lbs / 0.5 kg"
+],
+[
+"Size (l x w x h) 19° / 26° / 36° / 50° lens tube",
+"14.4\" x 8.6\" x 11.0\" / 36.6cm x 21.8cm x 27.8cm"
+],
+[
+"Size (l x w x h) 10° lens tube",
+"20.5\" x 9.6\" x 11.5\" / 52.1cm x 24.4cm x 29.2cm"
+],
+[
+"Mount type",
+"Baby stud 5/8\" female (16mm)"
+],
+[
+"Thermal design",
+"Controllable fan (OFF / SILENT / AUTO / FULL)"
+],
+[
+"Operating temperature",
+"0-40ºC / 32-104ºF"
+],
+[
+"Gobo size",
+"M Size (Diameter 66mm / Max Image: 48mm / Max Thickness: 1mm)"
+],
+[
+"Approved regulatory standards",
+"cETLus, FCC, CE, UKCA, RoHS, WEEE"
+]
+],
+"fx-g6-color": [
+[
+"Control modes",
+"CCT, HSI, RGBW, GEL, CCTRGBW, CCTHSI, CIExy, ICTHS, and more"
+],
+[
+"Dimming",
+"100 - 0% flicker free"
+],
+[
+"Dimming modes / curve",
+"Smooth, Sharp / Linear, Gamma"
+],
+[
+"Power consumption",
+"175W max AC | 160W max DC"
+],
+[
+"Btus / hour",
+"596 (BTUs/hour) max"
+],
+[
+"Dc input",
+"24 - 48V DC (via XLR-3 Port)"
+],
+[
+"Ac input",
+"100 - 240V AC, 50 ~ 60Hz"
+],
+[
+"Dmx / RDM port",
+"XLR-5"
+],
+[
+"Wireless control",
+"Integrated LumenRadio CRMX TimoTwo"
+],
+[
+"Usb power output",
+"5V/1A (via USB-A)"
+],
+[
+"Weight with 19° / 26° / 36° / 50° lens tube",
+"Fixture: 11 lbs / 5.0 kg (With lens tube) | Power adapter: 3.3 lbs / 1.5 kg"
+],
+[
+"Weight with 10° lens tube",
+"Fixture: 14.3 lbs / 6.5 kg (With lens tube) | Power adapter: 3.3 lbs / 1.5 kg"
+],
+[
+"Size (l x w x h) 19° / 26° / 36° / 50° lens tube",
+"16.4\" x11.1\" x 15.7\" / 41.7cm x 28.4cm x 39.9cm"
+],
+[
+"Size (l x w x h) 10° lens tube",
+"20.9\" x 11.1\" x 15.7\" / 53.1cm x 28.4cm x 39.9cm"
+],
+[
+"Mount type",
+"Combo (baby stud female / junior stud male)"
+],
+[
+"Thermal design",
+"Controllable fan (OFF / SILENT / AUTO / FULL)"
+],
+[
+"Operating temperature",
+"0-40ºC / 32-104ºF"
+],
+[
+"Gobo size",
+"M Size (Diameter 66mm / Max Image: 48mm / Max Thickness: 1mm)"
+],
+[
+"Approved regulatory standards",
+"cETLus, FCC, CE, UKCA, RoHS, WEEE"
+]
+],
+"fx-g9-color": [
+[
+"Control modes",
+"CCT, HSI, RGBW, GEL, CCTRGBW, CCTHSI, CIExy, ICTHS, and more"
+],
+[
+"Dimming",
+"100 - 0% flicker free"
+],
+[
+"Dimming modes / curve",
+"Smooth, Sharp / Linear, Gamma"
+],
+[
+"Power consumption",
+"400W max AC | 380W max DC"
+],
+[
+"Btus / hour",
+"1364 (BTUs/hour) max"
+],
+[
+"Dc input",
+"48V DC (via XLR-3)"
+],
+[
+"Ac input",
+"100 - 240V AC, 50 ~ 60Hz"
+],
+[
+"Dmx / RDM port",
+"XLR-5"
+],
+[
+"Wireless control",
+"Integrated LumenRadio CRMX TimoTwo"
+],
+[
+"Usb power output",
+"5V/1A (via USB-A)"
+],
+[
+"Weight with 19° / 36° lens tube",
+"Fixture: 26.2 lbs / 11.9 kg"
+],
+[
+"Size (l x w x h) 19° / 36° lens tube",
+"24.2\" x 12.8\" x 20.6\" / 61.5cm x 32.5cm x 52.4cm"
+],
+[
+"Mount type",
+"Combo (baby stud female / junior stud male)"
+],
+[
+"Thermal design",
+"Controllable fan"
+],
+[
+"Operating temperature",
+"0-40°C / 32-104°F"
+],
+[
+"Gobo size",
+"B Size (Diameter 86mm / Max Image: 64.5mm / Max Thickness: 1mm)"
+]
+],
+"fx-k10-color": [
+[
+"Control modes",
+"CCT, HSI, RGBW, GEL, CCTRGBW, CCTHSI, CIExy, ICTHS, and more"
+],
+[
+"Dimming",
+"100 - 0% flicker free"
+],
+[
+"Dimming modes / curve",
+"Smooth, Sharp / Linear, Gamma"
+],
+[
+"Power consumption",
+"900W max AC"
+],
+[
+"Btus / hour",
+"3071 (BTUs/hour) max"
+],
+[
+"Ac input",
+"100 - 240V AC, 50~60Hz"
+],
+[
+"Dmx / RDM interface",
+"XLR-5"
+],
+[
+"Wireless control",
+"Integrated LumenRadio CRMX TimoTwo"
+],
+[
+"Ethernet",
+"sACN, ArtNet (via etherCON)"
+],
+[
+"Usb power output",
+"5V/1A (via USB-A)"
+],
+[
+"Usb-c interface",
+"FW Update / Remote"
+],
+[
+"Weight",
+"34.1lbs / 15.5kg (With Yoke)"
+],
+[
+"Size (l x w x h)",
+"23.0\" x 20.3\" x 12.6\" / 58.3cm x 51.6cm x 31.9cm (With Yoke)\n13.6\" x 14.4\" x 12.6\" / 34.5cm x 36.7cm x 31.9cm (Light Head Only)"
+],
+[
+"Mount type",
+"Combo (baby stud female / junior stud male)"
+],
+[
+"Thermal design",
+"Controllable fan (OFF / SILENT / AUTO / FULL)"
+],
+[
+"Operating temperature",
+"0-40°C / 32-104°F"
+],
+[
+"Approved regulatory standards",
+"cETLus, FCC, CE, UKCA, RoHS, WEEE"
+]
+],
+"fx-k40-color": [
+[
+"Control modes",
+"CCT, HSI, RGBW, GEL, CCTRGBW, CCTHSI, CIExy, ICTHS, and more"
+],
+[
+"Dimming",
+"100 - 0% flicker free"
+],
+[
+"Dimming modes / curve",
+"Smooth, Sharp / Linear, Gamma"
+],
+[
+"Power consumption",
+"Single AC Input 1500W / Dual AC Input 3200W"
+],
+[
+"Btus / hour",
+"12283 (BTUs/hour) max"
+],
+[
+"Ac input",
+"100 - 240V AC, 18A Max Each"
+],
+[
+"Dmx / RDM port",
+"XLR-5"
+],
+[
+"Wireless control",
+"Integrated LumenRadio CRMX TimoTwo"
+],
+[
+"Ethernet",
+"sACN, ArtNet (via etherCON)"
+],
+[
+"Usb power output",
+"5V/1A (via USB-A)"
+],
+[
+"Usb-c interface",
+"FW Update / Remote"
+],
+[
+"Weight",
+"107lbs/48.5kg (With Yoke)"
+],
+[
+"Size (l x w x h)",
+"35.1\" x 37.2\" x 14.3\" / 89.2cm x 94.6cm x 36.2cm (With Yoke)\n24.4\" x 24.4\" x 14.3\" / 62.0cm x 62.0cm x 36.2cm (Light Head Only)"
+],
+[
+"Mount type",
+"Combo (baby stud female / junior stud male) / Dual Truss Clamp Optional"
+],
+[
+"Thermal design",
+"Controllable fan (OFF / SILENT / AUTO / FULL)"
+],
+[
+"Operating temperature",
+"0-40°C / 32-104°F"
+],
+[
+"Approved regulatory standards",
+"FCC, CE, UKCA, RoHS, WEEE"
+]
+],
+"fx-kb4-color": [
+[
+"Control modes",
+"CCT, HSI, RGBW, GEL, CCTRGBW, CCTHSI, CIExy, ICTHS, and more"
+],
+[
+"Dimming",
+"100 - 0% flicker free"
+],
+[
+"Dimming modes / curve",
+"Smooth, Sharp / Linear, Gamma"
+],
+[
+"Power consumption",
+"900W max AC"
+],
+[
+"Btus / hour",
+"3071 (BTUs/hour) max"
+],
+[
+"Ac input",
+"100 - 240V AC, 50~60Hz"
+],
+[
+"Dmx / RDM interface",
+"XLR-5"
+],
+[
+"Wireless control",
+"Integrated LumenRadio CRMX TimoTwo"
+],
+[
+"Ethernet",
+"sACN, ArtNet (via etherCON)"
+],
+[
+"Pass through power limit",
+"2 KB4 Units (110V) / 4 KB4 Units (220V)"
+],
+[
+"Usb-c interface",
+"FW Update / Remote"
+],
+[
+"Weight",
+"33.3lbs / 15.1kg (Light Head Only)\n36.2lbs / 16.4kg (With 2x Clamp Brackets)"
+],
+[
+"Size (l x w x h)",
+"25.9\" x 8.8\" x 11.9\" / 65.9cm x 22.4cm x 30.3cm"
+],
+[
+"Mount type",
+"Clamp, Mounting Feet, Double Yoke"
+],
+[
+"Thermal design",
+"Controllable fan (OFF / SILENT / AUTO / FULL)"
+],
+[
+"Operating temperature",
+"0-40°C / 32-104°F"
+],
+[
+"Approved regulatory standards",
+"cETLus, FCC, CE, UKCA, RoHS, WEEE"
+]
+],
+"fx-matrix-color": [
+[
+"Control modes",
+"CCT, HSI, RGBW, GEL, CCTRGBW, CCTHSI, CIExy, ICTHS, and more"
+],
+[
+"Dimming",
+"100 - 0% flicker free"
+],
+[
+"Dimming modes / curve",
+"Smooth, Sharp / Linear, Gamma"
+],
+[
+"Power consumption",
+"320W max AC | 300W max DC"
+],
+[
+"Btus / hour",
+"1091 (BTUs/hour) max"
+],
+[
+"Dc input",
+"48V DC (via XLR-3)"
+],
+[
+"Ac input",
+"100 - 240V AC, 50 ~ 60Hz (via powerCON TRUE1)"
+],
+[
+"Dmx / RDM port",
+"XLR-5"
+],
+[
+"Ethernet",
+"sACN, ArtNet (via RJ45)"
+],
+[
+"Usb power output",
+"5V/1A (via USB-A)"
+],
+[
+"Weight",
+"Fixture: 9.9 lbs / 4.5 kg (includes yoke) | Power adapter: 6.4 lbs / 2.9 kg"
+],
+[
+"Size (l x w x h)",
+"6.7\" x 12.6\" x 17.7\" / 17.1cm x 32.1cm x 45.0cm"
+],
+[
+"Mount type",
+"Baby stud 5/8\" female (16mm) & junior stud 1-1/8\" male (28mm)"
+],
+[
+"Thermal design",
+"Controllable fan (OFF / SILENT / AUTO / FULL)"
+],
+[
+"Operating temperature",
+"0-40ºC / 32-104ºF"
+],
+[
+"Approved regulatory standards",
+"cETLus, FCC, CE, UKCA, RoHS, WEEE"
+]
+],
+"fx-motok10": [
+[
+"Control modes",
+"CCT, HSI, RGBW, GEL, CCTRGBW, CCTHSI, CIExy, ICTHS, and more"
+],
+[
+"Dimming",
+"100 - 0% flicker free"
+],
+[
+"Dimming modes / curve",
+"Smooth, Sharp / Linear, Gamma"
+],
+[
+"Power consumption",
+"900W max AC"
+],
+[
+"Btus / hour",
+"3071 (BTUs/hour) max"
+],
+[
+"Ac input",
+"100 - 240V AC, 50~60Hz"
+],
+[
+"Dmx / RDM interface",
+"XLR-5"
+],
+[
+"Wireless control",
+"Integrated LumenRadio CRMX TimoTwo"
+],
+[
+"Ethernet",
+"sACN, ArtNet (via etherCON)"
+],
+[
+"Usb power output",
+"5V/1A (via USB-A)"
+],
+[
+"Usb-c interface",
+"FW Update / Remote"
+],
+[
+"Weight",
+"54.5lbs / 24.7kg"
+],
+[
+"Size (l x w x h)",
+"28.9\" x 20.6\" x 12.5\" / 73.5cm x 52.3cm x 31.9cm"
+],
+[
+"Pan / tilt",
+"540° pan and 300° tilt"
+],
+[
+"Mount type",
+"Included 1.8-2” pipe clamp or Junior stud 1-⅛” male (28mm)"
+],
+[
+"Thermal design",
+"Controllable fan (OFF / SILENT / AUTO / FULL)"
+],
+[
+"Operating temperature",
+"0-40°C / 32-104°F"
+],
+[
+"Approved regulatory standards",
+"cETLus, FCC, CE, UKCA, RoHS, WEEE"
+]
+],
+"fx-motok40": [
+[
+"Control modes",
+"CCT, HSI, RGBW, GEL, CCTRGBW, CCTHSI, CIExy, ICTHS, and more"
+],
+[
+"Dimming",
+"100 - 0% flicker free"
+],
+[
+"Dimming modes / curve",
+"Smooth, Sharp / Linear, Gamma"
+],
+[
+"Power consumption",
+"Single AC Input 1600W/Dual AC Input 3200W"
+],
+[
+"Btus / hour",
+"12283 (BTUs/hour) max"
+],
+[
+"Ac input",
+"100 - 240V AC, 18A Max Each"
+],
+[
+"Dmx / RDM port",
+"XLR-5"
+],
+[
+"Wireless control",
+"Integrated LumenRadio CRMX TimoTwo"
+],
+[
+"Ethernet",
+"sACN, ArtNet (via etherCON)"
+],
+[
+"Usb power output",
+"5V/1A (via USB-A)"
+],
+[
+"Usb-c interface",
+"FW Update / Remote"
+],
+[
+"Weight",
+"120lbs/54.5kg"
+],
+[
+"Size (l x w x h)",
+"36.4\" x 40.7\" x 16.1\" / 92.4cm x 103.5cm x 41.0cm"
+],
+[
+"Pan / tilt",
+"540° pan and 300° tilt"
+],
+[
+"Mount type",
+"Included 1.8-2” pipe clamp or Junior stud 1-⅛” male (28mm)"
+],
+[
+"Thermal design",
+"Controllable fan (OFF / SILENT / AUTO / FULL)"
+],
+[
+"Operating temperature",
+"32 - 104ºF / 0 - 40ºC"
+],
+[
+"Approved regulatory standards",
+"cETLus, FCC, CE, UKCA, RoHS, WEEE"
+]
+],
+"fx-motoq3": [
+[
+"Fresnel diameter",
+"5”"
+],
+[
+"Control modes",
+"CCT, HSI, RGBW, GEL, CCTRGBW, CCTHSI, CIExy, ICTHS, and more"
+],
+[
+"Dimming",
+"100 - 0% flicker free"
+],
+[
+"Dimming modes / curve",
+"Smooth, Sharp / Linear, Gamma"
+],
+[
+"Power consumption",
+"100W max AC"
+],
+[
+"Btus / hour",
+"341 (BTUs/hour) max"
+],
+[
+"Ac input",
+"100 - 240V AC, 50 ~ 60Hz"
+],
+[
+"Dmx / RDM port",
+"XLR-5 in and out"
+],
+[
+"Wireless control",
+"Integrated LumenRadio CRMX TimoTwo"
+],
+[
+"Usb-c interface",
+"5V/1A power / FW Update"
+],
+[
+"Weight",
+"9.2 lbs / 4.2 kg (without CLAMP)"
+],
+[
+"Size (l x w x h)",
+"6.7\" x 8.7\" x 10.9\" / 17.0cm x 22.1cm x 27.7cm"
+],
+[
+"Pan / tilt",
+"Pan +/- 270° (540° total), Tilt +/- 95° (190° total)"
+],
+[
+"Mount type",
+"Truss Clamp / TOX track adapter"
+],
+[
+"Thermal design",
+"Controllable fan (OFF / SILENT / AUTO / FULL)"
+],
+[
+"Operating temperature",
+"0-40ºC / 32-104ºF"
+],
+[
+"Approved regulatory standards",
+"FCC, CE, UKCA, RoHS, WEEE"
+]
+],
+"fx-motoquad": [
+[
+"Control modes",
+"CCT, HSI, RGBW, GEL, CCTRGBW, CCTHSI, CIExy, ICTHS, and more"
+],
+[
+"Dimming",
+"100 - 0% flicker free"
+],
+[
+"Dimming modes / curve",
+"Smooth, Sharp / Linear, Gamma"
+],
+[
+"Power consumption",
+"1360W max AC"
+],
+[
+"Btus / hour",
+"4436 (BTUs/hour) max"
+],
+[
+"Ac input",
+"100 - 240V AC, 50~60Hz (via powerCON TRUE1)"
+],
+[
+"Dmx / RDM interface",
+"DMX/RDM PORT | XLR-5"
+],
+[
+"Wireless control",
+"Integrated LumenRadio CRMX TimoTwo"
+],
+[
+"Ethernet",
+"sACN, ArtNet (via RJ45)"
+],
+[
+"Usb power output",
+"5V/1A (via USB-A)"
+],
+[
+"Weight",
+"99 lbs / 45 kg"
+],
+[
+"Size (l x w x h)",
+"2’ 10” x 10.8” x 2’ 8” / 86.6cm x 27.5cm x 82.3cm"
+],
+[
+"Pan / tilt",
+"+/- 150º motorized (with manual override)"
+],
+[
+"Mount type",
+"Included 1.5-2” pipe clamp or Junior stud 1-⅛” male (28mm)"
+],
+[
+"Thermal design",
+"Controllable fan (OFF / SILENT / AUTO / FULL)"
+],
+[
+"Operating temperature",
+"0-40ºC / 32-104ºF"
+],
+[
+"Approved regulatory standards",
+"FCC, RoHS, WEEE"
+]
+],
+"fx-p180s": [
+[
+"Dimming",
+"100-20%, 0% (Flicker Free)"
+],
+[
+"Ac power draw",
+"40W Max"
+],
+[
+"Dc input",
+"12 - 24V DC (32W DC Max)"
+],
+[
+"Ac input",
+"100 - 240V AC, 50-60Hz"
+],
+[
+"Weight",
+"1.2 lbs / 0.5 kg"
+],
+[
+"Size",
+"Dia 2.9” x L 3.8” x H 6.2”/ Dia 7.4cm x L 9.6cm x H 15.7cm"
+],
+[
+"Mount",
+"Baby Stud 5/8\" Female (16mm)"
+],
+[
+"Thermal design",
+"Advanced Vapor Cooling System (Fan Cooled)"
+],
+[
+"Operating temperature",
+"32-104 º F / 0-40 ºC"
+],
+[
+"Cri measurement",
+"R1 / R2 / R3 / R4 / R5 / R6 / R7 / R8 / R9"
+],
+[
+"3200k",
+"98 / 98 / 91 / 97 / 99 / 96 / 97 / 97 / 96"
+],
+[
+"5600k",
+"97 / 98 / 96 / 95 / 96 / 95 / 97 / 96 / 91"
+],
+[
+"6500k",
+"97 / 98 / 97 / 95 / 95 / 96 / 97 / 96 / 91"
+],
+[
+"Cri measurement",
+"R10 / R11 / R12 / R13 / R14 / R15 / CRI\nRa / CRI\nExtended / TLCI\nResults"
+],
+[
+"3200k",
+"92 / 96 / 86 / 99 / 94 / 97 / 97 / 96 / 96"
+],
+[
+"5600k",
+"92 / 95 / 87 / 97 / 97 / 97 / 96 / 95 / 97"
+],
+[
+"6500k",
+"94 / 94 / 87 / 98 / 98 / 96 / 96 / 95 / 97"
+]
+],
+"fx-p3-color": [
+[
+"Control modes",
+"CCT, HSI, RGBW, GEL, CCTRGBW, CCTHSI, CIExy, ICTHS, and more"
+],
+[
+"Dimming",
+"100 - 0% flicker free"
+],
+[
+"Dimming modes / curve",
+"Smooth, Sharp / Linear, Gamma"
+],
+[
+"Max. power draw",
+"90W max AC | 80W max DC"
+],
+[
+"Btus / hour",
+"307 (BTUs/hour) max"
+],
+[
+"Dc input",
+"14 - 30V DC (via 5.5mm x 2.5mm Barrel)"
+],
+[
+"Ac input",
+"100 - 240V AC, 50 ~ 60Hz (via 5.5mm x 2.5mm Barrel)"
+],
+[
+"Dmx / RDM port",
+"TRRS (XLR-5 DMX Adapter accessory available)"
+],
+[
+"Usb power output",
+"5V/1A (via USB-C)"
+],
+[
+"Weight",
+"2.0 lbs / 0.9 kg"
+],
+[
+"Dimensions",
+"4.8\" x 6.0\" x 8.1\" / 12.2cm x 15.2cm x 20.6cm"
+],
+[
+"Mount",
+"Baby stud 5/8\" female (16mm)"
+],
+[
+"Thermal design",
+"Controllable fan (OFF / SILENT / AUTO / FULL)"
+],
+[
+"Operating temperature",
+"0-40ºC / 32-104ºF"
+],
+[
+"Approved regulatory standards",
+"cETLus, FCC, CE, UKCA, RoHS, WEEE"
+]
+],
+"fx-q10-color": [
+[
+"Fresnel diameter",
+"10\""
+],
+[
+"Control modes",
+"CCT, HSI, RGBW, GEL, CCTRGBW, CCTHSI, CIExy, ICTHS, and more"
+],
+[
+"Dimming",
+"100 - 0% flicker free"
+],
+[
+"Dimming modes / curve",
+"Smooth, Sharp / Linear, Gamma"
+],
+[
+"Power consumption",
+"900W max AC | 850W max DC"
+],
+[
+"Btus / hour",
+"3071 (BTUs/hour) max"
+],
+[
+"Dc input",
+"48V DC (via powerCON 32A)"
+],
+[
+"Ac input",
+"100 - 240V AC, 50 ~ 60Hz (via powerCON TRUE1)"
+],
+[
+"Dmx / RDM port",
+"XLR-5"
+],
+[
+"Wireless control",
+"Integrated LumenRadio CRMX TimoTwo"
+],
+[
+"Ethernet",
+"sACN, ArtNet (via etherCON)"
+],
+[
+"Usb power output",
+"5V/1A (via USB-A)"
+],
+[
+"Weight",
+"44 lbs / 20 kg"
+],
+[
+"Size (l x w x h)",
+"19.8\" x 18.1\" x 25.1\" / 50.2cm x 45.9cm x 63.6cm"
+],
+[
+"Mount type",
+"Combo (baby stud female / junior stud male)"
+],
+[
+"Thermal design",
+"Controllable fan (OFF / SILENT / AUTO / FULL)"
+],
+[
+"Operating temperature",
+"0-40ºC / 32-104ºF"
+],
+[
+"Approved regulatory standards",
+"cETLus, FCC, CE, UKCA, RoHS, WEEE"
+]
+],
+"fx-q3-color": [
+[
+"Fresnel diameter",
+"5”"
+],
+[
+"Control modes",
+"CCT, HSI, RGBW, GEL, CCTRGBW, CCTHSI, CIExy, ICTHS, and more"
+],
+[
+"Dimming",
+"100 - 0% flicker free"
+],
+[
+"Dimming modes / curve",
+"Smooth, Sharp / Linear, Gamma"
+],
+[
+"Power consumption",
+"90W max AC | 80W max DC"
+],
+[
+"Btus / hour",
+"307 (BTUs/hour) max"
+],
+[
+"Dc input",
+"14 - 30V DC (via 5.5mm x 2.5mm Barrel)"
+],
+[
+"Ac input",
+"100 - 240V AC, 50 ~ 60Hz"
+],
+[
+"Dmx / RDM port",
+"TRRS (XLR-5 via adapter)"
+],
+[
+"Wireless control",
+"Integrated LumenRadio CRMX TimoTwo"
+],
+[
+"Usb power output",
+"5V/1A (via USB-C)"
+],
+[
+"Weight",
+"Fixture: 4.5 lbs / 2 kg (includes yoke, barndoors) | Power adapter: 1.1 lbs / 0.5 kg"
+],
+[
+"Size (l x w x h)",
+"5.7\" x 6.8\" x 9.0\" / 14.4cm x 17.4cm x 23.0cm"
+],
+[
+"Mount type",
+"Baby stud 5/8\" female (16mm)"
+],
+[
+"Thermal design",
+"Controllable fan (OFF / SILENT / AUTO / FULL)"
+],
+[
+"Operating temperature",
+"0-40ºC / 32-104ºF"
+],
+[
+"Approved regulatory standards",
+"cETLus, FCC, CE, UKCA, RoHS, WEEE"
+]
+],
+"fx-q5-color": [
+[
+"Fresnel diameter",
+"5”"
+],
+[
+"Control modes",
+"CCT, HSI, RGBW, GEL, CCTRGBW, CCTHSI, CIExy, ICTHS, and more"
+],
+[
+"Dimming",
+"100 - 0% flicker free"
+],
+[
+"Dimming modes / curve",
+"Smooth, Sharp / Linear, Gamma"
+],
+[
+"Power consumption",
+"175W AC | 160W max DC"
+],
+[
+"Btus / hour",
+"631 (BTUs/hour) max"
+],
+[
+"Dc input",
+"24-48V DC (via XLR-3)"
+],
+[
+"Ac input",
+"100 - 240V AC, 50~60Hz (via powerCON TRUE1)"
+],
+[
+"Dmx / RDM port",
+"XLR-5"
+],
+[
+"Usb power output",
+"5V/1A (via USB-A)"
+],
+[
+"Weight",
+"Fixture: 7.3 lbs / 3.3 kg | Power supply: 2.6 lbs / 1.2 kg"
+],
+[
+"Size (l x w x h)",
+"7.8\" x 11.1\" x 15.7\" / 19.7cm x 28.3cm x 39.7cm"
+],
+[
+"Mount type",
+"Combo (baby stud female / junior stud male)"
+],
+[
+"Thermal design",
+"Controllable fan (OFF / SILENT / AUTO / FULL)"
+],
+[
+"Operating temperature",
+"0-40ºC / 32-104ºF"
+],
+[
+"Approved regulatory standards",
+"cETLus, FCC, CE, UKCA, RoHS, WEEE"
+]
+],
+"fx-q6-color": [
+[
+"Fresnel diameter",
+"6”"
+],
+[
+"Control modes",
+"CCT, HSI, RGBW, GEL, CCTRGBW, CCTHSI, CIExy, ICTHS, and more"
+],
+[
+"Dimming",
+"100 - 0% flicker free"
+],
+[
+"Dimming modes / curve",
+"Smooth, Sharp / Linear, Gamma"
+],
+[
+"Power consumption",
+"175W AC | 160W max DC"
+],
+[
+"Btus / hour",
+"596 (BTUs/hour) max"
+],
+[
+"Dc input",
+"24-48V DC (via XLR-3)"
+],
+[
+"Ac input",
+"100 - 240V AC, 50~60Hz"
+],
+[
+"Dmx / RDM port",
+"XLR-5"
+],
+[
+"Wireless control",
+"Integrated LumenRadio CRMX TimoTwo"
+],
+[
+"Usb power output",
+"5V/1A (via USB-A)"
+],
+[
+"Usb-c interface",
+"FW Update / Remote"
+],
+[
+"Weight",
+"Fixture: 8.4 lbs / 3.8 kg | Power supply: 3.2 lbs / 1.45 kg"
+],
+[
+"Size (l x w x h)",
+"7.8\" x 11.1\" x 15.7\" / 19.7cm x 28.3cm x 39.7cm"
+],
+[
+"Mount type",
+"Combo (baby stud female / junior stud male)"
+],
+[
+"Thermal design",
+"Controllable fan (OFF / SILENT / AUTO / FULL)"
+],
+[
+"Operating temperature",
+"0-40ºC / 32-104ºF"
+],
+[
+"Approved regulatory standards",
+"cETLus, FCC, CE, UKCA, RoHS, WEEE"
+]
+],
+"fx-q8-color": [
+[
+"Fresnel diameter",
+"8\""
+],
+[
+"Control modes",
+"CCT, HSI, RGBW, GEL, CCTRGBW, CCTHSI, CIExy, ICTHS, and more"
+],
+[
+"Dimming",
+"100 - 0% flicker free"
+],
+[
+"Dimming modes / curve",
+"Smooth, Sharp / Linear, Gamma"
+],
+[
+"Power consumption",
+"320W max AC | 300W max DC"
+],
+[
+"Btus / hour",
+"1091 (BTUs/hour) max"
+],
+[
+"Dc input",
+"48V DC (via XLR-3)"
+],
+[
+"Ac input",
+"100 - 240V AC, 50 ~ 60Hz (via powerCON TRUE1)"
+],
+[
+"Dmx / RDM port",
+"XLR-5"
+],
+[
+"Wireless control",
+"Integrated LumenRadio CRMX TimoTwo"
+],
+[
+"Ethernet",
+"sACN, ArtNet (via RJ45)"
+],
+[
+"Usb power output",
+"5V/1A (via USB-A)"
+],
+[
+"Weight",
+"Fixture: 17 lbs / 7.7 kg (includes yoke) | Power adapter: 4.8 lbs / 2.2 kg"
+],
+[
+"Size (l x w x h)",
+"13.6” x 12.7” x 19.6” / 34.7cm x 32.3cm x 49.9cm"
+],
+[
+"Mount type",
+"Combo (baby stud female / junior stud male)"
+],
+[
+"Thermal design",
+"Controllable fan (OFF / SILENT / AUTO / FULL)"
+],
+[
+"Operating temperature",
+"0-40ºC / 32-104ºF"
+],
+[
+"Approved regulatory standards",
+"cETLus, FCC, CE, UKCA, RoHS, WEEE"
+]
+],
+"fx-quad-color": [
+[
+"Control modes",
+"CCT, HSI, RGBW, GEL, CCTRGBW, CCTHSI, CIExy, ICTHS, and more"
+],
+[
+"Dimming",
+"100 - 0% flicker free"
+],
+[
+"Dimming modes / curve",
+"Smooth, Sharp / Linear, Gamma"
+],
+[
+"Power consumption",
+"1360W max AC"
+],
+[
+"Btus / hour",
+"4436 (BTUs/hour) max"
+],
+[
+"Ac input",
+"100 - 240V AC, 50~60Hz (via powerCON TRUE1)"
+],
+[
+"Dmx / RDM interface",
+"XLR5 & attached Fiilex DMX controller"
+],
+[
+"Wireless control",
+"IIntegrated LumenRadio CRMX TimoTwo"
+],
+[
+"Ethernet",
+"sACN, ArtNet (via RJ45)"
+],
+[
+"Usb power output",
+"5V/1A (via USB-A)"
+],
+[
+"Weight",
+"75 lbs / 34 kg"
+],
+[
+"Size (l x w x h)",
+"2’ 9” x 11” x 2’ 9” / 84cm x 27cm x 82cm"
+],
+[
+"Mount type",
+"Junior stud 1-1/8” male (28mm)"
+],
+[
+"Thermal design",
+"Controllable fan (OFF / SILENT / AUTO / FULL)"
+],
+[
+"Operating temperature",
+"0-40ºC / 32-104ºF"
+],
+[
+"Approved regulatory standards",
+"FCC, RoHS, WEEE"
+]
+],
+"mr-20k": [
+[
+"Rating",
+"Type 4251, 20,000 watts. 240 volts, A.C. or D.C., 100 amps max. - 20,000 watts max."
+],
+[
+"Switch",
+"Medium Bi-post. Spring loaded contacts. 100 amp, quick-make, quick-break. Mounted in trough."
+],
+[
+"Cable",
+"Attached 3 ft., #4/1 Entertainment Cable with #6/1 green ground and MC259G plug."
+],
+[
+"Construction",
+"Light aluminum with vertical circular interlocking channels for ventilation and a louvered aluminum trough with aluminum end castings."
+],
+[
+"Yoke",
+"Tubular aluminum and brass castings with removable 1 ⅛\" dia. steel junior pin."
+],
+[
+"Focusing",
+"24 ¾\" dia. curved Fresnel lens, 21.8° to 66.5° field angle. Alzak aluminum. Rear rotating hand crank."
+],
+[
+"Finish",
+"Clear anodized aluminum and maroon powder coat enamel."
+]
+],
+"mr-baby": [
+[
+"Head",
+"Type 3081 1,000 Watts"
+],
+[
+"Rating",
+"120/240 volts, A.C. or D.C., 8.3 amps max. - 1,000 watts max."
+],
+[
+"Socket",
+"Medium Bi-post"
+],
+[
+"Switch",
+"Toggle switch mounted in lamp trough"
+],
+[
+"Cable",
+"Attached 25 ft., Type SO, 3 conductor #16/3 with Edison plug (Other plugs available upon request.)"
+],
+[
+"Construction",
+"Rugged, light sheet aluminum with vertical circular interlocking channels for ventilation and perforated sheet aluminum in trough"
+],
+[
+"Yoke",
+"Cast aluminum. Fits any standard 5/8\" (16 mm) spud"
+],
+[
+"Condenser",
+"6\" dia. Fresnel lens of glass 15° to 58° field angle"
+],
+[
+"Reflector",
+"Alzak aluminum"
+],
+[
+"Focusing",
+"Easy action paddle-type handles in front and rear"
+],
+[
+"Finish",
+"Clear anodized aluminum and maroon powder coat enamel"
+],
+[
+"Size",
+"10 ¼\" x 11 ⅝\" x 11 ½\""
+]
+],
+"mr-baby-12k": [
+[
+"Rating",
+"Type 4171 12,000 Watts 120, 230/240 volts, A.C. or D.C., 100 amps max. - 12,000 watts max."
+],
+[
+"Cable",
+"G38, Mogul bipost. Cam-activated friction contacts. 100 amp, quick-make, quick-break. Mounted in trough Attached 3 ft., #4/1 Entertainment Cable with #6/1 ground 100 Amp Bates and MC258G plug (Other wiring substitutes available)"
+],
+[
+"Construction",
+"Aluminum with interlocking channels and perforated steel trough"
+],
+[
+"Size",
+"Tubular steel and aluminum castings with removable 1 ⅛\" dia. steel junior pin 17 ½\" dia. curved Fresnel lens of glass Alzak aluminum Hand crank at rear Clear anodized aluminum 39 ⅝\" (h) x 25 ⅛\" (l) x 24 ¾\" (w) - with yoke 26 ⅜\" (h) x 25 ⅛\" (l) x 24 ¾\" (w) - without yoke"
+]
+],
+"mr-baby-baby": [
+[
+"Rating",
+"Type 2831 1,000 Watts. 120/240 volts, A.C. or D.C., 8.3 amps max. - 1,000 watts max."
+],
+[
+"Switch",
+"Medium Bi-post. Thru-cord type in cable."
+],
+[
+"Cable",
+"Attached 25 ft., Type SO, 3 conductor #18 AWG with Edison plug (Other plugs available upon request.)"
+],
+[
+"Construction",
+"Solid and perforated sheet steel."
+],
+[
+"Yoke",
+"Cast aluminum. Fits any standard 5/8\" (16 mm) spud."
+],
+[
+"Focusing",
+"4 15/32\" dia. Fresnel lens of glass 21° to 70° field angle. Alzak aluminum. Easy action Molecool paddle-type handles in front and rear."
+],
+[
+"Finish",
+"Maroon powder coat enamel and high temperature black."
+]
+],
+"mr-baby-junior": [
+[
+"Rating",
+"Type 4131 2,000 Watts 120/240 volts, A.C. or D.C., 16.7 amps max. - 2,000 watts max."
+],
+[
+"Switch",
+"Medium Bi-post Toggle switch mounted in lamp trough"
+],
+[
+"Cable",
+"Attached 25 ft., Type SO, 3 conductor #14/3 with Edison plug (Other plugs available upon request)"
+],
+[
+"Construction",
+"Aluminum with interlocking channels and perforated steel trough"
+],
+[
+"Focusing",
+"Cast aluminum with removable 1 ⅛\" dia. steel junior pin 6\" dia. Fresnel lens of glass 27° to 55° field angle Alzak aluminum Easy action Molecool paddle-type handles in front and rear ®"
+],
+[
+"Finish",
+"Clear anodized aluminum and maroon powder coat enamel"
+]
+],
+"mr-baby-led-d": [
+[
+"Head",
+"Type 8921 Tungsten Type 8821 Tungsten (Non-DMX) Type 8931 Daylite Type 8831 Daylite (Non-DMX)"
+],
+[
+"Rating",
+"90-250 Volts AC, 50-60Hz, 150 Watts, 1.5 Amps Max, DMX Standby Draw < .08 Amps Max."
+],
+[
+"Light source",
+"(1) - 150 Watt Mole-Richardson proprietary LED. Tungsten 3200°K - 95 CRI, Daylite 5600°K, 90 CRI"
+],
+[
+"Cable",
+"Detachable 20 ft. (6m) cable, powerCON to Edison with inline toggle switch (Included in price of fixture.)"
+],
+[
+"Fuse",
+"1.5 Amp Slow-Blow. Fuse holder in trough."
+],
+[
+"Dimming",
+"Flicker-Free, Direct DC Dimming. Local Dimmer 100% - 0 (Minimal Color Shift.) DMX Dimmer 100% - 0 (Minimal Color Shift.)"
+],
+[
+"Control",
+"DMX512-A In and Out. Manual DMX Selector. Local / DMX toggle switch located on head."
+],
+[
+"Compliance",
+"6 in. (152 mm) Borosilicate Glass Fresnel. 10° to 55° Variable Spot to Flood (Includes Field.) Rotating knob on front and back. Passive-Forced Air. Aluminum and steel with interlocking channels. Cast aluminum with standard 5/8\" (16 mm) dia. receiver. RoHS, CE, UL, CSA."
+],
+[
+"Finish",
+"Textured Epoxy Powder Coat"
+],
+[
+"Size",
+"11 in / 279 mm(d) x 11 in / 279 mm(w) x 17 ¼ in / 438 mm(h)"
+]
+],
+"mr-baby-led-t": [
+[
+"Head",
+"Type 8921 Tungsten Type 8821 Tungsten (Non-DMX) Type 8931 Daylite Type 8831 Daylite (Non-DMX)"
+],
+[
+"Rating",
+"90-250 Volts AC, 50-60Hz, 150 Watts, 1.5 Amps Max, DMX Standby Draw < .08 Amps Max."
+],
+[
+"Light source",
+"(1) - 150 Watt Mole-Richardson proprietary LED. Tungsten 3200°K - 95 CRI, Daylite 5600°K, 90 CRI"
+],
+[
+"Cable",
+"Detachable 20 ft. (6m) cable, powerCON to Edison with inline toggle switch (Included in price of fixture.)"
+],
+[
+"Fuse",
+"1.5 Amp Slow-Blow. Fuse holder in trough."
+],
+[
+"Dimming",
+"Flicker-Free, Direct DC Dimming. Local Dimmer 100% - 0 (Minimal Color Shift.) DMX Dimmer 100% - 0 (Minimal Color Shift.)"
+],
+[
+"Control",
+"DMX512-A In and Out. Manual DMX Selector. Local / DMX toggle switch located on head."
+],
+[
+"Compliance",
+"6 in. (152 mm) Borosilicate Glass Fresnel. 10° to 55° Variable Spot to Flood (Includes Field.) Rotating knob on front and back. Passive-Forced Air. Aluminum and steel with interlocking channels. Cast aluminum with standard 5/8\" (16 mm) dia. receiver. RoHS, CE, UL, CSA."
+],
+[
+"Finish",
+"Textured Epoxy Powder Coat"
+],
+[
+"Size",
+"11 in / 279 mm(d) x 11 in / 279 mm(w) x 17 ¼ in / 438 mm(h)"
+]
+],
+"mr-baby-senior": [
+[
+"Rating",
+"Type 4191 5,000 Watts 120/240 volts, A.C. or D.C., 41.6 amps max. - 5,000 watts max."
+],
+[
+"Cable",
+"G38 Mogul Bi-post. Spring loaded contacts 60 Amp, 125 volt heavy-duty double pole. Mounted in trough Attached 3 ft., #6/1 Entertainment Cable with #10/1 ground 60 Amp Bates and MC257G plug (Other wiring substitutes available)"
+],
+[
+"Construction",
+"Aluminum with vertical interlocking channels and perforated steel trough"
+],
+[
+"Yoke",
+"Cast aluminum with removable 1 ⅛\" dia. steel junior pin"
+],
+[
+"Condenser",
+"9 ⅞\" dia. Fresnel lens of glass, 17° to 61° field angle"
+],
+[
+"Finish",
+"Alzak aluminum Easy action Molecool T-Handles. Front and rear. ® Clear anodized aluminum and maroon powder coat enamel"
+]
+],
+"mr-baby-tener": [
+[
+"Switch",
+"Type 4181 10,000 Watts 120/240 volts, A.C. or D.C., 83.3 amps max. - 10,000 watts max. G38, Mogul bipost. Spring loaded contacts. 100 amp, quick-make, quick-break. Mounted in trough"
+],
+[
+"Cable",
+"Attached 3 ft., #4/1 Entertainment Cable with #6/1 ground 100 Amp Bates and MC258G plug (Other wiring substitutes available)"
+],
+[
+"Construction",
+"Aluminum with interlocking channels and perforated steel trough"
+],
+[
+"Yoke",
+"Tubular steel and brass castings with removable 1 ⅛\" dia. steel junior pin"
+],
+[
+"Condenser",
+"14\" dia. curved Fresnel lens of glass. Hot lens, 15° to 63° field angle. Accessory cold lens, 36° to 78° field angle."
+]
+],
+"mr-betweenie": [
+[
+"Rating",
+"Type 3131 300 Watts. 120/240 volts, A.C. or D.C., 2.5 amps max. - 300 watts max."
+],
+[
+"Socket",
+"2-pin prefocus."
+],
+[
+"Switch",
+"Thru-cord type in cable."
+],
+[
+"Cable",
+"Attached 25 ft., Type SO, 3 conductor #18 AWG with Edison plug (Other plugs available upon request.)"
+],
+[
+"Construction",
+"Rugged, light sheet aluminum with vertical circular interlocking channels for ventilation and perforated sheet aluminum in trough."
+],
+[
+"Yoke",
+"Cast aluminum. Curved yoke allowing for steeper lighting angles. Fits any standard 5/8\" (16 mm) spud."
+],
+[
+"Condenser",
+"3 in. Fresnel lens of heat resitting glass. 12° to 58° field angle."
+],
+[
+"Reflector",
+"Alzak aluminum."
+],
+[
+"Focusing",
+"Rotating plastic knob on front and back."
+],
+[
+"Finish",
+"Clear anodized aluminum and maroon powder coat enamel."
+],
+[
+"Size",
+"6 ⅛\" x 7\" x 9\". 6 ¾ lbs. (w/ cable.) download spec sheet"
+]
+],
+"mr-big-eye-tener": [
+[
+"Head",
+"Type 4361, 10,000 / 12,000 watts"
+],
+[
+"Rating",
+"120/240 volts, A.C. or D.C., 100 amps max. - 12,000 watts max."
+],
+[
+"Socket",
+"Medium Bi-post. Spring loaded contacts"
+],
+[
+"Switch",
+"100 amp, quick-make, quick-break. Mounted in trough."
+],
+[
+"Cable",
+"Attached 3 ft., #4/1 Entertainment Cable with #6/1 green ground and MC258G plug"
+],
+[
+"Construction",
+"Light aluminum with vertical circular interlocking channels for ventilation and a louvered aluminum trough with aluminum end castings"
+],
+[
+"Yoke",
+"Tubular aluminum and brass castings with removable 1 ⅛\" dia. steel junior pin"
+],
+[
+"Focusing",
+"24 ¾\" dia. curved Fresnel lens, 21.8° to 66.5° field angle Alzak aluminum Rear rotating hand crank"
+],
+[
+"Finish",
+"Clear anodized aluminum and maroon powder coat enamel"
+]
+],
+"mr-dfresnel-18k": [
+[
+"Socket",
+"Type 6801, 12,000/18,000 Watts 240 volt, A.C., 88 amps max. - 18,000 watts max. Spring loaded positive clamping (pair)"
+],
+[
+"Switch",
+"ON and OFF momentary push-button mounted on trough"
+],
+[
+"Cable",
+"Attached 7-conductor cable with interlocking\"Veam\" type connector"
+],
+[
+"Construction",
+"Sheet aluminum housing and cast aluminum trough end caps"
+],
+[
+"Yoke",
+"Tubular aluminum and brass castings with removable 1 ⅛\" dia. steel junior pin"
+],
+[
+"Safety switch",
+"Interlock micro-switch at door shuts off power to globe sockets when door is opened. Globe cannot be turned on until door is closed."
+],
+[
+"Reflector",
+"16\" dia. Brytal finished, spherical"
+],
+[
+"Focusing",
+"Rear rotating hand crank"
+],
+[
+"Finish",
+"Clear anodized and high heat black powder coated enamel"
+]
+],
+"mr-dfresnel-24k": [
+[
+"Socket",
+"Type 6861, 24,000 Watts 272 volts, A.C., 88 amps max. Spring loaded positive clamping (pair)"
+],
+[
+"Switch",
+"ON and OFF momentary push-button mounted on trough"
+],
+[
+"Cable",
+"Attached 7-conductor cable with interlocking\"Veam\" type connector"
+],
+[
+"Construction",
+"Sheet aluminum housing and cast aluminum trough end caps"
+],
+[
+"Yoke",
+"Tubular aluminum and brass castings with removable 1 ⅛\" dia. steel junior pin"
+],
+[
+"Safety switch",
+"Interlock micro-switch at door shuts off power to globe sockets when door is opened. Globe cannot be turned on until door is closed."
+],
+[
+"Focusing",
+"11\" dia. Brytal Finished, spherical Rear rotating hand crank"
+],
+[
+"Finish",
+"Clear anodized and high heat black powder coated enamel"
+]
+],
+"mr-dpar-1200": [
+[
+"Head",
+"Type 6631 1,200 Watts"
+],
+[
+"Rating",
+"120 volts, A.C., 15.6 amps max."
+],
+[
+"Socket",
+"G38, Heavy duty electrical grade porcelain body with friction type bi-posts brass inserts."
+],
+[
+"Switch",
+"ON and OFF push-button switches mounted on rear of fixture. May be re-ignited when hot."
+],
+[
+"Safety switch",
+"Interlock micro-switch at door shuts off power to globe sockets when door is opened. Globe cannot be turned on until door is closed."
+],
+[
+"Cable",
+"Attached 7-conductor, with male interlocking\"Veam\" type connector."
+],
+[
+"Construction",
+"Rugged construction of cast and sheet aluminum."
+],
+[
+"Yoke",
+"Aluminum tubing and cast aluminum trunnions with 5/8\" dia. baby receiver."
+],
+[
+"Reflector",
+"Highly polished aluminum Brytal finished parabolic reflector."
+],
+[
+"Beam control",
+"Five accessory lenses (listed below), used individually, change the beam pattern from Narrow to Extra Wide Flood. The beam pattern created by the lenses may be rotated within the diffuser clips for vertical or horizontal beam orientation. Further spot to flood adjustments can be made using the focus knob on the rear of the fixture."
+],
+[
+"Finish",
+"Clear Anodized Aluminum/Black Powder Coated Enamel."
+]
+],
+"mr-dpar-1800": [
+[
+"Head",
+"Type 6831 1,200/1,800 Watts"
+],
+[
+"Rating",
+"120 volts, A.C., 15.6 amps max."
+],
+[
+"Socket",
+"G38, Heavy duty electrical grade porcelain body with friction type bi-posts brass inserts."
+],
+[
+"Switch",
+"ON and OFF push-button switches mounted on rear of fixture. May be re-ignited when hot."
+],
+[
+"Safety switch",
+"Interlock micro-switch at door shuts off power to globe sockets when door is opened. Globe cannot be turned on until door is closed."
+],
+[
+"Cable",
+"Attached 7-conductor, with male interlocking\"Veam\" type connector."
+],
+[
+"Construction",
+"Rugged construction of cast and sheet aluminum."
+],
+[
+"Yoke",
+"Aluminum tubing and cast aluminum trunnions with 5/8\" dia. baby receiver."
+],
+[
+"Reflector",
+"Highly polished aluminum Brytal finished parabolic reflector."
+],
+[
+"Beam control",
+"Five accessory lenses (listed below), used individually, change the beam pattern from Narrow to Extra Wide Flood. The beam pattern created by the lenses may be rotated within the diffuser clips for vertical or horizontal beam orientation. Further spot to flood adjustments can be made using the focus knob on the rear of the fixture."
+],
+[
+"Finish",
+"Clear Anodized Aluminum/Black Powder Coated Enamel."
+]
+],
+"mr-dpar-18k": [
+[
+"Socket",
+"Type 6791, 12,000/18,000 watts 240 volt, A.C., 85 amps max. Heavy-duty G51 electrical grade porcelain body with friction type Bi-post brass inserts and external socket release."
+],
+[
+"Switch",
+"ON and OFF push-button switches mounted on rear of fixture."
+],
+[
+"Safety switch",
+"Interlock micro-switch at door shuts off power to globe sockets when door is opened. Globe cannot be turned on until door is closed."
+],
+[
+"Cable",
+"Attached 7-conductor, with male interlocking\"Veam\" type connector."
+],
+[
+"Construction",
+"Rugged construction of cast and sheet aluminum."
+],
+[
+"Yoke",
+"Aluminum tubing with aluminum trunnion castings and 1 ⅛\" steel yoke pin."
+],
+[
+"Focus control",
+"Highly polished Alzak Parabolic reflector Four accessory lenses (listed below), used individually, change the beam pattern from Narrow to Extra Wide Flood. The beam pattern created by the lenses may be rotated within the diffuser clips for vertical or horizontal beam orientation. Further spot to flood adjustments can be made using the focus knob on the rear of the fixture. Adjustment knob on rear of fixture allows variable output."
+]
+],
+"mr-dpar-4k": [
+[
+"Socket",
+"Type 6641, 2,500/4,000 watts. 220 volt A.C., 25 amps max. G38, Heavy duty electrical grade porcelain body with friction type bi-posts brass inserts."
+],
+[
+"Switch",
+"ON and OFF push-button switches mounted on rear of fixture."
+],
+[
+"Safety switch",
+"Interlock micro-switch at door shuts off power to globe sockets when door is opened. Globe cannot be turned on until door is closed."
+],
+[
+"Cable",
+"Attached 7-conductor, with male interlocking\"Veam\" type connector."
+],
+[
+"Construction",
+"Rugged construction of cast and sheet aluminum."
+],
+[
+"Yoke",
+"Tubular aluminum with 1 ⅛\" steel yoke pin."
+],
+[
+"Reflector",
+"Highly polished aluminum Brytal finished parabolic reflector."
+],
+[
+"Beam control",
+"Five accessory lenses (listed below), used individually, change the beam pattern from Narrow to Extra Wide Flood. The beam pattern created by the lenses may be rotated within the diffuser clips for vertical or horizontal beam orientation. Further spot to flood adjustments can be made using the focus knob on the rear of the fixture."
+],
+[
+"Finish",
+"Clear Anodized Aluminum/Black Powder Coated Enamel."
+]
+],
+"mr-dpar-575": [
+[
+"Rating",
+"Type 6621, 575 Watts 100 volts, A.C., 9 amps max."
+],
+[
+"Socket",
+"G22, Heavy duty electrical grade porcelain body with friction type bi-post brass inserts"
+],
+[
+"Switch",
+"ON and OFF push-button switches mounted on rear of fixture. May be re-ignited when hot"
+],
+[
+"Safety switch",
+"Interlock micro-switch at door shuts off power to globe sockets when door is opened. Globe cannot be turned on until door is closed."
+],
+[
+"Cable",
+"Attached 7-conductor, with male interlocking\"Veam\" type connector"
+],
+[
+"Construction",
+"Rugged construction of cast and sheet aluminum"
+],
+[
+"Yoke",
+"Aluminum tubing and cast aluminum trunnions with 5/8\" dia. baby receiver"
+],
+[
+"Reflector",
+"Highly polished Alzak aluminum parabolic reflector"
+],
+[
+"Finish",
+"Four accessory lenses (listed below), used individually, change the beam pattern from Narrow to Extra Wide Flood. The beam pattern created by the lenses may be rotated within the diffuser clips for vertical or horizontal beam orientation. Further spot to flood adjustments can be made using the focus knob on the rear of the fixture. Clear Anodized Aluminum/Maroon Powder Coated Enamel"
+],
+[
+"Size",
+"10 ¾\"(W) x 10 ¾\"(H) x 14 ½\"(L) w/o yoke (19 ¼\" (H) with yoke)"
+]
+],
+"mr-dpar-6k": [
+[
+"Head",
+"Type 6651 6,000 Watts"
+],
+[
+"Rating",
+"135 volts, A.C., 65 amps max."
+],
+[
+"Socket",
+"G38, Heavy duty electrical grade porcelain body with friction type bi-posts brass inserts."
+],
+[
+"Switch",
+"ON and OFF push-button switches mounted on rear of fixture."
+],
+[
+"Safety switch",
+"Interlock micro-switch at door shuts off power to globe sockets when door is opened. Globe cannot be turned on until door is closed."
+],
+[
+"Cable",
+"Attached 7-conductor, with male interlocking\"Veam\" type connector."
+],
+[
+"Construction",
+"Rugged construction of cast and sheet aluminum."
+],
+[
+"Yoke",
+"Aluminum tubing and cast aluminum trunnions with 1 ⅛\" dia. Junior Pin."
+],
+[
+"Reflector",
+"Highly polished aluminum Brytal finished parabolic reflector."
+],
+[
+"Beam control",
+"Four accessory lenses (listed below), used individually, change the beam pattern from Narrow to Extra Wide Flood. The beam pattern created by the lenses may be rotated within the diffuser clips for vertical or horizontal beam orientation. Further spot to flood adjustments can be made using the focus knob on the rear of the fixture."
+],
+[
+"Finish",
+"Clear Anodized Aluminum/Black Powder Coated Enamel."
+]
+],
+"mr-dpar-800": [
+[
+"Head",
+"Type 6821 800 Watts"
+],
+[
+"Rating",
+"100 volts, A.C., 9 amps max."
+],
+[
+"Socket",
+"G22, Heavy duty electrical grade porcelain body with friction type bi-post brass inserts"
+],
+[
+"Switch",
+"ON and OFF push-button switches mounted on rear of fixture. May be re-ignited when hot."
+],
+[
+"Safety switch",
+"Interlock micro-switch at door shuts off power to globe sockets when door is opened. Globe cannot be turned on until door is closed."
+],
+[
+"Cable",
+"Attached 7-conductor, with male interlocking\"Veam\" type connector"
+],
+[
+"Construction",
+"Rugged construction of cast and sheet aluminum"
+],
+[
+"Yoke",
+"Aluminum tubing and cast aluminum trunnions with 5/8\" dia. baby receiver"
+],
+[
+"Reflector",
+"Highly polished Alzak aluminum parabolic reflector"
+],
+[
+"Beam control",
+"Four accessory lenses (listed below), used individually, change the beam pattern from Narrow to Extra Wide Flood. The beam pattern created by the lenses may be rotated within the diffuser clips for vertical or horizontal beam orientation. Further spot to flood adjustments can be made using the focus knob on the rear of the fixture."
+],
+[
+"Finish",
+"Clear Anodized Aluminum/Maroon Powder Coated Enamel"
+]
+],
+"mr-inbetweenie": [
+[
+"Rating",
+"Type 3101 200 Watts. 120/240 volts, A.C. or D.C., 1.7 amps max., 250 watts max."
+],
+[
+"Socket",
+"Miniature 2-pin (G5.3.)"
+],
+[
+"Switch",
+"Thru-cord type in cable."
+],
+[
+"Cable",
+"Attached 25 ft., Type SO, 3 conductor #18 AWG with Edison plug (Other plugs available upon request.)"
+],
+[
+"Construction",
+"Rugged, light sheet aluminum with vertical circular interlocking channels for ventilation and perforated sheet aluminum in trough."
+],
+[
+"Yoke",
+"Cast aluminum. Curved yoke allowing for steeper lighting angles. Fits any standard 5/8\" (16 mm) spud."
+],
+[
+"Condenser",
+"2 in. Borosilicate Glass Fresnel. 22° to 57° field angle."
+],
+[
+"Reflector",
+"Alzak aluminum."
+],
+[
+"Focusing",
+"Plastic rotating knob on front and back."
+],
+[
+"Finish",
+"Anodized aluminum and maroon power coat enamel."
+]
+],
+"mr-junior": [
+[
+"Head",
+"Type 4341 2,000 Watts"
+],
+[
+"Rating",
+"120/240 volts, A.C. or D.C., 16.7 amps max. - 2,000 watts max."
+],
+[
+"Switch",
+"Medium Bi-post Toggle switch mounted in lamp trough"
+],
+[
+"Cable",
+"Attached 25 ft., Type SO, 3 conductor #14 with Edison plug (Other plugs available upon request)"
+],
+[
+"Construction",
+"Rugged, light sheet steel with vertical circular interlocking channels for ventilation"
+],
+[
+"Focusing",
+"Cast aluminum with removable 1 ⅛\" dia. steel junior pin 9 ⅞\" dia. Fresnel lens of Pyrex glass 20° to 55° field angle Alzak aluminum Easy action paddle-type handles"
+],
+[
+"Finish",
+"Clear anodized aluminum and baked maroon enamel"
+]
+],
+"mr-junior-8": [
+[
+"Head",
+"Type 5291 2,000 Watts"
+],
+[
+"Rating",
+"120/240 volts, A.C. or D.C., 16.7 amps max. - 2,000 watts max."
+],
+[
+"Socket",
+"Medium Bi-post"
+],
+[
+"Switch",
+"Toggle switch mounted in lamp trough"
+],
+[
+"Cable",
+"Attached 25 ft., Type SO, 3 conductor #14/3 with Edison plug (Other plugs available upon request)"
+],
+[
+"Construction",
+"Rugged, light sheet aluminum with vertical circular interlocking channels for ventilation and perforated sheet aluminum in trough"
+],
+[
+"Yoke",
+"Cast aluminum with removable 1 ⅛\" dia. steel junior pin"
+],
+[
+"Condenser",
+"8\" dia. Fresnel lens of glass 15° to 65° field angle"
+],
+[
+"Reflector",
+"Alzak aluminum"
+],
+[
+"Focusing",
+"Rotating plastic knobs, front and rear"
+],
+[
+"Finish",
+"Clear anodized aluminum and maroon powder coat enamel"
+]
+],
+"mr-junior-led-d": [
+[
+"Head",
+"Type 8941 Tungsten Type 8841 Tungsten (Non-DMX) Type 8951 Daylite Type 8851 Daylite (Non-DMX)"
+],
+[
+"Rating",
+"90-250 Volts AC, 50-60Hz, 200 Watts, 2 Amps Max, DMX Standby Draw < .10 Amps Max"
+],
+[
+"Light source",
+"(1) - 200 Watt Mole-Richardson proprietary LED, Tungsten 3200K - 95 CRI, Daylite 5600K, 90 CRI"
+],
+[
+"Cable",
+"Detachable 20 ft. (6m) cable, powerCON to Edison with inline toggle switch (Included in price of fixture)"
+],
+[
+"Fuse",
+"2 Amp Slow-Blow. Fuse holder in trough"
+],
+[
+"Dimming",
+"Flicker-Free, Direct DC Dimming Local Dimmer 100% - 0 (Minimal Color Shift) DMX Dimmer 100% - 0 (Minimal Color Shift)"
+],
+[
+"Control",
+"DMX512-A In and Out, Manual DMX SelectorLocal / DMX toggle switch located on head"
+],
+[
+"Condenser",
+"8 in. (203 mm) Borosilicate Glass Fresnel"
+],
+[
+"Beam angle",
+"13° to 54° Variable Spot to Flood (Includes Field)"
+],
+[
+"Focusing",
+"Rotating knob on front and back"
+],
+[
+"Cooling",
+"Passive-Forced Air"
+],
+[
+"Construction",
+"Aluminum and steel with interlocking channels"
+],
+[
+"Yoke",
+"Cast aluminum with removable 1 ⅛\" dia. steel junior pin"
+],
+[
+"Compliance",
+"RoHS, CE, UL, CSA"
+],
+[
+"Finish",
+"Textured Epoxy Powder Coat"
+]
+],
+"mr-junior-led-t": [
+[
+"Head",
+"Type 8941 Tungsten Type 8841 Tungsten (Non-DMX) Type 8951 Daylite Type 8851 Daylite (Non-DMX)"
+],
+[
+"Rating",
+"90-250 Volts AC, 50-60Hz, 200 Watts, 2 Amps Max, DMX Standby Draw < .10 Amps Max"
+],
+[
+"Light source",
+"(1) - 200 Watt Mole-Richardson proprietary LED, Tungsten 3200K - 95 CRI, Daylite 5600K, 90 CRI"
+],
+[
+"Cable",
+"Detachable 20 ft. (6m) cable, powerCON to Edison with inline toggle switch (Included in price of fixture)"
+],
+[
+"Fuse",
+"2 Amp Slow-Blow. Fuse holder in trough"
+],
+[
+"Dimming",
+"Flicker-Free, Direct DC Dimming Local Dimmer 100% - 0 (Minimal Color Shift) DMX Dimmer 100% - 0 (Minimal Color Shift)"
+],
+[
+"Control",
+"DMX512-A In and Out, Manual DMX SelectorLocal / DMX toggle switch located on head"
+],
+[
+"Condenser",
+"8 in. (203 mm) Borosilicate Glass Fresnel"
+],
+[
+"Beam angle",
+"13° to 54° Variable Spot to Flood (Includes Field)"
+],
+[
+"Focusing",
+"Rotating knob on front and back"
+],
+[
+"Cooling",
+"Passive-Forced Air"
+],
+[
+"Construction",
+"Aluminum and steel with interlocking channels"
+],
+[
+"Yoke",
+"Cast aluminum with removable 1 ⅛\" dia. steel junior pin"
+],
+[
+"Compliance",
+"RoHS, CE, UL, CSA"
+],
+[
+"Finish",
+"Textured Epoxy Powder Coat"
+]
+],
+"mr-maxi-led-12": [
+[
+"Head",
+"Type MBE1920L-U. 5600k Color Maxi-12 LED"
+],
+[
+"Rating",
+"90-250 Volts AC, 50-60Hz, 1500 Watts, 15 Amps Max. Standby Draw < 0.1 Amps Max."
+],
+[
+"Light source",
+"(12) - 125 Watt Mole-Richardson LED 5600K 96+ CRI, 8000+ FC, 10 degree beam angle, 98+ TLCI"
+],
+[
+"Cable",
+"Detachable 20 ft. (6m) cable, powerCON TRUE1 to Edison with inline toggle switch (Included in price of fixture)"
+],
+[
+"Fuse",
+"15 Amp Slow-Blow, Fuse holder in Trough"
+],
+[
+"Dmx control",
+"(Hardwire or LumenRadio) 1 Channel Intensity"
+],
+[
+"Bluetooth",
+"Intensity Control Via Luminaire iOS App"
+],
+[
+"Beam angle",
+"10° (Includes Field)"
+],
+[
+"Cooling",
+"Convection"
+],
+[
+"Construction",
+"Aluminum"
+],
+[
+"Yoke",
+"Aluminum 1 in., 1 1/8 in. Junior Pin"
+],
+[
+"Compliance",
+"RoHS, CE-EMC, CE-LVD, cULus"
+],
+[
+"Finish",
+"Textured Powder Epoxy Coat, Black/Red"
+],
+[
+"Size",
+"48 in. (w) x 9 in. (d) x 47 in. (h)"
+]
+],
+"mr-maxi-led-3": [
+[
+"Head",
+"Type AAD360L. 5600k Color Maxi-3 LED"
+],
+[
+"Rating",
+"90-250 Volts AC, 50-60Hz, 375 Watts, 4 Amps Max. Standby Draw < 0.1 Amps Max."
+],
+[
+"Light source",
+"(6) - 75 Watt Mole-Richardson LED 5600K 96+ CRI, 2200+ FC, 10 degree beam angle, 98+ TLCI"
+],
+[
+"Cable",
+"Detachable 20 ft. (6m) cable, powerCON TRUE1 to Edison with inline toggle switch (Included in price of fixture)"
+],
+[
+"Fuse",
+"5 Amp Slow-Blow, Fuse holder in Trough"
+],
+[
+"Dmx control",
+"(Hardwire or LumenRadio) 1 Channel Intensity"
+],
+[
+"Bluetooth",
+"Intensity Control Via Luminaire iOS App"
+],
+[
+"Beam angle",
+"10° (Includes Field)"
+],
+[
+"Cooling",
+"Convection"
+],
+[
+"Construction",
+"Aluminum"
+],
+[
+"Yoke",
+"Aluminum 1 in., 1 1/8 in. Junior Pin"
+],
+[
+"Compliance",
+"RoHS, CE-EMC, CE-LVD, cULus"
+],
+[
+"Finish",
+"Textured Powder Epoxy Coat, Black/Red"
+],
+[
+"Size",
+"28 in. (w) x 9 in. (d) x 33 in. (h)"
+]
+],
+"mr-maxi-led-6": [
+[
+"Head",
+"Type MBE960L-U. 5600k Color Maxi-6 LED"
+],
+[
+"Rating",
+"90-250 Volts AC, 50-60Hz, 750 Watts, 8 Amps Max. Standby Draw < 0.1 Amps Max."
+],
+[
+"Light source",
+"(6) - 125 Watt Mole-Richardson LED 5600K 96+ CRI, 5000+ FC, 10 degree beam angle, 98+ TLCI"
+],
+[
+"Cable",
+"Detachable 20 ft. (6m) cable, powerCON TRUE1 to Edison with inline toggle switch (Included in price of fixture)"
+],
+[
+"Fuse",
+"10 Amp Slow-Blow, Fuse holder in Trough"
+],
+[
+"Dmx control",
+"(Hardwire or LumenRadio) 1 Channel Intensity"
+],
+[
+"Bluetooth",
+"Intensity Control Via Luminaire iOS App"
+],
+[
+"Beam angle",
+"10° (Includes Field)"
+],
+[
+"Cooling",
+"Convection"
+],
+[
+"Construction",
+"Aluminum"
+],
+[
+"Yoke",
+"Aluminum 1 in., 1 1/8 in. Junior Pin"
+],
+[
+"Compliance",
+"RoHS, CE-EMC, CE-LVD, cULus"
+],
+[
+"Finish",
+"Textured Powder Epoxy Coat, Black/Red"
+],
+[
+"Size",
+"30 in. (w) x 9 in. (d) x 49 in. (h)"
+]
+],
+"mr-midget": [
+[
+"Rating",
+"Type 2351, 200 Watts. 120/240 volts, A.C. or D.C., 1.7 amps max. - 200 Watts."
+],
+[
+"Socket",
+"Double contact bayonet."
+],
+[
+"Switch",
+"Rugged aluminum casting, thru-cord type in cable."
+],
+[
+"Cable",
+"Attached 25 ft., Type SO, 3 conductor #18 AWG with Edison plug (Other plugs available upon request.)"
+],
+[
+"Construction",
+"Solid sheet steel and aluminum die casting."
+],
+[
+"Yoke",
+"Cast aluminum. Fits any standard 5/8\" (16 mm) spud."
+],
+[
+"Condenser",
+"3\" dia. Fresnel lens of glass 12° to 58° field angle."
+],
+[
+"Reflector",
+"Alzak aluminum."
+],
+[
+"Focusing",
+"Rotating plastic knob on back."
+],
+[
+"Finish",
+"Maroon powder coat enamel."
+],
+[
+"Base plate",
+"6 ¼\" x 4\" x 6 ⅛\" 5 ½\" dia sheet metal with 5/8\" spud. (Included in price of fixture.)"
+],
+[
+"Stand top to light center",
+"6 ¼\" inches."
+]
+],
+"mr-mini-mole": [
+[
+"Rating",
+"Type 2801, 200 Watts 120/240 volts, A.C. or D.C., 1.7 amps max., 200 watts max"
+],
+[
+"Socket",
+"Double contact bayonet"
+],
+[
+"Switch",
+"Rugged aluminum casting, thru-cord type in cable"
+],
+[
+"Cable",
+"Attached 25 ft., Type SO, 3 conductor #18 AWG with Edison plug (Other plugs available upon request)"
+],
+[
+"Construction",
+"Solid sheet steel and aluminum die casting"
+],
+[
+"Yoke",
+"Cast aluminum. Fits any standard 5/8\" (16 mm) spud"
+],
+[
+"Condenser",
+"3 in. Fresnel lens of Pyrex glass. 12° to 58° field angle"
+],
+[
+"Reflector",
+"Alzak aluminum"
+],
+[
+"Focusing",
+"Plastic rotating knob on front and back"
+],
+[
+"Finish",
+"Maroon powder coat enamel"
+],
+[
+"Size",
+"6 ¼\" x 4\" x 6 ⅛\""
+],
+[
+"Base plate",
+"5 ½\" dia. sheet steel with standard 5/8\" spud"
+],
+[
+"Stand top to light center",
+"6 ¼\""
+]
+],
+"mr-molebeam-10k": [
+[
+"Head",
+"Type 8371, 10,000 watts."
+],
+[
+"Rating",
+"120/240 volts, A.C./D.C., 83.3 amps max. - 10,000 watts max."
+],
+[
+"Socket",
+"Positive Locking Bi-post contacts."
+],
+[
+"Switch",
+"100 Amp, quick-make, quick break. Mounted in trough."
+],
+[
+"Cable",
+"Attached 3 ft. #4/1 Entertainment cable with #6/1 ground and MC258G male plug."
+],
+[
+"Construction",
+"Aluminum with vertical circular interlocking channels for ventilation."
+],
+[
+"Yoke",
+"Tubular Aluminum and Aluminum castings with removable 1 ⅛” dia. steel yoke pin."
+],
+[
+"Safety glass",
+"24\" dia. flat, clear Pyrex."
+],
+[
+"Reflector",
+"24 ¾” dia. highly reflective parabolic glass mirror."
+],
+[
+"Focusing",
+"Knobs, in front and rear of fixture."
+],
+[
+"Finish",
+"Clear Anodized Aluminum/Maroon Powder Coated Enamel."
+]
+],
+"mr-molebeam-1200": [
+[
+"Rating",
+"Type 8211 1,200 Watts. 120 volts, A.C., 15.6 amps max. - 1,200 watts max."
+],
+[
+"Socket",
+"Type 632 heavy duty electrical grade porcelain body with friction type Bipost brass inserts"
+],
+[
+"Switch",
+"ON and OFF push button switches mounted on ballast control panel; allows lamp to be switched ON and OFF from ballast and instantly reignited when hot."
+],
+[
+"Safety switch",
+"Interlock microswitch on front door. Shuts off power to globe sockets if door is open. Globe cannot be turned on until door is closed."
+],
+[
+"Construction",
+"Light aluminum with vertical circular interlocking channels for ventilation and a louvered aluminum trough with aluminum end castings"
+],
+[
+"Yoke",
+"Tubular Aluminum and Aluminum castings with removable 1 ⅛” dia. steel yoke pin"
+],
+[
+"Reflector",
+"18\" dia. Clear, Pyrex glass lens 20\" parabolic glass mirror with high temperature reflective coating"
+],
+[
+"Finish",
+"Clear Anodized Aluminum/Maroon Powder Coated Enamel"
+]
+],
+"mr-molebeam-12k": [
+[
+"Head",
+"Type 8341, 12,000 watts max."
+],
+[
+"Rating",
+"180 volts, A.C., 80 amps max. - 12,000 watts max."
+],
+[
+"Socket",
+"Positive Locking Bi-post contacts"
+],
+[
+"Switch",
+"ON and OFF push button switches mounted on fixture and ballast control panel"
+],
+[
+"Safety switch",
+"Interlock microswitch on front door. Shuts off power to globe sockets if door is open. Globe cannot be turned on until door is closed."
+],
+[
+"Construction",
+"Light aluminum with vertical circular interlocking channels for ventilation"
+],
+[
+"Yoke",
+"Tubular Aluminum and Aluminum castings with removable 1 ⅛” dia. steel yoke pin"
+],
+[
+"Safety glass",
+"36\" dia. flat, clear Pyrex"
+],
+[
+"Reflector",
+"36\" dia. parabolic glass mirror"
+],
+[
+"Focusing",
+"Rotating knob in rear of fixture"
+],
+[
+"Finish",
+"Clear Anodized Aluminum/Maroon Powder Coated Enamel"
+]
+],
+"mr-molebeam-20k": [
+[
+"Head",
+"Type 8351, 20,000 watts."
+],
+[
+"Rating",
+"220/240 volts, A.C., 96.2 amps max. - 20,000 watts max."
+],
+[
+"Socket",
+"Positive Locking Bi-post contacts."
+],
+[
+"Switch",
+"100 Amp, quick-make, quick break. Mounted in trough."
+],
+[
+"Cable",
+"Attached 3 ft. #4/1 Entertainment cable with #6/1 ground and MC259G male plug."
+],
+[
+"Construction",
+"Light aluminum with vertical circular interlocking channels for ventilation and a louvered aluminum trough with aluminum end castings."
+],
+[
+"Yoke",
+"Tubular Aluminum and Aluminum castings with removable 1 ⅛” dia. steel yoke pin."
+],
+[
+"Safety glass",
+"36\" dia. flat, clear Pyrex."
+],
+[
+"Reflector",
+"36\" dia. parabolic glass mirror."
+],
+[
+"Focusing",
+"Rotating knob in rear of fixture."
+],
+[
+"Finish",
+"Clear Anodized Aluminum/Maroon Powder Coated Enamel."
+]
+],
+"mr-molebeam-2k": [
+[
+"Rating",
+"Type 8311, 2,000 Watts 120/240 volts, A.C. /D.C., 16.6 amps max. - 2,000 watts max."
+],
+[
+"Socket",
+"Mogul Bipost. Spring loaded contacts."
+],
+[
+"Switch",
+"Toggle switch mounted in lamp trough."
+],
+[
+"Cable",
+"Attached 25 ft. #12/3 Type SO. (Specify plug when ordering.)"
+],
+[
+"Construction",
+"Light aluminum with vertical circular interlocking channels for ventilation and a louvered aluminum trough with aluminum end castings."
+],
+[
+"Yoke",
+"Tubular Aluminum and Aluminum castings with removable 1 ⅛” dia. steel yoke pin."
+],
+[
+"Reflector",
+"18\" dia. Clear, Pyrex glass lens. 20\" parabolic glass mirror with high temperature reflective coating."
+],
+[
+"Finish",
+"Clear Anodized Aluminum/Maroon Powder Coated Enamel."
+]
+],
+"mr-molebeam-4k": [
+[
+"Head",
+"Type 8361, 2,500 / 4,000 watts."
+],
+[
+"Rating",
+"220 volts, A.C., 25 amps max. - 4,000 watts max."
+],
+[
+"Socket",
+"83232 heavy duty electrical grade porcelain body, mogul bipost with positive clamping contacts. Socket bracket adjusts from 2.5K (5\" L.C.L.) to 4K (5 3/5\" L.C.L)."
+],
+[
+"Switch",
+"ON and OFF push button switches mounted on ballast control panel; allows lamp to be switched ON and OFF from ballast and instantly reignited when hot."
+],
+[
+"Safety switch",
+"Interlock microswitch on front door. Shuts off power to globe sockets if door is open. Globe cannot be turned on until door is closed."
+],
+[
+"Construction",
+"Light aluminum with vertical circular interlocking channels for ventilation and a louvered aluminum trough with aluminum end castings"
+],
+[
+"Yoke",
+"Tubular Aluminum and Aluminum castings with removable 1 ⅛” dia. steel yoke pin"
+],
+[
+"Safety glass",
+"24 ¾” dia. flat, clear Pyrex glass"
+],
+[
+"Reflector",
+"24 ¾” dia. highly reflective parabolic glass mirror"
+],
+[
+"Focusing",
+"Knobs, in front and rear of fixture"
+],
+[
+"Finish",
+"Clear Anodized Aluminum/Maroon Powder Coated Enamel"
+]
+],
+"mr-molebeam-5k": [
+[
+"Rating",
+"Type 8331, 5,000 watts. 120/240 volts, A.C./D.C., 41.7 amps max. - 5,000 watts max."
+],
+[
+"Switch",
+"Positive Locking Bi-post contacts. 60 Amp, 125/250 volt heavy duty double pole, mounted in trough."
+],
+[
+"Cable",
+"Attached 3 ft. #6/1 Entertainment cable with #10/1 ground and MC257G male plug."
+],
+[
+"Construction",
+"Light aluminum with vertical circular interlocking channels for ventilation and a louvered aluminum trough with aluminum end castings."
+],
+[
+"Yoke",
+"Tubular Aluminum and Aluminum castings with removable 1 ⅛” dia. steel yoke pin."
+],
+[
+"Reflector",
+"24\" dia. flat, clear Pyrex. 24 ¾” dia. highly reflective parabolic glass mirror."
+],
+[
+"Finish",
+"Clear Anodized Aluminum/Maroon Powder Coated Enamel."
+]
+],
+"mr-moleeno-12": [
+[
+"Rating",
+"Type 5751-61REV, 12,000 watts 120/240 volts, A.C. or D.C., 100 amps max. - 12,000 watts max"
+],
+[
+"Socket",
+"Connector for Mogul End-Prong PAR-64 globe"
+],
+[
+"Switch",
+"12 toggle switches mounted on lamp. (One per globe)"
+],
+[
+"Cable",
+"2 Socapex Pigtail Assemblies"
+],
+[
+"Construction",
+"Rugged construction of solid and perforated sheet steel"
+]
+],
+"mr-moleeno-24": [
+[
+"Head",
+"Type 5781, 24,000 watts"
+],
+[
+"Rating",
+"120/240 volts, A.C. or D.C., 200 amps max. - 24,000 watts max"
+],
+[
+"Switch",
+"Connector for Mogul End-Prong PAR-64 globe 2 toggle switches mounted on each 4 light bank"
+],
+[
+"Cable",
+"Attached 3 foot #8/3 Type SO cable on each bank with 60 amp bates plug (MC257G)"
+],
+[
+"Construction",
+"Rugged construction of solid and perforated sheet steel. Frame is constructed of rectangular aluminum tubing and can be disassembled into 4 sections."
+],
+[
+"Yoke",
+"Tubular steel with removable 1 ⅛” dia. steel yoke pin. Yoke can be disassembled into 2 sections."
+],
+[
+"Finish",
+"Pivoted globe modules permit variable beam coverage Maroon Powder Coat Enamel"
+]
+],
+"mr-moleeno-36": [
+[
+"Head",
+"Type 5791, 36,000 watts"
+],
+[
+"Rating",
+"120/240 volts, A.C. or D.C., 300 amps max. - 36,000 watts max"
+],
+[
+"Socket",
+"Connector for Mogul End-Prong PAR-64 globe"
+],
+[
+"Switch",
+"2 toggle switches mounted on each 4 light bank"
+],
+[
+"Cable",
+"Attached 3 foot #8/3 Type SO cable on each bank with 60 amp bates plug (MC257G)"
+],
+[
+"Construction",
+"Rugged construction of solid and perforated sheet steel. Frame is constructed of rectangular aluminum tubing and can be disassembled into 4 sections."
+],
+[
+"Yoke",
+"Tubular steel with removable 1 ⅛” dia. steel yoke pin. Yoke can be disassembled into 2 sections."
+],
+[
+"Beam control",
+"Pivoted globe modules permit variable beam coverage"
+],
+[
+"Finish",
+"Maroon Powder Coat Enamel"
+]
+],
+"mr-molefay-1": [
+[
+"Head",
+"Type 5711, 650 watts."
+],
+[
+"Rating",
+"120 volts, A.C. or D.C., 5.4 amps max. - 650 watts max."
+],
+[
+"Socket",
+"Molesilver ferrule contacts. Positive spring pressure on globe contacts"
+],
+[
+"Switch",
+"Thru-cord type in cable"
+],
+[
+"Cable",
+"Attached 25ft., Type SO, 3 conductor #14 AWG"
+],
+[
+"Construction",
+"Solid and perforated sheet steel"
+],
+[
+"Yoke",
+"Formed steel strap with integral tube and clamp knob. Fits any standard ⅝\" dia. stand spud or ⅝” hanger spud"
+],
+[
+"Beam control",
+"Fixed focus globes in spot, medium and wide beam patterns"
+],
+[
+"Finish",
+"Maroon powder coat enamel and chrome plate"
+]
+],
+"mr-molefay-12": [
+[
+"Head",
+"Type 5571, 7,800 watts"
+],
+[
+"Rating",
+"120 volts, A.C. or D.C., 65 amps max. - 7,800 watts max"
+],
+[
+"Socket",
+"Molesilver ferrule contacts. Positive spring pressure on globe contacts"
+],
+[
+"Switch",
+"12 toggle switches mounted on lamp (one per globe)"
+],
+[
+"Cable",
+"Attached 3 ft., Entertainment Cable, #6/1 with #10/1 ground and 60 amp bates plug (MC257G)"
+],
+[
+"Construction",
+"Solid and perforated sheet steel"
+],
+[
+"Yoke",
+"Cast aluminum with removable 1 ⅛\" dia. steel yoke pin"
+],
+[
+"Beam control",
+"Pivoted globe modules permit variable beam coverage"
+],
+[
+"Finish",
+"Maroon powder coat enamel and chrome plate"
+]
+],
+"mr-molefay-2": [
+[
+"Head",
+"Type 5721, 1,300 watts"
+],
+[
+"Rating",
+"120 volts, A.C. or D.C., 10.8 amps max. - 1,300 watts max"
+],
+[
+"Socket",
+"Molesilver ferrule contacts. Positive spring pressure on globe contacts"
+],
+[
+"Switch",
+"2 toggle switches mounted on lamp (one per globe)"
+],
+[
+"Cable",
+"Attached 25 ft., Type SO, 3 conductor #16 AWG with house plug"
+],
+[
+"Construction",
+"Solid and perforated sheet steel"
+],
+[
+"Yoke",
+"Formed steel strap with integral tube and clamp knob. Fits any standard ⅝\" dia. stand spud or ⅝” hanger spud"
+],
+[
+"Beam control",
+"Pivoted globe modules permit variable beam coverage"
+],
+[
+"Finish",
+"Maroon powder coat enamel and chrome plate"
+],
+[
+"Size",
+"7 ¾\" x 11\" x 4 ⅛\" - including switches and globe guards"
+]
+],
+"mr-molefay-4": [
+[
+"Head",
+"Type 5581, 2,600 watts"
+],
+[
+"Rating",
+"120 volts, A.C. or D.C., 21.7 amps max. - 2,600 watts max"
+],
+[
+"Socket",
+"Molesilver ferrule contacts. Positive spring pressure on globe contacts"
+],
+[
+"Switch",
+"4 toggle switches mounted on lamp (one per globe)"
+],
+[
+"Cable",
+"Attached 25 ft., Type SO, 3 conductor #12 AWG with house plug"
+],
+[
+"Construction",
+"Solid and perforated sheet steel"
+],
+[
+"Yoke",
+"Tempered aluminum with removable dual-duty tubular 1 ⅛\" dia. steel yoke pin which mounts on any ⅝\" spud"
+],
+[
+"Beam control",
+"Pivoted globe modules permit variable beam coverage"
+],
+[
+"Finish",
+"Maroon powder coat enamel and chrome plate"
+],
+[
+"Size",
+"14\" x 11\" x 4 ⅜\" - including switches and globe guards"
+]
+],
+"mr-molefay-6": [
+[
+"Head",
+"Type 5591, 3,900 watts"
+],
+[
+"Rating",
+"120 volts, A.C. or D.C., 32.5 amps max. - 3,900 watts max"
+],
+[
+"Socket",
+"Molesilver ferrule contacts. Positive spring pressure on globe contacts"
+],
+[
+"Switch",
+"6 toggle switches mounted on lamp (one per globe)"
+],
+[
+"Cable",
+"Attached 3 ft., Entertainment Cable, #6/1 with 60 amp bates plug (MC257G)"
+],
+[
+"Construction",
+"Solid and perforated sheet steel"
+],
+[
+"Yoke",
+"Cast aluminum with removable 1 ⅛\" dia. steel yoke pin"
+],
+[
+"Beam control",
+"Pivoted globe modules permit variable beam coverage"
+],
+[
+"Finish",
+"Maroon powder coat enamel and chrome plate"
+],
+[
+"Size",
+"14 ⅛\" x 11 ⅛\" x 4 ⅜\" - including switches and globe guards"
+]
+],
+"mr-molefay-9": [
+[
+"Rating",
+"Type 5541, 5,850 watts 120 volts, A.C. or D.C., 48.8 amps max. - 5,850 watts max"
+],
+[
+"Socket",
+"Molesilver ferrule contacts. Positive spring pressure on globe contacts"
+],
+[
+"Switch",
+"9 toggle switches mounted on lamp (one per globe)"
+],
+[
+"Cable",
+"Attached 3 ft., Entertainment Cable, #6/1 with #10/1 ground and 60 amp bates plug (MC257G)"
+],
+[
+"Construction",
+"Solid and perforated sheet steel"
+],
+[
+"Yoke",
+"Cast aluminum with removable 1 ⅛\" dia. steel yoke pin"
+],
+[
+"Beam control",
+"Pivoted globe modules permit variable beam coverage"
+],
+[
+"Finish",
+"Maroon powder coat enamel and chrome plate"
+],
+[
+"Size",
+"19\" x 16 ⅛\" x 4 ⅜\" - including switches and globe guards"
+]
+],
+"mr-molepar-1k": [
+[
+"Rating",
+"Type 2271, 1,000 watts. 120/240 volts, A.C. or D.C., 8.3 amps max. - 1,000 watts max."
+],
+[
+"Socket",
+"Connector for Mogul End-Prong PAR-64 globe"
+],
+[
+"Switch",
+"Thru-cord type in cable"
+],
+[
+"Cable",
+"25 feet., Type SO, 3 conductor #16 AWG (Specify type of plug when ordering)"
+],
+[
+"Construction",
+"Rugged construction of solid and perforated sheet steel"
+],
+[
+"Yoke",
+"Cast aluminum. Fits any standard ⅝\" dia. stand spud or ⅝” hanger spud"
+],
+[
+"Beam control",
+"Various globe and intensifier combinations for spot, flood and intensity control. Oval beam pattern may be oriented by rotating the lamp housing."
+],
+[
+"Finish",
+"Maroon Powder Coat Enamel"
+]
+],
+"mr-molepar-6": [
+[
+"Head",
+"Type 5761, 6,000 watts"
+],
+[
+"Rating",
+"120/240 volts, A.C. or D.C., 50 amps max. - 6,000 watts max"
+],
+[
+"Socket",
+"Connector for Mogul End-Prong PAR-64 globe"
+],
+[
+"Switch",
+"6 toggle switches mounted on lamp. (One per globe)"
+],
+[
+"Cable",
+"Attached 3 ft., #6/1 Entertainment Cable with #10/1 ground, 60 amp Bates( MC257G) Plug"
+],
+[
+"Construction",
+"Rugged construction of solid and perforated sheet steel"
+],
+[
+"Yoke",
+"Tubular steel with removable 1 ⅛” dia. steel yoke pin"
+],
+[
+"Beam control",
+"Pivoted globe modules permit variable beam coverage"
+],
+[
+"Finish",
+"Maroon Powder Coat Enamel"
+],
+[
+"Size",
+"29\" x 22\" x 7\""
+]
+],
+"mr-molepar-9": [
+[
+"Head",
+"Type 5771, 9,000 watts"
+],
+[
+"Rating",
+"120/240 volts, A.C. or D.C., 75 amps max. - 9,000 watts max"
+],
+[
+"Socket",
+"Connector for Mogul End-Prong PAR-64 globe"
+],
+[
+"Switch",
+"9 toggle switches mounted on lamp. (One per globe)"
+],
+[
+"Cable",
+"Attached 3 ft., #4/1 Entertainment Cable with #6/1 ground, 100 amp Bates (MC258G) Plug"
+],
+[
+"Construction",
+"Rugged construction of solid and perforated sheet steel"
+],
+[
+"Yoke",
+"Tubular steel with removable 1 ⅛” dia. steel yoke pin"
+],
+[
+"Finish",
+"Pivoted globe modules permit variable beam coverage Maroon Powder Coat Enamel"
+],
+[
+"Size",
+"31 ½\" x 31\" x 7\""
+]
+],
+"mr-moleparcan": [
+[
+"Head",
+"3741B, 3741R, 3741S. 1,000 Watts max."
+],
+[
+"Rating",
+"120/240 volts, A.C. or D.C., 8.3 amps max. - 1,000 watts max."
+],
+[
+"Socket",
+"Connector for Mogul End-Prong PAR-64 globe."
+],
+[
+"Plug",
+"Accessory. (Plug not included in price of fixture.)"
+],
+[
+"Cable",
+"Three pieces, #16 AWG wire, silicon insulated with braided fiberglass cover, encased in black fiberglass sleeving, 30\" long."
+],
+[
+"Construction",
+"Spun aluminum."
+],
+[
+"Yoke",
+"¼\" thick x 1¼\" wide aluminum strap."
+],
+[
+"Beam control",
+"Various Par 64 lamps available from very narrow spot to flood. Oval beam pattern may be rotated from rear of fixture to either horizontal or vertical configuration."
+],
+[
+"Finish",
+"Black anodized, maroon powder coat or polished aluminum."
+],
+[
+"Size",
+"17 ¼\" long x 8 ½\" dia."
+]
+],
+"mr-senior": [
+[
+"Rating",
+"Type 4351 5,000 Watts 120/240 volts, A.C. or D.C., 41.6 amps max. - 5,000 watts max."
+],
+[
+"Socket",
+"Medium Bi-post. Spring loaded contacts"
+],
+[
+"Switch",
+"60 Amp, 125 volt heavy-duty double pole, snap action. Mounted in trough"
+],
+[
+"Cable",
+"Attached 3 ft., #6/1 Entertainment Cable with #10/1 ground 60 Amp Bates and MC257G plug (Other wiring substitutes available)"
+],
+[
+"Construction",
+"Aluminum with vertical circular interlocking channels for ventilation"
+],
+[
+"Yoke",
+"Tubular steel and brass castings with removable 1 ⅛\" dia. steel junior pin"
+],
+[
+"Condenser",
+"14\" dia. curved Fresnel lens of glass. Cold lens, 18° to 70° field angle. Accessory hot lens, 16° to 60° field angle"
+],
+[
+"Reflector",
+"Alzak aluminum"
+]
+],
+"mr-senior-led-d": [
+[
+"Rating",
+"Type 9341 Tungsten Type 9351 Daylite 90-250 Volts AC, 50-60Hz, 900 Watts, 8 Amps Max, DMX Standby Draw < .20 Amps Max"
+],
+[
+"Light source",
+"(1) - 900 Watt Mole-Richardson proprietary LED, Tungsten 3200K - 95 CRI, Daylite 5600K, 90 CRI"
+],
+[
+"Cable",
+"Detachable 20 ft. (6m) cable, powerCON to Edison with inline toggle switch (Included in price of fixture)"
+],
+[
+"Fuse",
+"10 Amp Slow-Blow. Fuse holder in trough"
+],
+[
+"Dimming",
+"Flicker-Free, Direct DC Dimming Local Dimmer 100% - 0 (Minimal Color Shift.) DMX Dimmer 100% - 0 (Minimal Color Shift.)"
+],
+[
+"Control",
+"DMX512-A In and Out. Manual DMX Selector. Local / DMX toggle switch located on head"
+],
+[
+"Focusing",
+"10 in. (254 mm) Borosilicate Glass Fresnel 10° to 55° Variable Spot to Flood (Includes Field) Hand crank on back"
+],
+[
+"Cooling",
+"Passive-Forced Air"
+],
+[
+"Construction",
+"Aluminum and steel with interlocking channels"
+],
+[
+"Yoke",
+"Tubular aluminum and aluminum castings with removable 1 1/8\" dia. steel junior pin"
+],
+[
+"Compliance",
+"RoHS, CE, UL, CSA Pending"
+],
+[
+"Finish",
+"Textured Epoxy Powder Coat"
+],
+[
+"Size",
+"21 in / 533 mm(d) x 17 in / 432 mm(w) x 26 in / 660 mm(h)"
+]
+],
+"mr-senior-led-t": [
+[
+"Rating",
+"Type 9341 Tungsten Type 9351 Daylite 90-250 Volts AC, 50-60Hz, 900 Watts, 8 Amps Max, DMX Standby Draw < .20 Amps Max"
+],
+[
+"Light source",
+"(1) - 900 Watt Mole-Richardson proprietary LED, Tungsten 3200K - 95 CRI, Daylite 5600K, 90 CRI"
+],
+[
+"Cable",
+"Detachable 20 ft. (6m) cable, powerCON to Edison with inline toggle switch (Included in price of fixture)"
+],
+[
+"Fuse",
+"10 Amp Slow-Blow. Fuse holder in trough"
+],
+[
+"Dimming",
+"Flicker-Free, Direct DC Dimming Local Dimmer 100% - 0 (Minimal Color Shift.) DMX Dimmer 100% - 0 (Minimal Color Shift.)"
+],
+[
+"Control",
+"DMX512-A In and Out. Manual DMX Selector. Local / DMX toggle switch located on head"
+],
+[
+"Focusing",
+"10 in. (254 mm) Borosilicate Glass Fresnel 10° to 55° Variable Spot to Flood (Includes Field) Hand crank on back"
+],
+[
+"Cooling",
+"Passive-Forced Air"
+],
+[
+"Construction",
+"Aluminum and steel with interlocking channels"
+],
+[
+"Yoke",
+"Tubular aluminum and aluminum castings with removable 1 1/8\" dia. steel junior pin"
+],
+[
+"Compliance",
+"RoHS, CE, UL, CSA Pending"
+],
+[
+"Finish",
+"Textured Epoxy Powder Coat"
+],
+[
+"Size",
+"21 in / 533 mm(d) x 17 in / 432 mm(w) x 26 in / 660 mm(h)"
+]
+],
+"mr-skypan-10k": [
+[
+"Rating",
+"Type 2461, 10,000 watts 120240 volts, A.C. or D.C., 100 amps max. - 10,000 watts max."
+],
+[
+"Socket",
+"Mogul Bipost. Spring loaded contacts"
+],
+[
+"Cable",
+"3 ft. Type SO, 3 conductor #4 AWG with 100 Amp Bates plug (MC258G)"
+],
+[
+"Construction",
+"Steel reflector with cast aluminum socket housing and switch cover"
+],
+[
+"Yoke",
+"Tubular aluminum and brass castings with removable 1 ⅛\" dia. steel junior pin"
+],
+[
+"Reflector",
+"Steel with white reflecting surface"
+],
+[
+"Finish",
+"Maroon powder coat enamel"
+]
+],
+"mr-skypan-20k": [
+[
+"Rating",
+"Type 3471, 20,000 watts 240 volts, A.C. or D.C., 100 amps max. - 20,000 watts max."
+],
+[
+"Socket",
+"Mogul Bipost. Spring loaded contacts"
+],
+[
+"Cable",
+"3 ft. Type SO, 3 conductor #4 AWG with 100 Amp Bates plug (MC259G)"
+],
+[
+"Construction",
+"Steel reflector with cast aluminum socket housing and switch cover"
+],
+[
+"Yoke",
+"Tubular aluminum and brass castings with removable 1 ⅛\" dia. steel junior pin"
+],
+[
+"Reflector",
+"Steel with white reflecting surface"
+],
+[
+"Finish",
+"Maroon powder coat enamel"
+]
+],
+"mr-skypan-5k": [
+[
+"Rating",
+"Type 245, 5,000 watts 120/240 volts, A.C. or D.C., 41.6 amps max. - 5,000 watts max."
+],
+[
+"Switch",
+"Mogul Bipost. Spring loaded contacts 60 amp, 125 volt heavy-duty double pole, snap action, mounted in rear of socket casting"
+],
+[
+"Cable",
+"3 ft. Type SO, 3 conductor #6 AWG with 60 Amp Bates plug (MC257G)"
+],
+[
+"Construction",
+"Steel reflector with cast aluminum socket housing and switch cover"
+],
+[
+"Yoke",
+"Tubular aluminum and brass castings with removable 1 ⅛\" dia. steel junior pin"
+],
+[
+"Reflector",
+"Steel with white reflecting surface"
+],
+[
+"Finish",
+"Maroon powder coat enamel"
+]
+],
+"mr-spacelite-12k": [
+[
+"Rating",
+"Type 7281, 12,000 Watts 120/240 volts A.C. or D.C., 100 amps max. - 12,000 watts max."
+],
+[
+"Socket",
+"Compressible single contact (2 per globe)"
+],
+[
+"Circuit",
+"6 - 2,000 watt circuits with male socapex panel mount"
+],
+[
+"Construction",
+"Rugged, Sheet Aluminum"
+],
+[
+"Hanger",
+"Attached chrome plated steel chain"
+],
+[
+"Reflector",
+"Alzak aluminum"
+],
+[
+"Finish",
+"45\" diameter High heat black powder coat enamel"
+]
+],
+"mr-spacelite-1k": [
+[
+"Head",
+"Type 7261, 1,000 Watts"
+],
+[
+"Rating",
+"120/240 volts A.C. or D.C., 8.3 amps max. - 1,000 watts max."
+],
+[
+"Socket",
+"Compressible single contact (2 per globe)"
+],
+[
+"Circuit",
+"1 - 1,000 watt circuit with choice of plug"
+],
+[
+"Cable",
+"2 ft, type SO, 3 conductor, #16 AWG"
+],
+[
+"Construction",
+"Rugged, Sheet Aluminum"
+],
+[
+"Hanger",
+"Attached chrome plated steel chain"
+],
+[
+"Reflector",
+"Alzak aluminum"
+],
+[
+"Size",
+"13 ½\" diameter"
+],
+[
+"Finish",
+"High heat black powder coat enamel"
+]
+],
+"mr-spacelite-2k": [
+[
+"Head",
+"Type 7271, 2,000 Watts"
+],
+[
+"Rating",
+"120/240 volts A.C. or D.C., 16.7 amps max. - 2,000 watts max."
+],
+[
+"Socket",
+"Compressible single contact (2 per globe)"
+],
+[
+"Circuit",
+"2 - 1,000 watt circuit with choice of plug"
+],
+[
+"Cable",
+"2 ft, type SO, 3 conductor, #16 AWG"
+],
+[
+"Construction",
+"Rugged, Sheet Aluminum"
+],
+[
+"Hanger",
+"Attached chrome plated steel chain"
+],
+[
+"Reflector",
+"Alzak aluminum"
+],
+[
+"Size",
+"16 ½\" diameter"
+],
+[
+"Finish",
+"High heat black powder coat enamel"
+]
+],
+"mr-spacelite-6k": [
+[
+"Head",
+"Type 7291, 6,000 Watts"
+],
+[
+"Rating",
+"120/240 volts A.C. or D.C., 50 amps max. - 6,000 watts max."
+],
+[
+"Socket",
+"Compressible single contact (2 per globe)"
+],
+[
+"Circuit",
+"6 - 1,000 watt circuits with male socapex panel mount"
+],
+[
+"Construction",
+"Rugged, Sheet Aluminum"
+],
+[
+"Hanger",
+"Attached chrome plated steel chain"
+],
+[
+"Reflector",
+"Alzak aluminum"
+],
+[
+"Size",
+"27 ¾\" diameter"
+],
+[
+"Finish",
+"High heat black powder coat enamel"
+]
+],
+"mr-studio-junior-led-d": [
+[
+"Head",
+"Type 8961 Tungsten Type 8861 Tungsten (Non-DMX) Type 8971 Daylite Type 8871 Daylite (Non-DMX)"
+],
+[
+"Rating",
+"90-250 Volts AC, 50-60Hz, 400 Watts, 4 Amps Max, DMX Standby Draw < .20 Amps Max"
+],
+[
+"Light source",
+"(1) - 400 Watt Mole-Richardson proprietary LED, Tungsten 3200K - 95 CRI, Daylite 5600K, 90 CRI"
+],
+[
+"Cable",
+"Detachable 20 ft. (6m) cable, powerCON to Edison with inline toggle switch (Included in price of fixture.)"
+],
+[
+"Fuse",
+"4 Amp Slow-Blow. Fuse holder in trough"
+],
+[
+"Dimming",
+"Flicker-Free, Direct DC Dimming. Local Dimmer 100% - 0 (Minimal Color Shift) DMX Dimmer 100% - 0 (Minimal Color Shift)"
+],
+[
+"Control",
+"DMX512-A In and Out. Manual DMX Selector. Local / DMX toggle switch located on head"
+],
+[
+"Condenser",
+"10 in. (254 mm) Borosilicate Glass Fresnel"
+],
+[
+"Beam angle",
+"10° to 55° Variable Spot to Flood (Includes Field)"
+],
+[
+"Focusing",
+"Rotating knob on front and back"
+],
+[
+"Cooling",
+"Passive-Forced Air"
+],
+[
+"Construction",
+"Aluminum and steel with interlocking channels"
+],
+[
+"Yoke",
+"Cast aluminum with removable 1 ⅛\" dia. steel junior pin."
+],
+[
+"Compliance",
+"RoHS, CE, UL, CSA"
+],
+[
+"Finish",
+"Textured Epoxy Powder Coat"
+]
+],
+"mr-studio-junior-led-t": [
+[
+"Head",
+"Type 8961 Tungsten Type 8861 Tungsten (Non-DMX) Type 8971 Daylite Type 8871 Daylite (Non-DMX)"
+],
+[
+"Rating",
+"90-250 Volts AC, 50-60Hz, 400 Watts, 4 Amps Max, DMX Standby Draw < .20 Amps Max"
+],
+[
+"Light source",
+"(1) - 400 Watt Mole-Richardson proprietary LED, Tungsten 3200K - 95 CRI, Daylite 5600K, 90 CRI"
+],
+[
+"Cable",
+"Detachable 20 ft. (6m) cable, powerCON to Edison with inline toggle switch (Included in price of fixture.)"
+],
+[
+"Fuse",
+"4 Amp Slow-Blow. Fuse holder in trough"
+],
+[
+"Dimming",
+"Flicker-Free, Direct DC Dimming. Local Dimmer 100% - 0 (Minimal Color Shift) DMX Dimmer 100% - 0 (Minimal Color Shift)"
+],
+[
+"Control",
+"DMX512-A In and Out. Manual DMX Selector. Local / DMX toggle switch located on head"
+],
+[
+"Condenser",
+"10 in. (254 mm) Borosilicate Glass Fresnel"
+],
+[
+"Beam angle",
+"10° to 55° Variable Spot to Flood (Includes Field)"
+],
+[
+"Focusing",
+"Rotating knob on front and back"
+],
+[
+"Cooling",
+"Passive-Forced Air"
+],
+[
+"Construction",
+"Aluminum and steel with interlocking channels"
+],
+[
+"Yoke",
+"Cast aluminum with removable 1 ⅛\" dia. steel junior pin."
+],
+[
+"Compliance",
+"RoHS, CE, UL, CSA"
+],
+[
+"Finish",
+"Textured Epoxy Powder Coat"
+]
+],
+"mr-tener": [
+[
+"Head",
+"Type 4371, 10,000 / 12,000 watts"
+],
+[
+"Rating",
+"120/240 volts, A.C. or D.C., 100 amps max. - 12,000 watts max."
+],
+[
+"Socket",
+"Medium Bi-post. Spring loaded contacts"
+],
+[
+"Switch",
+"100 amp, quick-make, quick-break. Mounted in trough"
+],
+[
+"Cable",
+"Attached 3 ft., #4/1 Entertainment Cable with #6/1 green ground and MC258G plug"
+],
+[
+"Construction",
+"Light aluminum with vertical circular interlocking channels for ventilation and a louvered aluminum trough with aluminum end castings"
+],
+[
+"Yoke",
+"Tubular aluminum and brass castings with removable 1 ⅛\" dia. steel junior pin"
+],
+[
+"Condenser",
+"20\" dia. Fresnel lens of Pyrex glass. Hot lens, 17° to 43° field angle. Accessory cold lens, 28° to 54° field angle."
+],
+[
+"Reflector",
+"Alzak aluminum"
+],
+[
+"Focusing",
+"Rear rotating hand crank"
+],
+[
+"Finish",
+"Clear anodized aluminum and maroon powder coat enamel"
+]
+],
+"mr-tener-led-d": [
+[
+"Head",
+"Type 9361 Tungsten Type 9371 Daylite (Includes Ballast, 25 ft. (8m) Head Cable, powerCON TRUE 1 Power Cable )"
+],
+[
+"Rating",
+"90-250 Volts AC, 50-60Hz, 1600 Watts, 14.5 Amps Max, 60 Volts DC, 30 Amps Max."
+],
+[
+"Light source",
+"(1) - 1600 Watt Mole-Richardson proprietary LED, Tungsten 3200K - 95 CRI, Daylite 5600K, 90 CRI"
+],
+[
+"Switch",
+"Power toggle switch, DMX or Local toggle on ballast."
+],
+[
+"Fuse",
+"20 Amp breaker on ballast."
+],
+[
+"Dimming",
+"Flicker-Free, Direct DC Dimming. Local Dimmer 100% - 0 (Minimal Color Shift.) DMX Dimmer 100% - 0 (Minimal Color Shift.)"
+],
+[
+"Control",
+"DMX512-A In and Out. Manual DMX Selector."
+],
+[
+"Condenser",
+"14 in. (355 mm) Borosilicate Glass Fresnel."
+],
+[
+"Compliance",
+"10° to 55° Variable Spot to Flood (Includes Field.) Hand crank on back. Passive-Forced Air. Aluminum and steel with interlocking channels. Tubular aluminum and aluminum castings with removable 1 ⅛\" dia. steel junior pin. RoHS, CE, UL, CSA Pending."
+],
+[
+"Finish",
+"Textured Epoxy Powder Coat"
+]
+],
+"mr-tener-led-t": [
+[
+"Head",
+"Type 9361 Tungsten Type 9371 Daylite (Includes Ballast, 25 ft. (8m) Head Cable, powerCON TRUE 1 Power Cable )"
+],
+[
+"Rating",
+"90-250 Volts AC, 50-60Hz, 1600 Watts, 14.5 Amps Max, 60 Volts DC, 30 Amps Max."
+],
+[
+"Light source",
+"(1) - 1600 Watt Mole-Richardson proprietary LED, Tungsten 3200K - 95 CRI, Daylite 5600K, 90 CRI"
+],
+[
+"Switch",
+"Power toggle switch, DMX or Local toggle on ballast."
+],
+[
+"Fuse",
+"20 Amp breaker on ballast."
+],
+[
+"Dimming",
+"Flicker-Free, Direct DC Dimming. Local Dimmer 100% - 0 (Minimal Color Shift.) DMX Dimmer 100% - 0 (Minimal Color Shift.)"
+],
+[
+"Control",
+"DMX512-A In and Out. Manual DMX Selector."
+],
+[
+"Condenser",
+"14 in. (355 mm) Borosilicate Glass Fresnel."
+],
+[
+"Compliance",
+"10° to 55° Variable Spot to Flood (Includes Field.) Hand crank on back. Passive-Forced Air. Aluminum and steel with interlocking channels. Tubular aluminum and aluminum castings with removable 1 ⅛\" dia. steel junior pin. RoHS, CE, UL, CSA Pending."
+],
+[
+"Finish",
+"Textured Epoxy Powder Coat"
+]
+],
+"mr-tiny-mole": [
+[
+"Rating",
+"Type 2901, 200 Watts 120/240 volts, A.C. or D.C., 1.7 amps max., 200 watts max"
+],
+[
+"Socket",
+"Double contact bayonet"
+],
+[
+"Switch",
+"Thru-cord type in cable"
+],
+[
+"Cable",
+"Attached 10 ft., Type SO, 3 conductor #18 AWG with Edison plug (Other plugs available upon request)"
+],
+[
+"Construction",
+"Solid sheet steel and aluminum die casting"
+],
+[
+"Yoke",
+"Cast aluminum. Fits any standard 5/8\" (16 mm) spud"
+],
+[
+"Condenser",
+"2 in. Borosilicate Glass Fresnel. 22° to 57° field angle"
+],
+[
+"Reflector",
+"Alzak aluminum"
+],
+[
+"Focusing",
+"Plastic rotating knob on front and back"
+],
+[
+"Finish",
+"Maroon powder coat enamel"
+],
+[
+"Size",
+"5\" x 3 5/16\" x 5 1/2\""
+],
+[
+"Stand top to light center",
+"5 5/16\""
+]
+],
+"mr-tweenie-ii": [
+[
+"Head",
+"Type 4821 650 Watts."
+],
+[
+"Rating",
+"120/240 volts, A.C. or D.C., 5.4 amps max. - 650 Watts."
+],
+[
+"Socket",
+"2-pin prefocus."
+],
+[
+"Switch",
+"Thru-cord type in cable."
+],
+[
+"Cable",
+"Attached 25 ft., Type SO, 3 conductor #18 AWG with Edison plug (Other plugs available upon request.)"
+],
+[
+"Construction",
+"Rugged, light sheet aluminum with vertical circular interlocking channels for ventilation and perforated sheet aluminum in trough."
+],
+[
+"Yoke",
+"Cast aluminum. Fits any standard 5/8\" (16 mm) spud."
+],
+[
+"Condenser",
+"4 15/32\" dia. Fresnel lens of glass 17° to 70° field angle."
+],
+[
+"Reflector",
+"Alzak aluminum."
+],
+[
+"Focusing",
+"Rotating plastic knob on front and back."
+],
+[
+"Finish",
+"Clear anodized aluminum and maroon powder coat enamel."
+]
+],
+"mr-tweenie-led-d": [
+[
+"Head",
+"Type 8901 Tungsten Type 8801 Tungsten (Non-DMX) Type 8911 Daylite Type 8811 Daylite (Non-DMX)"
+],
+[
+"Rating",
+"90-250 Volts AC, 50-60Hz, 100 Watts, 1 Amp Max, DMX Standby Draw < .05 Amps Max."
+],
+[
+"Light source",
+"(1) - 100 Watt Mole-Richardson proprietary LED. Tungsten 3200°K - 95 CRI, Daylite 5600°K, 90 CRI"
+],
+[
+"Cable",
+"Detachable 20 ft. (6m) cable, powerCON to Edison with inline toggle switch (Included in price of fixture.)"
+],
+[
+"Fuse",
+"2 Amp Slow-Blow. Fuse holder in trough."
+],
+[
+"Dimming",
+"Flicker-Free, Direct DC Dimming. Local Dimmer 100% - 0 (Minimal Color Shift.) DMX Dimmer 100% - 0 (Minimal Color Shift.)"
+],
+[
+"Control",
+"DMX512-A In and Out. Manual DMX Selector. Local / DMX toggle switch located on head."
+],
+[
+"Condenser",
+"4 ½ in. (113 mm) Borosilicate Glass Fresnel."
+],
+[
+"Beam angle",
+"22° to 56° Variable Spot to Flood (Includes Field.)"
+],
+[
+"Focusing",
+"Rotating knob on front and back."
+],
+[
+"Cooling",
+"Passive-Forced Air."
+],
+[
+"Construction",
+"Aluminum and steel with interlocking channels."
+],
+[
+"Yoke",
+"Cast aluminum with standard 5/8\" (16 mm) dia. receiver."
+],
+[
+"Compliance",
+"RoHS, CE, UL, CSA."
+],
+[
+"Finish",
+"Textured Epoxy Powder Coat"
+],
+[
+"Size",
+"8 in / 200 mm(d) x 9 in / 229 mm(w) x 16 in / 406 mm(h)"
+]
+],
+"mr-tweenie-led-t": [
+[
+"Head",
+"Type 8901 Tungsten Type 8801 Tungsten (Non-DMX) Type 8911 Daylite Type 8811 Daylite (Non-DMX)"
+],
+[
+"Rating",
+"90-250 Volts AC, 50-60Hz, 100 Watts, 1 Amp Max, DMX Standby Draw < .05 Amps Max."
+],
+[
+"Light source",
+"(1) - 100 Watt Mole-Richardson proprietary LED. Tungsten 3200°K - 95 CRI, Daylite 5600°K, 90 CRI"
+],
+[
+"Cable",
+"Detachable 20 ft. (6m) cable, powerCON to Edison with inline toggle switch (Included in price of fixture.)"
+],
+[
+"Fuse",
+"2 Amp Slow-Blow. Fuse holder in trough."
+],
+[
+"Dimming",
+"Flicker-Free, Direct DC Dimming. Local Dimmer 100% - 0 (Minimal Color Shift.) DMX Dimmer 100% - 0 (Minimal Color Shift.)"
+],
+[
+"Control",
+"DMX512-A In and Out. Manual DMX Selector. Local / DMX toggle switch located on head."
+],
+[
+"Condenser",
+"4 ½ in. (113 mm) Borosilicate Glass Fresnel."
+],
+[
+"Beam angle",
+"22° to 56° Variable Spot to Flood (Includes Field.)"
+],
+[
+"Focusing",
+"Rotating knob on front and back."
+],
+[
+"Cooling",
+"Passive-Forced Air."
+],
+[
+"Construction",
+"Aluminum and steel with interlocking channels."
+],
+[
+"Yoke",
+"Cast aluminum with standard 5/8\" (16 mm) dia. receiver."
+],
+[
+"Compliance",
+"RoHS, CE, UL, CSA."
+],
+[
+"Finish",
+"Textured Epoxy Powder Coat"
+],
+[
+"Size",
+"8 in / 200 mm(d) x 9 in / 229 mm(w) x 16 in / 406 mm(h)"
+]
+],
+"mr-vari-baby": [
+[
+"Dmx control",
+"(Hardwire or LumenRadio)"
+]
+],
+"mr-vari-big-eye": [
+[
+"Head",
+"Type 9391 Variable-Color. 24\" Vari-Big Eye LED"
+],
+[
+"Rating",
+"90-250 Volts AC, 50-60Hz, 20 Amps Max. Standby Draw < 0.20 Amps Max."
+],
+[
+"Light source",
+"(1) - 1500 Watt Mole-Richardson LED 2700 - 6500K 95 + CRI, with +/- Green"
+],
+[
+"Cable",
+"Detachable 20 ft. (6m) cable, powerCON TRUE1 to Edison with inline toggle switch (Included in price of fixture)"
+],
+[
+"Fuse",
+"15 Amp SlowBlow, Fuse holder in trough."
+],
+[
+"Dmx control",
+"(Hardwire or LumenRadio) 4 Channels. Color Temp, Intensity, Plus Green, Plus Magenta"
+],
+[
+"Bluetooth",
+"Intensity and Color Control Via Mole-Richardson iOS App"
+]
+],
+"mr-vari-junior": [
+[
+"Head",
+"Type 9511 Variable-Color. 8\" Vari-Junior LED"
+],
+[
+"Rating",
+"90-250 Volts AC, 50-60Hz, 180 Watts, 3 Amps Max. Standby Draw < 0.20 Amps Max. 30V DC"
+],
+[
+"Light source",
+"(1) - 180 Watt Mole-Richardson LED 2700 - 6500K 92 + CRI, with +/- Green"
+],
+[
+"Cable",
+"Detachable 20 ft. (6m) cable, powerCON TRUE1 to Edison with inline toggle switch (Included in price of fixture)"
+],
+[
+"Fuse",
+"3 Amp Slow-Blow, Fuse holder in Trough"
+],
+[
+"Dmx control",
+"(Hardwire or LumenRadio) 4 Channels, Color Temp, Intensity, Plus Green, Plus Magenta"
+],
+[
+"Bluetooth",
+"Intensity and Color Control Via Mole-Richardson iOS App"
+]
+],
+"mr-vari-mole-100": [
+[
+"Head",
+"Type 9161"
+],
+[
+"Rating",
+"90-250 Volts AC, 50-60Hz, 100 Watts, 1 Amp Max"
+],
+[
+"Light source",
+"(1) - 100 Watt Mole-Richardson proprietary color mixing LED 2700K - 5600K, 97 CRI"
+],
+[
+"Cable",
+"Detachable 20 ft. (6m) cable, powerCON to Edison with inline toggle switch (Included in price of fixture)"
+],
+[
+"Fuse",
+"1.5 Amp Slow-Blow, Fuse holder on head"
+],
+[
+"Dimming",
+"Flicker Free, Direct DC Dimming, 0-100%"
+],
+[
+"Beam angle",
+"40° Beam lens"
+],
+[
+"Cooling",
+"Passive-Forced Air"
+],
+[
+"Construction",
+"Aluminum and Steel"
+],
+[
+"Yoke",
+"Steel w/Standard 5/8 in. (16mm) receiver"
+],
+[
+"Compliance",
+"RoHS, CE, UL, CSA Pending"
+],
+[
+"Finish",
+"Textured Powder Epoxy Coat"
+],
+[
+"Size",
+"10.5 in. / 267 mm (w) x 7.4 in. / 187 mm (d) x 11.2 in. / 284 mm(h)"
+],
+[
+"Local control",
+"Two on-board potentiometers. Dimming (100% - 0) Color Temperature (2700K - 5600K)"
+]
+],
+"mr-vari-mole-200": [
+[
+"Head",
+"Type 9171"
+],
+[
+"Rating",
+"90-250 Volts AC, 50-60Hz, 200 Watts, 2 Amps Max"
+],
+[
+"Light source",
+"(1) - 200 Watt Mole-Richardson proprietary color mixing LED 2700K - 5600K, 97 CRI"
+],
+[
+"Cable",
+"Detachable 20 ft. (6m) cable, powerCON to Edison with inline toggle switch (Included in price of fixture)"
+],
+[
+"Fuse",
+"3 Amp Slow-Blow, Fuse holder on head"
+],
+[
+"Dimming",
+"Flicker Free, Direct DC Dimming, 0-100%"
+],
+[
+"Beam angle",
+"60° Beam lens"
+],
+[
+"Cooling",
+"Passive-Forced Air"
+],
+[
+"Construction",
+"Aluminum and Steel"
+],
+[
+"Yoke",
+"Cast aluminum w/Standard 5/8 in. (16mm) receiver"
+],
+[
+"Compliance",
+"RoHS, CE, UL, CSA Pending"
+],
+[
+"Finish",
+"Textured Powder Epoxy Coat"
+],
+[
+"Size",
+"11in./295mm (w) x 8in./ 222mm (d) x 13in./ 328mm(h)"
+],
+[
+"Local control",
+"Two on-board potentiometers Dimming (100% - 0) Color Temperature (2700K - 5600K)"
+]
+],
+"mr-vari-senior": [
+[
+"Head",
+"Type 9531 Variable-Color. 10\" Vari-Senior LED"
+],
+[
+"Rating",
+"90-250 Volts AC, 50-60Hz, 800 Watts, 10 Amps Max. Standby Draw < 0.20 Amps Max. 30V DC"
+],
+[
+"Light source",
+"(1) - 800 Watt Mole-Richardson LED 2700 - 6500K 92 + CRI, with +/- Green"
+],
+[
+"Cable",
+"Detachable 20 ft. (6m) cable, powerCON TRUE1 to Edison with inline toggle switch (Included in price of fixture)"
+],
+[
+"Fuse",
+"10 Amp Slow-Blow, Fuse holder in trough."
+],
+[
+"Dmx control",
+"(Hardwire or LumenRadio) 4 Channels, Color Temp, Intensity, Plus Green, Plus Magenta"
+],
+[
+"Bluetooth",
+"Intensity and Color Control Via Mole-Richardson iOS App"
+]
+],
+"mr-vari-soft-200": [
+[
+"Head",
+"Type 9561 Variable-Color Type 9561-51REV Variable-Color (Pole Operated)"
+],
+[
+"Rating",
+"90-250 Volts AC, 50-60Hz, 200 Watts, 2 Amps Max. DMX Standby Draw < 0.05Amps Max"
+],
+[
+"Light source",
+"(2) - 100 Watt Mole-Richardson proprietary color mixing LED's, 2700K - 5600K, 97 CRI - 2700K, 95 CRI -5600K"
+],
+[
+"Cable",
+"Detachable 20 ft. (6m) cable, powerCON to Edison with inline toggle switch (Included in price of fixture)"
+],
+[
+"Fuse",
+"3 Amp Slow-Blow, Fuse holder in trough"
+],
+[
+"Dimming",
+"Flicker-Free, Direct DC Dimming, 100% - 0"
+],
+[
+"Aperture",
+"8 in. x 8 in. (203 mm x 203 mm)"
+],
+[
+"Beam angle",
+"170° (Includes Field.) Reflector 95% Reflective White Painted Aluminum."
+],
+[
+"Cooling",
+"Passive-Forced Air."
+],
+[
+"Construction",
+"Aluminum."
+],
+[
+"Yoke",
+"Aluminum Strap, Accepts .625 in (16 mm) dia. mounting hardware."
+],
+[
+"Compliance",
+"RoHS, CE, UL, CSA Pending."
+],
+[
+"Finish",
+"Textured Epoxy Powder Coat"
+],
+[
+"Size",
+"8 in / 203mm(d) x 21 in / 533 mm(w) x 12 in / 305 mm(h)"
+],
+[
+"Local control",
+"Two on-board potentiometers Dimming (100% - 0) Color Temperature (2700K - 5600K)"
+],
+[
+"Dmx control",
+"Ch. 1 - Color Temp: 0 = 2700K - 5600K Ch. 2 - Intensity: 0 - 100%"
+]
+],
+"mr-vari-soft-400": [
+[
+"Head",
+"Type 9571 Variable-Color Type 9571-51REV Variable-Color (Pole Operated)"
+],
+[
+"Rating",
+"90-250 Volts AC, 50-60Hz, 400 Watts, 4 Amps Max. DMX Standby Draw < 0.1 Amps Max"
+],
+[
+"Light source",
+"(4) - 100 Watt Mole-Richardson proprietary color mixing LED's, 2700K - 5600K, 97 CRI - 2700K, 95 CRI -5600K."
+],
+[
+"Cable",
+"Detachable 20 ft. (6m) cable, powerCON to Edison with inline toggle switch (Included in price of fixture)"
+],
+[
+"Fuse",
+"5 Amp Slow-Blow, Fuse holder in trough"
+],
+[
+"Dimming",
+"Flicker-Free, Direct DC Dimming, 100% - 0"
+],
+[
+"Aperture",
+"8 in. x 16 in. (203 mm x 406 mm)"
+],
+[
+"Beam angle",
+"170° (Includes Field) Reflector 95% Reflective White Painted Aluminum"
+],
+[
+"Cooling",
+"Passive-Forced Air"
+],
+[
+"Yoke",
+"Aluminum Strap, Accepts .625 in (16 mm) dia. mounting hardware"
+],
+[
+"Construction",
+"Aluminum"
+],
+[
+"Compliance",
+"RoHS, CE, UL, CSA Pending"
+],
+[
+"Finish",
+"Textured Epoxy Powder Coat"
+],
+[
+"Size",
+"9.3 in / 237 mm(d) x 21.4 in / 543 mm(w) x 20.3 in / 514 mm(h)"
+],
+[
+"Local control",
+"Two on-board potentiometers Dimming (100% - 0) Color Temperature (2700K - 5600K)"
+],
+[
+"Dmx control",
+"Ch. 1 - Color Temp: 0 = 2700K - 5600K Ch. 2 - Intensity: 0 - 100%"
+]
+],
+"mr-vari-soft-panel": [
+[
+"Head",
+"Type 9421 Variable-Color. Vari-Soft Panel LED"
+],
+[
+"Rating",
+"90-250 Volts AC, 50-60Hz, 400 Watts, 4 Amps Max. Standby Draw < 0.1 Amps Max. 30V DC"
+],
+[
+"Light source",
+"(2) - 200 Watt Mole-Richardson LED 2700 - 6500K 95 + CRI, with +/- Green"
+],
+[
+"Cable",
+"Detachable 20 ft. (6m) cable, powerCON TRUE1 to Edison with inline toggle switch (Included in price of fixture)"
+],
+[
+"Fuse",
+"4 Amp Slow-Blow, Fuse holder in trough."
+],
+[
+"Dmx control",
+"(Hardwire or LumenRadio) 4 Channels, Color Temp, Intensity, Plus Green, Plus Magenta"
+],
+[
+"Bluetooth",
+"Intensity and Color Control Via Mole-Richardson iOS App"
+],
+[
+"Beam angle",
+"20° to 55° Variable Spot to Flood (Includes Field) Bounce Deflector 95% Reflective White Porous Aluminum"
+]
+],
+"mr-vari-space-400": [
+[
+"Head",
+"Type 9251"
+],
+[
+"Rating",
+"90-250 Volts AC, 50-60Hz, 400 Watts, 4 Amps Max. DMX Standby Draw < 0.1 Amps Max"
+],
+[
+"Light source",
+"(6) - 75 Watt Mole-Richardson proprietary color mixing LED's, 2700K - 5600K, 97 CRI - 2700K, 95 CRI -5600K"
+],
+[
+"Cable",
+"Detachable 20 ft. (6m) cable, powerCON to Edison with inline toggle switch (Included in price of fixture)"
+],
+[
+"Fuse",
+"5 Amp Slow-Blow, Fuse holder in top cover"
+],
+[
+"Dimming",
+"Flicker-Free, Direct DC Dimming, 100% - 0"
+],
+[
+"Reflector",
+"Polished Aluminum, 60 degrees"
+],
+[
+"Cooling",
+"Passive-Forced Air"
+],
+[
+"Construction",
+"Rugged, Sheet Aluminum"
+],
+[
+"Compliance",
+"RoHS, CE, UL, CSA Pending"
+],
+[
+"Finish",
+"Textured Epoxy Powder Coat"
+],
+[
+"Local control",
+"Two on-board potentiometers Dimming (100% - 0) Color Temperature (2700K - 5600K)"
+],
+[
+"Dmx control",
+"Ch. 1 - Color Temp: 0 = 2700K - 5600K Ch. 2 - Intensity: 0 - 100%"
+]
+],
+"mr-vari-space-900": [
+[
+"Head",
+"Type 9261"
+],
+[
+"Rating",
+"90-250 Volts AC, 50-60Hz, 900 Watts, 8 Amps Max. DMX Standby Draw < 0.5Amps Max"
+],
+[
+"Light source",
+"(12) - 75 Watt Mole-Richardson proprietary color mixing LED's, 2700 - 5600K, 97 CRI - 2700K, 95 CRI -5600K"
+],
+[
+"Cable",
+"Detachable 20 ft. (6m) cable, powerCON to Edison with inline toggle switch (Included in price of fixture)"
+],
+[
+"Fuse",
+"10 Amp Slow-Blow, Fuse holder in top cover"
+],
+[
+"Dimming",
+"Flicker-Free, Direct DC Dimming, 100% - 0"
+],
+[
+"Reflector",
+"Polished Aluminum, 60 degrees"
+],
+[
+"Cooling",
+"Passive-Forced Air"
+],
+[
+"Construction",
+"Rugged, Sheet Aluminum"
+],
+[
+"Compliance",
+"RoHS, CE, UL, CSA Pending"
+],
+[
+"Finish",
+"Textured Epoxy Powder Coat"
+],
+[
+"Local control",
+"Two on-board potentiometers Dimming (100% - 0) Color Temperature (2700K - 5600K)"
+],
+[
+"Dmx control",
+"Ch. 1 - Color Temp: 0 = 2700K - 5600K Ch. 2 - Intensity: 0 - 100%"
+]
+],
+"mr-vari-studio-junior": [
+[
+"Dmx control",
+"(Hardwire or LumenRadio)"
+]
+],
+"mr-vari-tener": [
+[
+"Head",
+"Type 9541 Variable-Color. 14\" Vari-Tener LED"
+],
+[
+"Rating",
+"90-250 Volts AC, 50-60Hz, 1500 Watts, 15 Amps Max. Standby Draw < 0.20 Amps Max. 60V DC"
+],
+[
+"Light source",
+"(1) - 1500 Watt Mole-Richardson LED 2700 - 6500K 95 + CRI, with +/- Green"
+],
+[
+"Cable",
+"Detachable 20 ft. (6m) cable, powerCON TRUE1 to Edison with inline toggle switch (Included in price of fixture)"
+],
+[
+"Dmx control",
+"(Hardwire or LumenRadio)"
+],
+[
+"Dc in",
+"15 Amp Slow-Blow, Fuse holder in trough. 4 Channels, Color Temp, Intensity, Plus Green, Plus Magenta Intensity and Color Control Via Mole-Richardson iOS App 20° to 55° Variable Spot to Flood (Includes Field) Hand crank on back. Forced air, fan speed controlled by temperature. Aluminum Cast aluminum w/standard 1 ⅛ in. junior pin. RoHS 30 Textured Powder Epoxy Coat. Black / Red. 17.70 in. (w) x 19.03 in. (d) x 25.56 in. (h) 14 in. (355mm) Micro-Fresnel Lens Technology 70 lbs / 35 kg 60V DC, Regulated Constant Voltage"
+]
+],
 "mt-atomic-3000-led": [
 [
 "Physical",
