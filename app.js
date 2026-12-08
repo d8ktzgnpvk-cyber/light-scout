@@ -38,8 +38,16 @@ const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } cat
 const SET = load('ls.set', { units: 'imp', iso: 800, t: 2.8, fps: 24, ang: 180 });
 const F = load('ls.filters', { q: '', brand: [], tier: [], color: [], emit: [], cct: [], source: [], form: [], wt: [], pwr: [], feat: [], sort: 'bright', view: 'grid', open: false });
 let CMP = loadArr('ls.cmp').filter((id) => byId[id]);
-let PKG = load('ls.pkg', { name: '', notes: '', items: [] });
-PKG.items = PKG.items.filter((it) => byId[it.id]);
+/* Packages: every package the user makes, saved on this device ({ list: [{ id, name, notes, items, created, updated }] }). */
+const newPkgId = () => `p${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+const PKGS = (() => {
+  const st = load('ls.pkgs', null);
+  if (st && Array.isArray(st.list)) return st;
+  const old = load('ls.pkg', null); // the single package from before multi-package support becomes the first saved one
+  const now = Date.now();
+  return { list: old && (old.items?.length || old.name || old.notes) ? [{ id: newPkgId(), name: old.name || '', notes: old.notes || '', items: old.items || [], created: now, updated: now }] : [] };
+})();
+PKGS.list.forEach((p) => { p.items = (p.items || []).filter((it) => byId[it.id]); });
 const CMPSORT = { k: null, dir: -1, diff: false };
 
 /* ---------- helpers ---------- */
@@ -231,17 +239,61 @@ function toggleCmp(id) {
   else CMP.push(id);
   save('ls.cmp', CMP); syncChrome(); return true;
 }
-function addToPkg(id, qty = 1) {
-  const it = PKG.items.find((x) => x.id === id);
-  if (it) it.qty += qty; else PKG.items.push({ id, qty, batt: false, acc: [], note: '' });
-  savePkg(); toast(`Added ${byId[id].model} to package`);
+const savePkgs = () => { save('ls.pkgs', PKGS); syncChrome(); };
+const touchPkg = (p) => { p.updated = Date.now(); savePkgs(); };
+const pkgById = (id) => PKGS.list.find((p) => p.id === id);
+const pkgsByRecent = () => [...PKGS.list].sort((a, b) => b.updated - a.updated);
+const pkgTitle = (p) => (p.name || '').trim() || 'Untitled package';
+const pkgFixtures = (p) => p.items.reduce((n, it) => n + it.qty, 0);
+const shortDate = (t) => new Date(t).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: new Date(t).getFullYear() === new Date().getFullYear() ? undefined : 'numeric' });
+function createPkg(name = '', from = null) {
+  const now = Date.now();
+  const p = { id: newPkgId(), name, notes: from ? from.notes || '' : '', items: from ? JSON.parse(JSON.stringify(from.items)) : [], created: now, updated: now };
+  PKGS.list.push(p); savePkgs(); return p;
 }
-const pkgCount = () => PKG.items.reduce((s, it) => s + it.qty, 0);
-const savePkg = () => { save('ls.pkg', PKG); syncChrome(); };
+function mergeInto(p, items) {
+  items.forEach((it) => { const ex = p.items.find((x) => x.id === it.id); if (ex) { ex.qty += it.qty; ex.acc = [...new Set([...(ex.acc || []), ...(it.acc || [])])]; } else p.items.push(JSON.parse(JSON.stringify(it))); });
+  touchPkg(p);
+}
+function addToPkg(p, id, qty = 1) {
+  mergeInto(p, [{ id, qty, batt: false, acc: [], note: '' }]);
+  toast(`Added ${byId[id].model} to ${pkgTitle(p)}`);
+}
+// Bottom sheet: pick one of the saved packages (most recent first) or name a new one.
+function openPkgPicker({ title, has = () => 0, onPick }) {
+  const el = document.createElement('div');
+  el.className = 'sheetwrap';
+  const list = pkgsByRecent();
+  el.innerHTML = `<div class="sheet pkpick" role="dialog" aria-label="${esc(title)}">
+    <div class="sheethead"><b>${esc(title)}</b><button class="xbtn" data-s="close" aria-label="Close">×</button></div>
+    <form class="pknew"><input id="pknewname" placeholder="New package name" autocomplete="off" enterkeyhint="done"><button class="btn" type="submit">+ New</button></form>
+    ${list.length ? `<div class="pklabel">Saved packages</div><div class="pklist">${list.map((p) => { const n = has(p); return `<button class="sopt" data-pid="${p.id}">
+      <span class="sic">${pkgFixtures(p)}</span><span><b>${esc(pkgTitle(p))}</b><small>${pkgFixtures(p)} fixture${pkgFixtures(p) === 1 ? '' : 's'} · ${shortDate(p.updated)}${n ? ` · <span class="pkhas">already has ${n}</span>` : ''}</small></span></button>`; }).join('')}</div>` : '<p class="hint" style="margin:6px 2px 4px">No saved packages yet — name your first one above.</p>'}
+  </div>`;
+  document.body.appendChild(el);
+  requestAnimationFrame(() => el.classList.add('open'));
+  const close = () => { el.classList.remove('open'); setTimeout(() => el.remove(), 200); };
+  if (!list.length) setTimeout(() => el.querySelector('#pknewname').focus(), 250);
+  el.querySelector('.pknew').onsubmit = (e) => {
+    e.preventDefault();
+    const name = el.querySelector('#pknewname').value.trim() || `Package ${PKGS.list.length + 1}`;
+    close(); onPick(createPkg(name), true);
+  };
+  el.onclick = (e) => {
+    if (e.target === el || e.target.closest('[data-s="close"]')) return close();
+    const b = e.target.closest('[data-pid]'); if (!b) return;
+    close(); onPick(pkgById(b.dataset.pid), false);
+  };
+}
+const pickPkgFor = (id) => openPkgPicker({
+  title: `Add ${byId[id].model} to…`,
+  has: (p) => p.items.find((x) => x.id === id)?.qty || 0,
+  onPick: (p) => addToPkg(p, id),
+});
 
 function syncChrome() {
   $('#cmpBadge').textContent = CMP.length || '';
-  $('#pkgBadge').textContent = pkgCount() || '';
+  $('#pkgBadge').textContent = PKGS.list.length || '';
   $('#units').textContent = imp() ? 'ft · lb' : 'm · kg';
   const tray = $('#tray');
   const showTray = CMP.length > 0 && currentRoute().name === 'catalog';
@@ -267,6 +319,7 @@ function currentRoute(hash = location.hash) {
   if (a === 'light' && byId[b] && parts[2] === 'photometrics') return { name: 'photo', id: b };
   if (a === 'light' && byId[b]) return { name: 'detail', id: b };
   if (a === 'compare') return { name: 'compare' };
+  if (a === 'package' && b && pkgById(b)) return { name: 'pkgedit', id: b };
   if (a === 'package') return { name: 'package' };
   if (a === 'pkg' && b) return { name: 'shared', data: parts.slice(1).join('/') };
   return { name: 'catalog' };
@@ -276,12 +329,12 @@ let lastRouteKey = '';
 // In-app navigation trail, so Back can say where it goes.
 const NAV = [];
 function routeLabel(r) {
-  return { catalog: 'Lights', detail: r.id && byId[r.id] ? byId[r.id].model : 'Light', photo: 'Photometrics', compare: 'Compare', package: 'Package', shared: 'Shared package' }[r.name];
+  return { catalog: 'Lights', detail: r.id && byId[r.id] ? byId[r.id].model : 'Light', photo: 'Photometrics', compare: 'Compare', package: 'Packages', pkgedit: r.id && pkgById(r.id) ? pkgTitle(pkgById(r.id)) : 'Package', shared: 'Shared package' }[r.name];
 }
 function backTarget() {
   if (NAV.length > 1) return { hash: NAV[NAV.length - 2], hist: true };
   const r = currentRoute();
-  return { hash: r.name === 'photo' ? `#/light/${r.id}` : '#/', hist: false };
+  return { hash: r.name === 'photo' ? `#/light/${r.id}` : r.name === 'pkgedit' ? '#/package' : '#/', hist: false };
 }
 const backBtn = () => `<button class="back" data-act="back">‹ ${esc(routeLabel(currentRoute(backTarget().hash)))}</button>`;
 function render() {
@@ -292,9 +345,9 @@ function render() {
   }
   const view = $('#view');
   if (lastRouteKey) scrollMem[lastRouteKey] = window.scrollY;
-  ({ catalog: renderCatalog, detail: renderDetail, photo: renderPhoto, compare: renderCompare, package: renderPackage, shared: renderShared })[r.name](view, r);
+  ({ catalog: renderCatalog, detail: renderDetail, photo: renderPhoto, compare: renderCompare, package: renderPackages, pkgedit: renderPackage, shared: renderShared })[r.name](view, r);
   document.querySelectorAll('.tabbar a').forEach((a) => a.classList.toggle('on',
-    a.dataset.tab === ({ catalog: 'lights', detail: 'lights', photo: 'lights', compare: 'compare', package: 'package', shared: 'package' })[r.name]));
+    a.dataset.tab === ({ catalog: 'lights', detail: 'lights', photo: 'lights', compare: 'compare', package: 'package', pkgedit: 'package', shared: 'package' })[r.name]));
   syncChrome();
   window.scrollTo(0, scrollMem[key] || 0);
   lastRouteKey = key;
@@ -519,7 +572,6 @@ function bindExpo(root, rerender) {
 function renderDetail(view, { id }) {
   const l = byId[id];
   const t = TIERS[l.tier];
-  const inPkg = PKG.items.find((x) => x.id === id);
   const accs = compatAccs(l);
   const ax = (f) => (isApprox(l, f) ? ' <span class="approx" title="Approximate">≈</span>' : '');
   const kv = [
@@ -572,7 +624,7 @@ function renderDetail(view, { id }) {
         <div class="herotags">${tags(l)}</div>
         <div class="tierbox">${bars(l.tier, true)}<p><b style="color:var(--text)">${esc(t.eq)}.</b> ${esc(t.use)}</p></div>
         <div class="actions">
-          <button class="btn" data-act="pkg" data-id="${l.id}">+ Add to package${inPkg ? ` (${inPkg.qty})` : ''}</button>
+          <button class="btn" data-act="pkg" data-id="${l.id}">+ Add to package</button>
           <button class="btn ghost" data-act="cmp" data-id="${l.id}">${CMP.includes(l.id) ? '✓ In compare' : 'Add to compare'}</button>
         </div>
       </div>
@@ -910,8 +962,34 @@ function pkgItemHtml(it, idx, editable) {
   </div>`;
 }
 
-function renderPackage(view) {
+function renderPackages(view) {
+  const list = pkgsByRecent();
   view.innerHTML = `
+    <div class="pkhead"><h1>Packages</h1><button class="btn small" id="pnew">+ New package</button></div>
+    ${list.length ? `<div class="pkcards">${list.map((p) => { const T = pkgTotals(p.items); return `<div class="pkcard" data-pid="${p.id}">
+      <a class="pkmain" href="#/package/${p.id}">
+        <span class="pkthumbs">${p.items.length ? p.items.slice(0, 4).map((it) => `<img loading="lazy" src="${esc(imgOf(it.id))}" alt="">`).join('') : '<i>empty</i>'}</span>
+        <span class="pkinfo"><b>${esc(pkgTitle(p))}</b><small>${pkgFixtures(p)} fixture${pkgFixtures(p) === 1 ? '' : 's'}${T.acW ? ` · ${fmtW(T.acW)}` : ''}</small><small class="faint">Edited ${shortDate(p.updated)}</small></span>
+      </a>
+      <div class="pkacts"><button type="button" data-pk="dup">Duplicate</button><button type="button" data-pk="del" class="danger">Delete</button></div>
+    </div>`; }).join('')}</div>
+    <p class="hint">Packages are saved on this device. Tap one to edit or share it.</p>`
+    : `<div class="empty">No packages yet.<br>Tap <b>+ Package</b> on any light while you scout,<br>or start one here.<br><br><a class="btn" href="#/">Browse lights</a></div>`}`;
+  $('#pnew').onclick = () => { const p = createPkg(''); location.hash = `#/package/${p.id}`; setTimeout(() => $('#pname')?.focus(), 50); };
+  view.onclick = (e) => {
+    const b = e.target.closest('[data-pk]'); if (!b) return;
+    const p = pkgById(b.closest('.pkcard').dataset.pid); if (!p) return;
+    if (b.dataset.pk === 'dup') { const c = createPkg(`${pkgTitle(p)} (copy)`, p); toast(`Duplicated as ${pkgTitle(c)}`); renderPackages(view); }
+    else if (b.dataset.pk === 'del' && confirm(`Delete "${pkgTitle(p)}"? This can't be undone.`)) { PKGS.list.splice(PKGS.list.indexOf(p), 1); savePkgs(); renderPackages(view); }
+  };
+}
+
+function renderPackage(view, { id }) {
+  const PKG = pkgById(id);
+  const savePkg = () => touchPkg(PKG);
+  view.onclick = null;
+  view.innerHTML = `
+    ${backBtn()}
     <input class="pkgname" id="pname" placeholder="Package name (e.g. Smith House — Day 2)" value="${esc(PKG.name)}">
     ${PKG.items.length ? '' : `<div class="empty">Your package is empty.<br>Tap <b>+ Package</b> on any light while you scout.<br><br><a class="btn" href="#/">Browse lights</a></div>`}
     <div id="ptotals">${PKG.items.length ? totalsHtml(PKG) : ''}</div>
@@ -922,7 +1000,8 @@ function renderPackage(view) {
         <button class="btn" id="pshare"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M12 3v12M7 8l5-5 5 5M5 13v7h14v-7"/></svg>Share package</button>
       </div>
       <p class="hint">Send it as a PDF, a link that opens in Light Scout, or plain text.</p>
-      <div style="text-align:center;margin-top:14px"><button class="linkbtn" id="pclear" style="color:var(--warn)">Clear package</button></div>` : ''}`;
+` : ''}
+    <div class="pkfoot"><button class="linkbtn" id="pdup">Duplicate package</button><button class="linkbtn" id="pdel" style="color:var(--warn)">Delete package</button></div>`;
 
   const refreshTotals = () => { const t = $('#ptotals'); if (t) t.innerHTML = PKG.items.length ? totalsHtml(PKG) : ''; };
   $('#pname').oninput = (e) => { PKG.name = e.target.value; savePkg(); };
@@ -938,7 +1017,7 @@ function renderPackage(view) {
     else if (act === 'ac') it.batt = false;
     else if (act === 'batt') it.batt = true;
     else return;
-    savePkg(); renderPackage(view);
+    savePkg(); renderPackage(view, { id });
   };
   $('#pitems').onchange = (e) => {
     const t = e.target; if (t.dataset.pact !== 'acc') return;
@@ -958,8 +1037,9 @@ function renderPackage(view) {
 
   if ($('#pshare')) {
     $('#pshare').onclick = () => openShareSheet(PKG);
-    $('#pclear').onclick = () => { if (confirm('Remove everything from this package?')) { PKG = { name: '', notes: '', items: [] }; savePkg(); renderPackage(view); } };
   }
+  $('#pdup').onclick = () => { const c = createPkg(`${pkgTitle(PKG)} (copy)`, PKG); toast('Duplicated — now editing the copy'); location.hash = `#/package/${c.id}`; };
+  $('#pdel').onclick = () => { if (confirm(`Delete "${pkgTitle(PKG)}"? This can't be undone.`)) { PKGS.list.splice(PKGS.list.indexOf(PKG), 1); savePkgs(); location.replace('#/package'); } };
 }
 
 /* ---------- sharing ---------- */
@@ -1063,18 +1143,12 @@ function renderShared(view, { data }) {
     ${p.items.map((it, i) => pkgItemHtml(it, i, false)).join('')}
     ${p.notes ? `<div class="section"><h2>Notes</h2><div class="box"><div class="note" style="white-space:pre-wrap">${esc(p.notes)}</div></div></div>` : ''}
     <div class="sharebar">
-      <button class="btn" id="simport">Save as my package</button>
-      ${PKG.items.length ? '<button class="btn ghost" id="smerge">Add to my package</button>' : ''}
+      <button class="btn" id="simport">Save as new package</button>
+      ${PKGS.list.length ? '<button class="btn ghost" id="smerge">Add to a saved package…</button>' : ''}
     </div>`;
-  $('#simport').onclick = () => {
-    if (PKG.items.length && !confirm('Replace your current package with this one?')) return;
-    PKG = p; savePkg(); location.hash = '#/package';
-  };
+  $('#simport').onclick = () => { const n = createPkg(p.name || '', p); location.hash = `#/package/${n.id}`; };
   const m = $('#smerge');
-  if (m) m.onclick = () => {
-    p.items.forEach((it) => { const ex = PKG.items.find((x) => x.id === it.id); if (ex) { ex.qty += it.qty; ex.acc = [...new Set([...ex.acc, ...it.acc])]; } else PKG.items.push(it); });
-    savePkg(); location.hash = '#/package';
-  };
+  if (m) m.onclick = () => openPkgPicker({ title: 'Add these lights to…', onPick: (t) => { mergeInto(t, p.items); location.hash = `#/package/${t.id}`; } });
 }
 
 /* ---------- global events ---------- */
@@ -1088,8 +1162,7 @@ document.addEventListener('click', (e) => {
       b.textContent = b.closest('.match') ? `${inc ? '✓' : '+'} Compare` : inc ? '✓ In compare' : 'Add to compare';
     }
   } else if (act === 'pkg') {
-    e.preventDefault(); addToPkg(id);
-    if (currentRoute().name === 'detail') b.textContent = `+ Add to package (${PKG.items.find((x) => x.id === id).qty})`;
+    e.preventDefault(); pickPkgFor(id);
   } else if (act === 'cmp-clear') {
     CMP = []; save('ls.cmp', CMP); if (currentRoute().name === 'compare') render(); else syncChrome();
   } else if (act === 'cmp-set') {

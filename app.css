@@ -502,3 +502,35 @@ main { overflow-x: clip; }
 .resultbar .fleft { column-gap: 12px; }
 /* Fixed white sold in several CCTs (one per unit) */
 .tag.wht { background: linear-gradient(90deg, #4a3414, #3a3a3a 55%, #1c3150); color: #f1ede4; }
+
+/* Saved packages */
+.pkhead { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 4px 0 14px; }
+.pkhead h1 { font-size: 24px; }
+.pkcards { display: grid; gap: 10px; }
+@media (min-width: 760px) { .pkcards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.pkcard { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.pkmain { display: flex; gap: 12px; align-items: center; padding: 12px; }
+.pkthumbs { flex: none; width: 92px; height: 92px; display: grid; grid-template-columns: 1fr 1fr; gap: 3px; background: #23262b; border-radius: 10px; padding: 4px; }
+.pkthumbs img { width: 100%; height: 100%; object-fit: contain; min-width: 0; min-height: 0; }
+.pkthumbs i { grid-column: 1 / -1; align-self: center; text-align: center; font-style: normal; font-size: 12px; color: var(--faint); }
+.pkinfo { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.pkinfo b { font-size: 16px; overflow-wrap: anywhere; }
+.pkinfo small { font-size: 13px; color: var(--dim); }
+.pkinfo small.faint { color: var(--faint); font-size: 12px; }
+.pkacts { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
+.pkacts button { background: none; border: 0; padding: 11px; font-size: 14px; color: var(--text); }
+.pkacts button + button { border-left: 1px solid var(--line); }
+.pkacts .danger { color: var(--warn); }
+.pkfoot { display: flex; justify-content: center; gap: 28px; margin-top: 18px; }
+
+/* Package picker sheet */
+.pkpick { max-height: 82vh; display: flex; flex-direction: column; }
+.pknew { display: flex; gap: 8px; margin-bottom: 12px; }
+.pknew input { flex: 1; min-width: 0; background: var(--panel2); border: 1px solid var(--line); border-radius: 11px; padding: 10px 12px; font-size: 16px; color: var(--text); outline: none; }
+.pknew input:focus { border-color: var(--accent); }
+.pklabel { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--dim); margin: 2px 2px 8px; }
+.pklist { overflow-y: auto; -webkit-overflow-scrolling: touch; min-height: 0; }
+.pkpick .sic { font-size: 15px; }
+.pkhas { color: var(--good); }
+.pkthumbs img:only-child { grid-column: 1 / -1; grid-row: 1 / -1; }
+.pkthumbs:has(img:only-child) { grid-template-rows: 1fr; }
