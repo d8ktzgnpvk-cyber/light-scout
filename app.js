@@ -591,6 +591,9 @@ const DIFF_GROUPS = [
 const DIFF = Object.fromEntries(DIFF_GROUPS.flatMap(([, xs]) => xs.map(([k, n, s]) => [k, { n, s }])));
 const DSTACK = loadArr('ls.diff').filter((k) => DIFF[k]);
 const saveDiff = () => save('ls.diff', DSTACK);
+// Each app launch starts fresh: no modifiers, and the Need level back on auto (worked out from the camera settings).
+DSTACK.length = 0; saveDiff();
+if (SET.need) { delete SET.need; if (SET.baseIso) SET.iso = SET.baseIso; save('ls.set', SET); }
 const fmtStop = (s) => (Math.round(s * 100) / 100).toString().replace(/^0\./, '.');
 
 function renderPhoto(view, { id }) {
