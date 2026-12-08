@@ -14,6 +14,7 @@
     color    'daylight' | 'bicolor' | 'fullcolor' | 'tungsten'
     form     'point' | 'fresnel' | 'openface' | 'panel' | 'tube' | 'linear' (batten / bar) | 'mat' | 'pocket' | 'profile' (ellipsoidal)
     cct      [min, max] in K
+    cctOpts  optional: fixed-white fixtures sold in several CCTs (one per unit), e.g. [2700, 3000, 4000, 5000]
     cri, tlci, tm30 (Rf)   numbers (average) or null
     powerW   max power draw at the wall (W). HMI/tungsten: lamp wattage.
     battery  text describing DC/battery options, or null for mains only
@@ -5277,7 +5278,7 @@ window.LIGHTS = [
   {
     id: 'etc-s4-mini-led', brand: 'ETC', model: 'Source Four Mini LED', series: 'Source Four Mini', subtitle: 'LED mini ellipsoidal',
     source: 'LED', color: 'daylight', form: 'pocket',
-    cct: [5000, 5000], cri: 80, tlci: null, tm30: null, gm: null,
+    cct: [2700, 5000], cctOpts: [2700, 3000, 4000, 5000], cri: 80, tlci: null, tm30: null, gm: null,
     powerW: 14, battery: null, ip: 'IP20',
     headKg: 1.2, boxKg: 0, beam: 'Interchangeable lens tubes 19° / 26° / 36° / 50°', mount: [],
     control: ['Phase dimmer'], noise: null,
@@ -5287,7 +5288,7 @@ window.LIGHTS = [
       { c: '36° lens · 5000K', d: 3.048, lux: 331, src: '31 fc @ 10 ft (3,078 cd)', via: 'ETC photometry' },
       { c: '50° lens · 5000K', d: 3.048, lux: 197, src: '18 fc @ 10 ft (1,833 cd)', via: 'ETC photometry' },
     ],
-    notes: 'Fixed white; ordered as 2700K or 3000K (90 CRI) or 3000K, 4000K or 5000K (80 CRI). Figures are the 5000K version. 12W typical.',
+    notes: 'Not tunable: each unit is one fixed white, chosen when ordered: 2700K or 3000K Gallery (90 CRI), or 3000K, 4000K or 5000K standard (80 CRI). CRI shown is the standard version. Photometrics are the 5000K version. 12W typical.',
     tier: 1, img: 'local',
     url: 'https://www.etcconnect.com/Products/Entertainment-Fixtures/Source-Four-Mini/Features/',
   },

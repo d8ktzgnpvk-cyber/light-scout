@@ -500,3 +500,5 @@ main { overflow-x: clip; }
 .rcount { font-size: 13px; margin: -2px 0 8px 2px; }
 .resultbar .active:not([hidden]) { display: contents; }
 .resultbar .fleft { column-gap: 12px; }
+/* Fixed white sold in several CCTs (one per unit) */
+.tag.wht { background: linear-gradient(90deg, #4a3414, #3a3a3a 55%, #1c3150); color: #f1ede4; }

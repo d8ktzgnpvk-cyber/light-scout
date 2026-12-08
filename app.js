@@ -78,7 +78,7 @@ const at3 = () => (imp() ? '@ 10 ft' : '@ 3 m');
 const atRef = (lux3m) => (lux3m == null ? null : imp() ? lux3m * (3 / (10 / M_FT)) ** 2 : lux3m);
 const fmtAt3 = (lux3m) => fmtLux(atRef(lux3m));
 const fmtW = (w) => (w >= 1000 ? `${(w / 1000).toFixed(w % 1000 ? 1 : 0)} kW` : `${w} W`);
-const cctStr = (l) => (l.cct[0] === l.cct[1] ? `${l.cct[0]}K` : `${l.cct[0].toLocaleString()}–${l.cct[1].toLocaleString()}K`);
+const cctStr = (l) => (l.cctOpts ? `${l.cctOpts.map((k) => k.toLocaleString()).join(' / ')}K (one, chosen when ordered)` : l.cct[0] === l.cct[1] ? `${l.cct[0]}K` : `${l.cct[0].toLocaleString()}–${l.cct[1].toLocaleString()}K`);
 /* Tubes and bars: always show the physical length next to the name — photos don't show scale. */
 function lenStr(l) {
   if (!l.lengthMm) return '';
@@ -92,11 +92,13 @@ function lenStr(l) {
 const lenTxt = (l) => (l.lengthMm ? `${lenStr(l)} ${l.form === 'tube' ? 'tube' : 'bar'}` : '');
 const lenTag = (l) => (l.lengthMm ? ` <span class="len">${esc(lenTxt(l))}</span>` : '');
 const nameTxt = (l) => `${l.model}${l.lengthMm ? ` (${lenTxt(l)})` : ''}`;
-const colorStr = (l) => `${COLOR[l.color]} ${cctStr(l)}`;
+// Fixed-white fixtures sold in several CCTs (one per unit) carry cctOpts instead of being tunable.
+const colorName = (l) => (l.cctOpts ? 'Fixed white' : COLOR[l.color]);
+const colorStr = (l) => `${colorName(l)} ${cctStr(l)}`;
 
 /* At-a-glance tags: light source + color type/range (with emitter mix where the maker publishes it). */
 const kShort = (k) => `${+(k / 1000).toFixed(1)}`;
-const cctShort = (l) => (l.cct[0] === l.cct[1] ? `${kShort(l.cct[0])}K` : `${kShort(l.cct[0])}–${kShort(l.cct[1])}K`);
+const cctShort = (l) => (l.cctOpts ? `${l.cctOpts.map(kShort).join('/')}K` : l.cct[0] === l.cct[1] ? `${kShort(l.cct[0])}K` : `${kShort(l.cct[0])}–${kShort(l.cct[1])}K`);
 function emitter(l) {
   const e = l.engine || '';
   if (/RGBWW/.test(e)) return 'RGBWW';
@@ -132,7 +134,8 @@ function tags(l) {
     tungsten: ['t32', cctShort(l)],
     bicolor: ['bi', `BI ${cctShort(l)}`],
     fullcolor: ['full', `${emitter(l)} ${cctShort(l)}`],
-  }[l.color];
+    fixedwhite: ['wht', `WHITE ${cctShort(l)}`],
+  }[l.cctOpts ? 'fixedwhite' : l.color];
   return `<span class="tags"><span class="tag ${src[0]}">${src[1]}</span><span class="tag ${col[0]}" title="${esc(colorStr(l))}${l.engine ? ' · ' + esc(l.engine) : ''}">${esc(col[1])}</span></span>`;
 }
 const bars = (n, big, short) => `<span class="tier${big ? ' big' : ''}"><span class="bars">${[1, 2, 3, 4, 5, 6].map((i) => `<i class="${i <= n ? 'f' : ''}"></i>`).join('')}</span>${esc(short ? TIERS[n].label.split(' / ')[0] : TIERS[n].label)}</span>`;
@@ -344,7 +347,7 @@ const SORTS = {
 function matches(l) {
   const q = F.q.trim().toLowerCase();
   if (q) {
-    const hay = `${l.brand} ${l.series} ${l.model} ${l.subtitle || ''} ${l.source} ${COLOR[l.color]} ${FORM[l.form]}`.toLowerCase();
+    const hay = `${l.brand} ${l.series} ${l.model} ${l.subtitle || ''} ${l.source} ${colorName(l)} ${FORM[l.form]}`.toLowerCase();
     if (!q.split(/\s+/).every((w) => hay.includes(w))) return false;
   }
   if (F.brand.length && !F.brand.includes(l.brand)) return false;
@@ -554,7 +557,7 @@ function renderDetail(view, { id }) {
           <a class="mt" href="#/light/${m.l.id}"><span class="faint">${esc(m.l.brand)}</span> <b>${esc(m.l.model)}</b>${lenTag(m.l)}
             <span class="mo ${Math.abs(m.stops) < 0.25 ? 'same' : ''}">${stopsStr(m.stops)}</span>
             <span class="mc"><span class="${m.type === 0 ? 'same' : ''}">${esc(FORM[m.l.form])}</span> · ${fidelity(m.l) != null ? `${m.l.tlci != null ? 'TLCI' : 'CRI'} ${fidelity(m.l)}` : 'Fidelity n/a'}</span>
-            <span class="mc">${esc(COLOR[m.l.color])} ${esc(cctStr(m.l))}</span>${cctBar(m.l, l)}</a>
+            <span class="mc">${esc(colorName(m.l))} ${esc(cctStr(m.l))}</span>${cctBar(m.l, l)}</a>
           <button class="btn small ghost" data-act="cmp" data-id="${m.l.id}">${CMP.includes(m.l.id) ? '✓' : '+'} Compare</button>
         </div>`;
 
@@ -741,7 +744,7 @@ const ROWS = [
   { k: 'peak', label: () => `Peak ${at3()} (any modifier)`, v: peak3, f: (l) => fmtAt3(peak3(l)), best: 'max' },
   { k: 'throw', label: () => `${fmtLux(luxNeeded())} at`, v: (l) => (lux3(l) ? throwM(lux3(l)) : null), f: (l) => (lux3(l) ? fmtDist(throwM(lux3(l))) : '—'), best: 'max' },
   { k: 'source', label: 'Source', v: (l) => l.source, f: (l) => `${esc(l.source)}<span class="sm">${esc(FORM[l.form])}</span>` },
-  { k: 'color', label: 'Color', v: (l) => COLOR[l.color] },
+  { k: 'color', label: 'Color', v: (l) => colorName(l) },
   { k: 'cct', label: 'CCT range', v: (l) => l.cct[1] - l.cct[0], f: cctStr, best: 'max' },
   { k: 'cri', label: 'CRI', v: (l) => l.cri, best: 'max' },
   { k: 'tlci', label: 'TLCI', v: (l) => l.tlci, best: 'max' },
@@ -990,7 +993,7 @@ function pkgPdfDoc(p) {
       return {
         img: imgOf(l.id),
         title: `${it.qty}× ${l.brand} ${nameTxt(l)}${l.subtitle ? ` (${l.subtitle})` : ''}`,
-        meta: [`${TIERS[l.tier].label} · ${COLOR[l.color]} ${cctStr(l)} · ${power}`],
+        meta: [`${TIERS[l.tier].label} · ${colorName(l)} ${cctStr(l)} · ${power}`],
         lines: [...(acc.length ? [`+ ${acc.join(', ')}`] : []), ...(it.note ? [`Note: ${it.note}`] : [])],
       };
     }),
