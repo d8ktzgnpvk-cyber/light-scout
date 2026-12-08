@@ -406,8 +406,7 @@ function renderCatalog(view) {
     <div class="resultbar">
       <span class="fleft"><button class="fbtn${F.open ? ' on' : ''}" id="ftoggle" type="button" aria-expanded="${F.open}">
         <svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filters <span class="countpill" id="fcount"></span></button>
-        <span class="active" id="active" hidden></span>
-        <span class="muted" id="rcount"></span></span>
+        <span class="active" id="active" hidden></span></span>
       <span style="display:flex;gap:6px;align-items:center">
         <select id="sort" aria-label="Sort">${Object.entries(SORTS).map(([k, [lab]]) => `<option value="${k}"${F.sort === k ? ' selected' : ''}>${lab}</option>`).join('')}</select>
         <button type="button" class="iconbtn" id="vtoggle" aria-label="Toggle grid or list">${F.view === 'grid'
@@ -422,6 +421,7 @@ function renderCatalog(view) {
       </div></div>`).join('')}
       <div class="foot"><button type="button" class="linkbtn" id="fclear">Clear all filters</button><button type="button" class="btn small" id="fdone">Done</button></div>
     </div>
+    <div class="rcount muted" id="rcount"></div>
     <div id="results" class="grid${F.view === 'list' ? ' list' : ''}"></div>`;
 
   const refresh = () => {
@@ -430,8 +430,8 @@ function renderCatalog(view) {
       : `<div class="empty" style="grid-column:1/-1">No lights match.<br><button class="linkbtn" data-act="fclear">Clear filters</button></div>`;
     $('#rcount').textContent = `${list.length} light${list.length === 1 ? '' : 's'}`;
     const n = activeFilterCount(); $('#fcount').textContent = n || ''; $('#fcount').hidden = !n;
-    // Summary of the dropdown's selections, in accent color; tap one to remove it.
-    const sel = GROUPS.filter((g) => !QUICK_GROUPS.includes(g.k)).flatMap((g) => F[g.k].map((v) => [g.k, v, (g.opts.find((o) => o[0] === v) || [v, v])[1]]));
+    // Summary of every selection (brightness and source first), in accent color; tap one to remove it.
+    const sel = [...QUICK_GROUPS.map((k) => GROUPS.find((g) => g.k === k)), ...GROUPS.filter((g) => !QUICK_GROUPS.includes(g.k))].flatMap((g) => F[g.k].map((v) => [g.k, v, (g.opts.find((o) => o[0] === v) || [v, v])[1]]));
     $('#active').hidden = !sel.length;
     $('#active').innerHTML = sel.map(([g, v, lab]) => `<button type="button" class="afilter" data-rm-g="${g}" data-rm-v="${esc(v)}" aria-label="Remove filter ${esc(lab)}">${esc(lab)}<span aria-hidden="true">×</span></button>`).join('')
       + (sel.length ? '<button type="button" class="afilter clear" data-act="fclear">Clear all</button>' : '');

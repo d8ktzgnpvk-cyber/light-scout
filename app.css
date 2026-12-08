@@ -498,3 +498,6 @@ main { overflow-x: clip; }
 
 /* LED is green everywhere it appears as a source */
 .tag.led, .chip.tc.led { background: #123a24; color: #7fe3a6; border-color: #23703f; }
+.rcount { font-size: 13px; margin: -2px 0 8px 2px; }
+.resultbar .active:not([hidden]) { display: contents; }
+.resultbar .fleft { column-gap: 12px; }
