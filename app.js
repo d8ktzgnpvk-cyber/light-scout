@@ -348,7 +348,9 @@ function matches(l) {
   }
   return true;
 }
-const activeFilterCount = () => GROUPS.reduce((n, g) => n + (g.k === 'tier' ? 0 : F[g.k].length), 0);
+// Tier and source have their own buttons above the results, so they aren't counted in or listed under Filters.
+const QUICK_GROUPS = ['tier', 'source'];
+const activeFilterCount = () => GROUPS.reduce((n, g) => n + (QUICK_GROUPS.includes(g.k) ? 0 : F[g.k].length), 0);
 const saveF = () => save('ls.filters', F);
 
 function card(l) {
@@ -383,9 +385,10 @@ function renderCatalog(view) {
     </div>
     <div class="active" id="active" hidden></div>
     <div class="quick" id="quick">${TIERS.slice(1).map((t) => `<button type="button" class="chip" data-g="tier" data-v="${t.n}">${esc(t.label)}<small>${esc(t.eq)}</small></button>`).join('')}</div>
+    <div class="srcbar">${[['Tungsten', 'TUNG'], ['HMI', 'HMI'], ['LED', 'LED']].map(([v, lab]) => `<button type="button" class="chip tc ${CHIPCLS.source[v]}" data-g="source" data-v="${v}" aria-label="${v} only">${lab}</button>`).join('')}</div>
     <div class="filters" id="filters" ${F.open ? '' : 'hidden'}>
       <button type="button" class="fclose" id="fclose" aria-label="Close filters">×</button>
-      ${GROUPS.filter((g) => g.k !== 'tier').map((g) => `<div class="fgroup"><h4>${esc(g.label)}</h4><div class="opts">
+      ${GROUPS.filter((g) => !QUICK_GROUPS.includes(g.k)).map((g) => `<div class="fgroup"><h4>${esc(g.label)}</h4><div class="opts">
         ${g.opts.map(([v, lab, hint]) => `<button type="button" class="chip${CHIPCLS[g.k]?.[v] ? ` tc ${CHIPCLS[g.k][v]}` : ''}" data-g="${g.k}" data-v="${esc(v)}">${esc(lab)}${hint ? `<small>${esc(hint)}</small>` : ''}</button>`).join('')}
       </div></div>`).join('')}
       <div class="foot"><button type="button" class="linkbtn" id="fclear">Clear all filters</button><button type="button" class="btn small" id="fdone">Done</button></div>
@@ -408,7 +411,7 @@ function renderCatalog(view) {
     $('#rcount').textContent = `${list.length} light${list.length === 1 ? '' : 's'}`;
     const n = activeFilterCount(); $('#fcount').textContent = n || ''; $('#fcount').hidden = !n;
     // Summary of the dropdown's selections, in accent color; tap one to remove it.
-    const sel = GROUPS.filter((g) => g.k !== 'tier').flatMap((g) => F[g.k].map((v) => [g.k, v, (g.opts.find((o) => o[0] === v) || [v, v])[1]]));
+    const sel = GROUPS.filter((g) => !QUICK_GROUPS.includes(g.k)).flatMap((g) => F[g.k].map((v) => [g.k, v, (g.opts.find((o) => o[0] === v) || [v, v])[1]]));
     $('#active').hidden = !sel.length;
     $('#active').innerHTML = sel.map(([g, v, lab]) => `<button type="button" class="afilter" data-rm-g="${g}" data-rm-v="${esc(v)}" aria-label="Remove filter ${esc(lab)}">${esc(lab)}<span aria-hidden="true">×</span></button>`).join('')
       + (sel.length > 1 ? '<button type="button" class="afilter clear" data-act="fclear">Clear all</button>' : '');
