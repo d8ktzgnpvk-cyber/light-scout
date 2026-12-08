@@ -131,7 +131,10 @@ const bars = (n, big, short) => `<span class="tier${big ? ' big' : ''}"><span cl
 
 /* Exposure: incident-meter equation E = C·N²/(t·ISO), C = 250 (lux). */
 const shutterT = () => SET.ang / 360 / SET.fps;
-const luxNeeded = () => (250 * SET.t * SET.t) / (shutterT() * SET.iso);
+const luxFromExpo = () => (250 * SET.t * SET.t) / (shutterT() * SET.iso);
+// SET.need (lux) is a target the user typed in; it overrides the camera settings until they change one.
+const luxNeeded = () => (SET.need > 0 ? SET.need : luxFromExpo());
+const expoTxt = (sep = ', ') => (SET.need > 0 ? 'your typed-in target' : [`T${SET.t}`, `ISO ${SET.iso}`, `${SET.fps} fps`, `${SET.ang}°`].join(sep));
 const throwM = (lux3m) => 3 * Math.sqrt(lux3m / luxNeeded());
 
 function compatAccs(l) {
@@ -422,13 +425,26 @@ function expoControls(extra = '') {
     <label>fps ${sel('fps', FPSS, SET.fps, (v) => v)}</label>
     <label>Shutter ${sel('ang', [90, 144, 172.8, 180, 360], SET.ang, (v) => `${v}°`)}</label>
     ${extra}
-    <div class="need">Need<b class="num">${fmtLux(luxNeeded())}</b></div>
+    <label class="need"><span class="needh">${SET.need > 0 ? '<button type="button" class="needauto" data-act="needauto">↺ auto</button> ' : ''}Need</span>
+      <span class="needin"><input class="num${SET.need > 0 ? ' ov' : ''}" type="number" inputmode="decimal" min="0" step="any" data-need value="${Math.round(imp() ? luxNeeded() / LUX_FC : luxNeeded())}" aria-label="Light level needed"><i>${imp() ? 'fc' : 'lux'}</i></span></label>
   </div>`;
 }
 function bindExpo(root, rerender) {
   root.querySelectorAll('select[data-set]').forEach((s) => {
-    s.onchange = () => { SET[s.dataset.set] = +s.value; save('ls.set', SET); rerender(); };
+    s.onchange = () => { SET[s.dataset.set] = +s.value; delete SET.need; save('ls.set', SET); rerender(); };
   });
+  const ni = root.querySelector('[data-need]');
+  if (ni) {
+    ni.onfocus = () => ni.select();
+    ni.onkeydown = (e) => { if (e.key === 'Enter') ni.blur(); };
+    ni.onchange = () => {
+      const v = parseFloat(ni.value);
+      if (v > 0) SET.need = imp() ? v * LUX_FC : v; else delete SET.need;
+      save('ls.set', SET); rerender();
+    };
+  }
+  const na = root.querySelector('[data-act="needauto"]');
+  if (na) na.onclick = (e) => { e.preventDefault(); delete SET.need; save('ls.set', SET); rerender(); };
 }
 
 function renderDetail(view, { id }) {
@@ -474,6 +490,7 @@ function renderDetail(view, { id }) {
         <div class="brand">${esc(l.brand)} · ${esc(l.series)}</div>
         <h1>${esc(l.model)}${lenTag(l)}</h1>
         ${l.subtitle ? `<div class="sub">${esc(l.subtitle)}</div>` : ''}
+        <div class="herotags">${tags(l)}</div>
         <div class="tierbox">${bars(l.tier, true)}<p><b style="color:var(--text)">${esc(t.eq)}.</b> ${esc(t.use)}</p></div>
         <div class="actions">
           <button class="btn" data-act="pkg" data-id="${l.id}">+ Add to package${inPkg ? ` (${inPkg.qty})` : ''}</button>
@@ -487,7 +504,7 @@ function renderDetail(view, { id }) {
         ? `<a class="btn ghost photobtn" href="#/light/${l.id}/photometrics">${PHOTO_ICON}FULL PHOTOMETRICS</a>`
         : `<button class="btn ghost photobtn" disabled title="No published photometric data">${PHOTO_ICON}FULL PHOTOMETRICS</button>`)}
       ${l.photo.length ? `<table class="ptable"><thead><tr><th>Configuration</th><th class="n">${imp() ? '@ 10 ft' : '@ 3 m'}</th><th class="n">Throw*</th></tr></thead><tbody>${photoRows}</tbody></table>
-        <div class="note">* Farthest distance the center of the beam still gives ${fmtLux(luxNeeded())} — enough for T${SET.t} at ISO ${SET.iso}, ${SET.fps} fps, ${SET.ang}°. No diffusion. ★ = manufacturer's standard configuration.</div>`
+        <div class="note">* Farthest distance the center of the beam still gives ${fmtLux(luxNeeded())} — ${SET.need > 0 ? 'your typed-in target' : `enough for ${expoTxt()}`}. No diffusion. ★ = manufacturer's standard configuration.</div>`
         : `<div class="note">${esc(l.brand)} doesn't publish a single photometric figure for this fixture in our dataset. ${l.brand === 'ARRI' ? 'Use the ARRI Photometric app for exact numbers.' : 'Check the manufacturer photometric chart.'} Brightness tier is based on power and source type.</div>`}
     </div></div>
 
@@ -618,7 +635,7 @@ function renderPhoto(view, { id }) {
     </div></div>
 
     <div class="section"><h2>Center of beam by distance${dStops ? ' <span class="dtot sm">with modifiers</span>' : ''}</h2><div class="box">
-      <div class="throwline">Reaches <b class="num">${fmtLux(need)}</b> out to <b class="num">${fmtDist(thr)}</b> <span class="faint">(T${SET.t} · ISO ${SET.iso} · ${SET.fps} fps · ${SET.ang}°)</span></div>
+      <div class="throwline">Reaches <b class="num">${fmtLux(need)}</b> out to <b class="num">${fmtDist(thr)}</b> <span class="faint">(${expoTxt(' · ')})</span></div>
       <table class="ptable photo"><thead><tr><th>Distance</th><th class="n">Level</th><th></th><th class="n">Stops</th>${ang ? '<th class="n">Beam Ø</th>' : ''}</tr></thead><tbody>${table}</tbody></table>
       <div class="note">Green rows give at least the exposure you need; “Stops” is how far above (+) or below (−) it each distance is. The tick on each bar marks your target.
         ${ang ? `Beam Ø uses the ${ang}° angle in the configuration name.` : ''}
@@ -646,7 +663,7 @@ const ROWS = [
   { k: 'tier', label: 'Brightness', v: (l) => l.tier, f: (l) => `${'▮'.repeat(l.tier)}<span class="sm">${esc(TIERS[l.tier].label)}</span>`, best: 'max' },
   { k: 'lux', label: () => `Output ${at3()} (standard)`, v: lux3, f: (l) => (lux3(l) == null ? '—' : `${fmtAt3(lux3(l))}<span class="sm">${esc(stdPhoto(l).c)}</span>`), best: 'max' },
   { k: 'peak', label: () => `Peak ${at3()} (any modifier)`, v: peak3, f: (l) => fmtAt3(peak3(l)), best: 'max' },
-  { k: 'throw', label: () => `Throw for T${SET.t} @ ISO ${SET.iso}`, v: (l) => (lux3(l) ? throwM(lux3(l)) : null), f: (l) => (lux3(l) ? fmtDist(throwM(lux3(l))) : '—'), best: 'max' },
+  { k: 'throw', label: () => (SET.need > 0 ? `Throw to ${fmtLux(luxNeeded())}` : `Throw for T${SET.t} @ ISO ${SET.iso}`), v: (l) => (lux3(l) ? throwM(lux3(l)) : null), f: (l) => (lux3(l) ? fmtDist(throwM(lux3(l))) : '—'), best: 'max' },
   { k: 'source', label: 'Source', v: (l) => l.source, f: (l) => `${esc(l.source)}<span class="sm">${esc(FORM[l.form])}</span>` },
   { k: 'color', label: 'Color', v: (l) => COLOR[l.color] },
   { k: 'cct', label: 'CCT range', v: (l) => l.cct[1] - l.cct[0], f: cctStr, best: 'max' },

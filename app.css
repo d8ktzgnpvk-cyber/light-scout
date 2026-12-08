@@ -228,6 +228,17 @@ main { max-width: 1100px; margin: 0 auto; padding: 12px 14px 24px; outline: none
 .expo select { background: var(--panel2); border: 1px solid var(--line); border-radius: 8px; padding: 5px 6px; font-size: 14px; }
 .expo .need { margin-left: auto; text-align: right; font-size: 13px; }
 .expo .need b { color: var(--accent); font-size: 16px; display: block; }
+.expo .needin { display: flex; align-items: baseline; justify-content: flex-end; gap: 3px; margin-top: 2px; }
+.expo .needin input { width: 4.6em; padding: 4px 6px; text-align: right; border-radius: 8px; border: 1px solid var(--line); background: var(--bg, #111); color: var(--accent); font: inherit; font-size: 16px; font-weight: 700; -moz-appearance: textfield; }
+.expo .needin input::-webkit-outer-spin-button, .expo .needin input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.expo .needin input:focus { outline: none; border-color: var(--accent); }
+.expo .needin input.ov { border-color: var(--accent); }
+.expo .needin i { font-style: normal; color: var(--accent); font-weight: 700; font-size: 14px; }
+.expo .needh { display: block; white-space: nowrap; }
+.needauto { border: 0; background: none; color: var(--dim); font: inherit; font-size: 11px; text-decoration: underline; padding: 0 4px 0 0; cursor: pointer; }
+.herotags { margin: 8px 0 2px; }
+.herotags .tags { gap: 6px; }
+.herotags .tag { font-size: 12px; padding: 3px 8px; }
 
 .accgroup + .accgroup { margin-top: 14px; }
 .accgroup h3 { font-size: 14px; color: var(--text); margin-bottom: 8px; font-weight: 600; }
