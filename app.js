@@ -462,6 +462,7 @@ function card(l) {
       <span class="brand">${esc(l.brand)}${l.series && l.series !== l.model ? ` · ${esc(l.series)}` : ''}</span>
       <span class="model">${esc(l.model)}${lenTag(l)}</span>
       ${tags(l)}
+      ${FORM[l.form] ? `<span class="ctype">${esc(FORM[l.form])}</span>` : ''}
       <span class="tierrow">${bars(l.tier, false, true)}${outTag(l)}</span>
       <span class="specs">${esc(specs)}</span>
       ${F.view === 'list' && lx ? `<span class="out num">${fmtAt3(lx)} ${at3()} <span class="faint">(${esc(stdPhoto(l).c)})</span></span>` : ''}
