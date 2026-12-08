@@ -17,7 +17,10 @@
 <body>
 <header class="topbar">
   <a href="#/" class="logo"><span class="logo-dot"></span>Light Scout</a>
-  <button class="units" id="units" type="button" aria-label="Switch units">ft · lb</button>
+  <span class="topright">
+    <button class="units" id="units" type="button" aria-label="Switch units">ft · lb</button>
+    <a href="#/account" class="acctbtn" id="acctBtn" aria-label="Account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>
+  </span>
 </header>
 
 <main id="view" tabindex="-1"></main>
@@ -36,6 +39,8 @@
 <script src="data/accessories.js"></script>
 <script src="data/images.js"></script>
 <script src="pkgpdf.js"></script>
+<script src="config.js"></script>
+<script src="cloud.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

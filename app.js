@@ -48,6 +48,7 @@ const PKGS = (() => {
   return { list: old && (old.items?.length || old.name || old.notes) ? [{ id: newPkgId(), name: old.name || '', notes: old.notes || '', items: old.items || [], created: now, updated: now }] : [] };
 })();
 PKGS.list.forEach((p) => { p.items = (p.items || []).filter((it) => byId[it.id]); });
+PKGS.gone = PKGS.gone || []; // deleted package ids + when, so the deletion syncs to other devices
 const CMPSORT = { k: null, dir: -1, diff: false };
 
 /* ---------- helpers ---------- */
@@ -239,7 +240,7 @@ function toggleCmp(id) {
   else CMP.push(id);
   save('ls.cmp', CMP); syncChrome(); return true;
 }
-const savePkgs = () => { save('ls.pkgs', PKGS); syncChrome(); };
+const savePkgs = (quiet = false) => { save('ls.pkgs', PKGS); syncChrome(); if (!quiet) syncSoon(); };
 const touchPkg = (p) => { p.updated = Date.now(); savePkgs(); };
 const pkgById = (id) => PKGS.list.find((p) => p.id === id);
 const pkgsByRecent = () => [...PKGS.list].sort((a, b) => b.updated - a.updated);
@@ -250,6 +251,11 @@ function createPkg(name = '', from = null) {
   const now = Date.now();
   const p = { id: newPkgId(), name, notes: from ? from.notes || '' : '', items: from ? JSON.parse(JSON.stringify(from.items)) : [], created: now, updated: now };
   PKGS.list.push(p); savePkgs(); return p;
+}
+function deletePkg(p) {
+  PKGS.list.splice(PKGS.list.indexOf(p), 1);
+  PKGS.gone.push({ id: p.id, updated: Date.now() });
+  savePkgs();
 }
 function mergeInto(p, items) {
   items.forEach((it) => { const ex = p.items.find((x) => x.id === it.id); if (ex) { ex.qty += it.qty; ex.acc = [...new Set([...(ex.acc || []), ...(it.acc || [])])]; } else p.items.push(JSON.parse(JSON.stringify(it))); });
@@ -319,6 +325,7 @@ function currentRoute(hash = location.hash) {
   if (a === 'light' && byId[b] && parts[2] === 'photometrics') return { name: 'photo', id: b };
   if (a === 'light' && byId[b]) return { name: 'detail', id: b };
   if (a === 'compare') return { name: 'compare' };
+  if (a === 'account') return { name: 'account' };
   if (a === 'package' && b && pkgById(b)) return { name: 'pkgedit', id: b };
   if (a === 'package') return { name: 'package' };
   if (a === 'pkg' && b) return { name: 'shared', data: parts.slice(1).join('/') };
@@ -329,7 +336,7 @@ let lastRouteKey = '';
 // In-app navigation trail, so Back can say where it goes.
 const NAV = [];
 function routeLabel(r) {
-  return { catalog: 'Lights', detail: r.id && byId[r.id] ? byId[r.id].model : 'Light', photo: 'Photometrics', compare: 'Compare', package: 'Packages', pkgedit: r.id && pkgById(r.id) ? pkgTitle(pkgById(r.id)) : 'Package', shared: 'Shared package' }[r.name];
+  return { catalog: 'Lights', detail: r.id && byId[r.id] ? byId[r.id].model : 'Light', photo: 'Photometrics', compare: 'Compare', package: 'Packages', pkgedit: r.id && pkgById(r.id) ? pkgTitle(pkgById(r.id)) : 'Package', shared: 'Shared package', account: 'Account' }[r.name];
 }
 function backTarget() {
   if (NAV.length > 1) return { hash: NAV[NAV.length - 2], hist: true };
@@ -345,9 +352,9 @@ function render() {
   }
   const view = $('#view');
   if (lastRouteKey) scrollMem[lastRouteKey] = window.scrollY;
-  ({ catalog: renderCatalog, detail: renderDetail, photo: renderPhoto, compare: renderCompare, package: renderPackages, pkgedit: renderPackage, shared: renderShared })[r.name](view, r);
+  ({ catalog: renderCatalog, detail: renderDetail, photo: renderPhoto, compare: renderCompare, package: renderPackages, pkgedit: renderPackage, shared: renderShared, account: renderAccount })[r.name](view, r);
   document.querySelectorAll('.tabbar a').forEach((a) => a.classList.toggle('on',
-    a.dataset.tab === ({ catalog: 'lights', detail: 'lights', photo: 'lights', compare: 'compare', package: 'package', pkgedit: 'package', shared: 'package' })[r.name]));
+    a.dataset.tab === ({ catalog: 'lights', detail: 'lights', photo: 'lights', compare: 'compare', package: 'package', pkgedit: 'package', shared: 'package', account: '' })[r.name]));
   syncChrome();
   window.scrollTo(0, scrollMem[key] || 0);
   lastRouteKey = key;
@@ -980,7 +987,7 @@ function renderPackages(view) {
     const b = e.target.closest('[data-pk]'); if (!b) return;
     const p = pkgById(b.closest('.pkcard').dataset.pid); if (!p) return;
     if (b.dataset.pk === 'dup') { const c = createPkg(`${pkgTitle(p)} (copy)`, p); toast(`Duplicated as ${pkgTitle(c)}`); renderPackages(view); }
-    else if (b.dataset.pk === 'del' && confirm(`Delete "${pkgTitle(p)}"? This can't be undone.`)) { PKGS.list.splice(PKGS.list.indexOf(p), 1); savePkgs(); renderPackages(view); }
+    else if (b.dataset.pk === 'del' && confirm(`Delete "${pkgTitle(p)}"? This can't be undone.`)) { deletePkg(p); renderPackages(view); }
   };
 }
 
@@ -1039,7 +1046,157 @@ function renderPackage(view, { id }) {
     $('#pshare').onclick = () => openShareSheet(PKG);
   }
   $('#pdup').onclick = () => { const c = createPkg(`${pkgTitle(PKG)} (copy)`, PKG); toast('Duplicated — now editing the copy'); location.hash = `#/package/${c.id}`; };
-  $('#pdel').onclick = () => { if (confirm(`Delete "${pkgTitle(PKG)}"? This can't be undone.`)) { PKGS.list.splice(PKGS.list.indexOf(PKG), 1); savePkgs(); location.replace('#/package'); } };
+  $('#pdel').onclick = () => { if (confirm(`Delete "${pkgTitle(PKG)}"? This can't be undone.`)) { deletePkg(PKG); location.replace('#/package'); } };
+}
+
+/* ---------- account + sync ---------- */
+// Packages are saved on the device first (works offline on a scout); when signed in they also sync
+// to the account. Each package carries an edit time; the newer copy wins.
+const SYNC = { state: 'idle', at: +localStorage.getItem('ls.syncedAt') || 0, err: '' };
+let syncTimer = null, syncing = null, syncAgain = false;
+function syncSoon(ms = 1500) {
+  if (!window.Cloud || !Cloud.user()) return;
+  clearTimeout(syncTimer); syncTimer = setTimeout(syncNow, ms);
+}
+async function syncNow() {
+  if (!window.Cloud || !Cloud.user()) return;
+  if (syncing) { syncAgain = true; return syncing; }
+  syncing = (async () => {
+    SYNC.state = 'syncing'; SYNC.err = ''; syncUi();
+    try {
+      const remote = await Cloud.pullPackages();
+      const rById = Object.fromEntries(remote.map((r) => [r.id, r]));
+      let changed = false;
+      for (const r of remote) {
+        const l = pkgById(r.id), gone = PKGS.gone.find((g) => g.id === r.id);
+        if (r.deleted) {
+          if (l && l.updated <= r.updated) { PKGS.list.splice(PKGS.list.indexOf(l), 1); changed = true; }
+        } else if (!l) {
+          if (!(gone && gone.updated >= r.updated)) { PKGS.list.push({ id: r.id, name: r.name, notes: r.notes, items: (r.items || []).filter((it) => byId[it.id]), created: r.created, updated: r.updated }); changed = true; }
+        } else if (r.updated > l.updated) {
+          Object.assign(l, { name: r.name, notes: r.notes, items: (r.items || []).filter((it) => byId[it.id]), created: r.created, updated: r.updated }); changed = true;
+        }
+      }
+      const rows = [
+        ...PKGS.list.filter((l) => !rById[l.id] || l.updated > rById[l.id].updated)
+          .map((l) => ({ id: l.id, name: l.name || '', notes: l.notes || '', items: l.items, created: l.created || l.updated, updated: l.updated, deleted: false })),
+        ...PKGS.gone.filter((g) => rById[g.id] && !rById[g.id].deleted && g.updated >= rById[g.id].updated) // only ones the account has
+          .map((g) => ({ id: g.id, name: '', notes: '', items: [], created: rById[g.id]?.created || g.updated, updated: g.updated, deleted: true })),
+      ];
+      await Cloud.pushPackages(rows);
+      PKGS.gone = [];
+      savePkgs(true);
+      SYNC.state = 'ok'; SYNC.at = Date.now(); localStorage.setItem('ls.syncedAt', String(SYNC.at));
+      if (changed) refreshPkgViews();
+    } catch (e) {
+      SYNC.state = navigator.onLine === false || e instanceof TypeError ? 'offline' : 'error';
+      SYNC.err = e.message || String(e);
+    } finally {
+      syncing = null; syncUi();
+      if (syncAgain) { syncAgain = false; syncSoon(300); }
+    }
+  })();
+  return syncing;
+}
+// Re-draw package screens after a sync brought changes, unless the user is typing in one.
+function refreshPkgViews() {
+  const r = currentRoute(), a = document.activeElement;
+  if (!['package', 'pkgedit', 'account'].includes(r.name)) return;
+  if (a && /INPUT|TEXTAREA/.test(a.tagName) && $('#view').contains(a)) return;
+  if (r.name === 'pkgedit' && !pkgById(r.id)) { location.replace('#/package'); return; }
+  const y = window.scrollY; render(); window.scrollTo(0, y);
+}
+const ago = (t) => { const s = (Date.now() - t) / 1000; return s < 50 ? 'just now' : s < 3600 ? `${Math.round(s / 60)} min ago` : s < 86400 ? `${Math.round(s / 3600)} hr ago` : shortDate(t); };
+function syncLine() {
+  if (SYNC.state === 'syncing') return 'Syncing…';
+  if (SYNC.state === 'offline') return 'Offline — changes are saved on this phone and will sync when you\'re back online.';
+  if (SYNC.state === 'error') return `Sync problem: ${SYNC.err}`;
+  return SYNC.at ? `Synced ${ago(SYNC.at)}` : 'Not synced yet';
+}
+function syncUi() {
+  const el = $('#syncline'); if (el) { el.textContent = syncLine(); el.className = `syncline ${SYNC.state}`; }
+  const dot = $('#acctBtn'); if (dot) dot.classList.toggle('in', !!(window.Cloud && Cloud.user()));
+}
+
+const AUTH = { step: 'email', email: '', busy: false, msg: '' };
+function renderAccount(view) {
+  const u = window.Cloud && Cloud.user();
+  if (!window.Cloud || !Cloud.enabled) {
+    view.innerHTML = `${backBtn()}<h1 class="acct-h">Account</h1>
+      <div class="box"><div class="note">Accounts aren't switched on yet. Packages are saved on this device.</div></div>`;
+    return;
+  }
+  if (u) {
+    view.innerHTML = `${backBtn()}<h1 class="acct-h">Account</h1>
+      <div class="box acctbox">
+        <div class="acctrow"><span class="faint">Signed in as</span><b>${esc(u.email || 'your account')}</b></div>
+        <div class="acctrow"><span class="faint">Packages</span><b>${PKGS.list.length} saved · backed up to your account</b></div>
+        <div class="acctrow"><span class="faint">Sync</span><span id="syncline" class="syncline ${SYNC.state}">${esc(syncLine())}</span></div>
+      </div>
+      <div class="acctbtns">
+        <button class="btn ghost" id="async">Sync now</button>
+        <button class="btn ghost" id="aout">Sign out</button>
+      </div>
+      <div class="pkfoot"><button class="linkbtn" id="adel" style="color:var(--warn)">Delete account…</button></div>`;
+    $('#async').onclick = () => syncNow();
+    $('#aout').onclick = async () => {
+      if (!confirm('Sign out? Your packages stay in your account and come back when you sign in again. They\'ll be removed from this device.')) return;
+      await syncNow();
+      if (SYNC.state !== 'ok' && !confirm('Some changes haven\'t synced yet (no connection). Sign out anyway and lose them on this device?')) return;
+      await Cloud.signOut();
+      PKGS.list = []; PKGS.gone = []; savePkgs(true); localStorage.removeItem('ls.syncedAt'); SYNC.at = 0; SYNC.state = 'idle';
+      toast('Signed out'); render();
+    };
+    $('#adel').onclick = async () => {
+      if (!confirm('Delete your account? This permanently deletes your account and every package saved to it, on all devices. It can\'t be undone.')) return;
+      if (prompt('Type DELETE to confirm.') !== 'DELETE') return;
+      try {
+        await Cloud.deleteAccount();
+        PKGS.list = []; PKGS.gone = []; savePkgs(true); localStorage.removeItem('ls.syncedAt'); SYNC.at = 0; SYNC.state = 'idle';
+        toast('Account deleted'); render();
+      } catch (e) { alert(`Couldn't delete the account: ${e.message}`); }
+    };
+    return;
+  }
+  const local = PKGS.list.length;
+  view.innerHTML = `${backBtn()}<h1 class="acct-h">Sign in</h1>
+    <p class="muted acct-p">Back up your packages and use them on all your devices. Optional — Light Scout works without an account.${local ? ` The ${local} package${local === 1 ? '' : 's'} on this device will be added to your account.` : ''}</p>
+    ${Cloud.google ? `<button class="btn ghost acct-g" id="agoogle"><svg viewBox="0 0 24 24" aria-hidden="true" class="gic"><path fill="#4285F4" d="M23 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.2a5.3 5.3 0 0 1-2.3 3.5v2.9h3.7c2.2-2 3.4-5 3.4-8.5z"/><path fill="#34A853" d="M12 23.5c3.1 0 5.7-1 7.6-2.8l-3.7-2.9c-1 .7-2.4 1.1-3.9 1.1-3 0-5.5-2-6.4-4.7H1.8v3A11.5 11.5 0 0 0 12 23.5z"/><path fill="#FBBC05" d="M5.6 14.2a6.9 6.9 0 0 1 0-4.4v-3H1.8a11.5 11.5 0 0 0 0 10.4z"/><path fill="#EA4335" d="M12 5.1c1.7 0 3.2.6 4.4 1.7l3.3-3.3A11.5 11.5 0 0 0 1.8 6.8l3.8 3C6.5 7.1 9 5.1 12 5.1z"/></svg>Continue with Google</button>
+      <div class="acct-or"><span>or use your email</span></div>` : ''}
+    ${AUTH.step === 'email' ? `<form id="aemail" class="acctform">
+        <input id="aemailin" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" value="${esc(AUTH.email)}" required>
+        <button class="btn" type="submit"${AUTH.busy ? ' disabled' : ''}>${AUTH.busy ? 'Sending…' : 'Email me a code'}</button>
+      </form>`
+    : `<form id="acode" class="acctform">
+        <p class="muted acct-p" style="margin:0 0 6px">Enter the code we emailed to <b style="color:var(--text)">${esc(AUTH.email)}</b>.</p>
+        <input id="acodein" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="10" placeholder="••••••" class="codein" required>
+        <button class="btn" type="submit"${AUTH.busy ? ' disabled' : ''}>${AUTH.busy ? 'Checking…' : 'Sign in'}</button>
+        <div class="acct-links"><button type="button" class="linkbtn" id="aresend">Send a new code</button><button type="button" class="linkbtn" id="aback">Use a different email</button></div>
+      </form>`}
+    ${AUTH.msg ? `<p class="acct-msg">${esc(AUTH.msg)}</p>` : ''}`;
+  const redraw = () => renderAccount(view);
+  const send = async () => {
+    AUTH.busy = true; AUTH.msg = ''; redraw();
+    try { await Cloud.sendCode(AUTH.email); AUTH.step = 'code'; }
+    catch (e) { AUTH.msg = e.status === 429 ? 'Too many codes requested — wait a minute and try again.' : e.message; }
+    AUTH.busy = false; redraw();
+    setTimeout(() => $('#acodein')?.focus(), 50);
+  };
+  const g = $('#agoogle'); if (g) g.onclick = () => Cloud.signInWithGoogle();
+  const fe = $('#aemail'); if (fe) fe.onsubmit = (e) => { e.preventDefault(); AUTH.email = $('#aemailin').value.trim(); send(); };
+  const fc = $('#acode');
+  if (fc) {
+    fc.onsubmit = async (e) => {
+      e.preventDefault();
+      const code = $('#acodein').value.replace(/\D/g, '');
+      AUTH.busy = true; AUTH.msg = ''; redraw();
+      try { await Cloud.verifyCode(AUTH.email, code); AUTH.step = 'email'; AUTH.msg = ''; toast('Signed in'); syncNow(); }
+      catch (e2) { AUTH.msg = /expired|invalid/i.test(e2.message) ? 'That code is wrong or has expired. Check the latest email or send a new code.' : e2.message; }
+      AUTH.busy = false; render();
+    };
+    $('#aresend').onclick = send;
+    $('#aback').onclick = () => { AUTH.step = 'email'; AUTH.msg = ''; redraw(); };
+  }
 }
 
 /* ---------- sharing ---------- */
@@ -1176,7 +1333,17 @@ document.addEventListener('click', (e) => {
 });
 $('#units').onclick = () => { SET.units = imp() ? 'met' : 'imp'; save('ls.set', SET); const y = window.scrollY; render(); window.scrollTo(0, y); };
 window.addEventListener('hashchange', render);
-render();
+(async () => {
+  if (window.Cloud && Cloud.enabled) {
+    const r = await Cloud.finishRedirect(); // back from Google sign-in
+    if (r === 'signed-in') toast('Signed in');
+    else if (r) AUTH.msg = r;
+    Cloud.onChange(syncUi);
+    window.addEventListener('online', () => syncSoon(200));
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') syncSoon(200); });
+  }
+  render(); syncUi(); syncSoon(300);
+})();
 
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   navigator.serviceWorker.register('sw.js').catch(() => {});

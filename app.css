@@ -534,3 +534,29 @@ main { overflow-x: clip; }
 .pkhas { color: var(--good); }
 .pkthumbs img:only-child { grid-column: 1 / -1; grid-row: 1 / -1; }
 .pkthumbs:has(img:only-child) { grid-template-rows: 1fr; }
+
+/* Account */
+.topright { display: flex; align-items: center; gap: 8px; }
+.acctbtn { position: relative; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel2); display: grid; place-items: center; color: var(--dim); }
+.acctbtn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.acctbtn.in { color: var(--accent); border-color: var(--accent); }
+.acctbtn.in::after { content: ""; position: absolute; right: -1px; bottom: -1px; width: 9px; height: 9px; border-radius: 50%; background: var(--good); border: 2px solid var(--bg); }
+.acct-h { font-size: 24px; margin: 2px 0 8px; }
+.acct-p { font-size: 14px; margin: 0 0 16px; line-height: 1.45; }
+.acctform { display: grid; gap: 10px; }
+.acctform input { width: 100%; background: var(--panel2); border: 1px solid var(--line); border-radius: 12px; padding: 13px 14px; font-size: 17px; color: var(--text); outline: none; }
+.acctform input:focus { border-color: var(--accent); }
+.acctform .btn { padding: 13px 16px; font-size: 15px; }
+.codein { letter-spacing: .35em; text-align: center; font-size: 22px !important; font-weight: 700; font-variant-numeric: tabular-nums; }
+.acct-links { display: flex; justify-content: space-between; margin-top: 4px; }
+.acct-msg { color: var(--warn); font-size: 14px; margin: 12px 2px 0; }
+.acct-g { width: 100%; padding: 13px 16px; font-size: 15px; gap: 10px; }
+.gic { width: 18px; height: 18px; }
+.acct-or { display: flex; align-items: center; gap: 10px; margin: 16px 0; color: var(--faint); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+.acct-or::before, .acct-or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.acctbox .acctrow { display: grid; grid-template-columns: 100px 1fr; gap: 10px; padding: 11px 13px; border-top: 1px solid var(--line); font-size: 14px; }
+.acctbox .acctrow:first-child { border-top: 0; }
+.acctrow b { overflow-wrap: anywhere; font-weight: 600; }
+.syncline.ok { color: var(--good); }
+.syncline.error, .syncline.offline { color: var(--warn); }
+.acctbtns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
