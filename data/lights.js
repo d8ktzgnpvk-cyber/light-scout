@@ -704,7 +704,7 @@ window.LIGHTS = [
     id: 'ar-skypanel-s60-c', brand: 'ARRI', model: 'SkyPanel S60-C', series: 'SkyPanel Classic', use: 'Industry-standard full-color soft panel; soft key, fill, top light and color effects.',
     source: 'LED', color: 'fullcolor', form: 'panel',
     cct: [2800, 10000], cri: 95, tlci: 90, tm30: null, gm: 'Full ±G', engine: 'RGBW',
-    powerW: 400, battery: 'DC 23–36V (full output)', ip: 'IP20',
+    powerW: 400, battery: 'DC 23–36V (50% output)', ip: 'IP20',
     headKg: 12.9, boxKg: 3.7, beam: '105° soft', mount: ['SkyPanel S60'],
     control: ['On-board', 'DMX/RDM', 'CRMX', 'Art-Net/sACN'], noise: null,
     photo: [
