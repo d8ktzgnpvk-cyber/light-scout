@@ -642,7 +642,7 @@ function renderDetail(view, { id }) {
         <div class="brand">${esc(l.brand)}${l.series && l.series !== l.model ? ` · ${esc(l.series)}` : ''}</div>
         <h1>${esc(l.model)}${lenTag(l)}</h1>
         ${l.subtitle ? `<div class="sub">${esc(l.subtitle)}</div>` : ''}
-        <div class="herotags">${tags(l)}</div>
+        <div class="herotags">${tags(l)}<span class="tag type">${esc(FORM[l.form])}</span></div>
         <div class="tierbox">${bars(l.tier, true)}<p><b style="color:var(--text)">${esc(t.eq)}.</b> ${esc(t.use)}</p></div>
         <div class="actions">
           <button class="btn" data-act="pkg" data-id="${l.id}">+ Add to package</button>

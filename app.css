@@ -140,6 +140,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 12px 14px 24px; outline: none
 .tag.bi, .chip.tc.bi { background: linear-gradient(90deg, #6a4210, #1b3c6a); color: #fff; }
 .tag.full, .chip.tc.full { background: linear-gradient(90deg, #7a1f33, #7a5a12, #1f6a3a, #1c4f86, #5a2a8a); color: #fff; }
 .chip.tc { color: #fff; }
+.tag.type { background: transparent; color: var(--accent2, #8fd8ff); border-color: rgba(143,216,255,.45); text-transform: uppercase; }
 .tag.out { border-color: rgba(255, 255, 255, .18); font-variant-numeric: tabular-nums; }
 .tag.out.none { background: transparent; color: var(--faint); border-style: dashed; }
 .chip.tc.k10 { background: #1d3557; color: #b9d6ff; border-color: #2d5185; }

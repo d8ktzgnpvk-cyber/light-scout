@@ -1,6 +1,6 @@
 // Offline support: precache the app, data and every product photo, then serve cache-first.
 // Bump VERSION whenever app files or data change so phones pick up the update.
-const VERSION = 'ls-v64';
+const VERSION = 'ls-v65';
 self.window = self;
 importScripts('data/images.js');
 
@@ -13,7 +13,8 @@ const SHELL = [
 self.addEventListener('install', (e) => {
   e.waitUntil((async () => {
     const cache = await caches.open(VERSION);
-    await cache.addAll(SHELL);
+    // cache: 'reload' skips the browser's HTTP cache so a new version never stores a stale copy.
+    await cache.addAll(SHELL.map((u) => new Request(u, { cache: 'reload' })));
     // Photos are added one by one so a single missing file can't break the install.
     await Promise.all(Object.values(self.IMAGES || {}).map((u) => cache.add(u).catch(() => {})));
     await self.skipWaiting();
