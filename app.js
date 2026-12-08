@@ -448,6 +448,22 @@ const pickPkgFor = (id) => {
     onPick: (p) => { setActivePkg(p); addToPkg(p, id); },
   });
 };
+// Light card's package cell: "+ Package", or a green − qty + stepper once the light is in the active package.
+function pkCellHtml(id) {
+  const a = activePkg(), q = a ? (a.items.find((x) => x.id === id)?.qty || 0) : 0;
+  if (!q) return `<button type="button" class="pkcell" data-act="pkg" data-id="${id}">+ Package</button>`;
+  return `<span class="pkcell pkstep" title="${esc(`${q} in ${pkgTitle(a)}`)}">
+    <button type="button" data-act="pkdec" data-id="${id}" aria-label="One less in ${esc(pkgTitle(a))}">−</button>
+    <b class="num" aria-label="${q} in package">${q}</b>
+    <button type="button" data-act="pkinc" data-id="${id}" aria-label="One more in ${esc(pkgTitle(a))}">+</button></span>`;
+}
+function stepPkg(id, d) {
+  const a = activePkg(); if (!a) return;
+  const i = a.items.findIndex((x) => x.id === id); if (i < 0) return;
+  a.items[i].qty += d;
+  if (a.items[i].qty <= 0) { a.items.splice(i, 1); toast(`Removed ${byId[id].model} from ${pkgTitle(a)}`); }
+  touchPkg(a);
+}
 const chooseActivePkg = () => openPkgPicker({
   title: 'Add lights to…', cur: activePkg()?.id,
   onPick: (p) => { setActivePkg(p); toast(`Adding lights to ${fullTitle(p)}`); },
@@ -475,6 +491,8 @@ function syncChrome() {
     c.classList.toggle('sel', on);
     const b = c.querySelector('[data-act="cmp"]');
     if (b) { b.classList.toggle('on', on); b.textContent = on ? '✓ Compare' : 'Compare'; }
+    const pc = c.querySelector('.pkcell');
+    if (pc) { const h = pkCellHtml(c.dataset.id); if (pc.outerHTML.replace(/\s+/g, ' ') !== h.replace(/\s+/g, ' ')) pc.outerHTML = h; }
   });
 }
 
@@ -630,7 +648,7 @@ function card(l) {
     </a>
     <div class="card-actions">
       <button type="button" data-act="cmp" data-id="${l.id}">Compare</button>
-      <button type="button" data-act="pkg" data-id="${l.id}">+ Package</button>
+      ${pkCellHtml(l.id)}
     </div>
   </article>`;
 }
@@ -1223,7 +1241,7 @@ function startRename(el) {
 }
 function pkCardHtml(p) {
   const T = pkgTotals(p.items), lv = lastVer(p), sent = p.shares[p.shares.length - 1];
-  const verLine = lv ? `v${isDirty(p) ? `${lv.n} + edits` : lv.n}${sent ? ` · sent ${shortDate(sent.at)}` : ' · not sent'}` : 'No versions yet';
+  const verLine = lv ? `v${isDirty(p) ? `${lv.n} + edits` : lv.n}${sent ? ` · sent ${shortDate(sent.at)}` : ' · not sent'}` : 'v1 · not sent';
   return `<div class="pkcard" data-pid="${p.id}">
     <a class="pkmain" href="#/package/${p.id}">
       <span class="pkthumbs">${p.items.length ? p.items.slice(0, 4).map((it) => `<img loading="lazy" src="${esc(imgOf(it.id))}" alt="">`).join('') : '<i>empty</i>'}</span>
@@ -1250,7 +1268,7 @@ function renderPackages(view) {
     const ps = pkgsIn(j.id);
     return `<section class="projsec">
       <div class="projhd"><div class="projname"><a class="projlink" href="#/project/${j.id}"><b class="rename" data-ren="proj" data-id="${j.id}" title="Rename"><span>${esc(projTitle(j))}</span></b><i class="projgo" aria-label="Open project">›</i></a>
-        <span class="projmeta"><a href="#/project/${j.id}"><small>${ps.length} package${ps.length === 1 ? '' : 's'} · edited ${shortDate(projActivity(j))}</small></a><button class="addpk" data-jadd="${j.id}">+ Package</button></span></div></div>
+        <span class="projmeta"><button class="addpk" data-jadd="${j.id}">+ Package</button><a href="#/project/${j.id}"><small>${ps.length} package${ps.length === 1 ? '' : 's'} · edited ${shortDate(projActivity(j))}</small></a></span></div></div>
       ${ps.length ? `<div class="pkcards">${ps.map(pkCardHtml).join('')}</div>` : '<p class="hint" style="margin:0 2px">No packages yet — add Main unit, 2nd unit, a stage or a location.</p>'}
     </section>`;
   };
@@ -1258,7 +1276,7 @@ function renderPackages(view) {
     <div class="pkhead"><h1>Projects</h1><div class="pkheadbtns"><button class="btn small ghost" id="jnew">+ Project</button></div></div>
     ${projs.length || loose.length ? `${projs.map(projHtml).join('')}
       ${loose.length ? `<section class="projsec"><div class="projhd"><div class="projname"><b class="noproj">No project</b>
-        <span class="projmeta"><small>${loose.length} package${loose.length === 1 ? '' : 's'}</small><button class="addpk" data-jadd="">+ Package</button></span></div></div>
+        <span class="projmeta"><button class="addpk" data-jadd="">+ Package</button><small>${loose.length} package${loose.length === 1 ? '' : 's'}</small></span></div></div>
         <div class="pkcards">${loose.map(pkCardHtml).join('')}</div></section>` : ''}`
     : `<div class="empty">No packages yet.<br>Start a project (e.g. a commercial), then add<br>a package for each unit, stage or location.<br><br><button class="btn" id="jnew2">+ New project</button><br><br><a class="linkbtn" href="#/">or browse lights first</a></div>`}`;
   const newProj = async () => {
@@ -1318,7 +1336,7 @@ function versionsHtml(P) {
       <button class="btn small ghost" id="vsave">Save version</button>
       ${cmp ? `<a class="btn small ghost" href="#/package/${P.id}/compare/${cmp}">Compare</a>` : ''}</span></div>
     <div class="vstrip" id="vstrip">${vs.map((v) => { const sn = sentOf(P, v.n).length; return `<a class="vchip${sn ? ' sent' : ''}" href="#/package/${P.id}/v/${v.n}"><b>v${v.n}</b><small>${shortDate(v.at)}</small>${v.label ? `<small class="vl">${esc(v.label)}</small>` : ''}${sn ? `<i>sent${sn > 1 ? ` ×${sn}` : ''}</i>` : ''}</a>`; }).join('')}
-      ${dirty ? `<span class="vchip cur"><b>Current</b><small>${lv ? `edited since v${lv.n}` : 'not saved yet'}</small></span>` : ''}</div>
+      ${dirty ? `<span class="vchip cur"><b>Current</b><small>${lv ? `edited since v${lv.n}` : 'v1 draft'}</small></span>` : ''}</div>
     ${shares.length ? `<div class="sentlog"><h3>Sent</h3>${shares.map((s) => `<div class="sentrow"><span><a href="#/package/${P.id}/v/${s.v}"><b>v${s.v}</b></a> · ${esc(s.how)} · ${fmtWhen(s.at)}</span><button class="linkbtn" data-sto="${s.i}">${s.to ? `to ${esc(s.to)}` : '+ who'}</button></div>`).join('')}</div>`
       : '<p class="hint">Sharing saves the list as a version and logs when it was sent, so you can look back and compare.</p>'}
   </div>`;
@@ -1816,6 +1834,8 @@ document.addEventListener('click', (e) => {
     }
   } else if (act === 'pkg') {
     e.preventDefault(); pickPkgFor(id);
+  } else if (act === 'pkinc' || act === 'pkdec') {
+    e.preventDefault(); stepPkg(id, act === 'pkinc' ? 1 : -1);
   } else if (act === 'cmp-clear') {
     CMP = []; save('ls.cmp', CMP); if (currentRoute().name === 'compare') render(); else syncChrome();
   } else if (act === 'cmp-set') {

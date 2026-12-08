@@ -711,3 +711,11 @@ a.projname b.rename.editing::after { content: none; }
 .projmeta { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; margin-top: 3px; }
 .addpk { background: none; border: 0; padding: 2px 0; font: inherit; font-size: 13px; font-weight: 650; color: var(--accent); cursor: pointer; }
 .addpk:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Light card: green qty stepper when the light is in the active package */
+.card-actions .pkcell + .pkcell, .card-actions > button + .pkstep { border-left: 1px solid var(--line); }
+.pkstep { display: flex; align-items: center; justify-content: space-between; color: var(--good); background: rgba(70, 200, 120, .08); }
+.card-actions .pkstep button { flex: 1; color: var(--good); font-size: 18px; font-weight: 600; line-height: 1; padding: 7px 4px; border: 0; }
+.card-actions .pkstep button + b + button { border-left: 0; }
+.pkstep b { font-size: 15px; min-width: 1.5em; text-align: center; }
+.grid.list .card-actions .pkstep { border-left: 0; border-top: 1px solid var(--line); }
