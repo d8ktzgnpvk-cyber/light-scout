@@ -464,17 +464,16 @@ main { overflow-x: clip; }
 .cmpsw .chip.on { opacity: 1; box-shadow: 0 0 0 2px var(--accent); }
 .cmpsw .chip.tc.on::before { content: none; }
 
-/* Filters: main button on the results row */
+/* Filters: main button on the results row. Same scheme as chips: outlined = closed, filled amber = open/selected. */
 .fleft { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .fbtn {
-  height: 42px; padding: 0 16px; border-radius: 12px; border: 0; background: var(--accent); color: var(--accent-ink);
+  height: 42px; padding: 0 16px; border-radius: 12px; border: 2px solid var(--accent); background: rgba(255, 180, 60, .1); color: var(--accent);
   display: inline-flex; align-items: center; gap: 7px; font-size: 15px; font-weight: 700; white-space: nowrap;
-  box-shadow: 0 4px 14px rgba(255, 180, 60, .25);
 }
 .fbtn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2.4; stroke-linecap: round; }
-.fbtn .countpill { background: var(--accent-ink); color: var(--accent); }
-.fbtn.on { background: var(--panel2); color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
-.fbtn.on .countpill { background: var(--accent); color: var(--accent-ink); }
+.fbtn .countpill { background: var(--accent); color: var(--accent-ink); }
+.fbtn.on { background: var(--accent); color: var(--accent-ink); box-shadow: 0 4px 14px rgba(255, 180, 60, .25); }
+.fbtn.on .countpill { background: var(--accent-ink); color: var(--accent); }
 .resultbar #rcount { white-space: nowrap; font-size: 14px; }
 .resultbar + .filters { margin: 0 0 12px; }
 .resultbar .fleft { flex: none; }
