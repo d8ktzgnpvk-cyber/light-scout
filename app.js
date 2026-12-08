@@ -551,7 +551,7 @@ const DIFF_GROUPS = [
   ]],
   ['Silks & cloth', [
     ['qsilk', '¼ Silk', 0.33], ['hsilk', '½ Silk', 0.67], ['csilk', 'Full Silk (China)', 1],
-    ['silent', 'Silent Frost', 1], ['magic', 'Magic Cloth', 1.5], ['ultra', 'Ultrabounce (thru)', 2.5],
+    ['silent', 'Silent Frost', 1], ['magic', 'Magic Cloth', 1.5],
     ['bmus', 'Bleached Muslin', 2], ['umus', 'Unbleached Muslin', 2.5],
   ]],
 ];
@@ -609,9 +609,11 @@ function renderPhoto(view, { id }) {
 
     <div class="section"><h2>Modifiers${dStops ? ` <span class="dtot num">−${fmtStop(dStops)} stops</span>` : ''}</h2><div class="box diffbox">
       ${DSTACK.length ? `<div class="dstack">${DSTACK.map((k, i) => `<button type="button" class="dlayer" data-drm="${i}" aria-label="Remove ${esc(DIFF[k].n)}"><span>${esc(DIFF[k].n)}</span><span class="num faint">−${fmtStop(DIFF[k].s)}</span><b>×</b></button>`).join('')}<button type="button" class="dclear" data-act="dclear">Clear</button></div>`
-        : '<div class="faint dempty">No modifiers added. Tap below to add layers; tap one again to stack it twice.</div>'}
+        : '<div class="faint dempty">No modifiers added. Tap below to add layers; use − / + to stack more of one.</div>'}
       <button type="button" class="dtoggle" data-act="dtoggle">${PH.open ? 'Hide modifier list ▴' : 'Add diffusion / grid / silk ▾'}</button>
-      ${PH.open ? DIFF_GROUPS.map(([g, xs]) => `<div class="dgroup"><div class="dgh">${esc(g)}</div><div class="opts">${xs.map(([k, n, st]) => { const c = DSTACK.filter((x) => x === k).length; return `<button type="button" class="chip${c ? ' on' : ''}" data-dadd="${k}">${esc(n)} <span class="num faint">−${fmtStop(st)}</span>${c > 1 ? ` <b>×${c}</b>` : ''}</button>`; }).join('')}</div></div>`).join('') : ''}
+      ${PH.open ? DIFF_GROUPS.map(([g, xs]) => `<div class="dgroup"><div class="dgh">${esc(g)}</div><div class="opts">${xs.map(([k, n, st]) => { const c = DSTACK.filter((x) => x === k).length; return c
+        ? `<span class="chip on dsel"><button type="button" class="dstep" data-ddec="${k}" aria-label="One less ${esc(n)}">−</button><span class="dname">${esc(n)} <span class="num faint">−${fmtStop(st)}</span>${c > 1 ? ` <b>×${c}</b>` : ''}</span><button type="button" class="dstep" data-dadd="${k}" aria-label="One more ${esc(n)}">+</button><button type="button" class="dstep dx" data-dx="${k}" aria-label="Remove ${esc(n)}">×</button></span>`
+        : `<button type="button" class="chip" data-dadd="${k}">${esc(n)} <span class="num faint">−${fmtStop(st)}</span></button>`; }).join('')}</div></div>`).join('') : ''}
       <div class="note">Stop losses are typical center-beam figures and add up when stacked; actual loss varies with the frame's distance from the source. Diffusion also widens and softens the beam.</div>
     </div></div>
 
@@ -632,6 +634,8 @@ function renderPhoto(view, { id }) {
   bindExpo(view, rerender);
   view.querySelectorAll('[data-ci]').forEach((b) => { b.onclick = () => { PH.cfg[id] = +b.dataset.ci; rerender(); }; });
   view.querySelectorAll('[data-dadd]').forEach((b) => { b.onclick = () => { DSTACK.push(b.dataset.dadd); saveDiff(); rerender(); }; });
+  view.querySelectorAll('[data-ddec]').forEach((b) => { b.onclick = () => { const i = DSTACK.lastIndexOf(b.dataset.ddec); if (i >= 0) DSTACK.splice(i, 1); saveDiff(); rerender(); }; });
+  view.querySelectorAll('[data-dx]').forEach((b) => { b.onclick = () => { for (let i = DSTACK.length - 1; i >= 0; i--) if (DSTACK[i] === b.dataset.dx) DSTACK.splice(i, 1); saveDiff(); rerender(); }; });
   view.querySelectorAll('[data-drm]').forEach((b) => { b.onclick = () => { DSTACK.splice(+b.dataset.drm, 1); saveDiff(); rerender(); }; });
   view.querySelector('[data-act="dtoggle"]').onclick = () => { PH.open = !PH.open; rerender(); };
   const dc = view.querySelector('[data-act="dclear"]'); if (dc) dc.onclick = () => { DSTACK.length = 0; saveDiff(); rerender(); };

@@ -394,6 +394,12 @@ h1 .len { font-size: 13px; vertical-align: 4px; }
 .dempty { font-size: 13px; }
 .dtoggle { display: block; width: 100%; margin-top: 10px; padding: 9px; border-radius: 10px; border: 1px dashed var(--line, #444); background: none; color: var(--accent); font: inherit; font-size: 14px; }
 .dgroup { margin-top: 12px; }
+.chip.dsel { display: inline-flex; align-items: center; gap: 2px; padding: 0 4px; }
+.chip.dsel .dname { padding: 0 4px; white-space: nowrap; }
+.chip.dsel .faint { color: rgba(27, 19, 5, .65); }
+.dstep { min-width: 30px; height: 30px; border: 0; border-radius: 999px; background: rgba(0, 0, 0, .16); color: var(--accent-ink); font: inherit; font-size: 18px; font-weight: 700; line-height: 1; cursor: pointer; }
+.dstep:active { background: rgba(0, 0, 0, .3); }
+.dstep.dx { margin-left: 2px; font-size: 16px; }
 .dgh { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--faint); margin-bottom: 6px; }
 
 .expo .photobtn { margin-left: auto; align-self: flex-end; padding: 8px 12px; font-size: 12px; font-weight: 700; letter-spacing: .04em; white-space: nowrap; }
