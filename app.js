@@ -71,7 +71,7 @@ const wClass = (l) => { const w = weightKg(l); return w == null ? null : WCLS.fi
 const norm3 = (p) => p.lux * (p.d / 3) ** 2; // inverse square to 3 m
 const stdPhoto = (l) => l.photo.find((p) => p.std) || l.photo[0] || null;
 const lux3 = (l) => { const p = stdPhoto(l); return p ? norm3(p) : null; };
-const peak3 = (l) => (l.photo.length ? Math.max(...l.photo.map(norm3)) : null);
+const peak3 = (l) => { const ps = l.photo.filter((p) => !p.multi); return ps.length ? Math.max(...ps.map(norm3)) : null; }; // multi: rows for several units together don't count as one light's peak
 const isApprox = (l, f) => (l.approx || []).includes(f);
 
 function fmtKg(kg, dec) {

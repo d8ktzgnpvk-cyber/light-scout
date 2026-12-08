@@ -595,6 +595,10 @@ window.LIGHTS = [
     photo: [
       { c: 'Light only', d: 3, lux: 13470, std: true },
       { c: 'FL-MT25 Fresnel – spot (16°)', d: 3, lux: 103000 },
+      { c: 'FL-MT25 Fresnel – flood (48°)', d: 3, lux: 25240 },
+      { c: '×4 in FR-MT25 frame – light only', d: 10, lux: 4630, src: '4,630 lux @ 10 m (5600K)', via: 'NANLUX', multi: 4 },
+      { c: '×4 in FR-MT25 frame – Fresnel spot (16°)', d: 10, lux: 35400, src: '35,400 lux @ 10 m (5600K)', via: 'NANLUX', multi: 4 },
+      { c: '×4 in FR-MT25 frame – Fresnel flood (48°)', d: 10, lux: 9160, src: '9,160 lux @ 10 m (5600K)', via: 'NANLUX', multi: 4 },
     ],
     notes: 'AC 100–240V, 28A max. Power supply is built in.',
     tier: 5, img: 'https://cdn-aliyun.nanlux.com/release/1779072049781-054879-143418916-Matrix-2500B%2B2500C_%E4%B8%BB%E5%9B%BE%EF%BC%88%E8%8B%B1%E6%96%87%EF%BC%89.png',
@@ -609,6 +613,11 @@ window.LIGHTS = [
     control: ['On-board', 'NANLINK app', 'DMX/RDM', 'CRMX', 'Art-Net/sACN', 'NFC'], noise: null,
     photo: [
       { c: 'Light only', d: 3, lux: 9570, std: true },
+      { c: 'FL-MT25 Fresnel – spot (16°)', d: 3, lux: 67900 },
+      { c: 'FL-MT25 Fresnel – flood (48°)', d: 3, lux: 16300 },
+      { c: '×4 in FR-MT25 frame – light only', d: 10, lux: 3380, src: '3,380 lux @ 10 m (5600K)', via: 'NANLUX', multi: 4 },
+      { c: '×4 in FR-MT25 frame – Fresnel spot (16°)', d: 10, lux: 23050, src: '23,050 lux @ 10 m (5600K)', via: 'NANLUX', multi: 4 },
+      { c: '×4 in FR-MT25 frame – Fresnel flood (48°)', d: 10, lux: 5810, src: '5,810 lux @ 10 m (5600K)', via: 'NANLUX', multi: 4 },
     ],
     notes: 'AC 100–240V, 28A max. Power supply is built in.',
     tier: 5, img: 'https://cdn-aliyun.nanlux.com/release/1779072049781-054879-143418916-Matrix-2500B%2B2500C_%E4%B8%BB%E5%9B%BE%EF%BC%88%E8%8B%B1%E6%96%87%EF%BC%89.png',
