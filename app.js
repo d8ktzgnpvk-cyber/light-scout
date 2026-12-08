@@ -433,9 +433,10 @@ function renderCatalog(view) {
     const n = activeFilterCount(); $('#fcount').textContent = n || ''; $('#fcount').hidden = !n;
     // Summary of every selection (brightness and source first), in accent color; tap one to remove it.
     const sel = [...QUICK_GROUPS.map((k) => GROUPS.find((g) => g.k === k)), ...GROUPS.filter((g) => !QUICK_GROUPS.includes(g.k))].flatMap((g) => F[g.k].map((v) => [g.k, v, (g.opts.find((o) => o[0] === v) || [v, v])[1]]));
-    $('#active').hidden = !sel.length;
-    $('#active').innerHTML = sel.map(([g, v, lab]) => `<button type="button" class="afilter" data-rm-g="${g}" data-rm-v="${esc(v)}" aria-label="Remove filter ${esc(lab)}">${esc(lab)}<span aria-hidden="true">×</span></button>`).join('')
-      + (sel.length ? '<button type="button" class="afilter clear" data-act="fclear">Clear all</button>' : '');
+    const q = F.q.trim();
+    $('#active').hidden = !sel.length && !q;
+    $('#active').innerHTML = (q ? `<button type="button" class="afilter" data-rm-q="1" aria-label="Clear search ${esc(q)}">“${esc(q)}”<span aria-hidden="true">×</span></button>` : '') + sel.map(([g, v, lab]) => `<button type="button" class="afilter" data-rm-g="${g}" data-rm-v="${esc(v)}" aria-label="Remove filter ${esc(lab)}">${esc(lab)}<span aria-hidden="true">×</span></button>`).join('')
+      + (sel.length || q ? '<button type="button" class="afilter clear" data-act="fclear">Clear all</button>' : '');
     view.querySelectorAll('.chip[data-g]').forEach((c) => c.classList.toggle('on', F[c.dataset.g].includes(c.dataset.v)));
     syncChrome(); saveF();
   };
@@ -452,6 +453,7 @@ function renderCatalog(view) {
   view.onclick = (e) => {
     const c = e.target.closest('.chip[data-g]');
     if (c) { const arr = F[c.dataset.g]; const i = arr.indexOf(c.dataset.v); if (i >= 0) arr.splice(i, 1); else arr.push(c.dataset.v); refresh(); }
+    if (e.target.closest('[data-rm-q]')) { F.q = ''; $('#q').value = ''; refresh(); return; }
     const rm = e.target.closest('[data-rm-g]');
     if (rm) { const arr = F[rm.dataset.rmG]; const i = arr.indexOf(rm.dataset.rmV); if (i >= 0) arr.splice(i, 1); refresh(); }
     if (e.target.closest('[data-act="fclear"]')) clearAll();
