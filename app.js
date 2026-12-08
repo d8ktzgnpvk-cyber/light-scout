@@ -36,8 +36,11 @@ const loadArr = (k) => { try { const v = JSON.parse(localStorage.getItem(k)); re
 const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode */ } };
 
 const SET = load('ls.set', { units: 'imp', iso: 800, t: 2.8, fps: 24, ang: 180 });
-const F = load('ls.filters', { q: '', brand: [], tier: [], color: [], emit: [], cct: [], source: [], form: [], wt: [], pwr: [], feat: [], sort: 'bright', view: 'grid', open: false });
+const F = load('ls.filters', { q: '', brand: [], tier: [], color: [], emit: [], cct: [], source: [], form: [], wt: [], pwr: [], feat: [], fav: [], sort: 'bright', view: 'grid', open: false });
 let CMP = loadArr('ls.cmp').filter((id) => byId[id]);
+const isFav = (id) => FAVS.has(id);
+const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3 4.6 13A4.9 4.9 0 0 1 11.5 6l.5.5.5-.5a4.9 4.9 0 0 1 6.9 6.9z"/></svg>';
+const favBtn = (id) => `<button type="button" class="favbtn${isFav(id) ? ' on' : ''}" data-act="fav" data-id="${id}" aria-pressed="${isFav(id)}" aria-label="${isFav(id) ? 'Remove from favorites' : 'Add to favorites'}">${HEART}</button>`;
 /* Packages: every package the user makes, saved on this device ({ list: [{ id, name, notes, items, created, updated }] }). */
 const newPkgId = () => `p${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
 const PKGS = (() => {
@@ -56,6 +59,16 @@ PKGS.list.forEach((p) => {
 PKGS.gone = PKGS.gone || []; // deleted package ids + when, so the deletion syncs to other devices
 PKGS.projects = PKGS.projects || []; // { id, name, notes, created, updated }
 PKGS.goneProj = PKGS.goneProj || [];
+// Favorites: lights the user hearted ({ id, created, updated }); synced to the account like packages.
+PKGS.favs = PKGS.favs || loadArr('ls.favs').filter((id) => byId[id]).map((id) => ({ id, created: Date.now(), updated: Date.now() }));
+PKGS.goneFav = PKGS.goneFav || [];
+let FAVS = new Set(PKGS.favs.map((f) => f.id));
+function toggleFav(id) {
+  const now = Date.now(), i = PKGS.favs.findIndex((f) => f.id === id);
+  if (i >= 0) { PKGS.favs.splice(i, 1); PKGS.goneFav.push({ id, updated: now }); FAVS.delete(id); }
+  else { PKGS.favs.push({ id, created: now, updated: now }); PKGS.goneFav = PKGS.goneFav.filter((g) => g.id !== id); FAVS.add(id); }
+  savePkgs();
+}
 const CMPSORT = { k: null, dir: -1, diff: false };
 
 /* ---------- helpers ---------- */
@@ -477,7 +490,7 @@ const pickPkgFor = (id) => {
 // Light card's package cell: "+ Package", or a green − qty + stepper once the light is in the active package.
 function pkCellHtml(id) {
   const a = activePkg(), q = a ? (a.items.find((x) => x.id === id)?.qty || 0) : 0;
-  if (!q) return `<button type="button" class="pkcell" data-act="pkg" data-id="${id}">+ Package</button>`;
+  if (!q) return `<button type="button" class="pkcell pkadd" data-act="pkg" data-id="${id}" aria-label="Add to package"><span class="pkl">Package</span><i></i><span class="pkp">+</span></button>`;
   return `<span class="pkcell pkstep" title="${esc(`${q} in ${pkgTitle(a)}`)}">
     <button type="button" data-act="pkdec" data-id="${id}" aria-label="One less in ${esc(pkgTitle(a))}">−</button>
     <b class="num" aria-label="${q} in package">${q}</b>
@@ -604,6 +617,7 @@ const CHIPCLS = {
   cct: { hi10000: 'k10', hi15000: 'k15', hi20000: 'k20', lo2700: 'k27', lo2000: 'k20w' },
 };
 const GROUPS = [
+  { k: 'fav', label: 'Favorites', opts: [['on', '♥ Favorites']] },
   { k: 'tier', label: 'Brightness', opts: TIERS.slice(1).map((t) => [String(t.n), t.label, t.eq]) },
   // Brands come from the data, A–Z (case-insensitive), so new brands appear in order automatically.
   { k: 'brand', label: 'Brand', opts: [...new Set(LIGHTS.map((l) => l.brand))].sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' })).map((b) => [b, b]) },
@@ -633,6 +647,7 @@ function matches(l) {
     const hay = `${l.brand} ${l.series || ''} ${l.model} ${l.subtitle || ''} ${l.source} ${colorName(l)} ${FORM[l.form]}`.toLowerCase();
     if (!q.split(/\s+/).every((w) => hay.includes(w))) return false;
   }
+  if (F.fav.length && !FAVS.has(l.id)) return false;
   if (F.brand.length && !F.brand.includes(l.brand)) return false;
   if (F.tier.length && !F.tier.includes(String(l.tier))) return false;
   if (F.color.length && !F.color.includes(l.color)) return false;
@@ -677,6 +692,7 @@ function card(l) {
       <span class="specs">${esc(specs)}</span>
       ${F.view === 'list' && lx ? `<span class="out num">${fmtAt3(lx)} ${at3()} <span class="faint">(${esc(stdPhoto(l).c)})</span></span>` : ''}
     </a>
+    <div class="favrow">${favBtn(l.id)}</div>
     <div class="card-actions">
       <button type="button" data-act="cmp" data-id="${l.id}">Compare</button>
       ${pkCellHtml(l.id)}
@@ -707,7 +723,7 @@ function renderCatalog(view) {
     </div>
     <div class="filters" id="filters" ${F.open ? '' : 'hidden'}>
       <button type="button" class="fclose" id="fclose" aria-label="Close filters">×</button>
-      ${GROUPS.filter((g) => !QUICK_GROUPS.includes(g.k)).map((g) => `<div class="fgroup"><h4>${esc(g.label)}</h4><div class="opts">
+      ${GROUPS.filter((g) => !QUICK_GROUPS.includes(g.k)).map((g) => `<div class="fgroup">${g.k === 'fav' ? '' : `<h4>${esc(g.label)}</h4>`}<div class="opts">
         ${g.opts.map(([v, lab, hint]) => `<button type="button" class="chip${CHIPCLS[g.k]?.[v] ? ` tc ${CHIPCLS[g.k][v]}` : ''}" data-g="${g.k}" data-v="${esc(v)}">${esc(lab)}${hint ? `<small>${esc(hint)}</small>` : ''}</button>`).join('')}
       </div></div>`).join('')}
       <div class="foot"><button type="button" class="linkbtn" id="fclear">Clear all filters</button><button type="button" class="btn small" id="fdone">Done</button></div>
@@ -1726,6 +1742,10 @@ function renderVdiff(view, { id, a, b }) {
 // to the account. Each package carries an edit time; the newer copy wins.
 // Projects and packages sync the same way: newest edit wins, deletions travel as "deleted" rows.
 const SYNC_KINDS = [
+  { table: 'favorites', list: () => PKGS.favs, gone: 'goneFav', optional: true,
+    from: (r) => ({ id: r.id, created: r.created, updated: r.updated }),
+    to: (l) => ({ id: l.id, created: l.created || l.updated, updated: l.updated }),
+    blank: {} },
   { table: 'projects', list: () => PKGS.projects, gone: 'goneProj',
     from: (r) => ({ id: r.id, name: r.name, notes: r.notes || '', ...(r.info !== undefined ? { info: r.info || {} } : {}), created: r.created, updated: r.updated }),
     to: (l) => ({ id: l.id, name: l.name || '', notes: l.notes || '', info: l.info || {}, created: l.created || l.updated, updated: l.updated }),
@@ -1769,7 +1789,12 @@ async function syncNow() {
     SYNC.state = 'syncing'; SYNC.err = ''; syncUi();
     try {
       let changed = false;
-      for (const K of SYNC_KINDS) changed = (await syncKind(K)) || changed; // projects first, then their packages
+      for (const K of SYNC_KINDS) {
+        // Favorites need their own table (supabase/schema.sql); until it exists, everything else still syncs.
+        try { changed = (await syncKind(K)) || changed; } catch (e) { if (!K.optional || !/favorites|relation|schema cache|PGRST20/i.test(`${e.message} ${e.code}`)) throw e; }
+      }
+      FAVS = new Set(PKGS.favs.map((f) => f.id));
+      if (changed && currentRoute().name === 'catalog') document.querySelectorAll('.favbtn').forEach((b) => { if (b.classList.contains('on') !== FAVS.has(b.dataset.id)) b.outerHTML = favBtn(b.dataset.id); });
       savePkgs(true);
       SYNC.state = 'ok'; SYNC.at = Date.now(); localStorage.setItem('ls.syncedAt', String(SYNC.at));
       if (changed) refreshPkgViews();
@@ -1830,7 +1855,7 @@ function renderAccount(view) {
       await syncNow();
       if (SYNC.state !== 'ok' && !await askConfirm({ title: 'Sign out anyway?', body: 'Some changes haven\'t synced yet (no connection). Signing out loses them on this device.', ok: 'Sign out', danger: true })) return;
       await Cloud.signOut();
-      PKGS.list = []; PKGS.gone = []; PKGS.projects = []; PKGS.goneProj = []; savePkgs(true); localStorage.removeItem('ls.syncedAt'); SYNC.at = 0; SYNC.state = 'idle';
+      PKGS.list = []; PKGS.gone = []; PKGS.projects = []; PKGS.goneProj = []; PKGS.favs = []; PKGS.goneFav = []; FAVS = new Set(); savePkgs(true); localStorage.removeItem('ls.syncedAt'); SYNC.at = 0; SYNC.state = 'idle';
       toast('Signed out'); render();
     };
     $('#adel').onclick = async () => {
@@ -1838,7 +1863,7 @@ function renderAccount(view) {
       if (await askText({ title: 'Type DELETE to confirm', placeholder: 'DELETE', ok: 'Delete account' }) !== 'DELETE') return;
       try {
         await Cloud.deleteAccount();
-        PKGS.list = []; PKGS.gone = []; PKGS.projects = []; PKGS.goneProj = []; savePkgs(true); localStorage.removeItem('ls.syncedAt'); SYNC.at = 0; SYNC.state = 'idle';
+        PKGS.list = []; PKGS.gone = []; PKGS.projects = []; PKGS.goneProj = []; PKGS.favs = []; PKGS.goneFav = []; FAVS = new Set(); savePkgs(true); localStorage.removeItem('ls.syncedAt'); SYNC.at = 0; SYNC.state = 'idle';
         toast('Account deleted'); render();
       } catch (e) { toast(`Couldn't delete the account: ${e.message}`); }
     };
@@ -2098,6 +2123,12 @@ document.addEventListener('click', (e) => {
       const inc = CMP.includes(id);
       b.textContent = b.closest('.match') ? `${inc ? '✓' : '+'} Compare` : inc ? '✓ In compare' : 'Add to compare';
     }
+  } else if (act === 'fav') {
+    e.preventDefault();
+    toggleFav(id);
+    if (F.fav.length && currentRoute().name === 'catalog') { const y = window.scrollY; render(); window.scrollTo(0, y); }
+    else document.querySelectorAll(`.favbtn[data-id="${id}"]`).forEach((b) => { b.outerHTML = favBtn(id); });
+    toast(FAVS.has(id) ? `♥ ${byId[id].model} added to favorites` : `Removed ${byId[id].model} from favorites`);
   } else if (act === 'pkg') {
     e.preventDefault(); pickPkgFor(id);
   } else if (act === 'pkinc' || act === 'pkdec') {

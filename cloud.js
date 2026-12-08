@@ -109,6 +109,7 @@
   const COLS = {
     packages: 'id,name,notes,project,items,versions,shares,created,updated,deleted',
     projects: 'id,name,notes,created,updated,deleted',
+    favorites: 'id,created,updated,deleted',
   };
   // projects.info (production details) needs supabase/schema.sql's newer migration. Until it has been run,
   // sync carries on without that column and the details stay on the device.
