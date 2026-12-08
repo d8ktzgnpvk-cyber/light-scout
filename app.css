@@ -451,11 +451,10 @@ h1 .len { font-size: 13px; vertical-align: 4px; }
 
 /* Step 1 panel: brightness + source, the first thing to pick */
 .step1 { margin-top: 12px; padding: 12px 12px 12px; border-radius: 16px; background: linear-gradient(180deg, rgba(255,180,60,.07), rgba(255,180,60,.02)); border: 1px solid rgba(255,180,60,.38); box-shadow: 0 0 0 1px rgba(255,180,60,.06), 0 6px 24px rgba(255,180,60,.06); }
-.stephd { display: flex; align-items: center; gap: 9px; }
-.stepn { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-size: 13px; font-weight: 800; display: grid; place-items: center; }
-.steptx { font-size: 14px; color: var(--dim); }
-.steptx b { color: var(--accent); font-weight: 750; text-transform: uppercase; letter-spacing: .06em; font-size: 12px; margin-right: 6px; }
-.step1 .quick { padding-top: 10px; }
+.step1 .quick { padding-top: 0; }
+.step1 .quick .chip { font-weight: 750; text-transform: uppercase; letter-spacing: .03em; }
+.step1 .quick .chip small { font-weight: 400; text-transform: none; letter-spacing: 0; }
+.step1 .quick .chip:not(.on) { border-color: #4a4f57; }
 /* Tungsten / HMI / LED quick toggles, under the brightness chips */
 .srcbar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding-top: 6px; }
 .srcbar .chip { justify-content: center; padding: 7px 8px; border-radius: 10px; font-size: 13px; font-weight: 700; letter-spacing: .04em; }
@@ -498,7 +497,7 @@ main { overflow-x: clip; }
 @media (max-width: 420px) {
   .resultbar { gap: 8px; }
   .fleft { gap: 8px; }
-  .fbtn { padding: 0 13px; }
+  .fbtn { padding: 0 11px; gap: 6px; font-size: 14px; }
   .resultbar select { font-size: 13px; padding: 7px 6px; }
 }
 
@@ -576,3 +575,10 @@ main { overflow-x: clip; }
 .syncline.ok { color: var(--good); }
 .syncline.error, .syncline.offline { color: var(--warn); }
 .acctbtns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+
+/* phones: keep "More filters" and the sort menu on one line; the sort menu shrinks to fit */
+@media (max-width: 480px) {
+  .resultbar .fleft { flex: 0 0 auto; }
+  .resultbar > span:last-child { flex: 1 1 110px; }
+  .resultbar select { flex: 1 1 auto; width: 100%; }
+}
