@@ -400,27 +400,27 @@ function renderCatalog(view) {
     <div class="searchrow">
       <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
         <input id="q" type="search" placeholder="Search lights…" value="${esc(F.q)}" autocomplete="off" enterkeyhint="search"></label>
-      <button class="iconbtn${F.open ? ' on' : ''}" id="ftoggle" type="button" aria-expanded="${F.open}">
-        <svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filters <span class="countpill" id="fcount"></span></button>
     </div>
     <div class="active" id="active" hidden></div>
     <div class="quick" id="quick">${TIERS.slice(1).map((t) => `<button type="button" class="chip" data-g="tier" data-v="${t.n}">${esc(t.label)}<small>${esc(t.eq)}</small></button>`).join('')}</div>
     <div class="srcbar">${[['Tungsten', 'TUNG'], ['HMI', 'HMI'], ['LED', 'LED']].map(([v, lab]) => `<button type="button" class="chip tc ${CHIPCLS.source[v]}" data-g="source" data-v="${v}" aria-label="${v} only">${lab}</button>`).join('')}</div>
-    <div class="filters" id="filters" ${F.open ? '' : 'hidden'}>
-      <button type="button" class="fclose" id="fclose" aria-label="Close filters">×</button>
-      ${GROUPS.filter((g) => !QUICK_GROUPS.includes(g.k)).map((g) => `<div class="fgroup"><h4>${esc(g.label)}</h4><div class="opts">
-        ${g.opts.map(([v, lab, hint]) => `<button type="button" class="chip${CHIPCLS[g.k]?.[v] ? ` tc ${CHIPCLS[g.k][v]}` : ''}" data-g="${g.k}" data-v="${esc(v)}">${esc(lab)}${hint ? `<small>${esc(hint)}</small>` : ''}</button>`).join('')}
-      </div></div>`).join('')}
-      <div class="foot"><button type="button" class="linkbtn" id="fclear">Clear all filters</button><button type="button" class="btn small" id="fdone">Done</button></div>
-    </div>
     <div class="resultbar">
-      <span class="muted" id="rcount"></span>
+      <span class="fleft"><button class="fbtn${F.open ? ' on' : ''}" id="ftoggle" type="button" aria-expanded="${F.open}">
+        <svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filters <span class="countpill" id="fcount"></span></button>
+        <span class="muted" id="rcount"></span></span>
       <span style="display:flex;gap:6px;align-items:center">
         <select id="sort" aria-label="Sort">${Object.entries(SORTS).map(([k, [lab]]) => `<option value="${k}"${F.sort === k ? ' selected' : ''}>${lab}</option>`).join('')}</select>
         <button type="button" class="iconbtn" id="vtoggle" aria-label="Toggle grid or list">${F.view === 'grid'
           ? '<svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>'
           : '<svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg>'}</button>
       </span>
+    </div>
+    <div class="filters" id="filters" ${F.open ? '' : 'hidden'}>
+      <button type="button" class="fclose" id="fclose" aria-label="Close filters">×</button>
+      ${GROUPS.filter((g) => !QUICK_GROUPS.includes(g.k)).map((g) => `<div class="fgroup"><h4>${esc(g.label)}</h4><div class="opts">
+        ${g.opts.map(([v, lab, hint]) => `<button type="button" class="chip${CHIPCLS[g.k]?.[v] ? ` tc ${CHIPCLS[g.k][v]}` : ''}" data-g="${g.k}" data-v="${esc(v)}">${esc(lab)}${hint ? `<small>${esc(hint)}</small>` : ''}</button>`).join('')}
+      </div></div>`).join('')}
+      <div class="foot"><button type="button" class="linkbtn" id="fclear">Clear all filters</button><button type="button" class="btn small" id="fdone">Done</button></div>
     </div>
     <div id="results" class="grid${F.view === 'list' ? ' list' : ''}"></div>`;
 
