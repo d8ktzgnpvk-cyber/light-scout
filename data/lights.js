@@ -244,7 +244,7 @@ window.LIGHTS = [
     cct: [2300, 10000], cri: 95, tlci: 98, tm30: 93, gm: '±G',
     powerW: 720, battery: 'V-mount / Gold mount (2× batteries, 48V)', ip: 'IP54',
     headKg: 5.9, boxKg: 5.4, beam: 'Bowens · Hyper Reflector included', mount: ['Bowens'],
-    control: ['On-board', 'Sidus Link app', 'DMX/RDM', 'CRMX'], noise: null,
+    control: ['On-board', 'Sidus Link app', 'DMX/RDM', 'CRMX'], noise: 32.9,
     photo: [
       { c: 'Hyper Reflector', d: 3, lux: 10167, std: true },
       { c: 'No Reflector', d: 3, lux: 2401 },
@@ -343,7 +343,7 @@ window.LIGHTS = [
     id: 'ap-infinibar-pb12', brand: 'Aputure', model: 'INFINIBAR PB12', series: 'INFINIBAR', use: 'Pixel bar for in-frame effects, edge lights and hidden linear accents.',
     source: 'LED', color: 'fullcolor', form: 'linear',
     cct: [2000, 10000], cri: 96, tlci: 98, tm30: 94, gm: '±G',
-    lengthMm: 1204, powerW: 40, battery: 'Internal 59Wh battery (~80 min)', ip: null,
+    lengthMm: 1204, powerW: 40, battery: 'Internal 59Wh battery (~80 min)', ip: 'IP20',
     headKg: null, boxKg: 0, beam: '120° pixel bar', mount: ['INFINIBAR rail'],
     control: ['Sidus Link app', 'DMX/RDM', 'CRMX'], noise: 0,
     photo: [
@@ -5006,7 +5006,7 @@ window.LIGHTS = [
     cct: [1900, 10450], cri: 98, tlci: 99, tm30: null, gm: null, engine: 'Lustr X8 8-color: deep red, red, amber, lime, green, cyan, blue, indigo',
     powerW: 173.9, battery: 'DC 24–36V via 3-pin XLR', ip: 'IP20',
     headKg: 7.8, boxKg: 0, beam: 'Motorized zoom 15°–51°', mount: [],
-    control: ['DMX/RDM', 'Multiverse wireless DMX', 'NFC', 'On-board'], noise: null,
+    control: ['DMX/RDM', 'Multiverse wireless DMX', 'NFC', 'On-board'], noise: 37.7,
     photo: [
       { c: 'Spot · full on', d: 3.048, lux: 4984, src: '463 fc @ 10 ft (46,301 cd)', via: 'ETC photometry', std: true },
       { c: 'Mid · full on', d: 3.048, lux: 3247, src: '302 fc @ 10 ft (30,162 cd)', via: 'ETC photometry' },
@@ -5022,7 +5022,7 @@ window.LIGHTS = [
     cct: [1900, 10450], cri: 95, tlci: 98, tm30: null, gm: null, engine: 'Daylight HDR 6-color tunable white: deep red, red, mint, cyan, blue, indigo',
     powerW: 183, battery: 'DC 24–36V via 3-pin XLR', ip: 'IP20',
     headKg: 7.8, boxKg: 0, beam: 'Motorized zoom 15°–51°', mount: [],
-    control: ['DMX/RDM', 'Multiverse wireless DMX', 'NFC', 'On-board'], noise: null,
+    control: ['DMX/RDM', 'Multiverse wireless DMX', 'NFC', 'On-board'], noise: 37.7,
     photo: [
       { c: 'Spot (15°) · 5600K', d: 3.048, lux: 5499, src: '511 fc @ 10 ft (51,084 cd)', via: 'ETC photometry', std: true },
       { c: 'Mid (23°) · 5600K', d: 3.048, lux: 3887, src: '361 fc @ 10 ft (36,108 cd)', via: 'ETC photometry' },
@@ -5038,7 +5038,7 @@ window.LIGHTS = [
     cct: [1900, 10450], cri: 98, tlci: 99, tm30: null, gm: null, engine: 'Lustr X8 8-color: deep red, red, amber, lime, green, cyan, blue, indigo',
     powerW: 177.7, battery: 'DC 24–36V via 3-pin XLR', ip: 'IP20',
     headKg: 11.1, boxKg: 0, beam: 'Motorized zoom 13°–55°', mount: [],
-    control: ['DMX/RDM', 'Multiverse wireless DMX', 'NFC', 'On-board'], noise: null,
+    control: ['DMX/RDM', 'Multiverse wireless DMX', 'NFC', 'On-board'], noise: 37.7,
     photo: [
       { c: 'Spot (13°) · 5600K', d: 3.048, lux: 8637, src: '802 fc @ 10 ft (80,237 cd)', via: 'ETC photometry', std: true },
       { c: 'Mid (28°) · 5600K', d: 3.048, lux: 3446, src: '320 fc @ 10 ft (32,014 cd)', via: 'ETC photometry' },
@@ -5053,7 +5053,7 @@ window.LIGHTS = [
     cct: [1900, 10450], cri: 95, tlci: 98, tm30: null, gm: null, engine: 'Daylight HDR 6-color tunable white: deep red, red, mint, cyan, blue, indigo',
     powerW: 219.8, battery: 'DC 24–36V via 3-pin XLR', ip: 'IP20',
     headKg: 11.1, boxKg: 0, beam: 'Motorized zoom 13°–55°', mount: [],
-    control: ['DMX/RDM', 'Multiverse wireless DMX', 'NFC', 'On-board'], noise: null,
+    control: ['DMX/RDM', 'Multiverse wireless DMX', 'NFC', 'On-board'], noise: 37.7,
     photo: [
       { c: 'Spot (13°) · 5600K', d: 3.048, lux: 11258, src: '1,046 fc @ 10 ft (104,591 cd)', via: 'ETC photometry', std: true },
       { c: 'Mid (27°) · 5600K', d: 3.048, lux: 4891, src: '454 fc @ 10 ft (45,439 cd)', via: 'ETC photometry' },
@@ -5069,7 +5069,7 @@ window.LIGHTS = [
     cct: [1900, 10450], cri: 98, tlci: 99, tm30: null, gm: null, engine: 'Lustr X8 8-color: deep red, red, amber, lime, green, cyan, blue, indigo',
     powerW: 280.9, battery: 'DC 24–36V via 3-pin XLR', ip: 'IP20',
     headKg: 13.4, boxKg: 0, beam: 'Motorized zoom 14°–58°', mount: [],
-    control: ['DMX/RDM', 'Multiverse wireless DMX', 'NFC', 'On-board'], noise: null,
+    control: ['DMX/RDM', 'Multiverse wireless DMX', 'NFC', 'On-board'], noise: 37.7,
     photo: [
       { c: 'Spot (14°) · 5600K', d: 3.048, lux: 7560, src: '702 fc @ 10 ft (70,238 cd)', via: 'ETC photometry', std: true },
       { c: 'Mid (28°) · 5600K', d: 3.048, lux: 3611, src: '336 fc @ 10 ft (33,551 cd)', via: 'ETC photometry' },
@@ -5084,7 +5084,7 @@ window.LIGHTS = [
     cct: [1900, 10450], cri: 95, tlci: 98, tm30: null, gm: null, engine: 'Daylight HDR 6-color tunable white: deep red, red, mint, cyan, blue, indigo',
     powerW: 303.9, battery: 'DC 24–36V via 3-pin XLR', ip: 'IP20',
     headKg: 13.4, boxKg: 0, beam: 'Motorized zoom 14°–58°', mount: [],
-    control: ['DMX/RDM', 'Multiverse wireless DMX', 'NFC', 'On-board'], noise: null,
+    control: ['DMX/RDM', 'Multiverse wireless DMX', 'NFC', 'On-board'], noise: 37.7,
     photo: [
       { c: 'Spot (14°) · 5600K', d: 3.048, lux: 10808, src: '1,004 fc @ 10 ft (100,408 cd)', via: 'ETC photometry', std: true },
       { c: 'Mid (27°) · 5600K', d: 3.048, lux: 5423, src: '504 fc @ 10 ft (50,379 cd)', via: 'ETC photometry' },
@@ -5100,7 +5100,7 @@ window.LIGHTS = [
     cct: [1900, 10450], cri: 96, tlci: 99, tm30: null, gm: null, engine: 'Lustr X8 8-color: deep red, red, amber, lime, green, cyan, blue, indigo',
     powerW: 475, battery: 'DC 24–36V input', ip: 'IP20',
     headKg: 14.5, boxKg: 0, beam: '108° with standard diffusion', mount: [],
-    control: ['DMX/RDM', 'Multiverse wireless DMX', 'NFC', 'On-board'], noise: null,
+    control: ['DMX/RDM', 'Multiverse wireless DMX', 'NFC', 'On-board'], noise: 22.4,
     photo: [
       { c: 'Standard diffusion · 5600K', d: 3.048, lux: 692, src: '64 fc @ 10 ft (6,433 cd)', via: 'ETC photometry', std: true },
       { c: 'Light diffusion', d: 3.048, lux: 713, src: '66 fc @ 10 ft (6,627 cd)', via: 'ETC photometry' },
@@ -5116,7 +5116,7 @@ window.LIGHTS = [
     cct: [1900, 10450], cri: 93, tlci: 95, tm30: null, gm: null, engine: 'Daylight HDR 6-color tunable white: deep red, red, mint, cyan, blue, indigo',
     powerW: 475, battery: 'DC 24–36V input', ip: 'IP20',
     headKg: 14.5, boxKg: 0, beam: '108° with standard diffusion', mount: [],
-    control: ['DMX/RDM', 'Multiverse wireless DMX', 'NFC', 'On-board'], noise: null,
+    control: ['DMX/RDM', 'Multiverse wireless DMX', 'NFC', 'On-board'], noise: 22.4,
     photo: [
       { c: 'Standard diffusion · 5600K', d: 3.048, lux: 815, src: '76 fc @ 10 ft (7,572 cd)', via: 'ETC photometry', std: true },
       { c: 'Light diffusion', d: 3.048, lux: 840, src: '78 fc @ 10 ft (7,801 cd)', via: 'ETC photometry' },
@@ -5133,7 +5133,7 @@ window.LIGHTS = [
     cct: [1900, 10450], cri: 96, tlci: 99, tm30: null, gm: null, engine: 'Lustr X8 8-color: deep red, red, amber, lime, green, cyan, blue, indigo',
     powerW: 955, battery: 'DC 24–36V input', ip: 'IP20',
     headKg: 25.4, boxKg: 0, beam: '108° with standard diffusion', mount: [],
-    control: ['DMX/RDM', 'Multiverse wireless DMX', 'NFC', 'On-board'], noise: null,
+    control: ['DMX/RDM', 'Multiverse wireless DMX', 'NFC', 'On-board'], noise: 24.5,
     photo: [
       { c: 'Standard diffusion · 5600K', d: 3.048, lux: 1385, src: '129 fc @ 10 ft (12,865 cd)', via: 'ETC photometry', std: true },
       { c: 'Light diffusion', d: 3.048, lux: 1427, src: '133 fc @ 10 ft (13,255 cd)', via: 'ETC photometry' },
@@ -5149,7 +5149,7 @@ window.LIGHTS = [
     cct: [1900, 10450], cri: 93, tlci: 95, tm30: null, gm: null, engine: 'Daylight HDR 6-color tunable white: deep red, red, mint, cyan, blue, indigo',
     powerW: 955, battery: 'DC 24–36V input', ip: 'IP20',
     headKg: 25.4, boxKg: 0, beam: '108° with standard diffusion', mount: [],
-    control: ['DMX/RDM', 'Multiverse wireless DMX', 'NFC', 'On-board'], noise: null,
+    control: ['DMX/RDM', 'Multiverse wireless DMX', 'NFC', 'On-board'], noise: 24.5,
     photo: [
       { c: 'Standard diffusion · 5600K', d: 3.048, lux: 1630, src: '151 fc @ 10 ft (15,143 cd)', via: 'ETC photometry', std: true },
       { c: 'Light diffusion', d: 3.048, lux: 1679, src: '156 fc @ 10 ft (15,602 cd)', via: 'ETC photometry' },
@@ -5166,7 +5166,7 @@ window.LIGHTS = [
     cct: [1900, 10450], cri: 96, tlci: 99, tm30: null, gm: null, engine: 'Lustr X8 8-color: deep red, red, amber, lime, green, cyan, blue, indigo',
     powerW: 1475, battery: 'DC 24–36V input', ip: 'IP20',
     headKg: 35.8, boxKg: 0, beam: '108° with standard diffusion', mount: [],
-    control: ['DMX/RDM', 'Multiverse wireless DMX', 'NFC', 'On-board'], noise: null,
+    control: ['DMX/RDM', 'Multiverse wireless DMX', 'NFC', 'On-board'], noise: 26.5,
     photo: [
       { c: 'Standard diffusion · 5600K', d: 3.048, lux: 2077, src: '193 fc @ 10 ft (19,298 cd)', via: 'ETC photometry', std: true },
       { c: 'Light diffusion', d: 3.048, lux: 2140, src: '199 fc @ 10 ft (19,882 cd)', via: 'ETC photometry' },
@@ -5182,7 +5182,7 @@ window.LIGHTS = [
     cct: [1900, 10450], cri: 93, tlci: 95, tm30: null, gm: null, engine: 'Daylight HDR 6-color tunable white: deep red, red, mint, cyan, blue, indigo',
     powerW: 1475, battery: 'DC 24–36V input', ip: 'IP20',
     headKg: 35.8, boxKg: 0, beam: '108° with standard diffusion', mount: [],
-    control: ['DMX/RDM', 'Multiverse wireless DMX', 'NFC', 'On-board'], noise: null,
+    control: ['DMX/RDM', 'Multiverse wireless DMX', 'NFC', 'On-board'], noise: 26.5,
     photo: [
       { c: 'Standard diffusion · 5600K', d: 3.048, lux: 2445, src: '227 fc @ 10 ft (22,715 cd)', via: 'ETC photometry', std: true },
       { c: 'Light diffusion', d: 3.048, lux: 2519, src: '234 fc @ 10 ft (23,403 cd)', via: 'ETC photometry' },
@@ -5199,7 +5199,7 @@ window.LIGHTS = [
     cct: [1900, 10450], cri: 98, tlci: 97, tm30: null, gm: null, engine: 'Lustr X8 8-color: deep red, red, amber, lime, green, cyan, blue, indigo',
     powerW: 307, battery: null, ip: 'IP20',
     headKg: 8.9, boxKg: 0, beam: 'Interchangeable lens tubes 5°–90°, zooms, Fresnel adapter', mount: [],
-    control: ['DMX/RDM', 'Multiverse wireless DMX', 'NFC', 'On-board'], noise: null,
+    control: ['DMX/RDM', 'Multiverse wireless DMX', 'NFC', 'On-board'], noise: 34,
     photo: [
       { c: '26° lens · 5600K', d: 3.048, lux: 4232, src: '393 fc @ 10 ft (39,313 cd)', via: 'ETC photometry', std: true },
       { c: '5° lens', d: 3.048, lux: 30253, src: '2,811 fc @ 10 ft (281,063 cd)', via: 'ETC photometry' },
@@ -5227,7 +5227,7 @@ window.LIGHTS = [
     cct: [1900, 10450], cri: 95, tlci: 98, tm30: null, gm: null, engine: 'Daylight HDR 6-color tunable white: deep red, red, mint, cyan, blue, indigo',
     powerW: 340, battery: null, ip: 'IP20',
     headKg: 8.9, boxKg: 0, beam: 'Interchangeable lens tubes 5°–90°, zooms, Fresnel adapter', mount: [],
-    control: ['DMX/RDM', 'Multiverse wireless DMX', 'NFC', 'On-board'], noise: null,
+    control: ['DMX/RDM', 'Multiverse wireless DMX', 'NFC', 'On-board'], noise: 34,
     photo: [
       { c: '26° lens · 5600K', d: 3.048, lux: 4606, src: '428 fc @ 10 ft (42,792 cd)', via: 'ETC photometry', std: true },
       { c: '5° lens', d: 3.048, lux: 33484, src: '3,111 fc @ 10 ft (311,074 cd)', via: 'ETC photometry' },
@@ -5255,7 +5255,7 @@ window.LIGHTS = [
     cct: [2200, 6500], cri: 90, tlci: null, tm30: null, gm: null, engine: 'Lustr x7 7-color: red, amber, lime, green, cyan, blue, indigo',
     powerW: 167, battery: null, ip: 'IP20',
     headKg: 8.3, boxKg: 0, beam: 'Interchangeable lens tubes 5°–90° (EDLT recommended)', mount: [],
-    control: ['DMX/RDM', 'On-board'], noise: null,
+    control: ['DMX/RDM', 'On-board'], noise: 22.5,
     photo: [
       { c: '26° EDLT lens · 5600K', d: 3.048, lux: 4092, src: '380 fc @ 10 ft (38,014 cd)', via: 'ETC photometry', std: true },
       { c: '5° lens', d: 3.048, lux: 36544, src: '3,395 fc @ 10 ft (339,508 cd)', via: 'ETC photometry' },
@@ -5342,7 +5342,7 @@ window.LIGHTS = [
     cct: [3200, 5600], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGB-L: red, green, blue, lime',
     powerW: 90, battery: null, ip: 'IP20',
     headKg: 3.77, boxKg: 0, beam: '15.3° native; snap-in round / oval / linear lenses', mount: [],
-    control: ['DMX/RDM', 'On-board'], noise: null,
+    control: ['DMX/RDM', 'On-board'], noise: 24.8,
     photo: [
       { c: 'No lens (narrow) · 5600K', d: 3.048, lux: 5531, src: '514 fc @ 10 ft (51,389 cd)', via: 'ETC photometry', std: true },
       { c: 'Very narrow round lens', d: 3.048, lux: 4824, src: '448 fc @ 10 ft (44,813 cd)', via: 'ETC photometry' },
@@ -5363,7 +5363,7 @@ window.LIGHTS = [
     cct: [3200, 5600], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGB-L: red, green, blue, lime',
     powerW: 72, battery: null, ip: 'IP20',
     headKg: 2.54, boxKg: 0, beam: '15.6° native; snap-in lenses', mount: [],
-    control: ['DMX/RDM', 'On-board'], noise: null,
+    control: ['DMX/RDM', 'On-board'], noise: 0,
     photo: [
       { c: 'No lens (narrow) · 5600K', d: 3.048, lux: 2837, src: '264 fc @ 10 ft (26,353 cd)', via: 'ETC photometry', std: true },
       { c: 'Very narrow round lens', d: 3.048, lux: 2307, src: '214 fc @ 10 ft (21,437 cd)', via: 'ETC photometry' },
@@ -5384,7 +5384,7 @@ window.LIGHTS = [
     cct: [3200, 5600], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBIL 5-color: red, green, blue, indigo, lime',
     powerW: 162, battery: null, ip: 'IP20',
     headKg: 4.45, boxKg: 0, beam: 'Manual zoom 19°–41°', mount: [],
-    control: ['DMX/RDM', 'Multiverse wireless DMX', 'NFC', 'On-board'], noise: null,
+    control: ['DMX/RDM', 'Multiverse wireless DMX', 'NFC', 'On-board'], noise: 23.9,
     photo: [
       { c: '19° · 5600K', d: 3.048, lux: 3310, src: '307 fc @ 10 ft (30,747 cd)', via: 'ETC photometry', std: true },
       { c: '26°', d: 3.048, lux: 1991, src: '185 fc @ 10 ft (18,499 cd)', via: 'ETC photometry' },
@@ -5401,7 +5401,7 @@ window.LIGHTS = [
     cct: [3200, 5600], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBIL 5-color: red, green, blue, indigo, lime',
     powerW: 148.4, battery: null, ip: 'IP20',
     headKg: 6.24, boxKg: 0, beam: 'Motorized zoom 13°–44°', mount: [],
-    control: ['DMX/RDM', 'Multiverse wireless DMX', 'NFC', 'On-board'], noise: null,
+    control: ['DMX/RDM', 'Multiverse wireless DMX', 'NFC', 'On-board'], noise: 22.7,
     photo: [
       { c: 'Spot (13°) · 5600K', d: 3.048, lux: 8272, src: '768 fc @ 10 ft (76,845 cd)', via: 'ETC photometry', std: true },
       { c: 'Mid (22°)', d: 3.048, lux: 3699, src: '344 fc @ 10 ft (34,362 cd)', via: 'ETC photometry' },
@@ -5418,7 +5418,7 @@ window.LIGHTS = [
     cct: [3200, 5600], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBIL 5-color: red, green, blue, indigo, lime',
     powerW: 208, battery: null, ip: 'IP20',
     headKg: 6.24, boxKg: 0, beam: 'Motorized zoom 15°–40° beam', mount: [],
-    control: ['DMX/RDM', 'Multiverse wireless DMX', 'NFC', 'On-board'], noise: null,
+    control: ['DMX/RDM', 'Multiverse wireless DMX', 'NFC', 'On-board'], noise: 23.6,
     photo: [
       { c: 'Spot (15°) · 5600K', d: 3.048, lux: 10509, src: '976 fc @ 10 ft (97,630 cd)', via: 'ETC photometry', std: true },
       { c: 'Mid (20°)', d: 3.048, lux: 7083, src: '658 fc @ 10 ft (65,802 cd)', via: 'ETC photometry' },
@@ -5435,7 +5435,7 @@ window.LIGHTS = [
     cct: [3200, 5600], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBIL 5-color: red, green, blue, indigo, lime',
     powerW: 216, battery: null, ip: 'IP65',
     headKg: 7.89, boxKg: 0, beam: 'Motorized zoom 15°–40° beam', mount: [],
-    control: ['DMX/RDM', 'Multiverse wireless DMX', 'NFC', 'On-board'], noise: null,
+    control: ['DMX/RDM', 'Multiverse wireless DMX', 'NFC', 'On-board'], noise: 33,
     photo: [
       { c: 'Spot (15°) · 5600K', d: 3.048, lux: 10509, src: '976 fc @ 10 ft (97,630 cd)', via: 'ETC photometry', std: true },
       { c: 'Mid (20°)', d: 3.048, lux: 7083, src: '658 fc @ 10 ft (65,802 cd)', via: 'ETC photometry' },
@@ -5452,7 +5452,7 @@ window.LIGHTS = [
     cct: [3200, 5600], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBIL 5-color: red, green, blue, indigo, lime',
     powerW: 199, battery: null, ip: 'IP20',
     headKg: 7.7, boxKg: 0, beam: 'Source Four lens tubes 5°–90°, zooms, Fresnel adapter', mount: [],
-    control: ['DMX/RDM', 'On-board'], noise: null,
+    control: ['DMX/RDM', 'On-board'], noise: 24.4,
     photo: [
       { c: '26° lens · 5600K', d: 3.048, lux: 6128, src: '569 fc @ 10 ft (56,935 cd)', via: 'ETC photometry', std: true },
       { c: '5° lens', d: 3.048, lux: 73175, src: '6,798 fc @ 10 ft (679,821 cd)', via: 'ETC photometry' },
@@ -5481,7 +5481,7 @@ window.LIGHTS = [
     cct: [3200, 5600], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBIL 5-color: red, green, blue, indigo, lime',
     powerW: 240.8, battery: null, ip: 'IP65',
     headKg: 10.8, boxKg: 0, beam: 'Source Four lens tubes 5°–90°, zooms, Fresnel adapter', mount: [],
-    control: ['DMX/RDM', 'Multiverse wireless DMX', 'NFC', 'On-board'], noise: null,
+    control: ['DMX/RDM', 'Multiverse wireless DMX', 'NFC', 'On-board'], noise: 26.3,
     photo: [
       { c: '26° lens · 5600K', d: 3.048, lux: 5634, src: '523 fc @ 10 ft (52,344 cd)', via: 'ETC photometry', std: true },
       { c: '5° lens', d: 3.048, lux: 67275, src: '6,250 fc @ 10 ft (625,010 cd)', via: 'ETC photometry' },
@@ -5510,7 +5510,7 @@ window.LIGHTS = [
     cct: [3200, 5600], cri: 79, tlci: 67, tm30: null, gm: null, engine: 'RGB-L: red, green, blue, lime',
     powerW: 166, battery: null, ip: 'IP20',
     headKg: 5.4, boxKg: 0, beam: 'Built-in 25°–50° zoom', mount: [],
-    control: ['DMX/RDM', 'On-board'], noise: null,
+    control: ['DMX/RDM', 'On-board'], noise: 20.2,
     photo: [
       { c: 'Narrow (27°) · 5600K', d: 3.048, lux: 2843, src: '264 fc @ 10 ft (26,414 cd)', via: 'ETC photometry', std: true },
       { c: 'Mid (37°)', d: 3.048, lux: 1695, src: '157 fc @ 10 ft (15,745 cd)', via: 'ETC photometry' },
@@ -5527,7 +5527,7 @@ window.LIGHTS = [
     cct: [3200, 5600], cri: 72, tlci: 68, tm30: null, gm: null, engine: 'RGBIL 5-color: red, green, blue, indigo, lime',
     powerW: 133, battery: null, ip: 'IP20',
     headKg: 4.67, boxKg: 0, beam: 'Asymmetric cyc distribution', mount: [],
-    control: ['DMX/RDM', 'On-board'], noise: null,
+    control: ['DMX/RDM', 'On-board'], noise: 18.5,
     photo: [
       { c: 'Peak · full on', d: 3.048, lux: 402, src: '37 fc @ 10 ft (3,735 cd)', via: 'ETC photometry', std: true },
     ],
@@ -5560,7 +5560,7 @@ window.LIGHTS = [
     cct: [2700, 6500], cri: null, tlci: null, tm30: null, gm: null, engine: 'Lustr+ x7 7-color: red, amber, green, cyan, blue, indigo, white',
     powerW: 56.5, battery: null, ip: 'IP20',
     headKg: 3.13, boxKg: 0, beam: 'No diffuser 8°; snap-in round / linear lenses to 71°', mount: [],
-    control: ['DMX/RDM', 'On-board'], noise: null,
+    control: ['DMX/RDM', 'On-board'], noise: 0,
     photo: [
       { c: 'No diffuser · 5600K', d: 3.048, lux: 4641, src: '431 fc @ 10 ft (43,116 cd)', via: 'ETC photometry', std: true },
       { c: 'Very narrow round lens', d: 3.048, lux: 3361, src: '312 fc @ 10 ft (31,229 cd)', via: 'ETC photometry' },
@@ -5579,7 +5579,7 @@ window.LIGHTS = [
     cct: [2700, 6500], cri: 93, tlci: null, tm30: null, gm: null, engine: 'Lustr+ x7 7-color: red, amber, green, cyan, blue, indigo, white',
     powerW: 103, battery: null, ip: 'IP20',
     headKg: 6.4, boxKg: 0, beam: 'No diffuser 10°; snap-in round / linear lenses to 71°', mount: [],
-    control: ['DMX/RDM', 'On-board'], noise: null,
+    control: ['DMX/RDM', 'On-board'], noise: 0,
     photo: [
       { c: 'No diffuser · 5600K', d: 3.048, lux: 4324, src: '402 fc @ 10 ft (40,173 cd)', via: 'ETC photometry', std: true },
       { c: 'Very narrow round lens', d: 3.048, lux: 3249, src: '302 fc @ 10 ft (30,183 cd)', via: 'ETC photometry' },
@@ -5597,7 +5597,7 @@ window.LIGHTS = [
     cct: [2700, 6500], cri: 93, tlci: null, tm30: null, gm: null, engine: 'Lustr+ x7 7-color: red, amber, green, cyan, blue, indigo, white',
     powerW: 161, battery: null, ip: 'IP20',
     headKg: 8.7, boxKg: 0, beam: 'No diffuser 8°; snap-in round / linear lenses to 71°', mount: [],
-    control: ['DMX/RDM', 'On-board'], noise: null,
+    control: ['DMX/RDM', 'On-board'], noise: 25,
     photo: [
       { c: 'No diffuser · 5600K', d: 3.048, lux: 13217, src: '1,228 fc @ 10 ft (122,790 cd)', via: 'ETC photometry', std: true },
       { c: 'Very narrow round lens', d: 3.048, lux: 7995, src: '743 fc @ 10 ft (74,274 cd)', via: 'ETC photometry' },
@@ -5615,7 +5615,7 @@ window.LIGHTS = [
     cct: [1900, 10450], cri: 98, tlci: 98, tm30: null, gm: null, engine: 'Lustr X8 8-color: deep red, red, amber, lime, green, cyan, blue, indigo',
     powerW: 163.3, battery: null, ip: 'IP20',
     headKg: 7.8, boxKg: 0, beam: 'Manual zoom 14°–49°', mount: [],
-    control: ['DMX/RDM', 'Multiverse wireless DMX', 'NFC', 'On-board'], noise: null,
+    control: ['DMX/RDM', 'Multiverse wireless DMX', 'NFC', 'On-board'], noise: 37.7,
     photo: [
       { c: 'Spot (14°) · 5600K', d: 3.048, lux: 3990, src: '371 fc @ 10 ft (37,068 cd)', via: 'ETC photometry', std: true },
       { c: 'Mid (23°)', d: 3.048, lux: 2655, src: '247 fc @ 10 ft (24,668 cd)', via: 'ETC photometry' },
@@ -5630,7 +5630,7 @@ window.LIGHTS = [
     cct: [1900, 10450], cri: 98, tlci: 98, tm30: null, gm: null, engine: 'Lustr X8 8-color: deep red, red, amber, lime, green, cyan, blue, indigo',
     powerW: 138, battery: null, ip: 'IP20',
     headKg: 10.8, boxKg: 0, beam: 'Manual zoom 13°–55°', mount: [],
-    control: ['DMX/RDM', 'Multiverse wireless DMX', 'NFC', 'On-board'], noise: null,
+    control: ['DMX/RDM', 'Multiverse wireless DMX', 'NFC', 'On-board'], noise: 37.7,
     photo: [
       { c: 'Spot (15°) · 5600K', d: 3.048, lux: 5514, src: '512 fc @ 10 ft (51,224 cd)', via: 'ETC photometry', std: true },
       { c: 'Mid (32°)', d: 3.048, lux: 1931, src: '179 fc @ 10 ft (17,937 cd)', via: 'ETC photometry' },
@@ -6094,7 +6094,7 @@ window.LIGHTS = [
     cct: [2700, 8000], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBW single-chip LED (also WW / TW versions)',
     powerW: 45, battery: null, ip: 'IP65',
     headKg: 9.4, boxKg: null, beam: 'Asymmetrical field angle 55° x 50°', mount: [],
-    control: ['On-board', 'DMX/RDM', 'CRMX'], noise: null,
+    control: ['On-board', 'DMX/RDM', 'CRMX'], noise: 0,
     photo: [
       { c: 'R+G+B+W', d: 5, lux: 261, via: 'Robe photometric report', std: true },
     ],
@@ -6108,7 +6108,7 @@ window.LIGHTS = [
     cct: [2700, 8000], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBA multichip (RGBW version available)',
     powerW: 45, battery: null, ip: 'IP65',
     headKg: 9.4, boxKg: null, beam: 'Asymmetrical field angle 55° x 50°', mount: [],
-    control: ['On-board', 'DMX/RDM', 'CRMX'], noise: null,
+    control: ['On-board', 'DMX/RDM', 'CRMX'], noise: 0,
     photo: [
       { c: 'R+G+B+A', d: 5, lux: 143, via: 'Robe photometric report', std: true },
     ],
@@ -6122,7 +6122,7 @@ window.LIGHTS = [
     cct: [2700, 8000], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBW single-chip LED (also WW / TW versions)',
     powerW: 45, battery: null, ip: 'IP65',
     headKg: 7.5, boxKg: null, beam: 'Asymmetrical field angle 55° x 50°', mount: [],
-    control: ['On-board', 'DMX/RDM', 'CRMX'], noise: null,
+    control: ['On-board', 'DMX/RDM', 'CRMX'], noise: 0,
     photo: [
       { c: 'R+G+B+W', d: 5, lux: 261, via: 'Robe photometric report', std: true },
     ],
@@ -6136,7 +6136,7 @@ window.LIGHTS = [
     cct: [2700, 8000], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBW single-chip LED (also WW / TW versions)',
     powerW: 85, battery: null, ip: 'IP65',
     headKg: 17.1, boxKg: null, beam: 'Asymmetrical field angle 55° x 50°', mount: [],
-    control: ['On-board', 'DMX/RDM', 'CRMX'], noise: null,
+    control: ['On-board', 'DMX/RDM', 'CRMX'], noise: 0,
     photo: [
       { c: 'R+G+B+W', d: 5, lux: 522, via: 'Robe photometric report', std: true },
     ],
@@ -6150,7 +6150,7 @@ window.LIGHTS = [
     cct: [2700, 8000], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBA multichip (RGBW version available)',
     powerW: 85, battery: null, ip: 'IP65',
     headKg: 17.1, boxKg: null, beam: 'Asymmetrical field angle 55° x 50°', mount: [],
-    control: ['On-board', 'DMX/RDM', 'CRMX'], noise: null,
+    control: ['On-board', 'DMX/RDM', 'CRMX'], noise: 0,
     photo: [],
     notes: 'Footlight / ground-row unit; photometrics are the RGBW version.',
     tier: 1, img: 'https://cdn.aws.robe.cz/v1/image/get/a1fafd8480ad85702ff6ffff493bd69d6ca59ec7',
@@ -6162,7 +6162,7 @@ window.LIGHTS = [
     cct: [2700, 8000], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBW single-chip LED (also WW / TW versions)',
     powerW: 85, battery: null, ip: 'IP65',
     headKg: 13.3, boxKg: null, beam: 'Asymmetrical field angle 55° x 50°', mount: [],
-    control: ['On-board', 'DMX/RDM', 'CRMX'], noise: null,
+    control: ['On-board', 'DMX/RDM', 'CRMX'], noise: 0,
     photo: [
       { c: 'R+G+B+W', d: 5, lux: 522, via: 'Robe photometric report', std: true },
     ],
@@ -6479,7 +6479,7 @@ window.LIGHTS = [
     source: 'LED', color: 'fullcolor', form: 'decor',
     cct: [2700, 8000], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBW multichip',
     powerW: 240, battery: null, ip: 'IP20',
-    headKg: 3, boxKg: null, beam: '', mount: [],
+    headKg: 3, boxKg: 3, beam: '', mount: [],
     control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'Wireless DMX (option)'], noise: null,
     photo: [],
     notes: '',
@@ -6565,7 +6565,7 @@ window.LIGHTS = [
     source: 'LED', color: 'fullcolor', form: 'strobe',
     cct: [2700, 8000], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBW multichip + white strobe',
     powerW: 2400, battery: null, ip: 'IP20',
-    headKg: 39.7, boxKg: null, beam: '3.8° - 50° · pan Manual, tilt Manual', mount: [],
+    headKg: 39.7, boxKg: 8.9, beam: '3.8° - 50° · pan Manual, tilt Manual', mount: [],
     control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'CRMX'], noise: 34,
     photo: [
       { c: 'Robe headline figure (narrowest zoom)', d: 5, lux: 118000, via: 'Robe spec', std: true },
@@ -6579,7 +6579,7 @@ window.LIGHTS = [
     source: 'LED', color: 'fullcolor', form: 'strobe',
     cct: [2700, 8000], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBA multichip',
     powerW: 2275, battery: null, ip: 'IP20',
-    headKg: 36.3, boxKg: null, beam: '4° (without frost) · pan Manual, tilt Manual', mount: [],
+    headKg: 36.3, boxKg: 6.5, beam: '4° (without frost) · pan Manual, tilt Manual', mount: [],
     control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'CRMX'], noise: 34,
     photo: [
       { c: 'Robe headline figure (narrowest zoom)', d: 5, lux: 132660, via: 'Robe spec', std: true },
@@ -7539,7 +7539,7 @@ window.LIGHTS = [
     source: 'LED', color: 'fullcolor', form: 'decor',
     cct: [2700, 8000], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBW multichip',
     powerW: 240, battery: null, ip: 'IP20',
-    headKg: 1.6, boxKg: null, beam: '', mount: [],
+    headKg: 1.6, boxKg: 3, beam: '', mount: [],
     control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'Wireless DMX (option)'], noise: null,
     photo: [],
     notes: '',
@@ -7616,7 +7616,7 @@ window.LIGHTS = [
     cct: [1850, 12500], cri: 90, tlci: 98, tm30: null, gm: null, engine: 'RGBALC COB (red, green, blue, amber, lime, cyan)',
     powerW: 530, battery: null, ip: 'IP20',
     headKg: 14, boxKg: null, beam: '1:5.6', mount: [],
-    control: ['On-board', 'DMX/RDM'], noise: null,
+    control: ['On-board', 'DMX/RDM'], noise: 26.7,
     photo: [
       { c: 'Narrow · 6500K · High Quality mode', d: 3, lux: 10541, src: '94,867 cd peak', via: 'Martin IES file', std: true },
       { c: 'Medium · 6500K · High Quality mode', d: 3, lux: 4144, src: '37,295 cd peak', via: 'Martin IES file' },
@@ -7633,7 +7633,7 @@ window.LIGHTS = [
     cct: [1800, 12850], cri: 70, tlci: 61, tm30: null, gm: null, engine: 'RGBW multichip',
     powerW: 300, battery: null, ip: 'IP20',
     headKg: 7.8, boxKg: null, beam: '4.2° - 38.7°', mount: [],
-    control: ['On-board', 'DMX/RDM'], noise: null,
+    control: ['On-board', 'DMX/RDM'], noise: 37.1,
     photo: [
       { c: 'Narrow', d: 3, lux: 43527, src: '391,745 cd peak', via: 'Martin IES file', std: true },
       { c: 'Medium', d: 3, lux: 3853, src: '34,680 cd peak', via: 'Martin IES file' },
@@ -7649,7 +7649,7 @@ window.LIGHTS = [
     cct: [1800, 12850], cri: 70, tlci: 61, tm30: null, gm: null, engine: 'RGBW multichip',
     powerW: 300, battery: null, ip: 'IP65',
     headKg: 9.1, boxKg: null, beam: '4.4 – 33.3°', mount: [],
-    control: ['On-board', 'DMX/RDM'], noise: null,
+    control: ['On-board', 'DMX/RDM'], noise: 40.9,
     photo: [
       { c: 'Narrow', d: 3, lux: 36233, src: '326,098 cd peak', via: 'Martin IES file', std: true },
       { c: 'Medium', d: 3, lux: 3805, src: '34,242 cd peak', via: 'Martin IES file' },
@@ -7665,7 +7665,7 @@ window.LIGHTS = [
     cct: [1800, 12850], cri: 70, tlci: 56, tm30: null, gm: null, engine: 'RGBW multichip',
     powerW: 315, battery: null, ip: 'IP20',
     headKg: 7.3, boxKg: null, beam: '4.2° - 38.7° · pan 540°, tilt 260°', mount: [],
-    control: ['On-board', 'DMX/RDM'], noise: null,
+    control: ['On-board', 'DMX/RDM'], noise: 37,
     photo: [
       { c: 'Narrow', d: 3, lux: 43975, src: '395,777 cd peak', via: 'Martin IES file', std: true },
       { c: 'Medium', d: 3, lux: 3848, src: '34,628 cd peak', via: 'Martin IES file' },
@@ -7709,7 +7709,7 @@ window.LIGHTS = [
     cct: [2700, 6500], cri: 70, tlci: null, tm30: null, gm: null, engine: 'White LED + CMY / CTO',
     powerW: 856, battery: null, ip: 'IP20',
     headKg: 32.3, boxKg: null, beam: '6° - 45° (1:7.5) · pan 540°, tilt 260°', mount: [],
-    control: ['On-board', 'DMX/RDM'], noise: null,
+    control: ['On-board', 'DMX/RDM'], noise: 46.1,
     photo: [
       { c: 'Narrow', d: 3, lux: 115728, src: '1,041,548 cd peak', via: 'Martin IES file', std: true },
       { c: 'Medium', d: 3, lux: 15413, src: '138,719 cd peak', via: 'Martin IES file' },
@@ -7726,7 +7726,7 @@ window.LIGHTS = [
     cct: [2700, 6500], cri: 70, tlci: null, tm30: null, gm: null, engine: 'White LED + CMY / CTO',
     powerW: 856, battery: null, ip: 'IP20',
     headKg: 31.3, boxKg: null, beam: '6° - 45° (1:7.5) · pan 540°, tilt 260°', mount: [],
-    control: ['On-board', 'DMX/RDM'], noise: null,
+    control: ['On-board', 'DMX/RDM'], noise: 46.1,
     photo: [
       { c: 'Narrow', d: 3, lux: 115728, src: '1,041,548 cd peak', via: 'Martin IES file', std: true },
       { c: 'Medium', d: 3, lux: 15413, src: '138,719 cd peak', via: 'Martin IES file' },
@@ -7743,7 +7743,7 @@ window.LIGHTS = [
     cct: [2700, 6500], cri: 90, tlci: 73, tm30: null, gm: null, engine: 'White LED + CMY / CTO',
     powerW: 990, battery: null, ip: 'IP65',
     headKg: 39.7, boxKg: null, beam: '5.4° to 44° (1:8) · pan 540°, tilt 270°', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Art-Net/sACN'], noise: null,
+    control: ['On-board', 'DMX/RDM', 'Art-Net/sACN'], noise: 44.3,
     photo: [
       { c: 'Narrow', d: 3, lux: 154784, src: '1,393,059 cd peak', via: 'Martin IES file', std: true },
       { c: 'Medium', d: 3, lux: 46382, src: '417,437 cd peak', via: 'Martin IES file' },
@@ -7759,7 +7759,7 @@ window.LIGHTS = [
     cct: [2700, 6500], cri: 70, tlci: null, tm30: null, gm: null, engine: 'White LED + CMY / CTO',
     powerW: 1397, battery: null, ip: 'IP20',
     headKg: 41, boxKg: null, beam: '7° - 56° (1:8) · pan 540°, tilt 260°', mount: [],
-    control: ['On-board', 'DMX/RDM'], noise: null,
+    control: ['On-board', 'DMX/RDM'], noise: 41.4,
     photo: [
       { c: 'Narrow', d: 3, lux: 188926, src: '1,700,331 cd peak', via: 'Martin IES file', std: true },
       { c: 'Medium', d: 3, lux: 23228, src: '209,055 cd peak', via: 'Martin IES file' },
@@ -7776,7 +7776,7 @@ window.LIGHTS = [
     cct: [2000, 10000], cri: 73, tlci: 61, tm30: null, gm: null, engine: 'RGBW multichip',
     powerW: 560, battery: null, ip: 'IP20',
     headKg: 15.6, boxKg: null, beam: '1:8 · pan 540°, tilt 268°', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Art-Net/sACN'], noise: null,
+    control: ['On-board', 'DMX/RDM', 'Art-Net/sACN'], noise: 32.6,
     photo: [
       { c: 'Narrow', d: 3, lux: 104106, src: '936,956 cd peak', via: 'Martin IES file', std: true },
       { c: 'Medium', d: 3, lux: 8666, src: '77,991 cd peak', via: 'Martin IES file' },
@@ -7792,7 +7792,7 @@ window.LIGHTS = [
     cct: [2000, 12850], cri: 82, tlci: 84, tm30: null, gm: null, engine: 'RGBL multichip',
     powerW: 1120, battery: null, ip: 'IP54',
     headKg: 28.8, boxKg: null, beam: '1:5.3 · pan 540°, tilt 250°', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Art-Net/sACN'], noise: null,
+    control: ['On-board', 'DMX/RDM', 'Art-Net/sACN'], noise: 35.5,
     photo: [
       { c: 'Narrow', d: 3, lux: 211766, src: '1,905,891 cd peak', via: 'Martin IES file', std: true },
       { c: 'Medium', d: 3, lux: 34229, src: '308,064 cd peak', via: 'Martin IES file' },
@@ -7808,7 +7808,7 @@ window.LIGHTS = [
     cct: [2500, 10000], cri: 67, tlci: 48, tm30: null, gm: null, engine: 'RGBW multichip',
     powerW: 400, battery: null, ip: 'IP20',
     headKg: 6.5, boxKg: null, beam: '1:6 · pan 540°, tilt 232°', mount: [],
-    control: ['On-board', 'DMX/RDM'], noise: null,
+    control: ['On-board', 'DMX/RDM'], noise: 28.9,
     photo: [
       { c: 'Narrow', d: 3, lux: 24397, src: '219,571 cd peak', via: 'Martin IES file', std: true },
       { c: 'Medium', d: 3, lux: 4048, src: '36,429 cd peak', via: 'Martin IES file' },
@@ -7824,7 +7824,7 @@ window.LIGHTS = [
     cct: [2000, 12850], cri: 71, tlci: 57, tm30: null, gm: null, engine: 'RGBW multichip',
     powerW: 340, battery: null, ip: 'IP54',
     headKg: 8.95, boxKg: null, beam: '1:6 · pan 540°, tilt 220°', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Art-Net/sACN'], noise: null,
+    control: ['On-board', 'DMX/RDM', 'Art-Net/sACN'], noise: 34.4,
     photo: [
       { c: 'Narrow', d: 3, lux: 47853, src: '430,675 cd peak', via: 'Martin IES file', std: true },
       { c: 'Medium', d: 3, lux: 7114, src: '64,029 cd peak', via: 'Martin IES file' },
@@ -7872,7 +7872,7 @@ window.LIGHTS = [
     cct: [2600, 5600], cri: 90, tlci: 90, tm30: null, gm: null, engine: 'White LED + CMY / CTO',
     powerW: 1040, battery: null, ip: 'IP20',
     headKg: 36.8, boxKg: null, beam: '1:10 · pan 540°, tilt 268°', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Art-Net/sACN'], noise: null,
+    control: ['On-board', 'DMX/RDM', 'Art-Net/sACN'], noise: 36.2,
     photo: [
       { c: 'Narrow · regulated High', d: 3, lux: 220025, src: '1,980,227 cd peak', via: 'Martin IES file', std: true },
       { c: '10 Degree · regulated High', d: 3, lux: 108729, src: '978,560 cd peak', via: 'Martin IES file' },
@@ -7928,7 +7928,7 @@ window.LIGHTS = [
     cct: [2000, 12850], cri: 77, tlci: 68, tm30: null, gm: null, engine: 'RGBL LED',
     powerW: 180, battery: null, ip: 'IP20',
     headKg: 4.4, boxKg: null, beam: '1:5 · pan 540°, tilt 225°', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Art-Net/sACN'], noise: null,
+    control: ['On-board', 'DMX/RDM', 'Art-Net/sACN'], noise: 26.3,
     photo: [
       { c: 'Narrow', d: 3, lux: 41529, src: '373,761 cd peak', via: 'Martin IES file', std: true },
       { c: 'Medium', d: 3, lux: 15370, src: '138,330 cd peak', via: 'Martin IES file' },
@@ -7944,7 +7944,7 @@ window.LIGHTS = [
     cct: [2000, 12850], cri: 72, tlci: 37, tm30: null, gm: null, engine: 'Laser-illuminated white + CMY',
     powerW: 55, battery: null, ip: 'IP20',
     headKg: 4.95, boxKg: null, beam: '0.40° · pan 540°, tilt 225°', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Art-Net/sACN'], noise: null,
+    control: ['On-board', 'DMX/RDM', 'Art-Net/sACN'], noise: 19.6,
     photo: [
       { c: 'Beam 0.4°', d: 3, lux: 780321, src: '7,022,888 cd peak', via: 'Martin IES file', std: true },
     ],
@@ -7976,7 +7976,7 @@ window.LIGHTS = [
     cct: [2850, 5800], cri: 66, tlci: null, tm30: null, gm: null, engine: 'White LED + CMY / CTO',
     powerW: 1450, battery: null, ip: 'IP20',
     headKg: 44, boxKg: null, beam: '8.0° - 54° (1:7 field angle) · pan 540°, tilt 268°', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Art-Net/sACN'], noise: null,
+    control: ['On-board', 'DMX/RDM', 'Art-Net/sACN'], noise: 36.5,
     photo: [
       { c: 'Narrow', d: 3, lux: 332231, src: '2,990,077 cd peak', via: 'Martin IES file', std: true },
     ],
@@ -7990,7 +7990,7 @@ window.LIGHTS = [
     cct: [2850, 5800], cri: 66, tlci: null, tm30: null, gm: null, engine: 'White LED + CMY / CTO',
     powerW: 1450, battery: null, ip: 'IP20',
     headKg: 39, boxKg: null, beam: '6.8° - 47.5° (1:7) · pan 540°, tilt 268°', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Art-Net/sACN'], noise: null,
+    control: ['On-board', 'DMX/RDM', 'Art-Net/sACN'], noise: 37.6,
     photo: [
       { c: 'Narrow', d: 3, lux: 592737, src: '5,334,629 cd peak', via: 'Martin IES file', std: true },
       { c: 'Medium', d: 3, lux: 38845, src: '349,606 cd peak', via: 'Martin IES file' },
@@ -8007,7 +8007,7 @@ window.LIGHTS = [
     cct: [2850, 5800], cri: 68, tlci: 44, tm30: null, gm: null, engine: 'White LED + CMY / CTO',
     powerW: 1040, battery: null, ip: 'IP54',
     headKg: 37, boxKg: null, beam: '1:9 · pan 540°, tilt 268°', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Art-Net/sACN'], noise: null,
+    control: ['On-board', 'DMX/RDM', 'Art-Net/sACN'], noise: 37.7,
     photo: [
       { c: 'Narrow', d: 3, lux: 278909, src: '2,510,180 cd peak', via: 'Martin IES file', std: true },
       { c: '10 Degree', d: 3, lux: 111890, src: '1,007,014 cd peak', via: 'Martin IES file' },
@@ -8025,7 +8025,7 @@ window.LIGHTS = [
     cct: [2000, 11000], cri: 83, tlci: 85, tm30: null, gm: null, engine: 'RGB LED',
     powerW: 400, battery: null, ip: 'IP65',
     headKg: 9.32, boxKg: null, beam: '12 Degrees (half peak)', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Art-Net/sACN'], noise: null,
+    control: ['On-board', 'DMX/RDM', 'Art-Net/sACN'], noise: 25.9,
     photo: [
       { c: 'Beam Boost', d: 3, lux: 18930, src: '170,369 cd peak', via: 'Martin IES file', std: true },
       { c: 'Beam Continuous', d: 3, lux: 11487, src: '103,382 cd peak', via: 'Martin IES file' },
