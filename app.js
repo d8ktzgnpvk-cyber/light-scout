@@ -162,8 +162,20 @@ function cctDist(a, b) { // 0 = identical range, 1 = no overlap (plus the gap)
   return ov > 0 ? 1 - ov / un : 1 + -ov / 10000;
 }
 // Fixture families: same type ranks first, then a related type (e.g. Fresnel ↔ point source), then the rest.
-const FAMILY = { point: 'hard', fresnel: 'hard', openface: 'hard', panel: 'soft', mat: 'soft', tube: 'linear', linear: 'linear', pocket: 'mini' };
-const typeRank = (a, b) => (a.form === b.form ? 0 : FAMILY[a.form] === FAMILY[b.form] ? 1 : 2);
+const FAMILY = { point: 'hard', fresnel: 'hard', openface: 'hard', profile: 'hard', panel: 'soft', mat: 'soft', tube: 'linear', linear: 'linear', pocket: 'mini' };
+// Beam type: the form, split further for open-face units so PARs match PARs, Molefays match multi-PAR arrays, etc.
+function beamType(l) {
+  if (l.form !== 'openface') return l.form;
+  const t = `${l.series} ${l.model}`;
+  if (/Molefay|Moleeno|\d+-Light|Maxi/.test(t)) return 'multipar';
+  if (/Molebeam/.test(t)) return 'beam';
+  if (/Skypan/.test(t)) return 'skypan';
+  if (/par|Desire/i.test(t)) return 'par';
+  return 'reflector';
+}
+// Penalty, in stop-equivalents, added to the output difference: same beam type 0, same form 1.5, related family 2.5, else 5.
+const typeRank = (a, b) => (beamType(a) === beamType(b) ? 0 : a.form === b.form ? 1 : FAMILY[a.form] === FAMILY[b.form] ? 2 : 3);
+const TYPE_PENALTY = [0, 1.5, 2.5, 5];
 const fidelity = (l) => l.tlci ?? l.cri ?? null; // TLCI preferred (camera-based), CRI as fallback
 function fidelityRank(a, b) { // buckets so small spec differences don't outrank color range
   const fa = fidelity(a), fb = fidelity(b);
@@ -175,11 +187,11 @@ function closestMatches(l, n = 8, source = null) {
   const me = outputOf(l);
   return LIGHTS.filter((x) => x.id !== l.id && (!source || x.source === source)).map((x) => {
     const stops = Math.log2(outputOf(x) / me);
-    return { l: x, stops, type: typeRank(l, x), out: Math.round(Math.abs(stops) * 2), fid: fidelityRank(l, x), cd: cctDist(l, x) };
-  }).sort((a, b) => a.type - b.type // 1. type of fixture
-    || a.out - b.out // 2. light output, in half-stop steps
-    || a.fid - b.fid // 3. color fidelity
-    || a.cd - b.cd // 4. color temperature range
+    const type = typeRank(l, x);
+    return { l: x, stops, type, score: TYPE_PENALTY[type] + Math.round(Math.abs(stops) * 2) / 2, fid: fidelityRank(l, x), cd: cctDist(l, x) };
+  }).sort((a, b) => a.score - b.score // 1. beam type + light output, in half-stop steps
+    || a.fid - b.fid // 2. color fidelity
+    || a.cd - b.cd // 3. color temperature range
     || Math.abs(a.stops) - Math.abs(b.stops)).slice(0, n);
 }
 function stopsStr(s) {
