@@ -176,6 +176,13 @@ function beamType(l) {
 // Penalty, in stop-equivalents, added to the output difference: same beam type 0, same form 1.5, related family 2.5, else 5.
 const typeRank = (a, b) => (beamType(a) === beamType(b) ? 0 : a.form === b.form ? 1 : FAMILY[a.form] === FAMILY[b.form] ? 2 : 3);
 const TYPE_PENALTY = [0, 1.5, 2.5, 5];
+// Open-face beam types that behave alike get a smaller penalty than 1.5 (e.g. an HMI PAR vs an M-series open-face head).
+const NEAR_TYPES = { 'par|reflector': 0.5, 'beam|par': 1, 'beam|reflector': 1, 'multipar|par': 1 };
+function typePenalty(a, b) {
+  const r = typeRank(a, b);
+  if (r !== 1) return TYPE_PENALTY[r];
+  return NEAR_TYPES[[beamType(a), beamType(b)].sort().join('|')] ?? TYPE_PENALTY[1];
+}
 const fidelity = (l) => l.tlci ?? l.cri ?? null; // TLCI preferred (camera-based), CRI as fallback
 function fidelityRank(a, b) { // buckets so small spec differences don't outrank color range
   const fa = fidelity(a), fb = fidelity(b);
@@ -188,7 +195,7 @@ function closestMatches(l, n = 8, source = null) {
   return LIGHTS.filter((x) => x.id !== l.id && (!source || x.source === source)).map((x) => {
     const stops = Math.log2(outputOf(x) / me);
     const type = typeRank(l, x);
-    return { l: x, stops, type, score: TYPE_PENALTY[type] + Math.round(Math.abs(stops) * 2) / 2, fid: fidelityRank(l, x), cd: cctDist(l, x) };
+    return { l: x, stops, type, score: typePenalty(l, x) + Math.round(Math.abs(stops) * 2) / 2, fid: fidelityRank(l, x), cd: cctDist(l, x) };
   }).sort((a, b) => a.score - b.score // 1. beam type + light output, in half-stop steps
     || a.fid - b.fid // 2. color fidelity
     || a.cd - b.cd // 3. color temperature range
