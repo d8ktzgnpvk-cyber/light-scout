@@ -6483,7 +6483,7 @@ window.LIGHTS = [
     control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'Wireless DMX (option)'], noise: null,
     photo: [],
     notes: '',
-    tier: 1, img: 'https://cdn.aws.robe.cz/v1/image/get/304d69e5330cea5d0e77e7747d5f16d16192ce29',
+    tier: 1, img: 'https://cdn.aws.robe.cz/v1/image/get/e30d584f68573b945dc1923243bd8349714b7d4f',
     url: 'https://www.robe.cz/patt-2017',
   },
   {
@@ -7555,7 +7555,7 @@ window.LIGHTS = [
     control: ['On-board', 'DMX/RDM'], noise: null,
     photo: [],
     notes: '',
-    tier: 1, img: 'https://cdn.aws.robe.cz/v1/image/get/a78fa4b34112e6fa71a387edd60f18bd87f4d8c0',
+    tier: 1, img: 'https://cdn.aws.robe.cz/v1/image/get/d315f385f2a9f3a22249b0a3ce779833e4081d1b',
     url: 'https://www.robe.cz/picklepatt',
   },
   // ---------------- MARTIN (martin.com product pages; lux at 3 m converted from peak candela in Martin IES files) ----------------
