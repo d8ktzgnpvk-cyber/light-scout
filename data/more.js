@@ -1,5 +1,8035 @@
 // Extra manufacturer specs shown under "More" on each light's page: [section, lines separated by \n].
 window.MORE = {
+"ap-electro-storm-cs15": [
+[
+"CQS",
+"97"
+],
+[
+"SSI (Tungsten)",
+"90"
+],
+[
+"SSI (D56)",
+"86"
+],
+[
+"TM-30 RF (Average)",
+"93"
+],
+[
+"TM-30 RG (Average)",
+"101"
+],
+[
+"Max Power Consumption",
+"2200W"
+],
+[
+"Max Power Output",
+"1585W"
+],
+[
+"Weather Resistance Rating",
+"IP65"
+],
+[
+"Beam Angle (No Reflector)",
+"62°"
+],
+[
+"Compatible Aputure Mount Reflectors",
+"20°/35°/50°"
+],
+[
+"Operating Voltage DC1 & DC2",
+"48V / 19A"
+],
+[
+"Operating Voltage AC",
+"100V ~ 240V / 23A-9A / 50-60 Hz"
+],
+[
+"Operating Temperature",
+"-20°C ~ 45°C / -4°F ~ 113°F"
+],
+[
+"Storage Temperature",
+"-40°C ~ 85°C / -40°F ~ 185°F"
+],
+[
+"Control Methods",
+"On-board, Sidus Link App, DMX/RDM, CRMX, etherCON"
+],
+[
+"Firmware Upgradeable",
+"Sidus Link, USB Drive"
+],
+[
+"Wireless Range (Bluetooth & CRMX)",
+"≤100m / ≤328.1ft"
+],
+[
+"Fan noise: High Speed Mode",
+"44dB"
+],
+[
+"Fan noise: Default Mode",
+"39dB"
+],
+[
+"Fan noise: Silent Mode",
+"30dB"
+],
+[
+"Weight: Lamp Head w / o Yoke",
+"18kg / 39.7lbs"
+],
+[
+"Weight: Removable Yoke for Electro Storm CS15 / Electro Storm XT26",
+"3.2kg / 7.1lbs"
+],
+[
+"Weight: Control Box",
+"19kg / 41.9lbs"
+],
+[
+"Weight: Aputure Mount 20º Reflector",
+"3.8kg / 8.4lbs"
+],
+[
+"Weight: Aputure Mount 35º Reflector",
+"1.5kg / 3.3lbs"
+],
+[
+"Weight: Aputure Mount 50º Reflector",
+"1.2kg / 2.7lbs"
+],
+[
+"Weight: Motorized Yoke for Electro Storm CS15 / Electro Storm XT26",
+"20kg / 44.1lbs"
+],
+[
+"Weight: Barn Doors for Aputure Mount Reflectors (35º / 50º)",
+"1.5kg / 3.3lbs"
+],
+[
+"Size: Lamp Head w / o Yoke",
+"45.7 x 35.2 x 28.1cm / 17.99 x 13.86 x 11.06in"
+],
+[
+"Size: Removable Yoke for Electro Storm CS15 / Electro Storm XT26",
+"59.1 x 8.8 x 49.7cm / 23.27 x 3.46 x 19.57in"
+],
+[
+"Size: Control Box",
+"27.3 x 26.2 x 55.0cm / 10.75 x 10.31 x 21.65in"
+],
+[
+"Size: Aputure Mount 20º Reflector",
+"53.73 x 41.06 x 37.4cm / 21.15 x 16.17 x 14.72in"
+],
+[
+"Size: Aputure Mount 35º Reflector",
+"27.7 x 26.6 x 25.0cm / 10.91 x 10.47 x 9.84in"
+],
+[
+"Size: Aputure Mount 50º Reflector",
+"27.7 x 19.18 x 25.0cm / 10.91 x 7.55 x 9.84in"
+],
+[
+"Size: Barn Doors for Aputure Mount Reflectors (35º / 50º) [Closed]",
+"28.23 x 30.2 x 4.0cm / 11.1 x 11.89 x 1.57in"
+],
+[
+"Size: Motorized Yoke for Electro Storm CS15 / Electro Storm XT26",
+"84.9 x 58.29 x 16.3cm / 33.43 xx 22.95 x 6.42in"
+]
+],
+"ap-electro-storm-xt26": [
+[
+"CQS",
+"96"
+],
+[
+"SSI (Tungsten)",
+"84"
+],
+[
+"SSI (D56)",
+"73"
+],
+[
+"TM-30 RF (Average)",
+"93"
+],
+[
+"TM-30 RG (Average)",
+"101"
+],
+[
+"Max Power Consumption",
+"3500W"
+],
+[
+"Max Power Output",
+"2600W"
+],
+[
+"Weather Resistance Rating",
+"IP65"
+],
+[
+"Beam Angle (No Reflector)",
+"62°"
+],
+[
+"Compatible Aputure Mount Reflectors",
+"20°/35°/50°"
+],
+[
+"Operating Voltage DC1 & DC2",
+"48V / 33.5A"
+],
+[
+"Operating Voltage AC",
+"100V ~ 240V / 36A-14A / 50-60 Hz"
+],
+[
+"Operating Temperature",
+"-20°C ~ 45°C / -4°F ~ 113°F"
+],
+[
+"Storage Temperature",
+"-40°C ~ 85°C / -40°F ~ 185°F"
+],
+[
+"Screen Type",
+"TFT"
+],
+[
+"Cooling Method",
+"Liquid Cooling"
+],
+[
+"Control Methods",
+"On-board, Sidus Link App, DMX/RDM, CRMX, etherCon"
+],
+[
+"Firmware Upgradeable",
+"Sidus Link, USB Drive"
+],
+[
+"Wireless Range (Bluetooth & CRMX)",
+"≤100m / ≤328.1ft"
+],
+[
+"Fan noise: High Speed Mode",
+"60.5dB"
+],
+[
+"Fan noise: Default Mode",
+"51.5dB"
+],
+[
+"Fan noise: Silent Mode",
+"30dB"
+],
+[
+"Weight: Lamp Head w / o Yoke",
+"18kg / 39.7lbs"
+],
+[
+"Weight: Removable Yoke for Electro Storm CS15 / Electro Storm XT26",
+"3.2kg / 7.1lbs"
+],
+[
+"Weight: Control Box",
+"20.5kg / 45.2lbs"
+],
+[
+"Weight: Aputure Mount 20º Reflector",
+"3.8kg / 8.4lbs"
+],
+[
+"Weight: Aputure Mount 35º Reflector",
+"1.5kg / 3.3lbs"
+],
+[
+"Weight: Aputure Mount 50º Reflector",
+"1.2kg / 2.7lbs"
+],
+[
+"Weight: Motorized Yoke for Electro Storm CS15 / Electro Storm XT26",
+"20kg / 44.1lbs"
+],
+[
+"Weight: Barn Doors for Aputure Mount Reflectors (35º / 50º)",
+"1.5kg / 3.3lbs"
+],
+[
+"Size: Lamp Head w / o Yoke",
+"45.7 x 35.2 x 28.1cm / 17.99 x 13.86 x 11.06in"
+],
+[
+"Size: Removable Yoke for Electro Storm CS15 / Electro Storm XT26",
+"59.1 x 8.8 x 49.7cm / 23.27 x 3.46 x 19.57in"
+],
+[
+"Size: Control Box",
+"27.3 x 26.2 x 55.0cm / 10.75 x 10.31 x 21.65in"
+],
+[
+"Size: Aputure Mount 20º Reflector",
+"53.73 x 41.06 x 37.4cm / 21.15 x 16.17 x 14.72in"
+],
+[
+"Size: Aputure Mount 35º Reflector",
+"27.7 x 26.6 x 25.0cm / 10.91 x 10.47 x 9.84in"
+],
+[
+"Size: Aputure Mount 50º Reflector",
+"27.7 x 19.18 x 25.0cm / 10.91 x 7.55 x 9.84in"
+],
+[
+"Size: Barn Doors for Aputure Mount Reflectors (35º / 50º) [Closed]",
+"28.23 x 30.2 x 4.0cm / 11.1 x 11.89 x 1.57in"
+],
+[
+"Size: Motorized Yoke for Electro Storm CS15 / Electro Storm XT26",
+"84.9 x 58.29 x 16.3cm / 33.43 xx 22.95 x 6.42in"
+]
+],
+"ap-infinibar-pb12": [
+[
+"CQS",
+"96"
+],
+[
+"SSI (D56)",
+"74"
+],
+[
+"SSI (Tungsten)",
+"85"
+],
+[
+"TM-30 RF (Average)",
+"94"
+],
+[
+"TM-30 RG (Average)",
+"103"
+],
+[
+"Color Chipset",
+"RGBWW"
+],
+[
+"Single Pixel Mode Light Engine",
+"RGBWW"
+],
+[
+"Multi Pixel Mode Light Engine",
+"RGB"
+],
+[
+"Beam Angle (Half-Peak)",
+"120º"
+],
+[
+"Lumens",
+"2,077lm"
+],
+[
+"Max Power Output",
+"27W"
+],
+[
+"Max Power Consumption (Fixture)",
+"36.5W"
+],
+[
+"Max Power Consumption (Power Supply)",
+"40W"
+],
+[
+"Operating Voltage & Current (Fixture)",
+"24V, 1.8A"
+],
+[
+"Operating Voltage & Current (Power Supply)",
+"100V-240V 50/60Hz, 1.5A"
+],
+[
+"Battery Capacity",
+"7.4V, 8000mAh, 59.2Wh"
+],
+[
+"Battery Life",
+"Approx. 80 Mins @ Max Output"
+],
+[
+"Charge Time",
+"Approx. 120 Mins (24V/2.67A)"
+],
+[
+"Pixel Mapping",
+"96 Pixels"
+],
+[
+"Operating Temperature",
+"-10ºC ~ 45ºC / 14ºF ~ 113ºF"
+],
+[
+"IP Rating",
+"IP 20"
+],
+[
+"Screen Type",
+"OLED"
+],
+[
+"Firmware Upgradeable",
+"Sidus Link, USB-C"
+],
+[
+"Cooling Method",
+"Passive Cooling"
+],
+[
+"Mounting",
+"INFINIBAR Rail"
+],
+[
+"Est. LED Lifetime (L70)",
+"50,000 Hours"
+],
+[
+"Est. Color Shift Over Lifetime",
+"2% Over 6,000 Hours"
+],
+[
+"Certifications",
+"CE, FCC, KC, NCC, ROHS, RCM, ICES, UKCA, PSE"
+],
+[
+"Control Methods",
+"Sidus Link App, DMX/RDM, LumenRadio CRMX"
+],
+[
+"Wireless Operating Range (Bluetooth)",
+"≤80m / ≤262.5ft"
+],
+[
+"Wireless Operating Range (LumenRadio)",
+"≤100m / ≤328.1ft"
+],
+[
+"Size: Fixture",
+"120.4 x 4.5 x 4.3cm / 47.4 x 1.77 x 1.69in"
+],
+[
+"Size: Fixture + Spacer",
+"120.4 x 4.5 x 5.2cm / 47.4 x 1.77 x 2.05in"
+],
+[
+"Size: AC Power Supply",
+"12.0 x 5.3 x 3.2cm / 4.7 x 2.1 x 1.3in"
+],
+[
+"Size: INFINIBAR Clamp",
+"12.2 x 5.5 x 4.0cm / 4.8 x 2.2 x 1.6in"
+],
+[
+"Size: Case",
+"127.7 x 13 x 12.5cm / 50 x 5.1 x 4.9in"
+],
+[
+"Weight: Fixture",
+"1.96kg / 4.31lbs"
+],
+[
+"Weight: Fixture + Spacer",
+"2.09kg / 4.61lbs"
+],
+[
+"Weight: AC Power Supply",
+"0.49kg / 1.08lbs"
+],
+[
+"Weight: INFINIBAR Clamp",
+"0.27kg / 1.08lbs"
+],
+[
+"Weight: Total",
+"2.85kg / 6.28lbs"
+]
+],
+"ap-infinimat-2x4": [
+[
+"CQS",
+"≥95"
+],
+[
+"SSI (Tungsten)",
+"84"
+],
+[
+"SSI (D56)",
+"73"
+],
+[
+"TM-30 RF (Average)",
+"92"
+],
+[
+"TM-30 RG (Average)",
+"100"
+],
+[
+"Pixel Count",
+"4 pixels"
+],
+[
+"Pixel Module",
+"1x2"
+],
+[
+"Softbox Inflation Time (Air Pump Mini)",
+"50 sec"
+],
+[
+"Full-Inflation Duration",
+"7 days"
+],
+[
+"Max Power Consumption",
+"400W"
+],
+[
+"Max Power Output",
+"324W"
+],
+[
+"Operating Voltage DC1 & DC2",
+"12V-16.8V 22V-33.6V"
+],
+[
+"Operating Voltage AC",
+"100V ~ 264V"
+],
+[
+"Control Methods",
+"On-board, Sidus Link App, DMX/RDM, CRMX, etherCON"
+],
+[
+"Firmware Upgradeable",
+"Sidus Link, USB Drive"
+],
+[
+"Wireless Range (Bluetooth & CRMX)",
+"≤100m / ≤328.1ft"
+],
+[
+"Control Box Type",
+"INFINIMAT Control Box 400W"
+],
+[
+"Weather Resistance Rating",
+"IP65"
+],
+[
+"Operating Temperature",
+"-20ºC ~ 50ºC"
+],
+[
+"Storage Temperature",
+"-20ºC ~ 85ºC"
+],
+[
+"Control Box Noise Levels High Speed Mode",
+"29.3 dBA"
+],
+[
+"Control Box Noise Levels Medium Speed Mode",
+"24.7 dBA"
+],
+[
+"Weight: INFINIMAT 2x4",
+"4.80kg / 10.58lbs"
+],
+[
+"Weight: INFINIMAT Air Pump Mini",
+"0.24kg / 0.53lbs"
+],
+[
+"Weight: Control Box 400W",
+"7.2kg / 15.87lbs"
+],
+[
+"Weight: Inflatable Clear Softbox 2x4",
+"1.38kg / 2.87lbs"
+],
+[
+"Weight: 1-Stop Diffusion Cloth",
+"131g / 0.29lb"
+],
+[
+"Weight: 2-Stop Diffusion Cloth",
+"152g / 0.34lb"
+],
+[
+"Weight: Light Control Skirt 2x4",
+"0.81kg / 1.78lbs"
+],
+[
+"Weight: Light Control Grid 2x4",
+"0.93kg / 2.04lbs"
+],
+[
+"Weight: Carrying Case (INFINIMAT LED & Clear Softbox 2x4) - Empty",
+"4.00kg / 8.82lbs"
+],
+[
+"Weight: Carrying Case (INFINIMAT LED & Clear Softbox 2x4) - Fully Loaded",
+"17.1 kg / 37.70 lbs"
+],
+[
+"Weight: Carrying Case (Control Box 400W Pack) - Empty",
+"2.9kg / 6.39lbs"
+],
+[
+"Weight: Carrying Case (Control Box 400W Pack) - Fully Loaded",
+"10.10 kg / 22.27 lbs"
+],
+[
+"Size: INFINIMAT 2x4",
+"122.0 x 63.5cm / 4.0 x 2.1ft"
+],
+[
+"Size: INFINIMAT Air Pump Mini",
+"3.6 x 11.4 x 12.6cm / 1.4 x 4.5 x 5.0in"
+],
+[
+"Size: Control Box 400W",
+"33.5 x 22.0 x 24.0cm / 13.2 x 8.7 x 9.5in"
+],
+[
+"Size: Inflatable Clear Softbox 2x4",
+"122.0 x 64.0 x 17.0cm / 4.0 x 2.1 x 0.6ft"
+],
+[
+"Size: 1-Stop or 2-Stop Diffusion Cloth",
+"123.0 x 65.0cm / 48.4 x 25.6in"
+],
+[
+"Size: Light Control Skirt 2x4",
+"350.0 x 50.0cm / 137.8 x 19.7in"
+],
+[
+"Size: Light Control Grid 2x4",
+"120.0 x 56.0cm / 3.9 x 1.8ft"
+],
+[
+"Size: Carrying Case (INFINIMAT LED & Clear Softbox 2x4)",
+"76.5 x 47.0 x 26.0cm / 30.1 x 18.5 x 10.2in"
+],
+[
+"Size: Carrying Case (Control Box 400W Pack)",
+"43.5 x 39.5 x 31.4cm / 17.1 x 15.6 x 12.4in"
+]
+],
+"ap-infinimat-4x4": [
+[
+"CQS",
+"≥95"
+],
+[
+"SSI (Tungsten)",
+"84"
+],
+[
+"SSI (D56)",
+"73"
+],
+[
+"TM-30 RF (Average)",
+"92"
+],
+[
+"TM-30 RG (Average)",
+"100"
+],
+[
+"Pixel Count",
+"4 pixels"
+],
+[
+"Pixel Module",
+"2x2"
+],
+[
+"Softbox Inflation Time (Air Pump Mini)",
+"1 min 50 sec"
+],
+[
+"Full-Inflation Duration",
+"7 days"
+],
+[
+"Max Power Consumption",
+"800W"
+],
+[
+"Max Power Output",
+"640W"
+],
+[
+"Operating Voltage DC1 & DC2",
+"12V-16.8V 22V-33.6V"
+],
+[
+"Operating Voltage AC",
+"100V ~ 264V"
+],
+[
+"Control Methods",
+"On-board, Sidus Link App, DMX/RDM, CRMX, etherCON"
+],
+[
+"Firmware Upgradeable",
+"Sidus Link, USB Drive"
+],
+[
+"Wireless Range (Bluetooth & CRMX)",
+"≤100m / ≤328.1ft"
+],
+[
+"Control Box Type",
+"INFINIMAT Control Box 1600W"
+],
+[
+"Weather Resistance Rating",
+"IP65"
+],
+[
+"Operating Temperature",
+"-20ºC ~ 50ºC"
+],
+[
+"Storage Temperature",
+"-20ºC ~ 85ºC"
+],
+[
+"Control Box Noise Levels High Speed Mode",
+"35.9dBA"
+],
+[
+"Control Box Noise Levels Medium Speed Mode",
+"34.2dBA"
+],
+[
+"Weight: INFINIMAT 4x4",
+"8.36kg / 18.43lbs"
+],
+[
+"Weight: INFINIMAT Air Pump Mini",
+"240g / 0.53lbs"
+],
+[
+"Weight: Control Box 1600W",
+"19.38kg / 42.73lbs"
+],
+[
+"Weight: Inflatable Clear Softbox 4x4",
+"2.26kg / 5.7lbs"
+],
+[
+"Weight: 1-Stop Diffusion Cloth",
+"202g / 0.45lb"
+],
+[
+"Weight: 2-Stop Diffusion Cloth",
+"224g / 0.49lb"
+],
+[
+"Weight: Light Control Skirt 4x4",
+"1.15kg / 2.53lbs"
+],
+[
+"Weight: Light Control Grid 4x4",
+"1.25kg / 2.75lbs"
+],
+[
+"Weight: Rolling Case (INFINIMAT LED & Clear Softbox 4x4) - Empty",
+"16.28kg / 35.89lbs"
+],
+[
+"Weight: Rolling Case (INFINIMAT LED & Clear Softbox 4x4) - Fully Loaded",
+"40.15 kg / 88.52 lbs"
+],
+[
+"Weight: Rolling Case (Control Box 1600W Pack) - Empty",
+"7.50kg / 16.53lbs"
+],
+[
+"Weight: Rolling Case (Control Box 1600W Pack) - Fully Loaded",
+"26.88 kg / 59.26 lbs"
+],
+[
+"Size: INFINIMAT 4x4",
+"121.0 x 121.0cm / 34.0 x 4.0ft"
+],
+[
+"Size: INFINIMAT Air Pump Mini",
+"3.6 x 11.4 x 12.6cm / 1.4 x 4.5 x 5.0in"
+],
+[
+"Size: Control Box 1600W",
+"27.3 x 26.2 x 55.0cm / 10.8 x 10.3 x 21.7in"
+],
+[
+"Size: Inflatable Clear Softbox 4x4",
+"121.0 x 121.0 x 17.0cm / 4.0 x 4.0 x 0.6ft"
+],
+[
+"Size: 1-Stop or 2-Stop Diffusion Cloth",
+"122.00 x 122.00cm / 4.0 x 4.0ft"
+],
+[
+"Size: Light Control Skirt 4x4",
+"120.0cm x 120.0cm / 47.2 x 47.2in"
+],
+[
+"Size: Light Control Grid 4x4",
+"117.0cm x 117.0cm / 3.8 x 3.8ft"
+],
+[
+"Size: Rolling Case (INFINIMAT LED & Clear Softbox 4x4)",
+"85.3 x 73.4 x 36.8cm / 33.6 x 28.9 x 14.5in"
+],
+[
+"Size: Rolling Case (Control Box 1600W Pack)",
+"68.0 x 45.0 40.7cm / 26.8 x 17.7 x 16.0in"
+]
+],
+"ap-ls-1200d-pro": [
+[
+"CQS",
+"≥95"
+],
+[
+"SSI (D56)",
+"≥73"
+],
+[
+"TM-30 RF (Average)",
+"93"
+],
+[
+"TM-30 RG (Average)",
+"102"
+],
+[
+"Beam Angle (No Accessories)",
+"66°"
+],
+[
+"Beam Angle BM1215 Bowens Mount Hyper Reflector (Narrow)",
+"15°"
+],
+[
+"Beam Angle BM1230 Bowens Mount Hyper Reflector (Medium)",
+"30°"
+],
+[
+"Beam Angle BM1245 Bowens Mount Hyper Reflector (Wide)",
+"45°"
+],
+[
+"F10 Fresnel",
+"15° ~ 45°"
+],
+[
+"Lumens",
+"126,413 lm"
+],
+[
+"Max Power Output",
+"≤1,200W"
+],
+[
+"Max Power Consumption",
+"≤1,440W"
+],
+[
+"Max Operating Current",
+"15A Max"
+],
+[
+"Operating Voltage (Power Supply)",
+"100V~240V, 50Hz/60Hz"
+],
+[
+"Operating Voltage (Battery) 3-Pin XLR (48V DC) - Half Output (720W / One Input)",
+"Regulated 48V/15A"
+],
+[
+"Operating Voltage (Battery) 3-Pin XLR (48V DC) - Full Output (1,440W / Two Inputs)",
+"2x Regulated 48V/15A"
+],
+[
+"DC Input",
+"2x 48V 3-Pin XLR DC Inputs (720W Each)"
+],
+[
+"Operating Temperature",
+"-20°C ~ 45°C / -4°F ~ 113°F"
+],
+[
+"Dimming",
+"0-100%; Linear, Exponential, Logarithmic, S-Curve"
+],
+[
+"Screen Type",
+"LCD"
+],
+[
+"Firmware Upgradeable",
+"USB (FAT16/FAT32), Sidus Link"
+],
+[
+"Cooling Method",
+"Active Cooling"
+],
+[
+"Head Cable",
+"LS 1200 Series 7-Pin Weatherproof Head Cable (7.5m)"
+],
+[
+"Max Head Cable Length",
+"7.5m"
+],
+[
+"Power Cable",
+"Neutrik® powerCON TRUE1 TOP AC Cable for LS 1200 Series (6m)*"
+],
+[
+"Accessory Mount",
+"Bowens Mount"
+],
+[
+"Tilt Angle",
+"360°"
+],
+[
+"Mounting",
+"28mm / 1.125in (Junior Pin)"
+],
+[
+"Carrying Case",
+"Telescoping Handle, Wheels"
+],
+[
+"Estimated LED Lifetime (L70)",
+"50,000H"
+],
+[
+"Est. Color Shift Over Lifetime (CCT)",
+"2% (6,000H)"
+],
+[
+"Est. Max Flicker-Free FPS",
+"2,000 FPS"
+],
+[
+"Certifications",
+"CE, FCC, ROHS, KC, NCC, PSE, BIS"
+],
+[
+"Control Methods",
+"On-board, Sidus Link App, DMX512, Art-net & sACN via etherCON, LumenRadio CRMX"
+],
+[
+"Wireless Operating Range (Bluetooth)",
+"≤80m"
+],
+[
+"Wireless Operating Range (LumenRadio)",
+"≤100m"
+],
+[
+"Weight: Lamp Head w / o Yoke",
+"7.57kg / 16.69lbs"
+],
+[
+"Weight: Lamp Head w / Yoke",
+"8.95kg / 19.73lbs"
+],
+[
+"Weight: Control Box",
+"5.80kg / 12.79lbs"
+],
+[
+"Weight: Lightning Clamp",
+"670g / 1.48lbs"
+],
+[
+"Weight: Reflector Case (Filled)",
+"4.15kg / 9.15lbs"
+],
+[
+"Weight: Rolling Case (Filled)",
+"27.25kg / 60.07lbs"
+],
+[
+"Size: Lamp Head w / o Yoke",
+"33.23 x 23.16 x 21.63cm / 13.08 x 9.11 x 8.51in"
+],
+[
+"Size: Lamp Head w / Yoke",
+"33.23 x 33.12 x 54.35cm / 13.08 x 13.03 x 21.40in"
+],
+[
+"Size: Control Box",
+"19.99 x 16.10 x 33.60cm / 7.87 x 6.33 x 13.22in"
+],
+[
+"Size: Lightning Clamp",
+"10.35 x 8.74 x 12.5cm/ 4.07 x 3.44 x 4.92in"
+],
+[
+"Size: Reflector Case",
+"41 x 40 x 40cm / 16.14 x 15.75 x 15.75in"
+],
+[
+"Size: Rolling Case",
+"67 x 48 x 48cm / 26.38 x 18.9 x 18.9in"
+]
+],
+"ap-ls-300x": [
+[
+"CQS",
+"≥ 95"
+],
+[
+"SSI (D56)",
+"74"
+],
+[
+"SSI (Tungsten)",
+"85"
+],
+[
+"Radio Frequency",
+"2.4GHz"
+],
+[
+"Power Consumption",
+"≤350W"
+],
+[
+"Cooling Method",
+"Active Cooling"
+],
+[
+"Channels",
+"1/2/3"
+],
+[
+"Remote Ability",
+"≤ 100m"
+],
+[
+"Groups",
+"A/B/C/D"
+],
+[
+"Power Supply",
+"AC 100 ~ 240V 50/60Hz"
+],
+[
+"Operating Current",
+"3.5A"
+],
+[
+"Operating Voltage (Battery)",
+"≥ 15A 12V-16.8V"
+],
+[
+"APP Control Type",
+"Bluetooth"
+],
+[
+"Control Methods",
+"2.4GHz Remote, Bluetooth Sidus Link, 5-pin DMX512"
+],
+[
+"Size (Light)",
+"29.84*21.56*34.45cm / 11.75*8.49*13.56in"
+],
+[
+"Size (Controller box)",
+"27.86*12.67*9.67cm / 10.97*4.99*3.81in"
+]
+],
+"ap-ls-600c-pro-ii": [
+[
+"CQS",
+"96"
+],
+[
+"SSI (Tungsten)",
+"85"
+],
+[
+"SSI (D56)",
+"74"
+],
+[
+"TM-30 RF (Average)",
+"93"
+],
+[
+"TM-30 RG (Average)",
+"101"
+],
+[
+"Max Power Consumption",
+"720W"
+],
+[
+"Max Power Output",
+"600W"
+],
+[
+"Weather Resistance Rating",
+"IP54"
+],
+[
+"Reflector Beam Angle",
+"45°"
+],
+[
+"Operating Voltage (Two Batteries)",
+"12-33.6V"
+],
+[
+"Operating Voltage DC",
+"48V / 15A"
+],
+[
+"Operating Voltage PSU",
+"100V~240V/8A/50-60Hz"
+],
+[
+"Operating Temperature",
+"-20°C ~ 45°C / -4°F ~ 113°F"
+],
+[
+"Storage Temperature",
+"-40°C ~ 85°C / -40°F ~ 185°F"
+],
+[
+"Firmware Upgradeable",
+"Sidus Link, USB Drive"
+],
+[
+"Wireless Range (Bluetooth)",
+"≤80m / ≤262.5ft"
+],
+[
+"Screen Type",
+"TFT"
+],
+[
+"Cooling Method",
+"Active Cooling"
+],
+[
+"Control Methods",
+"On-board, Sidus Link App, DMX/RDM, CRMX, etherCON"
+],
+[
+"Lamp Head Fan Noise Levels Smart Mode",
+"32.9dBa"
+],
+[
+"Lamp Head Fan Noise Levels High Mode",
+"32.9dBa"
+],
+[
+"Lamp Head Fan Noise Levels Medium Mode",
+"30.0dBa"
+],
+[
+"Lamp Head Fan Noise Levels Silent Mode",
+"24.0dBa"
+],
+[
+"Fan noise: Control Box Noise Level All Modes",
+"28.0dBa"
+],
+[
+"Weight: Lamp Head With Yoke",
+"5.9 kg / 13.0lbs"
+],
+[
+"Weight: Control Box",
+"5.4 kg / 11.9lbs"
+],
+[
+"Weight: Rolling Case (Fully Loaded)",
+"19.75 kg / 43.54 lbs"
+],
+[
+"Size: Lamp Head With Yoke",
+"45.2 x 26.7 x 15.0cm 17.8 x 10.5 x 5.9in"
+],
+[
+"Size: Control Box",
+"36.6 x 19.7 x 15.6cm 14.4 x 7.8 x 6.1in"
+],
+[
+"Size: Rolling Case",
+"66.0 x 44.0 x 34.5 cm / 26.0 x 17.3 x 13.6 in"
+]
+],
+"ap-ls-600d-pro": [
+[
+"CQS",
+"≥94"
+],
+[
+"SSI (D56)",
+"≥72"
+],
+[
+"Power Consumption",
+"≤720W"
+],
+[
+"Operating Current",
+"8A"
+],
+[
+"Operating Voltage (Power Supply)",
+"100V~240V, 50Hz/60Hz"
+],
+[
+"Operating Voltage (Battery): V-Mount / Gold Mount (Two Batteries) Half Output",
+"12.5V-16.8V (14.4/15A) 22V-33.6V (26V/8.5A, 28.8V/7.5A)"
+],
+[
+"Operating Voltage (Battery): Voltage V-Mount / Gold Mount (Two Batteries) Full Output",
+"22V-33.6V (26V/18A, 28.8V/16A)"
+],
+[
+"Operating Voltage (3-Pin XLR [48V DC])",
+"48V/15A"
+],
+[
+"Battery Charging (Voltage)",
+"16.8V/29.4V"
+],
+[
+"Battery Charging (Amperage)",
+"3A"
+],
+[
+"Operating Temperature",
+"-20°C~45°C"
+],
+[
+"Wireless Operating Range (2.4GHz)",
+"≤100m"
+],
+[
+"Wireless Operating Range (Bluetooth)",
+"≤80m"
+],
+[
+"Wireless Operating Range (LumenRadio)",
+"≤100m"
+],
+[
+"Screen Type",
+"Adaptive Brightness LCD"
+],
+[
+"Firmware Upgradeable",
+"USB (FAT16/FAT32), Sidus Link OTA"
+],
+[
+"Cooling Method",
+"Active Cooling"
+],
+[
+"Weatherproofing",
+"Dust & Light Rain Resistant"
+],
+[
+"Cable Type: Max Head Cable Length",
+"6m"
+],
+[
+"Cable Type: Power Cable",
+"Neutrik® powerCON AC Power Cable (6m)"
+],
+[
+"Accessory Mount",
+"Bowens Mount"
+],
+[
+"Mounting",
+"16mm / 28mm | 5/8in (Baby Pin) / 1.125in (Junior Pin)"
+],
+[
+"Weight: Lamp Head w / Yoke",
+"4.64kg / 10.23lbs"
+],
+[
+"Weight: Control Box (V-Mount)",
+"5.8kg / 12.79lbs"
+],
+[
+"Weight: Control Box (Gold Mount)",
+"5.8kg / 12.79lbs"
+],
+[
+"Weight: Lightning Clamp",
+"670g / 1.48lbs"
+],
+[
+"Weight (Total w / Case)",
+"18.2kg / 40.12lbs"
+],
+[
+"Size: Lamp Head w / o Yoke",
+"30.8*15.61*15.01cm / 12.13*6.15*5.91in"
+],
+[
+"Size: Lamp Head w / Yoke",
+"30.8*25.03*45.6cm / 12.13*9.85*17.95 in"
+],
+[
+"Size: Control Box (V-Mount)",
+"32.41*17.9*14.28cm / 12.76*7.05*5.62in"
+],
+[
+"Size: Control Box (Gold-Mount)",
+"32.41*17.9*13.27cm / 12.76*7.05*5.22in"
+],
+[
+"Size: Lightning Clamp",
+"10.35*8.74*12.5cm / 4.07*3.44*4.92in"
+],
+[
+"Size: Case",
+"62.5*43.5*39cm / 24.61*17.13*15.35in"
+]
+],
+"ap-ls-600x-pro": [
+[
+"CQS",
+"≥95"
+],
+[
+"SSI (D56)",
+"≥74"
+],
+[
+"SSI (Tungsten)",
+"≥85"
+],
+[
+"TM-30 RF (Average)",
+"95"
+],
+[
+"TM-30 RG (Average)",
+"100"
+],
+[
+"Max Power Output",
+"≤600W"
+],
+[
+"Power Consumption",
+"≤720W"
+],
+[
+"Operating Current",
+"8A"
+],
+[
+"Operating Voltage (Power Supply)",
+"100V~240V, 50Hz/60Hz"
+],
+[
+"Operating Voltage (Battery): V-Mount / Gold Mount (Two Batteries) Half Output",
+"12.5V-16.8V (14.4/15A) 22V-33.6V (26V/8.5A, 28.8V/7.5A)"
+],
+[
+"Operating Voltage (Battery): Voltage V-Mount / Gold Mount (Two Batteries) Full Output",
+"22V-33.6V (26V/18A, 28.8V/16A)"
+],
+[
+"Operating Voltage (3-Pin XLR [48V DC])",
+"48V/15A"
+],
+[
+"Operating Temperature",
+"-20°C ~ 45°C / -4°F ~ 113°F"
+],
+[
+"Battery Charging (Voltage)",
+"16.8V/29.4V"
+],
+[
+"Battery Charging (Amperage)",
+"3A"
+],
+[
+"Wireless Operating Range (2.4GHz)",
+"≤100m"
+],
+[
+"Wireless Operating Range (Bluetooth)",
+"≤80m"
+],
+[
+"Wireless Operating Range (LumenRadio)",
+"≤100m"
+],
+[
+"Screen Type",
+"OLED"
+],
+[
+"Firmware Upgradeable",
+"USB (FAT16/FAT32), Sidus Link OTA"
+],
+[
+"Cooling Method",
+"Active Cooling"
+],
+[
+"Weatherproofing",
+"Dust & Water Resistant"
+],
+[
+"Cable Type: Max Head Cable Length",
+"7.5m"
+],
+[
+"Cable Type: Power Cable",
+"Neutrik® powerCON TRUE1 TOP AC Power Cable (6m)"
+],
+[
+"Accessory Mount",
+"Bowens Mount"
+],
+[
+"Mounting",
+"16mm / 28mm | 5/8in (Baby Pin) / 1.125in (Junior Pin)"
+],
+[
+"Size: Lamp Head w / o Yoke",
+"30.2 x 14.7x 14.9cm / 11.88 x 5.78 x 5.86in"
+],
+[
+"Size: Lamp Head w / Yoke",
+"30.2 x 43.6 x 24.8cm / 11.88 x 17.16 x 5.86in"
+],
+[
+"Size: Control Box",
+"32.3 x 17.9 x 14.2cm / 12.71 x 7.04 x 5.59in"
+],
+[
+"Size: Case",
+"62.5 x 43.5 x 39cm / 24.61 x 17.13 x 15.35in"
+],
+[
+"Weight: Lamp Head w / Yoke",
+"5.16kg / 11.37lbs"
+],
+[
+"Weight: Control Box",
+"4.89kg / 10.78lbs"
+],
+[
+"Weight (Total w / Case)",
+"19.07kg / 42.04lbs"
+]
+],
+"ap-ls-60x": [
+[
+"CQS",
+"95 (ave.)"
+],
+[
+"SSI (D56)",
+"74"
+],
+[
+"SSI (Tungsten)",
+"86"
+],
+[
+"Beam Angle",
+"15°~45°"
+],
+[
+"Output Wattage",
+"60W"
+],
+[
+"Max Power Draw",
+"90W"
+],
+[
+"Operating Current",
+"<6.5A (Max)"
+],
+[
+"Operating Voltage (Power Supply)",
+"19V"
+],
+[
+"Operating Voltage (Battery) Sony NP-F",
+"6~8.4V (Single battery) 12~16.8V (Dual battery)"
+],
+[
+"Operating Voltage (Battery) D-Tap",
+"12 ~ 16.8V"
+],
+[
+"Operating Temperature",
+"-20°C ~ 45°C / -4°F ~ 113°F"
+],
+[
+"Wireless Operating Range (Bluetooth)",
+"≤ 80m / 262.5ft"
+],
+[
+"Screen Type",
+"OLED"
+],
+[
+"Weatherproofing",
+"Yes"
+],
+[
+"Cooling Method",
+"Active Cooling"
+],
+[
+"Cable Type: Head Cable",
+"4-pin DC Twist Lock Cable"
+],
+[
+"Cable Type: Power Cable",
+"Locking IEC Power Cable (4m)"
+],
+[
+"Accessory Mount",
+"LS 60 Mini Mount"
+],
+[
+"Accessory Mount Diameter",
+"120mm / 4.72in"
+],
+[
+"Mounting",
+"16mm | 5/8in (Baby Pin)"
+],
+[
+"Size: Lamp Head without Yoke",
+"209*116mm / 8.23*4.57in"
+],
+[
+"Size: Lamp Head with Yoke",
+"280*156*127mm / 11.02*6.14*5in"
+],
+[
+"Size: Barn Doors Closed",
+"134*108*33mm / 5.28*4.25*1in"
+],
+[
+"Size: Power Supply",
+"135*56*34mm / 5.31*2.2*1in"
+],
+[
+"Size: NP-F Battery Plate",
+"103*87*25mm / 4.06*3.43*1in"
+],
+[
+"Size: Case",
+"420*200*200mm / 16.54*7.87*8in"
+],
+[
+"Weight: Lamp Head",
+"1.8kg / 3.968lbs"
+],
+[
+"Weight: Barn Doors",
+"222g / 0.489lbs"
+],
+[
+"Weight: Power Supply",
+"370g / 0.816lbs"
+],
+[
+"Weight: NP-F Battery Plate",
+"134g / 0.295lbs"
+],
+[
+"Weight: Total w / Case",
+"4.475kg / 9.866lbs"
+]
+],
+"ap-mc-pro": [
+[
+"CQS",
+"95"
+],
+[
+"SSI (D56)",
+"72"
+],
+[
+"SSI (Tungsten)",
+"82"
+],
+[
+"TM-30 RF (Average)",
+"94"
+],
+[
+"TM-30 RG (Average)",
+"103"
+],
+[
+"Max Power Output",
+"5W"
+],
+[
+"Max Power Consumption",
+"7W"
+],
+[
+"Lumens",
+"563 lm"
+],
+[
+"Max Operating Current",
+"0.84A"
+],
+[
+"Operating Voltage",
+"3.0-4.2V"
+],
+[
+"Charging Input",
+"USB Type-C (5V/2A), Contact Charger"
+],
+[
+"Lithium-Polymer Battery",
+"4,200mAh / 3.7-4.2V, 15.5Wh"
+],
+[
+"Battery Life",
+"Approx. 120 Mins @ Max Output"
+],
+[
+"Charge Time",
+"Approx. 90 Mins (5V/2A)"
+],
+[
+"IP Rating",
+"IP65"
+],
+[
+"Operating Temperature",
+"-20ºC~45ºC / -68ºF~113ºF"
+],
+[
+"Dimming",
+"0-100%"
+],
+[
+"Wireless Range (Bluetooth)",
+"≤80m / ≤262ft"
+],
+[
+"Wireless Range (LumenRadio)",
+"≤100m / ≤328ft"
+],
+[
+"Screen Type",
+"TFT"
+],
+[
+"Firmware Upgradeable",
+"Sidus Link"
+],
+[
+"Cooling Method",
+"Passive Cooling"
+],
+[
+"Control Methods",
+"Sidus Link Pro Auto-Patching and Auto-Configuration"
+],
+[
+"Size: Dimension",
+"10.8 x 7.0 x 2.5cm / 4.25 x 2.76 x 0.98in"
+]
+],
+"ap-mt-pro": [
+[
+"CQS",
+"≥96"
+],
+[
+"SSI (D56)",
+"≥73"
+],
+[
+"SSI (Tungsten)",
+"≥84"
+],
+[
+"TM-30 RF (Average)",
+"93"
+],
+[
+"TM-30 RG (Average)",
+"102"
+],
+[
+"Max Power Output",
+"7.5W"
+],
+[
+"Max Power Consumption",
+"9W"
+],
+[
+"Lumens",
+"770lm"
+],
+[
+"Max Operating Current",
+"1.0A"
+],
+[
+"Operating Voltage",
+"7V"
+],
+[
+"Charging Input",
+"USB Type-C, 5V/2A"
+],
+[
+"Lithium-Polymer Battery",
+"4200mAh 3.7V, 15.5Wh"
+],
+[
+"Battery Life",
+"Approx. 120 Mins @ Max Output"
+],
+[
+"Charge Time",
+"Approx. 120 Mins (5V/2A)"
+],
+[
+"Pixel Mapping",
+"36 Pixels"
+],
+[
+"Operating Temperature",
+"-10º ~ 45ºC / 14ºF ~ 113ºF"
+],
+[
+"Dimming",
+"0-100%"
+],
+[
+"Wireless Operating Range (Bluetooth)",
+"≤80m / ≤262.5ft"
+],
+[
+"Wireless Operating Range (LumenRadio)",
+"≤100m / ≤328ft"
+],
+[
+"Screen Type",
+"OLED"
+],
+[
+"Firmware Upgradeable",
+"Sidus Link"
+],
+[
+"Cooling Method",
+"Passive Cooling"
+],
+[
+"Control Methods",
+"On-board, Sidus Link App, DMX/RDM, LumenRadio CRMX"
+],
+[
+"Size: Dimensions",
+"30.0 x 4.0 x 3.5cm / 11.81 x 1.57 x 1.38in"
+],
+[
+"Size: Lamp",
+"30.0 x 4.0 x 3.5cm / 11.81 x 1.57 x 1.38in"
+],
+[
+"Weight: Lamp",
+"391g / 0.86lbs"
+]
+],
+"ap-nova-9-2x1": [
+[
+"LED Chipset",
+"BLAIR"
+],
+[
+"SSI (Tungsten)",
+"89"
+],
+[
+"SSI (D56)",
+"86"
+],
+[
+"TM-30 RF (Average)",
+"95"
+],
+[
+"TM-30 RG (Average)",
+"100"
+],
+[
+"Max Power Consumption",
+"800W"
+],
+[
+"Max Power Output",
+"650W"
+],
+[
+"AC Operating Voltage",
+"100V ~ 240V / 50-60 Hz"
+],
+[
+"Native Beam Angle",
+"9°"
+],
+[
+"Included Flat Diffuser Beam Angle",
+"80°"
+],
+[
+"Pixel Count",
+"4 pixel"
+],
+[
+"Weather Resistance Rating",
+"IP65"
+],
+[
+"Operating Temperature",
+"-20°C ~ 50°C / -4°F ~ 122°F"
+],
+[
+"Storage Temperature",
+"-40°C ~ 80°C / -40°F ~ 176°F"
+],
+[
+"Cooling Method",
+"Active (onboard fans)"
+],
+[
+"Lamp Head Fan Noise Levels @ 1m Smart Mode",
+"Variable"
+],
+[
+"Lamp Head Fan Noise Levels @ 1m High Speed Mode",
+"40 dBa"
+],
+[
+"Lamp Head Fan Noise Levels @ 1m Medium Speed Mode",
+"35 dBa"
+],
+[
+"Lamp Head Fan Noise Levels @ 1m Silent Mode",
+"0 dBa"
+],
+[
+"Control Methods",
+"Onboard, Sidus Link, Sidus Link Pro, DMX512, CRMX, Art-Net/sACN, RDM"
+],
+[
+"Control Ports",
+"1x 5-pin DMX in, 1x 5-pin DMX out, 2x locking RJ45"
+],
+[
+"Firmware Upgrade Methods",
+"Sidus Link, Sidus Link Pro, USB-A"
+],
+[
+"Wireless Range (Bluetooth & CRMX)",
+"≤100m / ≤328.1ft"
+],
+[
+"Size: Lamp Head (Without Yoke)",
+"69.1 × 38.8 ×13.6 cm / 27.2 × 15.3 × 5.4 in"
+],
+[
+"Size: Lamp Head (With Yoke)",
+"82.9 × 56.6 × 15.4 cm / 32.7 × 22.3 × 6.1 in"
+],
+[
+"Size: Flat Diffuser",
+"68.4 x 37.5 × 4.0 cm / 26.9 × 14.8 × 1.6 in"
+],
+[
+"Size: Rolling Hard Case (Optional)",
+"94.1 x 37.2 x 66.4 cm / 37.1 x 14.7 x 26.2 in"
+],
+[
+"Weight: Lamp Head (Without Yoke)",
+"17.25 kg / 38.03 lbs"
+],
+[
+"Weight: Removable Yoke with Junior Pin",
+"2.40kg / 5.29lbs"
+],
+[
+"Weight: Flat Diffuser",
+"2.00kg / 4.45lbs"
+],
+[
+"Weight: AC Power Cable (6m)",
+"0.80 Kg / 1.76 lbs"
+],
+[
+"Weight: Rolling Hard Case (Optional) - Empty",
+"14.00 kg / 30.86 lbs"
+],
+[
+"Weight: Rolling Hard Case (Optional) - Fully Loaded",
+"36.03 kg / 79.43 lbs"
+]
+],
+"ap-nova-ii-1x1": [
+[
+"SSI (Tungsten)",
+"90"
+],
+[
+"SSI (D56)",
+"86"
+],
+[
+"TM-30 RF (Average)",
+"95"
+],
+[
+"TM-30 RG (Average)",
+"100"
+],
+[
+"LED Chipset",
+"BLAIR-CG"
+],
+[
+"Native Beam Angle",
+"35°"
+],
+[
+"Included Flat Diffuser Beam Angle",
+"95°"
+],
+[
+"Max Power Consumption",
+"650W"
+],
+[
+"Max Power Output",
+"500W"
+],
+[
+"AC Operating Voltage",
+"100V ~ 240V / 50-60 Hz"
+],
+[
+"Weather Resistance Rating",
+"IP65"
+],
+[
+"Operating Temperature",
+"-20°C ~ 50°C / -4°F ~ 122°F"
+],
+[
+"Storage Temperature",
+"-40°C ~ 80°C / -40°F ~ 176°F"
+],
+[
+"Cooling Method",
+"Active (onboard fans)"
+],
+[
+"Lamp Head Fan Noise Levels (at 1m) Smart Mode",
+"Variable"
+],
+[
+"Lamp Head Fan Noise Levels (at 1m) High Speed Mode",
+"40 dBa"
+],
+[
+"Lamp Head Fan Noise Levels (at 1m) Medium Speed Mode",
+"35 dBa"
+],
+[
+"Lamp Head Fan Noise Levels (at 1m) Silent Mode",
+"0 dBa"
+],
+[
+"Control Methods",
+"On-board, Sidus Link, Sidus Link Pro, DMX512, CRMX, Art-Net/sACN, RDM"
+],
+[
+"Control Ports",
+"1x 5-pin DMX in, 1x 5-pin DMX out, 2x locking RJ45"
+],
+[
+"Firmware Upgradeable",
+"Sidus Link, Sidus Link Pro, USB-A"
+],
+[
+"Wireless Range (Bluetooth & CRMX)",
+"≤100m / ≤328.1ft"
+],
+[
+"Size: Lamp Head (Without Yoke)",
+"39.1 x 40.8 x 14.3 cm / 15.4 x 16.0 x 5.6 in"
+],
+[
+"Size: Lamp Head (With Yoke)",
+"49.2 x 57.9 x 15.6 cm / 19.4 x 22.8 x 6.1 in"
+],
+[
+"Size: Flat Diffuser",
+"38.5 x 39.5 x 3.9 cm / 15.2 x 15.5 x 1.6 in"
+],
+[
+"Size: Rolling Hard Case (Optional)",
+"64.6 x 37.1 x 65.8 cm / 25.4 x 14.6 x 25.9 in"
+],
+[
+"Weight: Lamp Head (Without Yoke)",
+"9.55 kg / 21.05 lbs"
+],
+[
+"Weight: Removable Yoke with TV-MP Pin",
+"1.80 kg / 3.97 lbs"
+],
+[
+"Weight: Flat Diffuser",
+"1.35 kg / 2.98 lbs"
+],
+[
+"Weight: AC Power Cable (6m)",
+"0.80 Kg / 1.76 lbs"
+],
+[
+"Weight: Rolling Hard Case (Optional) - Empty",
+"11.05 kg / 24.36 lbs"
+],
+[
+"Weight: Rolling Hard Case (Optional) - Fully Loaded",
+"23.50 kg / 51.80 lbs"
+]
+],
+"ap-nova-ii-2x1": [
+[
+"LED Chipset",
+"BLAIR-CG"
+],
+[
+"SSI (Tungsten)",
+"90"
+],
+[
+"SSI (D56)",
+"86"
+],
+[
+"TM-30 RF (Average)",
+"95"
+],
+[
+"TM-30 RG (Average)",
+"100"
+],
+[
+"Max Power Consumption",
+"1,250W"
+],
+[
+"Max Power Output",
+"1,000W"
+],
+[
+"AC Operating Voltage",
+"100V ~ 240V / 50-60 Hz"
+],
+[
+"Native Beam Angle",
+"35°"
+],
+[
+"Included Flat Diffuser Beam Angle",
+"95°"
+],
+[
+"Pixel Count",
+"2 pixels"
+],
+[
+"Weather Resistance Rating",
+"IP65"
+],
+[
+"Operating Temperature",
+"-20°C ~ 50°C / -4°F ~ 122°F"
+],
+[
+"Storage Temperature",
+"-40°C ~ 80°C / -40°F ~ 176°F"
+],
+[
+"Cooling Method",
+"Active (onboard fans)"
+],
+[
+"Lamp Head Fan Noise Levels Smart Mode",
+"Variable"
+],
+[
+"Lamp Head Fan Noise Levels High Speed Mode",
+"40 dBa"
+],
+[
+"Lamp Head Fan Noise Levels Medium Speed Mode",
+"35 dBa"
+],
+[
+"Lamp Head Fan Noise Levels Silent Mode",
+"0 dBa"
+],
+[
+"Control Methods",
+"On-board, Sidus Link, Sidus Link Pro, DMX512-A, LumenRadio CRMX, Art-Net/sACN, RDM"
+],
+[
+"Control Ports",
+"1x 5-pin DMX in, 1x 5-pin DMX out, 2x locking Ethernet ports"
+],
+[
+"Firmware Upgradeable",
+"Sidus Link, Sidus Link Pro, USB-A"
+],
+[
+"Wireless Range (Bluetooth & CRMX)",
+"≤100m / ≤328.1ft"
+],
+[
+"Size: Lamp Head (without Yoke)",
+"69.1 x 38.8 x 13.6cm / 27.2 x 15.3 x 5.4in"
+],
+[
+"Size: Lamp Head (with Yoke)",
+"82.9 x 56.6 x 15.4cm / 32.7 x 22.3 x 6.1in"
+],
+[
+"Size: Flat Diffuser",
+"68.4 x 37.5 x 4.0cm / 26.9 x 14.8 x 1.6in"
+],
+[
+"Size: Rolling Hard Case (Optional)",
+"94.1 x 37.2 x 66.4cm / 37.1 x 14.7 x 26.2in"
+],
+[
+"Weight: Lamp Head (without Yoke)",
+"16.25kg / 35.83lbs"
+],
+[
+"Weight: Removable Yoke with Junior Pin",
+"2.40kg / 5.29lbs"
+],
+[
+"Weight: Flat Diffuser",
+"2.00kg / 4.45lbs"
+],
+[
+"Weight: AC Power Cable (6m)",
+"0.80kg / 1.76lbs"
+],
+[
+"Weight: Rolling Hard Case (Optional) - Empty",
+"13.54 kg / 29.79 lbs"
+],
+[
+"Weight: Rolling Hard Case (Optional) - Fully Loaded",
+"34.96 kg / 76.92 lbs"
+]
+],
+"ap-storm-1000c": [
+[
+"LED Chipset",
+"BLAIR-CG"
+],
+[
+"Color Gamut Coverage",
+"90%+ Rec2020"
+],
+[
+"CQS (5600K)",
+"97"
+],
+[
+"CQS (3200K)",
+"98"
+],
+[
+"SSI (Tungsten)",
+"88"
+],
+[
+"SSI (D56)",
+"86"
+],
+[
+"TM-30 RF (Average)",
+"96"
+],
+[
+"TM-30 RG (Average)",
+"100"
+],
+[
+"Max Power Consumption",
+"1440W"
+],
+[
+"Max Power Output",
+"1000W"
+],
+[
+"Weather Resistance Rating",
+"IP65"
+],
+[
+"Native COB Beam Angle",
+"67°"
+],
+[
+"Included Reflector Beam Angle",
+"45°"
+],
+[
+"AC PSU Operating Voltage",
+"100V ~ 240V / 50-60 Hz"
+],
+[
+"Operating Temperature",
+"-20°C ~ 45°C / -4°F ~ 113°F"
+],
+[
+"Storage Temperature",
+"-40°C ~ 80°C / -40°F ~ 176°F"
+],
+[
+"Cooling Method",
+"Active Air Cooling"
+],
+[
+"Shell Construction",
+"Aluminum Alloy"
+],
+[
+"Lamp Head Fan Noise Levels (at 1m) Smart Mode (Max)",
+"52dBA"
+],
+[
+"Lamp Head Fan Noise Levels (at 1m) High Mode",
+"43dBA"
+],
+[
+"Lamp Head Fan Noise Levels (at 1m) Medium Mode",
+"34.4dBA"
+],
+[
+"Lamp Head Fan Noise Levels (at 1m) Silent Mode",
+"0dBA"
+],
+[
+"Wired Data Port Types",
+"1x 5-Pin XLR In, 1x 5-Pin XLR Out. 2x RJ45 LAN Ports"
+],
+[
+"Control Methods",
+"On-board, Sidus Link App, Sidus Link Pro App, DMX, RDM, SACN, artNET, CRMX, Sidus Link Pro Auto-Patching and Auto-Configuration"
+],
+[
+"Firmware Upgradeable",
+"Sidus Link, Sidus Link Pro, USB-A"
+],
+[
+"Screen Type",
+"TFT"
+],
+[
+"Wireless Range Sidus Bluetooth",
+"≤100m / ≤262.5ft"
+],
+[
+"Wireless Range CRMX (TimoTwo)",
+"≤100m / ≤262.5ft"
+],
+[
+"Size: Lamp Head (With Yoke)",
+"33.5 x 33.8 x 55.7cm / 13.2 x 13.3 x 21.9in"
+],
+[
+"Size: Lamp Head (Without Yoke)",
+"33.5 x 23.2 x 25.1cm / 13.2 x 9.1 x 9.9in"
+],
+[
+"Size: Control Box",
+"13.6 x 20.0 x 34.4cm / 5.4 x 7.9 x 13.5in"
+],
+[
+"Size: Rolling Case",
+"67.0 x 43.5 x 45.0 cm / 26.4 x 17.1 x 17.7 in"
+],
+[
+"Weight: Lamp Head (With Yoke)",
+"9.66kg / 21.30lbs"
+],
+[
+"Weight: 45° Reflector",
+"0.40kg / 0.88lbs"
+],
+[
+"Weight: Control Box",
+"6.12kg / 13.49lbs"
+],
+[
+"Weight: Rolling Case (Fully Loaded)",
+"27.62 kg / 60.89 lbs"
+]
+],
+"ap-storm-1200x": [
+[
+"LED Chipset",
+"BLAIR"
+],
+[
+"Green-Magenta Adjustment Range",
+"±G 100% (Full ASC MITC Range)"
+],
+[
+"CQS",
+"≥94"
+],
+[
+"SSI (Tungsten)",
+"87"
+],
+[
+"SSI (D56)",
+"87"
+],
+[
+"TM-30 RF (Average)",
+"95"
+],
+[
+"TM-30 RG (Average)",
+"100"
+],
+[
+"Max Power Consumption",
+"1550W"
+],
+[
+"Max Power Output",
+"1200W"
+],
+[
+"Weather Resistance Rating",
+"IP65"
+],
+[
+"Native Beam Angle",
+"67º"
+],
+[
+"Included Reflector Beam Angle",
+"45°"
+],
+[
+"Operating Voltage",
+"100V ~ 240V / 50-60 Hz"
+],
+[
+"Operating Temperature",
+"-20°C ~ 45°C / -4°F ~ 113°F"
+],
+[
+"Storage Temperature",
+"-40°C ~ 80°C / -40°F ~ 176°F"
+],
+[
+"Data Ports",
+"1x 5-Pin DMX In, 1x 5-Pin DMX Out, 2x LAN"
+],
+[
+"Control Methods",
+"On-board, Sidus Link App, Sidus Link Pro App, DMX/RDM, CRMX, sACN & Art-Net, Sidus Link Pro Auto-Patching and Auto-Configuration"
+],
+[
+"Firmware Upgradeable",
+"Sidus Link, Sidus Link Pro, USB Drive"
+],
+[
+"Wireless Range Sidus Bluetooth",
+"≤100m / ≤262.5ft"
+],
+[
+"Wireless Range CRMX (TimoTwo)",
+"≤100m / ≤262.5ft"
+],
+[
+"Fan noise: Smart Mode",
+"52 dBA"
+],
+[
+"Fan noise: High Mode",
+"43 dBA"
+],
+[
+"Fan noise: Medium Mode",
+"34.4 dBA"
+],
+[
+"Fan noise: Low Mode",
+"31 dBA"
+],
+[
+"Fan noise: Silent Mode",
+"0 dBA"
+],
+[
+"Fan noise: Max Control Box Noise Level All Modes",
+"28.5 dBA"
+],
+[
+"Size: Lamp Head (Without Yoke)",
+"33.4 x 33.6 x 25.0cm 13.2 x 13.2 x 9.8in"
+],
+[
+"Size: Lamp Head (With Yoke)",
+"33.4 x 33.6 x 55.7cm 13.2 x 13.2 x 21.9in"
+],
+[
+"Size: Control Box",
+"13.6 x 18.9 x 34.4cm 5.4 x 7.4 x 33.2in"
+],
+[
+"Size: Rolling Soft Case",
+"67.0 x 43.5 x 45.0 cm / 26.4 x 17.1 x 17.7 in"
+],
+[
+"Weight: Lamp Head with Yoke",
+"9.50kg / 20.94lbs"
+],
+[
+"Weight: Control Box",
+"5.92kg / 13.05lbs"
+],
+[
+"Weight: Head Cable",
+"1.81kg / 3.99lbs"
+],
+[
+"Weight: AC Power Cable",
+"0.65kg / 1.43lbs"
+],
+[
+"Weight: Rolling Soft Case (Fully Loaded)",
+"27.32 kg / 60.23 lbs"
+]
+],
+"ap-storm-400x": [
+[
+"Green-Magenta Adjustment Range",
+"±G 100% (Full ASC MITC Range)"
+],
+[
+"CQS",
+"≥94"
+],
+[
+"SSI (Tungsten)",
+"87"
+],
+[
+"SSI (D56)",
+"85"
+],
+[
+"TM-30 RF (Average)",
+"95"
+],
+[
+"TM-30 RG (Average)",
+"100"
+],
+[
+"Max Power Consumption",
+"500W"
+],
+[
+"Max Power Output",
+"400W"
+],
+[
+"Operation Voltage",
+"100V ~ 240V / 50-60 Hz"
+],
+[
+"USB-A Power Port Specifications",
+"Out 5V/0.5A"
+],
+[
+"Battery Mount Operating Voltage",
+"14.4V"
+],
+[
+"Native COB Beam Angle",
+"57º"
+],
+[
+"Included Reflector Beam Angle",
+"35º"
+],
+[
+"Weather Resistance Rating",
+"IP65"
+],
+[
+"Operating Temperature",
+"-20°C ~ 45°C / -4°F ~ 113°F"
+],
+[
+"Storage Temperature",
+"-40°C ~ 80°C / -40°F ~ 176°F"
+],
+[
+"Lamp Head Fan Noise Levels (1M) Smart Mode",
+"36 dBA"
+],
+[
+"Lamp Head Fan Noise Levels (1M) High Mode",
+"33 dBA"
+],
+[
+"Lamp Head Fan Noise Levels (1M) Medium Mode",
+"29 dBA"
+],
+[
+"Lamp Head Fan Noise Levels (1M) Silent Mode",
+"0 dBA"
+],
+[
+"Control Methods",
+"On-board, Sidus Link App, Sidus Link Pro App, DMX/RDM, CRMX"
+],
+[
+"Data Ports",
+"1x 5-Pin DMX In, 1x 5-Pin DMX Out"
+],
+[
+"Wireless Range (Bluetooth & CRMX)",
+"≤100m / ≤262.5ft"
+],
+[
+"Firmware Upgradeable",
+"Sidus Link, Sidus Link Pro, USB-A Drive"
+],
+[
+"Size: Lamp Head (With Yoke)",
+"23.9 x 25.3 x 42.4cm / 9.4 x 10.0 x 16.7in"
+],
+[
+"Size: Control Box",
+"13.6 x 14.1 x 24.3cm / 5.4 x 5.6 x 9.6in"
+],
+[
+"Size: Soft Carrying Case",
+"65.0 x 28.5 x 30.0 cm / 25.6 x 11.2 x 11.8 in"
+],
+[
+"Weight: Lamp Head with Yoke",
+"3.95kg / 7.99lbs"
+],
+[
+"Weight: Control Box",
+"3.00kg / 6.07lbs"
+],
+[
+"Weight: Head Cable",
+"0.51kg / 1.03lbs"
+],
+[
+"Weight: AC Power Cable",
+"0.59kg / 1.19lbs"
+],
+[
+"Weight: 35° Reflector",
+"0.25kg / 0.51lbs"
+],
+[
+"Weight: Lightning Clamp",
+"0.65kg / 1.32lbs"
+],
+[
+"Weight: Soft Carrying Case (Fully Loaded)",
+"12.96 kg / 28.57 lbs"
+]
+],
+"ap-storm-700x": [
+[
+"LED Chipset",
+"BLAIR"
+],
+[
+"Green-Magenta Adjustment Range",
+"±G 100% (Full ASC MITC Range)"
+],
+[
+"SSI (Tungsten)",
+"87"
+],
+[
+"SSI (D56)",
+"87"
+],
+[
+"TM-30 RF (Average)",
+"95"
+],
+[
+"TM-30 RG (Average)",
+"100"
+],
+[
+"Max Power Consumption",
+"880W"
+],
+[
+"Max Power Output",
+"700W"
+],
+[
+"Operating Voltage",
+"100V ~ 240V / 50-60 Hz"
+],
+[
+"USB-A Power Port Specifications",
+"Out 5V/0.5A"
+],
+[
+"Native COB Beam Angle",
+"58º"
+],
+[
+"Included Reflector Beam Angle",
+"35º"
+],
+[
+"Weather Resistance Rating",
+"IP65"
+],
+[
+"Operating Temperature",
+"-20°C ~ 45°C / -4°F ~ 113°F"
+],
+[
+"Storage Temperature",
+"-40°C ~ 80°C / -40°F ~ 176°F"
+],
+[
+"Cooling Method",
+"Active air cooling"
+],
+[
+"Lamp Head Fan Noise Levels (at 1m) Smart Mode",
+"32 dBA"
+],
+[
+"Lamp Head Fan Noise Levels (at 1m) High Mode",
+"36.9 dBA"
+],
+[
+"Lamp Head Fan Noise Levels (at 1m) Medium Mode",
+"31.8 dBA"
+],
+[
+"Lamp Head Fan Noise Levels (at 1m) Silent Mode",
+"0 dBA"
+],
+[
+"Control Methods",
+"On-board, Sidus Link App, Sidus Link Pro App, DMX/RDM, CRMX"
+],
+[
+"Data Ports",
+"1x 5-Pin DMX In, 1x 5-Pin DMX Out"
+],
+[
+"CRMX Chip",
+"Built-in TimoTwo module"
+],
+[
+"Firmware Upgradeable",
+"Sidus Link, Sidus Link Pro, USB-A Drive"
+],
+[
+"Wireless Range Sidus Bluetooth",
+"≤100m / ≤262.5ft"
+],
+[
+"Wireless Range CRMX (TimoTwo)",
+"≤100m / ≤262.5ft"
+],
+[
+"Size: Lamp Head with Yoke",
+"27.4 x 27.2 x 50.3 cm / 10.8 x 10.7 x 19.8 inch"
+],
+[
+"Size: Control Box",
+"12.3 x 15.4 x 31.4 cm / 4.8 x 6.1 x 12.4 in"
+],
+[
+"Size: Soft Rolling Case",
+"64.0 x 40.0 x 39.8 cm / 25.2 x 15.7 x 15.7 in"
+],
+[
+"Weight: Lamp Head With Yoke",
+"5.15 kg / 11.35 lbs"
+],
+[
+"Weight: Control Box",
+"4.10 kg / 9.04 lbs"
+],
+[
+"Weight: AC Power Cable",
+"0.60 kg / 1.32 lbs"
+],
+[
+"Weight: Head Cable",
+"1.06 kg / 2.34 lbs"
+],
+[
+"Weight: BM6835 35º Reflector",
+"0.35 kg / 0.77 lbs"
+],
+[
+"Weight: Lightning Clamp",
+"0.65 kg / 1.32 lbs"
+],
+[
+"Weight: Soft Rolling Case (Fully Loaded)",
+"18.82 kg / 41.49 lbs"
+]
+],
+"ap-storm-80c": [
+[
+"LED Chipset",
+"BLAIR-CG"
+],
+[
+"Color Gamut Coverage",
+"90%+ Rec2020"
+],
+[
+"CQS (5600K)",
+"96"
+],
+[
+"CQS (3200K)",
+"97"
+],
+[
+"SSI (Tungsten)",
+"88"
+],
+[
+"SSI (D56)",
+"84"
+],
+[
+"TM-30 RF (Average)",
+"96"
+],
+[
+"TM-30 RG (Average)",
+"103"
+],
+[
+"Max Power Consumption",
+"100W"
+],
+[
+"Max Power Output",
+"80W"
+],
+[
+"Weather Resistance Rating",
+"IP65"
+],
+[
+"Native COB Beam Angle",
+"60°"
+],
+[
+"Included Reflector Beam Angle",
+"35°"
+],
+[
+"Operating Voltage",
+"100V ~ 240V / 50-60 Hz"
+],
+[
+"DC Adapter Input",
+"12-19V"
+],
+[
+"DC Adapter Output",
+"19V / 5.3A"
+],
+[
+"V-Mount Battery Operating Voltage",
+"14.4V"
+],
+[
+"USB-C Power Specifications",
+"In 20V / 5A; Out 5V / 0.5A"
+],
+[
+"Operating Temperature",
+"-20°C ~ 45°C / -4°F ~ 113°F"
+],
+[
+"Storage Temperature",
+"-40°C ~ 80°C / -40°F ~ 176°F"
+],
+[
+"Lamp Head Fan Noise Levels (at 1m) Smart Mode",
+"26.1 dBA"
+],
+[
+"Lamp Head Fan Noise Levels (at 1m) High Mode",
+"26.7 dBA"
+],
+[
+"Lamp Head Fan Noise Levels (at 1m) Medium Mode",
+"24.4 dBA"
+],
+[
+"Lamp Head Fan Noise Levels (at 1m) Silent Mode",
+"0 dBA"
+],
+[
+"Data Ports",
+"USB-C, Locking 3-Pin DMX Terminal"
+],
+[
+"Control Methods",
+"On-board, Sidus Link App, Sidus Link Pro App, DMX, RDM, CRMX, Sidus Link Pro Auto-Patching and Auto-Configuration"
+],
+[
+"Firmware Upgradeable",
+"Sidus Link, Sidus Link Pro, USB-C"
+],
+[
+"Screen Type",
+"TFT"
+],
+[
+"Wireless Range Sidus Bluetooth",
+"≤100m / ≤262.5ft"
+],
+[
+"Wireless Range CRMX (TimoTwo)",
+"≤100m / ≤262.5ft"
+],
+[
+"Size: Lamp Head (Without Yoke)",
+"10.1 x 10.4 x 14.7cm / 4.0 x 4.1 x 5.8in"
+],
+[
+"Size: Lamp Head (With Yoke)",
+"16.7 x 22.5 x 14.7cm / 6.6 x 8.9 x 5.8in"
+],
+[
+"Size: Soft Carrying Case",
+"38.9 x 22.9 x 24.0 cm / 15.3 x 9.0 x 9.4 in"
+],
+[
+"Weight: Lamp Head (Without Yoke)",
+"1.01kg / 2.23lbs"
+],
+[
+"Weight: Lamp Head (With Yoke)",
+"1.35kg / 2.98lbs"
+],
+[
+"Weight: AC Power Adapter",
+"405g / 0.89lb"
+],
+[
+"Weight: Soft Carrying Case (Fully Loaded)",
+"4.2 kg / 9.26 lbs"
+]
+],
+"ap-storm-cs32": [
+[
+"LED Chipset",
+"BLAIR-CG With Extended Red"
+],
+[
+"SSI (Tungsten)",
+"93"
+],
+[
+"SSI (D56)",
+"91"
+],
+[
+"TM-30 RF",
+"96"
+],
+[
+"TM-30 RG",
+"100"
+],
+[
+"Operating Voltage (Full Output)",
+"100V ~ 240V / 50-60 Hz"
+],
+[
+"Max Power Consumption (100V~240V)",
+"3200W"
+],
+[
+"Max Power Consumption – Lamp Head",
+"3000W"
+],
+[
+"Max Power Output",
+"2600W"
+],
+[
+"AC Power Max Current High Voltage (240V)",
+"16A"
+],
+[
+"AC Power Max Current Low Voltage (100V)",
+"32A"
+],
+[
+"Max Head Cable Length (Daisy Chain)",
+"45m"
+],
+[
+"Beam Angle (Native)",
+"78°"
+],
+[
+"Beam Angle (With Included Reflector)",
+"30°"
+],
+[
+"Compatible Reflectors",
+"20°, 25°, 35°, 50° XT52 and 30° CS32 Reflectors"
+],
+[
+"IP Rating",
+"IP65"
+],
+[
+"Operating Temperature",
+"-20°C ~ 45°C / -4°F ~ 113°F"
+],
+[
+"Storage Temperature",
+"-40°C ~ 80°C / -40°F ~ 176°F"
+],
+[
+"Cooling Method (Lamp Head and Control Box)",
+"Air Cooled"
+],
+[
+"Lamp Head Fan Noise Levels (1m) Max Mode",
+"52.6 dBA"
+],
+[
+"Lamp Head Fan Noise Levels (1m) High Mode",
+"52.4 dBA"
+],
+[
+"Lamp Head Fan Noise Levels (1m) Medium Mode",
+"40.2 dBA"
+],
+[
+"Lamp Head Fan Noise Levels (1m) Low Mode",
+"31.3 dBA"
+],
+[
+"Lamp Head Fan Noise Levels (1m) Silent Mode",
+"24.3 dBA"
+],
+[
+"Control Methods",
+"On-board, Sidus Link App, Sidus Link Pro App, DMX, RDM, sACN, Art-Net, CRMX, Sidus Link Pro Auto-Patching and Auto-Configuration"
+],
+[
+"Firmware Upgrade Methods",
+"USB-A, Sidus Link, Sidus Link Pro"
+],
+[
+"Wireless Range - Bluetooth",
+"100m"
+],
+[
+"Wireless Range - CRMX",
+"100m"
+],
+[
+"Modifier Mount Type",
+"Aputure Mount"
+],
+[
+"Included Rigging Hardware",
+"1-1/8” / 28mm Junior Pin"
+],
+[
+"Size: Lamp Head (With Yoke)",
+"52.9 x 77.2 x 35.8 cm / 20.8 × 30.4 × 14.1 in"
+],
+[
+"Size: Lamp Head (Without Yoke)",
+"37.2 x 38.3 x 35.8 cm / 14.6 × 15.1 × 14.1 in"
+],
+[
+"Size: Removable Yoke",
+"52.9 x 60.9 x 15.0 cm / 20.8 × 24.0 × 5.9 in"
+],
+[
+"Size: Lamp Head + Yoke + Skid",
+"76.3 x 52.9 x 52.7 cm / 30.0 x 20.8 x 20.8 in"
+],
+[
+"Size: Control Box",
+"34.5 x 16.0 x 37.6 cm / 13.6 × 6.3 × 14.8 in"
+],
+[
+"Size: 30° Reflector",
+"Ø 34.5 x 36.5 cm / Ø 13.6 × 14.4 in"
+],
+[
+"Size: Head Cable Length",
+"7.5m"
+],
+[
+"Size: AC Power Cable (Bare Leads) Length",
+"3m"
+],
+[
+"Size: AC Power Cable (NEMA 5-20P) Length",
+"6m"
+],
+[
+"Size: AC Power Cable (CEE 16A) Length",
+"3m"
+],
+[
+"Size: Flight Case",
+"84.6 × 65.0 × 66.5 cm / 33.3 × 25.6 × 26.2 in"
+],
+[
+"Weight: Lamp Head (With Yoke)",
+"19.80 kg / 43.65 lbs"
+],
+[
+"Weight: Lamp Head (Without Yoke)",
+"16.80 kg / 37.04 lbs"
+],
+[
+"Weight: Removable Yoke",
+"3.00 kg / 6.61 lbs"
+],
+[
+"Weight: Lamp Head + Yoke + Skid",
+"22.24 kg / 49.03 lbs"
+],
+[
+"Weight: Control Box",
+"10.80 kg / 23.81 lbs"
+],
+[
+"Weight: 30° Reflector",
+"1.55 kg / 3.42 lbs"
+],
+[
+"Weight: Head Cable",
+"3.15 kg / 6.94 lbs"
+],
+[
+"Weight: Aputure Ultra Clamp",
+"0.92 kg / 2.03 lbs"
+],
+[
+"Weight: Fully Loaded Flight Case",
+"75.00 kg / 165.35 lbs"
+]
+],
+"ap-storm-xt52": [
+[
+"CQS (Tungsten)",
+"95"
+],
+[
+"CQS (Daylight)",
+"96"
+],
+[
+"SSI (Tungsten)",
+"87"
+],
+[
+"SSI (D56)",
+"88"
+],
+[
+"TM-30 RF (Average)",
+"96"
+],
+[
+"TM-30 RG (Average)",
+"101"
+],
+[
+"Operating Voltage Standard Output",
+"100~240V 50/60Hz"
+],
+[
+"Operating Voltage Full Output",
+"180~240V 50/60Hz"
+],
+[
+"Max Power Consumption (180-240V) Standard Mode",
+"5600W"
+],
+[
+"Max Power Consumption (180-240V) Extended Head Cable Mode",
+"6000W"
+],
+[
+"Max Power Consumption (100-179V)",
+"3200W"
+],
+[
+"Max Lamp Head Power Consumption (180V-240V)",
+"5200W"
+],
+[
+"Max LED Power Output (180V-240V)",
+"4800W"
+],
+[
+"AC Power Max Current",
+"32A"
+],
+[
+"Weather Resistance Rating",
+"IP65"
+],
+[
+"Native Beam Angle (No Reflector)",
+"93°"
+],
+[
+"Compatible Aputure Mount Reflectors",
+"20°, 25°, 50° XT52 Reflectors"
+],
+[
+"Max Head Cable Daisy Chain Length",
+"45m"
+],
+[
+"Operating Temperature",
+"-20°C ~ 50°C / -4°F ~ 113°F"
+],
+[
+"Storage Temperature",
+"-40°C ~ 80°C / -40°F ~ 176°F"
+],
+[
+"Cooling Method",
+"Liquid + Air Cooling"
+],
+[
+"Fan Noise Levels (1M) High Speed Mode",
+"56.0dBA"
+],
+[
+"Fan Noise Levels (1M) Default Mode",
+"45.4dBA"
+],
+[
+"Control Methods",
+"Onboard, Sidus Bluetooth, DMX, CRMX, Art-Net/sACN, Sidus Link Pro Auto-Patching and Auto-Configuration"
+],
+[
+"Firmware Upgradeable",
+"USB-A, Sidus Link, Sidus Link Pro"
+],
+[
+"Wireless Range (Bluetooth & CRMX)",
+"100m"
+],
+[
+"Screen Type",
+"TFT"
+],
+[
+"Size: Lamp Head With Yoke",
+"55.0 x 54.1 x 83.0cm / 21.7 x 21.3 x 32.7in"
+],
+[
+"Size: Lamp Head Without Yoke",
+"55.0 x 35.3 x 36.2cm / 21.7 x 13.9 x 14.3in"
+],
+[
+"Size: Removable Yoke for STORM XT52",
+"54.1 x 69.0cm / 21.3 x 27.2in"
+],
+[
+"Size: Control Box",
+"41.1 x 16.0 x 38.8cm / 16.2 x 6.3 x 15.3in"
+],
+[
+"Size: Aputure Mount 35° Reflector",
+"⌀33.0 x 30.7cm / ⌀16.2 x 6.3 x 15.3in"
+],
+[
+"Size: STORM XT52 Lamp Head Flight Case (Optional)",
+"80.5 x 46.0 x 45.0 cm / 31.7 x 18.1 x 17.7 in"
+],
+[
+"Size: STORM XT52 Control Box Flight Case (Optional)",
+"80.5 x 61.5 x 50.0 cm / 31.7 x 24.2 x 19.7 in"
+],
+[
+"Weight: Lamp Head With Yoke",
+"31.30kg / 68.56lbs"
+],
+[
+"Weight: Lamp Head Without Yoke",
+"27.80kg / 61.29lbs"
+],
+[
+"Weight: Removable Yoke for STORM XT52",
+"3.50kg / 7.72lbs"
+],
+[
+"Weight: Control Box",
+"13.40kg / 29.54lbs"
+],
+[
+"Weight: Aputure Mount 35° Reflector",
+"1.50kg / 3.31lbs"
+],
+[
+"Weight: STORM XT52 Lamp Head Flight Case (Optional) - Fully Loaded",
+"50.40 kg / 111.11 lbs"
+],
+[
+"Weight: STORM XT52 Control Box Flight Case (Optional) - Fully Loaded",
+"48.5 kg / 106.92 lbs"
+]
+],
+"ar-arrimax-18-12": [
+[
+"Series",
+"M-Series"
+],
+[
+"Mains Plug",
+"VEAM"
+],
+[
+"Lamphead Type",
+"Open Face with Facetted Reflector, 12,000 / 18,000 W"
+],
+[
+"Reflector",
+"MAX Technology reflector made of high purity aluminium"
+],
+[
+"Lamp Type",
+"Metal Halide 18,000 W/SE; Metal Halide 12,000 W/SE"
+],
+[
+"Power Consumption",
+"18,000 W / 12,000 W"
+],
+[
+"Voltage Range",
+"225 V / 160 V"
+],
+[
+"Lamp Base",
+"GX51 / GX38"
+],
+[
+"Dimming",
+"yes, 50 to 100 % via ARRI Ballast Unit"
+],
+[
+"Correlated Color Temperature",
+"approx. 5,600 K"
+],
+[
+"Beam Angle",
+"15° to 50° (with 18,000 W lamp)"
+],
+[
+"Measurements (HxWxL) incl. Pin in mm*",
+"1270 x 784 x 942 mm"
+],
+[
+"Measurements (HxWxL) excl. Pin in mm*",
+"1155 x 784 x 942 mm"
+],
+[
+"Measurements (HxWxL) incl. Pin in inch*",
+"50.0 x 30.9 x 37.1\""
+],
+[
+"Measurements (HxWxL) excl. Pin in inch*",
+"45.5 x 30.9 x 37.1\""
+],
+[
+"Measurements (HxWxL) Packed size in mm*",
+"1050 x 1170 x 1135 mm"
+],
+[
+"Measurements (HxWxL) Packed size in inch*",
+"41.3 x 46.1 x 44.7\""
+],
+[
+"Lens / UV-Protection Glass Diameter in mm",
+"646 mm"
+],
+[
+"Lens / UV-Protection Glass Diameter in inch",
+"25.4\""
+],
+[
+"Accessory Diameter in mm",
+"740 mm"
+],
+[
+"Accessory Diameter in inch",
+"29.1\" (Scrim)"
+],
+[
+"Barndoor in mm",
+"740 mm"
+],
+[
+"Barndoor in inch",
+"29.1\""
+],
+[
+"Mounting",
+"Spigot 28 mm / 1 1/8\" (1.1\")"
+],
+[
+"Housing Color",
+"Blue/Silver"
+],
+[
+"Protection Class / IP Rating",
+"I / IP23"
+],
+[
+"Certifications",
+"CE, UKCA, CB, ENEC, cNRTLus"
+]
+],
+"ar-d12": [
+[
+"Series",
+"True Blue D"
+],
+[
+"Mains Plug",
+"VEAM, Schaltbau (GTV-Standard)"
+],
+[
+"Lamphead Type",
+"Fresnel, 1,200 W"
+],
+[
+"Reflector",
+"Spherical specular high purity aluminium"
+],
+[
+"Lamp Type",
+"Metal Halide 1,200 W/SE"
+],
+[
+"Power Consumption",
+"1,200 W"
+],
+[
+"Voltage Range",
+"100 V"
+],
+[
+"Lamp Base",
+"G38"
+],
+[
+"Dimming",
+"yes, 50 to 100 % via ARRI Ballast Unit"
+],
+[
+"Correlated Color Temperature",
+"6,000 K"
+],
+[
+"Beam Angle",
+"7.5° to 50°"
+],
+[
+"Measurements (HxWxL) incl. Pin in mm*",
+"644 x 374 x 325 mm"
+],
+[
+"Measurements (HxWxL) excl. Pin in mm*",
+"511 x 374 x 325 mm"
+],
+[
+"Measurements (HxWxL) incl. Pin in inch*",
+"25.3 x 14.7 x 12.8\""
+],
+[
+"Measurements (HxWxL) excl. Pin in inch*",
+"20.1 x 14.7 x 12.8\""
+],
+[
+"Measurements (HxWxL) Packed size in mm*",
+"460 x 400 x 650 mm"
+],
+[
+"Measurements (HxWxL) Packed size in inch*",
+"18.1 x 15.7 x 25.6\""
+],
+[
+"Lens / UV-Protection Glass Diameter in mm",
+"175 mm"
+],
+[
+"Lens / UV-Protection Glass Diameter in inch",
+"6.9\""
+],
+[
+"Accessory Diameter in mm",
+"230 mm"
+],
+[
+"Accessory Diameter in inch",
+"9.1\" (Scrim)"
+],
+[
+"Barndoor in mm",
+"245 mm"
+],
+[
+"Barndoor in inch",
+"9.7\""
+],
+[
+"Mounting",
+"Spigot 28 mm / 1 1/8\" (1.1\")"
+],
+[
+"Housing Color",
+"Blue/Silver, Black"
+],
+[
+"Protection Class / IP Rating",
+"I / IP23"
+],
+[
+"Certifications",
+"CE, UKCA, CB, ENEC, cNRTLus"
+]
+],
+"ar-d25": [
+[
+"Series",
+"True Blue D"
+],
+[
+"Mains Plug",
+"VEAM, Schaltbau (GTV-Standard)"
+],
+[
+"Lamphead Type",
+"Fresnel, 2,500 W"
+],
+[
+"Reflector",
+"Spherical specular high purity aluminium"
+],
+[
+"Lamp Type",
+"Metal Halide 2,500 W/SE"
+],
+[
+"Power Consumption",
+"2,500 W"
+],
+[
+"Voltage Range",
+"115 V"
+],
+[
+"Lamp Base",
+"G38"
+],
+[
+"Dimming",
+"yes, 50 to 100 % via ARRI Ballast Unit"
+],
+[
+"Correlated Color Temperature",
+"6,000 K"
+],
+[
+"Beam Angle",
+"6° to 59°"
+],
+[
+"Measurements (HxWxL) incl. Pin in mm*",
+"777 x 464 x 390 mm"
+],
+[
+"Measurements (HxWxL) excl. Pin in mm*",
+"643 x 464 x 390 mm"
+],
+[
+"Measurements (HxWxL) incl. Pin in inch*",
+"30.5 x 18.3 x 15.4\""
+],
+[
+"Measurements (HxWxL) excl. Pin in inch*",
+"25.3 x 18.3 x 15.4\""
+],
+[
+"Measurements (HxWxL) Packed size in mm*",
+"550 x 510 x 690 mm"
+],
+[
+"Measurements (HxWxL) Packed size in inch*",
+"21.7 x 20.1 x 27.2\""
+],
+[
+"Lens / UV-Protection Glass Diameter in mm",
+"250 mm"
+],
+[
+"Lens / UV-Protection Glass Diameter in inch",
+"9.9\""
+],
+[
+"Accessory Diameter in mm",
+"330 mm"
+],
+[
+"Accessory Diameter in inch",
+"13.0\" (Scrim)"
+],
+[
+"Barndoor in mm",
+"344 mm"
+],
+[
+"Barndoor in inch",
+"13.5\""
+],
+[
+"Mounting",
+"Spigot 28 mm / 1 1/8\" (1.1\")"
+],
+[
+"Housing Color",
+"Blue/Silver, Black"
+],
+[
+"Protection Class / IP Rating",
+"I / IP23"
+],
+[
+"Certifications",
+"CE, UKCA, CB, ENEC, cNRTLus"
+]
+],
+"ar-d40": [
+[
+"Series",
+"True Blue D"
+],
+[
+"Mains Plug",
+"VEAM, Schaltbau (GTV-Standard)"
+],
+[
+"Lamphead Type",
+"Fresnel, 4,000 W"
+],
+[
+"Reflector",
+"Spherical specular high purity aluminium"
+],
+[
+"Lamp Type",
+"Metal Halide 4,000 W/SE"
+],
+[
+"Power Consumption",
+"4,000 W"
+],
+[
+"Voltage Range",
+"200 V"
+],
+[
+"Lamp Base",
+"G38"
+],
+[
+"Dimming",
+"yes, 50 to 100 % via ARRI Ballast Unit"
+],
+[
+"Correlated Color Temperature",
+"6,000 K"
+],
+[
+"Beam Angle",
+"6.5° to 61°"
+],
+[
+"Measurements (HxWxL) incl. Pin in mm*",
+"859 x 534 x 403 mm"
+],
+[
+"Measurements (HxWxL) excl. Pin in mm*",
+"727 x 534 x 403 mm"
+],
+[
+"Measurements (HxWxL) incl. Pin in inch*",
+"33.8 x 21.0 x 15.9\""
+],
+[
+"Measurements (HxWxL) excl. Pin in inch*",
+"28.6 x 21.0 x 15.9\""
+],
+[
+"Measurements (HxWxL) Packed size in mm*",
+"770 x 600 x 600 mm"
+],
+[
+"Measurements (HxWxL) Packed size in inch*",
+"30.3 x 23.6 x 23.6\""
+],
+[
+"Lens / UV-Protection Glass Diameter in mm",
+"300 mm"
+],
+[
+"Lens / UV-Protection Glass Diameter in inch",
+"11.8\""
+],
+[
+"Accessory Diameter in mm",
+"400 mm"
+],
+[
+"Accessory Diameter in inch",
+"15.8\" (Scrim)"
+],
+[
+"Barndoor in mm",
+"413 mm"
+],
+[
+"Barndoor in inch",
+"16.3\""
+],
+[
+"Mounting",
+"Spigot 28 mm / 1 1/8\" (1.1\")"
+],
+[
+"Housing Color",
+"Blue/Silver, Black"
+],
+[
+"Protection Class / IP Rating",
+"I / IP23"
+],
+[
+"Certifications",
+"CE, UKCA, CB, ENEC, cNRTLus"
+]
+],
+"ar-d5": [
+[
+"Series",
+"True Blue D"
+],
+[
+"Mains Plug",
+"VEAM, Schaltbau (GTV-Standard)"
+],
+[
+"Lamphead Type",
+"Fresnel, 575 W"
+],
+[
+"Reflector",
+"Spherical specular high purity aluminium"
+],
+[
+"Lamp Type",
+"Metal Halide 575 W/SE"
+],
+[
+"Power Consumption",
+"575 W"
+],
+[
+"Voltage Range",
+"95 V"
+],
+[
+"Lamp Base",
+"G22"
+],
+[
+"Dimming",
+"yes, 50 to 100% via ARRI Ballast Unit"
+],
+[
+"Correlated Color Temperature",
+"6,000 K"
+],
+[
+"Beam Angle",
+"6° to 56°"
+],
+[
+"Measurements (HxWxL) incl. Pin in mm*",
+"433 x 327 x 223 mm"
+],
+[
+"Measurements (HxWxL) excl. Pin in mm*",
+"360 x 327 x 223 mm"
+],
+[
+"Measurements (HxWxL) incl. Pin in inch*",
+"17.1 x 12.9 x 8.8\""
+],
+[
+"Measurements (HxWxL) excl. Pin in inch*",
+"14.2 x 12.9 x 8.8\""
+],
+[
+"Measurements (HxWxL) Packed size in mm*",
+"390 x 390 x 360 mm"
+],
+[
+"Measurements (HxWxL) Packed size in inch*",
+"15.3 x 15.3 x 14.1\""
+],
+[
+"Lens / UV-Protection Glass Diameter in mm",
+"150 mm"
+],
+[
+"Lens / UV-Protection Glass Diameter in inch",
+"5.9\""
+],
+[
+"Accessory Diameter in mm",
+"197 mm"
+],
+[
+"Accessory Diameter in inch",
+"7.8\" (Scrim)"
+],
+[
+"Barndoor in mm",
+"197 mm"
+],
+[
+"Barndoor in inch",
+"7.8\""
+],
+[
+"Mounting",
+"Spigot 28 mm / 1 1/8\" (1.1\")"
+],
+[
+"Housing Color",
+"Blue/Silver, Black"
+],
+[
+"Protection Class / IP Rating",
+"I / IP23"
+],
+[
+"Certifications",
+"CE, UKCA, CB,ENEC, cNRTLus"
+]
+],
+"ar-l5-c-plus": [
+[
+"Optical System",
+"focusable Fresnel"
+],
+[
+"Light Aperture",
+"L5-C Plus: 137 mm / 5“\nL7-C Plus: 175 mm / 7“"
+],
+[
+"Beam Angle",
+"L5-C Plus: 12° to 46° half peak beam angle\nL7-C Plus: 12° to 45° half peak beam angle"
+],
+[
+"Lamp Type",
+"L5-C Plus: RGBW LED light engine\nL7-C Plus: 180 W RGBW LED light engine"
+],
+[
+"White Light",
+"2,800 K to 10,000 K continuously variable correlated color temperature"
+],
+[
+"Colored Light",
+"full RBG+W color gamut with hue and saturation control"
+],
+[
+"Green-Magenta Adjustment",
+"continuously adjustable (full minusgreen to full plusgreen)"
+],
+[
+"Color Rendition",
+"L5-C Plus:\nCRI average > 95\nTLCI average > 92\nL7-C Plus:\nCRI average > 95\nTLCI average > 89"
+],
+[
+"Color Temperature Tolerance",
+"L5-C Plus:\n+/- 100 K (nominal)\n+/- 1/8 green-magenta (nominal)\nL7-C Plus:\n+/- 100 K (nominal)\n+/- 1/8 green-magenta (nominal)"
+],
+[
+"Dimming",
+"0 to 100 % continuous"
+],
+[
+"Handling",
+"adjustable sliding stirrup\nhigh-strength tilt lock\npole operation option (pan, tilt, focus)"
+],
+[
+"Mounting",
+"L5-C Plus: 16 mm / 28 mm Combo pin\nL7-C Plus: spigot 28 mm Junior pin"
+],
+[
+"Housing Color",
+"blue/silver, black"
+],
+[
+"Tilt Angle",
+"+/- 90°"
+],
+[
+"Control",
+"on-board controller, EtherCon in & through, 5-Pin DMX in & through via adapter cable, USB-A"
+],
+[
+"LAN / EtherCon",
+"control and configuration via Art-Net, sACN, web page control of light and settings via HTTP"
+],
+[
+"DMX / RDM via adapter cable",
+"DMX setup, hour counter, standard & manufacturer RDM commands"
+],
+[
+"Software Interface - USB Type A",
+"fixture service and settings configuration, fixture status, firmware upgrade through PC or Mac using ALSM"
+],
+[
+"Wireless Interfaces",
+"via third party Receiver"
+],
+[
+"Power Supply Range",
+"100 - 240 V~, 50 - 60 Hz"
+],
+[
+"Power Consumption",
+"L5-C Plus: 135 W maximum\nL7-C Plus: 220 W maximum"
+],
+[
+"Lamphead Power Connection",
+"In and Through, powerCON*(R) TRUE1 compatible"
+],
+[
+"Power Switch",
+"on/off switch on cable"
+],
+[
+"Daisy-chain",
+"Yes, power and data (powerCON*(R) TRUE1 and EtherCON*(R) compatible)"
+],
+[
+"Protection Class / IP Rating",
+"I / IP20\nBoth L-Series Plus fixtures are IP 20 rated for indoor use."
+],
+[
+"Ambient Temperature Operation",
+"-20 to +45º C (-4 to +113º F)"
+],
+[
+"Estimated LED Lifetime (L70)",
+"50,000 hours"
+],
+[
+"Estimated Color Shift Over Lifetime (CCT)",
+"+/- 5 %"
+],
+[
+"Certifications & Declarations of Conformity",
+"CE, UKCA, CB, ENEC, cNRTLus, FCC, PSE"
+]
+],
+"ar-l7-c-plus": [
+[
+"Optical System",
+"focusable Fresnel"
+],
+[
+"Light Aperture",
+"L5-C Plus: 137 mm / 5“\nL7-C Plus: 175 mm / 7“"
+],
+[
+"Beam Angle",
+"L5-C Plus: 12° to 46° half peak beam angle\nL7-C Plus: 12° to 45° half peak beam angle"
+],
+[
+"Lamp Type",
+"L5-C Plus: RGBW LED light engine\nL7-C Plus: 180 W RGBW LED light engine"
+],
+[
+"White Light",
+"2,800 K to 10,000 K continuously variable correlated color temperature"
+],
+[
+"Colored Light",
+"full RBG+W color gamut with hue and saturation control"
+],
+[
+"Green-Magenta Adjustment",
+"continuously adjustable (full minusgreen to full plusgreen)"
+],
+[
+"Color Rendition",
+"L5-C Plus:\nCRI average > 95\nTLCI average > 92\nL7-C Plus:\nCRI average > 95\nTLCI average > 89"
+],
+[
+"Color Temperature Tolerance",
+"L5-C Plus:\n+/- 100 K (nominal)\n+/- 1/8 green-magenta (nominal)\nL7-C Plus:\n+/- 100 K (nominal)\n+/- 1/8 green-magenta (nominal)"
+],
+[
+"Dimming",
+"0 to 100 % continuous"
+],
+[
+"Handling",
+"adjustable sliding stirrup\nhigh-strength tilt lock\npole operation option (pan, tilt, focus)"
+],
+[
+"Mounting",
+"L5-C Plus: 16 mm / 28 mm Combo pin\nL7-C Plus: spigot 28 mm Junior pin"
+],
+[
+"Housing Color",
+"blue/silver, black"
+],
+[
+"Tilt Angle",
+"+/- 90°"
+],
+[
+"Control",
+"on-board controller, EtherCon in & through, 5-Pin DMX in & through via adapter cable, USB-A"
+],
+[
+"LAN / EtherCon",
+"control and configuration via Art-Net, sACN, web page control of light and settings via HTTP"
+],
+[
+"DMX / RDM via adapter cable",
+"DMX setup, hour counter, standard & manufacturer RDM commands"
+],
+[
+"Software Interface - USB Type A",
+"fixture service and settings configuration, fixture status, firmware upgrade through PC or Mac using ALSM"
+],
+[
+"Wireless Interfaces",
+"via third party Receiver"
+],
+[
+"Power Supply Range",
+"100 - 240 V~, 50 - 60 Hz"
+],
+[
+"Power Consumption",
+"L5-C Plus: 135 W maximum\nL7-C Plus: 220 W maximum"
+],
+[
+"Lamphead Power Connection",
+"In and Through, powerCON*(R) TRUE1 compatible"
+],
+[
+"Power Switch",
+"on/off switch on cable"
+],
+[
+"Daisy-chain",
+"Yes, power and data (powerCON*(R) TRUE1 and EtherCON*(R) compatible)"
+],
+[
+"Protection Class / IP Rating",
+"I / IP20\nBoth L-Series Plus fixtures are IP 20 rated for indoor use."
+],
+[
+"Ambient Temperature Operation",
+"-20 to +45º C (-4 to +113º F)"
+],
+[
+"Estimated LED Lifetime (L70)",
+"50,000 hours"
+],
+[
+"Estimated Color Shift Over Lifetime (CCT)",
+"+/- 5 %"
+],
+[
+"Certifications & Declarations of Conformity",
+"CE, UKCA, CB, ENEC, cNRTLus, FCC, PSE"
+]
+],
+"ar-m18": [
+[
+"Series",
+"M-Series"
+],
+[
+"Mains Plug",
+"VEAM, Schaltbau (GTV-Standard)"
+],
+[
+"Lamphead Type",
+"Open Face with Facetted Reflector, 1,200 / 1,800 W"
+],
+[
+"Reflector",
+"MAX Technology reflector made of high purity aluminium"
+],
+[
+"Lamp Type",
+"Metal Halide 1,800 W/SE; Metal Halide 1,200 W/SE"
+],
+[
+"Power Consumption",
+"1,800 W / 1,200 W"
+],
+[
+"Voltage Range",
+"100 V / 140 V"
+],
+[
+"Lamp Base",
+"G38"
+],
+[
+"Dimming",
+"yes, 50 to 100 % via ARRI Ballast Unit"
+],
+[
+"Correlated Color Temperature",
+"6,000 K"
+],
+[
+"Beam Angle",
+"20° to 60° (with 1,800 W lamp)"
+],
+[
+"Measurements (HxWxL) incl. Pin in mm*",
+"658 x 388 x 393 mm"
+],
+[
+"Measurements (HxWxL) excl. Pin in mm*",
+"525 x 388 x 393 mm"
+],
+[
+"Measurements (HxWxL) incl. Pin in inch*",
+"25.9 x 15.3 x 15.5\""
+],
+[
+"Measurements (HxWxL) excl. Pin in inch*",
+"20.7 x 15.3 x 15.5\""
+],
+[
+"Measurements (HxWxL) Packed size in mm*",
+"530 x 510 x 555 mm"
+],
+[
+"Measurements (HxWxL) Packed size in inch*",
+"20.9 x 20.1 x 21.9\""
+],
+[
+"Lens / UV-Protection Glass Diameter in mm",
+"276 mm"
+],
+[
+"Lens / UV-Protection Glass Diameter in inch",
+"10.9\""
+],
+[
+"Accessory Diameter in mm",
+"330 mm"
+],
+[
+"Accessory Diameter in inch",
+"13.0\" (Scrim)"
+],
+[
+"Barndoor in mm",
+"344 mm"
+],
+[
+"Barndoor in inch",
+"13.5\""
+],
+[
+"Mounting",
+"Spigot 28 mm / 1 1/8\" (1.1\")"
+],
+[
+"Housing Color",
+"Blue/Silver"
+],
+[
+"Protection Class / IP Rating",
+"I / IP23"
+],
+[
+"Certifications",
+"CE, UKCA, CB, ENEC, cNRTLus"
+]
+],
+"ar-m40": [
+[
+"Series",
+"M-Series"
+],
+[
+"Mains Plug",
+"VEAM, Schaltbau (GTV-Standard)"
+],
+[
+"Lamphead Type",
+"Open Face with Facetted Reflector, 2,500 / 4,000 W"
+],
+[
+"Reflector",
+"MAX Technology reflector made of high purity aluminium"
+],
+[
+"Lamp Type",
+"Metal Halide 4,000 W/SE; Metal Halide 2,500 W/SE"
+],
+[
+"Power Consumption",
+"4,000 W / 2,500 W"
+],
+[
+"Voltage Range",
+"200 V / 115 V"
+],
+[
+"Lamp Base",
+"G38"
+],
+[
+"Dimming",
+"yes, 50 to 100 % via ARRI Ballast Unit"
+],
+[
+"Correlated Color Temperature",
+"6,000 K"
+],
+[
+"Beam Angle",
+"18° to 52° (with 4,000 W lamp)"
+],
+[
+"Measurements (HxWxL) incl. Pin in mm*",
+"839 x 505 x 524 mm"
+],
+[
+"Measurements (HxWxL) excl. Pin in mm*",
+"706 x 505 x 524 mm"
+],
+[
+"Measurements (HxWxL) incl. Pin in inch*",
+"33.0 x 19.9 x 20.6\""
+],
+[
+"Measurements (HxWxL) excl. Pin in inch*",
+"27.8 x 19.9 x 20.6\""
+],
+[
+"Measurements (HxWxL) Packed size in mm*",
+"660 x 595 x 665 mm"
+],
+[
+"Measurements (HxWxL) Packed size in inch*",
+"26.0 x 23.4 x 26.2\""
+],
+[
+"Lens / UV-Protection Glass Diameter in mm",
+"350 mm"
+],
+[
+"Lens / UV-Protection Glass Diameter in inch",
+"13.8\""
+],
+[
+"Accessory Diameter in mm",
+"400 mm"
+],
+[
+"Accessory Diameter in inch",
+"15.8\" (Scrim)"
+],
+[
+"Barndoor in mm",
+"413 mm"
+],
+[
+"Barndoor in inch",
+"16.3\""
+],
+[
+"Mounting",
+"Spigot 28 mm / 1 1/8\" (1.1\")"
+],
+[
+"Housing Color",
+"Blue/Silver"
+],
+[
+"Protection Class / IP Rating",
+"I / IP23"
+],
+[
+"Certifications",
+"CE, UKCA, CB, ENEC, cNRTLus"
+]
+],
+"ar-m8": [
+[
+"Series",
+"M-Series"
+],
+[
+"Mains Plug",
+"VEAM"
+],
+[
+"Lamphead Type",
+"Open Face with Facetted Reflector, 800 W"
+],
+[
+"Reflector",
+"MAX Technology reflector made of high purity aluminium"
+],
+[
+"Lamp Type",
+"Metal Halide 800 W/SE (Only 800 W, no 575 W lamps)"
+],
+[
+"Power Consumption",
+"800 W"
+],
+[
+"Voltage Range",
+"90 to 130 V / 180 to 250 V"
+],
+[
+"Lamp Base",
+"G22"
+],
+[
+"Dimming",
+"yes, 50 to 100 % via ARRI Ballast Unit"
+],
+[
+"Correlated Color Temperature",
+"6,000 K"
+],
+[
+"Beam Angle",
+"15° to 62°"
+],
+[
+"Measurements (HxWxL) incl. Pin in mm*",
+"591 x 350 x 310 mm"
+],
+[
+"Measurements (HxWxL) excl. Pin in mm*",
+"458 x 350 x 310 mm"
+],
+[
+"Measurements (HxWxL) incl. Pin in inch*",
+"23.3 x 13.8 x 12.2\""
+],
+[
+"Measurements (HxWxL) excl. Pin in inch*",
+"18.0 x 13.8 x 12.2\""
+],
+[
+"Measurements (HxWxL) Packed size in mm*",
+"440 x 400 x 460 mm"
+],
+[
+"Measurements (HxWxL) Packed size in inch*",
+"17.3 x 15.8 x 18.1\""
+],
+[
+"Lens / UV-Protection Glass Diameter in mm",
+"200 mm"
+],
+[
+"Lens / UV-Protection Glass Diameter in inch",
+"7.9\""
+],
+[
+"Accessory Diameter in mm",
+"230 mm"
+],
+[
+"Accessory Diameter in inch",
+"9.1\" (Scrim)"
+],
+[
+"Barndoor in mm",
+"245 mm"
+],
+[
+"Barndoor in inch",
+"9.7\""
+],
+[
+"Mounting",
+"Spigot 28 mm / 1 1/8\" (1.1\")"
+],
+[
+"Housing Color",
+"Blue/Silver"
+],
+[
+"Protection Class / IP Rating",
+"I / IP23"
+],
+[
+"Certifications",
+"CE, UKCA, CB, ENEC, cNRTLus"
+]
+],
+"ar-m90": [
+[
+"Series",
+"M-Series"
+],
+[
+"Mains Plug",
+"VEAM"
+],
+[
+"Lamphead Type",
+"Open Face with Facetted Reflector, 6,000 / 9,000 W"
+],
+[
+"Reflector",
+"MAX Technology reflector made of high purity aluminium"
+],
+[
+"Lamp Type",
+"Metal Halide 9,000 W/SE; Metal Halide 6,000 W/SE (Nominal voltage 120V)"
+],
+[
+"Power Consumption",
+"9,000 W / 6,000 W"
+],
+[
+"Voltage Range",
+"160 V / 123 V"
+],
+[
+"Lamp Base",
+"GX38"
+],
+[
+"Dimming",
+"yes, 50 to 100 % via ARRI Ballast Unit"
+],
+[
+"Correlated Color Temperature",
+"6,000 K"
+],
+[
+"Beam Angle",
+"16° to 49° (with 9,000 W lamp)"
+],
+[
+"Measurements (HxWxL) incl. Pin in mm*",
+"947 x 713 x 720 mm"
+],
+[
+"Measurements (HxWxL) excl. Pin in mm*",
+"814 x 713 x 720 mm"
+],
+[
+"Measurements (HxWxL) incl. Pin in inch*",
+"37.3 x 28.1 x 28.3\""
+],
+[
+"Measurements (HxWxL) excl. Pin in inch*",
+"32.1 x 28.1 x 28.3\""
+],
+[
+"Measurements (HxWxL) Packed size in mm*",
+"930 x 790 x 910 mm"
+],
+[
+"Measurements (HxWxL) Packed size in inch*",
+"36.6 x 31.1 x 35.8\""
+],
+[
+"Lens / UV-Protection Glass Diameter in mm",
+"500 mm"
+],
+[
+"Lens / UV-Protection Glass Diameter in inch",
+"19.7\""
+],
+[
+"Accessory Diameter in mm",
+"571 mm"
+],
+[
+"Accessory Diameter in inch",
+"22.5\" (Scrim)"
+],
+[
+"Barndoor in mm",
+"584 mm"
+],
+[
+"Barndoor in inch",
+"23.0\""
+],
+[
+"Mounting",
+"Spigot 28 mm / 1 1/8\" (1.1\")"
+],
+[
+"Housing Color",
+"Blue/Silver"
+],
+[
+"Protection Class / IP Rating",
+"I / IP23"
+],
+[
+"Certifications",
+"CE, UKCA, CB, ENEC, cNRTLus"
+]
+],
+"ar-orbiter": [
+[
+"Optical System",
+"Changeable optics"
+],
+[
+"Light Aperture",
+"42 mm / 1,66\", without optics"
+],
+[
+"Beam Angle",
+"80° Half Peak Angle, without optics"
+],
+[
+"Handling",
+"Aluminum yoke with quick release, high strength tilt lock, pole operation option (pan and tilt)"
+],
+[
+"Mounting",
+"28 mm Spigot (Junior Pin)"
+],
+[
+"Tilt Angle",
+"+/-90° in dry location, +75° / -90° in wet location with rain cover"
+],
+[
+"Voltage Input Range",
+"100 - 240 V~, 50 - 60 Hz"
+],
+[
+"Power Consumption",
+"400 W Nominal, 500 W Maximum"
+],
+[
+"Mains Power Connection",
+"powerCON TRUE1 TOP\n(Bare Ends / Schuko / Edison, Japanese, Chinese cables available)"
+],
+[
+"Battery Connector",
+"3-Pin XLR Connector (Pin 1: negative, Pin 2: positive)"
+],
+[
+"Battery DC Voltage Range",
+"48 - 52 V⎓"
+],
+[
+"White Light",
+"calibrated 2,000 K to 20,000 K continuously variable correlated color temperature"
+],
+[
+"Color Modes",
+"CCT, HSI, individual color, gel selection, x/y coordinates, source matching, lighting effects, and color sensor mode"
+],
+[
+"Color Temperature Tolerance",
+"3,200 to 5,600 K: +/- 100 K (nominal), +/- 1/8 Green-Magenta (nominal)"
+],
+[
+"High Color Rendition",
+"3.200 to 5.600 K:\nCRI Average > 98\nTLCI Average > 95\nTM-30 Average > 94"
+],
+[
+"Green-Magenta Adjustment",
+"Continuously adjustable between Full Minusgreen to Full Plusgreen"
+],
+[
+"Dimming",
+"Smooth, 100 – 0%, continuously, linear / exponential / logarithmic / „S“ curve"
+],
+[
+"Connectivity",
+"Removable Control Panel via PoE, 5-pin XLR in and through, EtherCON in and through, 2 x USB-A, USB-C, SD Card, Camera Sync Input"
+],
+[
+"Control Options",
+"Wireless control via LumenRadio CRMX* (DMX & RDM), Full E1.20 RDM standard implementation with custom & standard RDM commands\n* Brand: LumenRadio AB, Equipment: CRMX TiMo, Model: 200-1502, Product: Orbiter 2.4G Wireless Control Module, Frequency Range: 2402 - 2480 MHz, Frequency of Operation: 2402 - 2480 MHz, Power Output: 17.51 dBm, Number of Channels: 79, Channel Spacing: 1 MHz, Modulation Type: GFSK"
+],
+[
+"Housing Color",
+"Blue/silver, Black"
+],
+[
+"Ambient Temperature Operation",
+"-20 to +45º C (-4 to +113º F)"
+],
+[
+"Protection Class",
+"I"
+],
+[
+"IP Rating",
+"IP 20 without Rain Cover, IP24 with Rain Cover L2.0037805"
+],
+[
+"Estimated LED Lifetime (L70)",
+"50,000 hours"
+],
+[
+"Estimated Color Shift Over Lifetime (CCT)",
+"+/- 5 %"
+],
+[
+"Certifications & Declarations of Conformity",
+"CB, CE, UKCA, ENEC, cNRTLus, ICES, FCC, PSE, MIC, KC, SRRC, RCM, IFT, TRA, ETA, ANATEL, ENACOM, NTC"
+],
+[
+"FCC Statement",
+"NOTE: This equipment has been tested and found to comply with the limits for a Class B digital device, pursuant to part 15 of the FCC Rules. These limits are designed to provide reasonable protection against harmful interference in a residential installation. This equipment generates, uses and can radiate radio frequency energy and, if not installed and used in accordance with the instructions, may cause harmful interference to radio communications. However, there is no guarantee that interference will not occur in a particular installation. If this equipment does cause harmful interference to radio or television reception, which can be determined by turning the equipment off and on, the user is encouraged to try to correct the interference by one or more of the following measures:\n- Reorient or relocate the receiving antenna.\n- Increase the separation between the equipment and receiver.\n- Connect the equipment into an outlet on a circuit different from that to which the receiver is connected.\n- Consult the dealer or an experienced radio/TV technician for help.\nCanada: CAN ICES-3 (B)/NMB-3(B)\nAll specifications are preliminary typical values. Subject to change without notice."
+]
+],
+"ar-skypanel-s120-c": [
+[
+"Series",
+"SkyPanel"
+],
+[
+"Lamphead Type",
+"LED Soft Light"
+],
+[
+"Optical System",
+"Swappaple Soft Diffusion Panel"
+],
+[
+"Measurements (HxWxL) incl. Pin in mm / inch*",
+"Manual Version: 588 x 1467 x 133 mm / 23.1 x 57.7 x 5.2\"\nPole Operated Version: 615 x 1439 x 133 mm / 24.2 x 56.6 x 5.2\""
+],
+[
+"Measurements (HxWxL) excl. Pin in mm / inch*",
+"Manual Version: 473 x 1467 x 133 mm / 18.6 x 57.7 x 5.2\"\nPole Operated Version: 500 x 1439 x 133 mm / 19.7 x 56.6 x 5.2\""
+],
+[
+"Measurements (HxWxL) Packed size in mm / inch*",
+"500 x 1500 x 300 mm / 19.7 x 59.1 x 11.9\""
+],
+[
+"Housing Color",
+"Blue/Silver, Black"
+],
+[
+"Power Consumption",
+"400 W Maximum"
+],
+[
+"Lamphead Voltage Input",
+"48 V DC"
+],
+[
+"Light Aperture / Lens Diameter in mm",
+"1290 x 300 mm"
+],
+[
+"Light Aperture / Lens Diameter in inch",
+"50.8 x 11.8\""
+],
+[
+"Beam Angle",
+"105° (Half Peak Angle)"
+],
+[
+"Handling",
+"Aluminium Yoke, High-Strength Tilt Lock / Steel Yoke, Pole Operation for Pan & Tilt / Center Mount Yoke"
+],
+[
+"Mounting",
+"28 mm Spigot (Junior Pin)"
+],
+[
+"Tilt Angle",
+"+/- 90°"
+],
+[
+"Lamphead Power Connection",
+"Male 3-Pin XLR - 15 Amp (Pin 1: Negative / Pin 2: Positive)"
+],
+[
+"Battery Connector",
+"Male 4-Pin XLR - 10 Amp (Pin 1: Negative / Pin 4: Positive)"
+],
+[
+"Battery DC Voltage Range",
+"23 to 36 V DC"
+],
+[
+"Battery Mode Light Output",
+"50 % of total output"
+],
+[
+"Lamp Type",
+"RGBW LED Light Engine"
+],
+[
+"White Light",
+"2,800 K to 10,000 K continuously variable correlated color temperature"
+],
+[
+"Colored Light",
+"Full RGB+W Color Gamut with Hue and Saturation Control"
+],
+[
+"Color Temperature Tolerance",
+"+/- 100 K (nominal), +/- 1/8 Green-Magenta (nominal)"
+],
+[
+"Color Rendition",
+"CRI Average > 95, TLCI Average > 90"
+],
+[
+"Green-Magenta Adjustment",
+"Continuously adjustable (Full Minusgreen to Full Plusgreen)"
+],
+[
+"Dimming",
+"0 to 100 % continuous"
+],
+[
+"Control",
+"On-Board Controller, 5-Pin DMX In and Through, EtherCon LAN network connectivity, USB-A, Art-Net"
+],
+[
+"Wireless Control",
+"Not integrated, via SkyLink"
+],
+[
+"Remote Device Management (RDM)",
+"DMX Setup, Hour Counter and Standard RDM Commands"
+],
+[
+"Software / Mini-USB Interface",
+"Ethernet: DMX Setup, Fixture Status and Firmware Upgrade through PC, Mac USB-A: Software Upgrade via flash drive"
+],
+[
+"Ambient Temperature Operation",
+"-20 to +45° C (-4 to +113° F)"
+],
+[
+"Protection Class / IP Rating",
+"III / IP 20"
+],
+[
+"Estimated LED Lifetime (L70)",
+"50,000 hours"
+],
+[
+"Estimated Color Shift Over Lifetime (CCT)",
+"+/- 5 %"
+],
+[
+"Certifications",
+"CE, UKCA, CB, ENEC, cNRTLus, FCC, PSE"
+],
+[
+"Power Supply Unit",
+"S60/S120 PSU"
+],
+[
+"Power Supply Input Range",
+"100 to 240 V ~, 50/60 Hz"
+],
+[
+"Power Supply Output Range",
+"48 V DC"
+],
+[
+"Power Supply Power Input Connection",
+"powerCON TRUE1 (Bare Ends / Schuko / Edison)"
+],
+[
+"Power Supply Power Output Connection",
+"Female 3-Pin XLR to 10 Amp (Pin 1: Negative / Pin 2: Positive) powerCON TRUE1 (mains power through)"
+],
+[
+"Measurements (HxWxL) in mm*",
+"91 x 191 x 383 mm"
+],
+[
+"Measurements (HxWxL) in inch*",
+"3.6 x 7.5 x 15.1\""
+],
+[
+"Control",
+"On-Board On/Off Switch"
+],
+[
+"Power Supply Mounting",
+"SkyPanel PSU Super Clamp Adapter / Rail Mount Adapter"
+],
+[
+"Power Supply Certifications",
+"CE, UKCA, CB, ENEC, cNRTLus, PSE"
+]
+],
+"ar-skypanel-s30-c": [
+[
+"Series",
+"SkyPanel"
+],
+[
+"Lamphead Type",
+"LED Soft Light"
+],
+[
+"Optical System",
+"Swappaple Soft Diffusion Panel"
+],
+[
+"Measurements (HxWxL) incl. Pin in mm / inch*",
+"Manual Version: 499 x 507 x 133 mm / 19.6 x 19.9 x 5.2\"\nPole Operated Version: 567 x 504 x 133 mm / 22.3 x 19.8 x 5.2\""
+],
+[
+"Measurements (HxWxL) excl. Pin in mm / inch*",
+"Manual Version: 426 x 507 x 133 mm / 16.8 x 19.9 x 5.2\"\nPole Operated Version: 452 x 504 x 133 mm / 17.8 x 19.8 x 5.2\""
+],
+[
+"Measurements (HxWxL) Packed size in mm / inch*",
+"470 x 665 x 300 mm / 18.5 x 26.2 x 11.8\""
+],
+[
+"Housing Color",
+"Blue/Silver, Black"
+],
+[
+"Power Consumption",
+"200 W Maximum"
+],
+[
+"Lamphead Voltage Input",
+"48 V DC"
+],
+[
+"Light Aperture / Lens Diameter in mm",
+"355 x 300 mm"
+],
+[
+"Light Aperture / Lens Diameter in inch",
+"14.0 x 11.8\""
+],
+[
+"Beam Angle",
+"105° (Half Peak Angle)"
+],
+[
+"Handling",
+"Aluminium Yoke, High-Strength Tilt Lock / Steel Yoke, Pole Operation for Pan & Tilt"
+],
+[
+"Mounting",
+"16 mm / 28 mm Combo Pin (Baby 5/8\" / Junior 1-1/8\" Combo.Pin) / 28 mm Spigot (Junior Pin)"
+],
+[
+"Tilt Angle",
+"+/- 90°"
+],
+[
+"Lamphead Power Connection",
+"Male 3-Pin XLR - 15 Amp (Pin 1: Negative / Pin 2: Positive)"
+],
+[
+"Battery Connector",
+"Male 4-Pin XLR - 10 Amp (Pin 1: Negative / Pin 4: Positive)"
+],
+[
+"Battery DC Voltage Range",
+"23 to 36 V DC"
+],
+[
+"Battery Mode Light Output",
+"100 % of total output"
+],
+[
+"Lamp Type",
+"RGBW LED Light Engine"
+],
+[
+"White Light",
+"2,800 K to 10,000 K continuously variable correlated color temperature"
+],
+[
+"Colored Light",
+"Full RGB+W Color Gamut with Hue and Saturation Control"
+],
+[
+"Color Temperature Tolerance",
+"+/- 100 K (nominal), +/- 1/8 Green-Magenta (nominal)"
+],
+[
+"Color Rendition",
+"CRI Average > 95, TLCI Average > 91"
+],
+[
+"Green-Magenta Adjustment",
+"Continuously adjustable (Full Minusgreen to Full Plusgreen)"
+],
+[
+"Dimming",
+"0 to 100 % continuous"
+],
+[
+"Control",
+"On-Board Controller, 5-Pin DMX In and Through, EtherCon LAN network connectivity, USB-A, Art-Net"
+],
+[
+"Wireless Control",
+"Not integrated, via SkyLink"
+],
+[
+"Remote Device Management (RDM)",
+"DMX Setup, Hour Counter and Standard RDM Commands"
+],
+[
+"Software / Mini-USB Interface",
+"Ethernet: DMX Setup, Fixture Status and Firmware Upgrade through PC, Mac USB-A: Software Upgrade via flash drive"
+],
+[
+"Ambient Temperature Operation",
+"-20 to +45° C (-4 to +113° F)"
+],
+[
+"Protection Class / IP Rating",
+"III / IP 20"
+],
+[
+"Estimated LED Lifetime (L70)",
+"50,000 hours"
+],
+[
+"Estimated Color Shift Over Lifetime (CCT)",
+"+/- 5 %"
+],
+[
+"Certifications",
+"CE, UKCA, CB, ENEC, cNRTLus, FCC, PSE"
+],
+[
+"Power Supply Unit",
+"S30 PSU"
+],
+[
+"Power Supply Input Range",
+"110 to 240 V ~, 50/60 Hz"
+],
+[
+"Power Supply Output Range",
+"48 V DC"
+],
+[
+"Power Supply Power Input Connection",
+"powerCON TRUE1 (Bare Ends / Schuko / Edison)"
+],
+[
+"Power Supply Power Output Connection",
+"Female 3-Pin XLR to 10 Amp (Pin 1: Negative / Pin 2: Positive) powerCON TRUE1 (mains power through)"
+],
+[
+"Measurements (HxWxL) in mm*",
+"91 x 115 x 388 mm"
+],
+[
+"Measurements (HxWxL) in inch*",
+"3.6 x 4.5 x 15.3\""
+],
+[
+"Control",
+"On-Board On/Off Switch"
+],
+[
+"Power Supply Mounting",
+"SkyPanel PSU Super Clamp Adapter / Rail Mount Adapter"
+],
+[
+"Power Supply Certifications",
+"CE, UKCA, CB, ENEC, cNRTLus, PSE"
+]
+],
+"ar-skypanel-s360-c": [
+[
+"Series",
+"SkyPanel"
+],
+[
+"Lamphead Type",
+"LED Soft Light"
+],
+[
+"Optical System",
+"Swappaple Soft Diffusion Panel"
+],
+[
+"Measurements (HxWxL) incl. Pin in mm / inch*",
+"1237 x 1594 x 203 mm / 48.7 x 62.8 x 8.0\""
+],
+[
+"Measurements (HxWxL) excl. Pin in mm / inch*",
+"1122 x 1594 x 203 mm / 44.2 x 62.8 x 8.0\""
+],
+[
+"Housing Color",
+"Blue/Silver"
+],
+[
+"Power Consumption",
+"1500 W Maximum"
+],
+[
+"Lamphead Voltage Input",
+"54 V DC"
+],
+[
+"Light Aperture / Lens Diameter in mm",
+"1280 x 870 mm"
+],
+[
+"Light Aperture / Lens Diameter in inch",
+"50.4 x 34.4\""
+],
+[
+"Beam Angle",
+"105° (Half Peak Angle)"
+],
+[
+"Handling",
+"Carbon Fiber Yoke, Dual High-Strength Tilt Lock"
+],
+[
+"Mounting",
+"28 mm Spigot (Junior Pin)"
+],
+[
+"Tilt Angle",
+"+/- 90°"
+],
+[
+"Lamphead Power Connection",
+"Male 4-Pin Metal Locking - 30 Amp"
+],
+[
+"Lamp Type",
+"RGBW LED Light Engine"
+],
+[
+"White Light",
+"2,800 K to 10,000 K continuously variable correlated color temperature"
+],
+[
+"Colored Light",
+"Full RGB+W Color Gamut with Hue and Saturation Control"
+],
+[
+"Color Temperature Tolerance",
+"+/- 100 K (nominal), +/- 1/8 Green-Magenta (nominal)"
+],
+[
+"Color Rendition",
+"CRI Average > 95, TLCI Average > 90"
+],
+[
+"Green-Magenta Adjustment",
+"Continuously adjustable (Full Minusgreen to Full Plusgreen)"
+],
+[
+"Dimming",
+"0 to 100 % continuous"
+],
+[
+"Control",
+"On-Board Controller, 5-Pin DMX In and Through, EtherCon LAN network connectivity, USB-A, Art-Net"
+],
+[
+"Wireless Control",
+"LumenRadio CRMX (DMX & RDM)"
+],
+[
+"Remote Device Management (RDM)",
+"DMX Setup, Hour Counter and Standard RDM Commands"
+],
+[
+"Software / Mini-USB Interface",
+"Ethernet: DMX Setup, Fixture Status & Control and Firmware Upgrade through PC or Mac, USB-A: Software Upgrade via flash drive"
+],
+[
+"Ambient Temperature Operation",
+"-20 to +45° C (-4 to +113° F)"
+],
+[
+"Protection Class / IP Rating",
+"III / IP 20"
+],
+[
+"Estimated LED Lifetime (L70)",
+"50,000 hours"
+],
+[
+"Estimated Color Shift Over Lifetime (CCT)",
+"+/- 5 %"
+],
+[
+"Certifications",
+"CE, UKCA, CB, ENEC, cNRTLus, FCC, PSE"
+],
+[
+"Power Supply Unit",
+"S360 PSU"
+],
+[
+"Power Supply Input Range",
+"100 to 240 V ~, 50/60 Hz"
+],
+[
+"Power Supply Output Range",
+"54 V DC"
+],
+[
+"Power Supply Power Input Connection",
+"powerCON 32A (Bare Ends / Schuko / Edison / China / Japan)"
+],
+[
+"Power Supply Power Output Connection",
+"Female 4-Pin Metal Locking - 30 Amp"
+],
+[
+"Measurements (HxWxL) in mm*",
+"206 x 240 x 451 mm"
+],
+[
+"Measurements (HxWxL) in inch*",
+"8.1 x 9.4 x 17.7\""
+],
+[
+"Control",
+"On-Board On/Off Switch"
+],
+[
+"Power Supply Mounting",
+"SkyPanel PSU Super Clamp Adapter"
+],
+[
+"Power Supply Certifications",
+"CE, UKCA, CB, ENEC, cNRTLus"
+]
+],
+"ar-skypanel-s60-c": [
+[
+"Series",
+"SkyPanel"
+],
+[
+"Lamphead Type",
+"LED Soft Light"
+],
+[
+"Optical System",
+"Swappaple Soft Diffusion Panel"
+],
+[
+"Measurements (HxWxL) incl. Pin in mm / inch*",
+"Manual Version: 566 x 826 x 133 mm / 22.3 x 32.5 x 5.2\"\nPole Operated Version: 567 x 796 x 133 mm / 22.3 x 31.3 x 5.2\""
+],
+[
+"Measurements (HxWxL) excl. Pin in mm / inch*",
+"Manual Version: 433 x 826 x 133 mm / 17.0 x 32.5 x 5.2\"\nPole Operated Version: 452 x 796 x 133 mm / 17.8 x 31.3 x 5.2\""
+],
+[
+"Measurements (HxWxL) Packed size in mm / inch*",
+"470 x 860 x 300 mm / 18.5 x 33.9 x 11.8\""
+],
+[
+"Housing Color",
+"Blue/Silver, Black"
+],
+[
+"Power Consumption",
+"400 W Maximum"
+],
+[
+"Lamphead Voltage Input",
+"48 V DC"
+],
+[
+"Light Aperture / Lens Diameter in mm",
+"645 x 300 mm"
+],
+[
+"Light Aperture / Lens Diameter in inch",
+"25.4 x 11.8\""
+],
+[
+"Beam Angle",
+"105° (Half Peak Angle)"
+],
+[
+"Handling",
+"Aluminium Yoke, High-Strength Tilt Lock / Steel Yoke, Pole Operation for Pan & Tilt"
+],
+[
+"Mounting",
+"28 mm Spigot (Junior Pin)"
+],
+[
+"Tilt Angle",
+"+/- 90°"
+],
+[
+"Lamphead Power Connection",
+"Male 3-Pin XLR - 15 Amp (Pin 1: Negative / Pin 2: Positive)"
+],
+[
+"Battery Connector",
+"Male 4-Pin XLR - 10 Amp (Pin 1: Negative / Pin 4: Positive)"
+],
+[
+"Battery DC Voltage Range",
+"23 to 36 V DC"
+],
+[
+"Battery Mode Light Output",
+"50 % of total output"
+],
+[
+"Lamp Type",
+"RGBW LED Light Engine"
+],
+[
+"White Light",
+"2,800 K to 10,000 K continuously variable correlated color temperature"
+],
+[
+"Colored Light",
+"Full RGB+W Color Gamut with Hue and Saturation Control"
+],
+[
+"Color Temperature Tolerance",
+"+/- 100 K (nominal), +/- 1/8 Green-Magenta (nominal)"
+],
+[
+"Color Rendition",
+"CRI Average > 95, TLCI Average > 90"
+],
+[
+"Green-Magenta Adjustment",
+"Continuously adjustable (Full Minusgreen to Full Plusgreen)"
+],
+[
+"Dimming",
+"0 to 100 % continuous"
+],
+[
+"Control",
+"On-Board Controller, 5-Pin DMX In and Through, EtherCon LAN network connectivity, USB-A, Art-Net"
+],
+[
+"Wireless Control",
+"Not integrated, via SkyLink"
+],
+[
+"Remote Device Management (RDM)",
+"DMX Setup, Hour Counter and Standard RDM Commands"
+],
+[
+"Software / Mini-USB Interface",
+"Ethernet: DMX Setup, Fixture Status and Firmware Upgrade through PC, Mac USB-A: Software Upgrade via flash drive"
+],
+[
+"Ambient Temperature Operation",
+"-20 to +45° C (-4 to +113° F)"
+],
+[
+"Protection Class / IP Rating",
+"III / IP 20"
+],
+[
+"Estimated LED Lifetime (L70)",
+"50,000 hours"
+],
+[
+"Estimated Color Shift Over Lifetime (CCT)",
+"+/- 5 %"
+],
+[
+"Certifications",
+"CE, UKCA, CB, ENEC, cNRTLus, FCC, PSE"
+],
+[
+"Power Supply Unit",
+"S60/S120 PSU"
+],
+[
+"Power Supply Input Range",
+"100 to 240 V ~, 50/60 Hz"
+],
+[
+"Power Supply Output Range",
+"48 V DC"
+],
+[
+"Power Supply Power Input Connection",
+"powerCON TRUE1 (Bare Ends / Schuko / Edison)"
+],
+[
+"Power Supply Power Output Connection",
+"Female 3-Pin XLR to 10 Amp (Pin 1: Negative / Pin 2: Positive) powerCON TRUE1 (mains power through)"
+],
+[
+"Measurements (HxWxL) in mm*",
+"91 x 191 x 383 mm"
+],
+[
+"Measurements (HxWxL) in inch*",
+"3.6 x 7.5 x 15.1\""
+],
+[
+"Control",
+"On-Board On/Off Switch"
+],
+[
+"Power Supply Mounting",
+"SkyPanel PSU Super Clamp Adapter / Rail Mount Adapter"
+],
+[
+"Power Supply Certifications",
+"CE, UKCA CB, ENEC, cNRTLus, PSE"
+]
+],
+"ar-skypanel-s60-pro": [
+[
+"Optical System",
+"Swappable Diffusion Panels"
+],
+[
+"Light Aperture",
+"approx. 645 x 300 mm / 25.4 x 11.8\""
+],
+[
+"Beam Angle",
+"103° (Standard Diffusion)"
+],
+[
+"Light Engine",
+"RGBW LED Light Engine"
+],
+[
+"White Light",
+"2,800 K to 10,000 K\nContinuously Variable CCT with Full +/- Green"
+],
+[
+"Color Modes",
+"CCT, HSI, RGBW, Effects, xy, Gel, Source Matching"
+],
+[
+"Pixel Zones",
+"4"
+],
+[
+"Color Rendition",
+"CRI average >95\nTLCI average >90\nTM30Rf average >92"
+],
+[
+"Camera Sensor Matching",
+"Yes, via ARRI ALEXA Mode"
+],
+[
+"Dimming",
+"0 to 100 % Continuous\nHigh Resolution Low End Dimming"
+],
+[
+"Accessory Compatibility",
+"All SkyPanel Classic S60-C front and mounting accessories"
+],
+[
+"Handling",
+"Aluminum Yoke with High-Strength Tilt Lock\nSteel Yoke for Pole Operation (Pan, Tilt)\nRail for Fixed and Center Mount Yokes"
+],
+[
+"Mounting",
+"28 mm spigot (Junior Pin)"
+],
+[
+"Housing Colors",
+"Blue/Silver, Black"
+],
+[
+"Tilt Angle",
+"+/- 90°"
+],
+[
+"On-Board Control",
+"On-Board Control Panel on Bottom of Fixture"
+],
+[
+"Wired Control",
+"5-Pin DMX/RDM In and Through\nDMX-512A, RDM, Art-Net 4, sACN, LAN\n(Web-control, ALSM, mDNS Bonjour, PTP,\nNTP)\nData Continues to Pass While Fixture is Powered Off"
+],
+[
+"Wireless Control",
+"CRMX Classic, CRMX2, W-DMX G3 / G4 / G4S / G5, BL, Native Bluetooth 5.01\n1 Bluetooth 5.0 low Energy,\nLumenRadio CRMX (Wireless DMX / RDM), Frequency range: 2.402 MHz – 2.480 MHz,\nOutput power: 29 mW (14,66 dBm) in simultaneous operation mode of both wireless technologies"
+],
+[
+"Software Interface",
+"LAN/EtherCon and USB-C"
+],
+[
+"Digital Twin Available",
+"Yes"
+],
+[
+"CloudIO Remote Maintenance Tool",
+"Yes"
+],
+[
+"Software",
+"LiOS 3.2 or higher"
+],
+[
+"Power Supply",
+"Internal"
+],
+[
+"Power Consumption",
+"500 W Maximum"
+],
+[
+"AC Voltage Range",
+"100 - 240 V~, 50/60 Hz"
+],
+[
+"AC Power Connection",
+"In and Through, PowerCON® TRUE1 TOP Compatible"
+],
+[
+"DC Voltage Range",
+"48 to 52 V⎓ (100% Output)"
+],
+[
+"DC Power Connector",
+"3-Pin XLR (Pin 1: Negative, Pin 2: Positive)"
+],
+[
+"Protection Class / IP Rating",
+"I / IP20"
+],
+[
+"Ambient Temperature Operation",
+"-20 to +45 °C /-4 to +113º F"
+],
+[
+"Estimated LED Lifetime (L70)",
+"50,000 Hours"
+],
+[
+"Estimated Color Shift Over Lifetime (CCT)",
+"+/- 5%"
+],
+[
+"Certifications and Declarations of Conformity",
+"CE, CB, ENEC, cNRTLus, FCC, PSE & more\n@ 5 m / 16.4 ft"
+],
+[
+"With Standard Diffusion (103°)",
+"3.200 K: 647 lux / 60 fc\n5.600 K: 680 lux / 63 fc"
+],
+[
+"With Intensifier (71°)",
+"3.200 K: 960 lux / 89fc\n5.600 K: 1.001 lux / 93 fc"
+],
+[
+"With Lite Diffusion (105°)",
+"3.200 K: 659 lux / 61 fc\n5.600 K: 684 lux / 64 fc"
+],
+[
+"With Heavy Diffusion (114°)",
+"3.200 K: 470 lux / 44 fc\n5.600 K: 494 lux / 46 fc\n1 Bluetooth 5.0 low Energy, LumenRadio CRMX (Wireless DMX / RDM), Frequency range: 2.402 MHz – 2.480 MHz,\nOutput power: 29 mW (14,66 dBm) in simultaneous operation mode of both wireless technologies"
+]
+],
+"ar-skypanel-x21": [
+[
+"Power",
+"800 W"
+],
+[
+"Format size",
+"2 : 1 (horizontal)"
+],
+[
+"Light engines",
+"4"
+],
+[
+"Pixel zones",
+"8 max"
+],
+[
+"Max. output (lux)",
+"4,800 lux @ 10 m, 5,600 K (native hard)"
+],
+[
+"Max. output (lumen)",
+"51,809 lumen (native open-face)"
+],
+[
+"Included items",
+"1 x X21 Dome"
+],
+[
+"Connectors",
+"2 x AC (In and Through), max. 20A, TRUE1 TOP\n1 x DC (In) 48V for battery use\n2 x DMX (In and Out), XLR-5pin\n2 x LAN / Ethernet, RJ45, EtherCON compatible\n1 x USB Type C\n1 x LEMO for ALL-WEATHER Control Panel"
+],
+[
+"Rigging systems",
+"X21 Manual Yoke, bent, quick-lock, 28 mm spigot\nX21 P.O. Yoke, bent, quick-lock, 28 mm spigot\nTwin Quick-Lock Bracket for multi-unit setups"
+],
+[
+"Dimensions - Fixtures only",
+"738 x 339 x 154 mm\n29.1 x 13.3 x 6.1 in"
+],
+[
+"Dimensions - with Manual or Modular Yoke",
+"875 x 588 x 170 mm\n34.4 x 23.2 x 6.7 in"
+],
+[
+"Dimensions - with P.O. Yoke",
+"with P.O. Yoke:\n842 x 622 x 155 mm\n33.2 x 24.5 x 6.1 in"
+],
+[
+"AC Voltage",
+"100 - 240 VAC, 50/60Hz"
+],
+[
+"PSU",
+"Integrated"
+],
+[
+"LED engine",
+"Full Spectrum, 6-color RGBACL LED"
+],
+[
+"Native quality",
+"Hard (HyPer Optic), Soft (X21 Dome or S60 Adapter), Open-face"
+],
+[
+"Camera sensor matching",
+"Yes, via ARRI ALEXA Modes"
+],
+[
+"Dimming performance",
+"Flicker free, high-res low end dimming"
+],
+[
+"Native beam angle",
+"11º (Hard), 107º (Soft), 121º (Open-face)"
+],
+[
+"Diffuser options",
+"X21 Dome, Beam Enhancer filter, S60-C diffusers"
+],
+[
+"Accessory compatibility",
+"All SkyPanel S60-C front accessories via S60 Adapter"
+],
+[
+"Type of display",
+"Removable ALL-WEATHER Control Panel with LiOS3"
+],
+[
+"Operational modes",
+"Standard (Low noise), High Output, High CRI VariFan, ARRI ALEXA"
+],
+[
+"Color modes",
+"CCT, HSI, RGBW, RGBACL, Effects, XY, Gel, Source Matching"
+],
+[
+"DMX Presets",
+"Yes, via ALL-WEATHER Control Panel, RDM and DMX-512A"
+],
+[
+"Legacy DMX modes",
+"Compatible with S60-C Mode 1 and 6"
+],
+[
+"Multi-array setup",
+"Yes (up to 3 units in just one single DMX profile)"
+],
+[
+"IP-Rating",
+"IP66 (High-pressure jet cleaning, rain, heavy storms, high humidity)"
+],
+[
+"Cooling system",
+"Passive + Active cooling system with double heat sink"
+],
+[
+"Integrated wired control",
+"DMX-512A, RDM, Art-Net 4, sACN\nLAN (Web-control, ALSM, mDNS Bonjour, PTP, NTP)"
+],
+[
+"Integrated wireless control",
+"CRMX Classic, CRMX2, W-DMX G3 / G4 / G4S / G5, BLE, Native Bluetooth 5.0"
+],
+[
+"Daisy-chain modularity",
+"Yes, via True1 TOP (power) and EtherCON / RJ45 (data)"
+],
+[
+"Pre-programmed effects",
+"15 Pixel Macros, 15 effects"
+],
+[
+"Max. ambient temperature",
+"40ºC"
+],
+[
+"Certifications",
+"CE, UKCA, CB, ENEC, cNRTLus, FCC, ICES, KC, TRA, ETA, ENACOM, RCM, R-NZ, NBRC, NTC, IFT, PSE\nAll specifications are typical values. Subject to change without notice."
+]
+],
+"ar-skypanel-x22": [
+[
+"Power",
+"1,600 W"
+],
+[
+"Format size",
+"2 : 2 (square)"
+],
+[
+"Light engines",
+"8"
+],
+[
+"Pixel zones",
+"16 max"
+],
+[
+"Max. output (lux)",
+"9,600 lux @ 10 m, 5,600 K (native hard)"
+],
+[
+"Max. output (lumen)",
+"103,618 lumen (native open-face)"
+],
+[
+"Included items",
+"2 x X21 Dome"
+],
+[
+"Connectors",
+"4 x AC (In and Through), max. 20A, TRUE1 TOP\n2 x DC (In) 48V for battery use\n4 x DMX (In and Out), XLR-5pin\n4 x LAN / Ethernet, RJ45, EtherCON compatible\n2 x USB Type C\n2 x LEMO for ALL-WEATHER Control Panel"
+],
+[
+"Rigging systems",
+"X Modular frames for X22,\nQuick-Release\nX Modular System for X22 & X23,\nQuick-Release, 28mm spigot\nTwin Quick-Lock bracket for\nmulti-unit setups"
+],
+[
+"Dimensions - Fixtures only",
+"738 x 668 x 154 mm\n29.1 x 26.2 x 6.1 in"
+],
+[
+"Dimensions - with Manual or Modular Yoke",
+"1128 x 1089 x 290 mm\n44.4 x 42.9 x 11.4 in"
+],
+[
+"AC Voltage",
+"100 - 240 VAC, 50/60Hz"
+],
+[
+"PSU",
+"Integrated"
+],
+[
+"LED engine",
+"Full Spectrum, 6-color RGBACL LED"
+],
+[
+"Native quality",
+"Hard (HyPer Optic), Soft (X21 Dome or S60 Adapter), Open-face"
+],
+[
+"Camera sensor matching",
+"Yes, via ARRI ALEXA Modes"
+],
+[
+"Dimming performance",
+"Flicker free, high-res low end dimming"
+],
+[
+"Native beam angle",
+"11º (Hard), 107º (Soft), 121º (Open-face)"
+],
+[
+"Diffuser options",
+"X21 Dome, Beam Enhancer filter, S60-C diffusers"
+],
+[
+"Accessory compatibility",
+"All SkyPanel S60-C front accessories via S60 Adapter"
+],
+[
+"Type of display",
+"Removable ALL-WEATHER Control Panel with LiOS3"
+],
+[
+"Operational modes",
+"Standard (Low noise), High Output, High CRI VariFan, ARRI ALEXA"
+],
+[
+"Color modes",
+"CCT, HSI, RGBW, RGBACL, Effects, XY, Gel, Source Matching"
+],
+[
+"DMX Presets",
+"Yes, via ALL-WEATHER Control Panel, RDM and DMX-512A"
+],
+[
+"Legacy DMX modes",
+"Compatible with S60-C Mode 1 and 6"
+],
+[
+"Multi-array setup",
+"Yes (up to 3 units in just one single DMX profile)"
+],
+[
+"IP-Rating",
+"IP66 (High-pressure jet cleaning, rain, heavy storms, high humidity)"
+],
+[
+"Cooling system",
+"Passive + Active cooling system with double heat sink"
+],
+[
+"Integrated wired control",
+"DMX-512A, RDM, Art-Net 4, sACN\nLAN (Web-control, ALSM, mDNS Bonjour, PTP, NTP)"
+],
+[
+"Integrated wireless control",
+"CRMX Classic, CRMX2, W-DMX G3 / G4 / G4S / G5, BLE, Native Bluetooth 5.0"
+],
+[
+"Daisy-chain modularity",
+"Yes, via True1 TOP (power) and EtherCON / RJ45 (data)"
+],
+[
+"Pre-programmed effects",
+"15 Pixel Macros, 15 effects"
+],
+[
+"Max. ambient temperature",
+"40ºC"
+],
+[
+"Certifications",
+"CE, UKCA, CB, ENEC, cNRTLus, FCC, ICES, KC, TRA, ETA, ENACOM, RCM, R-NZ, NBRC, NTC, IFT, PSE\nAll specifications are typical values. Subject to change without notice."
+]
+],
+"ar-skypanel-x23": [
+[
+"Power",
+"2,400 W"
+],
+[
+"Format size",
+"2 : 3 (vertical)"
+],
+[
+"Light engines",
+"12"
+],
+[
+"Pixel zones",
+"24 max"
+],
+[
+"Max. output (lux)",
+"14,400 lux @ 10 m, 5,600 K (native hard)"
+],
+[
+"Max. output (lumen)",
+"155,427 lumen (native open-face)"
+],
+[
+"Included items",
+"3 x X21 Dome"
+],
+[
+"Connectors",
+"6 x AC (In and Through), max. 20A, TRUE1 TOP\n3 x DC (In) 48V for battery use\n6 x DMX (In and Out), XLR-5pin\n6 x LAN / Ethernet, RJ45, EtherCON compatible\n3 x USB Type C\n3 x LEMO for ALL-WEATHER Control Panel"
+],
+[
+"Rigging systems",
+"X Modular frames for X23,\nQuick-Release\nX Modular System for X22 & X23,\nQuick-Release, 28mm spigot\nTwin Quick-Lock bracket for\nmulti-unit setups"
+],
+[
+"Dimensions - Fixtures only",
+"738 x 1,002 x 154 mm\n29.1 x 39.4 x 6.1 in"
+],
+[
+"Dimensions - with Manual or Modular Yoke",
+"1128 x 1414 x 290 mm\n44.4 x 55.7 x 11.4 in"
+],
+[
+"AC Voltage",
+"100 - 240 VAC, 50/60Hz"
+],
+[
+"PSU",
+"Integrated"
+],
+[
+"LED engine",
+"Full Spectrum, 6-color RGBACL LED"
+],
+[
+"Native quality",
+"Hard (HyPer Optic), Soft (X21 Dome or S60 Adapter), Open-face"
+],
+[
+"Camera sensor matching",
+"Yes, via ARRI ALEXA Modes"
+],
+[
+"Dimming performance",
+"Flicker free, high-res low end dimming"
+],
+[
+"Native beam angle",
+"11º (Hard), 107º (Soft), 121º (Open-face)"
+],
+[
+"Diffuser options",
+"X21 Dome, Beam Enhancer filter, S60-C diffusers"
+],
+[
+"Accessory compatibility",
+"All SkyPanel S60-C front accessories via S60 Adapter"
+],
+[
+"Type of display",
+"Removable ALL-WEATHER Control Panel with LiOS3"
+],
+[
+"Operational modes",
+"Standard (Low noise), High Output, High CRI VariFan, ARRI ALEXA"
+],
+[
+"Color modes",
+"CCT, HSI, RGBW, RGBACL, Effects, XY, Gel, Source Matching"
+],
+[
+"DMX Presets",
+"Yes, via ALL-WEATHER Control Panel, RDM and DMX-512A"
+],
+[
+"Legacy DMX modes",
+"Compatible with S60-C Mode 1 and 6"
+],
+[
+"Multi-array setup",
+"Yes (up to 3 units in just one single DMX profile)"
+],
+[
+"IP-Rating",
+"IP66 (High-pressure jet cleaning, rain, heavy storms, high humidity)"
+],
+[
+"Cooling system",
+"Passive + Active cooling system with double heat sink"
+],
+[
+"Integrated wired control",
+"DMX-512A, RDM, Art-Net 4, sACN\nLAN (Web-control, ALSM, mDNS Bonjour, PTP, NTP)"
+],
+[
+"Integrated wireless control",
+"CRMX Classic, CRMX2, W-DMX G3 / G4 / G4S / G5, BLE, Native Bluetooth 5.0"
+],
+[
+"Daisy-chain modularity",
+"Yes, via True1 TOP (power) and EtherCON / RJ45 (data)"
+],
+[
+"Pre-programmed effects",
+"15 Pixel Macros, 15 effects"
+],
+[
+"Max. ambient temperature",
+"40ºC"
+],
+[
+"Certifications",
+"CE, UKCA, CB, ENEC, cNRTLus, FCC, ICES, KC, TRA, ETA, ENACOM, RCM, R-NZ, NBRC, NTC, IFT, PSE\nAll specifications are typical values. Subject to change without notice."
+]
+],
+"ar-t1": [
+[
+"Series",
+"True Blue T"
+],
+[
+"Mains Plug",
+"Schuko, Bare Ends"
+],
+[
+"Lamphead Type",
+"Fresnel, 1,000 W"
+],
+[
+"Reflector",
+"Spherical specular high purity aluminium"
+],
+[
+"Lamp Type",
+"230 V: 1,000 W (FKJ), 650 W (FKH); 120 V: 1,000 W (EGT), 750 W (EGR), 500 W (EGN)"
+],
+[
+"Power Consumption",
+"1,000 W / 750 W / 650 W / 500 W"
+],
+[
+"Voltage Range",
+"230 V / 120 V"
+],
+[
+"Lamp Base",
+"G22"
+],
+[
+"Dimming",
+"yes, 0 to 100 % via external dimming system"
+],
+[
+"Correlated Color Temperature",
+"3,200 K"
+],
+[
+"Beam Angle",
+"10° to 54°"
+],
+[
+"Measurements (HxWxL) incl. Pin in mm*",
+"412 x 323 x 222 mm"
+],
+[
+"Measurements (HxWxL) excl. Pin in mm*",
+"357 x 323 x 222 mm"
+],
+[
+"Measurements (HxWxL) incl. Pin in inch*",
+"16.2 x 12.7 x 8.8\""
+],
+[
+"Measurements (HxWxL) excl. Pin in inch*",
+"14.1 x 12.7 x 8.8\""
+],
+[
+"Measurements (HxWxL) Packed size in mm*",
+"330 x 395 x 390 mm"
+],
+[
+"Measurements (HxWxL) Packed size in inch*",
+"13.0 x 15.6 x 15.4\""
+],
+[
+"Lens / UV-Protection Glass Diameter in mm",
+"150 mm"
+],
+[
+"Lens / UV-Protection Glass Diameter in inch",
+"5.9\""
+],
+[
+"Accessory Diameter in mm",
+"197 mm"
+],
+[
+"Accessory Diameter in inch",
+"7.8\" (Scrim)"
+],
+[
+"Barndoor in mm",
+"197 mm"
+],
+[
+"Barndoor in inch",
+"7.8\""
+],
+[
+"Mounting",
+"Spigot 28 mm (short), 16 mm Socket"
+],
+[
+"Housing Color",
+"Blue/Silver, Black"
+],
+[
+"Protection Class / IP Rating",
+"I / IP23"
+],
+[
+"Certifications",
+"CE, UKCA, CB, cNRTLus"
+]
+],
+"ar-t2": [
+[
+"Series",
+"True Blue T"
+],
+[
+"Mains Plug",
+"Schuko, Bare Ends"
+],
+[
+"Lamphead Type",
+"Fresnel, 2,000 W"
+],
+[
+"Reflector",
+"Spherical specular high purity aluminium"
+],
+[
+"Lamp Type",
+"230 V: 2,000 W (FKK); 120 V: 1,000 W (CYV), 1,500W (CXZ), 2,000W (CYX)"
+],
+[
+"Power Consumption",
+"2,000 W / 1,500 W / 1,000 W"
+],
+[
+"Voltage Range",
+"230 V / 120 V"
+],
+[
+"Lamp Base",
+"G38"
+],
+[
+"Dimming",
+"yes, 0 to 100 % via external dimming system"
+],
+[
+"Correlated Color Temperature",
+"3,200 K"
+],
+[
+"Beam Angle",
+"12° to 57°"
+],
+[
+"Measurements (HxWxL) incl. Pin in mm*",
+"531 x 375 x 315 mm"
+],
+[
+"Measurements (HxWxL) excl. Pin in mm*",
+"398 x 375 x 315 mm"
+],
+[
+"Measurements (HxWxL) incl. Pin in inch*",
+"20.9 x 14.8 x 12.4\""
+],
+[
+"Measurements (HxWxL) excl. Pin in inch*",
+"15.7 x 14.8 x 12.4\""
+],
+[
+"Measurements (HxWxL) Packed size in mm*",
+"395 x 405 x 470 mm"
+],
+[
+"Measurements (HxWxL) Packed size in inch*",
+"15.6 x 15.9 x 18.5\""
+],
+[
+"Lens / UV-Protection Glass Diameter in mm",
+"175 mm"
+],
+[
+"Lens / UV-Protection Glass Diameter in inch",
+"6.9\""
+],
+[
+"Accessory Diameter in mm",
+"230 mm"
+],
+[
+"Accessory Diameter in inch",
+"9.1\" (Scrim)"
+],
+[
+"Barndoor in mm",
+"245 mm"
+],
+[
+"Barndoor in inch",
+"9.7\""
+],
+[
+"Mounting",
+"Spigot 28 mm / 1 1/8\" (1.1\")"
+],
+[
+"Housing Color",
+"Blue/Silver, Black"
+],
+[
+"Protection Class / IP Rating",
+"I / IP23"
+],
+[
+"Certifications",
+"CE, UKCA, CB, cNRTLus"
+]
+],
+"ar-t5": [
+[
+"Series",
+"True Blue T"
+],
+[
+"Mains Plug",
+"Bare Ends"
+],
+[
+"Lamphead Type",
+"Fresnel, 5,000 W"
+],
+[
+"Reflector",
+"Spherical specular high purity aluminium"
+],
+[
+"Lamp Type",
+"230 V: 5,000 W (CP85); 120 V: 5,000 W (DPY/CP29)"
+],
+[
+"Power Consumption",
+"5,000 W"
+],
+[
+"Voltage Range",
+"230 V / 120 V"
+],
+[
+"Lamp Base",
+"G38"
+],
+[
+"Dimming",
+"yes, 0 to 100 % via external dimming system"
+],
+[
+"Correlated Color Temperature",
+"3,200 K"
+],
+[
+"Beam Angle",
+"10° to 54°"
+],
+[
+"Measurements (HxWxL) incl. Pin in mm*",
+"655 x 465 x 390 mm"
+],
+[
+"Measurements (HxWxL) excl. Pin in mm*",
+"522 x 465 x 390 mm"
+],
+[
+"Measurements (HxWxL) incl. Pin in inch*",
+"25,8 x 18,3 x 15,4\""
+],
+[
+"Measurements (HxWxL) excl. Pin in inch*",
+"20.6 x 18.3 x 15.4\""
+],
+[
+"Measurements (HxWxL) Packed size in mm*",
+"495 x 510 x 555 mm"
+],
+[
+"Measurements (HxWxL) Packed size in inch*",
+"12.5 x 20.1 x 21.9\""
+],
+[
+"Lens / UV-Protection Glass Diameter in mm",
+"250 mm"
+],
+[
+"Lens / UV-Protection Glass Diameter in inch",
+"9.8\""
+],
+[
+"Accessory Diameter in mm",
+"330 mm"
+],
+[
+"Accessory Diameter in inch",
+"13.0\" (Scrim)"
+],
+[
+"Barndoor in mm",
+"344 mm"
+],
+[
+"Barndoor in inch",
+"13.5\""
+],
+[
+"Mounting",
+"Spigot 28 mm / 1 1/8\" (1.1\")"
+],
+[
+"Housing Color",
+"Blue/Silver, Black"
+],
+[
+"Protection Class / IP Rating",
+"I / IP23"
+],
+[
+"Certifications",
+"CE, UKCA, CB, cNRTLus"
+]
+],
+"as-ax9-powerpar": [
+[
+"Order Code",
+"AX9"
+],
+[
+"LED Engine",
+"Titan LED Engine"
+],
+[
+"Colors",
+"RGBMintAmber"
+],
+[
+"Total LED Power",
+"105 W"
+],
+[
+"LED Power Draw",
+"70 W"
+],
+[
+"Luminous Flux 2700K",
+"2 844 Lumens"
+],
+[
+"Luminous Flux 3200K",
+"3 214 Lumens"
+],
+[
+"Luminous Flux 5500K",
+"3 047 Lumens"
+],
+[
+"Light Output 2700 K @ 1m",
+"41 755 Lux"
+],
+[
+"Light Output 3200 K @ 1m",
+"47 078 Lux"
+],
+[
+"Light Output 5500 K @ 1m",
+"44 355 Lux"
+],
+[
+"Beam Angle",
+"13°"
+],
+[
+"Field Angle",
+"25°"
+],
+[
+"Strobe",
+"0 – 25 Hertz"
+],
+[
+"Pixels",
+"1"
+],
+[
+"Battery Runtime",
+"up to 20 hours"
+],
+[
+"Battery Lifetime",
+"70 % after 300 cycles"
+],
+[
+"Charging Time (nominal)",
+"5 hours"
+],
+[
+"AC Input",
+"100-240 VAC, 50/60 Hz, 2.3 A/115 VAC, 1.1 A/230 VAC, 110 W"
+],
+[
+"AC Connector",
+"PowerCON TRUE1 IN/OUT compatible"
+],
+[
+"Wired DMX",
+"Yes (via 5-pin XLR)"
+],
+[
+"CRMX Receiver",
+"Built-in"
+],
+[
+"BluetoothBridge BTB",
+"Built-in"
+],
+[
+"Wireless Protocols",
+"CRMX, UHF, Bluetooth, WiFi"
+],
+[
+"Wireless Range",
+"CRMX/UHF up to 300 m / 330 yds Bluetooth up to 3 m / 3.3 yds"
+],
+[
+"Infrared Control",
+"Yes"
+],
+[
+"IP Rating",
+"IP65"
+],
+[
+"Ambient Operating Temperature",
+"0 – 40 °C / 32 – 104 °F"
+],
+[
+"Dimensions L x W x D",
+"175 mm x 222 mm x 256 mm / 6.9\" x 8.7\" x 10.1\""
+],
+[
+"Mounting Options",
+"AirlineTrack 4x M6 thread AX9 Bracket (with 3/8“-16 UNC thread, 1/2“ hole)"
+]
+],
+"as-helios-tube": [
+[
+"Order Code",
+"FP2 | FP2-BTB"
+],
+[
+"LED Engine",
+"Titan LED Engine"
+],
+[
+"Colors",
+"RGBMintAmber"
+],
+[
+"Total LED Power",
+"36 W"
+],
+[
+"LED Power Draw",
+"24 W"
+],
+[
+"Luminous Flux 3200K",
+"1 285 Lumens"
+],
+[
+"Luminous Flux 4000K",
+"1 340 Lumens"
+],
+[
+"Light Output 3200 K @ 1m",
+"360 Lux"
+],
+[
+"Light Output 4000 K @ 1m",
+"393 Lux"
+],
+[
+"Beam Angle",
+"135° x 115°"
+],
+[
+"Field Angle",
+"135° x 115°"
+],
+[
+"Strobe",
+"0 – 25 Hertz"
+],
+[
+"Pixels",
+"8"
+],
+[
+"Battery Runtime",
+"up to 20 hours"
+],
+[
+"Battery Lifetime",
+"70 % after 300 cycles"
+],
+[
+"Charging Time (nominal)",
+"3 hours"
+],
+[
+"DC Input",
+"24 VDC – 1.25 A"
+],
+[
+"DC Connector",
+"5.5 mm x 2.1 mm"
+],
+[
+"Wired DMX",
+"Yes (via FP1-PWB / FP3-DTL / PWB-2-86)"
+],
+[
+"CRMX Receiver",
+"Built-in"
+],
+[
+"BluetoothBridge BTB",
+"No | Yes"
+],
+[
+"Wireless Protocols",
+"CRMX, UHF | CRMX, UHF, Bluetooth, WiFi"
+],
+[
+"Wireless Range",
+"CRMX/UHF Up to 300 m / 330 yds | CRMX/UHF Up to 300 m / 330 yds Bluetooth Up to 3 m / 3.3 yds"
+],
+[
+"Infrared Control",
+"Yes"
+],
+[
+"IP Rating",
+"IP65 (only with FP1-SP)"
+],
+[
+"Ambient Operating Temperature",
+"0 – 40 °C / 32 – 104 °F"
+],
+[
+"Dimensions (L x Ø)",
+"550 mm x Ø 43 mm / 21.7\" x Ø 1.7\""
+],
+[
+"Mounting Options",
+"2x M5 thread, 2x Holder (with 2x M5 and 1x 1/4\"-20UNC thread), 1x TubeStand"
+]
+],
+"as-hydrapanel": [
+[
+"Order Code",
+"FP6"
+],
+[
+"LED Engine",
+"Titan LED Engine"
+],
+[
+"Colors",
+"RGBMintAmber"
+],
+[
+"Total LED Power",
+"25 W"
+],
+[
+"LED Power Draw",
+"17 W"
+],
+[
+"Luminous Flux 3200K",
+"1 102 Lumens"
+],
+[
+"Luminous Flux 4000K",
+"1 287 Lumens"
+],
+[
+"Luminous Flux 5500K",
+"1 298 Lumens"
+],
+[
+"Light Output 3200 K @ 1m",
+"443 Lux"
+],
+[
+"Light Output 4000 K @ 1m",
+"512 Lux"
+],
+[
+"Light Output 5500 K @ 1m",
+"516 Lux"
+],
+[
+"Beam Angle",
+"110° x 100°"
+],
+[
+"Field Angle",
+"150° x 145°"
+],
+[
+"Strobe",
+"0 – 25 Hertz"
+],
+[
+"Pixels",
+"6"
+],
+[
+"Battery Runtime",
+"up to 20 hours"
+],
+[
+"Battery Runtime Max Brightness",
+"1 h 45 m"
+],
+[
+"Battery Lifetime",
+"70 % after 300 cycles"
+],
+[
+"Charging Time (nominal)",
+"3 hours"
+],
+[
+"DC Input",
+"24 VDC – 0.85 A"
+],
+[
+"DC Connector",
+"5.5 mm x 2.1 mm"
+],
+[
+"Wired DMX",
+"Yes (via FP1-PWB/ FP3-DTL/ PWB-2-86)"
+],
+[
+"CRMX Receiver",
+"Built-in"
+],
+[
+"BluetoothBridge BTB",
+"Built-in"
+],
+[
+"Wireless Protocols",
+"CRMX, UHF, Bluetooth, WiFi"
+],
+[
+"Wireless Range",
+"CRMX/UHF up to 300 m / 330 yds Bluetooth up to 3 m / 3.3 yds"
+],
+[
+"Infrared Control",
+"Yes"
+],
+[
+"ControlSync",
+"Yes"
+],
+[
+"TouchSlider",
+"Yes"
+],
+[
+"IP Rating unwired",
+"IP65 (only with PB15-PLG)"
+],
+[
+"IP Rating wired with PWB-CAB-5 / -10 / -15 / -0.2",
+"IP65"
+],
+[
+"Ambient Operating Temperature",
+"0 – 40 °C / 32 – 104 °F"
+],
+[
+"Dimensions L x W x D",
+"166 mm x 85 mm x 43.5 mm 6.53\" x 3.34\" x 1.71\""
+],
+[
+"Mounting Options",
+"2 x ColdShoe 3 x M5 thread 1 x SafetyWire Eyelet"
+]
+],
+"as-hyperion-tube": [
+[
+"Order Code",
+"FP3 | FP3-BTB"
+],
+[
+"LED Engine",
+"Titan LED Engine"
+],
+[
+"Colors",
+"RGBMintAmber"
+],
+[
+"Total LED Power",
+"144 W"
+],
+[
+"LED Power Draw",
+"92 W"
+],
+[
+"Luminous Flux 4000K",
+"5 800 Lumens"
+],
+[
+"Light Output 4000 K @ 1m",
+"1 570 Lux"
+],
+[
+"Beam Angle",
+"135° x 115°"
+],
+[
+"Field Angle",
+"175° x 160°"
+],
+[
+"Strobe",
+"0 – 25 Hertz"
+],
+[
+"Pixels",
+"32"
+],
+[
+"Battery Runtime",
+"up to 20 hours"
+],
+[
+"Battery Lifetime",
+"70 % after 300 cycles"
+],
+[
+"Charging Time (nominal)",
+"3 hours"
+],
+[
+"DC Input",
+"24 VDC – 4 A"
+],
+[
+"DC Connector",
+"5.5 mm x 2.1 mm"
+],
+[
+"Wired DMX",
+"Yes (via FP3-DTL / PWB-2-86)"
+],
+[
+"CRMX Receiver",
+"Built-in"
+],
+[
+"BluetoothBridge BTB",
+"No | Built-in"
+],
+[
+"Wireless Protocols",
+"CRMX, UHF | CRMX, UHF, Bluetooth, WiFi"
+],
+[
+"Wireless Range",
+"CRMX/UHF up to 300 m / 330 yds | CRMX/UHF up to 300 m / 330 yds Bluetooth up to 3 m / 3.3 yds"
+],
+[
+"Infrared Control",
+"Yes"
+],
+[
+"IP Rating",
+"IP65 (only with FP1-SP)"
+],
+[
+"Ambient Operating Temperature",
+"0 – 40 °C / 32 – 104 °F"
+],
+[
+"Dimensions",
+"2 031 mm x Ø 43 mm / 79.9\" x Ø 1.7\""
+],
+[
+"Mounting Options",
+"2x M5 thread, 2x Holder (with 2x M5 and 1x 1/4\"-20UNC thread)"
+]
+],
+"as-leofresnel": [
+[
+"Order Code",
+"AF250"
+],
+[
+"LED Engine",
+"Titan LED Engine"
+],
+[
+"Colors",
+"RGBMintAmber"
+],
+[
+"Total LED Power",
+"350 W"
+],
+[
+"LED Power Draw",
+"250 W"
+],
+[
+"Luminous Flux 3200K",
+"4 963 Lumens"
+],
+[
+"Luminous Flux 4000K",
+"6 378 Lumens"
+],
+[
+"Luminous Flux 5500K",
+"7 119 Lumens"
+],
+[
+"Light Output 5500 K 15° @ 1m",
+"57 737 Lux"
+],
+[
+"Light Output 5500 K 35° @ 1m",
+"18 191 Lux"
+],
+[
+"Light Output 5500 K 60° @ 1m",
+"6 639 Lux"
+],
+[
+"Beam Angle",
+"15° – 60°"
+],
+[
+"Field Angle",
+"TBD"
+],
+[
+"Strobe",
+"0 – 25 Hertz"
+],
+[
+"Pixels",
+"1"
+],
+[
+"Battery Runtime",
+"up to 20 hours"
+],
+[
+"Battery Runtime (max. Brightness)",
+"2 h"
+],
+[
+"Battery Lifetime",
+"80 % after 400 cycles"
+],
+[
+"DC Input",
+"12 – 48 VDC; max. 15A"
+],
+[
+"DC Connector",
+"3pin XLR (Pin 1:- Pin 2:+)"
+],
+[
+"AC Input",
+"100 – 240 VAC, 50/60 Hertz, 3.8 A, 250 W"
+],
+[
+"AC Connector",
+"PowerCON TRUE1 IN/OUT compatible"
+],
+[
+"Wired DMX",
+"Yes"
+],
+[
+"CRMX Receiver",
+"Built-in"
+],
+[
+"BluetoothBridge BTB",
+"Built-in"
+],
+[
+"Wireless Protocols",
+"CRMX, UHF, Bluetooth, WiFi, RDM"
+],
+[
+"Wireless Range",
+"CRMX/UHF up to 300 m / 330 yds Bluetooth up to 3 m / 3.3 yds"
+],
+[
+"Infrared Control",
+"Yes"
+],
+[
+"ControlSync",
+"No"
+],
+[
+"TouchSlider",
+"Yes"
+],
+[
+"IP Rating unwired",
+"IP55"
+],
+[
+"IP Rating wired",
+"IP55"
+],
+[
+"Ambient Operating Temperature",
+"0 – 40 °C / 32 – 104 °F"
+],
+[
+"Dimensions L x W x D",
+"455 mm x 215 mm x 240 mm/ 17.91\" x 8.46\" x 9.45\""
+],
+[
+"Dimensions L x W x H (with AF250-YK, 2x AF250-YKB, AX-TVMP, AX-THD)",
+"455 mm x 371 mm x 545 mm / 17.91\" x 14.61\" x 21.46\""
+],
+[
+"Mounting Options",
+"AirlineTracks Yoke with 2x BrickMount (PB15-BMO) and 1/2\" mounting hole"
+]
+],
+"as-nyx-bulb": [
+[
+"Order Codes",
+"FP5-E26 FP5-E27 FP5-B22"
+],
+[
+"Order Codes Black Edition",
+"FP5-E26-B FP5-E27-B FP5-B22-B"
+],
+[
+"LED Engine",
+"Titan LED Engine"
+],
+[
+"Colors",
+"RGBMintAmber"
+],
+[
+"Total LED Power",
+"14 W"
+],
+[
+"LED Power Draw",
+"10 W"
+],
+[
+"Luminous Flux 3200K",
+"618 Lumens"
+],
+[
+"Luminous Flux 4000K",
+"750 Lumens"
+],
+[
+"Luminous Flux 5500K",
+"683 Lumens"
+],
+[
+"Light Output 3200 K @ 1m",
+"114 Lux"
+],
+[
+"Light Output 5500 K @ 1m",
+"124 Lux"
+],
+[
+"Beam Angle",
+"155°"
+],
+[
+"Field Angle",
+"205°"
+],
+[
+"Strobe",
+"0 – 25 Hertz"
+],
+[
+"Pixels",
+"1"
+],
+[
+"DC Input",
+"5-18 VDC, 2.1 A"
+],
+[
+"DC Connector",
+"3.5 mm x 1.35 mm"
+],
+[
+"AC Input",
+"FP5-E26: 100-120 VAC FP5-E27: 100-240 VAC FP5-BC: 100-240 VAC"
+],
+[
+"AC Connector",
+"E27 (EU) / E26 (US) / BC (on special order)"
+],
+[
+"Wired DMX",
+"No"
+],
+[
+"CRMX Receiver",
+"Built-in"
+],
+[
+"BluetoothBridge BTB",
+"Built-in"
+],
+[
+"Wireless Protocols",
+"CRMX, UHF, Bluetooth"
+],
+[
+"Wireless Range",
+"CRMX/UHF up to 100 m / 110 yds Bluetooth up to 3 m / 3.3 yds"
+],
+[
+"Infrared Control",
+"Yes"
+],
+[
+"IP Rating",
+"IP44: connected via AC + FP5-SP in DC socket IP20: connected via DC socket"
+],
+[
+"Ambient Operating Temperature",
+"0 – 40 °C / 32 – 104 °F"
+],
+[
+"Dimensions L x W x D",
+"Ø 70 mm x 130 mm Ø 2.76\" x 5.12\""
+],
+[
+"Mounting Options",
+"E26/27/BC socket"
+]
+],
+"as-pixelbrick": [
+[
+"Order Code",
+"PB15"
+],
+[
+"LED Engine",
+"Titan LED Engine"
+],
+[
+"Colors",
+"RGBMintAmber"
+],
+[
+"Total LED Power",
+"15 W"
+],
+[
+"LED Power Draw",
+"12 W"
+],
+[
+"Luminous Flux 2700K",
+"405 Lumens"
+],
+[
+"Luminous Flux 3200K",
+"475 Lumens"
+],
+[
+"Luminous Flux 5500K",
+"395 Lumens"
+],
+[
+"Light Output 2700 K @ 1m",
+"6 178 Lux"
+],
+[
+"Light Output 3200 K @ 1m",
+"7 144 Lux"
+],
+[
+"Light Output 5500 K @ 1m",
+"5 985 Lux"
+],
+[
+"Beam Angle",
+"13°"
+],
+[
+"Field Angle",
+"25°"
+],
+[
+"Strobe",
+"0 – 25 Hertz"
+],
+[
+"Pixels",
+"1"
+],
+[
+"Battery Runtime",
+"up to 20 hours"
+],
+[
+"Battery Lifetime",
+"70 % after 300 cycles"
+],
+[
+"DC Input",
+"24 VDC – 0.8 A"
+],
+[
+"DC Connector",
+"5.5 mm x 2.1 mm"
+],
+[
+"AC Input",
+"No"
+],
+[
+"AC Connector",
+"No"
+],
+[
+"Power Consumption (max.)",
+"20 W"
+],
+[
+"Wired DMX",
+"Yes via PWB-2-86 (FP1-PWB / FP3-DTL)"
+],
+[
+"CRMX Receiver",
+"Built-in"
+],
+[
+"BluetoothBridge BTB",
+"Built-in"
+],
+[
+"Wireless Protocols",
+"CRMX, UHF, Bluetooth, WiFi"
+],
+[
+"Wireless Range",
+"CRMX/UHF up to 300 m / 330 yds Bluetooth up to 3 m / 3.3 yds"
+],
+[
+"Infrared Control",
+"Yes"
+],
+[
+"IP Rating unwired",
+"IP65 (only with PB15-PLG)"
+],
+[
+"IP Rating wired with PWB-CAB-0.2 / -1.5 / -5 / -10 / -15",
+"IP65"
+],
+[
+"Ambient Operating Temperature",
+"0 – 40 °C / 32 – 104 °F"
+],
+[
+"Dimensions (L x W x D)",
+"91 mm x 91 mm x 94 mm 3.6\" x 3.6\" x 3.7\""
+],
+[
+"Mounting Options",
+"4x Airline Tracks 4x M5 threads BrickBracket"
+]
+],
+"as-plutofresnel": [
+[
+"Order Code",
+"AF80"
+],
+[
+"LED Engine",
+"Titan LED Engine"
+],
+[
+"Colors",
+"RGBMintAmber"
+],
+[
+"Total LED Power",
+"105 W"
+],
+[
+"LED Power Draw",
+"80 W"
+],
+[
+"Luminous Flux 3200 K",
+"2 232 Lumens"
+],
+[
+"Luminous Flux 4000 K",
+"2 642 Lumens"
+],
+[
+"Luminous Flux 5500 K",
+"2 847 Lumens"
+],
+[
+"Light Output 5500 K 15° @ 1m",
+"38 167 Lux"
+],
+[
+"Light Output 5500 K 35° @ 1m",
+"10 028 Lux"
+],
+[
+"Light Output 5500 K 60° @ 1m",
+"2 872 Lux"
+],
+[
+"Beam Angle",
+"15° – 60°"
+],
+[
+"Strobe",
+"0 – 25 Hertz"
+],
+[
+"Pixels",
+"1"
+],
+[
+"Battery Runtime",
+"up to 20 hours"
+],
+[
+"Battery Runtime max. Brightness",
+"3h"
+],
+[
+"Battery Lifetime",
+"80 % after 400 cycles"
+],
+[
+"Charging Time (nominal)",
+"3.5 h"
+],
+[
+"DC Input",
+"24 VDC, 80W"
+],
+[
+"DC Connector",
+"5.5 mm x 2.1 mm"
+],
+[
+"Power Consumption (max.)",
+"80W"
+],
+[
+"Wired DMX",
+"Yes (via FP3-DTL / PWB-2-86)"
+],
+[
+"CRMX Receiver",
+"Built-in"
+],
+[
+"BluetoothBridge BTB",
+"Built-in"
+],
+[
+"Wireless Protocols",
+"CRMX, UHF, Bluetooth, WiFi"
+],
+[
+"Wireless Range",
+"CRMX/UHF Up to 100 m / 330 yds Bluetooth Up to 3 m / 3.3 yds"
+],
+[
+"RDM Support",
+"Wireless"
+],
+[
+"Infrared Control",
+"Yes"
+],
+[
+"TouchSlider",
+"Yes"
+],
+[
+"IP Rating unwired",
+"IP55 (only with PB15-PLG)"
+],
+[
+"IP Rating wired",
+"IP55 (only with PWB-CAB-0.2/-1.5/-5/-10/-15)"
+],
+[
+"Ambient Operating Temperature",
+"0 – 40 °C / 32 – 104 °F"
+],
+[
+"Dimensions L x W x H",
+"281.9 mm x 153.5 mm x 161.8 mm / 11.1\" x 6.0\" x 6.4\""
+],
+[
+"Dimensions L x W x H (with AF80-YK, 2x AF80-YKB)",
+"281.9 mm x 244.7 mm x 323 mm / 11.1\" x 9.6\" x 12.7\""
+],
+[
+"Mounting Options",
+"4 x AirlineTracks 1/2\" hole, 3/8\" thread 1 x BrickMount (PB15-BMO)"
+]
+],
+"as-quikbeam": [
+[
+"Order Codes",
+"AST-QUKBM-STD | AST-QUKBM"
+],
+[
+"LED Engine",
+"Titan LED Engine"
+],
+[
+"Colors",
+"RGBMintAmber"
+],
+[
+"LED Power Draw",
+"20 W"
+],
+[
+"Luminous Flux 2 700 K",
+"1 124 Lumens"
+],
+[
+"Luminous Flux 3 200 K",
+"1 190 Lumens"
+],
+[
+"Luminous Flux 4 000 K",
+"1 239 Lumens"
+],
+[
+"Luminous Flux 5 500 K",
+"1 285 Lumens"
+],
+[
+"Luminous Flux 6 500 K",
+"1 224 Lumens"
+],
+[
+"Candela 2 700 K",
+"18 545 cd"
+],
+[
+"Candela 3 200 K",
+"19 575 cd"
+],
+[
+"Candela 4 000 K",
+"20 312 cd"
+],
+[
+"Candela 5 500 K",
+"20 663 cd"
+],
+[
+"Candela 6 500 K",
+"20 564 cd"
+],
+[
+"Light Output 2 700 K @ 3 m",
+"2 059 Lux"
+],
+[
+"Light Output 3 200 K @ 3 m",
+"2 174 Lux"
+],
+[
+"Light Output 4 000 K @ 3 m",
+"2 257 Lux"
+],
+[
+"Light Output 5 500 K @ 3 m",
+"2 294 Lux"
+],
+[
+"Light Output 6 500 K @ 3 m",
+"2 285 Lux"
+],
+[
+"OutputGain",
+"Yes"
+],
+[
+"Beam Angle",
+"12.6° – 58.5°"
+],
+[
+"Field Angle",
+"16.9° – 78.2°"
+],
+[
+"Strobe",
+"0 – 25 Hertz"
+],
+[
+"Battery Runtime",
+"up to 20 hours | N/A"
+],
+[
+"Battery Runtime (max. Brightness)",
+"1 h 20 m | N/A"
+],
+[
+"Charging Time (nominal)",
+"2 h 40 m | N/A"
+],
+[
+"DC Input",
+"PoE++"
+],
+[
+"DC Connector",
+"RJ45"
+],
+[
+"Ethernet Port Speed",
+"100 Mbit/s"
+],
+[
+"Power Consumption (max.)",
+"40 W"
+],
+[
+"Cable length",
+"up to 100 m"
+],
+[
+"ArtNet / sACN",
+"via Ethernet"
+],
+[
+"CRMX Receiver",
+"Built-in"
+],
+[
+"BluetoothBridge BTB",
+"Built-in"
+],
+[
+"Wireless Protocols",
+"CRMX, UHF, Bluetooth, WiFi"
+],
+[
+"Wireless Range",
+"CRMX / UHF up to 300 m / 330 yds Bluetooth up to 3 m / 3.3 yds"
+],
+[
+"RDM Support",
+"via CRMX"
+],
+[
+"Infrared Control",
+"Yes"
+],
+[
+"IP Rating unwired",
+"IP65"
+],
+[
+"IP Rating wired",
+"IP65"
+],
+[
+"Ambient Operating Temperature",
+"0 – 40 °C / 32 – 104 °F"
+],
+[
+"Dimensions (H x Ø) without yoke",
+"136 mm x Ø 120 mm / 5.35\" x Ø 4.75\""
+],
+[
+"Dimensions (L x W x D) with yoke",
+"241 mm x 174 mm x 125 mm / 9.48\" x 6.84\" x 4.93\""
+],
+[
+"Mounting Options",
+"1/4\" – 20 UNC, 3/8\" – 16 UNC thread, Yoke (with AirlineTrack, 3/8\" – 16 UNC thread, 1/2\" hole)"
+]
+],
+"as-quikpunch": [
+[
+"Order Code",
+"AST-QUKPN"
+],
+[
+"LED Engine",
+"Titan LED Engine"
+],
+[
+"Colors",
+"RGBMintAmber"
+],
+[
+"Output Gain",
+"Yes"
+],
+[
+"LED Power Draw",
+"75 W"
+],
+[
+"Luminous Flux 2700 K",
+"3 173 Lumens"
+],
+[
+"Luminous Flux 3200 K",
+"3 348 Lumens"
+],
+[
+"Luminous Flux 4000 K",
+"3 679 Lumens"
+],
+[
+"Luminous Flux 5500 K",
+"3 918 Lumens"
+],
+[
+"Luminous Flux 6500 K",
+"3 891 Lumens"
+],
+[
+"Candela 2700 K",
+"5 1492 cd"
+],
+[
+"Candela 3200 K",
+"5 4020 cd"
+],
+[
+"Candela 4000 K",
+"5 9091 cd"
+],
+[
+"Candela 5500 K",
+"6 3019 cd"
+],
+[
+"Candela 6500 K",
+"6 4084 cd"
+],
+[
+"Light Output 2700 K @ 3 m (13°)",
+"5 702 Lux"
+],
+[
+"Light Output 3200 K @ 3 m (13°)",
+"5 987 Lux"
+],
+[
+"Light Output 4000 K @ 3 m (13°)",
+"6 546 Lux"
+],
+[
+"Light Output 5500 K @ 3 m (13°)",
+"6 966 Lux"
+],
+[
+"Light Output 6500 K @ 3 m (13°)",
+"7 093 Lux"
+],
+[
+"Beam Angle",
+"13° – 60°"
+],
+[
+"Field Angle",
+"20° – 75°"
+],
+[
+"Strobe",
+"0 – 25 Hertz"
+],
+[
+"Battery Runtime",
+"up to 20 hours"
+],
+[
+"Battery Runtime (max. Brightness)",
+"4 h 30 m"
+],
+[
+"Battery Lifetime",
+"70 % after 500 cycles"
+],
+[
+"Charging Time (nominal)",
+"5 hours 15 min"
+],
+[
+"AC Input",
+"100 – 240 VAC, 50/60 Hertz, 115 VAC – 2 A / 230 VAC – 1 A"
+],
+[
+"AC Connector",
+"PowerCON TRUE1 IN/OUT"
+],
+[
+"Power Consumption (max.)",
+"100 W"
+],
+[
+"Wired DMX",
+"Yes"
+],
+[
+"CRMX Receiver",
+"Built-in"
+],
+[
+"BluetoothBridge BTB",
+"Built-in"
+],
+[
+"Wireless Protocols",
+"CRMX, UHF, Bluetooth, WiFi"
+],
+[
+"Wireless Range",
+"CRMX/UHF up to 300 m / 330 yds Bluetooth up to 3 m / 3.3 yds"
+],
+[
+"RDM Support",
+"No / Wireless and / or wired"
+],
+[
+"Infrared Control",
+"Yes"
+],
+[
+"PrepBox compatible",
+"Yes"
+],
+[
+"IP Rating unwired",
+"IP65"
+],
+[
+"IP Rating wired",
+"IP65"
+],
+[
+"Ambient Operating Temperature",
+"0 – 40 °C / 32 – 104 °F"
+],
+[
+"Dimensions (L x W x D)",
+"236.2 mm x 195.8 mm x 295.8 mm 9.3\" x 7.71\" x 11.65\""
+],
+[
+"Mounting Options",
+"AirlineTrack, 3/8\" – 16 UNC thread, Yoke (with 3/8\" – 16 UNC thread, 1/2\" hole)"
+]
+],
+"as-quikspot": [
+[
+"Order Code",
+"AST-QUKSP"
+],
+[
+"LED Engine",
+"Titan LED Engine"
+],
+[
+"Colors",
+"RGBMintAmber"
+],
+[
+"Output Gain",
+"Yes"
+],
+[
+"Total LED Power",
+"60 W"
+],
+[
+"LED Power Draw",
+"38 W"
+],
+[
+"Luminous Flux 2700 K",
+"1 464 Lumens"
+],
+[
+"Luminous Flux 3200 K",
+"1 712 Lumens"
+],
+[
+"Luminous Flux 4000 K",
+"1 759 Lumens"
+],
+[
+"Luminous Flux 5500 K",
+"1 824 Lumens"
+],
+[
+"Luminous Flux 6500 K",
+"1 832 Lumens"
+],
+[
+"Candela 2700 K",
+"22 437 cd"
+],
+[
+"Candela 3200 K",
+"24 521 cd"
+],
+[
+"Candela 4000 K",
+"26 065 cd"
+],
+[
+"Candela 5500 K",
+"27 117 cd"
+],
+[
+"Candela 6500 K",
+"26 905 cd"
+],
+[
+"Light Output 2700 K @ 3 m",
+"2 483 Lux"
+],
+[
+"Light Output 3200 K @ 3 m",
+"2 722 Lux"
+],
+[
+"Light Output 4000 K @ 3 m",
+"2 894 Lux"
+],
+[
+"Light Output 5500 K @ 3 m",
+"3 010 Lux"
+],
+[
+"Light Output 6500 K @ 3 m",
+"2 986 Lux"
+],
+[
+"Beam Angle",
+"13° – 60°"
+],
+[
+"Field Angle",
+"20° – 75°"
+],
+[
+"Strobe",
+"0 – 25 Hertz"
+],
+[
+"Battery Runtime",
+"up to 20 hours"
+],
+[
+"Battery Runtime (max. Brightness)",
+"4.5 hours"
+],
+[
+"Battery Lifetime",
+"70 % after 500 cycles"
+],
+[
+"Charging Time (nominal)",
+"5 hours"
+],
+[
+"AC Input",
+"100 – 240 VAC, 50/60 Hertz 115 VAC – 0.6 A / 230 VAC – 0.3 A"
+],
+[
+"AC Connector",
+"PowerCON TRUE1 IN/OUT"
+],
+[
+"Power Consumption (max.)",
+"50 W"
+],
+[
+"Wired DMX",
+"Yes"
+],
+[
+"CRMX Receiver",
+"Built-in"
+],
+[
+"BluetoothBridge BTB",
+"Built-in"
+],
+[
+"Wireless Protocols",
+"CRMX, UHF, Bluetooth, WiFi"
+],
+[
+"Wireless Range",
+"CRMX/UHF up to 300 m / 330 yds Bluetooth up to 3 m / 3.3 yds"
+],
+[
+"RDM Support",
+"Wireless and wired"
+],
+[
+"Infrared Control",
+"Yes"
+],
+[
+"PrepBox Compatible",
+"Yes"
+],
+[
+"IP Rating unwired",
+"IP65"
+],
+[
+"IP Rating wired",
+"IP65"
+],
+[
+"Ambient Operating Temperature",
+"0 – 40 °C / 32 – 104 °F"
+],
+[
+"Dimensions (L x W x D)",
+"164 mm x 164 mm x 182 mm / 6.45\" x 6.45\" x 7.16\""
+],
+[
+"Mounting Options",
+"AirlineTrack, 3/8\" – 16 UNC thread, Yoke (with 3/8\" – 16 UNC thread, 1/2\" hole)"
+]
+],
+"as-solabulb": [
+[
+"Order Codes",
+"AST-BLBSL-E27 AST-BLBSL-E26 AST-BLBSL-B22"
+],
+[
+"LED Engine",
+"Titan LED Engine"
+],
+[
+"Colors",
+"RGBMintAmber"
+],
+[
+"LED Power Draw",
+"15 W"
+],
+[
+"Luminous Flux 2700 K",
+"279 Lumens"
+],
+[
+"Luminous Flux 3200 K",
+"353 Lumens"
+],
+[
+"Luminous Flux 4000 K",
+"347 Lumens"
+],
+[
+"Luminous Flux 5500 K",
+"394 Lumens"
+],
+[
+"Luminous Flux 6500 K",
+"376 Lumens"
+],
+[
+"Light Output 5500 K 15° @ 1m",
+"5228 Lux"
+],
+[
+"Light Output 5500 K 30° @ 1m",
+"1652 Lux"
+],
+[
+"Light Output 5500 K 50° @ 1m",
+"615 Lux"
+],
+[
+"Beam Angle",
+"15° – 50°"
+],
+[
+"Field Angle",
+"23° – 73°"
+],
+[
+"Strobe",
+"0 – 25 Hertz"
+],
+[
+"DC Input",
+"9 – 18 VDC – 2.1A"
+],
+[
+"DC Connector",
+"3.5 mm x 1.35 mm"
+],
+[
+"AC Input E27",
+"100 – 240 VAC, 50/60 Hertz, 0.15 A / 230 VAC"
+],
+[
+"AC Input E26",
+"100 – 120 VAC, 50/60 Hertz, 0.3 A / 115 VAC"
+],
+[
+"AC Input B22",
+"100 – 240 VAC, 50/60 Hertz, 0.15 A / 230 VAC"
+],
+[
+"AC Connector",
+"E26 / E27 / B22"
+],
+[
+"Power Consumption (max.)",
+"16.5 W"
+],
+[
+"CRMX Receiver",
+"Built-in"
+],
+[
+"BluetoothBridge BTB",
+"Built-in"
+],
+[
+"Wireless Protocols",
+"CRMX, UHF, Bluetooth, WiFi"
+],
+[
+"Wireless Range",
+"CRMX/UHF up to 100 m / 110 yds Bluetooth up to 3 m / 3.3 yds"
+],
+[
+"RDM Support",
+"Wireless"
+],
+[
+"Infrared Control",
+"Yes"
+],
+[
+"IP Rating unwired",
+"IP20: connected via DC socket IP44: connected via AC + FP5-SP in DC socket"
+],
+[
+"Ambient Operating Temperature",
+"0 – 40 °C / 32 – 104 °F"
+],
+[
+"Dimensions (L x W x D) (zoom in)",
+"114.6 mm x 91.8 mm x 91.8 mm / 4.51\" x 3.61\" x 3.61\" (E26) 117.6 mm x 91.8 mm x 91.8 mm / 4.63\" x 3.61\" x 3.61\" (E27) 116.2 mm x 91.8 mm x 91.8 mm / 4.57\" x 3.61\" x 3.61\"(B22)"
+],
+[
+"Dimensions (L x W x D) (zoom out)",
+"134.6 mm x 91.8 mm x 91.8 mm / 5.3\" x 3.61\" x 3.61\" (E26) 137.6 mm x 91.8 mm x 91.8 mm / 5.42\" x 3.61\" x 3.61\" (E27) 136.2 mm x 91.8 mm x 91.8 mm/ 5.36\" x 3.61\" x 3.61\" (B22)"
+],
+[
+"Mounting Options",
+"3/8\" – 16 UNC thread, 1/4\" – 20 UNC thread, E26/E27/B22 socket"
+]
+],
+"as-titan-tube": [
+[
+"Order Code",
+"FP1 | FP1-BTB"
+],
+[
+"LED Engine",
+"Titan LED Engine"
+],
+[
+"Colors",
+"RGBMintAmber"
+],
+[
+"Total LED Power",
+"72 W"
+],
+[
+"LED Power draw",
+"48 W"
+],
+[
+"Luminous Flux 3200K",
+"2 535 Lumens"
+],
+[
+"Luminous Flux 4000K",
+"2 900 Lumens"
+],
+[
+"Light Output 3200 K @ 1m",
+"708 Lux"
+],
+[
+"Light Output 4000 K @ 1m",
+"785 Lux"
+],
+[
+"Beam Angle",
+"135° x 115°"
+],
+[
+"Field Angle",
+"175° x 160°"
+],
+[
+"Strobe",
+"0 – 25 Hertz"
+],
+[
+"Pixel",
+"16"
+],
+[
+"Battery Runtime",
+"Up to 20 hours"
+],
+[
+"Battery Runtime (max. Brightness)",
+"1 h 45 m"
+],
+[
+"Battery Lifetime",
+"70 % after 300 cycles"
+],
+[
+"Charging Time (nominal)",
+"3 hours"
+],
+[
+"DC Input",
+"24 VDC – 2 A"
+],
+[
+"DC Connector",
+"5.5 mm x 2.1 mm"
+],
+[
+"Wired DMX",
+"Yes (via FP1-PWB / FP3-DTL / PWB-2-86)"
+],
+[
+"CRMX Receiver",
+"Built-in"
+],
+[
+"BluetoothBridge BTB",
+"No | Yes"
+],
+[
+"Wireless Protocols",
+"CRMX, UHF | CRMX, UHF, Bluetooth, WiFi"
+],
+[
+"Wireless Range",
+"CRMX/UHF up to 300 m / 330 yds | CRMX/UHF up to 300 m / 330 yds Bluetooth up to 3 m / 3.3 yds"
+],
+[
+"Infrared Control",
+"Yes"
+],
+[
+"IP Rating",
+"IP65 (only with FP1-SP)"
+],
+[
+"Ambient Operating Temperature",
+"0 – 40 °C / 32 – 104 °F"
+],
+[
+"Dimensions (L x Ø)",
+"1035 mm x Ø 43 mm / 40.7\" x Ø 1.7\""
+],
+[
+"Mounting Options",
+"2x M5 thread, 2x Holder (with 2x M5 and 1x 1/4\"-20UNC thread), 1x TubeStand"
+]
+],
 "el-artiste-mondrian": [
 [
 "Source",
@@ -4849,7 +12879,7 @@ window.MORE = {
 "etc-s4-par-750": [],
 "fx-g3-color": [
 [
-"Control modes",
+"Control Modes",
 "CCT, HSI, RGBW, GEL, CCTRGBW, CCTHSI, CIExy, ICTHS, and more"
 ],
 [
@@ -4857,35 +12887,35 @@ window.MORE = {
 "100 - 0% flicker free"
 ],
 [
-"Dimming modes / curve",
+"Dimming Modes / Curve",
 "Smooth, Sharp / Linear, Gamma"
 ],
 [
-"Power consumption",
+"Power Consumption",
 "90W max AC | 80W max DC"
 ],
 [
-"Btus / hour",
+"BTUs / hour",
 "307 (BTUs/hour) max"
 ],
 [
-"Dc input",
+"DC Input",
 "14 - 30V DC (via 5.5mm x 2.5mm Barrel)"
 ],
 [
-"Ac input",
+"AC Input",
 "100 - 240V AC, 50 ~ 60Hz"
 ],
 [
-"Dmx / RDM port",
+"DMX / RDM Port",
 "TRRS (XLR-5 via adapter)"
 ],
 [
-"Wireless control",
+"Wireless Control",
 "Integrated LumenRadio CRMX TimoTwo"
 ],
 [
-"Usb power output",
+"USB Power Output",
 "5V/1A (via USB-C)"
 ],
 [
@@ -4897,37 +12927,37 @@ window.MORE = {
 "Fixture: 10.6 lbs / 4.8 kg | Power adapter: 1.1 lbs / 0.5 kg"
 ],
 [
-"Size (l x w x h) 19° / 26° / 36° / 50° lens tube",
+"Size (L x W x H) 19° / 26° / 36° / 50° lens tube",
 "14.4\" x 8.6\" x 11.0\" / 36.6cm x 21.8cm x 27.8cm"
 ],
 [
-"Size (l x w x h) 10° lens tube",
+"Size (L x W x H) 10° lens tube",
 "20.5\" x 9.6\" x 11.5\" / 52.1cm x 24.4cm x 29.2cm"
 ],
 [
-"Mount type",
+"Mount Type",
 "Baby stud 5/8\" female (16mm)"
 ],
 [
-"Thermal design",
+"Thermal Design",
 "Controllable fan (OFF / SILENT / AUTO / FULL)"
 ],
 [
-"Operating temperature",
+"Operating Temperature",
 "0-40ºC / 32-104ºF"
 ],
 [
-"Gobo size",
+"GoBo Size",
 "M Size (Diameter 66mm / Max Image: 48mm / Max Thickness: 1mm)"
 ],
 [
-"Approved regulatory standards",
+"Approved Regulatory Standards",
 "cETLus, FCC, CE, UKCA, RoHS, WEEE"
 ]
 ],
 "fx-g6-color": [
 [
-"Control modes",
+"Control Modes",
 "CCT, HSI, RGBW, GEL, CCTRGBW, CCTHSI, CIExy, ICTHS, and more"
 ],
 [
@@ -4935,35 +12965,35 @@ window.MORE = {
 "100 - 0% flicker free"
 ],
 [
-"Dimming modes / curve",
+"Dimming Modes / Curve",
 "Smooth, Sharp / Linear, Gamma"
 ],
 [
-"Power consumption",
+"Power Consumption",
 "175W max AC | 160W max DC"
 ],
 [
-"Btus / hour",
+"BTUs / hour",
 "596 (BTUs/hour) max"
 ],
 [
-"Dc input",
+"DC Input",
 "24 - 48V DC (via XLR-3 Port)"
 ],
 [
-"Ac input",
+"AC Input",
 "100 - 240V AC, 50 ~ 60Hz"
 ],
 [
-"Dmx / RDM port",
+"DMX / RDM Port",
 "XLR-5"
 ],
 [
-"Wireless control",
+"Wireless Control",
 "Integrated LumenRadio CRMX TimoTwo"
 ],
 [
-"Usb power output",
+"USB Power Output",
 "5V/1A (via USB-A)"
 ],
 [
@@ -4975,37 +13005,37 @@ window.MORE = {
 "Fixture: 14.3 lbs / 6.5 kg (With lens tube) | Power adapter: 3.3 lbs / 1.5 kg"
 ],
 [
-"Size (l x w x h) 19° / 26° / 36° / 50° lens tube",
+"Size (L x W x H) 19° / 26° / 36° / 50° lens tube",
 "16.4\" x11.1\" x 15.7\" / 41.7cm x 28.4cm x 39.9cm"
 ],
 [
-"Size (l x w x h) 10° lens tube",
+"Size (L x W x H) 10° lens tube",
 "20.9\" x 11.1\" x 15.7\" / 53.1cm x 28.4cm x 39.9cm"
 ],
 [
-"Mount type",
+"Mount Type",
 "Combo (baby stud female / junior stud male)"
 ],
 [
-"Thermal design",
+"Thermal Design",
 "Controllable fan (OFF / SILENT / AUTO / FULL)"
 ],
 [
-"Operating temperature",
+"Operating Temperature",
 "0-40ºC / 32-104ºF"
 ],
 [
-"Gobo size",
+"GoBo Size",
 "M Size (Diameter 66mm / Max Image: 48mm / Max Thickness: 1mm)"
 ],
 [
-"Approved regulatory standards",
+"Approved Regulatory Standards",
 "cETLus, FCC, CE, UKCA, RoHS, WEEE"
 ]
 ],
 "fx-g9-color": [
 [
-"Control modes",
+"Control Modes",
 "CCT, HSI, RGBW, GEL, CCTRGBW, CCTHSI, CIExy, ICTHS, and more"
 ],
 [
@@ -5013,35 +13043,35 @@ window.MORE = {
 "100 - 0% flicker free"
 ],
 [
-"Dimming modes / curve",
+"Dimming Modes / Curve",
 "Smooth, Sharp / Linear, Gamma"
 ],
 [
-"Power consumption",
+"Power Consumption",
 "400W max AC | 380W max DC"
 ],
 [
-"Btus / hour",
+"BTUs / hour",
 "1364 (BTUs/hour) max"
 ],
 [
-"Dc input",
+"DC Input",
 "48V DC (via XLR-3)"
 ],
 [
-"Ac input",
+"AC Input",
 "100 - 240V AC, 50 ~ 60Hz"
 ],
 [
-"Dmx / RDM port",
+"DMX / RDM Port",
 "XLR-5"
 ],
 [
-"Wireless control",
+"Wireless Control",
 "Integrated LumenRadio CRMX TimoTwo"
 ],
 [
-"Usb power output",
+"USB Power Output",
 "5V/1A (via USB-A)"
 ],
 [
@@ -5049,29 +13079,29 @@ window.MORE = {
 "Fixture: 26.2 lbs / 11.9 kg"
 ],
 [
-"Size (l x w x h) 19° / 36° lens tube",
+"Size (L x W x H) 19° / 36° lens tube",
 "24.2\" x 12.8\" x 20.6\" / 61.5cm x 32.5cm x 52.4cm"
 ],
 [
-"Mount type",
+"Mount Type",
 "Combo (baby stud female / junior stud male)"
 ],
 [
-"Thermal design",
+"Thermal Design",
 "Controllable fan"
 ],
 [
-"Operating temperature",
+"Operating Temperature",
 "0-40°C / 32-104°F"
 ],
 [
-"Gobo size",
+"GoBo Size",
 "B Size (Diameter 86mm / Max Image: 64.5mm / Max Thickness: 1mm)"
 ]
 ],
 "fx-k10-color": [
 [
-"Control modes",
+"Control Modes",
 "CCT, HSI, RGBW, GEL, CCTRGBW, CCTHSI, CIExy, ICTHS, and more"
 ],
 [
@@ -5079,27 +13109,27 @@ window.MORE = {
 "100 - 0% flicker free"
 ],
 [
-"Dimming modes / curve",
+"Dimming Modes / Curve",
 "Smooth, Sharp / Linear, Gamma"
 ],
 [
-"Power consumption",
+"Power Consumption",
 "900W max AC"
 ],
 [
-"Btus / hour",
+"BTUs / hour",
 "3071 (BTUs/hour) max"
 ],
 [
-"Ac input",
+"AC Input",
 "100 - 240V AC, 50~60Hz"
 ],
 [
-"Dmx / RDM interface",
+"DMX / RDM Interface",
 "XLR-5"
 ],
 [
-"Wireless control",
+"Wireless Control",
 "Integrated LumenRadio CRMX TimoTwo"
 ],
 [
@@ -5107,11 +13137,11 @@ window.MORE = {
 "sACN, ArtNet (via etherCON)"
 ],
 [
-"Usb power output",
+"USB Power Output",
 "5V/1A (via USB-A)"
 ],
 [
-"Usb-c interface",
+"USB-C Interface",
 "FW Update / Remote"
 ],
 [
@@ -5119,29 +13149,29 @@ window.MORE = {
 "34.1lbs / 15.5kg (With Yoke)"
 ],
 [
-"Size (l x w x h)",
+"Size (L x W x H)",
 "23.0\" x 20.3\" x 12.6\" / 58.3cm x 51.6cm x 31.9cm (With Yoke)\n13.6\" x 14.4\" x 12.6\" / 34.5cm x 36.7cm x 31.9cm (Light Head Only)"
 ],
 [
-"Mount type",
+"Mount Type",
 "Combo (baby stud female / junior stud male)"
 ],
 [
-"Thermal design",
+"Thermal Design",
 "Controllable fan (OFF / SILENT / AUTO / FULL)"
 ],
 [
-"Operating temperature",
+"Operating Temperature",
 "0-40°C / 32-104°F"
 ],
 [
-"Approved regulatory standards",
+"Approved Regulatory Standards",
 "cETLus, FCC, CE, UKCA, RoHS, WEEE"
 ]
 ],
 "fx-k40-color": [
 [
-"Control modes",
+"Control Modes",
 "CCT, HSI, RGBW, GEL, CCTRGBW, CCTHSI, CIExy, ICTHS, and more"
 ],
 [
@@ -5149,27 +13179,27 @@ window.MORE = {
 "100 - 0% flicker free"
 ],
 [
-"Dimming modes / curve",
+"Dimming Modes / Curve",
 "Smooth, Sharp / Linear, Gamma"
 ],
 [
-"Power consumption",
+"Power Consumption",
 "Single AC Input 1500W / Dual AC Input 3200W"
 ],
 [
-"Btus / hour",
+"BTUs / hour",
 "12283 (BTUs/hour) max"
 ],
 [
-"Ac input",
+"AC Input",
 "100 - 240V AC, 18A Max Each"
 ],
 [
-"Dmx / RDM port",
+"DMX / RDM Port",
 "XLR-5"
 ],
 [
-"Wireless control",
+"Wireless Control",
 "Integrated LumenRadio CRMX TimoTwo"
 ],
 [
@@ -5177,11 +13207,11 @@ window.MORE = {
 "sACN, ArtNet (via etherCON)"
 ],
 [
-"Usb power output",
+"USB Power Output",
 "5V/1A (via USB-A)"
 ],
 [
-"Usb-c interface",
+"USB-C Interface",
 "FW Update / Remote"
 ],
 [
@@ -5189,29 +13219,29 @@ window.MORE = {
 "107lbs/48.5kg (With Yoke)"
 ],
 [
-"Size (l x w x h)",
+"Size (L x W x H)",
 "35.1\" x 37.2\" x 14.3\" / 89.2cm x 94.6cm x 36.2cm (With Yoke)\n24.4\" x 24.4\" x 14.3\" / 62.0cm x 62.0cm x 36.2cm (Light Head Only)"
 ],
 [
-"Mount type",
+"Mount Type",
 "Combo (baby stud female / junior stud male) / Dual Truss Clamp Optional"
 ],
 [
-"Thermal design",
+"Thermal Design",
 "Controllable fan (OFF / SILENT / AUTO / FULL)"
 ],
 [
-"Operating temperature",
+"Operating Temperature",
 "0-40°C / 32-104°F"
 ],
 [
-"Approved regulatory standards",
+"Approved Regulatory Standards",
 "FCC, CE, UKCA, RoHS, WEEE"
 ]
 ],
 "fx-kb4-color": [
 [
-"Control modes",
+"Control Modes",
 "CCT, HSI, RGBW, GEL, CCTRGBW, CCTHSI, CIExy, ICTHS, and more"
 ],
 [
@@ -5219,27 +13249,27 @@ window.MORE = {
 "100 - 0% flicker free"
 ],
 [
-"Dimming modes / curve",
+"Dimming Modes / Curve",
 "Smooth, Sharp / Linear, Gamma"
 ],
 [
-"Power consumption",
+"Power Consumption",
 "900W max AC"
 ],
 [
-"Btus / hour",
+"BTUs / hour",
 "3071 (BTUs/hour) max"
 ],
 [
-"Ac input",
+"AC Input",
 "100 - 240V AC, 50~60Hz"
 ],
 [
-"Dmx / RDM interface",
+"DMX / RDM Interface",
 "XLR-5"
 ],
 [
-"Wireless control",
+"Wireless Control",
 "Integrated LumenRadio CRMX TimoTwo"
 ],
 [
@@ -5247,11 +13277,11 @@ window.MORE = {
 "sACN, ArtNet (via etherCON)"
 ],
 [
-"Pass through power limit",
+"Pass Through Power Limit",
 "2 KB4 Units (110V) / 4 KB4 Units (220V)"
 ],
 [
-"Usb-c interface",
+"USB-C Interface",
 "FW Update / Remote"
 ],
 [
@@ -5259,29 +13289,29 @@ window.MORE = {
 "33.3lbs / 15.1kg (Light Head Only)\n36.2lbs / 16.4kg (With 2x Clamp Brackets)"
 ],
 [
-"Size (l x w x h)",
+"Size (L x W x H)",
 "25.9\" x 8.8\" x 11.9\" / 65.9cm x 22.4cm x 30.3cm"
 ],
 [
-"Mount type",
+"Mount Type",
 "Clamp, Mounting Feet, Double Yoke"
 ],
 [
-"Thermal design",
+"Thermal Design",
 "Controllable fan (OFF / SILENT / AUTO / FULL)"
 ],
 [
-"Operating temperature",
+"Operating Temperature",
 "0-40°C / 32-104°F"
 ],
 [
-"Approved regulatory standards",
+"Approved Regulatory Standards",
 "cETLus, FCC, CE, UKCA, RoHS, WEEE"
 ]
 ],
 "fx-matrix-color": [
 [
-"Control modes",
+"Control Modes",
 "CCT, HSI, RGBW, GEL, CCTRGBW, CCTHSI, CIExy, ICTHS, and more"
 ],
 [
@@ -5289,27 +13319,27 @@ window.MORE = {
 "100 - 0% flicker free"
 ],
 [
-"Dimming modes / curve",
+"Dimming Modes / Curve",
 "Smooth, Sharp / Linear, Gamma"
 ],
 [
-"Power consumption",
+"Power Consumption",
 "320W max AC | 300W max DC"
 ],
 [
-"Btus / hour",
+"BTUs / hour",
 "1091 (BTUs/hour) max"
 ],
 [
-"Dc input",
+"DC Input",
 "48V DC (via XLR-3)"
 ],
 [
-"Ac input",
+"AC Input",
 "100 - 240V AC, 50 ~ 60Hz (via powerCON TRUE1)"
 ],
 [
-"Dmx / RDM port",
+"DMX / RDM Port",
 "XLR-5"
 ],
 [
@@ -5317,7 +13347,7 @@ window.MORE = {
 "sACN, ArtNet (via RJ45)"
 ],
 [
-"Usb power output",
+"USB Power Output",
 "5V/1A (via USB-A)"
 ],
 [
@@ -5325,29 +13355,29 @@ window.MORE = {
 "Fixture: 9.9 lbs / 4.5 kg (includes yoke) | Power adapter: 6.4 lbs / 2.9 kg"
 ],
 [
-"Size (l x w x h)",
+"Size (L x W x H)",
 "6.7\" x 12.6\" x 17.7\" / 17.1cm x 32.1cm x 45.0cm"
 ],
 [
-"Mount type",
+"Mount Type",
 "Baby stud 5/8\" female (16mm) & junior stud 1-1/8\" male (28mm)"
 ],
 [
-"Thermal design",
+"Thermal Design",
 "Controllable fan (OFF / SILENT / AUTO / FULL)"
 ],
 [
-"Operating temperature",
+"Operating Temperature",
 "0-40ºC / 32-104ºF"
 ],
 [
-"Approved regulatory standards",
+"Approved Regulatory Standards",
 "cETLus, FCC, CE, UKCA, RoHS, WEEE"
 ]
 ],
 "fx-motok10": [
 [
-"Control modes",
+"Control Modes",
 "CCT, HSI, RGBW, GEL, CCTRGBW, CCTHSI, CIExy, ICTHS, and more"
 ],
 [
@@ -5355,27 +13385,27 @@ window.MORE = {
 "100 - 0% flicker free"
 ],
 [
-"Dimming modes / curve",
+"Dimming Modes / Curve",
 "Smooth, Sharp / Linear, Gamma"
 ],
 [
-"Power consumption",
+"Power Consumption",
 "900W max AC"
 ],
 [
-"Btus / hour",
+"BTUs / hour",
 "3071 (BTUs/hour) max"
 ],
 [
-"Ac input",
+"AC Input",
 "100 - 240V AC, 50~60Hz"
 ],
 [
-"Dmx / RDM interface",
+"DMX / RDM Interface",
 "XLR-5"
 ],
 [
-"Wireless control",
+"Wireless Control",
 "Integrated LumenRadio CRMX TimoTwo"
 ],
 [
@@ -5383,11 +13413,11 @@ window.MORE = {
 "sACN, ArtNet (via etherCON)"
 ],
 [
-"Usb power output",
+"USB Power Output",
 "5V/1A (via USB-A)"
 ],
 [
-"Usb-c interface",
+"USB-C Interface",
 "FW Update / Remote"
 ],
 [
@@ -5395,33 +13425,33 @@ window.MORE = {
 "54.5lbs / 24.7kg"
 ],
 [
-"Size (l x w x h)",
+"Size (L x W x H)",
 "28.9\" x 20.6\" x 12.5\" / 73.5cm x 52.3cm x 31.9cm"
 ],
 [
-"Pan / tilt",
+"Pan / Tilt",
 "540° pan and 300° tilt"
 ],
 [
-"Mount type",
+"Mount Type",
 "Included 1.8-2” pipe clamp or Junior stud 1-⅛” male (28mm)"
 ],
 [
-"Thermal design",
+"Thermal Design",
 "Controllable fan (OFF / SILENT / AUTO / FULL)"
 ],
 [
-"Operating temperature",
+"Operating Temperature",
 "0-40°C / 32-104°F"
 ],
 [
-"Approved regulatory standards",
+"Approved Regulatory Standards",
 "cETLus, FCC, CE, UKCA, RoHS, WEEE"
 ]
 ],
 "fx-motok40": [
 [
-"Control modes",
+"Control Modes",
 "CCT, HSI, RGBW, GEL, CCTRGBW, CCTHSI, CIExy, ICTHS, and more"
 ],
 [
@@ -5429,27 +13459,27 @@ window.MORE = {
 "100 - 0% flicker free"
 ],
 [
-"Dimming modes / curve",
+"Dimming Modes / Curve",
 "Smooth, Sharp / Linear, Gamma"
 ],
 [
-"Power consumption",
+"Power Consumption",
 "Single AC Input 1600W/Dual AC Input 3200W"
 ],
 [
-"Btus / hour",
+"BTUs / hour",
 "12283 (BTUs/hour) max"
 ],
 [
-"Ac input",
+"AC Input",
 "100 - 240V AC, 18A Max Each"
 ],
 [
-"Dmx / RDM port",
+"DMX / RDM Port",
 "XLR-5"
 ],
 [
-"Wireless control",
+"Wireless Control",
 "Integrated LumenRadio CRMX TimoTwo"
 ],
 [
@@ -5457,11 +13487,11 @@ window.MORE = {
 "sACN, ArtNet (via etherCON)"
 ],
 [
-"Usb power output",
+"USB Power Output",
 "5V/1A (via USB-A)"
 ],
 [
-"Usb-c interface",
+"USB-C Interface",
 "FW Update / Remote"
 ],
 [
@@ -5469,37 +13499,37 @@ window.MORE = {
 "120lbs/54.5kg"
 ],
 [
-"Size (l x w x h)",
+"Size (L x W x H)",
 "36.4\" x 40.7\" x 16.1\" / 92.4cm x 103.5cm x 41.0cm"
 ],
 [
-"Pan / tilt",
+"Pan / Tilt",
 "540° pan and 300° tilt"
 ],
 [
-"Mount type",
+"Mount Type",
 "Included 1.8-2” pipe clamp or Junior stud 1-⅛” male (28mm)"
 ],
 [
-"Thermal design",
+"Thermal Design",
 "Controllable fan (OFF / SILENT / AUTO / FULL)"
 ],
 [
-"Operating temperature",
+"Operating Temperature",
 "32 - 104ºF / 0 - 40ºC"
 ],
 [
-"Approved regulatory standards",
+"Approved Regulatory Standards",
 "cETLus, FCC, CE, UKCA, RoHS, WEEE"
 ]
 ],
 "fx-motoq3": [
 [
-"Fresnel diameter",
+"Fresnel Diameter",
 "5”"
 ],
 [
-"Control modes",
+"Control Modes",
 "CCT, HSI, RGBW, GEL, CCTRGBW, CCTHSI, CIExy, ICTHS, and more"
 ],
 [
@@ -5507,31 +13537,31 @@ window.MORE = {
 "100 - 0% flicker free"
 ],
 [
-"Dimming modes / curve",
+"Dimming Modes / Curve",
 "Smooth, Sharp / Linear, Gamma"
 ],
 [
-"Power consumption",
+"Power Consumption",
 "100W max AC"
 ],
 [
-"Btus / hour",
+"BTUs / hour",
 "341 (BTUs/hour) max"
 ],
 [
-"Ac input",
+"AC Input",
 "100 - 240V AC, 50 ~ 60Hz"
 ],
 [
-"Dmx / RDM port",
+"DMX / RDM Port",
 "XLR-5 in and out"
 ],
 [
-"Wireless control",
+"Wireless Control",
 "Integrated LumenRadio CRMX TimoTwo"
 ],
 [
-"Usb-c interface",
+"USB-C Interface",
 "5V/1A power / FW Update"
 ],
 [
@@ -5539,33 +13569,33 @@ window.MORE = {
 "9.2 lbs / 4.2 kg (without CLAMP)"
 ],
 [
-"Size (l x w x h)",
+"Size (L x W x H)",
 "6.7\" x 8.7\" x 10.9\" / 17.0cm x 22.1cm x 27.7cm"
 ],
 [
-"Pan / tilt",
+"Pan / Tilt",
 "Pan +/- 270° (540° total), Tilt +/- 95° (190° total)"
 ],
 [
-"Mount type",
+"Mount Type",
 "Truss Clamp / TOX track adapter"
 ],
 [
-"Thermal design",
+"Thermal Design",
 "Controllable fan (OFF / SILENT / AUTO / FULL)"
 ],
 [
-"Operating temperature",
+"Operating Temperature",
 "0-40ºC / 32-104ºF"
 ],
 [
-"Approved regulatory standards",
+"Approved Regulatory Standards",
 "FCC, CE, UKCA, RoHS, WEEE"
 ]
 ],
 "fx-motoquad": [
 [
-"Control modes",
+"Control Modes",
 "CCT, HSI, RGBW, GEL, CCTRGBW, CCTHSI, CIExy, ICTHS, and more"
 ],
 [
@@ -5573,27 +13603,27 @@ window.MORE = {
 "100 - 0% flicker free"
 ],
 [
-"Dimming modes / curve",
+"Dimming Modes / Curve",
 "Smooth, Sharp / Linear, Gamma"
 ],
 [
-"Power consumption",
+"Power Consumption",
 "1360W max AC"
 ],
 [
-"Btus / hour",
+"BTUs / hour",
 "4436 (BTUs/hour) max"
 ],
 [
-"Ac input",
+"AC Input",
 "100 - 240V AC, 50~60Hz (via powerCON TRUE1)"
 ],
 [
-"Dmx / RDM interface",
+"DMX / RDM Interface",
 "DMX/RDM PORT | XLR-5"
 ],
 [
-"Wireless control",
+"Wireless Control",
 "Integrated LumenRadio CRMX TimoTwo"
 ],
 [
@@ -5601,7 +13631,7 @@ window.MORE = {
 "sACN, ArtNet (via RJ45)"
 ],
 [
-"Usb power output",
+"USB Power Output",
 "5V/1A (via USB-A)"
 ],
 [
@@ -5609,27 +13639,27 @@ window.MORE = {
 "99 lbs / 45 kg"
 ],
 [
-"Size (l x w x h)",
+"Size (L x W x H)",
 "2’ 10” x 10.8” x 2’ 8” / 86.6cm x 27.5cm x 82.3cm"
 ],
 [
-"Pan / tilt",
+"Pan / Tilt",
 "+/- 150º motorized (with manual override)"
 ],
 [
-"Mount type",
+"Mount Type",
 "Included 1.5-2” pipe clamp or Junior stud 1-⅛” male (28mm)"
 ],
 [
-"Thermal design",
+"Thermal Design",
 "Controllable fan (OFF / SILENT / AUTO / FULL)"
 ],
 [
-"Operating temperature",
+"Operating Temperature",
 "0-40ºC / 32-104ºF"
 ],
 [
-"Approved regulatory standards",
+"Approved Regulatory Standards",
 "FCC, RoHS, WEEE"
 ]
 ],
@@ -5639,15 +13669,15 @@ window.MORE = {
 "100-20%, 0% (Flicker Free)"
 ],
 [
-"Ac power draw",
+"AC Power Draw",
 "40W Max"
 ],
 [
-"Dc input",
+"DC Input",
 "12 - 24V DC (32W DC Max)"
 ],
 [
-"Ac input",
+"AC Input",
 "100 - 240V AC, 50-60Hz"
 ],
 [
@@ -5663,49 +13693,49 @@ window.MORE = {
 "Baby Stud 5/8\" Female (16mm)"
 ],
 [
-"Thermal design",
+"Thermal Design",
 "Advanced Vapor Cooling System (Fan Cooled)"
 ],
 [
-"Operating temperature",
+"Operating Temperature",
 "32-104 º F / 0-40 ºC"
 ],
 [
-"Cri measurement",
+"CRI Measurement",
 "R1 / R2 / R3 / R4 / R5 / R6 / R7 / R8 / R9"
 ],
 [
-"3200k",
+"3200K",
 "98 / 98 / 91 / 97 / 99 / 96 / 97 / 97 / 96"
 ],
 [
-"5600k",
+"5600K",
 "97 / 98 / 96 / 95 / 96 / 95 / 97 / 96 / 91"
 ],
 [
-"6500k",
+"6500K",
 "97 / 98 / 97 / 95 / 95 / 96 / 97 / 96 / 91"
 ],
 [
-"Cri measurement",
+"CRI Measurement",
 "R10 / R11 / R12 / R13 / R14 / R15 / CRI\nRa / CRI\nExtended / TLCI\nResults"
 ],
 [
-"3200k",
+"3200K",
 "92 / 96 / 86 / 99 / 94 / 97 / 97 / 96 / 96"
 ],
 [
-"5600k",
+"5600K",
 "92 / 95 / 87 / 97 / 97 / 97 / 96 / 95 / 97"
 ],
 [
-"6500k",
+"6500K",
 "94 / 94 / 87 / 98 / 98 / 96 / 96 / 95 / 97"
 ]
 ],
 "fx-p3-color": [
 [
-"Control modes",
+"Control Modes",
 "CCT, HSI, RGBW, GEL, CCTRGBW, CCTHSI, CIExy, ICTHS, and more"
 ],
 [
@@ -5713,31 +13743,31 @@ window.MORE = {
 "100 - 0% flicker free"
 ],
 [
-"Dimming modes / curve",
+"Dimming Modes / Curve",
 "Smooth, Sharp / Linear, Gamma"
 ],
 [
-"Max. power draw",
+"Max. Power Draw",
 "90W max AC | 80W max DC"
 ],
 [
-"Btus / hour",
+"BTUs / hour",
 "307 (BTUs/hour) max"
 ],
 [
-"Dc input",
+"DC Input",
 "14 - 30V DC (via 5.5mm x 2.5mm Barrel)"
 ],
 [
-"Ac input",
+"AC Input",
 "100 - 240V AC, 50 ~ 60Hz (via 5.5mm x 2.5mm Barrel)"
 ],
 [
-"Dmx / RDM port",
+"DMX / RDM Port",
 "TRRS (XLR-5 DMX Adapter accessory available)"
 ],
 [
-"Usb power output",
+"USB Power Output",
 "5V/1A (via USB-C)"
 ],
 [
@@ -5753,25 +13783,25 @@ window.MORE = {
 "Baby stud 5/8\" female (16mm)"
 ],
 [
-"Thermal design",
+"Thermal Design",
 "Controllable fan (OFF / SILENT / AUTO / FULL)"
 ],
 [
-"Operating temperature",
+"Operating Temperature",
 "0-40ºC / 32-104ºF"
 ],
 [
-"Approved regulatory standards",
+"Approved Regulatory Standards",
 "cETLus, FCC, CE, UKCA, RoHS, WEEE"
 ]
 ],
 "fx-q10-color": [
 [
-"Fresnel diameter",
+"Fresnel Diameter",
 "10\""
 ],
 [
-"Control modes",
+"Control Modes",
 "CCT, HSI, RGBW, GEL, CCTRGBW, CCTHSI, CIExy, ICTHS, and more"
 ],
 [
@@ -5779,31 +13809,31 @@ window.MORE = {
 "100 - 0% flicker free"
 ],
 [
-"Dimming modes / curve",
+"Dimming Modes / Curve",
 "Smooth, Sharp / Linear, Gamma"
 ],
 [
-"Power consumption",
+"Power Consumption",
 "900W max AC | 850W max DC"
 ],
 [
-"Btus / hour",
+"BTUs / hour",
 "3071 (BTUs/hour) max"
 ],
 [
-"Dc input",
+"DC Input",
 "48V DC (via powerCON 32A)"
 ],
 [
-"Ac input",
+"AC Input",
 "100 - 240V AC, 50 ~ 60Hz (via powerCON TRUE1)"
 ],
 [
-"Dmx / RDM port",
+"DMX / RDM Port",
 "XLR-5"
 ],
 [
-"Wireless control",
+"Wireless Control",
 "Integrated LumenRadio CRMX TimoTwo"
 ],
 [
@@ -5811,7 +13841,7 @@ window.MORE = {
 "sACN, ArtNet (via etherCON)"
 ],
 [
-"Usb power output",
+"USB Power Output",
 "5V/1A (via USB-A)"
 ],
 [
@@ -5819,33 +13849,33 @@ window.MORE = {
 "44 lbs / 20 kg"
 ],
 [
-"Size (l x w x h)",
+"Size (L x W x H)",
 "19.8\" x 18.1\" x 25.1\" / 50.2cm x 45.9cm x 63.6cm"
 ],
 [
-"Mount type",
+"Mount Type",
 "Combo (baby stud female / junior stud male)"
 ],
 [
-"Thermal design",
+"Thermal Design",
 "Controllable fan (OFF / SILENT / AUTO / FULL)"
 ],
 [
-"Operating temperature",
+"Operating Temperature",
 "0-40ºC / 32-104ºF"
 ],
 [
-"Approved regulatory standards",
+"Approved Regulatory Standards",
 "cETLus, FCC, CE, UKCA, RoHS, WEEE"
 ]
 ],
 "fx-q3-color": [
 [
-"Fresnel diameter",
+"Fresnel Diameter",
 "5”"
 ],
 [
-"Control modes",
+"Control Modes",
 "CCT, HSI, RGBW, GEL, CCTRGBW, CCTHSI, CIExy, ICTHS, and more"
 ],
 [
@@ -5853,35 +13883,35 @@ window.MORE = {
 "100 - 0% flicker free"
 ],
 [
-"Dimming modes / curve",
+"Dimming Modes / Curve",
 "Smooth, Sharp / Linear, Gamma"
 ],
 [
-"Power consumption",
+"Power Consumption",
 "90W max AC | 80W max DC"
 ],
 [
-"Btus / hour",
+"BTUs / hour",
 "307 (BTUs/hour) max"
 ],
 [
-"Dc input",
+"DC Input",
 "14 - 30V DC (via 5.5mm x 2.5mm Barrel)"
 ],
 [
-"Ac input",
+"AC Input",
 "100 - 240V AC, 50 ~ 60Hz"
 ],
 [
-"Dmx / RDM port",
+"DMX / RDM Port",
 "TRRS (XLR-5 via adapter)"
 ],
 [
-"Wireless control",
+"Wireless Control",
 "Integrated LumenRadio CRMX TimoTwo"
 ],
 [
-"Usb power output",
+"USB Power Output",
 "5V/1A (via USB-C)"
 ],
 [
@@ -5889,33 +13919,33 @@ window.MORE = {
 "Fixture: 4.5 lbs / 2 kg (includes yoke, barndoors) | Power adapter: 1.1 lbs / 0.5 kg"
 ],
 [
-"Size (l x w x h)",
+"Size (L x W x H)",
 "5.7\" x 6.8\" x 9.0\" / 14.4cm x 17.4cm x 23.0cm"
 ],
 [
-"Mount type",
+"Mount Type",
 "Baby stud 5/8\" female (16mm)"
 ],
 [
-"Thermal design",
+"Thermal Design",
 "Controllable fan (OFF / SILENT / AUTO / FULL)"
 ],
 [
-"Operating temperature",
+"Operating Temperature",
 "0-40ºC / 32-104ºF"
 ],
 [
-"Approved regulatory standards",
+"Approved Regulatory Standards",
 "cETLus, FCC, CE, UKCA, RoHS, WEEE"
 ]
 ],
 "fx-q5-color": [
 [
-"Fresnel diameter",
+"Fresnel Diameter",
 "5”"
 ],
 [
-"Control modes",
+"Control Modes",
 "CCT, HSI, RGBW, GEL, CCTRGBW, CCTHSI, CIExy, ICTHS, and more"
 ],
 [
@@ -5923,31 +13953,31 @@ window.MORE = {
 "100 - 0% flicker free"
 ],
 [
-"Dimming modes / curve",
+"Dimming Modes / Curve",
 "Smooth, Sharp / Linear, Gamma"
 ],
 [
-"Power consumption",
+"Power Consumption",
 "175W AC | 160W max DC"
 ],
 [
-"Btus / hour",
+"BTUs / hour",
 "631 (BTUs/hour) max"
 ],
 [
-"Dc input",
+"DC Input",
 "24-48V DC (via XLR-3)"
 ],
 [
-"Ac input",
+"AC Input",
 "100 - 240V AC, 50~60Hz (via powerCON TRUE1)"
 ],
 [
-"Dmx / RDM port",
+"DMX / RDM Port",
 "XLR-5"
 ],
 [
-"Usb power output",
+"USB Power Output",
 "5V/1A (via USB-A)"
 ],
 [
@@ -5955,33 +13985,33 @@ window.MORE = {
 "Fixture: 7.3 lbs / 3.3 kg | Power supply: 2.6 lbs / 1.2 kg"
 ],
 [
-"Size (l x w x h)",
+"Size (L x W x H)",
 "7.8\" x 11.1\" x 15.7\" / 19.7cm x 28.3cm x 39.7cm"
 ],
 [
-"Mount type",
+"Mount Type",
 "Combo (baby stud female / junior stud male)"
 ],
 [
-"Thermal design",
+"Thermal Design",
 "Controllable fan (OFF / SILENT / AUTO / FULL)"
 ],
 [
-"Operating temperature",
+"Operating Temperature",
 "0-40ºC / 32-104ºF"
 ],
 [
-"Approved regulatory standards",
+"Approved Regulatory Standards",
 "cETLus, FCC, CE, UKCA, RoHS, WEEE"
 ]
 ],
 "fx-q6-color": [
 [
-"Fresnel diameter",
+"Fresnel Diameter",
 "6”"
 ],
 [
-"Control modes",
+"Control Modes",
 "CCT, HSI, RGBW, GEL, CCTRGBW, CCTHSI, CIExy, ICTHS, and more"
 ],
 [
@@ -5989,39 +14019,39 @@ window.MORE = {
 "100 - 0% flicker free"
 ],
 [
-"Dimming modes / curve",
+"Dimming Modes / Curve",
 "Smooth, Sharp / Linear, Gamma"
 ],
 [
-"Power consumption",
+"Power Consumption",
 "175W AC | 160W max DC"
 ],
 [
-"Btus / hour",
+"BTUs / hour",
 "596 (BTUs/hour) max"
 ],
 [
-"Dc input",
+"DC Input",
 "24-48V DC (via XLR-3)"
 ],
 [
-"Ac input",
+"AC Input",
 "100 - 240V AC, 50~60Hz"
 ],
 [
-"Dmx / RDM port",
+"DMX / RDM Port",
 "XLR-5"
 ],
 [
-"Wireless control",
+"Wireless Control",
 "Integrated LumenRadio CRMX TimoTwo"
 ],
 [
-"Usb power output",
+"USB Power Output",
 "5V/1A (via USB-A)"
 ],
 [
-"Usb-c interface",
+"USB-C Interface",
 "FW Update / Remote"
 ],
 [
@@ -6029,33 +14059,33 @@ window.MORE = {
 "Fixture: 8.4 lbs / 3.8 kg | Power supply: 3.2 lbs / 1.45 kg"
 ],
 [
-"Size (l x w x h)",
+"Size (L x W x H)",
 "7.8\" x 11.1\" x 15.7\" / 19.7cm x 28.3cm x 39.7cm"
 ],
 [
-"Mount type",
+"Mount Type",
 "Combo (baby stud female / junior stud male)"
 ],
 [
-"Thermal design",
+"Thermal Design",
 "Controllable fan (OFF / SILENT / AUTO / FULL)"
 ],
 [
-"Operating temperature",
+"Operating Temperature",
 "0-40ºC / 32-104ºF"
 ],
 [
-"Approved regulatory standards",
+"Approved Regulatory Standards",
 "cETLus, FCC, CE, UKCA, RoHS, WEEE"
 ]
 ],
 "fx-q8-color": [
 [
-"Fresnel diameter",
+"Fresnel Diameter",
 "8\""
 ],
 [
-"Control modes",
+"Control Modes",
 "CCT, HSI, RGBW, GEL, CCTRGBW, CCTHSI, CIExy, ICTHS, and more"
 ],
 [
@@ -6063,31 +14093,31 @@ window.MORE = {
 "100 - 0% flicker free"
 ],
 [
-"Dimming modes / curve",
+"Dimming Modes / Curve",
 "Smooth, Sharp / Linear, Gamma"
 ],
 [
-"Power consumption",
+"Power Consumption",
 "320W max AC | 300W max DC"
 ],
 [
-"Btus / hour",
+"BTUs / hour",
 "1091 (BTUs/hour) max"
 ],
 [
-"Dc input",
+"DC Input",
 "48V DC (via XLR-3)"
 ],
 [
-"Ac input",
+"AC Input",
 "100 - 240V AC, 50 ~ 60Hz (via powerCON TRUE1)"
 ],
 [
-"Dmx / RDM port",
+"DMX / RDM Port",
 "XLR-5"
 ],
 [
-"Wireless control",
+"Wireless Control",
 "Integrated LumenRadio CRMX TimoTwo"
 ],
 [
@@ -6095,7 +14125,7 @@ window.MORE = {
 "sACN, ArtNet (via RJ45)"
 ],
 [
-"Usb power output",
+"USB Power Output",
 "5V/1A (via USB-A)"
 ],
 [
@@ -6103,29 +14133,29 @@ window.MORE = {
 "Fixture: 17 lbs / 7.7 kg (includes yoke) | Power adapter: 4.8 lbs / 2.2 kg"
 ],
 [
-"Size (l x w x h)",
+"Size (L x W x H)",
 "13.6” x 12.7” x 19.6” / 34.7cm x 32.3cm x 49.9cm"
 ],
 [
-"Mount type",
+"Mount Type",
 "Combo (baby stud female / junior stud male)"
 ],
 [
-"Thermal design",
+"Thermal Design",
 "Controllable fan (OFF / SILENT / AUTO / FULL)"
 ],
 [
-"Operating temperature",
+"Operating Temperature",
 "0-40ºC / 32-104ºF"
 ],
 [
-"Approved regulatory standards",
+"Approved Regulatory Standards",
 "cETLus, FCC, CE, UKCA, RoHS, WEEE"
 ]
 ],
 "fx-quad-color": [
 [
-"Control modes",
+"Control Modes",
 "CCT, HSI, RGBW, GEL, CCTRGBW, CCTHSI, CIExy, ICTHS, and more"
 ],
 [
@@ -6133,27 +14163,27 @@ window.MORE = {
 "100 - 0% flicker free"
 ],
 [
-"Dimming modes / curve",
+"Dimming Modes / Curve",
 "Smooth, Sharp / Linear, Gamma"
 ],
 [
-"Power consumption",
+"Power Consumption",
 "1360W max AC"
 ],
 [
-"Btus / hour",
+"BTUs / hour",
 "4436 (BTUs/hour) max"
 ],
 [
-"Ac input",
+"AC Input",
 "100 - 240V AC, 50~60Hz (via powerCON TRUE1)"
 ],
 [
-"Dmx / RDM interface",
+"DMX / RDM Interface",
 "XLR5 & attached Fiilex DMX controller"
 ],
 [
-"Wireless control",
+"Wireless Control",
 "IIntegrated LumenRadio CRMX TimoTwo"
 ],
 [
@@ -6161,7 +14191,7 @@ window.MORE = {
 "sACN, ArtNet (via RJ45)"
 ],
 [
-"Usb power output",
+"USB Power Output",
 "5V/1A (via USB-A)"
 ],
 [
@@ -6169,24 +14199,1643 @@ window.MORE = {
 "75 lbs / 34 kg"
 ],
 [
-"Size (l x w x h)",
+"Size (L x W x H)",
 "2’ 9” x 11” x 2’ 9” / 84cm x 27cm x 82cm"
 ],
 [
-"Mount type",
+"Mount Type",
 "Junior stud 1-1/8” male (28mm)"
 ],
 [
-"Thermal design",
+"Thermal Design",
 "Controllable fan (OFF / SILENT / AUTO / FULL)"
 ],
 [
-"Operating temperature",
+"Operating Temperature",
 "0-40ºC / 32-104ºF"
 ],
 [
-"Approved regulatory standards",
+"Approved Regulatory Standards",
 "FCC, RoHS, WEEE"
+]
+],
+"lg-auroris-v": [],
+"lg-auroris-x": [
+[
+"Item Number",
+"AUR-SPECTRUM-X-HEAD"
+],
+[
+"Model",
+"295-1"
+],
+[
+"Beam Angle",
+"120º HPA"
+],
+[
+"Input Voltage",
+"48VDC"
+],
+[
+"Input Current",
+"1.04A per module (contains 24 modules)"
+],
+[
+"LE Wattage",
+"50W Nominal per module (contains 24 modules)"
+],
+[
+"Total Power",
+"1,200W Nominal (1,450W Maximum)"
+],
+[
+"Tint Control",
+"Full plus and minus green adjustment"
+],
+[
+"Dimming Range",
+"0 to 100% Continuous (When paired with a compatible LiteGear Dimmer)"
+],
+[
+"Colored Light",
+"6-color, wide gamut hue and saturation control"
+],
+[
+"Estimated LED Lifetime",
+"50,000 hrs"
+],
+[
+"Power & Data Connector",
+"28-Pin Connection"
+],
+[
+"Pixels",
+"24 individual large format pixels"
+],
+[
+"IP Rating",
+"IP20"
+],
+[
+"Max Operating Temp",
+"122°F (50°C)"
+],
+[
+"Total LED Quantity",
+"31,104"
+],
+[
+"Mounting",
+"(24) 2 inch Wide Polypropalene Heavy Weight Straps, with Heavy Duty Plastic Buckles (20) #4 Gromets on perimeter of fixture as an alternate mounting method"
+],
+[
+"Certifications",
+"ETL, CE, UKCA, FCC"
+]
+],
+"lg-lm-plus-1": [
+[
+"Input voltage",
+"24 V DC"
+],
+[
+"Current draw",
+"2.08 A"
+],
+[
+"Power",
+"50 W"
+],
+[
+"LED quantity",
+"576"
+],
+[
+"Lumens",
+"Tungsten (2600K): 3,800 lm\nMid (4300K): 3,918 lm\nDaylite (6000K): 4,585 lm"
+],
+[
+"Part numbers",
+"LiteMat Head: LM-PLUS-ONE-HY-MAT\nLiteDimmer: LD-PLUS-DUO-DC200\nLitePower Supplies: PS-12V-250W-F-PL4\nLitePower Supplies: PS-24V-250W-F-PL4\nLitePower Extensions: CA-PL7-EXT-12\nLitePower Extensions: CA-PL7-EXT-24\nLiteMount: LMA-LITEMOUNT\nLiteMount: LMA-LITEMOUNT-XL\nLiteMount: LMA-LITEMOUNT-CONVI\nLiteMount: LMA-MOUNT-PISTOLGRIP\nPolySkirt: LMA-ONE-SKIRT\nParasquare® Louver: LMA-ONE-LC-GRID\nPolyGrid 15°: LMA-ONE-LC-PG15\nPolyGrid 30°: LMA-ONE-LC-PG30\nPolyGrid 60°: LMA-ONE-LC-PG60\nPolyGrid 90°: LMA-ONE-LC-PG90\nSnapgrid 40°: LMA-ONE-LC-SNAPGRID40\nDiffusion Quarter: LMA-ONE-DIFF-Q\nDiffusion Half: LMA-ONE-DIFF-H\nDiffusion Full: LMA-ONE-DIFF-F\nKitBag: LMA-ONE-BAG"
+]
+],
+"lg-lm-plus-2": [
+[
+"Input voltage",
+"24 V DC"
+],
+[
+"Current draw",
+"4.17 A"
+],
+[
+"Power",
+"100 W"
+],
+[
+"LED quantity",
+"1152"
+],
+[
+"Lumens",
+"Tungsten (2600K): 7,600 lm\nMid (4300K): 7,863 lm\nDaylite (6000K): 9,170 lm"
+],
+[
+"Part numbers",
+"LiteMat Head: LM-PLUS-TWO-HY-MAT\nLiteDimmer: LD-PLUS-DUO-DC200\nLitePower Supplies: PS-12V-250W-F-PL4\nLitePower Supplies: PS-24V-250W-F-PL4\nLitePower Extensions: CA-PL7-EXT-12\nLitePower Extensions: CA-PL7-EXT-24\nLiteMount: LMA-LITEMOUNT\nLiteMount: LMA-LITEMOUNT-XL\nLiteMount: LMA-LITEMOUNT-CONVI\nLiteMount: LMA-MOUNT-PISTOLGRIP\nPolySkirt: LMA-TWO-SKIRT\nParasquare® Louver: LMA-TWO-LC-GRID\nPolyGrid 15°: LMA-TWO-LC-PG15\nPolyGrid 30°: LMA-TWO-LC-PG30\nPolyGrid 60°: LMA-TWO-LC-PG60\nPolyGrid 90°: LMA-TWO-LC-PG90\nSnapgrid 40°: LMA-TWO-LC-SNAPGRID40\nDiffusion Quarter: LMA-TWO-DIFF-Q\nDiffusion Half: LMA-TWO-DIFF-H\nDiffusion Full: LMA-TWO-DIFF-F\nKitBag: LMA-TWO-BAG"
+]
+],
+"lg-lm-plus-2l": [
+[
+"Input voltage",
+"24 V DC"
+],
+[
+"Current draw",
+"4.17 A"
+],
+[
+"Power",
+"100 W"
+],
+[
+"LED quantity",
+"1152"
+],
+[
+"Lumens",
+"Tungsten (2600K): 7,600 lm\nMid (4300K): 7,863 lm\nDaylite (6000K): 9,170 lm"
+],
+[
+"Part numbers",
+"LiteMat Head: LM-PLUS-TWO-L-HY-MAT\nLiteDimmer: LD-PLUS-DUO-DC200\nLitePower Supplies: PS-12V-250W-F-PL4\nLitePower Supplies: PS-24V-250W-F-PL4\nLitePower Extensions: CA-PL7-EXT-12\nLitePower Extensions: CA-PL7-EXT-24\nLiteMount: LMA-LITEMOUNT\nLiteMount: LMA-LITEMOUNT-XL\nLiteMount: LMA-LITEMOUNT-CONVI\nLiteMount: LMA-MOUNT-PISTOLGRIP\nPolySkirt: LMA-TWO-SKIRT\nParasquare® Louver: LMA-TWO-LC-GRID\nPolyGrid 15°: LMA-TWO-LC-PG15\nPolyGrid 30°: LMA-TWO-LC-PG30\nPolyGrid 60°: LMA-TWO-LC-PG60\nPolyGrid 90°: LMA-TWO-LC-PG90\nSnapgrid 40°: LMA-TWO-LC-SNAPGRID40\nDiffusion Quarter: LMA-TWO-DIFF-Q\nDiffusion Half: LMA-TWO-DIFF-H\nDiffusion Full: LMA-TWO-DIFF-F\nKitBag: LMA-TWO-BAG"
+]
+],
+"lg-lm-plus-3": [
+[
+"Input voltage",
+"24 V DC"
+],
+[
+"Current draw",
+"6.25 A"
+],
+[
+"Power",
+"150 W"
+],
+[
+"LED quantity",
+"1728"
+],
+[
+"Lumens",
+"Tungsten (2600K): 11,400 lm\nMid (4300K): 11,754 lm\nDaylite (6000K): 13,755 lm"
+],
+[
+"Part numbers",
+"LiteMat Head: LM-PLUS-THREE-HY-MAT\nLiteDimmer: LD-PLUS-DUO-DC200\nLitePower Supplies: PS-24V-250W-F-PL4\nLitePower Extensions: CA-PL7-EXT-12\nLitePower Extensions: CA-PL7-EXT-24\nLiteMount: LMA-LITEMOUNT\nLiteMount: LMA-LITEMOUNT-XL\nLiteMount: LMA-LITEMOUNT-CONVI\nPolySkirt: LMA-THREE-SKIRT\nParasquare® Louver: LMA-THREE-LC-GRID\nPolyGrid 15°: LMA-THREE-LC-PG15\nPolyGrid 30°: LMA-THREE-LC-PG30\nPolyGrid 60°: LMA-THREE-LC-PG60\nPolyGrid 90°: LMA-THREE-LC-PG90\nSnapgrid 40°: LMA-THREE-LC-SNAPGRID40\nDiffusion Quarter: LMA-THREE-DIFF-Q\nDiffusion Half: LMA-THREE-DIFF-H\nDiffusion Full: LMA-THREE-DIFF-F\nKitBag: LMA-THREE-BAG"
+]
+],
+"lg-lm-plus-4": [
+[
+"Input voltage",
+"24 V DC"
+],
+[
+"Current draw",
+"8.33 A"
+],
+[
+"Power",
+"200 W"
+],
+[
+"LED quantity",
+"2304"
+],
+[
+"Lumens",
+"Tungsten (2600K): 15,200 lm\nMid (4300K): 15,672 lm\nDaylite (6000K): 18,340 lm"
+],
+[
+"Part numbers",
+"LiteMat Head: LM-PLUS-FOUR-HY-MAT\nLiteDimmer: LD-PLUS-DUO-DC200\nLitePower Supplies: PS-24V-250W-F-PL4\nLitePower Extensions: CA-PL7-EXT-12\nLitePower Extensions: CA-PL7-EXT-24\nLitePower Extensions: LMA-LITEMOUNT-XL\nLitePower Extensions: LMA-LITEMOUNT-CONVI\nPolySkirt: LMA-FOUR-SKIRT\nParasquare® Louver: LMA-FOUR-LC-GRID\nPolyGrid 15°: LMA-FOUR-LC-PG15\nPolyGrid 30°: LMA-FOUR-LC-PG30\nPolyGrid 60°: LMA-FOUR-LC-PG60\nPolyGrid 90°: LMA-FOUR-LC-PG90\nSnapgrid 40°: LMA-FOUR-LC-SNAPGRID40\nDiffusion Quarter: LMA-FOUR-DIFF-Q\nDiffusion Half: LMA-FOUR-DIFF-H\nDiffusion Full: LMA-FOUR-DIFF-F\nKitBag: LMA-FOUR-BAG"
+]
+],
+"lg-lm-plus-8": [
+[
+"Input voltage",
+"24 V DC"
+],
+[
+"Current draw",
+"16.67 A"
+],
+[
+"Power",
+"400 W"
+],
+[
+"LED quantity",
+"4608"
+],
+[
+"Lumens",
+"Tungsten (2600K): 18,896 lm\nMid (4300K): 20,384 lm\nDaylite (6000K): 21,880 lm"
+],
+[
+"Part numbers",
+"LiteMat Head: LM-PLUS-EIGHT-HY-MAT\nLiteDimmer: LD-PLUS-AC400-DMX\nLiteDimmer: LD-PLUS-HYBRID-AC400\nLitePower Extensions 12’: CA-PL7-EXT-12F\n24’: CA-PL7-EXT-24F\nLiteMount XL: LDA-LITEMOUNT-XL\nPolySkirt: LMA-EIGHT-SKIRT\nSnapgrid 40: LMA-EIGHT-LC-SNAPGRID40\nDiffusion Quarter: LMA-EIGHT-DIFF-Q\nDiffusion Half: LMA-EIGHT-DIFF-H\nDiffusion Full: LMA-EIGHT-DIFF-F\nKitBag: LMA-EIGHT-BAG"
+]
+],
+"lg-lm-spectrum-1": [
+[
+"Item Number",
+"LM1.00117"
+],
+[
+"Model",
+"251-1"
+],
+[
+"Beam Angle",
+"50º HPA"
+],
+[
+"Input Voltage",
+"48V DC"
+],
+[
+"Input Current",
+"1.04A"
+],
+[
+"Total Power",
+"50W Nominal"
+],
+[
+"Tint Control",
+"Full plus and minus green adjustment"
+],
+[
+"Dimming Range",
+"0 to 100% Continuous (When paired with a compatible LiteGear Dimmer)"
+],
+[
+"Colored Light",
+"6-color, wide gamut hue and saturation control"
+],
+[
+"Estimated LED Lifetime",
+"50,000 hrs"
+],
+[
+"Power & Data Connector",
+"PDX"
+],
+[
+"Pixels",
+"1 large format pixel"
+],
+[
+"IP Rating",
+"IP20"
+],
+[
+"Max Operating Temp",
+"122°F (50°C)"
+],
+[
+"Total LED Quantity",
+"2,592"
+],
+[
+"Mounting",
+"LiteMount"
+],
+[
+"Certifications",
+"ETL, CE, UKCA, FCC"
+]
+],
+"lg-lm-spectrum-2": [
+[
+"Item Number",
+"LM1.00118"
+],
+[
+"Model",
+"252-1"
+],
+[
+"Beam Angle",
+"56º HPA"
+],
+[
+"Input Voltage",
+"48V DC"
+],
+[
+"Input Current",
+"2.08A"
+],
+[
+"Total Power",
+"100W Nominal"
+],
+[
+"Tint Control",
+"Full plus and minus green adjustment"
+],
+[
+"Dimming Range",
+"0 to 100% Continuous (When paired with a compatible LiteGear Dimmer)"
+],
+[
+"Colored Light",
+"6-color, wide gamut hue and saturation control"
+],
+[
+"Estimated LED Lifetime",
+"50,000 hrs"
+],
+[
+"Power & Data Connector",
+"PDX"
+],
+[
+"Pixels",
+"2 large format pixels"
+],
+[
+"IP Rating",
+"IP20"
+],
+[
+"Max Operating Temp",
+"122°F (50°C)"
+],
+[
+"Total LED Quantity",
+"2,592"
+],
+[
+"Mounting",
+"LiteMount"
+],
+[
+"Certifications",
+"ETL, CE, UKCA, FCC"
+]
+],
+"lg-lm-spectrum-2l": [
+[
+"Item Number",
+"LM1.00119"
+],
+[
+"Model",
+"253-1"
+],
+[
+"Beam Angle",
+"55º HPA"
+],
+[
+"Input Voltage",
+"48V DC"
+],
+[
+"Input Current",
+"2.08A"
+],
+[
+"Total Power",
+"100W Nominal"
+],
+[
+"Tint Control",
+"Full plus and minus green adjustment"
+],
+[
+"Dimming Range",
+"0 to 100% Continuous (When paired with a compatible LiteGear Dimmer)"
+],
+[
+"Colored Light",
+"6-color, wide gamut hue and saturation control"
+],
+[
+"Estimated LED Lifetime",
+"50,000 hrs"
+],
+[
+"Power & Data Connector",
+"PDX"
+],
+[
+"Pixels",
+"2 large format pixels"
+],
+[
+"IP Rating",
+"IP20"
+],
+[
+"Max Operating Temp",
+"122°F (50°C)"
+],
+[
+"Total LED Quantity",
+"2,592"
+],
+[
+"Mounting",
+"LiteMount"
+],
+[
+"Certifications",
+"ETL, CE, UKCA, FCC"
+]
+],
+"lg-lm-spectrum-3": [
+[
+"Item Number",
+"LM1.00120"
+],
+[
+"Model",
+"254-1"
+],
+[
+"Beam Angle",
+"55º HPA"
+],
+[
+"Input Voltage",
+"48V DC"
+],
+[
+"Input Current",
+"3.13A"
+],
+[
+"Total Power",
+"150W Nominal"
+],
+[
+"Tint Control",
+"Full plus and minus green adjustment"
+],
+[
+"Dimming Range",
+"0 to 100% Continuous (When paired with a compatible LiteGear Dimmer)"
+],
+[
+"Colored Light",
+"6-color, wide gamut hue and saturation control"
+],
+[
+"Estimated LED Lifetime",
+"50,000 hrs"
+],
+[
+"Power & Data Connector",
+"PDX"
+],
+[
+"Pixels",
+"3 large format pixels"
+],
+[
+"IP Rating",
+"IP20"
+],
+[
+"Max Operating Temp",
+"122°F (50°C)"
+],
+[
+"Total LED Quantity",
+"3888"
+],
+[
+"Mounting",
+"LiteMount"
+],
+[
+"Certifications",
+"ETL, CE, UKCA, FCC"
+]
+],
+"lg-lm-spectrum-4": [
+[
+"Item Number",
+"LM1.00121"
+],
+[
+"Model",
+"255-1"
+],
+[
+"Beam Angle",
+"53º HPA"
+],
+[
+"Input Voltage",
+"48V DC"
+],
+[
+"Input Current",
+"4.16A"
+],
+[
+"Total Power",
+"200W Nominal"
+],
+[
+"Tint Control",
+"Full plus and minus green adjustment"
+],
+[
+"Dimming Range",
+"0 to 100% Continuous (When paired with a compatible LiteGear Dimmer)"
+],
+[
+"Colored Light",
+"6-color, wide gamut hue and saturation control"
+],
+[
+"Estimated LED Lifetime",
+"50,000 hrs"
+],
+[
+"Power & Data Connector",
+"PDX"
+],
+[
+"Pixels",
+"4 large format pixels"
+],
+[
+"IP Rating",
+"IP20"
+],
+[
+"Max Operating Temp",
+"122°F (50°C)"
+],
+[
+"Total LED Quantity",
+"5,184"
+],
+[
+"Mounting",
+"LiteMount"
+],
+[
+"Certifications",
+"ETL, CE, UKCA, FCC"
+]
+],
+"lg-lm-spectrum-8": [
+[
+"Item Number",
+"LM1.00122"
+],
+[
+"Model",
+"256-1"
+],
+[
+"Beam Angle",
+"53º HPA"
+],
+[
+"Input Voltage",
+"48V DC"
+],
+[
+"Input Current",
+"8.64A"
+],
+[
+"Total Power",
+"400W Nominal"
+],
+[
+"Tint Control",
+"Full plus and minus green adjustment"
+],
+[
+"Dimming Range",
+"0 to 100% Continuous (When paired with a compatible LiteGear Dimmer)"
+],
+[
+"Colored Light",
+"6-color, wide gamut hue and saturation control"
+],
+[
+"Estimated LED Lifetime",
+"50,000 hrs"
+],
+[
+"Power & Data Connector",
+"PDX"
+],
+[
+"Pixels",
+"8 large format pixels"
+],
+[
+"IP Rating",
+"IP20"
+],
+[
+"Max Operating Temp",
+"122°F (50°C)"
+],
+[
+"Total LED Quantity",
+"5,184"
+],
+[
+"Mounting",
+"LiteMount"
+],
+[
+"Certifications",
+"ETL, CE, UKCA, FCC"
+]
+],
+"lg-lt-plus-4": [
+[
+"Power rating",
+"200W"
+],
+[
+"Input voltage",
+"24VDC"
+],
+[
+"Current draw",
+"8.33A"
+],
+[
+"LED quantity",
+"2304"
+],
+[
+"Dimming range",
+"0 to 100% continuous*"
+],
+[
+"Mounting",
+"Velcro®-Lined Border (Front and Back)"
+],
+[
+"Ambient temp. operation",
+"–10° to +50° C (14° to 122° F)"
+],
+[
+"IP rating",
+"IP50"
+],
+[
+"Model and optional accessories",
+"LiteTile+ Plus 4 (LT-PLUS-FOUR-HY-TILE)\nLiteDimmer+ Plus AC400 DMX (LD-PLUS-AC400-DMX)\nLiteDimmer+ Plus DC200G, 200W, Gold Mount (LD-PLUS-DC200G)\nLiteDimmer+ Plus DC200V, 200W, V-Mount (LD-PLUS-DC200V)\nPL7 Extension, 12’ (CA-PL7-EXT-12)\nPL7 Extension, 24’ (CA-PL7-EXT-24)\nLarge Eyelets for Sash Cord or Cable Ties    LiteBox 2’x 4’, 1” Deep (LTA-LITEBOX-2X4-BOX1)\nLiteBox 2’x 4’, 6” Deep (LTA-LITEBOX-2X4-BOX6)\nLiteBox 4’x 4’, 1” Deep (LTA-LITEBOX-4X4-BOX1)\nLiteBox 4’x 4’, 6” Deep (LTA-LITEBOX-4X4-BOX6)"
+]
+],
+"lg-lt-plus-8": [
+[
+"Power rating",
+"400W"
+],
+[
+"Input voltage",
+"24VDC"
+],
+[
+"Current draw",
+"16.67A"
+],
+[
+"LED quantity",
+"4608"
+],
+[
+"Dimming range",
+"0 to 100% continuous*"
+],
+[
+"Mounting",
+"Velcro®-Lined Border (Front and Back)"
+],
+[
+"Ambient temp. operation",
+"–10° to +50° C (14° to 122° F)"
+],
+[
+"IP rating",
+"IP50"
+],
+[
+"Model and optional accessories",
+"LiteTile+ Plus 8 (LT-PLUS-EIGHT-HY-TILE)\nLiteDimmer+ Plus AC400 DMX (LD-PLUS-AC400-DMX)\nPL7 Extension, 12’ (CA-PL7-EXT-12)\nPL7 Extension, 24‘ (CA-PL7-EXT-24)\nLiteBox 2’ x 8’ , 1” Deep (LTA-LITEBOX-2X8-BOX1)\nLiteBox 2’ x 8’ , 6” Deep (LTA-LITEBOX-2X8-BOX6)\nLiteBox 4’ x 8’ , 1” Deep (LTA-LITEBOX-4X8-BOX1)\nLiteBox 4’ x 8’ , 6” Deep (LTA-LITEBOX-4X8-BOX6)"
+]
+],
+"lg-lt-spectrum-4": [
+[
+"Beam Angle",
+"120º HPA"
+],
+[
+"Input Voltage",
+"48VDC"
+],
+[
+"Input Current",
+"1.1A per module"
+],
+[
+"LE Wattage",
+"50W Nominal per module"
+],
+[
+"Total Power",
+"200W Nominal (240W Maximum)"
+],
+[
+"LED Mixture",
+"Red, Green, Blue, Amber, Cyan, Lime"
+],
+[
+"Tint Control",
+"Full plus and minus green adjustment"
+],
+[
+"Dimming Range",
+"0 to 100% Continuous (When paired with a compatible LiteGear Dimmer)"
+],
+[
+"Colored Light",
+"Wide gamut hue and saturation control"
+],
+[
+"Estimated LED Lifetime",
+"50,000 hrs"
+],
+[
+"Power & Data Connector",
+"PDX"
+],
+[
+"Pixels",
+"32 individual medium format pixels"
+],
+[
+"IP Rating",
+"IP65"
+],
+[
+"Max Operating Temp",
+"122°F (50°C)"
+],
+[
+"Total LED Quantity",
+"3,072"
+]
+],
+"lg-lt-spectrum-8": [
+[
+"Beam Angle",
+"120º HPA"
+],
+[
+"Input Voltage",
+"48VDC"
+],
+[
+"Input Current",
+"1.1A per module"
+],
+[
+"LE Wattage",
+"50W Nominal per module"
+],
+[
+"Total Power",
+"400W Nominal (480W Maximum)"
+],
+[
+"LED Mixture",
+"Red, Green, Blue, Amber, Cyan, Lime"
+],
+[
+"Tint Control",
+"Full plus and minus green adjustment"
+],
+[
+"Dimming Range",
+"0 to 100% Continuous (When paired with a compatible LiteGear Dimmer)"
+],
+[
+"Colored Light",
+"Wide gamut hue and saturation control"
+],
+[
+"Estimated LED Lifetime",
+"50,000 hrs"
+],
+[
+"Power & Data Connector",
+"PDX"
+],
+[
+"Pixels",
+"64 individual medium format pixels"
+],
+[
+"IP Rating",
+"IP65"
+],
+[
+"Max Operating Temp",
+"122°F (50°C)"
+],
+[
+"Total LED Quantity",
+"6,144"
+]
+],
+"lp-astra-6x": [
+[
+"Range",
+"Astra"
+],
+[
+"Beam Angle",
+"46"
+],
+[
+"Comparative Output",
+"200W HMI 100W Tungsten"
+],
+[
+"Gel Filter",
+"Optional Accessory"
+],
+[
+"Field Angle",
+"70"
+],
+[
+"Optics",
+"Custom Lens"
+],
+[
+"Max Power Draw",
+"105W"
+],
+[
+"Remote Control",
+"Wireless DMX (LumenRadio) Module / Wired DMX Modules (RJ-45 and XLR5) / Bluetooth Module"
+],
+[
+"IP Rating",
+"IP20"
+],
+[
+"Width",
+"45 cm / 17.72 in"
+],
+[
+"Height",
+"41.3 cm / 16.26 in"
+],
+[
+"Depth",
+"13.4 cm / 5.28 in"
+],
+[
+"Battery Option",
+"Optional battery bracket (not included)"
+],
+[
+"Wireless",
+"Yes"
+],
+[
+"Mounting Method",
+"TVMP"
+],
+[
+"Rear LCD Screen",
+"Optional"
+]
+],
+"lp-astra-ip-1x1": [
+[
+"Ambient Temp Operation",
+"-20°C to 45°C / -4 °F to 113 °F"
+],
+[
+"Comparative Output",
+"Daylight (Lux at 10ft/3m): 3000 (No diff)"
+],
+[
+"Depth",
+"10.8 cm / 4.25 in"
+],
+[
+"Depth (Without Yoke)",
+"10.8 cm / 4.25 in"
+],
+[
+"Dimming Control",
+"Constant Current 0-100% Continuous (flicker free)"
+],
+[
+"Estimated LED lifetime",
+"50000+ hrs"
+],
+[
+"Fan Control",
+"Yes"
+],
+[
+"Height",
+"42.7 cm / 16.81 in"
+],
+[
+"Height (Without Yoke)",
+"31.4 cm / 12.36 in"
+],
+[
+"Lighting Control Modes",
+"CCT/FX single dial with LCD menu control"
+],
+[
+"Max Power Draw",
+"125W"
+],
+[
+"Mounting Method",
+"TVMP"
+],
+[
+"Optics",
+"30° custom TIR lens"
+],
+[
+"Range",
+"Astra IP"
+],
+[
+"Remote Control",
+"Bluetooth (integrated), DMX, RDM (requires separate module)"
+],
+[
+"USB Updates",
+"Yes"
+],
+[
+"Width",
+"43.1 cm / 16.97 in"
+],
+[
+"Width (Without Yoke)",
+"37.6 cm / 14.8 in"
+]
+],
+"lp-astra-ip-2x1": [
+[
+"Ambient Temp Operation",
+"-20°C to 45°C / -4 °F to 113 °F"
+],
+[
+"Comparative Output",
+"Daylight (Lux at 10ft/3m): 5500"
+],
+[
+"Depth",
+"12.3 cm / 4.84 in"
+],
+[
+"Depth (Without Yoke)",
+"12.3 cm / 4.84 in"
+],
+[
+"Dimming Control",
+"Constant Current 0-100% Continuous (flicker free)"
+],
+[
+"Estimated LED lifetime",
+"50000+ hrs"
+],
+[
+"Fan Control",
+"Yes"
+],
+[
+"Height",
+"42.6 cm / 16.77 in"
+],
+[
+"Height (Without Yoke)",
+"31.3 cm / 12.32 in"
+],
+[
+"Lighting Control Modes",
+"CCT/FX single dial with LCD menu control"
+],
+[
+"Max Power Draw",
+"250W"
+],
+[
+"Mounting Method",
+"Junior Pin"
+],
+[
+"Optics",
+"30° custom TIR lens"
+],
+[
+"Range",
+"Astra IP"
+],
+[
+"Remote Control",
+"Bluetooth (integrated), DMX, RDM (requires separate module)"
+],
+[
+"USB Updates",
+"Yes"
+],
+[
+"Width",
+"68.7 cm / 27.05 in"
+],
+[
+"Width (Without Yoke)",
+"63.2 cm / 24.88 in"
+]
+],
+"lp-astra-ip-half": [
+[
+"Ambient Temp Operation",
+"-20°C to 45°C / -4 °F to 113 °F"
+],
+[
+"Comparative Output",
+"Daylight (Lux at 10ft/3m): 1500"
+],
+[
+"Depth",
+"10.6 cm / 4.17 in"
+],
+[
+"Depth (Without Yoke)",
+"10.6 cm / 4.17 in"
+],
+[
+"Dimming Control",
+"Constant Current 0-100% Continuous (flicker free)"
+],
+[
+"Estimated LED lifetime",
+"50000+ hrs"
+],
+[
+"Height",
+"30.8 cm / 12.13 in"
+],
+[
+"Height (Without Yoke)",
+"18.9 cm / 7.44 in"
+],
+[
+"Lighting Control Modes",
+"CCT/FX single dial with LCD menu control"
+],
+[
+"Max Power Draw",
+"63W"
+],
+[
+"Mounting Method",
+"TVMP"
+],
+[
+"Optics",
+"30° custom TIR lens"
+],
+[
+"Range",
+"Astra IP"
+],
+[
+"Remote Control",
+"Bluetooth (integrated), DMX, RDM (requires separate module)"
+],
+[
+"USB Updates",
+"Yes"
+],
+[
+"Width",
+"43.2 cm / 17.01 in"
+],
+[
+"Width (Without Yoke)",
+"37.6 cm / 14.8 in"
+]
+],
+"lp-gemini-1x1-hard": [
+[
+"Range",
+"1x1 LED Panels"
+],
+[
+"Beam Angle",
+"46"
+],
+[
+"Comparative Output",
+"3023 lux Daylight at 10ft/3m, 2456 Tungsten at 10ft/3m"
+],
+[
+"Gel Filter",
+"Optional Daylight or Tungsten source"
+],
+[
+"Field Angle",
+"157"
+],
+[
+"Optics",
+"Ultra Light diffusion panel, Domed diffusion panel"
+],
+[
+"Max Power Draw",
+"200W"
+],
+[
+"Remote Control",
+"Built-in Wired DMX (RJ-45 and XLR5) / Wireless DMX (LumenRadio) Module / Bluetooth Module"
+],
+[
+"IP Rating",
+"IP22"
+],
+[
+"Width",
+"32 cm / 12.6 in"
+],
+[
+"Height",
+"32 cm / 12.6 in"
+],
+[
+"Depth",
+"11.9 cm / 4.69 in"
+]
+],
+"lp-gemini-1x1-soft": [
+[
+"Range",
+"1x1 LED Panels"
+],
+[
+"Beam Angle",
+"95"
+],
+[
+"Comparative Output",
+"614 lux Daylight at 10ft/3m, 557 Tungsten at 10ft/3m"
+],
+[
+"Gel Filter",
+"Optional Daylight or Tungsten source"
+],
+[
+"Field Angle",
+"157"
+],
+[
+"Optics",
+"Medium diffusion panel"
+],
+[
+"Max Power Draw",
+"200W"
+],
+[
+"Remote Control",
+"Built-in Wired DMX (RJ-45 and XLR5) / Wireless DMX (LumenRadio) Module / Bluetooth Module"
+],
+[
+"IP Rating",
+"IP20"
+],
+[
+"Width",
+"32 cm / 12.6 in"
+],
+[
+"Height",
+"32 cm / 12.6 in"
+],
+[
+"Depth",
+"11.9 cm / 4.69 in"
+]
+],
+"lp-gemini-2x1-hard": [
+[
+"Range",
+"2x1 LED Panels"
+],
+[
+"Beam Angle",
+"20 to 100"
+],
+[
+"Comparative Output",
+"23000 lux Daylight at 10ft/3m, 20000 Tungsten at 10ft/3m"
+],
+[
+"Gel Filter",
+"Optional Daylight or Tungsten source"
+],
+[
+"Field Angle",
+"156"
+],
+[
+"Optics",
+"Ultra Light diffusion panel, Domed diffusion panel"
+],
+[
+"Max Power Draw",
+"500W"
+],
+[
+"Remote Control",
+"Built-in Wired DMX (RJ-45 and XLR5) / Wireless DMX (LumenRadio) Module / Bluetooth Module"
+],
+[
+"IP Rating",
+"IP20"
+],
+[
+"Width",
+"63.4 cm / 24.96 in"
+],
+[
+"Height",
+"32 cm / 12.6 in"
+],
+[
+"Depth",
+"17.6 cm / 6.93 in"
+],
+[
+"Battery Option",
+"Optional battery bracket (not included)"
+],
+[
+"Wireless",
+"Yes"
+],
+[
+"Mounting Method",
+"Junior Pin"
+],
+[
+"Rear LCD Screen",
+"Yes"
+]
+],
+"lp-gemini-2x1-soft": [
+[
+"Range",
+"2x1 LED Panels"
+],
+[
+"Beam Angle",
+"93"
+],
+[
+"Comparative Output",
+"1079 lux Daylight at 10ft/3m, 906 Tungsten at 10ft/3m"
+],
+[
+"Gel Filter",
+"Optional Daylight or Tungsten source"
+],
+[
+"Field Angle",
+"156"
+],
+[
+"Optics",
+"Medium diffusion panel"
+],
+[
+"Max Power Draw",
+"325W"
+],
+[
+"Remote Control",
+"Built-in Wired DMX (RJ-45 and XLR5) / Wireless DMX (LumenRadio) Module / Bluetooth Module"
+],
+[
+"IP Rating",
+"IP20"
+],
+[
+"Width",
+"63.5 cm / 25 in"
+],
+[
+"Height",
+"16.5 cm / 6.5 in"
+],
+[
+"Depth",
+"31.8 cm / 12.52 in"
+],
+[
+"Battery Option",
+"Optional battery bracket (not included)"
+],
+[
+"Wireless",
+"Yes"
+],
+[
+"Mounting Method",
+"Junior Pin"
+],
+[
+"Rear LCD Screen",
+"Yes"
+]
+],
+"lp-studio-x2": [
+[
+"Range",
+"Studio X"
+],
+[
+"Beam Angle",
+"10 to 49"
+],
+[
+"Optics",
+"Fresnel 130mm / 5\" Ø, low expansion borosilicate"
+],
+[
+"Max Power Draw",
+"60W maximum"
+],
+[
+"Remote Control",
+"DMX in and through 5-Pin XLR, Mini-USB"
+],
+[
+"IP Rating",
+"IP20"
+],
+[
+"Wireless",
+"No"
+],
+[
+"Mounting Method",
+"Yoke with Baby Pin [16mm / 5/8\"]"
+],
+[
+"Yoke",
+"Standard"
+],
+[
+"Plug",
+"US"
+]
+],
+"lp-studio-x3": [
+[
+"Range",
+"Studio X"
+],
+[
+"Beam Angle",
+"8 to 53"
+],
+[
+"Optics",
+"Fresnel 130mm / 5\" Ø, low expansion borosilicate"
+],
+[
+"Max Power Draw",
+"100W maximum"
+],
+[
+"Remote Control",
+"DMX in and through 5-Pin XLR, Mini-USB"
+],
+[
+"IP Rating",
+"IP20"
+],
+[
+"Yoke",
+"Standard"
+],
+[
+"Plug",
+"US"
+],
+[
+"Wireless",
+"No"
+],
+[
+"Mounting Method",
+"Yoke with lateral thrust bearing and lock off knob, Jr Pin [28mm / 1 1/8\"]"
+]
+],
+"lp-studio-x4": [
+[
+"Range",
+"Studio X"
+],
+[
+"Beam Angle",
+"10 to 45"
+],
+[
+"Optics",
+"Fresnel 175mm / 7\" Ø, low expansion borosilicate"
+],
+[
+"Max Power Draw",
+"150W maximum"
+],
+[
+"Remote Control",
+"DMX in and through 5-Pin XLR, Mini-USB"
+],
+[
+"IP Rating",
+"IP20"
+],
+[
+"Yoke",
+"Standard"
+],
+[
+"Plug",
+"US"
+],
+[
+"Wireless",
+"No"
+],
+[
+"Mounting Method",
+"Yoke with lateral thrust bearing and lock off knob, Jr Pin [28mm / 1 1/8\"]"
+]
+],
+"lp-studio-x5": [
+[
+"Range",
+"Studio X"
+],
+[
+"Beam Angle",
+"16 to 70"
+],
+[
+"Optics",
+"Fresnel 250mm / 10\" Ø, low expansion borosilicate"
+],
+[
+"Max Power Draw",
+"200W maximum"
+],
+[
+"Remote Control",
+"DMX in and through 5-Pin XLR, Mini-USB"
+],
+[
+"IP Rating",
+"IP20"
+],
+[
+"Yoke",
+"Standard"
+],
+[
+"Plug",
+"US"
+],
+[
+"Wireless",
+"No"
+],
+[
+"Mounting Method",
+"Yoke with lateral thrust bearing and lock off knob, Jr Pin [28mm / 1 1/8\"]"
+]
+],
+"lp-studio-x6": [
+[
+"Range",
+"Studio X"
+],
+[
+"Beam Angle",
+"20 to 62"
+],
+[
+"Optics",
+"Fresnel 250mm / 10\" Ø, low expansion borosilicate"
+],
+[
+"Max Power Draw",
+"300W maximum"
+],
+[
+"Remote Control",
+"DMX in and through 5-Pin XLR, Mini-USB"
+],
+[
+"IP Rating",
+"IP20"
+],
+[
+"Yoke",
+"Standard"
+],
+[
+"Plug",
+"US"
+],
+[
+"Wireless",
+"No"
+],
+[
+"Mounting Method",
+"Yoke with lateral thrust bearing and lock off knob, Jr Pin [28mm / 1 1/8\"]"
+]
+],
+"lp-studio-x7": [
+[
+"Range",
+"Studio X"
+],
+[
+"Beam Angle",
+"6 to 57"
+],
+[
+"Optics",
+"Fresnel 350mm / 14\" Ø, low expansion borosilicate"
+],
+[
+"Max Power Draw",
+"360W maximum"
+],
+[
+"Remote Control",
+"DMX in and through 5-Pin XLR, Mini-USB"
+],
+[
+"IP Rating",
+"IP20"
+],
+[
+"Yoke",
+"Standard"
+],
+[
+"Plug",
+"US"
+],
+[
+"Wireless",
+"No"
+],
+[
+"Mounting Method",
+"Yoke with lateral thrust bearing and lock off knob, Jr Pin [28mm / 1 1/8\"]"
 ]
 ],
 "mr-20k": [
@@ -6353,7 +16002,7 @@ window.MORE = {
 "90-250 Volts AC, 50-60Hz, 150 Watts, 1.5 Amps Max, DMX Standby Draw < .08 Amps Max."
 ],
 [
-"Light source",
+"Light Source",
 "(1) - 150 Watt Mole-Richardson proprietary LED. Tungsten 3200°K - 95 CRI, Daylite 5600°K, 90 CRI"
 ],
 [
@@ -6395,7 +16044,7 @@ window.MORE = {
 "90-250 Volts AC, 50-60Hz, 150 Watts, 1.5 Amps Max, DMX Standby Draw < .08 Amps Max."
 ],
 [
-"Light source",
+"Light Source",
 "(1) - 150 Watt Mole-Richardson proprietary LED. Tungsten 3200°K - 95 CRI, Daylite 5600°K, 90 CRI"
 ],
 [
@@ -6581,7 +16230,7 @@ window.MORE = {
 "Tubular aluminum and brass castings with removable 1 ⅛\" dia. steel junior pin"
 ],
 [
-"Safety switch",
+"Safety Switch",
 "Interlock micro-switch at door shuts off power to globe sockets when door is opened. Globe cannot be turned on until door is closed."
 ],
 [
@@ -6619,7 +16268,7 @@ window.MORE = {
 "Tubular aluminum and brass castings with removable 1 ⅛\" dia. steel junior pin"
 ],
 [
-"Safety switch",
+"Safety Switch",
 "Interlock micro-switch at door shuts off power to globe sockets when door is opened. Globe cannot be turned on until door is closed."
 ],
 [
@@ -6649,7 +16298,7 @@ window.MORE = {
 "ON and OFF push-button switches mounted on rear of fixture. May be re-ignited when hot."
 ],
 [
-"Safety switch",
+"Safety Switch",
 "Interlock micro-switch at door shuts off power to globe sockets when door is opened. Globe cannot be turned on until door is closed."
 ],
 [
@@ -6669,7 +16318,7 @@ window.MORE = {
 "Highly polished aluminum Brytal finished parabolic reflector."
 ],
 [
-"Beam control",
+"Beam Control",
 "Five accessory lenses (listed below), used individually, change the beam pattern from Narrow to Extra Wide Flood. The beam pattern created by the lenses may be rotated within the diffuser clips for vertical or horizontal beam orientation. Further spot to flood adjustments can be made using the focus knob on the rear of the fixture."
 ],
 [
@@ -6695,7 +16344,7 @@ window.MORE = {
 "ON and OFF push-button switches mounted on rear of fixture. May be re-ignited when hot."
 ],
 [
-"Safety switch",
+"Safety Switch",
 "Interlock micro-switch at door shuts off power to globe sockets when door is opened. Globe cannot be turned on until door is closed."
 ],
 [
@@ -6715,7 +16364,7 @@ window.MORE = {
 "Highly polished aluminum Brytal finished parabolic reflector."
 ],
 [
-"Beam control",
+"Beam Control",
 "Five accessory lenses (listed below), used individually, change the beam pattern from Narrow to Extra Wide Flood. The beam pattern created by the lenses may be rotated within the diffuser clips for vertical or horizontal beam orientation. Further spot to flood adjustments can be made using the focus knob on the rear of the fixture."
 ],
 [
@@ -6733,7 +16382,7 @@ window.MORE = {
 "ON and OFF push-button switches mounted on rear of fixture."
 ],
 [
-"Safety switch",
+"Safety Switch",
 "Interlock micro-switch at door shuts off power to globe sockets when door is opened. Globe cannot be turned on until door is closed."
 ],
 [
@@ -6749,7 +16398,7 @@ window.MORE = {
 "Aluminum tubing with aluminum trunnion castings and 1 ⅛\" steel yoke pin."
 ],
 [
-"Focus control",
+"Focus Control",
 "Highly polished Alzak Parabolic reflector Four accessory lenses (listed below), used individually, change the beam pattern from Narrow to Extra Wide Flood. The beam pattern created by the lenses may be rotated within the diffuser clips for vertical or horizontal beam orientation. Further spot to flood adjustments can be made using the focus knob on the rear of the fixture. Adjustment knob on rear of fixture allows variable output."
 ]
 ],
@@ -6763,7 +16412,7 @@ window.MORE = {
 "ON and OFF push-button switches mounted on rear of fixture."
 ],
 [
-"Safety switch",
+"Safety Switch",
 "Interlock micro-switch at door shuts off power to globe sockets when door is opened. Globe cannot be turned on until door is closed."
 ],
 [
@@ -6783,7 +16432,7 @@ window.MORE = {
 "Highly polished aluminum Brytal finished parabolic reflector."
 ],
 [
-"Beam control",
+"Beam Control",
 "Five accessory lenses (listed below), used individually, change the beam pattern from Narrow to Extra Wide Flood. The beam pattern created by the lenses may be rotated within the diffuser clips for vertical or horizontal beam orientation. Further spot to flood adjustments can be made using the focus knob on the rear of the fixture."
 ],
 [
@@ -6805,7 +16454,7 @@ window.MORE = {
 "ON and OFF push-button switches mounted on rear of fixture. May be re-ignited when hot"
 ],
 [
-"Safety switch",
+"Safety Switch",
 "Interlock micro-switch at door shuts off power to globe sockets when door is opened. Globe cannot be turned on until door is closed."
 ],
 [
@@ -6851,7 +16500,7 @@ window.MORE = {
 "ON and OFF push-button switches mounted on rear of fixture."
 ],
 [
-"Safety switch",
+"Safety Switch",
 "Interlock micro-switch at door shuts off power to globe sockets when door is opened. Globe cannot be turned on until door is closed."
 ],
 [
@@ -6871,7 +16520,7 @@ window.MORE = {
 "Highly polished aluminum Brytal finished parabolic reflector."
 ],
 [
-"Beam control",
+"Beam Control",
 "Four accessory lenses (listed below), used individually, change the beam pattern from Narrow to Extra Wide Flood. The beam pattern created by the lenses may be rotated within the diffuser clips for vertical or horizontal beam orientation. Further spot to flood adjustments can be made using the focus knob on the rear of the fixture."
 ],
 [
@@ -6897,7 +16546,7 @@ window.MORE = {
 "ON and OFF push-button switches mounted on rear of fixture. May be re-ignited when hot."
 ],
 [
-"Safety switch",
+"Safety Switch",
 "Interlock micro-switch at door shuts off power to globe sockets when door is opened. Globe cannot be turned on until door is closed."
 ],
 [
@@ -6917,7 +16566,7 @@ window.MORE = {
 "Highly polished Alzak aluminum parabolic reflector"
 ],
 [
-"Beam control",
+"Beam Control",
 "Four accessory lenses (listed below), used individually, change the beam pattern from Narrow to Extra Wide Flood. The beam pattern created by the lenses may be rotated within the diffuser clips for vertical or horizontal beam orientation. Further spot to flood adjustments can be made using the focus knob on the rear of the fixture."
 ],
 [
@@ -7053,7 +16702,7 @@ window.MORE = {
 "90-250 Volts AC, 50-60Hz, 200 Watts, 2 Amps Max, DMX Standby Draw < .10 Amps Max"
 ],
 [
-"Light source",
+"Light Source",
 "(1) - 200 Watt Mole-Richardson proprietary LED, Tungsten 3200K - 95 CRI, Daylite 5600K, 90 CRI"
 ],
 [
@@ -7077,7 +16726,7 @@ window.MORE = {
 "8 in. (203 mm) Borosilicate Glass Fresnel"
 ],
 [
-"Beam angle",
+"Beam Angle",
 "13° to 54° Variable Spot to Flood (Includes Field)"
 ],
 [
@@ -7115,7 +16764,7 @@ window.MORE = {
 "90-250 Volts AC, 50-60Hz, 200 Watts, 2 Amps Max, DMX Standby Draw < .10 Amps Max"
 ],
 [
-"Light source",
+"Light Source",
 "(1) - 200 Watt Mole-Richardson proprietary LED, Tungsten 3200K - 95 CRI, Daylite 5600K, 90 CRI"
 ],
 [
@@ -7139,7 +16788,7 @@ window.MORE = {
 "8 in. (203 mm) Borosilicate Glass Fresnel"
 ],
 [
-"Beam angle",
+"Beam Angle",
 "13° to 54° Variable Spot to Flood (Includes Field)"
 ],
 [
@@ -7177,7 +16826,7 @@ window.MORE = {
 "90-250 Volts AC, 50-60Hz, 1500 Watts, 15 Amps Max. Standby Draw < 0.1 Amps Max."
 ],
 [
-"Light source",
+"Light Source",
 "(12) - 125 Watt Mole-Richardson LED 5600K 96+ CRI, 8000+ FC, 10 degree beam angle, 98+ TLCI"
 ],
 [
@@ -7189,7 +16838,7 @@ window.MORE = {
 "15 Amp Slow-Blow, Fuse holder in Trough"
 ],
 [
-"Dmx control",
+"DMX Control",
 "(Hardwire or LumenRadio) 1 Channel Intensity"
 ],
 [
@@ -7197,7 +16846,7 @@ window.MORE = {
 "Intensity Control Via Luminaire iOS App"
 ],
 [
-"Beam angle",
+"Beam Angle",
 "10° (Includes Field)"
 ],
 [
@@ -7235,7 +16884,7 @@ window.MORE = {
 "90-250 Volts AC, 50-60Hz, 375 Watts, 4 Amps Max. Standby Draw < 0.1 Amps Max."
 ],
 [
-"Light source",
+"Light Source",
 "(6) - 75 Watt Mole-Richardson LED 5600K 96+ CRI, 2200+ FC, 10 degree beam angle, 98+ TLCI"
 ],
 [
@@ -7247,7 +16896,7 @@ window.MORE = {
 "5 Amp Slow-Blow, Fuse holder in Trough"
 ],
 [
-"Dmx control",
+"DMX Control",
 "(Hardwire or LumenRadio) 1 Channel Intensity"
 ],
 [
@@ -7255,7 +16904,7 @@ window.MORE = {
 "Intensity Control Via Luminaire iOS App"
 ],
 [
-"Beam angle",
+"Beam Angle",
 "10° (Includes Field)"
 ],
 [
@@ -7293,7 +16942,7 @@ window.MORE = {
 "90-250 Volts AC, 50-60Hz, 750 Watts, 8 Amps Max. Standby Draw < 0.1 Amps Max."
 ],
 [
-"Light source",
+"Light Source",
 "(6) - 125 Watt Mole-Richardson LED 5600K 96+ CRI, 5000+ FC, 10 degree beam angle, 98+ TLCI"
 ],
 [
@@ -7305,7 +16954,7 @@ window.MORE = {
 "10 Amp Slow-Blow, Fuse holder in Trough"
 ],
 [
-"Dmx control",
+"DMX Control",
 "(Hardwire or LumenRadio) 1 Channel Intensity"
 ],
 [
@@ -7313,7 +16962,7 @@ window.MORE = {
 "Intensity Control Via Luminaire iOS App"
 ],
 [
-"Beam angle",
+"Beam Angle",
 "10° (Includes Field)"
 ],
 [
@@ -7383,7 +17032,7 @@ window.MORE = {
 "Maroon powder coat enamel."
 ],
 [
-"Base plate",
+"Base Plate",
 "6 ¼\" x 4\" x 6 ⅛\" 5 ½\" dia sheet metal with 5/8\" spud. (Included in price of fixture.)"
 ],
 [
@@ -7437,11 +17086,11 @@ window.MORE = {
 "6 ¼\" x 4\" x 6 ⅛\""
 ],
 [
-"Base plate",
+"Base Plate",
 "5 ½\" dia. sheet steel with standard 5/8\" spud"
 ],
 [
-"Stand top to light center",
+"Stand Top To Light Center",
 "6 ¼\""
 ]
 ],
@@ -7475,7 +17124,7 @@ window.MORE = {
 "Tubular Aluminum and Aluminum castings with removable 1 ⅛” dia. steel yoke pin."
 ],
 [
-"Safety glass",
+"Safety Glass",
 "24\" dia. flat, clear Pyrex."
 ],
 [
@@ -7505,7 +17154,7 @@ window.MORE = {
 "ON and OFF push button switches mounted on ballast control panel; allows lamp to be switched ON and OFF from ballast and instantly reignited when hot."
 ],
 [
-"Safety switch",
+"Safety Switch",
 "Interlock microswitch on front door. Shuts off power to globe sockets if door is open. Globe cannot be turned on until door is closed."
 ],
 [
@@ -7543,7 +17192,7 @@ window.MORE = {
 "ON and OFF push button switches mounted on fixture and ballast control panel"
 ],
 [
-"Safety switch",
+"Safety Switch",
 "Interlock microswitch on front door. Shuts off power to globe sockets if door is open. Globe cannot be turned on until door is closed."
 ],
 [
@@ -7555,7 +17204,7 @@ window.MORE = {
 "Tubular Aluminum and Aluminum castings with removable 1 ⅛” dia. steel yoke pin"
 ],
 [
-"Safety glass",
+"Safety Glass",
 "36\" dia. flat, clear Pyrex"
 ],
 [
@@ -7601,7 +17250,7 @@ window.MORE = {
 "Tubular Aluminum and Aluminum castings with removable 1 ⅛” dia. steel yoke pin."
 ],
 [
-"Safety glass",
+"Safety Glass",
 "36\" dia. flat, clear Pyrex."
 ],
 [
@@ -7669,7 +17318,7 @@ window.MORE = {
 "ON and OFF push button switches mounted on ballast control panel; allows lamp to be switched ON and OFF from ballast and instantly reignited when hot."
 ],
 [
-"Safety switch",
+"Safety Switch",
 "Interlock microswitch on front door. Shuts off power to globe sockets if door is open. Globe cannot be turned on until door is closed."
 ],
 [
@@ -7681,7 +17330,7 @@ window.MORE = {
 "Tubular Aluminum and Aluminum castings with removable 1 ⅛” dia. steel yoke pin"
 ],
 [
-"Safety glass",
+"Safety Glass",
 "24 ¾” dia. flat, clear Pyrex glass"
 ],
 [
@@ -7809,7 +17458,7 @@ window.MORE = {
 "Tubular steel with removable 1 ⅛” dia. steel yoke pin. Yoke can be disassembled into 2 sections."
 ],
 [
-"Beam control",
+"Beam Control",
 "Pivoted globe modules permit variable beam coverage"
 ],
 [
@@ -7847,7 +17496,7 @@ window.MORE = {
 "Formed steel strap with integral tube and clamp knob. Fits any standard ⅝\" dia. stand spud or ⅝” hanger spud"
 ],
 [
-"Beam control",
+"Beam Control",
 "Fixed focus globes in spot, medium and wide beam patterns"
 ],
 [
@@ -7885,7 +17534,7 @@ window.MORE = {
 "Cast aluminum with removable 1 ⅛\" dia. steel yoke pin"
 ],
 [
-"Beam control",
+"Beam Control",
 "Pivoted globe modules permit variable beam coverage"
 ],
 [
@@ -7923,7 +17572,7 @@ window.MORE = {
 "Formed steel strap with integral tube and clamp knob. Fits any standard ⅝\" dia. stand spud or ⅝” hanger spud"
 ],
 [
-"Beam control",
+"Beam Control",
 "Pivoted globe modules permit variable beam coverage"
 ],
 [
@@ -7965,7 +17614,7 @@ window.MORE = {
 "Tempered aluminum with removable dual-duty tubular 1 ⅛\" dia. steel yoke pin which mounts on any ⅝\" spud"
 ],
 [
-"Beam control",
+"Beam Control",
 "Pivoted globe modules permit variable beam coverage"
 ],
 [
@@ -8007,7 +17656,7 @@ window.MORE = {
 "Cast aluminum with removable 1 ⅛\" dia. steel yoke pin"
 ],
 [
-"Beam control",
+"Beam Control",
 "Pivoted globe modules permit variable beam coverage"
 ],
 [
@@ -8045,7 +17694,7 @@ window.MORE = {
 "Cast aluminum with removable 1 ⅛\" dia. steel yoke pin"
 ],
 [
-"Beam control",
+"Beam Control",
 "Pivoted globe modules permit variable beam coverage"
 ],
 [
@@ -8083,7 +17732,7 @@ window.MORE = {
 "Cast aluminum. Fits any standard ⅝\" dia. stand spud or ⅝” hanger spud"
 ],
 [
-"Beam control",
+"Beam Control",
 "Various globe and intensifier combinations for spot, flood and intensity control. Oval beam pattern may be oriented by rotating the lamp housing."
 ],
 [
@@ -8121,7 +17770,7 @@ window.MORE = {
 "Tubular steel with removable 1 ⅛” dia. steel yoke pin"
 ],
 [
-"Beam control",
+"Beam Control",
 "Pivoted globe modules permit variable beam coverage"
 ],
 [
@@ -8201,7 +17850,7 @@ window.MORE = {
 "¼\" thick x 1¼\" wide aluminum strap."
 ],
 [
-"Beam control",
+"Beam Control",
 "Various Par 64 lamps available from very narrow spot to flood. Oval beam pattern may be rotated from rear of fixture to either horizontal or vertical configuration."
 ],
 [
@@ -8253,7 +17902,7 @@ window.MORE = {
 "Type 9341 Tungsten Type 9351 Daylite 90-250 Volts AC, 50-60Hz, 900 Watts, 8 Amps Max, DMX Standby Draw < .20 Amps Max"
 ],
 [
-"Light source",
+"Light Source",
 "(1) - 900 Watt Mole-Richardson proprietary LED, Tungsten 3200K - 95 CRI, Daylite 5600K, 90 CRI"
 ],
 [
@@ -8307,7 +17956,7 @@ window.MORE = {
 "Type 9341 Tungsten Type 9351 Daylite 90-250 Volts AC, 50-60Hz, 900 Watts, 8 Amps Max, DMX Standby Draw < .20 Amps Max"
 ],
 [
-"Light source",
+"Light Source",
 "(1) - 900 Watt Mole-Richardson proprietary LED, Tungsten 3200K - 95 CRI, Daylite 5600K, 90 CRI"
 ],
 [
@@ -8607,7 +18256,7 @@ window.MORE = {
 "90-250 Volts AC, 50-60Hz, 400 Watts, 4 Amps Max, DMX Standby Draw < .20 Amps Max"
 ],
 [
-"Light source",
+"Light Source",
 "(1) - 400 Watt Mole-Richardson proprietary LED, Tungsten 3200K - 95 CRI, Daylite 5600K, 90 CRI"
 ],
 [
@@ -8631,7 +18280,7 @@ window.MORE = {
 "10 in. (254 mm) Borosilicate Glass Fresnel"
 ],
 [
-"Beam angle",
+"Beam Angle",
 "10° to 55° Variable Spot to Flood (Includes Field)"
 ],
 [
@@ -8669,7 +18318,7 @@ window.MORE = {
 "90-250 Volts AC, 50-60Hz, 400 Watts, 4 Amps Max, DMX Standby Draw < .20 Amps Max"
 ],
 [
-"Light source",
+"Light Source",
 "(1) - 400 Watt Mole-Richardson proprietary LED, Tungsten 3200K - 95 CRI, Daylite 5600K, 90 CRI"
 ],
 [
@@ -8693,7 +18342,7 @@ window.MORE = {
 "10 in. (254 mm) Borosilicate Glass Fresnel"
 ],
 [
-"Beam angle",
+"Beam Angle",
 "10° to 55° Variable Spot to Flood (Includes Field)"
 ],
 [
@@ -8777,7 +18426,7 @@ window.MORE = {
 "90-250 Volts AC, 50-60Hz, 1600 Watts, 14.5 Amps Max, 60 Volts DC, 30 Amps Max."
 ],
 [
-"Light source",
+"Light Source",
 "(1) - 1600 Watt Mole-Richardson proprietary LED, Tungsten 3200K - 95 CRI, Daylite 5600K, 90 CRI"
 ],
 [
@@ -8819,7 +18468,7 @@ window.MORE = {
 "90-250 Volts AC, 50-60Hz, 1600 Watts, 14.5 Amps Max, 60 Volts DC, 30 Amps Max."
 ],
 [
-"Light source",
+"Light Source",
 "(1) - 1600 Watt Mole-Richardson proprietary LED, Tungsten 3200K - 95 CRI, Daylite 5600K, 90 CRI"
 ],
 [
@@ -8897,7 +18546,7 @@ window.MORE = {
 "5\" x 3 5/16\" x 5 1/2\""
 ],
 [
-"Stand top to light center",
+"Stand Top To Light Center",
 "5 5/16\""
 ]
 ],
@@ -8957,7 +18606,7 @@ window.MORE = {
 "90-250 Volts AC, 50-60Hz, 100 Watts, 1 Amp Max, DMX Standby Draw < .05 Amps Max."
 ],
 [
-"Light source",
+"Light Source",
 "(1) - 100 Watt Mole-Richardson proprietary LED. Tungsten 3200°K - 95 CRI, Daylite 5600°K, 90 CRI"
 ],
 [
@@ -8981,7 +18630,7 @@ window.MORE = {
 "4 ½ in. (113 mm) Borosilicate Glass Fresnel."
 ],
 [
-"Beam angle",
+"Beam Angle",
 "22° to 56° Variable Spot to Flood (Includes Field.)"
 ],
 [
@@ -9023,7 +18672,7 @@ window.MORE = {
 "90-250 Volts AC, 50-60Hz, 100 Watts, 1 Amp Max, DMX Standby Draw < .05 Amps Max."
 ],
 [
-"Light source",
+"Light Source",
 "(1) - 100 Watt Mole-Richardson proprietary LED. Tungsten 3200°K - 95 CRI, Daylite 5600°K, 90 CRI"
 ],
 [
@@ -9047,7 +18696,7 @@ window.MORE = {
 "4 ½ in. (113 mm) Borosilicate Glass Fresnel."
 ],
 [
-"Beam angle",
+"Beam Angle",
 "22° to 56° Variable Spot to Flood (Includes Field.)"
 ],
 [
@@ -9081,7 +18730,7 @@ window.MORE = {
 ],
 "mr-vari-baby": [
 [
-"Dmx control",
+"DMX Control",
 "(Hardwire or LumenRadio)"
 ]
 ],
@@ -9095,7 +18744,7 @@ window.MORE = {
 "90-250 Volts AC, 50-60Hz, 20 Amps Max. Standby Draw < 0.20 Amps Max."
 ],
 [
-"Light source",
+"Light Source",
 "(1) - 1500 Watt Mole-Richardson LED 2700 - 6500K 95 + CRI, with +/- Green"
 ],
 [
@@ -9107,7 +18756,7 @@ window.MORE = {
 "15 Amp SlowBlow, Fuse holder in trough."
 ],
 [
-"Dmx control",
+"DMX Control",
 "(Hardwire or LumenRadio) 4 Channels. Color Temp, Intensity, Plus Green, Plus Magenta"
 ],
 [
@@ -9125,7 +18774,7 @@ window.MORE = {
 "90-250 Volts AC, 50-60Hz, 180 Watts, 3 Amps Max. Standby Draw < 0.20 Amps Max. 30V DC"
 ],
 [
-"Light source",
+"Light Source",
 "(1) - 180 Watt Mole-Richardson LED 2700 - 6500K 92 + CRI, with +/- Green"
 ],
 [
@@ -9137,7 +18786,7 @@ window.MORE = {
 "3 Amp Slow-Blow, Fuse holder in Trough"
 ],
 [
-"Dmx control",
+"DMX Control",
 "(Hardwire or LumenRadio) 4 Channels, Color Temp, Intensity, Plus Green, Plus Magenta"
 ],
 [
@@ -9155,7 +18804,7 @@ window.MORE = {
 "90-250 Volts AC, 50-60Hz, 100 Watts, 1 Amp Max"
 ],
 [
-"Light source",
+"Light Source",
 "(1) - 100 Watt Mole-Richardson proprietary color mixing LED 2700K - 5600K, 97 CRI"
 ],
 [
@@ -9171,7 +18820,7 @@ window.MORE = {
 "Flicker Free, Direct DC Dimming, 0-100%"
 ],
 [
-"Beam angle",
+"Beam Angle",
 "40° Beam lens"
 ],
 [
@@ -9199,7 +18848,7 @@ window.MORE = {
 "10.5 in. / 267 mm (w) x 7.4 in. / 187 mm (d) x 11.2 in. / 284 mm(h)"
 ],
 [
-"Local control",
+"Local Control",
 "Two on-board potentiometers. Dimming (100% - 0) Color Temperature (2700K - 5600K)"
 ]
 ],
@@ -9213,7 +18862,7 @@ window.MORE = {
 "90-250 Volts AC, 50-60Hz, 200 Watts, 2 Amps Max"
 ],
 [
-"Light source",
+"Light Source",
 "(1) - 200 Watt Mole-Richardson proprietary color mixing LED 2700K - 5600K, 97 CRI"
 ],
 [
@@ -9229,7 +18878,7 @@ window.MORE = {
 "Flicker Free, Direct DC Dimming, 0-100%"
 ],
 [
-"Beam angle",
+"Beam Angle",
 "60° Beam lens"
 ],
 [
@@ -9257,7 +18906,7 @@ window.MORE = {
 "11in./295mm (w) x 8in./ 222mm (d) x 13in./ 328mm(h)"
 ],
 [
-"Local control",
+"Local Control",
 "Two on-board potentiometers Dimming (100% - 0) Color Temperature (2700K - 5600K)"
 ]
 ],
@@ -9271,7 +18920,7 @@ window.MORE = {
 "90-250 Volts AC, 50-60Hz, 800 Watts, 10 Amps Max. Standby Draw < 0.20 Amps Max. 30V DC"
 ],
 [
-"Light source",
+"Light Source",
 "(1) - 800 Watt Mole-Richardson LED 2700 - 6500K 92 + CRI, with +/- Green"
 ],
 [
@@ -9283,7 +18932,7 @@ window.MORE = {
 "10 Amp Slow-Blow, Fuse holder in trough."
 ],
 [
-"Dmx control",
+"DMX Control",
 "(Hardwire or LumenRadio) 4 Channels, Color Temp, Intensity, Plus Green, Plus Magenta"
 ],
 [
@@ -9301,7 +18950,7 @@ window.MORE = {
 "90-250 Volts AC, 50-60Hz, 200 Watts, 2 Amps Max. DMX Standby Draw < 0.05Amps Max"
 ],
 [
-"Light source",
+"Light Source",
 "(2) - 100 Watt Mole-Richardson proprietary color mixing LED's, 2700K - 5600K, 97 CRI - 2700K, 95 CRI -5600K"
 ],
 [
@@ -9321,7 +18970,7 @@ window.MORE = {
 "8 in. x 8 in. (203 mm x 203 mm)"
 ],
 [
-"Beam angle",
+"Beam Angle",
 "170° (Includes Field.) Reflector 95% Reflective White Painted Aluminum."
 ],
 [
@@ -9349,11 +18998,11 @@ window.MORE = {
 "8 in / 203mm(d) x 21 in / 533 mm(w) x 12 in / 305 mm(h)"
 ],
 [
-"Local control",
+"Local Control",
 "Two on-board potentiometers Dimming (100% - 0) Color Temperature (2700K - 5600K)"
 ],
 [
-"Dmx control",
+"DMX Control",
 "Ch. 1 - Color Temp: 0 = 2700K - 5600K Ch. 2 - Intensity: 0 - 100%"
 ]
 ],
@@ -9367,7 +19016,7 @@ window.MORE = {
 "90-250 Volts AC, 50-60Hz, 400 Watts, 4 Amps Max. DMX Standby Draw < 0.1 Amps Max"
 ],
 [
-"Light source",
+"Light Source",
 "(4) - 100 Watt Mole-Richardson proprietary color mixing LED's, 2700K - 5600K, 97 CRI - 2700K, 95 CRI -5600K."
 ],
 [
@@ -9387,7 +19036,7 @@ window.MORE = {
 "8 in. x 16 in. (203 mm x 406 mm)"
 ],
 [
-"Beam angle",
+"Beam Angle",
 "170° (Includes Field) Reflector 95% Reflective White Painted Aluminum"
 ],
 [
@@ -9415,11 +19064,11 @@ window.MORE = {
 "9.3 in / 237 mm(d) x 21.4 in / 543 mm(w) x 20.3 in / 514 mm(h)"
 ],
 [
-"Local control",
+"Local Control",
 "Two on-board potentiometers Dimming (100% - 0) Color Temperature (2700K - 5600K)"
 ],
 [
-"Dmx control",
+"DMX Control",
 "Ch. 1 - Color Temp: 0 = 2700K - 5600K Ch. 2 - Intensity: 0 - 100%"
 ]
 ],
@@ -9433,7 +19082,7 @@ window.MORE = {
 "90-250 Volts AC, 50-60Hz, 400 Watts, 4 Amps Max. Standby Draw < 0.1 Amps Max. 30V DC"
 ],
 [
-"Light source",
+"Light Source",
 "(2) - 200 Watt Mole-Richardson LED 2700 - 6500K 95 + CRI, with +/- Green"
 ],
 [
@@ -9445,7 +19094,7 @@ window.MORE = {
 "4 Amp Slow-Blow, Fuse holder in trough."
 ],
 [
-"Dmx control",
+"DMX Control",
 "(Hardwire or LumenRadio) 4 Channels, Color Temp, Intensity, Plus Green, Plus Magenta"
 ],
 [
@@ -9453,7 +19102,7 @@ window.MORE = {
 "Intensity and Color Control Via Mole-Richardson iOS App"
 ],
 [
-"Beam angle",
+"Beam Angle",
 "20° to 55° Variable Spot to Flood (Includes Field) Bounce Deflector 95% Reflective White Porous Aluminum"
 ]
 ],
@@ -9467,7 +19116,7 @@ window.MORE = {
 "90-250 Volts AC, 50-60Hz, 400 Watts, 4 Amps Max. DMX Standby Draw < 0.1 Amps Max"
 ],
 [
-"Light source",
+"Light Source",
 "(6) - 75 Watt Mole-Richardson proprietary color mixing LED's, 2700K - 5600K, 97 CRI - 2700K, 95 CRI -5600K"
 ],
 [
@@ -9503,11 +19152,11 @@ window.MORE = {
 "Textured Epoxy Powder Coat"
 ],
 [
-"Local control",
+"Local Control",
 "Two on-board potentiometers Dimming (100% - 0) Color Temperature (2700K - 5600K)"
 ],
 [
-"Dmx control",
+"DMX Control",
 "Ch. 1 - Color Temp: 0 = 2700K - 5600K Ch. 2 - Intensity: 0 - 100%"
 ]
 ],
@@ -9521,7 +19170,7 @@ window.MORE = {
 "90-250 Volts AC, 50-60Hz, 900 Watts, 8 Amps Max. DMX Standby Draw < 0.5Amps Max"
 ],
 [
-"Light source",
+"Light Source",
 "(12) - 75 Watt Mole-Richardson proprietary color mixing LED's, 2700 - 5600K, 97 CRI - 2700K, 95 CRI -5600K"
 ],
 [
@@ -9557,17 +19206,17 @@ window.MORE = {
 "Textured Epoxy Powder Coat"
 ],
 [
-"Local control",
+"Local Control",
 "Two on-board potentiometers Dimming (100% - 0) Color Temperature (2700K - 5600K)"
 ],
 [
-"Dmx control",
+"DMX Control",
 "Ch. 1 - Color Temp: 0 = 2700K - 5600K Ch. 2 - Intensity: 0 - 100%"
 ]
 ],
 "mr-vari-studio-junior": [
 [
-"Dmx control",
+"DMX Control",
 "(Hardwire or LumenRadio)"
 ]
 ],
@@ -9581,7 +19230,7 @@ window.MORE = {
 "90-250 Volts AC, 50-60Hz, 1500 Watts, 15 Amps Max. Standby Draw < 0.20 Amps Max. 60V DC"
 ],
 [
-"Light source",
+"Light Source",
 "(1) - 1500 Watt Mole-Richardson LED 2700 - 6500K 95 + CRI, with +/- Green"
 ],
 [
@@ -9589,11 +19238,11 @@ window.MORE = {
 "Detachable 20 ft. (6m) cable, powerCON TRUE1 to Edison with inline toggle switch (Included in price of fixture)"
 ],
 [
-"Dmx control",
+"DMX Control",
 "(Hardwire or LumenRadio)"
 ],
 [
-"Dc in",
+"DC In",
 "15 Amp Slow-Blow, Fuse holder in trough. 4 Channels, Color Temp, Intensity, Plus Green, Plus Magenta Intensity and Color Control Via Mole-Richardson iOS App 20° to 55° Variable Spot to Flood (Includes Field) Hand crank on back. Forced air, fan speed controlled by temperature. Aluminum Cast aluminum w/standard 1 ⅛ in. junior pin. RoHS 30 Textured Powder Epoxy Coat. Black / Red. 17.70 in. (w) x 19.03 in. (d) x 25.56 in. (h) 14 in. (355mm) Micro-Fresnel Lens Technology 70 lbs / 35 kg 60V DC, Regulated Constant Voltage"
 ]
 ],
@@ -9603,15 +19252,15 @@ window.MORE = {
 "Length: 245 mm (9.7 in.)\nWidth: 425 mm (16.8 in.)\nHeight: 240 mm (9.5 in.)\nWeight: 7.8 kg (17.2 lbs.)\nAll data including mounting bracket"
 ],
 [
-"Dynamic effects",
+"Dynamic Effects",
 "Strobe: 0.289 - 16.667 Hz, variable flash rate, intensity and duration\nSpecial effects: Blinder, ramp up/down, random flash, lightning. spikes, pre-programmed FX\nAura (secondary LED array illumination) color mixing: RGB"
 ],
 [
-"Control and programming",
+"Control and Programming",
 "Control systems: DMX, RDM\nSetting and addressing: Control panel with backlit monochrome graphic display\nDMX channels: 3/4/14\nDMX compliance: USITT DMX512-A\nRDM compliance: ANSI/ESTA E1.20 RDM\nTransceiver: RS-485\nFirmware update: via USB type A memory device or via DMX using Martin Companion"
 ],
 [
-"Optics and photometric data",
+"Optics and Photometric Data",
 "Max. total output: 180,000 lumens*\nBeam (strobe) array: Light source: 228 x Cree XLamp XP-L, 10 W white LEDs (color temperature 5,700 K)Resolution: 8-bitDimming, above 16.7% output intensity: Current-controlled, flicker-freeDimming, below 16.7% output intensity: PWM (refresh rate 6,000 Hz)Binning: Tight color and flux binningMinimum LED lifetime: 50,000 hours**\nAura (backlight) array: Light source: 64 x Osram RGB LEDsResolution: 8 bits per color plus 8-bit dimmingDimming: PWM (refresh rate 1,001 Hz)Binning: Tight color and flux binningMinimum LED lifetime: 50,000 hours**\n*For full photometric data, click on Photometrics in menu bar**To >70% output, figure obtained under manufacturer’s test conditions"
 ],
 [
@@ -9653,11 +19302,11 @@ window.MORE = {
 "Length: 648 mm (25.5 in.)\nWidth: 259 mm (10.2 in.)\nHeight: 254 mm (10 in.), 427 mm (16.8 in.) with bracket\nWeight: 7.7 kg (17 lbs) body only"
 ],
 [
-"Dynamic effects",
+"Dynamic Effects",
 "Color mixing: RGBLA\nColor Temperature Range: 2000-10000K\nColor selection: 26 color presets\nElectronic dimming: 0–100%, Four dimming curve options\nStrobe and pulse effects: Variable speed and action, random strobe\nElectronic shutter effect: Instant open and blackout"
 ],
 [
-"Control and programming",
+"Control and Programming",
 "Control options: DMX, stand-alone\nSetting and addressing: Control panel with OLED display or via RDM\n16-bit control: Intensity, CTC, RGBLA\nDMX channels: 1/10/17\nPWM: 600-2400 Hz\nStandalone programming: Control panel with OLED display\nDMX compliance: USITT DMX512-A\nRDM compliance: ANSI/ESTA E1.20\nTransceiver: Opto-isolated RS-485"
 ],
 [
@@ -9665,7 +19314,7 @@ window.MORE = {
 "Light source: 91 X RGBAL Luxeon Rebel LEDs (19 Red, 24 Green, 12 Blue, 24 Lime, 12 Amber)\nMinimum LED lifetime: 30,000 hours (to >70% luminous output)*\nColor temperature: 2000-10000K\nLens tube options: 19°, 26°, 36°, 50°\nZoom Lens Tube Options: 15–30° and 25–50°\nBinning: Tight color and flux binning\nCalibration: White Point Color Calibration\n*Figure obtained under manufacturer's test conditions"
 ],
 [
-"Photometric data",
+"Photometric Data",
 "Light engine luminous output: 20,000 lumens\nFixture luminous output: 6,900 lumens\nCRI (Color Rendering Index): >85\nCQS (Color Quality Scale): >90\nTM-30 Rf (IES TM-30-15 Fidelity Index): >84\nTM-30 Rg (IES TM-30-15 Gamut Index): >111\nTLCI (Television Lighting Consistency Index): >85\nCCT: 5500 K (+/- 250 K)\nFixture luminous output: 5,900 lumens\nCRI (Color Rendering Index): >90\nCQS (Color Quality Scale): >87\nTM-30 Rf (IES TM-30-15 Fidelity Index): >84\nTM-30 Rg (IES TM-30-15 Gamut Index): >106\nTLCI (Television Lighting Consistency Index): >87\nCCT: 6000 K (+/- 250 K)"
 ],
 [
@@ -9673,7 +19322,7 @@ window.MORE = {
 "Housing: Die-cast aluminum\nColor: Black or white variant\nProtection rating: IP20"
 ],
 [
-"Gobos and color frame",
+"Gobos and Color Frame",
 "Gobo size : A size, 100 mm OD, 75 mm image*, B size, 86 mm OD, 64.5 mm image*\nColor frame size: 159 X 159 mm (6.25 X 6.25 in.)\n*Gobo holder not included"
 ],
 [
@@ -9701,7 +19350,7 @@ window.MORE = {
 "Global CB Certification/IECEE: IEC 60598-2-17 (IEC 60598-1)\nEU safety: EN 60598-2-17 (EN 60598-1), EN 62471, EN 62493\nEU EMC: EN 55015; EN 55032; EN 55103-2; EN 61000-3-2,-3; EN 61547\nUS safety: UL 1573\nUS EMC: FCC Part 15 Class B\nCanadian safety: CSA C22.2 No. 166\nCanadian EMC: ICES-003 Class B, ICES-005 Class B\nAustralia/NZ: RCM"
 ],
 [
-"Included items",
+"Included Items",
 "Power input cable (0.75mm2, 18 AWG), bare ends to Neutrik TRUE1 NAC3FX-W (female), 1.5 m (4.9 ft.)Mounting bracketUser manual"
 ],
 [
@@ -9715,11 +19364,11 @@ window.MORE = {
 "Length: 644 mm (25.4 in.)\nWidth: 255 mm (10.1 in.)\nHeight: 255 mm (10.1 in.), 527 mm (20.1 in.) with bracket\nWeight: 12.2 kg (26.9 lb.) body only"
 ],
 [
-"Dynamic effects",
+"Dynamic Effects",
 "Color mixing: RGBLA\nColor Temperature Range: 2000–10000K\nColor selection: 26 color presets\nElectronic dimming: 0–100%, Four dimming curve options\nStrobe and pulse effects: Variable speed and action, random strobe\nElectronic shutter effect: Instant open and blackout"
 ],
 [
-"Control and programming",
+"Control and Programming",
 "Control options: DMX, stand-alone\nSetting and addressing: Control panel with OLED display or via RDM\n16-bit control: Intensity, CTC, RGBLA\nDMX channels: 1/10/17\nPWM: 600–2400 Hz\nDMX compliance: USITT DMX512-A\nRDM compliance: ANSI/ESTA E1.20\nTransceiver: Opto-isolated RS-485\nStand-alone programming: Control panel with OLED display"
 ],
 [
@@ -9727,7 +19376,7 @@ window.MORE = {
 "Light source: 91 x RGBAL Luxeon Rebel LEDs (19 Red, 24 Green, 12 Blue, 24 Lime, 12 Amber)\nMinimum LED lifetime: 30 000 hours (to >70% luminous output)*\nColor temperature: 2000–10000K\nFixed Lens Tube Options: 19°, 26°, 36° and 50°\nZoom Lens Tube Options: 15–30° and 25–50°\nBinning: Tight color and flux binning\nCalibration: White Point Color Calibration\n*Figure obtained under manufacturer's test conditions"
 ],
 [
-"Photometric data",
+"Photometric Data",
 "Light engine luminous output: 20,000 lumens\nFixture luminous output: 6,900 lumens\nCRI (Color Rendering Index): >85\nCQS (Color Quality Scale): >90\nTM-30 Rf (IES TM-30-15 Fidelity Index): >84\nTM-30 Rg (IES TM-30-15 Gamut Index): >111\nTLCI (Television Lighting Consistency Index): >85\nCCT: 5500 K (+/- 250 K)\nFixture luminous output: 5,900 lumens\nCRI (Color Rendering Index): >90\nCQS (Color Quality Scale): >87\nTM-30 Rf (IES TM-30-15 Fidelity Index): >84\nTM-30 Rg (IES TM-30-15 Gamut Index): >106\nTLCI (Television Lighting Consistency Index): >87\nCCT: 6000 K (+/- 250 K)"
 ],
 [
@@ -9735,7 +19384,7 @@ window.MORE = {
 "Housing: Die-cast aluminum\nColor: Black or white variant\nProtection rating: IP65"
 ],
 [
-"Gobos and color frame",
+"Gobos and Color Frame",
 "Gobo size : A size, 100 mm OD, 75 mm image* Gobo size: B size, 86 mm OD, 64.5 mm image*\nColor frame size: 159 x 159 mm (6.25 in. x 6.25 in.)*Gobo holder not included."
 ],
 [
@@ -9763,7 +19412,7 @@ window.MORE = {
 "Global CB Certification/IECEE: IEC 60598-2-17 (IEC 60598-1)\nEU safety: EN 60598-2-17 (EN 60598-1), EN 62471, EN62493\nEU EMC: EN 55015, EN 55032, EN 55035, EN 61000-3-2, EN 61000-3-3, EN 61547\nUS safety: UL 1573\nUS EMC: FCC Part 15 Class B\nCanadian safety: CSA C22.2 No. 166\nCanadian EMC: ICES-3 (B)/NMB-3 (B); ICES-5 (B)/ NMB-5 (B)\nAustralia/NZ: RCM"
 ],
 [
-"Included items",
+"Included Items",
 "Mounting bracket User manual"
 ],
 [
@@ -9777,11 +19426,11 @@ window.MORE = {
 "Width: 372.3 mm (14.66 in.)Height (head forward): 499.30 mm (19.66 in.)Depth: 404.90 mm (15.94 in.)Weight: 14.0 kg (30.86 lbs.)"
 ],
 [
-"Dynamic effects",
+"Dynamic Effects",
 "Dimmer/Shutter: 0 - 100% continuous dimming, regular and random strobe, instant open and blackoutDimming options: Choice of four dimming curvesColor Mixing: RGB(ALC), independently variable 0 - 100%Color Temperature Control: Variable 1,850 – 12,500 KTint Control: Variable green-magenta shift Δuv -0.05 – +0.05"
 ],
 [
-"Control and programming",
+"Control and Programming",
 "Control Protocols: DMX and RDMDMX Modes: Compact, Basic & Direct DMX Channels: 11, 17 & 1716-bit Controllable Parameters: Dimming and Color Mixing Setting and Addressing: Display Menu, NFC or RDM Local User Interface: Backlit LCD Display with integrated NFC antennaQuick Focus Manual Control: Rotary Encoder Fixture identification: User-settable ID number DMX Compliance: USITT DMX512-A RDM Compliance: ANSI/ESTA E1.20DMX/RDM Transceiver: Galvanic-isolated RS-485DMX/RDM Daisy-Chain Limit: 32 fixtures"
 ],
 [
@@ -9789,7 +19438,7 @@ window.MORE = {
 "Front Lens Diameter: 200 mm (7.87 in.) Zoom Range: 1:5.6 Full Zoom Range at Half Peak (Beam Angle): 9° - 50° Full Zoom Range at Tenth Peak (Field Angle): 17° - 66°Light Source: 500 W RGBALC COB LEDMax. Total LED Engine Power: 500 WMinimum LED lifetime: > 20.000 hours (to > 70% luminous output)* *Figure obtained under manufacturer's test conditions"
 ],
 [
-"Photometric data",
+"Photometric Data",
 "Light Engine Luminous Output: 15,500 lumens Fixture Luminous Output Wide: 13,100 lumens Fixture Luminous Output Narrow: 5,600 lumensCCT: Variable 1,850 K – 12,500 K (+/- 200 K)CRI (Color Rendering Index) high output mode: ≥90CRI (Color Rendering Index) high quality mode: ≥98CQS (Color Quality Scale) high output mode: ≥85CQS (Color Quality Scale) high quality mode: ≥95TM-30 Rf (IES TM-30-15 Fidelity Index) high output mode: ≥86TM-30 Rf (IES TM-30-15 Fidelity Index) high quality mode: ≥95TM-30 Rg (IES TM-30-15 Gamut Index) high output mode: ≥107TM-30 Rg (IES TM-30-15 Gamut Index) high quality mode: ≥104TLCI (Television Lighting Consistency Index) high output mode: ≥98TLCI (Television Lighting Consistency Index) high quality mode: ≥98LED Refresh Rate: 3,600 Hz with fine adjustment (+/- 2%)"
 ],
 [
@@ -9813,7 +19462,7 @@ window.MORE = {
 "Cooling: Forced air (temperature regulated, low noise, user definable levels)\nMaximum ambient temperature (Ta max.): 40° C (104° F)\nMinimum ambient temperature (Ta min.): 0° C (32° F)\nMaximum surface temperature, steady state, at 40° C ambient: 68° C (154.4° F)\nTotal heat dissipation (calculated, +/- 10%): 1808 BTU/hr"
 ],
 [
-"Acoustic data",
+"Acoustic Data",
 "Sound Pressure Level (LpA) @ 1m (default regulated high fan mode, full output): 26.7dB(A)\nSound Pressure Level (LpA) @ 1m (regulated medium fan mode, full output): 21.1 dB(A\nSound Pressure Level (LpA) @ 1 m (regulated low fan mode, full output): 18.9 dB(A)"
 ],
 [
@@ -9825,7 +19474,7 @@ window.MORE = {
 "Global CB Certification/IECEE: IEC 60598-2-17 (IEC 60598-1)\nEU safety: EN 60598-2-17 (EN 60598-1), EN 62471, EN 62493\nEU EMC: EN 55015; EN 55032; EN 55035; EN 61547; EN 61000-3-3\nUS safety: UL 1573\nUS EMC: FCC Part 15 Class B\nCanadian safety: CSA C22.2 No. 166\nCanadian EMC: ICES-003 Class B, ICES-005 Class B\nAustralia/NZ: RCM\nUnited Kingdom: UKCA\nThailand: TISI 1955-2551\nKorea: KS C 9832, KS C 9835"
 ],
 [
-"Included items",
+"Included Items",
 "Adjustable Mounting Bracket4 leaf Anti-Reflective Manual Barn Door SystemColor Filter FrameMulti-Language Safety and Installation Manual"
 ],
 [
@@ -9839,11 +19488,11 @@ window.MORE = {
 "Length: 312 mm (12.3 in.)\nWidth: 287 mm (11.3 in.)\nHeight: 401 mm (15.8 in.) with bracket\nWeight: 7.8 kg (17.2 lbs.)"
 ],
 [
-"Dynamic effects",
+"Dynamic Effects",
 "Color mixing: RGBW\nColor presets: 48 color presets, virtual color wheel effects\nZoom: Motorized\nColor temperature control: Variable 1,800 – 12,850K\nElectronic dimming: 0 - 100%, four dimming curve options\nStrobe and pulse effects: Variable speed and action, random strobe\nElectronic shutter effect: Instant open and blackout"
 ],
 [
-"Control and programming",
+"Control and Programming",
 "Control options: DMX, RDM\n16-bit fine control: Dimming, RGB, zoom\nLED color management modes: Raw, extended and calibrated\nDMX address setting: Control panel with OLED display\nDMX channels: 14\nDMX compliance: USITT DMX512-A\nRDM compliance: ANSI/ESTA E1.20\nFirmware update: via DMX using Martin Companion"
 ],
 [
@@ -9851,7 +19500,7 @@ window.MORE = {
 "Light source: 7 x 40 W RGBW Osram LEDs\nMinimum LED lifetime: 50,000 hours (to >70% luminous output)*\nBeam angle (half-peak): 4.2° - 38.7°\nField angle (one-tenth peak): 5.1° - 58.6°\nCutoff angle (3%): 5.7° - 69.6°\nBinning: Tight color and flux binning\nCalibration: Full Gamut Color Calibration*Figure obtained under manufacturer's test conditions"
 ],
 [
-"Photometric data",
+"Photometric Data",
 "Wide beam: 3,525 lumens\nNarrow beam: 1,445 lumens\nFixture Center Intensity Narrow Beam: 390,083 cd\nFixture Center Intensity Wide beam: 9,957 cd\nCRI (Color Rendering Index) : >70\nCQS (Color Quality Scale): 83\nTM-30 Rf (IES TM-30-15 Fidelity Index): 77\nTM-30 Rg (IES TM-30-15 Gamut Index): 117\nTLCI (Television Lighting Consistency Index): 61\nCCT: 6,500 K\nLED refresh rate - Standard Mode: 3600 Hz\nLED refresh rate - Theatre Mode: 19200 Hz\n*All Photometric Data measured in steady state (30 minutes warm-up time) at 25°C ambient."
 ],
 [
@@ -9875,7 +19524,7 @@ window.MORE = {
 "Cooling: Forced air (temperature regulated, low noise)\nTotal heat dissipation (calculated): 1170 BTU/hr.\nMaximum surface temperature: 65° C (149° F)\nMaximum ambient temperature (Ta max.): 40° C (104° F)\nMinimum ambient temperature (Ta min.): -10° C (14° F)"
 ],
 [
-"Acoustic data",
+"Acoustic Data",
 "Sound Pressure Level (LpA) @ 1 m (default regulated fan mode, full output): 37.1 dB(A)\nSound Pressure Level (LpA) @ 1 m (constant fan mode ultra low): 33.0 dB(A)"
 ],
 [
@@ -9887,7 +19536,7 @@ window.MORE = {
 "Global CB Certification/IECEE: IEC 60598-2-17 (IEC 60598-1)\nEU safety: EN 60598-2-17 (EN 60598-1), EN 62471, EN 62493\nEU EMC: EN 55015; EN 55032; EN 55035; EN 61000-3-2, EN 61000-3-3, EN 61547\nUS safety: UL 1573\nUS EMC: FCC Part 15 Class B\nCanadian safety: CSA C22.2 No. 166\nCanadian EMC: ICES-003 Class B, ICES-005 Class B\nAustralia/NZ: RCM\nUnited Kingdom: UKCA"
 ],
 [
-"Included items",
+"Included Items",
 "Adjustable mounting bracket Safety and Installation Manual"
 ],
 [
@@ -9901,11 +19550,11 @@ window.MORE = {
 "Length: 315 mm (12.4 in.)\nWidth: 285 mm (11.3 in.)\nHeight: 398 mm (15.7 in.) with bracket\nWeight: 9.1 kg (20.1 lbs.)"
 ],
 [
-"Dynamic effects",
+"Dynamic Effects",
 "Color mixing: RGBW\nColor presets: 48 color presets, virtual color wheel effects\nZoom: Motorized\nElectronic dimming: 0 - 100%, four dimming curve options\nStrobe and pulse effects: Variable speed and action, random strobe\nElectronic shutter effect: Instant open and blackout\nColor temperature: Variable 1,800 – 12,850 K"
 ],
 [
-"Control and programming",
+"Control and Programming",
 "Control options: DMX, RDM\n16-bit fine control: Dimming, RGB, Zoom\nLED color management modes: Raw, extended and calibrated\nDMX address setting: Control panel with OLED display\nDMX channels: 14\nDMX compliance: USITT DMX512-A\nRDM compliance: ANSI/ESTA E1.20"
 ],
 [
@@ -9913,7 +19562,7 @@ window.MORE = {
 "Light source: 7 x 40 W RGBW Osram LEDs\nMinimum LED lifetime: 50 000 hours (to >70% luminous output)*\nBeam angle (half-peak): 4.4 – 33.3°\nField angle (one-tenth peak): 5.5 – 50.0°\nBinning: Tight color and flux binning\nCalibration: Full Gamut and Color Calibration\nMaximum output: 3,350 lumens*Figure obtained under manufacturer´s test conditions"
 ],
 [
-"Photometric data",
+"Photometric Data",
 "Wide beam: 3,350 lumens\nNarrow beam: 1,626 lumens\nFixture Center Intensity Narrow Beam: 329,058 cd\nFixture Center Intensity Wide beam: 10,141 cd\nCRI (Color Rendering Index) : >70\nCQS (Color Quality Scale): 84\nTM-30 Rf (IES TM-30-15 Fidelity Index): 79\nTM-30 Rg (IES TM-30-15 Gamut Index): 116\nTLCI (Television Lighting Consistency Index): 61\nCCT: 6,500 K\nLED refresh rate - Standard Mode: 3,600 Hz\nLED refresh rate - Theatre Mode: 19,200 Hz *All Photometric Data measured in steady state (30 minutes warm-up time) at 25°C ambient"
 ],
 [
@@ -9937,7 +19586,7 @@ window.MORE = {
 "Cooling: Forced air (temperature regulated, low noise)\nTotal heat dissipation*: 1126 BTU/hr. *Calculated, +/- 10%, at full intensity, full white\nMaximum surface temperature: 71° C (160° F)\nMaximum ambient temperature (Ta max.): 40° C (104° F)\nMinimum ambient temperature (Ta min.): -10°C (14° F)"
 ],
 [
-"Acoustic data",
+"Acoustic Data",
 "Sound Pressure Level (LpA) @ 1 m (default regulated fan mode, full output): 40.9 dB(A)\nSound Pressure Level (LpA) @ 1 m (constant fan mode ultra low): 37.9 dB(A)"
 ],
 [
@@ -9955,11 +19604,11 @@ window.MORE = {
 "Length: 276 mm (10.9 in.)\nWidth: 176 mm (7.0 in.)\nHeight: 356 mm (14.1 in.)\nWeight: 7.3 kg (16.1 lbs.)"
 ],
 [
-"Dynamic effects",
+"Dynamic Effects",
 "Color mixing: RGBW\nColor presets: 48 color presets, virtual color wheel effects\nZoom: Motorized: 4.2 - 58°\nColor temperature control: Variable 1,800 - 12,850 K\nElectronic dimming: 0 - 100%, four dimming curve options\nStrobe and pulse effects: Variable speed and action, random strobe\nElectronic shutter effect: Instant open and blackout\nPan: 540°\nTilt: 260°"
 ],
 [
-"Control and programming",
+"Control and Programming",
 "Control options: DMX, RDM\n16-bit fine control: Dimming, RGB, zoom, pan and tilt\nLED color management modes: Raw, extended and calibrated\nDMX address setting: Control panel with LCD display\nDMX channels: 18\nDMX compliance: USITT DMX512-A\nRDM compliance: ANSI/ESTA E1.20\nFixture software update: USB memory device or over DMX link"
 ],
 [
@@ -9967,7 +19616,7 @@ window.MORE = {
 "Light source: 7 x 40 W RGBW Osram LEDs\nMinimum LED lifetime: 50,000 hours (to >70% luminous output)*\nBeam angle (half-peak): 4.2° - 38.7°\nField angle (one-tenth peak): 5.1° - 58.6°\nCutoff angle (3%): 5.7° - 69.6°\nBinning: Tight color and flux binning\nCalibration: Full Gamut Color Calibration*Figure obtained under manufacturer's test conditions"
 ],
 [
-"Photometric data",
+"Photometric Data",
 "Wide beam: 3900 lumens\nNarrow beam: 1774 lumens\nFixture Center Intensity Narrow Beam: 397783 cd\nFixture Center Intensity Wide beam: 10042 cd\nCRI (Color Rendering Index) : >70\nCQS (Color Quality Scale): 83\nTM-30 Rf (IES TM-30-15 Fidelity Index): 77\nTM-30 Rg (IES TM-30-15 Gamut Index): 117\nTLCI (Television Lighting Consistency Index): 56\nCCT: 6500 Kelvin\nLED refresh rate - Standard Mode: 3600 Hz\nLED refresh rate - Theatre Mode: 19200 Hz\n* All Photometric Data measured in steady state (30 minutes warm-up time) at 25°C ambient."
 ],
 [
@@ -9991,7 +19640,7 @@ window.MORE = {
 "Cooling: Forced air (temperature regulated, low noise)\nTotal heat dissipation (calculated): 1195 BTU/hr. *Calculated, +/- 10%, at full intensity, full white\nMaximum ambient temperature (Ta max.): 40° C (104° F)\nMinimum ambient temperature (Ta min.): -10° C (14° F)"
 ],
 [
-"Acoustic data",
+"Acoustic Data",
 "Sound Pressure Level (LpA) @ 1 m (default regulated fan mode, full output): 37.0 dB(A)\nSound Pressure Level (LpA) @ 1 m (constant fan mode ultra low): 34.3 dB(A)"
 ],
 [
@@ -10003,7 +19652,7 @@ window.MORE = {
 "Global CB Certification/IECEE: IEC 60598-2-17 (IEC 60598-1)\nEU safety: EN 60598-2-17 (EN 60598-1), EN 62471, EN 62493\nEU EMC: EN 55015; EN 55032; EN 55035; EN 61000-3-2, EN 61000-3-3, EN 61547\nUS safety: UL 1573\nUS EMC: FCC Part 15 Class B\nCanadian safety: CSA C22.2 No. 166\nCanadian EMC: ICES-003 Class B, ICES-005 Class B\nAustralia/NZ: RCM\nUnited Kingdom: UKCA"
 ],
 [
-"Included items",
+"Included Items",
 "Safety and Installation Manual\nMartin Omega bracket for rigging clamp attachment : P/N 91602001"
 ],
 [
@@ -10017,11 +19666,11 @@ window.MORE = {
 "Length: 375 mm (14.8 in.)\nWidth: 217 mm (8.5 in.)\nHeight: 564 mm (22.2 in.)\nWeight: 17kg (38.0 lbs)"
 ],
 [
-"Dynamic effects",
+"Dynamic Effects",
 "Color mixing: CMY, independently variable 0-100%\nColor wheel: 9 color filters plus open\nBeam effects: Rotating three-facet prism\nRotating gobo wheel: 7 gobos plus open, wheel rotation, gobo rotation, indexing and shake\nStatic gobo wheel: 9 gobos plus open, wheel indexing, rotation and shake\nIris: 0-100%\nZoom: Motorized\nElectronic dimming: 0 - 100%, four dimming curve options\nElectronic shutter effect: Strobe effect, pulse effects, instant open and blackout\nPan: 540°, coarse & fine control and speed\nTilt: 260°, coarse & fine control and speed\nFocus: Motorized"
 ],
 [
-"Control and programming",
+"Control and Programming",
 "Control options: DMX\nSetting and addressing: Control panel with backlit LCD display\n16-bit control: Dimming, pan and tilt\nDMX channels: 21\nDMX compliance: USITT DMX512/1990\nRDM compliance: ANSI/ESTA E1.20\nTransceiver: Opto-isolated RS-485"
 ],
 [
@@ -10029,7 +19678,7 @@ window.MORE = {
 "Zoom range: 13° - 28°\nLight source: 260W LED engine\nMinimum LED lifetime: 20,000 hours (to >70% luminous output)*\nBinning: Tight color and flux binning\n*Manufacturer´s figure obtained under manufacturer´s test conditions."
 ],
 [
-"Photometric data",
+"Photometric Data",
 "Light engine luminous output: 20,000 lumens\nFixture luminous output: 9,500 lumens\nCRI (Color Rendering Index) : >70\nColor Temperature: 6,500 K\nLED refresh rate : 1200 Hz\n* All Photometric Data measured in steady state (30 minutes warm-up time) at 25°C ambient."
 ],
 [
@@ -10065,7 +19714,7 @@ window.MORE = {
 "Global CB Certification/IECEE: IEC 60598-2-17 (IEC 60598-1)\nEU safety: EN 60598-2-17 (EN 60598-1), EN 62471, EN 62493\nEU EMC: EN 55015; EN 55032; EN 55103-2; EN 61000-3-2,-3; EN 61547\nUS safety: UL 1573\nUS EMC: FCC Part 15 Class B\nCanadian safety: CSA C22.2 No. 166\nCanadian EMC: ICES-003 Class B, ICES-005 Class B\nAustralia/NZ: RCM"
 ],
 [
-"Included items",
+"Included Items",
 "Power cable, 1.5 m (4.9 ft.) 18AWG/0.75 mm2 without mains plugOmega brackets for rigging clamp attachment"
 ],
 [
@@ -10079,11 +19728,11 @@ window.MORE = {
 "Length: 379 mm (14.9 in.)\nWidth: 237 mm (9.3 in.)\nHeight: 632 mm (24.9 in)\nWeight: 22.5 kg (49.6lbs)"
 ],
 [
-"Dynamic effects",
+"Dynamic Effects",
 "Color mixing: CMY, independently variable 0-100%\nColor wheel: 9 color filters plus open\nRotating gobo wheel: 7 gobos plus open, wheel rotation, gobo rotation, indexing and shake\nStatic gobo wheel: 9 gobos plus open, wheel indexing, rotation and shake\nIris: 0-100%\nZoom: Motorized\nFraming: Rotatable framing module, +/- 45°, with 4 individually controllable full framing blades with variable angle and position.\nPrism: Rotating/indexing three-facet prism\nElectronic dimming: 0 - 100%, four dimming curve options\nElectronic shutter effect: Strobe effect, pulse effects, instant open and blackout\nPan: 540°, coarse & fine control and speed\nTilt: 260°, coarse & fine control and speed\nFocus: Motorized"
 ],
 [
-"Control and programming",
+"Control and Programming",
 "Control options: DMX\nSetting and addressing: Control panel with backlit LCD display\n16-bit control: Dimming, pan and tilt\nDMX channels: 30\nDMX compliance: USITT DMX512/1990\nRDM compliance: ANSI/ESTA E1.20\nTransceiver: Opto-isolated RS-485"
 ],
 [
@@ -10091,7 +19740,7 @@ window.MORE = {
 "Front lens diameter: 110 mm\nZoom range: 10° - 30°\nLight source: 300W LED engine\nMinimum LED lifetime: 20000 hours (to >70% luminous output)*\nBinning: Tight color and flux binning\n*Manufacturer´s figure obtained under manufacturer´s test conditions"
 ],
 [
-"Photometric data",
+"Photometric Data",
 "Light engine luminous output: 26500 lumens\nFixture luminous output: 10000 lumens\nCRI (Color Rendering Index) : >70\nColor Temperature: 6,500 K\nLED refresh rate : 1200 Hz\n* All Photometric Data measured in steady state (30 minutes warm-up time) at 25°C ambient."
 ],
 [
@@ -10127,7 +19776,7 @@ window.MORE = {
 "Global CB Certification/IECEE: IEC 60598-2-17 (IEC 60598-1)\nEU safety: EN 60598-2-17 (EN 60598-1), EN 62471, EN 62493\nEU EMC: EN 55015; EN 55032; EN 55035; EN 61000-3-2,-3; EN 61547\nUS safety: UL 1573\nUS EMC: FCC Part 15 Class B\nCanadian safety: CSA C22.2 No. 166\nCanadian EMC: ICES-003 Class B, ICES-005 Class B\nAustralia/NZ: RCM"
 ],
 [
-"Included items",
+"Included Items",
 "2 x Omega brackets for rigging clamp attachment"
 ],
 [
@@ -10141,11 +19790,11 @@ window.MORE = {
 "Weight: 32.3 kg (71.3 lbs)\nMinimum center-to-center distance in side-by-side installation: 660 mm (26.0 in.)\nLength (head): 544 mm (21.5 in.)\nLength (base): 416 mm (16.4 in.)\nWidth (base): 290 mm (11.4 in.)\nWidth (across yoke): 390 mm (15.4 in.)\nHeight (head straight up): 734 mm (28.9 in.)\nHeight (maximum): 745 mm (29.4 in.)"
 ],
 [
-"Dynamic effects",
+"Dynamic Effects",
 "Color mixing: CMY, independently variable 0-100%\nColor wheel: 7 color filters plus open\nGobo animation: Animation wheel, indexing, continuous rotation with variable speed and direction\nRotating gobo wheel: 7 gobos plus open, wheel rotation, gobo rotation, indexing and shake\nStatic gobo wheel: 8 gobos plus open, wheel indexing, rotation and shake\nIris: 0-100%\nZoom: Motorized\nColor temperature control: Variable 6500 - 2700 K\nFraming: Rotatable framing module, +/-60°, with 4 individually controllable full framing blades with variable angle and position.\nPrism: 2 rotating/indexing prisms (4-facet circular prism and 6-facet linear)\nFrost: Heavy Frost - for wash effects\nElectronic dimming: 0 - 100%, four dimming curve options\nElectronic shutter effect: Strobe effect, pulse effects, instant open and blackout\nPan: 540°, coarse & fine control and speed\nTilt: 260°, coarse & fine control and speed\nFocus: Motorized"
 ],
 [
-"Control and programming",
+"Control and Programming",
 "Control options: DMX\nSetting and addressing: Control panel with backlit LCD display\n16-bit control: Dimming, CMY, CTO, Zoom, Focus, Pan and Tilt\nDMX channels: 41\nDMX compliance: USITT DMX512/1990\nRDM compliance: ANSI/ESTA E1.20\nTransceiver: Opto-isolated RS-485"
 ],
 [
@@ -10153,7 +19802,7 @@ window.MORE = {
 "Front lens diameter: 120 mm (4.75 in.)\nZoom range: 6° - 45° (1:7.5)\nLight source: 550 W LED engine\nMinimum LED lifetime: 20000 hours (to >70% luminous output)*\nBinning: Tight color and flux binning\n*Manufacturer´s figure obtained under manufacturer´s test conditions"
 ],
 [
-"Photometric data",
+"Photometric Data",
 "Color Temperature: 2,700 - 6,500 K\nLight engine luminous output: 37,000 lumens\nLED refresh rate : 3600 Hz\nFixture luminous output: 19,000 lumens\nCRI (Color Rendering Index): >70\nCQS (Color Quality Scale): >67\nTM-30 Rf (IES TM-30-15 Fidelity Index): >65\nTM-30 Rg (IES TM-30-15 Gamut Index): >96\nTLCI (Television Lighting Consistency Index): >45\nCCT: 6800 K (+/- 250 K)\nPeak Luminous Intensity: 1,102,000 cd\nFixture luminous output: 13,000 lumens\nCRI (Color Rendering Index): >79\nCQS (Color Quality Scale): >74\nTM-30 Rf (IES TM-30-15 Fidelity Index): >75\nTM-30 Rg (IES TM-30-15 Gamut Index): >98\nTLCI (Television Lighting Consistency Index): >56\nCCT: 6500 K (+/- 250 K)\nPeak Luminous Intensity: 783,000 cd"
 ],
 [
@@ -10181,7 +19830,7 @@ window.MORE = {
 "Cooling: Forced air (temperature regulated, low noise)\nMaximum ambient temperature (Ta max.): 40° C\nMinimum ambient temperature (Ta min.): 0° C\nMaximum surface temperature, steady state, at 40° C ambient: 75° C (167° F)\nTotal heat dissipation (calculated, +/- 10%): 2660 BTU/hr."
 ],
 [
-"Acoustic data",
+"Acoustic Data",
 "Sound Pressure Level (LpA) @ 1 m (default regulated fan mode, full output): 46.1 dB(A)\nSound Pressure Level (LpA) @ 1 m (constant fan mode ultra low): 39.1 dB(A)"
 ],
 [
@@ -10193,7 +19842,7 @@ window.MORE = {
 "Global CB Certification/IECEE: IEC 60598-2-17 (IEC 60598-1)\nEU safety: EN 60598-2-17 (EN 60598-1), EN 62471, EN 62493\nEU EMC: EN 55015; EN 55032; EN 55035; EN 61000-3-2,-3; EN 61547\nUS safety: UL 1573\nUS EMC: FCC Part 15 Class B\nCanadian safety: CSA C22.2 No. 166\nCanadian EMC: ICES-003 Class B, ICES-005 Class B\nAustralia/NZ: RCM"
 ],
 [
-"Included items",
+"Included Items",
 "Two omega brackets with 1/4 turn fasteners for rigging clamp attachment: 2 x P/N 91602001"
 ],
 [
@@ -10207,11 +19856,11 @@ window.MORE = {
 "Weight: 31.3 kg (69.0 lbs.)\nMinimum center-to-center distance in side-by-side installation: 660 mm (26.0 in.)\nLength (head): 544 mm (21.5 in.)\nLength (base): 416 mm (16.4 in.)\nWidth (base): 290 mm (11.4 in.)\nWidth (across yoke): 390 mm (15.4 in.)\nHeight (head straight up): 734 mm (28.9 in.)\nHeight (maximum): 745 mm (29.4 in.)"
 ],
 [
-"Dynamic effects",
+"Dynamic Effects",
 "Color mixing: CMY, independently variable 0-100%\nColor wheel: 7 color filters plus open\nGobo animation: Animation wheel, indexing, continuous rotation with variable speed and direction\nRotating gobo wheel: 7 gobos plus open, wheel rotation, gobo rotation, indexing and shake\nSecond rotating gobo wheel: 7 gobos plus open, wheel rotation, gobo rotation, indexing and shake\nStatic gobo wheel: 8 gobos plus open, wheel indexing, rotation and shake\nIris: 0-100%\nZoom: Motorized\nColor temperature control: Variable 6500 - 2700 K\nPrism: 2 rotating/indexing prisms (4-facet circular and 6-facet linear)\nFrost: Heavy frost effect\nElectronic dimming: 0 - 100%, four dimming curve options\nElectronic shutter effect: Strobe effect, pulse effects, instant open and blackout\nPan: 540°, coarse & fine control and speed\nTilt: 260°, coarse & fine control and speed\nFocus: Motorized"
 ],
 [
-"Control and programming",
+"Control and Programming",
 "Control options: DMX\nSetting and addressing: Control panel with backlit LCD display\n16-bit control: Dimming, CMY, CTO, Zoom, Focus, Pan and Tilt\nDMX channels: 35\nDMX compliance: USITT DMX512/1990\nRDM compliance: ANSI/ESTA E1.20\nTransceiver: Opto-isolated RS-485"
 ],
 [
@@ -10219,7 +19868,7 @@ window.MORE = {
 "Front lens diameter: 120 mm (4.75 in.)\nZoom range: 6° - 45° (1:7.5)\nLight source: 550 W LED engine\nMinimum LED lifetime: 20000 hours (to >70% luminous output)*\nBinning: Tight color and flux binning\n*Manufacturer´s figure obtained under manufacturer´s test conditions"
 ],
 [
-"Photometric data",
+"Photometric Data",
 "Color Temperature: 2,700 - 6,500 K\nLight engine luminous output: 37,000 lumens\nLED refresh rate : 3600 Hz\nFixture luminous output: 19,000 lumens\nCRI (Color Rendering Index): >70\nCQS (Color Quality Scale): >67\nTM-30 Rf (IES TM-30-15 Fidelity Index): >65\nTM-30 Rg (IES TM-30-15 Gamut Index): >96\nTLCI (Television Lighting Consistency Index): >45\nCCT: 6800 K (+/- 250 K)\nPeak Luminous Intensity: 1,102,000 cd\nFixture luminous output: 13,000 lumens\nCRI (Color Rendering Index): >79\nCQS (Color Quality Scale): >74\nTM-30 Rf (IES TM-30-15 Fidelity Index): >75\nTM-30 Rg (IES TM-30-15 Gamut Index): >98\nTLCI (Television Lighting Consistency Index): >56\nCCT: 6500 K (+/- 250 K)\nPeak Luminous Intensity: 783,000 cd"
 ],
 [
@@ -10247,7 +19896,7 @@ window.MORE = {
 "Cooling: Forced air (temperature-regulated, low noise)\nMaximum ambient temperature (Ta max.): 40° C (104° F)\nMinimum ambient temperature (Ta min.): 5° C (41° F)\nMaximum surface temperature, steady state, at 40° C ambient: 75° C (167° F)\nMaximum total heat dissipation, calculated, +/- 10%: 2920 BTU/hr."
 ],
 [
-"Acoustic data",
+"Acoustic Data",
 "Sound Pressure Level (LpA) @ 1 m (default regulated fan mode, full output): 46.1 dB(A)\nSound Pressure Level (LpA) @ 1 m (constant fan mode ultra low): 39.1 dB(A)"
 ],
 [
@@ -10259,7 +19908,7 @@ window.MORE = {
 "Global CB Certification/IECEE: IEC 60598-2-17 (IEC 60598-1)\nEU safety: EN 60598-2-17 (EN 60598-1), EN 62471, EN62493\nEU EMC: EN 55015, EN 55032, EN 55035, EN 61000-3-2, EN 61000-3-3, EN 61547\nUS safety: UL 1573\nUS EMC: FCC Part 15 Class B\nCanadian safety: CSA C22.2 No. 166\nCanadian EMC: ICES-3 (B) / NMB-3 (B); ICES-5 (B) / NMB-5 (B)\nAustralia/NZ: RCM"
 ],
 [
-"Included items",
+"Included Items",
 "Two omega brackets with 1/4 turn fasteners for rigging clamp attachment: 2 x P/N 91602001"
 ],
 [
@@ -10273,11 +19922,11 @@ window.MORE = {
 "Weight: 39.7 kg (87.3 lbs.)\nLength (head): 542 mm (21.3 in.)\nLength (base): 436 mm (17.1 in.)\nWidth (base): 314 mm (12.3 in.)\nWidth (across yoke): 450 mm (17.7 in.)\nHeight (head straight up): 759 mm (29.8 in)\nHeight (maximum): 767 mm (30.2 in)"
 ],
 [
-"Dynamic effects",
+"Dynamic Effects",
 "Color mixing: CMY, independently variable 0-100%\nColor wheel: 7 color filters plus open (incl, Spectral Enhancement Filter)\nGobo animation: Animation wheel, indexing, continuous rotation with variable speed and direction, shake (flow)\nRotating gobo wheel: 7 gobos plus open, wheel rotation, gobo rotation, indexing and shake\nStatic gobo wheel: 8 gobos plus open, wheel indexing, rotation and shake\nIris: 0-100%\nZoom: Motorized\nColor temperature control: Variable 6,500 - 2,700 K\nFraming: Rotatable framing module, +/-60°, with 4 individually controllable full framing blades with variable angle and position.\nPrism: 2 rotating/indexing prisms (4-facet circular prism and 6-facet linear)\nFrost: Soft frost effect and heavy frost effect\nElectronic dimming: 0 - 100%, four dimming curve options\nElectronic shutter effect: Strobe effect, pulse effects, instant open and blackout\nPan: 540°, coarse & fine control and speed\nTilt: 270°, coarse & fine control and speed\nFocus: Motorized"
 ],
 [
-"Control and programming",
+"Control and Programming",
 "Control options: DMX, RDM, Art-Net, sACN\nProtocol detection: Automatic\nSetting and addressing: Control panel with backlit LCD display and battery powered operation\n16-bit control: Dimming, CMY, CTO, Zoom, Focus, Framing, Gobo Rotation/Indexing, Pan and Tilt\nDMX channels: Basic 42 Extended 54\nDMX compliance: USITT DMX512/1990\nRDM compliance: ANSI/ESTA E1.20\nArt-Net Compliance: Art-Net 1, 2, 3 and 4; including RDM over Art-Net\nsACN Compliance: ANSI E1.31 - 2016\nTransceiver: Opto-isolated RS-485"
 ],
 [
@@ -10285,15 +19934,15 @@ window.MORE = {
 "Front lens diameter: 120 mm (4.75 in.)\nZoom range: 5.4° to 44° (1:8)\nLight source: 680 W LED engine\nMinimum LED lifetime: 20,000 hours (to >70% luminous output)*\nBinning: Tight color and flux binning*Manufacturer's figure obtained under manufacturer's test conditions"
 ],
 [
-"Photometric data",
+"Photometric Data",
 "Light engine luminous output: 41,600 lumens\nLED refresh rate : 3,600 Hz"
 ],
 [
-"Photometric data with spectral enhancement filter",
+"Photometric Data With Spectral Enhancement Filter",
 "Fixture luminous output: 16,420 lumens\nCRI (Color Rendering Index): 90\nCQS (Color Quality Scale): 88\nTM-30 Rf (IES TM-30-15 Fidelity Index): 87\nTM-30 Rg (IES TM-30-15 Gamut Index): 106\nTLCI (Television Lighting Consistency Index): 73\nCCT: 6400 K (+/- 250 K)"
 ],
 [
-"Photometric data standard",
+"Photometric Data Standard",
 "Fixture luminous output: 26,000 lumens\nCRI (Color Rendering Index): 70\nCQS (Color Quality Scale): 68\nTM-30 Rf (IES TM-30-15 Fidelity Index): 71\nTM-30 Rg (IES TM-30-15 Gamut Index): 94\nTLCI (Television Lighting Consistency Index): 46\nCCT: 6500 K (+/- 250 K)\nPeak Luminous Intensity: 1,393,059 cd (narrow)"
 ],
 [
@@ -10321,7 +19970,7 @@ window.MORE = {
 "Cooling: Forced air (temperature regulated, low noise)\nMaximum ambient temperature (Ta max.): 40° C\nMinimum ambient temperature (Ta min.): -20° C\nMaximum surface temperature, steady state, at 40° C ambient: 75° C (167° F)\nTotal heat dissipation (calculated, +/- 10%): 3375 BTU/hr"
 ],
 [
-"Acoustic data",
+"Acoustic Data",
 "Sound Pressure Level (LpA) @ 1 m (default regulated fan mode, full output): 44.3 dB(A)\nSound Pressure Level (LpA) @ 1 m (constant fan mode ultra low): .38.3 dB(A)"
 ],
 [
@@ -10333,7 +19982,7 @@ window.MORE = {
 "Global CB Certification/IECEE: IEC 60598-2-17 (IEC 60598-1)\nEU safety: EN 60598-2-17 (EN 60598-1), EN 62471, EN 62493\nEU EMC: .EN 55015; EN 55032; EN 55035; EN 61000-3-2,-3; EN 61547\nUS safety: UL 1573\nUS EMC: FCC Part 15 Class B\nCanadian safety: CSA C22.2 No. 166\nCanadian EMC: ICES-003 Class B, ICES-005 Class B\nAustralia/NZ: RCM\nKorea: KS C 9832, KS C 9835"
 ],
 [
-"Included items",
+"Included Items",
 "Two omega brackets with 1/4 turn fasteners for rigging clamp attachment: 2 x P/N 91602001Anti-Tamper Environmental Protection Box"
 ],
 [
@@ -10347,11 +19996,11 @@ window.MORE = {
 "Weight: 41.0 kg (90.4 lbs.)\nMinimum center-to-center distance in side-by-side installation: 730 mm (28.8 in.)\nLength (head): 608 mm (24.0 in.)\nLength (base): 416 mm (16.4 in.)\nWidth (base): 290 mm (11.4 in.)\nWidth (across yoke): 431 mm (17.0 in.)\nHeight (head straight up): 802 mm (31.6 in.)\nHeight (maximum): 851 mm (33.5 in)"
 ],
 [
-"Dynamic effects",
+"Dynamic Effects",
 "Color mixing: CMY, independently variable 0-100%\nColor wheel: 6 color filters plus open\nGobo animation: Animation wheel, indexing, continuous rotation with variable speed and direction\nRotating gobo wheel: 6 gobos plus open, wheel rotation, gobo rotation, indexing and shake\nStatic gobo wheel: 7 gobos plus open, wheel indexing, rotation and shake\nIris: 0-100%\nZoom: Motorized\nColor temperature control: Variable 6500 - 2700 K\nFraming: Rotatable framing module, +/-60°, with 4 individually controllable full framing blades with variable angle and position.\nPrism: 2 rotating/indexing prisms (4-facet circular prism and 6-facet linear)\nFrost: Soft frost effect and heavy frost effect\nElectronic dimming: 0 - 100%, four dimming curve options\nElectronic shutter effect: Strobe effect, pulse effects, instant open and blackout\nPan: 540°, coarse & fine control and speed\nTilt: 260°, coarse & fine control and speed\nFocus: Motorized"
 ],
 [
-"Control and programming",
+"Control and Programming",
 "Control options: DMX\nSetting and addressing: Control panel with backlit LCD display\n16-bit control: Dimming, CMY, CTO, Zoom, Focus, Pan and Tilt\nDMX channels: 42\nDMX compliance: USITT DMX512/1990\nRDM compliance: ANSI/ESTA E1.20\nTransceiver: Opto-isolated RS-485"
 ],
 [
@@ -10359,7 +20008,7 @@ window.MORE = {
 "Front lens diameter: 160 mm (6.3 in.)\nZoom range: 7° - 56° (1:8)\nLight source: 800 W LED engine\nMinimum LED lifetime: 20000 hours (to >70% luminous output)*\nBinning: Tight color and flux binning\n*Manufacturer´s figure obtained under manufacturer´s test conditions"
 ],
 [
-"Photometric data",
+"Photometric Data",
 "Light engine luminous output: 70,000 lumens\nLED refresh rate : 3600 Hz\nFixture luminous output: 35,000 lumens\nCRI (Color Rendering Index): >70\nCQS (Color Quality Scale): >67\nTM-30 Rf (IES TM-30-15 Fidelity Index): >65\nTM-30 Rg (IES TM-30-15 Gamut Index): >93\nTLCI (Television Lighting Consistency Index): >44\nCCT: 6900 K (+/- 250 K)\nPeak Luminous Intensity: 1,870,000 cd\nFixture luminous output: 25,000 lumens\nCRI (Color Rendering Index): >79\nCQS (Color Quality Scale): >76\nTM-30 Rf (IES TM-30-15 Fidelity Index): >77\nTM-30 Rg (IES TM-30-15 Gamut Index): >98\nTLCI (Television Lighting Consistency Index): >57\nCCT: 6500 K (+/- 250 K)\nPeak Luminous Intensity: 1,276,000 cd"
 ],
 [
@@ -10387,7 +20036,7 @@ window.MORE = {
 "Cooling: Forced air (temperature regulated, low noise)\nMaximum ambient temperature (Ta max.): 40° C\nMinimum ambient temperature (Ta min.): 0° C\nMaximum surface temperature, steady state, at 40° C ambient: 75° C (167° F)\nTotal heat dissipation (calculated, +/- 10%): 4340 BTU/hr."
 ],
 [
-"Acoustic data",
+"Acoustic Data",
 "Sound Pressure Level (LpA) @ 1 m (default regulated fan mode, full output): 41.4 dB(A)\nSound Pressure Level (LpA) @ 1 m (constant fan mode ultra low): 37.7 dB(A)"
 ],
 [
@@ -10399,7 +20048,7 @@ window.MORE = {
 "Global CB Certification/IECEE: IEC 60598-2-17 (IEC 60598-1)\nEU safety: EN 60598-2-17 (EN 60598-1), EN 62471, EN 62493\nEU EMC: EN 55015; EN 55032; EN 55035; EN 61000-3-2,-3; EN 61547\nUS safety: UL 1573\nUS EMC: FCC Part 15 Class B\nCanadian safety: CSA C22.2 No. 166\nCanadian EMC: ICES-003 Class B, ICES-005 Class B\nAustralia/NZ: RCM"
 ],
 [
-"Included items",
+"Included Items",
 "Two omega brackets with 1/4 turn fasteners for rigging clamp attachment: 2 x P/N 91602001"
 ],
 [
@@ -10407,7 +20056,7 @@ window.MORE = {
 "Conversion kits Framing Module (converts ERA 800 Profile to Performance): P/N 5125961-00 Gobo Wheel 3 Effects Module (converts ERA 800 Performance to Profile): P/N 5131799-00 Optical accessories CRI Boost Filter (CRI >79, installs on gobo wheel): MAR-91614059 Power input cables Power Input Cable, H07RN-F, 2.5 mm2, 14 AWG, bare ends to TRUE1 NAC3FX-W (female), 1.5 m (4.9 ft.) : P/N 91611797 Power Input Cable, H07RN-F, 2.5 mm2, 14 AWG, bare ends to TRUE1 NAC3FX-W (female), 5 m (16.4 ft.): P/N 91611786 Power Input Cable, SJOOW, 12 AWG, bare ends to TRUE1 NAC3FX-W (female), 1.5 m (4.9 ft.): P/N 91610173 Power Input Cable, SJOOW, 12 AWG, bare ends to TRUE1 NAC3FX-W (female), 5 m (16.4 ft.): P/N 91610174 Power relay cables, 16 A Power Relay Cable, H07RN-F, 2.5 mm2, TRUE1 to TRUE1, 0.45 m (1.5 ft.): P/N 91611784 Power Relay Cable, H07RN-F, 2.5 mm2, TRUE1 to TRUE1, 1.2 m (3.9 ft.): P/N 91611785 Power Relay Cable, H07RN-F, 2.5 mm2, TRUE1 to TRUE1, 2.5 m (8.2 ft.): P/N 91611796 Power Relay Cable, SJOOW, 12 AWG, TRUE1 to TRUE1, 0.45 m (1.5 ft.): P/N 91610170 Power Relay Cable, SJOOW, 12 AWG, TRUE1 to TRUE1, 1.2 m (3.9 ft.): P/N 91610171 Power Relay Cable, SJOOW, 12 AWG, TRUE1 to TRUE1, 2.5 m (8.2 ft.): P/N 91610172 Power connectors Cable Connector, Neutrik powerCON TRUE1 NAC3FX-W TOP (female): P/N 91611789HU Cable Connector, Neutrik powerCON TRUE1 NAC3MX-W TOP (male): P/N 91611788HU Installation hardware G-clamp (suspension with fixture hanging vertically downwards only): P/N 91602003 Half-coupler Clamp: P/N 91602005 Quick Trigger Clamp (suspension with fixture hanging vertically downwards only): P/N 91602007 Safety Cable, SWL 60 kg, BGV C1 / DGUV 17, black: P/N 91604006 Safety Cable, SWL 60 kg, BGV C1 / DGUV 17, silver: P/N 91604007T-shape omega bracket with 1/4 turn, PN 91602008"
 ],
 [
-"Verified third-party accessories",
+"Verified Third-Party Accessories",
 "Beam ControlERA 800 Performance Top Hat"
 ]
 ],
@@ -10417,11 +20066,11 @@ window.MORE = {
 "Width (across yoke): 410 mm (16.14 in.) Width (base): 385 mm (15.16 in.) Height (head forward): 516 mm (20.31 in.) Height (maximum): 544 mm (21.42 in.) Depth (head): 216 mm (8.50 in.) Depth (base): 232 mm (9.13 in.) Minimum center-to-center distance in side-by-side installation: 420 mm (17 in.) Weight: 15.60 kg (34.39 lbs)"
 ],
 [
-"Dynamic effects",
+"Dynamic Effects",
 "Beam Dimmer/Shutter: 0 - 100% continuous dimming, regular and random strobe, instant open and blackout Beam Dimming options: Choice of four dimming curves Beam Color Mixing: RGB(W), independently variable 0 - 100% Beam Color Temperature Control: Variable 2,000 – 10,000 K Beam Virtual Color wheel: 48 color presets, continuous rotation & random color Zoom: Motorized with 1:8 zoom ratio Pan: Motorized 540° Tilt: Motorized 268° Beam PixelMapping: individual RGB control of each of the 19 Beam pixels Beam P3 Mix: Videomapping of fixture with variable crossfade between DMX control and video control Aura Dimmer/Shutter: 0 – 100% continuous dimming, regular and random strobe, instant open and blackout Aura Dimming options: Choice of four dimming curves Aura Color Mixing: RGB, independently variable 0 - 100% Aura Color Temperature Control: Variable 2,000 – 10,000 K Aura Virtual Color wheel: 48 color presets, continuous rotation & random color Aura PixelMapping: individual RGB control of each of the 141 Aura pixels Aura P3 Mix: Videomapping of fixture with variable crossfade between DMX control and video controlPre-programmed effects: Two ranges of FX on Beam, Aura or Combination; independent or synchronized/combined; featuring foreground color, background color, speed and direction controlLED Frequency control: Two LED PWM control rates"
 ],
 [
-"Control and programming",
+"Control and Programming",
 "Control Protocols: DMX, RDM, Art-Net, RDM over Art-Net, sACN and Martin P3 Protocol Detection: Automatic DMX Modes: Compact, Basic, Extended, Ludicrous & Compact Direct DMX Channels: 17, 32, 89, 512 & 17Multi-Universe Overflow: No"
 ],
 [
@@ -10429,7 +20078,7 @@ window.MORE = {
 "Front Lens Diameter: 255 mm (10.04 in.) Zoom Range: 1:8 Full Zoom Range at Half Peak (Beam Angle): 6° - 40° Full Zoom Range at Tenth Peak (Field Angle): 7° - 59° Beam Light Source: 19 x 40 W RGBW LED Aura Light Source: 141 x 0.3 W RGB LED Max. Total Beam LED Engine Power: 570 W Max. Total Aura LED Engine Power: 50 W Minimum LED lifetime: > 50.000 hours (to > 70% luminous output)* *Figure obtained under manufacturer's test conditions"
 ],
 [
-"Photometric data",
+"Photometric Data",
 "Light Engine Luminous Output: 19,000 lumens Fixture Luminous Output Wide: 10,500 lumens Fixture Luminous Output Narrow: 8,500 lumens Peak Luminous Intensity Narrow: 940,000 cd CCT: Variable 2,000 K – 10,000 K (+/- 200 K) CRI (Color Rendering Index): ≥ 73 CQS (Color Quality Scale): ≥ 85 TM-30 Rf (IES TM-30-15 Fidelity Index): ≥ 77 TM-30 Rg (IES TM-30-15 Gamut Index): ≥ 117 TLCI (Television Lighting Consistency Index): ≥ 61 Beam LED Refresh Rate: 1,200 Hz and 19,200 Hz mode (DMX controllable) Aura LED Refresh Rate: 1,200 Hz and 4,004 Hz mode (DMX controllable) Binning: Tight color and flux binning Calibration: Full Gamut Color Calibration of Beam and Aura Color Modes: Direct Color Mode, Extended Gamut Mode and Calibrated Color Mode * All Photometric Data measured in steady state (30 minutes warm-up time) at 25°C ambient* All Photometric Data measured at 6500 K white"
 ],
 [
@@ -10453,7 +20102,7 @@ window.MORE = {
 "Cooling: Forced air (temperature regulated, low noise, user-definable levels)\nMaximum ambient temperature (Ta max.): 40° C (104° F)\nMinimum ambient temperature (Ta min.): 5° C (41° F)\nMaximum surface temperature, steady state, at 40° C ambient: 53° C (128° F)\nTotal heat dissipation (calculated, +/- 10%): 1563 BTU/hr."
 ],
 [
-"Acoustic data",
+"Acoustic Data",
 "Sound Pressure Level (LpA) @ 1 m (default regulated fan mode, full output): 32.6 dB(A)\nSound Pressure Level (LpA) @ 1 m (constant fan mode ultra low): 24.6 dB(A)"
 ],
 [
@@ -10465,7 +20114,7 @@ window.MORE = {
 "Global CB Certification/IECEE: IEC 60598-2-17 (IEC 60598-1)\nEU safety: EN 60598-2-17 (EN 60598-1), EN 62471, EN 62493\nEU EMC: EN 55015; EN 55032; EN 55035; EN 61547; EN 61000-3-3\nUS safety: UL 1573\nUS EMC: FCC Part 15 Class B\nCanadian safety: CSA C22.2 No. 166\nCanadian EMC: ICES-003 Class B, ICES-005 Class B\nAustralia/NZ: RCM\nUnited Kingdom: UKCA\nThailand: TIS"
 ],
 [
-"Included items",
+"Included Items",
 "Two omega brackets with 1/4 turn fasteners for rigging clamp attachmentMulti-Language Safety and Installation Manual"
 ],
 [
@@ -10473,7 +20122,7 @@ window.MORE = {
 "OpticalMAC Aura PXL SoftLens: P/N MAR-91614062HUTransport and StorageFlightcase for 3 x MAC Aura PXL: P/N 91515052 Additional SiP Foam Flightcase Insert for MAC Aura PXL: P/N 91611860HUConsumables CR123A 3-volt lithium battery: P/N 05801011Power Input Cables Power Input Cable, H07RN-F, 2.5 mm2, bare ends to TRUE1 NAC3FX-W TOP (female), 1.5 m (4.9 ft.) P/N 91611797Power Input Cable, SJOOW, 12 AWG, bare ends to TRUE1 NAC3FX-W TOP (female), 1.5 m (4.9 ft.) P/N 91610173Power Linking CablesPower relay cable, H07RN-F, 2.5 mm2, TRUE1 to TRUE1, 2.5 m (8.2 ft.): P/N 91611796Power relay cable, SJOOW, 12 AWG, TRUE1 to TRUE1, 2.5 m (8.2 ft.): P/N 91610172Power ConnectorsCable Connector, Neutrik powerCON TRUE1 TOP Female: P/N 91611789HUCable Connector, Neutrik PowerCON TRUE1 TOP Male: P/N 91611788HUInstallation Hardware G-clamp (suspension with fixture hanging vertically downwards only): P/N 91602003 Half-coupler Clamp: P/N 91602005Quick Trigger Clamp (suspension with fixture hanging vertically downwards only): P/N 91602007Safety Cable, SWL 60 kg, BGV C1 / DGUV 17, black: P/N 91604006 Safety Cable, SWL 60 kg, BGV C1 / DGUV 17, silver: P/N 91604007"
 ],
 [
-"Verified third-party accessories",
+"Verified Third-Party Accessories",
 "Beam ControlMAC Aura PXL Top Hat"
 ]
 ],
@@ -10483,11 +20132,11 @@ window.MORE = {
 "Width (across yoke): 528 mm (20.8 in.) Width (base): 429 mm (16.9 in.) Height (head forward): 588 mm (23.1 in.) Height (maximum): 603 mm (23.7 in.) Depth (head): 241 mm (9.5 in.) Depth (base): 285 mm (11.2 in.) Minimum center-to-center distance in side-by-side installation: 540 mm (21 in.) Weight: 28.8 kg (63.5 lbs.)"
 ],
 [
-"Dynamic effects",
+"Dynamic Effects",
 "Beam Dimmer/Shutter: 0 - 100% continuous dimming, regular and random strobe, instant open and blackout Beam Dimming options: Choice of four dimming curves Beam Color Mixing: RGB(L), independently variable 0 - 100% Beam Color Temperature Control: Variable 2,000 – 12,850 K Beam Tint Control: Variable green-magenta shift Δuv -0.05 – +0.05"
 ],
 [
-"Control and programming",
+"Control and Programming",
 "Control Protocols: DMX, RDM, Art-Net, RDM over Art-Net, sACN and Martin P3 (additional protocols, incl. wireless, available via Universal Connect Module) Protocol Detection: Automatic DMX Modes: Compact, Basic, Extended, Ludicrous, Plaid & Compact Direct DMX Channels: 22, 38, 149, 266, 851 & 22Multi-Universe Overflow: Yes, in all DMX Modes 16-bit Controllable Parameters: Beam & Aura Dimming, Beam Color Mixing, Zoom, BeamShaper Indexing, Pan and Tilt Setting and Addressing: Display Menu, NFC, RDM, RDM over Art-Net or Martin P3 Local User Interface: Backlit LCD Display with battery-powered operation and integrated NFC antenna Fixture identification: User-settable ID number DMX Compliance: USITT DMX512-A RDM Compliance: ANSI/ESTA E1.20 Art-Net Compliance: Art-Net 1, 2, 3 and 4; including RDM over Art-Net sACN Compliance: ANSI E1.31 - 2018 Martin P3 Compliance: P3 System Controller Software 6.2.0 or newer DMX/RDM Transceiver: Galvanic-isolated RS-485DMX/RDM Daisy-Chain Limit: 32 fixtures"
 ],
 [
@@ -10495,7 +20144,7 @@ window.MORE = {
 "Front Lens Diameter: 343 mm (13.5 in.) Zoom Range: 1:5.3 Full Zoom Range at Half Peak (Beam Angle): 6.6° - 35.3° Full Zoom Range at Tenth Peak (Field Angle): 9.9° - 51.0° Beam Light Source: 37 x 40 W RGBL LED Aura Light Source: 234 x 0.30 W RGB LED Max. Total Beam LED Engine Power: 830 W Max. Total Aura LED Engine Power: 70 W Minimum LED lifetime: > 50.000 hours (to > 70% luminous output)* *Figure obtained under manufacturer's test conditions"
 ],
 [
-"Photometric data",
+"Photometric Data",
 "Light Engine Luminous Output: 39,000 lumens Fixture Luminous Output Wide: 27,000 lumens Fixture Luminous Output Narrow: 23,000 lumens Peak Luminous Intensity Narrow: 1,900,000 cd CCT: Variable 2,000 K – 12,850 K (+/- 200 K)CRI (Color Rendering Index): ≥ 82"
 ],
 [
@@ -10519,7 +20168,7 @@ window.MORE = {
 "Cooling: Forced air (temperature regulated, low noise, user-definable levels)\nMaximum ambient temperature (Ta max.): 40° C (104° F)\nMinimum ambient temperature (Ta min.): -10° C (14° F) – Warm up condition may apply\nMaximum surface temperature, steady state, at 40° C ambient: 80° C (176° F)\nTotal heat dissipation (calculated, +/- 10%): 3478 BTU/hr."
 ],
 [
-"Acoustic data",
+"Acoustic Data",
 "Sound Pressure Level (LpA) @ 1 m (default regulated fan mode, full output): 35.5 dB(A)\nSound Pressure Level (LpA) @ 1 m (constant fan mode ultra low): 23.6 dB(A)"
 ],
 [
@@ -10531,7 +20180,7 @@ window.MORE = {
 "Global CB Certification/IECEE: IEC 60598-2-17 (IEC 60598-1)\nEU safety: EN 60598-2-17 (EN 60598-1), EN 62471, EN 62493\nEU EMC: EN 55015; EN 55032; EN 55035; EN 61547; EN 61000-3-3\nUS safety: UL 1573\nUS EMC: FCC Part 15 Class B\nCanadian safety: CSA C22.2 No. 166\nCanadian EMC: ICES-003 Class B, ICES-005 Class B\nAustralia/NZ: RCM\nUnited Kingdom: UKCA\nThailand: TIS 1955-2551\nKorea: KS C 9832, KS C 9835"
 ],
 [
-"Included items",
+"Included Items",
 "Two omega brackets with 1/4 turn fasteners for rigging clamp attachment SoftLens Multi-Language Safety and Installation Manual"
 ],
 [
@@ -10539,7 +20188,7 @@ window.MORE = {
 "OpticalMAC Aura Raven XIP BeamShaper Module: P/N MAR-91614064HUTransport and Storage Flightcase for 2 x MAC Aura Raven XIP: P/N MAR-91515064Additional SiP Foam Flightcase Insert for MAC Aura Raven XIP: P/N MAR-91611864HUConsumables CR123A 3-volt lithium battery: P/N 05801011Spare Parts Additional MAC Aura Raven XIP SoftLens: P/N 5145811-00Power Input Cables Power Input Cable, H07RN-F, 2.5 mm2, bare ends to TRUE1 NAC3FX-W TOP (female), 1.5 m (4.9 ft.) P/N 91611797 Power Input Cable, SJOOW, 12 AWG, bare ends to TRUE1 NAC3FX-W TOP (female), 1.5 m (4.9 ft.) P/N 91610173Power Daisy-Chain Cables Power relay cable, H07RN-F, 2.5 mm2, TRUE1 to TRUE1, 2.5 m (8.2 ft.): P/N 91611796 Power relay cable, SJOOW, 12 AWG, TRUE1 to TRUE1, 2.5 m (8.2 ft.): P/N 91610172Power Connectors Cable Connector, Neutrik powerCON TRUE1 TOP Female: P/N 91611789HU Cable Connector, Neutrik PowerCON TRUE1 TOP Male: P/N 91611788HUInstallation Hardware G-clamp (suspension with fixture hanging vertically downwards only): P/N 91602003 Half-coupler Clamp: P/N 91602005 Quick Trigger Clamp (suspension with fixture hanging vertically downwards only): P/N 91602007 Safety Cable, SWL 60 kg, BGV C1 / DGUV 17, black: P/N 91604006 Safety Cable, SWL 60 kg, BGV C1 / DGUV 17, silver: P/N 91604007"
 ],
 [
-"Verified third-party accessories",
+"Verified Third-Party Accessories",
 "Beam ControlMAC Aura Raven XIP Top Hat"
 ]
 ],
@@ -10549,11 +20198,11 @@ window.MORE = {
 "Width (across yoke): 302 mm (11.89 in.) Width (base): 222 mm (8.74 in.) Height (head forward): 360 mm (14.17 in.) Height (maximum): 390 mm (15.35 in.) Depth (head): 163 mm (6.42 in.) Depth (base): 138 mm (5.43 in.) Minimum center-to-center distance in side-by-side installation: 320 mm (13 in.) Weight: 6.5 kg (14.4 lbs)"
 ],
 [
-"Dynamic effects",
+"Dynamic Effects",
 "Beam Dimmer/Shutter: 0 - 100% continuous dimming, regular and random strobe/pulse/burst, instant open and blackout Beam Dimming options: Choice of four dimming curves Beam Color Mixing: RGB (RGBW in Raw Mode), independently variable 0 - 100% Beam Color Temperature Control: Variable 2,500 – 10,000 KBeam Virtual Color wheel: 33 color presets, continuous rotation & random color Zoom: Motorized with 1:6 zoom ratio Pan: Motorized 540° Tilt: Motorized 232°Aura Dimmer/Shutter: 0 – 100% continuous dimming, regular and random strobe/pulse/burst effects, instant open and blackout Aura Dimming options: Choice of four dimming curves Aura Color Mixing: RGB, independently variable 0 - 100%Aura Virtual Color wheel: 33 color presets, continuous rotation & random colorPre-programmed effects: Two ranges of FX on Beam, Aura or Combination; independent or synchronized/combined"
 ],
 [
-"Control and programming",
+"Control and Programming",
 "Control Protocols: DMX and RDMDMX Modes: Standard & Extended DMX Channels: 14 & 25 16-bit Controllable Parameters: Pan and Tilt Setting and Addressing: Display Menu or RDM Local User Interface: Backlit LCD DisplayDMX Compliance: USITT DMX512-A RDM Compliance: ANSI/ESTA E1.20DMX/RDM Transceiver: Galvanic-isolated RS-485Firmware Update: via DMX using Martin Companion"
 ],
 [
@@ -10561,7 +20210,7 @@ window.MORE = {
 "Front Lens Diameter: 200 mm (7.87 in.) Zoom Range: 1:6 Full Zoom Range at Half Peak (Beam Angle): 9.0° - 41.7° Full Zoom Range at Tenth Peak (Field Angle): 10.3° - 59.1° Beam Light Source: 19 x 15 W RGBW LED Aura Light Source: 30 x 0.3 W RGB LED Max. Total Beam LED Engine Power: 285 W Max. Total Aura LED Engine Power: 9 W Minimum LED lifetime: > 50.000 hours (to > 70% luminous output)* *Figure obtained under manufacturer's test conditions"
 ],
 [
-"Photometric data",
+"Photometric Data",
 "Light Engine Luminous Output: 10,000 lumens Fixture Luminous Output Wide: 6,000 lumens Fixture Luminous Output Narrow: 4,300 lumens Peak Luminous Intensity Narrow: 220,000 cd CCT: Variable 2,500 K – 10,000 K (+/- 200 K) CRI (Color Rendering Index): ≥ 67CQS (Color Quality Scale): ≥ 82TM-30 Rf (IES TM-30-15 Fidelity Index): ≥ 76TM-30 Rg (IES TM-30-15 Gamut Index): ≥ 119TLCI (Television Lighting Consistency Index): ≥ 48Beam LED Refresh Rate: 1,200 Hz Aura LED Refresh Rate: 4,395 Hz Binning: Tight color and flux binning Calibration: Full Gamut Color Calibration of Beam and Aura Color Modes: Extended Color Mode, Calibrated Color Mode and Raw Color Mode * All Photometric Data measured in steady state (30 minutes warm-up time) at 25°C ambient* All Photometric Data measured at 6500 K white"
 ],
 [
@@ -10585,7 +20234,7 @@ window.MORE = {
 "Cooling: Forced air (temperature-regulated, low noise, user-definable levels)\nMaximum ambient temperature (Ta max.): 40° C (104° F)\nMinimum ambient temperature (Ta min.): 5° C (41° F)\nTotal heat dissipation (calculated, +/- 10%): 1230 BTU/hr."
 ],
 [
-"Acoustic data",
+"Acoustic Data",
 "Sound Pressure Level (LpA) @ 1 m (default regulated fan mode, full output): 28.9 dB(A)"
 ],
 [
@@ -10597,7 +20246,7 @@ window.MORE = {
 "EU safety: EN 60598-2-17 (EN 60598-1), EN 62471\nEU EMC: EN 55103-1, EN 55103-2, EN 55015, EN 61547\nUS safety: UL 1573\nUS EMC: FCC Part 15 Class A\nCanadian safety: CSA E598-2-17 (CSA E60598-1)\nCanadian EMC: ICES-003 Class A\nAustralia/NZ: C-TICK N4241\nUnited Kingdom: UKCA\nThailand: TIS"
 ],
 [
-"Included items",
+"Included Items",
 "M12 bolt suitable for use with Martin rigging clampsUser Manual in Eng/Fre/Ger"
 ],
 [
@@ -10605,7 +20254,7 @@ window.MORE = {
 "OpticalMAC Aura XB SoftLens: P/N 91611730HUTransport and StorageFlightcase for 6 x MAC Aura XB: P/N 91515020Power Input Cables Power Input Cable, H07RN-F, 2.5 mm2, bare ends to TRUE1 NAC3FX-W TOP (female), 1.5 m (4.9 ft.) P/N 91611797Power Input Cable, SJOOW, 12 AWG, bare ends to TRUE1 NAC3FX-W TOP (female), 1.5 m (4.9 ft.) P/N 91610173Power Linking CablesPower relay cable, H07RN-F, 2.5 mm2, TRUE1 to TRUE1, 2.5 m (8.2 ft.): P/N 91611796Power relay cable, SJOOW, 12 AWG, TRUE1 to TRUE1, 2.5 m (8.2 ft.): P/N 91610172Power ConnectorsCable Connector, Neutrik powerCON TRUE1 TOP Female: P/N 91611789HUCable Connector, Neutrik PowerCON TRUE1 TOP Male: P/N 91611788HUInstallation HardwareQuick surface mounting bracket for MAC Aura XB, set of 5: P/N 91606018 G-clamp (suspension with fixture hanging vertically downwards only): P/N 91602003"
 ],
 [
-"Verified third-party accessories",
+"Verified Third-Party Accessories",
 "Beam ControlMAC Aura XB Top Hat"
 ]
 ],
@@ -10615,11 +20264,11 @@ window.MORE = {
 "Width (across yoke): 338 mm (13.31 in.) Width (base): 306 mm (12.05 in.) Height (head forward): 387 mm (15.24 in.) Height (maximum): 421 mm (16.57 in.) Depth (head): 205 mm (8.07 in.) Depth (base): 226 mm (8.90 in.) Minimum center-to-center distance in side-by-side installation: 350 mm (14 in.) Weight: 8.95 kg (19.73 lbs.)"
 ],
 [
-"Dynamic effects",
+"Dynamic Effects",
 "Beam Dimmer/Shutter: 0 - 100% continuous dimming, regular and random strobe, instant open and blackout Beam Dimming options: Choice of four dimming curves Beam Color Mixing: RGB(W), independently variable 0 - 100% Beam Color Temperature Control: Variable 2,000 – 12,850 K Beam Tint Control: Variable green-magenta shift Δuv -0.05 – +0.05"
 ],
 [
-"Control and programming",
+"Control and Programming",
 "Control Protocols: DMX, RDM, Art-Net, RDM over Art-Net, sACN and Martin P3 Protocol Detection: Automatic DMX Modes: Compact, Basic, Extended, Ludicrous, Compact Direct, XB Standard & XB Extended DMX Channels: 20, 36, 57, 93, 20, 14 & 25Multi-Universe Overflow: No"
 ],
 [
@@ -10627,7 +20276,7 @@ window.MORE = {
 "Front Lens Diameter: 196 mm (7.72 in.) Zoom Range: 1:6 Full Zoom Range at Half Peak (Beam Angle): 6.3° - 35.3° Full Zoom Range at Tenth Peak (Field Angle): 8.8° - 50.4° Beam Light Source: 7 x 60 W RGBW LED Aura Light Source: 12 x 4 W RGBW LED Max. Total Beam LED Engine Power: 296.5 W Max. Total Aura LED Engine Power: 35.1 W Minimum LED lifetime: > 50.000 hours (to > 70% luminous output)* *Figure obtained under manufacturer's test conditions"
 ],
 [
-"Photometric data",
+"Photometric Data",
 "Light Engine Luminous Output: 11,000 lumens Fixture Luminous Output Wide: 6,000 lumens Fixture Luminous Output Narrow: 4,500 lumens Peak Luminous Intensity Narrow: 360,000 cd CCT: Variable 2,000 K – 12,850 K (+/- 200 K) CRI (Color Rendering Index): ≥ 71CQS (Color Quality Scale): ≥ 80TM-30 Rf (IES TM-30-15 Fidelity Index): ≥ 78TM-30 Rg (IES TM-30-15 Gamut Index): ≥ 117TLCI (Television Lighting Consistency Index): ≥ 57Beam LED Refresh Rate: Variable 2,400 Hz - 3,000 Hz and 24,000 Hz mode (DMX controllable) Aura LED Refresh Rate: 1,200 Hz Binning: Tight color and flux binning Calibration: Full Gamut Color Calibration of Beam and Aura Color Modes: Direct Color Mode, Extended Gamut Mode and Calibrated Color Mode * All Photometric Data measured in steady state (30 minutes warm-up time) at 25°C ambient* All Photometric Data measured at 6500 K white"
 ],
 [
@@ -10651,7 +20300,7 @@ window.MORE = {
 "Cooling: Forced air (temperature regulated, low noise, user-definable levels)\nMaximum ambient temperature (Ta max.): 40° C (104° F)\nMinimum ambient temperature (Ta min.): -10° C (14° F) – Warm up condition may apply\nMaximum surface temperature, steady state, at 40° C ambient: 60° C (140° F)\nTotal heat dissipation (calculated, +/- 10%): 972 BTU/hr."
 ],
 [
-"Acoustic data",
+"Acoustic Data",
 "Sound Pressure Level (LpA) @ 1 m (default regulated fan mode, full output): 34.4 dB(A)\nSound Pressure Level (LpA) @ 1 m (constant fan mode ultra low): 25.2 dB(A)"
 ],
 [
@@ -10663,7 +20312,7 @@ window.MORE = {
 "Global CB Certification/IECEE: IEC 60598-2-17 (IEC 60598-1)\nEU safety: EN 60598-2-17 (EN 60598-1), EN 62471, EN 62493\nEU EMC: EN 55015; EN 55032; EN 55035; EN 61547; EN 61000-3-3\nUS safety: UL 1573\nUS EMC: FCC Part 15 Class B\nCanadian safety: CSA C22.2 No. 166\nCanadian EMC: ICES-003 Class B, ICES-005 Class B\nAustralia/NZ: RCM\nUnited Kingdom: UKCA\nThailand: TIS"
 ],
 [
-"Included items",
+"Included Items",
 "Two omega brackets with 1/4 turn fasteners for rigging clamp attachment SoftLens Multi-Language Safety and Installation Manual"
 ],
 [
@@ -10671,7 +20320,7 @@ window.MORE = {
 "Transport and Storage Flightcase for 6 x MAC Aura XIP: P/N MAR-91515057 Additional dual SiP Foam Flightcase Insert for MAC Aura XIP: P/N MAR-91611861HUConsumables CR123A 3-volt lithium battery: P/N 05801011Spare Parts Additional MAC Aura XIP SoftLens: P/N 5136656-00Power Input Cables Power Input Cable, H07RN-F, 2.5 mm2, bare ends to TRUE1 NAC3FX-W TOP (female), 1.5 m (4.9 ft.) P/N 91611797 Power Input Cable, SJOOW, 12 AWG, bare ends to TRUE1 NAC3FX-W TOP (female), 1.5 m (4.9 ft.) P/N 91610173Power Linking Cables Power relay cable, H07RN-F, 2.5 mm2, TRUE1 to TRUE1, 2.5 m (8.2 ft.): P/N 91611796 Power relay cable, SJOOW, 12 AWG, TRUE1 to TRUE1, 2.5 m (8.2 ft.): P/N 91610172Power Connectors Cable Connector, Neutrik powerCON TRUE1 TOP Female: P/N 91611789HU Cable Connector, Neutrik PowerCON TRUE1 TOP Male: P/N 91611788HUInstallation Hardware G-clamp (suspension with fixture hanging vertically downwards only): P/N 91602003 Half-coupler Clamp: P/N 91602005 Quick Trigger Clamp (suspension with fixture hanging vertically downwards only): P/N 91602007Safety Cable, SWL 60 kg, BGV C1 / DGUV 17, black: P/N 91604006 Safety Cable, SWL 60 kg, BGV C1 / DGUV 17, silver: P/N 91604007"
 ],
 [
-"Verified third-party accessories",
+"Verified Third-Party Accessories",
 "Beam ControlMAC Aura XIP Top Hat"
 ]
 ],
@@ -10681,11 +20330,11 @@ window.MORE = {
 "Length: 452 mm (17.8 in.)\nWidth: 480 mm (18.9 in.) across yoke\nHeight: 740 mm (29.2 in.) maximum731 mm (28.8 in.) head straight up\nWeight: 31 kg (68.4 lbs.)\nMinimum center-to-center distance in side-by-side installation: 700 mm (27.6 in.)"
 ],
 [
-"Dynamic effects",
+"Dynamic Effects",
 "Pre-programmed effects: Two ranges of FX, independent or synchronized/combined\nColor mixing: CMY, independently variable 0 - 100%\nColor wheel: 6 x interchangeable dichroic filters + open, indexing, continuous rotation, random color\nGobo animation: Interchangeable animation wheel, indexing, continuous rotation with variable speed and direction\nRotating gobo wheel: 5 x interchangeable texture/breakup gobos + open, indexing, continuous rotation and shake\nIris: Variable 0 - 100%\nZoom: Motorized\nColor temperature control: Variable 6000 - 2700 K\nFraming: Rotatable framing module, +/- 55°, 4 x individually controllable blades with variable angle and position\nFrost: Variable 0 - 100%\nDimmer/shutter: 0 - 100% continuous dimming, regular and random strobe and pulse effects, instant open and blackout\nDimming options: Choice of four dimming curves\nPan: 540°\nTilt: 268°\nPosition correction system: Absolute position monitoring\nFocus: Range varies with zoom angle, from approx. 2 m (6.6 ft.) / 6 m (19.7 ft.) to infinity"
 ],
 [
-"Control and programming",
+"Control and Programming",
 "Setting and addressing: Control panel with backlit graphic display and jog wheel or via DMX\n16-bit control: Dimming, rotating gobos, zoom, focus, pan and tilt\nMovement control options: Tracking and vector\nDMX channels: 38\nFixture Identification: User-settable ID number\nDMX compliance: USITT DMX512-A\nRDM compliance: ANSI/ESTA E1.20\nTransceiver: Opto-isolated RS-485\nFixture software update: USB memory device or over DMX link"
 ],
 [
@@ -10693,7 +20342,7 @@ window.MORE = {
 "Zoom range: 12° - 48° one-tenth peak (1:4)\nLight source: 468 W custom Martin LED engine\nMinimum LED lifetime: 50,000 hours (to >80% luminous output)*\n*Figure obtained under manufacturer's test conditions"
 ],
 [
-"Photometric data",
+"Photometric Data",
 "Light engine luminous output: ≥ 39,400 lumens\nFixture luminous output: 11,600 lumens\nCRI (Color Rendering Index) : >80\nCQS (Color Quality Scale): >80\nTM-30 Rf (IES TM-30-15 Fidelity Index): >80\nTM-30 Rg (IES TM-30-15 Gamut Index): >95\nTLCI (Television Lighting Consistency Index): >70\nCCT: 6000 K (+/- 250 K)\n* All Photometric Data measured in steady state (30 minutes warm-up time) at 25°C ambient."
 ],
 [
@@ -10725,7 +20374,7 @@ window.MORE = {
 "EU safety: EN 60598-2-17, EN 62471, EN62493\nEU EMC: EN 55015, EN 55032, EN 55103-2, EN 61000-3-2, EN 61000-3-3, EN 61547\nUS safety: UL 1573\nUS EMC: FCC Part 15 Class A\nCanadian safety: CSA C22.2 No. E598-2-17\nCanadian EMC: ICES-003 Class A\nAustralia/NZ: RCM\nThailand: TIS"
 ],
 [
-"Included items",
+"Included Items",
 "Two omega brackets with 1/4 turn fasteners for rigging clamp attachment"
 ],
 [
@@ -10733,7 +20382,7 @@ window.MORE = {
 "Gelframe MAC Encore: P/N 91001000\nSet of Followspot Handles MAC Encore: P/N 91001001HU\nHeavy Frost Assy MAC Encore Performance: P/N 91001002HU\nSIP Packaging MAC Encore Family: P/N 91616115HU\nStatic GOBO Wheel MAC Encore Performance: P/N 91001003\nTop Hat MAC Encore Performance: P/N 91001004\nCables and connectors: Power Input Cable, H07RN-F, 2.5 mm2, bare ends to Neutrik TRUE1 NAC3FX-W (female), 1.5 m (4.9 ft.): P/N 91611797Power Input Cable, H07RN-F, 2.5 mm2, bare ends to Neutrik TRUE1 NAC3FX-W (female), 5 m (16.4 ft.): P/N 91611786Power Input Cable, SJOOW, 12 AWG, bare ends to TRUE1 NAC3FX-W (female), 1.5 m (4.9 ft.): P/N 91610173Power Input Cable, SJOOW, 12 AWG, bare ends to TRUE1 NAC3FX-W (female), 5 m (16.4 ft.): P/N 91610174Cable Connector, Neutrik PowerCON TRUE1 NAC3FX-W (female): P/N 91611789\n*Please order SIP variant fixtures to obtain the required SIP foam flightcase inserts\nInstallation hardware: G-clamp (suspension with fixture hanging vertically downwards only): P/N 91602003Quick Trigger Clamp (suspension with fixture hanging vertically downwards only): P/N 91602007Half-coupler Clamp: P/N 91602005Safety Cable, SWL 60 kg, BGV C1 / DGUV 17, black: P/N 91604006Safety Cable, SWL 60 kg, BGV C1 / DGUV 17, silver: P/N 91604007\nFlightcase: Two-unit Flightcase for MAC Encore™*: P/N 91515048"
 ],
 [
-"Verified third-party accessories",
+"Verified Third-Party Accessories",
 "Beam ControlMAC Encore Performance Top Hat: P/N"
 ]
 ],
@@ -10743,11 +20392,11 @@ window.MORE = {
 "Length: 452 mm (17.8 in.)\nWidth: 480 mm (18.9 in.) across yoke\nHeight: 740 mm (29.2 in.) maximum731 mm (28.8 in.) head straight up\nWeight: 31 kg (68.4 lbs.)\nMinimum center-to-center distance in side-by-side installation: 700 mm (27.6 in.)"
 ],
 [
-"Dynamic effects",
+"Dynamic Effects",
 "Pre-programmed effects: Two ranges of FX, independent or synchronized/combined\nColor mixing: CMY, independently variable 0 - 100%\nColor wheel: 6 x interchangeable dichroic filters + open, indexing, continuous rotation, random color\nGobo animation: Interchangeable animation wheel, indexing, continuous rotation with variable speed and direction\nRotating gobo wheel: 5 x interchangeable texture/breakup gobos + open, indexing, continuous rotation and shake\nIris: Variable 0 - 100%\nZoom: Motorized\nColor temperature control: Variable 3000 - 7000 K\nFraming: Rotatable framing module, +/- 55°, 4 x individually controllable blades with variable angle and position\nFrost: Variable 0 - 100%\nDimmer/shutter: 0 - 100% continuous dimming, regular and random strobe and pulse effects, instant open and blackout\nDimming options: Choice of four dimming curves\nPan: 540°\nTilt: 268°\nPosition correction system: Absolute position monitoring\nFocus: Range varies with zoom angle, from approx. 2 m (6.6 ft.) / 6 m (19.7 ft.) to infinity"
 ],
 [
-"Control and programming",
+"Control and Programming",
 "Setting and addressing: Control panel with backlit graphic display and jog wheel or via DMX\n16-bit control: Dimming, rotating gobos, zoom, focus, pan and tilt\nMovement control options: Tracking and vector\nDMX channels: 38\nFixture Identification: User-settable ID number\nDMX compliance: USITT DMX512-A\nRDM compliance: ANSI/ESTA E1.20\nTransceiver: Opto-isolated RS-485\nFixture software update: USB memory device or over DMX link"
 ],
 [
@@ -10755,7 +20404,7 @@ window.MORE = {
 "Zoom range: 12° - 48° one-tenth peak (1:4)\nLight source: 468 W custom Martin LED engine\nMinimum LED lifetime: 50,000 hours (to >80% luminous output)*\n*Figure obtained under manufacturer's test conditions"
 ],
 [
-"Photometric data",
+"Photometric Data",
 "Light engine luminous output: ≥ 31,500 lumens\nFixture luminous output: 9,200 lumens\nCRI (Color Rendering Index) : >90\nCQS (Color Quality Scale): >90\nTM-30 Rf (IES TM-30-15 Fidelity Index): >90\nTM-30 Rg (IES TM-30-15 Gamut Index): >98\nTLCI (Television Lighting Consistency Index): >90\nCCT: 3000 K (+/- 250 K)\n* All Photometric Data measured in steady state (30 minutes warm-up time) at 25°C ambient."
 ],
 [
@@ -10787,7 +20436,7 @@ window.MORE = {
 "EU safety: EN 60598-2-17, EN 62471, EN62493\nEU EMC: EN 55015, EN 55032, EN 55103-2, EN 61000-3-2, EN 61000-3-3, EN 61547\nUS safety: UL 1573\nUS EMC: FCC Part 15 Class A\nCanadian safety: CSA C22.2 No. E598-2-17\nCanadian EMC: ICES-003 Class A\nAustralia/NZ: RCM\nThailand: TIS"
 ],
 [
-"Included items",
+"Included Items",
 "Two omega brackets with 1/4 turn fasteners for rigging clamp attachment"
 ],
 [
@@ -10795,7 +20444,7 @@ window.MORE = {
 "Gelframe MAC Encore: P/N 91001000\nSet of Followspot Handles MAC Encore: P/N 91001001HU\nHeavy Frost Assy MAC Encore Performance: P/N 91001002HU\nSIP Packaging MAC Encore Family: P/N 91616115HU\nStatic GOBO Wheel MAC Encore Performance: P/N 91001003\nTop Hat MAC Encore Performance: P/N 91001004\nCables and connectors: Power Input Cable, H07RN-F, 2.5 mm2, bare ends to Neutrik TRUE1 NAC3FX-W (female), 1.5 m (4.9 ft.): P/N 91611797Power Input Cable, H07RN-F, 2.5 mm2, bare ends to Neutrik TRUE1 NAC3FX-W (female), 5 m (16.4 ft.): P/N 91611786Power Input Cable, SJOOW, 12 AWG, bare ends to TRUE1 NAC3FX-W (female), 1.5 m (4.9 ft.): P/N 91610173Power Input Cable, SJOOW, 12 AWG, bare ends to TRUE1 NAC3FX-W (female), 5 m (16.4 ft.): P/N 91610174Cable Connector, Neutrik PowerCON TRUE1 NAC3FX-W (female): P/N 91611789\n*Please order SIP variant fixtures to obtain the required SIP foam flightcase inserts\nInstallation hardware: G-clamp (suspension with fixture hanging vertically downwards only): P/N 91602003Quick Trigger Clamp (suspension with fixture hanging vertically downwards only): P/N 91602007Half-coupler Clamp: P/N 91602005Safety Cable, SWL 60 kg, BGV C1 / DGUV 17, black: P/N 91604006Safety Cable, SWL 60 kg, BGV C1 / DGUV 17, silver: P/N 91604007\nFlightcase: Two-unit Flightcase for MAC Encore™*: P/N 91515048"
 ],
 [
-"Verified third-party accessories",
+"Verified Third-Party Accessories",
 "Beam ControlMAC Encore Performance Top Hat"
 ]
 ],
@@ -10805,11 +20454,11 @@ window.MORE = {
 "Width (across yoke): 479 mm (18.9 in.) Width (base): 429 mm (16.9 in.) Height (head straight up): 758 mm (29.8 in.) Height (maximum): 776 mm (30.6 in.)Length (head): 596 mm (23.5 in.) Depth (base): 275 mm (10.8 in.) Minimum center-to-center distance in side-by-side installation: 720 mm (28 in.) Weight: 36.8 kg (81.1 lbs.)"
 ],
 [
-"Dynamic effects",
+"Dynamic Effects",
 "Dimmer/Shutter: 0 - 100% continuous dimming, regular and random strobe, instant open and blackoutDimming options: Choice of four dimming curvesColor Mixing: CMY, independently variable 0 - 100%Physical Color Temperature Control: Variable 5,600 –"
 ],
 [
-"Control and programming",
+"Control and Programming",
 "Control Protocols: DMX, RDM, Art-Net, RDM over Art-Net, sACN and Martin P3 (additional protocols, incl. wireless, available via Universal Connect Module) Protocol Detection: Automatic DMX Modes: Basic, Extended & Ludicrous DMX Channels: 52, 62 & 68Multi-Universe Overflow: Yes, in all DMX Modes 16-bit Controllable Parameters: Dimming, Color Mixing, CTO, Gobo Indexing and Rotation, Animation Wheel Indexing and Rotation, Prism Indexing and Rotation, Iris, Zoom, Focus, Framing Insertion and Angle, Framing Rotation, Pan and Tilt Setting and Addressing: Display Menu, NFC, RDM, RDM over Art-Net or Martin P3 Local User Interface: Backlit LCD Display with battery-powered operation and integrated NFC antenna Fixture identification: User-settable ID number DMX Compliance: USITT DMX512-A RDM Compliance: ANSI/ESTA E1.20 Art-Net Compliance: Art-Net 1, 2, 3 and 4; including RDM over Art-Net sACN Compliance: ANSI E1.31 - 2018 Martin P3 Compliance: P3 System Controller Software 5.1.0 or newer DMX/RDM Transceiver: Galvanic-isolated RS-485DMX/RDM Daisy-Chain Limit: 32 fixtures"
 ],
 [
@@ -10817,7 +20466,7 @@ window.MORE = {
 "Front Lens Diameter: 150 mm (5.9 in.) Zoom Range: 1:10Full Zoom Range at Tenth Peak (Field Angle): 5.7° - 54.0°Light Source: 55 x 18 W High Light Quality White LED in a custom Martin engineMax. Total LED Engine Power: 760 WMinimum LED lifetime: > 30.000 hours (to > 80% luminous output)* *Figure obtained under manufacturer's test conditions"
 ],
 [
-"Photometric data",
+"Photometric Data",
 "Light Engine Luminous Output: 57,000 lumensWithout Spectral Enhancement FilterFixture Luminous Output Wide: 21,000 lumens"
 ],
 [
@@ -10845,7 +20494,7 @@ window.MORE = {
 "Cooling: Forced air (temperature regulated, low noise, user-definable levels)\nMaximum ambient temperature (Ta max.): 40° C (104° F)\nMinimum ambient temperature (Ta min.): 5° C (41° F)\nMaximum surface temperature, steady state, at 40° C ambient: 80° C (176° F)\nTotal heat dissipation (calculated, +/- 10%): 3550 BTU/hr."
 ],
 [
-"Acoustic data",
+"Acoustic Data",
 "Sound Pressure Level (LpA) @ 1 m (regulated high fan mode, full output): 36.2 dB(A)\nSound Pressure Level (LpA) @ 1 m (regulated medium fan mode): 31.7 dB(A)\nSound Pressure Level (LpA) @ 1 m (regulated low fan mode): 27.6 dB(A)\nSound Pressure Level (LpA) @ 1 m (regulated ultra-low fan mode): 27.2 dB(A)"
 ],
 [
@@ -10861,7 +20510,7 @@ window.MORE = {
 "Global CB Certification/IECEE: IEC 60598-2-17 (IEC 60598-1)\nEU safety: EN 60598-2-17 (EN 60598-1), EN 62471, EN 62493\nEU EMC: EN 55015; EN 55032; EN 55035; EN 61547; EN 61000-3-3\nUS safety: UL 1573\nUS EMC: FCC Part 15 Class B\nCanadian safety: CSA C22.2 No. 166\nCanadian EMC: ICES-003 Class B, ICES-005 Class B\nAustralia/NZ: RCM\nUnited Kingdom: UKCA\nThailand: TISI 1955-2551\nKorea: KS C 9832, KS C 9835"
 ],
 [
-"Included items",
+"Included Items",
 "Two omega brackets with 1/4 turn fasteners for rigging clamp attachment\nMulti-langugage Safety and Installation Manual"
 ],
 [
@@ -10869,7 +20518,7 @@ window.MORE = {
 "OpticalMAC Viper XIP / MAC Encore Two Hotspot Filter (Gobo Replacement): P/N MAR-91614065HU Transport and StorageFlightcase for 1 x MAC Viper XIP / MAC Encore Two: P/N MAR-91515060Flightcase for 2 x MAC Viper XIP / MAC Encore Two: P/N MAR-91515061Additional SiP Foam Flightcase Insert for MAC Viper XIP / MAC Encore Two: MAR-91611866HU ConsumablesAir filter, MAC Quantum / MAC Ultra / MAC Viper XIP / MAC Encore Two, set of 12: P/N 50400765CR123A 3-volt lithium battery: P/N 05801011 Power Input CablesPower Input Cable, H07RN-F, 2.5 mm2, bare ends to TRUE1 NAC3FX-W TOP (female), 1.5 m (4.9 ft.) P/N 91611797Power Input Cable, SJOOW, 12 AWG, bare ends to TRUE1 NAC3FX-W TOP (female), 1.5 m (4.9 ft.) P/N 91610173 Power Linking CablesPower relay cable, H07RN-F, 2.5 mm2, TRUE1 to TRUE1, 2.5 m (8.2 ft.): P/N 91611796Power relay cable, SJOOW, 12 AWG, TRUE1 to TRUE1, 2.5 m (8.2 ft.): P/N 91610172 Power ConnectorsCable Connector, Neutrik powerCON TRUE1 TOP Female: P/N 91611789HUCable Connector, Neutrik PowerCON TRUE1 TOP Male: P/N 91611788HU Installation HardwareG-clamp (suspension with fixture hanging vertically downwards only): P/N 91602003Quick Trigger Clamp (suspension with fixture hanging vertically downwards only): P/N 91602007Half-coupler Clamp: P/N 91602005Safety Cable, SWL 60 kg, BGV C1 / DGUV 17, black: P/N 91604006Safety Cable, SWL 60 kg, BGV C1 / DGUV 17, silver: P/N 91604007"
 ],
 [
-"Verified third-party accessories",
+"Verified Third-Party Accessories",
 "Beam ControlMAC Viper XIP / MAC Encore Two Concentric Ring: P/N City Theatrical 2816MAC Viper XIP / MAC Encore Two Hexcel Louver: P/N City Theatrical 2817 FollowSpotMAC Viper XIP / MAC Encore Two FollowSpot Handle: P/N City Theatrical 2815 Universal Connect ModuleMultiverse Connect Module 2.4GHz: P/N City Theatrical 5914Multiverse Connect Module 900MHz: P/N City Theatrical 5915"
 ]
 ],
@@ -10879,11 +20528,11 @@ window.MORE = {
 "Length: 452 mm (17.8 in.)\nWidth: 480 mm (18.9 in.) across yoke\nHeight: 755 mm (29.8 in.) maximum745 mm (29.4 in.) head straight up\nWeight: 28.5 kg (62.9 lb.)\nMinimum center-to-center distance in side-by-side installation: 730 mm (28.8 in.)"
 ],
 [
-"Dynamic effects",
+"Dynamic Effects",
 "Pre-programmed effects: Two ranges of FX, independent or synchronized/combined\nColor mixing: CMY, independently variable 0 - 100%\nColor wheel: 6 x interchangeable dichroic filters + open, indexing, continuous rotation, random color\nIris: Variable 0 - 100%\nZoom: Motorized\nColor temperature control: Variable 6000 - 2700 K\nBarn doors: Internal, two blades with individually controllable insertion, +/- 100° module rotation\nDimmer/shutter: 0 - 100% continuous dimming, regular and random strobe and pulse effects, instant open and blackout\nDimming options: Choice of four dimming curves\nPan: 540°\nTilt: 268°\nPosition correction system: Absolute position monitoring\nFocus: Range varies with zoom angle, from approx. 2 m (6.6 ft.) / 6 m (19.7 ft.) to infinity"
 ],
 [
-"Control and programming",
+"Control and Programming",
 "Setting and addressing: Control panel with backlit graphic display and jog wheel or via DMX\n16-bit control: Dimming, pan and tilt\nMovement control options: Tracking and vector\nDMX channels: 24\nFixture Identification: User-settable ID number\nDMX compliance: USITT DMX512-A\nRDM compliance: ANSI/ESTA E1.20\nTransceiver: Opto-isolated RS-485\nFixture software update: USB memory device or over DMX link"
 ],
 [
@@ -10891,7 +20540,7 @@ window.MORE = {
 "Light source: 468 W custom Martin LED engine\nMinimum LED lifetime: 50,000 hours (to >80% luminous output)*\nZoom range with Fresnel lens (standard): 14° - 60° one-tenth peak (1:4)\nZoom range with PC lens (optional): 11° - 58° one-tenth peak (1:5)\n*Figure obtained under manufacturer's test conditions"
 ],
 [
-"Photometric data",
+"Photometric Data",
 "Light engine luminous output: ≥ 39,400 lumens\nFixture luminous output with Fresnel lens (standard): 11,000 lumens\nFixture luminous output with PC lens (optional): 12,000 lumens\nCRI (Color Rendering Index) : >80\nCQS (Color Quality Scale): >80\nTM-30 Rf (IES TM-30-15 Fidelity Index): >80\nTM-30 Rg (IES TM-30-15 Gamut Index): >96\nTLCI (Television Lighting Consistency Index): >70\nCCT: 6000 K (+/- 250 K)\n* All Photometric Data measured in steady state (30 minutes warm-up time) at 25°C ambient."
 ],
 [
@@ -10923,7 +20572,7 @@ window.MORE = {
 "EU safety: EN 60598-2-17, EN 62471, EN62493\nEU EMC: EN 55015, EN 55032, EN 55103-2, EN 61000-3-2, EN 61000-3-11, EN 61547\nUS safety: UL 1573\nUS EMC: FCC Part 15 Class A\nCanadian safety: CSA C22.2 No. E598-2-17\nCanadian EMC: ICES-003 Class A\nAustralia/NZ: RCM\nThailand: TIS"
 ],
 [
-"Included items",
+"Included Items",
 "Two omega brackets with 1/4 turn fasteners for rigging clamp attachment"
 ],
 [
@@ -10931,7 +20580,7 @@ window.MORE = {
 "Gelframe MAC Encore: P/N 91001000\nSet of Followspot Handles MAC Encore: P/N 91001001HU\nPC Lens Assy MAC Encore Wash: P/N 91616110HU\nSIP Packaging MAC Encore Family: P/N 91616115HU\nCables and connectors: Power Input Cable, H07RN-F, 2.5 mm2, bare ends to Neutrik TRUE1 NAC3FX-W (female), 1.5 m (4.9 ft.): P/N 91611797Power Input Cable, H07RN-F, 2.5 mm2, bare ends to Neutrik TRUE1 NAC3FX-W (female), 5 m (16.4 ft.): P/N 91611786Power Input Cable, SJOOW, 12 AWG, bare ends to TRUE1 NAC3FX-W (female), 1.5 m (4.9 ft.): P/N 91610173Power Input Cable, SJOOW, 12 AWG, bare ends to TRUE1 NAC3FX-W (female), 5 m (16.4 ft.): P/N 91610174Cable Connector, Neutrik PowerCON TRUE1 NAC3FX-W (female): P/N 91611789\n*Please order SIP variant fixtures to obtain the required SIP foam flightcase inserts\nInstallation hardware: G-clamp (suspension with fixture hanging vertically downwards only): P/N 91602003Quick Trigger Clamp (suspension with fixture hanging vertically downwards only): P/N 91602007Half-coupler Clamp: P/N 91602005Safety Cable, SWL 60 kg, BGV C1 / DGUV 17, black: P/N 91604006Safety Cable, SWL 60 kg, BGV C1 / DGUV 17, silver: P/N 91604007\nFlightcase: Two-unit Flightcase for MAC Encore™*: P/N 91515048"
 ],
 [
-"Verified third-party accessories",
+"Verified Third-Party Accessories",
 "Beam ControlMAC Encore Wash Top Hat"
 ]
 ],
@@ -10941,11 +20590,11 @@ window.MORE = {
 "Length: 452 mm (17.8 in.)\nWidth: 480 mm (18.9 in.) across yoke\nHeight: 755 mm (29.8 in.) maximum745 mm (29.4 in.) head straight up\nWeight: 28.5 kg (62.9 lb.)\nMinimum center-to-center distance in side-by-side installation: 730 mm (28.8 in.)"
 ],
 [
-"Dynamic effects",
+"Dynamic Effects",
 "Pre-programmed effects: Two ranges of FX, independent or synchronized/combined\nColor mixing: CMY, independently variable 0 - 100%\nColor wheel: 6 x interchangeable dichroic filters + open, indexing, continuous rotation, random color\nIris: Variable 0 - 100%\nZoom: Motorized\nColor temperature control: Variable 3000 - 7000 K\nBarn doors: Internal, two blades with individually controllable insertion, +/- 100° module rotation\nDimmer/shutter: 0 - 100% continuous dimming, regular and random strobe and pulse effects, instant open and blackout\nDimming options: Choice of four dimming curves\nPan: 540°\nTilt: 268°\nPosition correction system: Absolute position monitoring\nFocus: Range varies with zoom angle, from approx. 2 m (6.6 ft.) / 6 m (19.7 ft.) to infinity"
 ],
 [
-"Control and programming",
+"Control and Programming",
 "Setting and addressing: Control panel with backlit graphic display and jog wheel or via DMX\n16-bit control: Dimming, pan and tilt\nMovement control options: Tracking and vector\nDMX channels: 24\nFixture Identification: User-settable ID number\nDMX compliance: USITT DMX512-A\nRDM compliance: ANSI/ESTA E1.20\nTransceiver: Opto-isolated RS-485\nFixture software update: USB memory device or over DMX link"
 ],
 [
@@ -10953,7 +20602,7 @@ window.MORE = {
 "Light source: 468 W custom Martin LED engine\nMinimum LED lifetime: 50,000 hours (to >80% luminous output)*\nZoom range with Fresnel lens (standard): 14° - 60° one-tenth peak (1:4)\nZoom range with PC lens (optional): 11° - 58° one-tenth peak (1:5)\n*Figure obtained under manufacturer's test conditions"
 ],
 [
-"Photometric data",
+"Photometric Data",
 "Light engine luminous output: ≥ 31,500 lumens\nFixture luminous output with Fresnel lens (standard): 8,500 lumens\nFixture luminous output with PC lens (optional): 9,500 lumens\nCRI (Color Rendering Index) : >90\nCQS (Color Quality Scale): >90\nTM-30 Rf (IES TM-30-15 Fidelity Index): >90\nTM-30 Rg (IES TM-30-15 Gamut Index): >98\nTLCI (Television Lighting Consistency Index): >90\nCCT: 3000 K (+/- 250 K)\n* All Photometric Data measured in steady state (30 minutes warm-up time) at 25°C ambient."
 ],
 [
@@ -10985,7 +20634,7 @@ window.MORE = {
 "EU safety: EN 60598-2-17, EN 62471, EN62493\nEU EMC: EN 55015, EN 55032, EN 55103-2, EN 61000-3-2, EN 61000-3-3, EN 61547\nUS safety: UL 1573\nUS EMC: FCC Part 15 Class A\nCanadian safety: CSA C22.2 No. E598-2-17\nCanadian EMC: ICES-003 Class A\nAustralia/NZ: RCM\nThailand: TIS"
 ],
 [
-"Included items",
+"Included Items",
 "Two omega brackets with 1/4 turn fasteners for rigging clamp attachment"
 ],
 [
@@ -10993,7 +20642,7 @@ window.MORE = {
 "Gelframe MAC Encore: P/N 91001000\nSet of Followspot Handles MAC Encore: P/N 91001001HU\nPC Lens Assy MAC Encore Wash: P/N 91616110HU\nSIP Packaging MAC Encore Family: P/N 91616115HU\nCables and connectors: Power Input Cable, H07RN-F, 2.5 mm2, bare ends to Neutrik TRUE1 NAC3FX-W (female), 1.5 m (4.9 ft.): P/N 91611797 Power Input Cable, H07RN-F, 2.5 mm2, bare ends to Neutrik TRUE1 NAC3FX-W (female), 5 m (16.4 ft.): P/N 91611786 Power Input Cable, SJOOW, 12 AWG, bare ends to TRUE1 NAC3FX-W (female), 1.5 m (4.9 ft.): P/N 91610173 Power Input Cable, SJOOW, 12 AWG, bare ends to TRUE1 NAC3FX-W (female), 5 m (16.4 ft.): P/N 91610174 Cable Connector, Neutrik PowerCON TRUE1 NAC3FX-W (female): P/N 91611789\n*Please order SIP variant fixtures to obtain the required SIP foam flightcase inserts\nInstallation hardware: G-clamp (suspension with fixture hanging vertically downwards only): P/N 91602003 Quick Trigger Clamp (suspension with fixture hanging vertically downwards only): P/N 91602007 Half-coupler Clamp: P/N 91602005 Safety Cable, SWL 60 kg, BGV C1 / DGUV 17, black: P/N 91604006 Safety Cable, SWL 60 kg, BGV C1 / DGUV 17, silver: P/N 91604007\nFlightcase: Two-unit Flightcase for MAC Encore™*: P/N 91515048"
 ],
 [
-"Verified third-party accessories",
+"Verified Third-Party Accessories",
 "Beam ControlMAC Encore Wash Top Hat"
 ]
 ],
@@ -11003,11 +20652,11 @@ window.MORE = {
 "MAC One Fixture Width (across yoke): 226 mm (8.90 in.) Width (base): 254 mm (10.00 in.) Height (head forward): 297 mm (11.69 in.) Height (maximum): 349 mm (13.74 in.) Depth (head): 220 mm (8.66 in.) Depth (base): 177 mm (6.97 in.) Minimum center-to-center distance in side-by-side installation: 300 mm (11.81 in.) Weight: 4.40 kg (9.70 lbs.)MAC One Family FourbarLength: 1168 mm (45.98 in.)Length (installed end-to-end): 1200 mm (47.24 in.) Width: 88 mm (3.46 in.) Height (without feet): 42 mm (1.65 in.) Height (with feet): 60 mm (2.36 in.)Weight: 3.20 kg (7.05 lbs.)MAC One Family VDO Grid Mount RingWidth: 282 mm (11.10 in.)"
 ],
 [
-"Dynamic effects",
+"Dynamic Effects",
 "Beam Dimmer/Shutter: 0 - 100% continuous dimming, regular and random strobe, instant open and blackout Beam Dimming options: Choice of four dimming curves Beam Color Mixing: RGB, independently variable 0 - 100% Beam Color Temperature Control: Variable 2,000 – 12,850 K Beam Tint Control: Variable green-magenta shift Δuv -0.05 – +0.05 Beam Virtual Color wheel: 48 color presets, continuous rotation & random color Zoom: Motorized with 1:5 zoom ratio, including zoom pulse effect Pan: Motorized 540° Tilt: Motorized 225°Beam P3 Mix: Videomapping of fixture with variable crossfade between DMX control and video controlBacklight"
 ],
 [
-"Control and programming",
+"Control and Programming",
 "Control Protocols: DMX, RDM, Art-Net, RDM over Art-Net, sACN and Martin P3 Protocol Detection: Automatic DMX Modes: Compact, Basic, Ludicrous & Compact Direct DMX Channels: 20, 36, 108 & 20Multi-Universe Overflow: Yes, in all DMX Modes"
 ],
 [
@@ -11015,7 +20664,7 @@ window.MORE = {
 "Front Lens Diameter: 150 mm (5.91 in.) Zoom Range: 1:5 Full Zoom Range at Half Peak (Beam Angle): 4° - 19° Full Zoom Range at Tenth Peak (Field Angle): 6° - 27° Beam Light Source: 1 x 120 W RGBL LEDBacklight Light Source: 24 x 0.25 W RGB LED Max. Total Beam LED Engine Power: 120 W Max. Total Backlight LED Engine Power: 6 W Minimum LED lifetime: > 50.000 hours (to > 70% luminous output)* *Figure obtained under manufacturer's test conditions"
 ],
 [
-"Photometric data",
+"Photometric Data",
 "Light Engine Luminous Output: 5,700 lumens Fixture Luminous Output Wide: 2,500 lumens Fixture Luminous Output Narrow: 1,900 lumens Peak Luminous Intensity Narrow: 375,000 cd CCT: Variable 2,000 K – 12,850 K (+/- 200 K) CRI (Color Rendering Index) (default): ≥ 77CRI (Color Rendering Index) (optimized): ≥ 86"
 ],
 [
@@ -11039,7 +20688,7 @@ window.MORE = {
 "Cooling: Forced air (temperature regulated, low noise, user-definable levels)\nMaximum ambient temperature (Ta max.): 40° C (104° F)\nMinimum ambient temperature (Ta min.): 5° C (41° F)\nMaximum surface temperature, steady state, at 40° C ambient: 55° C (131° F)\nTotal heat dissipation (calculated, +/- 10%): 546 BTU/hr."
 ],
 [
-"Acoustic data",
+"Acoustic Data",
 "Sound Pressure Level (LpA) @ 1 m (default regulated fan mode, full output): 26.3 dB(A)\nSound Pressure Level (LpA) @ 1 m (constant fan mode ultra low): 23.0 dB(A)"
 ],
 [
@@ -11051,7 +20700,7 @@ window.MORE = {
 "Global CB Certification/IECEE: IEC 60598-2-17 (IEC 60598-1)\nEU safety: EN 60598-2-17 (EN 60598-1), EN 62471, EN 62493\nEU EMC: EN 55015; EN 55032; EN 55035; EN 61547; EN 61000-3-3\nUS safety: UL 1573\nUS EMC: FCC Part 15 Class B\nCanadian safety: CSA C22.2 No. 166\nCanadian EMC: ICES-003 Class B, ICES-005 Class B\nAustralia/NZ: RCM\nUnited Kingdom: UKCA\nThailand: TIS 1955-2551\nKorea: KS C 9832, KS C 9835"
 ],
 [
-"Included items",
+"Included Items",
 "Single omega bracket with 1/4 turn fasteners for rigging clamp attachment SoftLens Multi-Language Safety and Installation Manual"
 ],
 [
@@ -11059,7 +20708,7 @@ window.MORE = {
 "Transport and Storage Flightcase for 8 x MAC One (fits MAC One Beam and MAC One): P/N MAR-91515058"
 ],
 [
-"Verified third-party accessories",
+"Verified Third-Party Accessories",
 "Beam ControlMAC One Concentric Ring: P/N City Theatrical 2810MAC One Hexcel Louver"
 ]
 ],
@@ -11069,11 +20718,11 @@ window.MORE = {
 "MAC One Beam Fixture Width (across yoke): 226 mm (8.90 in.) Width (base): 254 mm (10.00 in.) Height (head forward): 303 mm (11.93 in.) Height (maximum): 350 mm (13.78 in.) Depth (head): 233 mm (9.17 in.) Depth (base): 177 mm (6.97 in.) Minimum center-to-center distance in side-by-side installation: 300 mm (11.81 in.) Weight: 4.95 kg (10.91 lbs.)MAC One Family FourbarLength: 1168 mm (45.98 in.)Length (installed end-to-end): 1200 mm (47.24 in.) Width: 88 mm (3.46 in.) Height (without feet): 42 mm (1.65 in.) Height (with feet): 60 mm (2.36 in.)Weight: 3.20 kg (7.05 lbs.)MAC One Family VDO Grid Mount RingWidth: 282 mm (11.10 in.)"
 ],
 [
-"Dynamic effects",
+"Dynamic Effects",
 "Beam Dimmer/Shutter: 0 - 100% continuous dimming, regular and random strobe, instant open and blackout Beam Dimming options: Choice of four dimming curves Beam Color Mixing: CMY, independently variable 0 - 100% Beam Virtual Color Temperature Control: Variable 2,000 – 12,850 K Beam Virtual Tint Control: Variable green-magenta shift Δuv -0.05 – +0.05 Beam Virtual Color wheel: 16 color presets, 18 split color presets, 18 split color shakes & random colorPan: Motorized 540° Tilt: Motorized 225°Beam P3 Mix: Videomapping of fixture with variable crossfade between DMX control and video controlBacklight"
 ],
 [
-"Control and programming",
+"Control and Programming",
 "Control Protocols: DMX, RDM, Art-Net, RDM over Art-Net, sACN and Martin P3 Protocol Detection: Automatic DMX Modes: Compact, Basic & Ludicrous DMX Channels: 19, 35 & 107Multi-Universe Overflow: Yes, in all DMX Modes"
 ],
 [
@@ -11081,7 +20730,7 @@ window.MORE = {
 "Front Lens Diameter: 120 mm (4.72 in.)Beam Angle (Half Peak): 0.40°Field Angle (Tenth Peak): 0.80° Beam Light Source: 1 x 20 W Laser Illuminated Light EngineBacklight Light Source: 24 x 0.25 W RGB LED Max. Total Beam Engine Power: 20 W Max. Total Backlight LED Engine Power: 6 W Minimum LED lifetime: > 50.000 hours (to > 70% luminous output)* *Figure obtained under manufacturer's test conditions"
 ],
 [
-"Photometric data",
+"Photometric Data",
 "Peak Luminous Intensity Narrow: 7,000,000 cd CCT: Variable 2,000 K – 12,850 K CRI (Color Rendering Index): ≥ 72CQS (Color Quality Scale): ≥ 61TM-30 Rf (IES TM-30-15 Fidelity Index): ≥ 65TM-30 Rg (IES TM-30-15 Gamut Index): ≥ 89TLCI (Television Lighting Consistency Index): ≥ 37Beam Light Engine Refresh Rate: 19,200 Hz with adjustment (+/- 2%) via DMXBacklight LED Refresh Rate: 1,200 Hz Binning: Tight color and flux binning Calibration: Full Gamut Color Calibration of Backlight Color Modes: Direct Color Mode, Extended Gamut Mode and Calibrated Color Mode * All Photometric Data measured in steady state (30 minutes warm-up time) at 25°C ambient* All Photometric Data measured at 7500 K white"
 ],
 [
@@ -11105,7 +20754,7 @@ window.MORE = {
 "Cooling: Forced air (temperature regulated, low noise, user-definable levels)\nMaximum ambient temperature (Ta max.): 40° C (104° F)\nMinimum ambient temperature (Ta min.): 5° C (41° F)\nMaximum surface temperature, steady state, at 40° C ambient: 65° C (149° F)\nTotal heat dissipation (calculated, +/- 10%): 154 BTU/hr."
 ],
 [
-"Acoustic data",
+"Acoustic Data",
 "Sound Pressure Level (LpA) @ 1 m (default regulated fan mode, full output): 19.6 dB(A)\nSound Pressure Level (LpA) @ 1 m (constant fan mode ultra low): 19.2 dB(A)"
 ],
 [
@@ -11117,7 +20766,7 @@ window.MORE = {
 "Global CB Certification/IECEE: IEC 60598-2-17 (IEC 60598-1)\nEU safety: EN 60598-2-17 (EN 60598-1), EN 60825-1, EN 62471, EN 62493\nEU EMC: EN 55015; EN 55032; EN 55035; EN 61547; EN 61000-3-3\nUS safety: UL 1573\nUS EMC: FCC Part 15 Class B\nCanadian safety: CSA C22.2 No. 166\nCanadian EMC: ICES-003 Class B, ICES-005 Class B\nAustralia/NZ: RCM\nUnited Kingdom: UKCA\nThailand: TIS\nKorea: KS C 9832, KS C 9835\nFDA Variance: FDA-2026-V-5644"
 ],
 [
-"Included items",
+"Included Items",
 "Single omega bracket with 1/4 turn fasteners for rigging clamp attachmentMulti-Language Safety and Installation Manual"
 ],
 [
@@ -11131,11 +20780,11 @@ window.MORE = {
 "Width (across yoke): 442 mm (17.4 in.) Width (base): 409 mm (16.1 in.) Height (head straight up): 641 mm (25.2 in.) Height (maximum): 652 mm (25.7 in.)Length (head): 483 mm (19.0 in.) Depth (base): 274 mm (10.8 in.) Minimum center-to-center distance in side-by-side installation: 570 mm (22.5 in.) Weight: 25.0 kg (55.1 lbs.)"
 ],
 [
-"Dynamic effects",
+"Dynamic Effects",
 "Dimmer/Shutter: 0 - 100% continuous dimming, regular and random strobe, instant open and blackoutDimming options: Choice of four dimming curvesColor Mixing: CMY, independently variable 0 - 100%Virtual Color Temperature Control: Variable 2,000 – 12,850 KVirtual Tint Control: Variable green-magenta shift Δuv -0.05 – +0.05Color Wheel: 7 dichroic filters (incl. Spectral Enhancement Filter) + open, indexing, shake, continuous wheel rotation & random colorRotating Gobo Wheel: 7 interchangeable gobos + open, indexing, shake, continuous rotation, continuous wheel rotation & random goboStatic Gobo Wheel: 12 gobos (incl. Beam Boost) + open, indexing, shake, continuous wheel rotation & random goboGobo Color Temperature Correction: AutomaticAnimation Wheel: Interchangeable animation wheel, indexing, shake, bounce, continuous rotation & variable wheel insertion angleLight Frost: Variable 0 - 100%Heavy Frost: Variable 0 - 100%Prism: 4 Facet, indexing, shake & continuous rotationIris: Variable 0 - 100%, opening and closing pulse effectsZoom: Motorized with 1:11 zoom ratioFocus: Motorized, range varies with zoom angle, from approx. 4.0 m (13.1 ft.) to infinity, including focus trackingFraming: Rotatable framing module, +/- 80°, 4 x individually controllable full curtain blades with full variable angle (+/- 25°) at center insertion path (38° max @ 100%)Pan: Motorized 540° Tilt: Motorized 270°P3 Mix: Videomapping of fixture color and/or intensity with variable crossfade between DMX control and video controlPixelMapping: Individual control of each of the 4 LED SegmentsPre-programmed effects: Two ranges of FX, independent or synchronized/combined"
 ],
 [
-"Control and programming",
+"Control and Programming",
 "Control Protocols: DMX, RDM, Art-Net, RDM over Art-Net, sACN and Martin P3 (additional protocols, incl. wireless, available via Universal Connect Module) Protocol Detection: Automatic DMX Modes: Compact, Basic, Extended & Ludicrous DMX Channels: 44, 50, 60 & 64Multi-Universe Overflow: Yes, in all DMX Modes 16-bit Controllable Parameters: Dimming, Color Mixing, Gobo Indexing and Rotation, Animation Wheel Indexing and Rotation, Prism Indexing and Rotation, Iris, Zoom, Focus, Framing Insertion and Angle, Framing Rotation, Pan and Tilt Setting and Addressing: Display Menu, NFC, RDM, RDM over Art-Net or Martin P3 Local User Interface: Backlit LCD Display with battery-powered operation and integrated NFC antenna Fixture identification: User-settable ID number DMX Compliance: USITT DMX512-A RDM Compliance: ANSI/ESTA E1.20 Art-Net Compliance: Art-Net 1, 2, 3 and 4; including RDM over Art-Net sACN Compliance: ANSI E1.31 – 2018 Martin P3 Compliance: P3 System Controller Software 5.1.0 or newer DMX/RDM Transceiver: Galvanic-isolated RS-485DMX/RDM Daisy-Chain Limit: 32 fixtures"
 ],
 [
@@ -11143,7 +20792,7 @@ window.MORE = {
 "Front Lens Diameter: 128 mm (5.0 in.) Zoom Range: 1:11Full Zoom Range at Tenth Peak (Field Angle): 5.2° - 55.7°Light Source: 37 x 18 W White LED in a custom Martin engineMax. Total LED Engine Power: 550 WMinimum LED lifetime: > 30.000 hours (to > 80% luminous output)* *Figure obtained under manufacturer's test conditions"
 ],
 [
-"Photometric data",
+"Photometric Data",
 "Light Engine Luminous Output: 46,000 lumensWithout Spectral Enhancement FilterFixture Luminous Output Wide: 19,000 lumens"
 ],
 [
@@ -11151,7 +20800,7 @@ window.MORE = {
 "Housing: High-impact flame-retardant thermoplastic\nColor: Black\nProtection rating: IP54"
 ],
 [
-"Gobos (rotating)",
+"Gobos (Rotating)",
 "Maximum image diameter: 19 mm (0.748 in.)\nExternal diameter: 23 mm +0 / -0.2 mm (0.906 in. +/ - in.)\nMaximum gobo thickness: 1.1 mm (0.04 in.)\nCoating: Heavy matted aluminum\nMaterial: Borofloat 33"
 ],
 [
@@ -11171,7 +20820,7 @@ window.MORE = {
 "Cooling: Forced air (temperature regulated, low noise, user-definable levels)\nMaximum ambient temperature (Ta max.): 40° C (104° F)\nMinimum ambient temperature (Ta min.): -10° C (14° F) – Warm up condition may apply\nMaximum surface temperature, steady state, at 40° C ambient: 80° C (176° F)\nTotal heat dissipation (calculated, +/- 10%): 2415 BTU/hr."
 ],
 [
-"Acoustic data",
+"Acoustic Data",
 "Sound Pressure Level (LpA) @ 1 m (regulated high fan mode, full output): TBC\nSound Pressure Level (LpA) @ 1 m (regulated medium fan mode): TBC\nSound Pressure Level (LpA) @ 1 m (regulated low fan mode): TBC\nSound Pressure Level (LpA) @ 1 m (regulated ultra-low fan mode): TBC"
 ],
 [
@@ -11187,7 +20836,7 @@ window.MORE = {
 "Global CB Certification/IECEE: IEC 60598-2-17 (IEC 60598-1)\nEU safety: EN 60598-2-17 (EN 60598-1), EN 62471, EN 62493\nEU EMC: EN 55015, EN 55032, EN 55035, EN 61547, EN 61000-3-3\nUS safety: UL 1573\nUS EMC: FCC Part 15 Class B\nCanadian safety: CSA C22.2 No. 166\nCanadian EMC: ICES-003 Class B, ICES-005 Class B\nAustralia/NZ: RCM\nUnited Kingdom: UKCA\nThailand: TIS\nKorea: Pending"
 ],
 [
-"Included items",
+"Included Items",
 "Two omega brackets with 1/4 turn fasteners for rigging clamp attachment Multi-Language Safety and Installation Manual"
 ],
 [
@@ -11195,7 +20844,7 @@ window.MORE = {
 "Transport and Storage Flightcase for 1 x MAC Quantum XIP: P/N MAR-91515069Flightcase for 2 x MAC Quantum XIP: P/N MAR-91515070Additional SiP Foam Flightcase Insert for MAC Quantum XIP: P/N MAR-91611867HUConsumables Air filter, MAC Quantum / MAC Ultra / MAC Viper XIP / MAC Encore Two, set of 12: P/N 50400765CR123A 3-volt lithium battery: P/N 05801011Power Input Cables Power Input Cable, H07RN-F, 2.5 mm2, bare ends to TRUE1 NAC3FX-W TOP (female), 1.5 m (4.9 ft.) P/N 91611797 Power Input Cable, SJOOW, 12 AWG, bare ends to TRUE1 NAC3FX-W TOP (female), 1.5 m (4.9 ft.) P/N 91610173Power Linking Cables Power relay cable, H07RN-F, 2.5 mm2, TRUE1 to TRUE1, 2.5 m (8.2 ft.): P/N 91611796 Power relay cable, SJOOW, 12 AWG, TRUE1 to TRUE1, 2.5 m (8.2 ft.): P/N 91610172Power Connectors Cable Connector, Neutrik powerCON TRUE1 TOP Female: P/N 91611789HU Cable Connector, Neutrik PowerCON TRUE1 TOP Male: P/N 91611788HUInstallation Hardware G-clamp (suspension with fixture hanging vertically downwards only): P/N 91602003 Quick Trigger Clamp (suspension with fixture hanging vertically downwards only): P/N 91602007 Half-coupler Clamp: P/N 91602005 Safety Cable, SWL 60 kg, BGV C1 / DGUV 17, black: P/N 91604006 Safety Cable, SWL 60 kg, BGV C1 / DGUV 17, silver: P/N 91604007"
 ],
 [
-"Verified third-party accessories",
+"Verified Third-Party Accessories",
 "Beam ControlMAC Quantum XIP Concentric Ring: P/N City Theatrical TBCMAC Quantum XIP Hexcel Louver"
 ]
 ],
@@ -11205,11 +20854,11 @@ window.MORE = {
 "Weight: 44.0 kg (97.0 lbs.)\nMinimum center-to-center distance in side-by-side installation: 830 mm (32.7 in.)\nLength (head): 660 mm (26.0 in.)\nLength (base): 468 mm (15.5 in.)\nWidth (base): 312 mm (12.3 in.)\nWidth (across yoke): 520 mm (20.5 in.)\nHeight (head straight up): 864 mm (34.1 in.)\nHeight (maximum): 876 mm (34.5 in.)"
 ],
 [
-"Dynamic effects",
+"Dynamic Effects",
 "Pre-programmed effects: Two ranges of FX, independent or synchronized/combined\nColor mixing: CMY, independently variable 0 - 100%\nColor wheel: 6 x interchangeable dichroic filters + open (incl. Spectral Enhancement Filter), indexing, continuous rotation, random color\nGobo animation: Interchangeable animation wheel, indexing, continuous rotation with variable angle, speed and direction\nIris: Variable 0 - 100%, pulse effects\nZoom: Motorized\nColor temperature control: Variable 5800 - 2850 K\nFraming: Rotatable framing module, +/- 83°, 4 x individually controllable full curtain blades with full variable angle (+/- 30°) through the entire insertion path from 0 - 100%\nPrism: 4-facet, indexing and continuous rotation\nFrost: Variable 0 - 100%, second (heavy) frost available as optional replacement for Prism\nDimmer/shutter: 0 - 100% continuous dimming, regular and random strobe and pulse effects, instant open and blackout\nDimming options: Choice of four dimming curves\nPan: 540°, coarse & fine control and speed\nTilt: 268°, coarse & fine control and speed\nP3: Videomapping of fixture color and/or intensity with variable crossfade between DMX control and video control\nFocus: Motorized, range varies with zoom angle, from approx. 4.5 m (14.8 ft.) to infinity\nRotating gobo wheel 1: 5 x interchangeable gobos + open, indexing, continuous rotation and shake\nRotating gobo wheel 2: 5 x interchangeable gobos + open, indexing, continuous rotation and shake\nGobo Color Temperature Correction: Automatic"
 ],
 [
-"Control and programming",
+"Control and Programming",
 "Control Protocols: DMX, RDM, Art-Net, RDM over Art-Net, sACN and P3\nProtocol detection: Automatic\nSetting and addressing: Display Menu, RDM, RDM over Art-Net or P3\nDMX Modes: Two\nDMX channels: Standard 48, Extended 58\n16-bit Controllable Parameters: Dimming, Color Mixing + CTC, Gobo Rotation/Indexing, Framing, Iris, Zoom, Focus, Pan and Tilt\nFixture Identification: User-settable ID number\nDMX compliance: USITT DMX512-A\nRDM compliance: ANSI/ESTA E1.20\nArt-Net Compliance: Art-Net 1, 2, 3 and 4; including RDM over Art-Net\nsACN Compliance: ANSI E1.31 - 2016\nMartin P3 Compliance: P3 System Controller Software 5.1.0 or newer\nDMX/RDM Transceiver: Galvanic-isolated RS-485\nEthernet Transceiver: 10/100Mbit (with fail-safe bypass)\nFirmware update: USB memory device, via DMX using Martin Companion or via Ethernet using P3 System Controller\nLocal User Interface: Backlit LCD Display with battery-powered operation"
 ],
 [
@@ -11217,7 +20866,7 @@ window.MORE = {
 "Front lens diameter: 160 mm\nZoom range: 8.0° - 54° (1:7 field angle)\nLight source: 84 x 20 W White LEDs in a custom Martin engine\nMinimum LED lifetime: >50,000 hours (to >80% luminous output)/ >20,000 hours (to >90% luminous output)*\nMaximum Total LED Engine Power: 1150 W\n*Figure obtained under manufacturer's test conditions"
 ],
 [
-"Photometric data",
+"Photometric Data",
 "Light engine luminous output: 90,000 lumens\nLED refresh rate : 3000 Hz\nFixture luminous output: 46,500 lumens\nCRI (Color Rendering Index): 66 (+/- 3)\nTM-30 Rf (IES TM-30-15 Fidelity Index): 66\nTM-30 Rg (IES TM-30-15 Gamut Index): 95\nCCT: 5800 K (+/- 250 K)\nPeak Luminous Intensity: 3,000,000 cd\nFixture luminous output: 23,500 lumens\nCRI (Color Rendering Index): 83 (+/- 3)\nFixture luminous output: 12,000 lumens\nCRI (Color Rendering Index): 90 (+/- 3)"
 ],
 [
@@ -11245,7 +20894,7 @@ window.MORE = {
 "Cooling: Forced air (temperature regulated, low noise)\nMaximum ambient temperature (Ta max.): 40° C\nMinimum ambient temperature (Ta min.): 5° C\nMaximum surface temperature, steady state, at 40° C ambient: 85° C (185° F)\nTotal heat dissipation (calculated, +/- 10%): 4950 BTU/hr."
 ],
 [
-"Acoustic data",
+"Acoustic Data",
 "Sound Pressure Level (LpA) @ 1 m (default regulated fan mode, full output): 36.5 dB(A)\nSound Pressure Level (LpA) @ 1 m (constant fan mode ultra low): 35.1 dB(A)"
 ],
 [
@@ -11261,7 +20910,7 @@ window.MORE = {
 "Global CB Certification/IECEE: IEC 60598-2-17 (IEC 60598-1)\nEU safety: EN 60598-2-17 (EN 60598-1), EN 62471, EN 62493\nEU EMC: EN 55032; EN 61547; EN 55035; EN 61000-3-2,-11\nUS safety: UL 1573\nUS EMC: FCC Part 15 Class B\nCanadian safety: CSA C22.2 No. 166\nCanadian EMC: ICES-003 Class B, ICES-005 Class B\nAustralia/NZ: RCM"
 ],
 [
-"Included items",
+"Included Items",
 "Two omega brackets with 1/4 turn fasteners for rigging clamp attachment Safety and Installation ManualHeavy-frost/wash filter (prism replacement): P/N MAR-91614060HU"
 ],
 [
@@ -11269,7 +20918,7 @@ window.MORE = {
 "Optical AccessoriesHeavy-frost/wash filter (prism replacement): P/N MAR-91614060HUHeavy-frost/wash filter (light frost replacement): P/N MAR-91614063HUTransport and StorageFlightcase for 2 x MAC Ultra Performance/Wash without SIP inserts: P/N 91515055ConsumablesAir filter, MAC Quantum / MAC Ultra, set of 12: P/N 50400765CR123A 3-volt lithium battery: P/N 05801011Power Input CablesPower Input Cable, H07RN-F, 2.5 mm2, bare ends to TRUE1 NAC3FX-W TOP (female), 1.5 m (4.9 ft.) P/N 91611797Power Input Cable, H07RN-F, 2.5 mm2, bare ends to TRUE1 NAC3FX-W TOP (female), 5 m (16.4 ft.) P/N 91611786Power Input Cable, SJOOW, 12 AWG, bare ends to TRUE1 NAC3FX-W TOP (female), 1.5 m (4.9 ft.) P/N 91610173Power Input Cable, SJOOW, 12 AWG, bare ends to TRUE1 NAC3FX-W TOP (female), 5 m (16.4 ft.) P/N 91610174Power Input ConnectorCable Connector, Neutrik powerCON TRUE1 NAC3FX-W TOP (female): P/N 91611789HUInstallation HardwareG-clamp (suspension with fixture hanging vertically downwards only): P/N 91602003Quick Trigger Clamp (suspension with fixture hanging vertically downwards only): P/N 91602007Half-coupler Clamp: P/N 91602005Safety Cable, SWL 60 kg, BGV C1 / DGUV 17, black: P/N 91604006Safety Cable, SWL 60 kg, BGV C1 / DGUV 17, silver: P/N 91604007"
 ],
 [
-"Verified third-party accessories",
+"Verified Third-Party Accessories",
 "Beam ControlMAC Ultra Performance Top Hat"
 ]
 ],
@@ -11279,11 +20928,11 @@ window.MORE = {
 "Weight: 39.0 kg (86.0 lbs.)\nMinimum center-to-center distance in side-by-side installation: 810 mm (31.9 in.)\nLength (head): 642 mm (25.3 in.)\nLength (base): 468 mm (15.5 in.)\nWidth (base): 312 mm (12.3 in.)\nWidth (across yoke): 520 mm (20.5 in.)\nHeight (head straight up): 848 mm (33.4 in.)\nHeight (maximum): 867 mm (34.2 in.)"
 ],
 [
-"Dynamic effects",
+"Dynamic Effects",
 "Pre-programmed effects: Two ranges of FX, independent or synchronized/combined\nColor mixing: CMY, independently variable 0 - 100%\nColor wheel: 6 x interchangeable dichroic filters + open (incl. Spectral Enhancement Filter), indexing, continuous rotation, random color\nIris: Variable 0 - 100%, pulse effects\nZoom: Motorized\nColor temperature control: Variable 5800 - 2850 K\nFrost: Motorized\nDimmer/shutter: 0 - 100% continuous dimming, regular and random strobe and pulse effects, instant open and blackout\nDimming options: Choice of four dimming curves\nPan: 540°, coarse & fine control and speed\nTilt: 268°, coarse & fine control and speed\nP3: Videomapping of fixture color and/or intensity with variable crossfade between DMX control and video control\nFocus: Motorized, range varies with zoom angle, from approx. 4.5 m (14.8 ft.) to infinity"
 ],
 [
-"Control and programming",
+"Control and Programming",
 "Control Protocols: DMX, RDM, Art-Net, RDM over Art-Net, sACN and P3\nProtocol detection: Automatic\nSetting and addressing: Display Menu, RDM, RDM over Art-Net or P3\nDMX Modes: One\nDMX channels: 29\n16-bit Controllable Parameters: Dimming, Color Mixing + CTC, Zoom, Focus, Pan and Tilt\nFixture Identification: User-settable ID number\nDMX compliance: USITT DMX512-A\nRDM compliance: ANSI/ESTA E1.20\nArt-Net Compliance: Art-Net 1, 2, 3 and 4; including RDM over Art-Net\nsACN Compliance: ANSI E1.31 - 2016\nMartin P3 Compliance: P3 System Controller Software 5.1.0 or newer\nDMX/RDM Transceiver: Galvanic-isolated RS-485\nEthernet Transceiver: 10/100Mbit (with fail-safe bypass)\nFirmware update: USB memory device, via DMX using Martin Companion or via Ethernet using P3 System Controller\nLocal User Interface: Backlit LCD Display with battery-powered operation"
 ],
 [
@@ -11291,7 +20940,7 @@ window.MORE = {
 "Front lens diameter: 220 mm\nLight source: 84 x 20 W White LEDs in a custom Martin engine\nZoom Range Beam (half-peak): 6.8° - 47.5° (1:7)\nZoom Range Field (tenth-peak): 9° - 62° (1:7)\nMaximum Total LED Engine Power: 1150 W\nMinimum LED Lifetime: >50,000 hours (to >80% luminous output)* / >20,000 hours (to >90% luminous output)**Figure obtained under manufacturer's test conditions"
 ],
 [
-"Photometric data",
+"Photometric Data",
 "Light engine luminous output: 90,000 lumens\nLED refresh rate : 3000 Hz\nFixture luminous output: 63,500 lumens\nCRI (Color Rendering Index): 66 (+/- 3)\nTM-30 Rf (IES TM-30-15 Fidelity Index): 66\nTM-30 Rg (IES TM-30-15 Gamut Index): 95\nCCT: 5800 K (+/- 250 K)\nPeak Luminous Intensity: 5,000,000 cd\nFixture luminous output: 49,000 lumens\nCRI (Color Rendering Index): 78 (+/- 3)\nFixture luminous output: 19,500 lumens\nCRI (Color Rendering Index): 90 (+/- 3)"
 ],
 [
@@ -11315,7 +20964,7 @@ window.MORE = {
 "Cooling: Forced air (temperature regulated, low noise)\nMaximum ambient temperature (Ta max.): 40° C\nMinimum ambient temperature (Ta min.): 5° C\nMaximum surface temperature, steady state, at 40° C ambient: 85° C (185° F)\nTotal heat dissipation (calculated, +/- 10%): 4950 BTU/hr."
 ],
 [
-"Acoustic data",
+"Acoustic Data",
 "Sound Pressure Level (LpA) @ 1 m (default regulated fan mode, full output): 37.6 dB(A)\nSound Pressure Level (LpA) @ 1 m (constant fan mode ultra low): 34.5 db(A)"
 ],
 [
@@ -11331,7 +20980,7 @@ window.MORE = {
 "Global CB Certification/IECEE: IEC 60598-2-17 (IEC 60598-1)\nEU safety: EN 60598-2-17 (EN 60598-1), EN 62471, EN 62493\nEU EMC: EN 55015; EN 55032; EN 61547; EN 55035; EN 61000-3-2,-11\nUS safety: UL 1573\nUS EMC: FCC Part 15 Class B\nCanadian safety: CSA C22.2 No. 166\nCanadian EMC: ICES-003 Class B, ICES-005 Class B\nAustralia/NZ: RCM"
 ],
 [
-"Included items",
+"Included Items",
 "Two omega brackets with 1/4 turn fasteners for rigging clamp attachmentSafety and Installation Manual"
 ],
 [
@@ -11339,7 +20988,7 @@ window.MORE = {
 "Transport and Storage Flightcase for 2 x MAC Ultra Performance/Wash without SIP inserts: P/N 91515055Consumables Air filter, MAC Quantum / MAC Ultra, set of 12: P/N 50400765 CR123A 3-volt lithium battery: P/N 05801011Power Input Cables Power Input Cable, H07RN-F, 2.5 mm2, bare ends to TRUE1 NAC3FX-W TOP (female), 1.5 m (4.9 ft.) P/N 91611797 Power Input Cable, H07RN-F, 2.5 mm2, bare ends to TRUE1 NAC3FX-W TOP (female), 5 m (16.4 ft.) P/N 91611786 Power Input Cable, SJOOW, 12 AWG, bare ends to TRUE1 NAC3FX-W TOP (female), 1.5 m (4.9 ft.) P/N 91610173 Power Input Cable, SJOOW, 12 AWG, bare ends to TRUE1 NAC3FX-W TOP (female), 5 m (16.4 ft.) P/N 91610174Power Input Connector Cable Connector, Neutrik powerCON TRUE1 NAC3FX-W TOP (female): P/N 91611789HUInstallation Hardware G-clamp (suspension with fixture hanging vertically downwards only): P/N 91602003 Quick Trigger Clamp (suspension with fixture hanging vertically downwards only): P/N 91602007 Half-coupler Clamp: P/N 91602005 Safety Cable, SWL 60 kg, BGV C1 / DGUV 17, black: P/N 91604006 Safety Cable, SWL 60 kg, BGV C1 / DGUV 17, silver: P/N 91604007"
 ],
 [
-"Verified third-party accessories",
+"Verified Third-Party Accessories",
 "Beam ControlMAC Ultra Wash Top Hat"
 ]
 ],
@@ -11349,11 +20998,11 @@ window.MORE = {
 "Width (across yoke): 479 mm (18.9 in.) Width (base): 429 mm (16.9 in.) Height (head straight up): 758 mm (29.8 in.) Height (maximum): 776 mm (30.6 in.)Length (head): 595 mm (23.4 in.) Depth (base): 285 mm (11.2 in.) Minimum center-to-center distance in side-by-side installation: 720 mm (28 in.) Weight: 37.0 kg (81.5 lbs.)"
 ],
 [
-"Dynamic effects",
+"Dynamic Effects",
 "Dimmer/Shutter: 0 - 100% continuous dimming, regular and random strobe, instant open and blackoutDimming options: Choice of four dimming curvesColor Mixing: CMY, independently variable 0 - 100%Physical Color Temperature Control: Variable 5,800 –"
 ],
 [
-"Control and programming",
+"Control and Programming",
 "Control Protocols: DMX, RDM, Art-Net, RDM over Art-Net, sACN and Martin P3 (additional protocols, incl. wireless, available via Universal Connect Module) Protocol Detection: Automatic DMX Modes: Compact, Basic, Extended & Ludicrous DMX Channels: 48, 54, 64 & 70Multi-Universe Overflow: Yes, in all DMX Modes 16-bit Controllable Parameters: Dimming, Color Mixing, CTO, Gobo Indexing and Rotation, Animation Wheel Indexing and Rotation, Prism Indexing and Rotation, Iris, Zoom, Focus, Framing Insertion and Angle, Framing Rotation, Pan and Tilt Setting and Addressing: Display Menu, NFC, RDM, RDM over Art-Net or Martin P3 Local User Interface: Backlit LCD Display with battery-powered operation and integrated NFC antenna Fixture identification: User-settable ID number DMX Compliance: USITT DMX512-A RDM Compliance: ANSI/ESTA E1.20 Art-Net Compliance: Art-Net 1, 2, 3 and 4; including RDM over Art-Net sACN Compliance: ANSI E1.31 - 2018 Martin P3 Compliance: P3 System Controller Software 5.1.0 or newer DMX/RDM Transceiver: Galvanic-isolated RS-485DMX/RDM Daisy-Chain Limit: 32 fixtures"
 ],
 [
@@ -11361,7 +21010,7 @@ window.MORE = {
 "Front Lens Diameter: 150 mm (5.9 in.) Zoom Range: 1:9Full Zoom Range at Tenth Peak (Field Angle): 5.7° - 54.0°Light Source: 55 x 22 W White LED in a custom Martin engineMax. Total LED Engine Power: 760 WMinimum LED lifetime: > 50.000 hours (to > 80% luminous output) / > 20.000 hours (to > 90% luminous output)"
 ],
 [
-"Photometric data",
+"Photometric Data",
 "Light Engine Luminous Output: 56,000 lumensWithout Spectral Enhancement FilterFixture Luminous Output Wide: 28,000 lumens"
 ],
 [
@@ -11389,7 +21038,7 @@ window.MORE = {
 "Cooling: Forced air (temperature regulated, low noise, user-definable levels)\nMaximum ambient temperature (Ta max.): 40° C (104° F)\nMinimum ambient temperature (Ta min.): -10° C (14° F) – Warm up condition may apply\nMaximum surface temperature, steady state, at 40° C ambient: 80° C (176° F)\nTotal heat dissipation (calculated, +/- 10%): 3550 BTU/hr."
 ],
 [
-"Acoustic data",
+"Acoustic Data",
 "Sound Pressure Level (LpA) @ 1 m (default regulated fan mode, full output): 37.7 dB(A)\nSound Pressure Level (LpA) @ 1 m (constant fan mode ultra low): 31.9 dB(A)"
 ],
 [
@@ -11405,7 +21054,7 @@ window.MORE = {
 "Global CB Certification/IECEE: IEC 60598-2-17 (IEC 60598-1)\nEU safety: EN 60598-2-17 (EN 60598-1),EN 62471, EN 62493\nEU EMC: EN 55015; EN 55032; EN 55035;EN 61547; EN 61000-3-3\nUS safety: UL 1573\nUS EMC: FCC Part 15 Class B\nCanadian safety: CSA C22.2 No. 166\nCanadian EMC: ICES-003 Class B, ICES-005 Class B\nAustralia/NZ: RCM\nUnited Kingdom: UKCA\nThailand: TISI 1955-2551\nKorea: KS C 9832, KS C 9835"
 ],
 [
-"Included items",
+"Included Items",
 "Two omega brackets with 1/4 turn fasteners for rigging clamp attachment Multi-Language Safety and Installation Manual"
 ],
 [
@@ -11413,7 +21062,7 @@ window.MORE = {
 "OpticalMAC Viper XIP / MAC Encore Two Hotspot Filter (Gobo Replacement): P/N MAR-91614065HU Transport and Storage Flightcase for 1 x MAC Viper XIP / MAC Encore Two: P/N MAR-91515060Flightcase for 2 x MAC Viper XIP / MAC Encore Two: P/N MAR-91515061MAC Viper Flightcase XIP Upgrade Kit: P/N MAR-91515062Additional SiP Foam Flightcase Insert for MAC Viper XIP: P/N MAR-91611863HUAdditional SiP Foam Flightcase Insert for MAC Viper XIP / MAC Encore Two: MAR-91611866HU Consumables Air filter, MAC Quantum / MAC Ultra / MAC Viper XIP / MAC Encore Two, set of 12: P/N 50400765CR123A 3-volt lithium battery: P/N 05801011 Power Input Cables Power Input Cable, H07RN-F, 2.5 mm2, bare ends to TRUE1 NAC3FX-W TOP (female), 1.5 m (4.9 ft.) P/N 91611797 Power Input Cable, SJOOW, 12 AWG, bare ends to TRUE1 NAC3FX-W TOP (female), 1.5 m (4.9 ft.) P/N 91610173 Power Linking Cables Power relay cable, H07RN-F, 2.5 mm2, TRUE1 to TRUE1, 2.5 m (8.2 ft.): P/N 91611796 Power relay cable, SJOOW, 12 AWG, TRUE1 to TRUE1, 2.5 m (8.2 ft.): P/N 91610172 Power Connectors Cable Connector, Neutrik powerCON TRUE1 TOP Female: P/N 91611789HU Cable Connector, Neutrik PowerCON TRUE1 TOP Male: P/N 91611788HU Installation Hardware G-clamp (suspension with fixture hanging vertically downwards only): P/N 91602003 Quick Trigger Clamp (suspension with fixture hanging vertically downwards only): P/N 91602007 Half-coupler Clamp: P/N 91602005 Safety Cable, SWL 60 kg, BGV C1 / DGUV 17, black: P/N 91604006 Safety Cable, SWL 60 kg, BGV C1 / DGUV 17, silver: P/N 91604007"
 ],
 [
-"Verified third-party accessories",
+"Verified Third-Party Accessories",
 "Beam ControlMAC Viper XIP / MAC Encore Two Concentric Ring: P/N City Theatrical 2816MAC Viper XIP / MAC Encore Two Hexcel Louver"
 ]
 ],
@@ -11423,23 +21072,23 @@ window.MORE = {
 "Width excluding hanging bracket: 288 mm (11.3 in.) (identical to 2x VDO Atomic Dot locked together) Width including hanging bracket: 371 mm (14.6 in.) Height excluding hanging bracket: 288 mm (11.3 in.) (identical to 2x VDO Atomic Dot locked together) Height including hanging bracket: 394 mm (15.5 in.) Horizontal fixture spacing: 300 mm (11.8 in.) (center-to-center using interlock couplers) Vertical fixture spacing: 300 mm (11.8 in.) (center-to-center using interlock couplers) Depth: 161 mm (6.3 in.) Weight including hanging bracket: 9.32 kg (20.5 lbs.) Weight excluding hanging bracket: 7.65 kg (16.9 lbs.)"
 ],
 [
-"Dynamic effects",
+"Dynamic Effects",
 "Beam Dimmer/Shutter: 0 – 100% continuous dimming, variable flash rate and duration, and atomic effects Beam Dimming options: Choice of four dimming curves Beam Color mixing: RGB, independently variable 0 - 100% Beam Color temperature control: Variable 2,000 – 11,000 K Beam Virtual Color wheel: 48 color presets, continuous rotation and random color Beam P3 Mix: Videomapping of fixture with variable crossfade between DMX control and video control Aura Dimmer/Shutter: 0 – 100% continuous dimming, regular and random strobe effects Aura Dimming options: Choice of four dimming curves Aura Color mixing: RGB, independently variable 0 - 100% Aura Color temperature control: Variable 2,000 – 11,000 K Aura Virtual Color wheel: 48 color presets, continuous rotation & random color Aura PixelMapping: individual RGB control of each Aura pixel Aura P3 Mix: Videomapping of fixture with variable crossfade between DMX control and video control Built-in FX: Various pre-programmed FX on Beam, Aura and combination of both"
 ],
 [
-"Control and programming",
+"Control and Programming",
 "Control Protocols: DMX, RDM, Art-Net, RDM over Art-Net, sACN and P3\nProtocol detection: Automatic\nSetting and addressing: RDM, RDM over Art-Net or P3\nDMX Modes: 1-channel, 3-channel, 4-channel, Compact, Basic, Extended\nDMX channels: 1, 3, 4, 10, 27, 243\nFixture Identification: User-settable ID number\nDMX compliance: USITT DMX512-A\nRDM compliance: ANSI/ESTA E1.20\nArt-Net Compliance: Art-Net 1, 2, 3 and 4; including RDM over Art-Net\nsACN Compliance: ANSI E1.31 - 2016\nMartin P3 Compliance: P3 System Controller Software 5.1.0 or newer\nDMX/RDM Transceiver: RS-485\nEthernet Transceiver: 10/100 Mbit (with fail-safe bypass)\nFirmware update: via DMX using Martin Companion or via Ethernet using P3 System Controller"
 ],
 [
-"P3 video processing",
+"P3 Video Processing",
 "Color Resolution: 16 bit per color (48 bit per pixel) (Beam & Aura)\nColor Temperature Control: 2,000 - 11,000 K (Beam & Aura)\nSynchronization: system-wide\nFrame Rate: up to 75 frames/sec\nBrightness Control: 0-100% (maintaining full color depth)\nColor Gamut Control: full spectrum control (Beam & Aura)\nGamma Correction and Control: fully controllable (Beam & Aura)"
 ],
 [
-"Control / user interface",
+"Control / User Interface",
 "Device status: Multi-color status LED\nDevice test and reset: Pushbutton to call up local test patterns and reset device"
 ],
 [
-"Optics and photometric data",
+"Optics and Photometric Data",
 "Lens Diameter: 200 mm Front Accessory Holder: PAR64 size Beam/Strobe LED LED Type: RGBW Max. total lumen output: 13,000 lumens (boost/strobe mode) Max. total lumen output: 8,000 lumens (continuous mode) Center intensity: 170,000 cd (boost/strobe mode) Center intensity: 103,000 cd (continuous mode) Beam Angle: 12 Degrees (half peak) Field Angle: 26 Degrees (one-tenth peak) Binning: Tight color and flux binning Calibration: Full Gamut Color Calibration Color Modes: Extended Mode and Calibrated Mode CRI (Color Rendering Index): ≥"
 ],
 [
@@ -11463,7 +21112,7 @@ window.MORE = {
 "Cooling: Forced air (temperature regulated, low noise)\nMaximum ambient temperature (Ta max.): 40 C\nMinimum ambient temperature (Ta min.): 0 C\nTypical heat dissipation (calculated, +/- 10%): 1365 BTU/hr"
 ],
 [
-"Acoustic data",
+"Acoustic Data",
 "Sound Pressure Level (LpA) @ 1 m (default regulated fan mode, full output): 25.9 dB(A)\nSound Pressure Level (LpA) @ 1 m (constant fan mode ultra low): 19.2 dB(A)"
 ],
 [
@@ -11475,7 +21124,7 @@ window.MORE = {
 "Global CB Certification/IECEE: IEC 60598-2-17 (IEC 60598-1)\nEU safety: EN 60598-2-17 (EN 60598-1), EN 62471, EN62493\nEU EMC: EN 55015, EN 55032 Class B, EN 55035, EN 61000-3-2, EN 61000-3-3, EN 61547\nUS safety: UL1573\nUS EMC: FCC Part 15 Class A\nCanadian safety: CSA 22.2 No. 166\nCanadian EMC: ICES-003 Class A; ICES-005 Class A\nAustralia/NZ: RCM\nUnited Kingdom: UKCA"
 ],
 [
-"Included items",
+"Included Items",
 "User Guide"
 ],
 [
@@ -11489,23 +21138,23 @@ window.MORE = {
 "Width excluding hanging bracket: 130 mm (5.1 in.) Width including hanging bracket: 175 mm (6.9 in.) Height excluding hanging bracket: 134 mm (5.3 in.) Height including hanging bracket: 242 mm (9.5 in.) Horizontal fixture spacing: 150 mm (5.9 in.) (center-to-center using interlock couplers) Vertical fixture spacing: 150 mm (5.9 in.) (center-to-center using interlock couplers) Depth: 146 mm (5.7 in.) Weight including hanging bracket: 2.2 kg (4.85 lbs.) Weight excluding hanging bracket: 2.0 kg (4.41 lbs.)"
 ],
 [
-"Dynamic effects",
+"Dynamic Effects",
 "Beam Dimmer/Shutter: 0 – 100% continuous dimming, variable flash rate and duration, and atomic effectsBeam Dimming options: Choice of four dimming curvesBeam P3 Mix: Videomapping of fixture with variable crossfade between DMX control and video controlAura Dimmer/Shutter: 0 – 100% continuous dimming, regular and random strobe effectsAura Dimming options: Choice of four dimming curvesAura Color mixing: RGB, independently variable 0 - 100%Aura Color temperature control: Variable 2000 - 11,000 KAura Virtual Color wheel: 36 color presets, continuous rotation & random colorAura PixelMapping: individual RGB control of each Aura pixelAura P3 Mix: Videomapping of fixture with variable crossfade between DMX control and video controlBuilt-in FX: Various pre-programmed FX on Beam, Aura and combination of both"
 ],
 [
-"Control and programming",
+"Control and Programming",
 "Control Protocols: DMX, RDM, Art-Net, RDM over Art-Net, sACN and P3\nProtocol detection: Automatic\nSetting and addressing: RDM, RDM over Art-Net or P3\nDMX Modes: 1-channel, 3-channel, 4-channel, Basic, Extended\nDMX channels: 1, 3, 4, 19, 64\nFixture Identification: User-settable ID number\nDMX compliance: USITT DMX512-A\nRDM compliance: ANSI/ESTA E1.20\nArt-Net Compliance: Art-Net 1, 2, 3 and 4; including RDM over Art-Net\nsACN Compliance: ANSI E1.31 - 2016\nMartin P3 Compliance: P3 System Controller Software 5.1.0 or newer\nDMX/RDM Transceiver: RS-485\nEthernet Transceiver: 10/100Mbit\nFirmware update: via DMX using Martin Companion or via Ethernet using P3 System Controller"
 ],
 [
-"P3 video processing",
+"P3 Video Processing",
 "Color Resolution: 16 bit per color (48 bit per pixel) (Aura)\nColor Temperature Control: 2000-11,000 K (Aura)\nSynchronization: System-wide\nFrame Rate: Up to 75 frames/sec\nBrightness Control: 0-100% (maintaining full color depth)\nColor Gamut Control: full spectrum control (Aura)\nGamma Correction and Control: fully controllable (Aura)"
 ],
 [
-"Control / user interface",
+"Control / User Interface",
 "Device status: Multi-color status LED\nDevice test and reset: Pushbutton to call up local test patterns and reset device"
 ],
 [
-"Optics and photometric data",
+"Optics and Photometric Data",
 "Lens Diameter: 95 mmFront Accessory Holder: PAR30 size Beam/Strobe LEDLED Type: Cold WhiteMax. total lumen output: 3350 lumens (boost/strobe mode)Max. total lumen output: 1600 lumens (continuous mode)Beam Angle: 11 Degrees (half peak)Field Angle: 22 Degrees (one-tenth peak)Binning: Tight color and flux binning Color Temperature: 5700 KCRI (Color Rendering Index): ≥"
 ],
 [
@@ -11547,23 +21196,23 @@ window.MORE = {
 "Width excluding hanging bracket: 130 mm (5.1 in.) Width including hanging bracket: 175 mm (6.9 in.) Height excluding hanging bracket: 134 mm (5.3 in.) Height including hanging bracket: 242 mm (9.5 in.) Horizontal fixture spacing: 150 mm (5.9 in.) (center-to-center using interlock couplers) Vertical fixture spacing: 150 mm (5.9 in.) (center-to-center using interlock couplers) Depth: 146 mm (5.7 in.) Weight including hanging bracket: 2.2 kg (4.85 lbs.) Weight excluding hanging bracket: 2.0 kg (4.41 lbs.)"
 ],
 [
-"Dynamic effects",
+"Dynamic Effects",
 "Beam Dimmer/Shutter: 0 – 100% continuous dimming, variable flash rate and duration, and atomic effectsBeam Dimming options: Choice of four dimming curvesBeam P3 Mix: Videomapping of fixture with variable crossfade between DMX control and video controlAura Dimmer/Shutter: 0 – 100% continuous dimming, regular and random strobe effectsAura Dimming options: Choice of four dimming curvesAura Color mixing: RGB, independently variable 0 - 100%Aura Color temperature control: Variable 2000 - 11,000 KAura Virtual Color wheel: 36 color presets, continuous rotation & random colorAura PixelMapping: individual RGB control of each Aura pixelAura P3 Mix: Videomapping of fixture with variable crossfade between DMX control and video controlBuilt-in FX: Various pre-programmed FX on Beam, Aura and combination of both"
 ],
 [
-"Control and programming",
+"Control and Programming",
 "Control Protocols: DMX, RDM, Art-Net, RDM over Art-Net, sACN and P3\nProtocol detection: Automatic\nSetting and addressing: RDM, RDM over Art-Net or P3\nDMX Modes: 1-channel, 3-channel, 4-channel, Basic, Extended\nDMX channels: 1, 3, 4, 19, 64\nFixture Identification: User-settable ID number\nDMX compliance: USITT DMX512-A\nRDM compliance: ANSI/ESTA E1.20\nArt-Net Compliance: Art-Net 1, 2, 3 and 4; including RDM over Art-Net\nsACN Compliance: ANSI E1.31 - 2016\nMartin P3 Compliance: P3 System Controller Software 5.1.0 or newer\nDMX/RDM Transceiver: RS-485\nEthernet Transceiver: 10/100Mbit\nFirmware update: via DMX using Martin Companion or via Ethernet using P3 System Controller"
 ],
 [
-"P3 video processing",
+"P3 Video Processing",
 "Color Resolution: 16 bit per color (48 bit per pixel) (Aura)\nColor Temperature Control: 2000-11,000 K (Aura)\nSynchronization: System-wide\nFrame Rate: Up to 75 frames/sec\nBrightness Control: 0-100% (maintaining full color depth)\nColor Gamut Control: full spectrum control (Aura)\nGamma Correction and Control: fully controllable (Aura)"
 ],
 [
-"Control / user interface",
+"Control / User Interface",
 "Device status: Multi-color status LED\nDevice test and reset: Pushbutton to call up local test patterns and reset device"
 ],
 [
-"Optics and photometric data",
+"Optics and Photometric Data",
 "Lens Diameter: 95 mmFront Accessory Holder: PAR30 size Beam/Strobe LEDLED Type: Warm WhiteMax. total lumen output: 2850 lumens (boost/strobe mode)Max. total lumen output: 1400 lumens (continuous mode)Beam Angle: 11 Degrees (half peak)Field Angle: 22 Degrees (one-tenth peak)Binning: Tight color and flux binning Color Temperature: 2700 KCRI (Color Rendering Index): ≥"
 ],
 [
@@ -11605,23 +21254,23 @@ window.MORE = {
 "1000 mm VariantLength: 1000 mm (39.4 in.) Width: 27 mm (1.1 in.) Height (without diffuser/lens): 37 mm (1.5 in.) Height (with included square diffuser): 51 mm (2.0 in.)Weight: 1.6 kg (3.5 lbs.)320 mm VariantLength: 320 mm (12.6 in.)"
 ],
 [
-"Dynamic effects",
+"Dynamic Effects",
 "Dimmer/Shutter: 0 - 100% continuous dimming, regular and random strobe, instant open and blackoutDimming options: Choice of four dimming curvesColor Mixing: RGBW, independently variable 0 - 100%Color Temperature Control: Variable 1,800 – 12,850 KTint Control: Variable green-magenta shift Δuv -0.05 – +0.05Virtual Color wheel: 48 color presets, continuous rotation & random colorPixelMapping: Individual RGB control of each pixelP3 Mix: Videomapping of fixture with variable crossfade between DMX control and video control Pre-programmed effects: Various pre-programmed FX; featuring foreground color, background color, speed and direction control LED Frequency control: Two LED PWM control modes"
 ],
 [
-"Control and programming",
+"Control and Programming",
 "Control Protocols: Art-Net, RDM over Art-Net, sACN and Martin P3 Protocol Detection: Automatic DMX Modes 1000 mm Variant: Compact, Basic, Extended 5 Segments, Extended 10 Segments, Extended 25 Segments, Extended 100 Pixels, Compact Direct, RGB, PixelMap 5 Segments, PixelMap 10 Segments, PixelMap 25 Segments and PixelMap 100 PixelsDMX Modes 320 mm Variant:"
 ],
 [
-"Stand alone programming",
+"Stand Alone Programming",
 "Programming Interface: Martin Companion Application via RDM over Art-Net\nControllable Parameters: All, including internal FX\nMaximum Number of Scenes: 20\nHold Time: Global or per scene\nFade Time: Global or per scene\nSynchronization: Yes, including synchronization across different fixture types"
 ],
 [
-"P3 video processing",
+"P3 Video Processing",
 "System processing depth: 16 bits per color (64 bits per pixel)"
 ],
 [
-"Control / user interface",
+"Control / User Interface",
 "Device status: Multi-color visual indication\nDevice test and reset: Magnet sensor to call up local test patterns and reset fixture"
 ],
 [
@@ -11629,11 +21278,11 @@ window.MORE = {
 "Pixel Pitch: 10.00 mmPixel Quantity 1000 mm Variant: 100 RGBW pixelsPixel Quantity 320 mm Variant: 32 RGBW pixelsLED Type: Single RGBW LED per pixelBeam Angle (Half Peak): 122x122° (without diffuser/lens installed)Field Angle (Tenth Peak): 145x145° (without diffuser/lens installed)Beam Angle (Half Peak): 24x84° (with graze lens installed)"
 ],
 [
-"Photometric data",
+"Photometric Data",
 "Luminous Output Mixed White (full power mode): 2,300 lumens / mLuminous Output Red (full power mode): 640 lumens / m"
 ],
 [
-"Optical accessories",
+"Optical Accessories",
 "Flat DiffuserFlat Smoked DiffuserRound DiffuserRound Smoked DiffuserSquare DiffuserSquare Smoked DiffuserTube DiffuserTube Smoked DiffuserGraze LensBlade LensGlare ShieldAll optical accessories are interchangeable and clip onto fixtures"
 ],
 [
@@ -11665,12 +21314,2154 @@ window.MORE = {
 "Global CB Certification/IECEE: IEC 62368-1\nEU safety: IEC 62368-1\nEU EMC: EN 55032; EN 55035; EN 61000-3-2, EN 61000-3-3\nUS safety: UL 62368-1\nUS EMC: FCC Part 15 Class B\nCanadian safety: CSA C22.2 No.62368-1\nCanadian EMC: ICES-003 Class B\nAustralia/NZ: RCM\nUnited Kingdom: UKCA\nIndia: BIS IS 10322 (Part 5 / Section 1)"
 ],
 [
-"Included items",
+"Included Items",
 "Square DiffuserSquare Smoked Diffuser2x Cable ClipSafety Cable Attachment EyeletMulti-Language Safety and Installation Manual"
 ],
 [
 "Accessories",
 "Transport and StorageFlightcase for 10 x VDO Sceptron XB 1000 mm / 30 x VDO Sceptron XB 320 mm: P/N MAR-91515066"
+]
+],
+"nl-dyno-1200c": [
+[
+"Dimming",
+"0-100%, stepless 0.1% from 1%-100%"
+],
+[
+"Control",
+"On-board, Remote Contorl, NANLINK APP, DMX/RDM, LumenRadio CRMX"
+],
+[
+"On Board Effects",
+"Hue Loop, CCT Loop, INT Loop, Flash, Pluse, Storm, Police Car, TV, Paparazzi, Candle/File, Disco, Bad Bulb, Firework, Explosion, Welding"
+],
+[
+"Housing",
+"Aluminium"
+],
+[
+"Mounting",
+"Fully adjustable yoke 1-1/8\" [28mm] Junior pin"
+],
+[
+"Cooling",
+"Fan, Max ambient temp: 45ºC"
+],
+[
+"Product Size",
+"Light Fixture (with yoke):  1023 × 173 × 917.5mm/40.28 × 6.81 × 36.12\"\nPower adapter: 191 × 134 × 460mm/7.52 × 5.28 × 18.11\""
+],
+[
+"Product Weight",
+"Light fixture: 26.2kg/57.8lb\nDiffuser: 3kg/6.6lb\nPower adapter: 7.5kg/16.5lb"
+]
+],
+"nl-dyno-650c": [
+[
+"Dimming",
+"0-100%, stepless 0.1% from 1%-100%"
+],
+[
+"Control",
+"On-board, Remote Contorl, NANLINK APP, DMX/RDM, LumenRadio CRMX"
+],
+[
+"On Board Effects",
+"Hue Loop, CCT Loop, INT Loop, Flash, Pluse, Storm, Police Car, TV, Paparazzi, Candle/File, Disco, Bad Bulb, Firework, Explosion, Welding"
+],
+[
+"Housing",
+"Aluminium"
+],
+[
+"Mounting",
+"Fully adjustable yoke 1-1/8\" [28mm] Junior pin"
+],
+[
+"Cooling",
+"Fan, Max ambient temp: 45ºC"
+],
+[
+"Product Size",
+"Light Fixture (with yoke):  850.8 × 173 × 630mm/33.5 × 6.81 × 24.80\"\nPower adapter: 134 × 104 × 460mm/5.31 × 4.09 × 18.11\""
+],
+[
+"Product Weight",
+"Light fixture: 15.18kg/34.8lb\nDiffuser: 1.8kg/4.0lb\nPower adapter: 4.2kg/9.3lb"
+]
+],
+"nl-evoke-1200": [
+[
+"Input Voltage / Current",
+"DC48V/25A Max, AC100-240V 50/60Hz"
+],
+[
+"Dimming",
+"0-100%"
+],
+[
+"Control",
+"On-board, Remote Contorl, NANLINK APP, DMX/RDM, LumenRadio CRMX"
+],
+[
+"Effect",
+"INT Loop, Flash, Pluse, Storm, TV, Paparazzi, Candle/File, Bad Bulb, Firework, Explosion and Welding"
+],
+[
+"Product Size",
+"Light Fixture(without yoke): 330 × 241 × 210mm / 12.99 × 9.48 × 8.26\"\nLight Fixture(with yoke): 503 × 370 × 210mm/ 19.8 × 14.56 × 8.26\"\nPower Supply: 376.5 × 181 × 246mm / 14.82 × 7.12 × 9.68\""
+],
+[
+"Product Weight",
+"Light Fixture: 6.94kg / 15.3lb\nYoke: 1.84kg / 4.05lb\nPower Supply: 10.5kg / 23.14lb"
+],
+[
+"Configuration",
+"Evoke 1200 × 1\nYoke × 1\nPower Supply × 1\nReflector × 1\nDC Connecting Cable × 1\nAC Power Cable 6M × 1\nAS-CP-QR-EV Evoke Quick Release Clamp × 1\nUSB Flash × 1\nWS-RC-C2 Remote Controller × 1\nUser Manual × 1\nDMX Reference Guide × 1"
+]
+],
+"nl-evoke-1200b": [
+[
+"Input Voltage / Current",
+"DC48V/25A Max, AC100-240V 50/60Hz"
+],
+[
+"Dimming",
+"0-100% sepless 0.1% from 0-100%"
+],
+[
+"IP Rating",
+"IP54"
+],
+[
+"Control",
+"On-board, Remote Control, NANLINK APP, DMX/RDM, LumenRadio CRMX"
+],
+[
+"Special Effects",
+"CCT Loop [Bi-color], INT Loop, Flash, Pulse, Storm, TV, Paparazzi, Candle/File, Bad Bulb, Firework, Explosion, Welding"
+],
+[
+"Product Size",
+"Light Fixture(without yoke): 330 × 241 × 210mm / 12.99 × 9.48 × 8.26\"\nLight Fixture(with yoke): 503 × 370 × 210mm/ 19.8 × 14.56 × 8.26\"\nPower Supply: 376.5 × 181 × 246mm / 14.82 × 7.12 × 9.68\""
+],
+[
+"Product Weight",
+"Light Fixture: 7.75kg / 17.09lb\nYoke: 1.84kg / 4.06lb\nPower Supply: 10.5kg / 23.15lb"
+],
+[
+"Certifications",
+"CE, JKCA, PSE Circle Mark, KCC, FCC-D, NCC, Test Report, IP 54 rate"
+]
+],
+"nl-evoke-150c": [
+[
+"Input Voltage / Current",
+"AC100-240V/50-60Hz, 2A Max\nDC14.4-28V\nPD3.0 (12-28V) 60W Min"
+],
+[
+"LED Light Engine",
+"Nebula C8 Light Engine: dRRALGCBI"
+],
+[
+"SSI (3200K)",
+"86"
+],
+[
+"SSI (5600K)",
+"78"
+],
+[
+"Dimming",
+"0.0%-100.0%, 0.1% increment"
+],
+[
+"IP Rating",
+"IP66"
+],
+[
+"Control",
+"On-board, Wired Controller, Nanlink App, Remote Controller, DMX/RDM*,\nLumenRadio CRMX, Art-Net/sACN*,NFC\n(*via the Extension Adapter)"
+],
+[
+"DMX Dimming Curve",
+"Linear, Exponent, Logarithm, S Curve, Gamma 2.2, Gamma 2.4, Gamma 2.6"
+],
+[
+"Special Effect",
+"CCT Loop, INT Loop, HUE Loop, Flash, Pulse, Storm, Police Car, TV, Paparazzi,\nCandle/Fire, Disco, Bad Bulb, Firework, Explosion and Welding"
+],
+[
+"Product Size",
+"Light Fixture: 209.14×146.95×127.29mm/8.23×5.79×5.01\"\nYoke: 282.46×226.32×89.21mm/11.12×8.91×3.51\"\nRF-FE-45 FE Mount Reflector 45°: φ131.8×206×195.5mm/φ5.19×8.11×7.70\"\nAS-BP-QRS 5/8\" Baby Pin with Quick Release Plate: 87.79×35.26×30.23mm/3.46×1.39×1.19\"\nCarrying Bag: 360×220×245mm/14.17×8.66×9.65\""
+],
+[
+"Product Weight",
+"Light Fixture: 2.11kg/4.65lb\nYoke: 0.54kg/1.19lb\nRF-FE-45 FE Mount Reflector 45°: 0.34kg/0.75lb\nCarrying Bag: 2.43kg/5.36lb"
+],
+[
+"Certification",
+"CE, UKCA, RoHS, PSE Circle, KCC, BIS, FCC-ID,\nSAA+C-Tick+RCM, ETL+cETL, NCC, Test Report, IP66, VOC, RG0"
+]
+],
+"nl-evoke-2400b": [
+[
+"Input Voltage / Current",
+"DC48V/26A × 2, AC100-240V 50/60Hz 26A Max"
+],
+[
+"SSI (3200K)",
+"84"
+],
+[
+"SSI (5600K)",
+"74"
+],
+[
+"Dimming",
+"0-100% sepless 0.1% from 0-100%"
+],
+[
+"IP Rating",
+"IP55"
+],
+[
+"Control",
+"On-board, Wire Control, Remote Controller, NANLINK APP, DMX/RDM, LumenRadio CRMX, Art-Net/sACN"
+],
+[
+"Special Effects",
+"CCT Loop, INT Loop, Flash, Pulse, Storm, TV, Paparazzi, Candle/File, Bad Bulb, Firework, Explosion, Welding"
+],
+[
+"Product Size",
+"Light Fixture(without COB protective cap): 427.3 × 316.4 × 265.1mm / 16.8 × 12.5 × 10.4\"\nPower Supply: 389.2 × 172.2 × 268.3mm / 15.3 × 6.8 × 10.6\""
+],
+[
+"Product Weight",
+"Light Fixture(without COB protective cap): 15kg / 33.1lb\nPower Supply: 11.58kg / 25.53lb"
+],
+[
+"Certifications",
+"BIS, CE, FCC-ID, RoHS, UKCA, KCC, NCC, ETL+cETL, KUCAS"
+]
+],
+"nl-evoke-5000b": [
+[
+"Input Voltage / Current",
+"AC100V-240V/52A (Max) 50/60Hz"
+],
+[
+"LED Light Engine",
+"Nebula B4 Light Engine"
+],
+[
+"Dimming",
+"0.0%-100.0%, by 0.1% increment"
+],
+[
+"IP Rating",
+"IP66"
+],
+[
+"Control",
+"On-board, Wired Controller, Nanlink App, Remote Controller,\nDMX/RDM, LumenRadio CRMX, Art-Net/sACN, NFC"
+],
+[
+"Special Effect",
+"CCT Loop, INT Loop, Flash, Pulse, Storm, TV, Paparazzi, Candle/Fire, Bad Bulb, Firework, Explosion, Welding"
+],
+[
+"DMX Dimming Curve",
+"Linear, Exponential, Logarithmic, S-Curve, Gamma 2.2, Gamma 2.4, Gamma 2.6"
+],
+[
+"Product Size",
+"Light Fixture (without COB protective cap): 556.7 × 461.6 × 219.2 / 18.17 × 16.67\"\nYoke: 795.9 × 860 × 331.3 / 26.77 × 6.54\""
+],
+[
+"Product Weight",
+"Light Fixture (without COB protective cap): about 41kg / 90lb\nYoke: about 3kg / 6lb"
+],
+[
+"Certification",
+"CE, UKCA, RoHS, KCC, BIS, FCC-ID, ETL+cETL, NCC, Test Report, IP66,\nTISI, PSE Circle Mark, VOC, RG0"
+]
+],
+"nl-evoke-5c": [
+[
+"Input Voltage / Current",
+"DC5V/2A"
+],
+[
+"LED Light Engine",
+"Nebula C8 Light Engine\n(Deep Red, Red, Amber, Lime, Green, Cyan, Blue, Indigo)"
+],
+[
+"SSI (3200K)",
+"86"
+],
+[
+"SSI (5600K)",
+"78"
+],
+[
+"Dimming",
+"0%-100%, by 1% increment"
+],
+[
+"IP Rating",
+"IP67"
+],
+[
+"Control",
+"On-board, Nanlink App, DMX/RDM*, LumenRadio CRMX**,\nNFC (*via USB-C to DMX Adapter Cable, **via Magnetic CRMX Module)"
+],
+[
+"Special Effect",
+"CCT Loop, INT Loop, HUE Loop, Flash, Pulse, Storm, Police Car, TV, Paparazzi,\nCandle/Fire, Disco, Bad Bulb, Firework, Explosion and Welding"
+],
+[
+"Battery Capacity",
+"3.7V/1300mAh"
+],
+[
+"Battery Runtime",
+"100% brightness: 50 mins\n1% brightness: 2 hours 36 mins"
+],
+[
+"Product Size",
+"Light Fixture: 56×44×45mm/2.2×1.73×1.77\"\nUSB-C Cable: 1m/39.37\"\nAS-MD-EV5C Magnetic Diffuser: 44×44×11mm/1.73×1.73×0.433\"\nYK-EV5C Magnetic Yoke: 67×42×69mm/2.64×1.65×2.72\"\nAS-MTS-EV5C Magnetic Thermal Shield: 48×48×31mm/1.89×1.89×1.22\"\nCarrying Bag: 135×50×75mm/5.31×1.97×2.95\""
+],
+[
+"Product Weight",
+"Light Fixture: 0.16kg/0.353lb\nUSB-C Cable: 0.028kg/0.0617lb\nAS-MD-EV5C Magnetic Diffuser: 0.008kg/0.0176lb\nYK-EV5C Magnetic Yoke: 0.062kg/0.137lb\nAS-MTS-EV5C Magnetic Thermal Shield: 0.009kg/0.002lb\nCarrying Bag: 0.076kg/0.168lb"
+],
+[
+"Certification",
+"CE, UKCA, RoHS, PSE Circle, FCC-ID, NCC,\nUN38.3 Transportation Test, Battery KC Certification, IP67"
+]
+],
+"nl-evoke-600c": [
+[
+"Input Voltage / Current",
+"AC100-240V/50-60Hz, 8A Max\nDC48V/12.5A"
+],
+[
+"LED Light Engine",
+"Nebula C8 Light Engine: dRRALGCBI"
+],
+[
+"SSI (3200K)",
+"86"
+],
+[
+"SSI (5600K)",
+"78"
+],
+[
+"Dimming",
+"0.0%-100.0%, 0.1% increment"
+],
+[
+"IP Rating",
+"IP66"
+],
+[
+"Control",
+"On-board, Wired Controller, Nanlink App, Remote Controller,\nDMX/RDM*, LumenRadio CRMX, Art-Net/sACN*,NFC\n(*via the Extension Adapter)"
+],
+[
+"DMX Dimming Curve",
+"Linear, Exponent, Logarithm, S Curve, Gamma 2.2, Gamma 2.4, Gamma 2.6"
+],
+[
+"Special Effect",
+"CCT Loop, INT Loop, HUE Loop, Flash, Pulse, Storm, Police Car, TV, Paparazzi,\nCandle/Fire, Disco, Bad Bulb, Firework, Explosion and Welding"
+],
+[
+"Product Size",
+"Light Fixture: 358.2×246.3×205.33mm/14.10×9.70×8.08\"\nYoke: 449.4×355.4×75.5mm/17.69×14.0×2.97\"\nRF-BE-25 BE Mount Reflector 25°: φ131.8×273×372.5mm/φ5.19×10.75×14.67\"\nWC-EXT Wired Controller: 149.9×121.7×41mm/5.90×4.79×1.61\"\nCC-ST-EV600C Trolley Case (optional): 460×370×580mm/18.11×14.57×22.83\""
+],
+[
+"Product Weight",
+"Light Fixture: 7.26kg/16.01lb\nYoke: 1.35kg/2.98lb\nRF-BE-25 BE Mount Reflector 25°: 1.654kg/3.65lb\nWC-EXT Wired Controller: 0.493kg/1.09lb\nCC-ST-EV600C Trolley Case (optional): 6.6kg/14.55lb"
+],
+[
+"Certification",
+"CE, UKCA, RoHS, PSE Circle, KCC, BIS, FCC-ID,\nSAA+C-Tick+RCM, ETL+cETL, NCC, Test Report, IP66, VOC, RG0"
+]
+],
+"nl-evoke-900c": [
+[
+"Input Voltage / Current",
+"DC48V/18.75A Max, AC100-240V 50/60Hz"
+],
+[
+"SSI (3200K)",
+"81"
+],
+[
+"SSI (5600K)",
+"73"
+],
+[
+"Dimming",
+"0-100%, 0.1% increment"
+],
+[
+"IP Rating",
+"IP55"
+],
+[
+"Control",
+"On-board, Remote Control, NANLINK APP, DMX/RDM, LumenRadio CRMX, Art-Net/sACN"
+],
+[
+"Effect",
+"HUE Loop, CCT Loop, INT Loop, Flash, Pulse, Storm, Police Car, TV, Paparazzi, Candle/File, Disco, Bad Bulb, Firework, Explosion and Welding"
+],
+[
+"Product Size",
+"Light Fixture(without COB protective cap): 330 × 241 × 210mm / 13.0 × 9.5 × 8.3\"\nPower Supply: 146 × 125 × 344mm / 5.7 × 4.9 × 13.5\""
+],
+[
+"Product Weight",
+"Light Fixture: 7.7kg / 16.98lb\nYoke: 1.84kg / 4.06lb\nPower Supply: 4.5kg /9.92lb\nRF-NLM-45 Reflector: 0.62kg / 1.37lb\nDC Connection Cable 7.5M: 2.62kg /4.98lb\nAC Power Cable 6M: 0.88kg / 1.94lb"
+],
+[
+"Certifications",
+"CE, UKCA, RoHS, IP55, PSE, FCC-ID, KCC, BIS, ETL, cETL, NCC"
+]
+],
+"nl-matrix-2500b": [
+[
+"Input Voltage / Current",
+"AC100-240V 50-60Hz, 28A"
+],
+[
+"LED Light Engine",
+"Nebula B4 Light Engine (CW+,CW-,WW+,WW-)"
+],
+[
+"SSI (3200K)",
+"85"
+],
+[
+"SSI (5600K)",
+"74"
+],
+[
+"Dimming",
+"0.0%-100.0%, by 0.1% increment"
+],
+[
+"IP Rating",
+"IP66"
+],
+[
+"Control",
+"On-board, Remote Controller, Wired Controller, Nanlink App, DMX/RDM, LumenRadio CRMX, Art-Net/sACN, NFC"
+],
+[
+"DMX Dimming Curve",
+"Linear, Exponent, Logarithm, S Curve, Gamma 2.2, Gamma 2.4, Gamma 2.6"
+],
+[
+"Special Effect",
+"CCT Loop, INT Loop, HUE Loop*, Flash, Pulse, Storm, Police Car*, TV, Paparazzi, Candle/Fire, Disco*, Bad Bulb, Firework, Explosion and Welding (Matrix 2500C only)"
+],
+[
+"Product Size",
+"Light Fixture: 399×399×234mm/15.71×15.71×9.21\"\nYoke: 576×569×98mm/22.68×22.4×3.86\"\nFL-MT25 Motorized Fresnel Lens: 400×400×185mm/15.75×15.75×7.28\""
+],
+[
+"Product Weight",
+"Matrix 2500B: 17kg/37.48lb\nMatrix 2500C: 18.5kg/40.79lb\nYoke: 2.25kg/4.96lb\nFL-MT25 Motorized Fresnel Lens: 4.6kg/10.14lb\nAC Power Cable 7.5m: 1.8kg/3.97lb"
+],
+[
+"Certification",
+"CE, UKCA, RoHS, PSE Circle, KCC, BIS, FCC-ID, ETL+cETL, NCC, KUCAS, IP66, TISI, WPC"
+]
+],
+"nl-matrix-2500c": [
+[
+"Input Voltage / Current",
+"AC100-240V 50-60Hz, 28A"
+],
+[
+"LED Light Engine",
+"Nebula C8 Light Engine (Deep Red, Red, Amber, Lime, Green, Cyan, Blue, Indigo)"
+],
+[
+"SSI (3200K)",
+"86"
+],
+[
+"SSI (5600K)",
+"78"
+],
+[
+"Dimming",
+"0.0%-100.0%, by 0.1% increment"
+],
+[
+"IP Rating",
+"IP66"
+],
+[
+"Control",
+"On-board, Remote Controller, Wired Controller, Nanlink App, DMX/RDM, LumenRadio CRMX, Art-Net/sACN, NFC"
+],
+[
+"DMX Dimming Curve",
+"Linear, Exponent, Logarithm, S Curve, Gamma 2.2, Gamma 2.4, Gamma 2.6"
+],
+[
+"Special Effect",
+"CCT Loop, INT Loop, HUE Loop*, Flash, Pulse, Storm, Police Car*, TV, Paparazzi, Candle/Fire, Disco*, Bad Bulb, Firework, Explosion and Welding (Matrix 2500C only)"
+],
+[
+"Product Size",
+"Light Fixture: 399×399×234mm/15.71×15.71×9.21\"\nYoke: 576×569×98mm/22.68×22.4×3.86\"\nFL-MT25 Motorized Fresnel Lens: 400×400×185mm/15.75×15.75×7.28\""
+],
+[
+"Product Weight",
+"Matrix 2500B: 17kg/37.48lb\nMatrix 2500C: 18.5kg/40.79lb\nYoke: 2.25kg/4.96lb\nFL-MT25 Motorized Fresnel Lens: 4.6kg/10.14lb\nAC Power Cable 7.5m: 1.8kg/3.97lb"
+],
+[
+"Certification",
+"CE, UKCA, RoHS, PSE Circle, KCC, BIS, FCC-ID, ETL+cETL, NCC, KUCAS, IP66, TISI, WPC"
+]
+],
+"nl-tk-140b": [
+[
+"Input Voltage / Current",
+"DC24V/6.67A Max, AC100-240V 50/60Hz"
+],
+[
+"Dimming",
+"0-100%"
+],
+[
+"Control",
+"On-board, Remote Contorl, NANLINK APP, DMX/RDM, LumenRadio CRMX"
+],
+[
+"Effect",
+"CCT Loop, INT Loop, Flash, Pluse, Storm, TV, Paparazzi, Candle/File, Bad Bulb, Firework, Explosion and Welding"
+],
+[
+"Product Size",
+"Light fixture(with yoke):  890 × 85 × 540mm / 35.04 × 3.4 × 21.3\"\nBarndoor:  690 × 315 × 10mm / 27.2 × 12.40 × 0.39\"\nPower adapter:  185 × 74 × 40mm / 7.09 × 2.95 × 1.57\""
+],
+[
+"Product Weight",
+"Light fixture: 6.06kg / 13.36lb\nYoke: 1.38kg / 3.04lb\nBarndoor: 1.08kg / 2.38lb\nPower adapter: 0.76kg / 1.68lb"
+],
+[
+"Includes",
+"TK-140B × 1\nBarndoor × 1\nPower Adapter × 1\nPower Cable × 1\nYoke × 1\nUser Manual × 1\nDMX Reference Guide × 1"
+],
+[
+"Certifications",
+"CE, RoHS, PSE, UKCA"
+]
+],
+"nl-tk-200": [
+[
+"Input Voltage / Current",
+"DC24V/10.4A Max, AC100-240V 50/60Hz"
+],
+[
+"Dimming",
+"0-100%"
+],
+[
+"Control",
+"On-board, Remote Contorl, NANLINK APP, DMX/RDM, LumenRadio CRMX"
+],
+[
+"Effect",
+"INT Loop, Flash, Pluse, Storm, TV, Paparazzi, Candle/File, Bad Bulb, Firework, Explosion and Welding"
+],
+[
+"Product Size",
+"Light fixture(with yoke):  890 × 85 × 540mm / 35.04 × 3.4 × 21.3\"\nBarndoor:  690 × 315 × 10mm / 27.2 × 12.40 × 0.39\"\nPower adapter:  185 × 110 × 50mm / 7.28 × 4.33 × 1.97\""
+],
+[
+"Product Weight",
+"Light fixture: 5.68kg / 12.52lb\nYoke: 1.38kg / 3.04lb\nBarndoor: 1.08kg / 2.38lb\nPower adapter: 0.97kg / 2.14lb"
+],
+[
+"Includes",
+"TK-200 × 1\nBarndoor × 1\nPower Adapter × 1\nPower Cable × 1\nYoke × 1\nUser Manual × 1\nDMX Reference Guide × 1"
+],
+[
+"Certifications",
+"CE, RoHS, PSE, UKCA"
+]
+],
+"nl-tk-280b": [
+[
+"Input Voltage / Current",
+"DC24V/5.84A Max, AC100-240V 50/60Hz"
+],
+[
+"Dimming",
+"0-100%"
+],
+[
+"Control",
+"On-board, Remote Contorl, NANLINK APP, DMX/RDM, LumenRadio CRMX"
+],
+[
+"Effect",
+"CCT Loop, INT Loop, Flash, Pluse, Storm, TV, Paparazzi, Candle/File, Bad Bulb, Firework, Explosion and Welding"
+],
+[
+"Product Size",
+"Light fixture(with yoke):  1340 × 85 × 540mm / 52.76 × 3.35 × 21.26\"\nBarndoor:  1120 × 315 × 10mm / 44.09 × 12.40 × 0.39\"\nPower adapter:  215 × 90 × 45mm / 8.46 × 3.54 × 1.77\""
+],
+[
+"Product Weight",
+"Light fixture: 10.5kg / 23.15lb\nYoke: 1.68kg / 3.70lb\nBarndoor: 1.58kg / 3.48lb\nPower adapter: 1.33kg / 2.93lb"
+],
+[
+"Includes",
+"TK-280B × 1\nBarndoor × 1\nPower Adapter × 1\nPower Cable × 1\nYoke × 1\nUser Manual × 1\nDMX Reference Guide × 1"
+],
+[
+"Certifications",
+"CE, RoHS, PSE, UKCA"
+]
+],
+"nl-tk-450": [
+[
+"Input Voltage / Current",
+"DC48V/10A Max, AC100-240V 50/60Hz"
+],
+[
+"Dimming",
+"0-100%"
+],
+[
+"Control",
+"On-board, Remote Contorl, NANLINK APP, DMX/RDM, LumenRadio CRMX"
+],
+[
+"Effect",
+"INT Loop, Flash, Pluse, Storm, TV, Paparazzi, Candle/File, Bad Bulb, Firework, Explosion and Welding"
+],
+[
+"Product Size",
+"Light fixture(with yoke):  1340 × 85 × 540mm / 52.76 × 3.4 × 21.3\"\nBarndoor:  1120 × 315 × 10mm / 44.09 × 12.40 × 0.39\"\nPower adapter:  313 × 250 × 43mm / 12.32 × 9.84 × 1.69\""
+],
+[
+"Product Weight",
+"Light fixture: 8.58kg / 18.74lb\nYoke: 1.68kg / 3.53lb\nBarndoor: 1.58kg / 3.48lb\nPower adapter: 2.78kg / 6.13lb"
+],
+[
+"Includes",
+"TK-450 × 1\nBarndoor × 1\nPower Adapter × 1\nPower Cable × 1\nConnecting cable × 1\nYoke × 1\nUser Manual × 1\nDMX Reference Guide × 1"
+],
+[
+"Certifications",
+"CE, RoHS, PSE, UKCA"
+]
+],
+"nt-alien-150c": [
+[
+"Input Voltage / Current",
+"DC: 24V\nDC(battery): 14.4V ~ 28V\nAC100 ~ 240V 50/60Hz"
+],
+[
+"SSI (3200K)",
+"84"
+],
+[
+"SSI (5600K)",
+"74"
+],
+[
+"Dimming",
+"0.0%-100.0%, by 0.1% in increment"
+],
+[
+"IP Rating",
+"lamp head: IP55, control unit: IP20"
+],
+[
+"Control",
+"On-board, Remote Controller, NANLINK APP, DMX/RDM, LumenRadio CRMX"
+],
+[
+"Special Effects",
+"HUE Loop, CCT Loop, INT Loop, Flash, Pulse, Storm, Police Car, TV, Paparazzi, Candle/Fire, Disco, Bad Bulb, Firework, Explosion and Welding"
+],
+[
+"Product Size",
+"Lamp Head: 392 × 370 × 95mm / 15.43 × 14.57 × 3.74\"\nControl Unit: 148.3 × 121.4 × 208.9mm / 5.84 × 4.78 × 8.22\""
+],
+[
+"Product Weight",
+"Lamp Head: 3.6kg / 7.94lb\nControl Unit: 1.95kg / 4.30lb"
+],
+[
+"Certifications",
+"CE, UKCA, RoHS, PSE Diamond Mark, KCC, BIS, FCC-ID, SAA+C-Tick, ETL+cETL, NCC, Test Report"
+]
+],
+"nt-alien-300c": [
+[
+"Input Voltage / Current",
+"DC: 48V\nDC(battery): 14.4V ~ 28V\nAC100 ~ 240V 50/60Hz"
+],
+[
+"SSI (3200K)",
+"84"
+],
+[
+"SSI (5600K)",
+"74"
+],
+[
+"Dimming",
+"0.0%-100.0%, by 0.1% in increment"
+],
+[
+"IP Rating",
+"lamp head: IP55, control unit: IP20"
+],
+[
+"Control",
+"On-board, Remote Controller, NANLINK APP, DMX/RDM, LumenRadio CRMX"
+],
+[
+"Special Effects",
+"HUE Loop, CCT Loop, INT Loop, Flash, Pulse, Storm, Police Car, TV, Paparazzi, Candle/Fire, Disco, Bad Bulb, Firework, Explosion and Welding"
+],
+[
+"Product Size",
+"Lamp Head: 513.59 × 454.17 × 99.29mm / 20.22 × 17.88 × 3.91\"\nControl Unit: 160.6 × 128.18 × 233.9mm / 6.32 × 5.05 × 9.21\""
+],
+[
+"Product Weight",
+"Lamp Head: 6.6kg / 14.55lb\nControl Unit: 2.67kg / 5.89lb"
+],
+[
+"Certifications",
+"CE, UKCA, RoHS, PSE Diamond Mark, KCC, BIS, FCC-ID, SAA+C-Tick, ETL+cETL, NCC, Test Report"
+]
+],
+"nt-fc-1200b": [
+[
+"Input Voltage / Current",
+"AC100-240V 50/60Hz"
+],
+[
+"Dimming",
+"0.0%-100.0%, by 0.1% increment"
+],
+[
+"Control",
+"On-board, NANLINK App, DMX/RDM, NFC"
+],
+[
+"Special Effect",
+"HUE Loop*, CCT Loop, INT Loop, Flash, Pulse, Storm, Police Car*, TV, Paparazzi, Candle/Fire, Disco*, Bad Bulb, Firework, Explosion and Welding (*FC-1200C only)"
+],
+[
+"Product Size",
+"Light Fixture: 428.4×381.4×199.3mm/16.87×15.02×7.85\"\nRF-BM Reflector 45°: Φ91×83×146mm/Φ3.58×3.27×5.75\"\nCarry Case: 682×445×260mm/26.85×17.52×10.24\""
+],
+[
+"Product Weight",
+"Light Fixture: 10kg/22.05lb\nRF-BM Reflector 45°: 0.2kg/0.441lb\nCarry Case: 1.4kg/3.09lb"
+],
+[
+"Certification",
+"CE, UKCA, RoHS, PSE Circle, KCC, FCC-ID, ETL+cETL, NCC"
+]
+],
+"nt-fc-1200c": [
+[
+"Input Voltage / Current",
+"AC100-240V 50/60Hz"
+],
+[
+"Dimming",
+"0.0%-100.0%, by 0.1% increment"
+],
+[
+"Control",
+"On-board, NANLINK App, DMX/RDM, NFC"
+],
+[
+"Special Effect",
+"HUE Loop*, CCT Loop, INT Loop, Flash, Pulse, Storm, Police Car*, TV, Paparazzi, Candle/Fire, Disco*, Bad Bulb, Firework, Explosion and Welding (*FC-1200C only)"
+],
+[
+"Product Size",
+"Light Fixture: 428.4×381.4×199.3mm/16.87×15.02×7.85\"\nRF-BM Reflector 45°: Φ91×83×146mm/Φ3.58×3.27×5.75\"\nCarry Case: 682×445×260mm/26.85×17.52×10.24\""
+],
+[
+"Product Weight",
+"Light Fixture: 10.13kg/22.33lb\nRF-BM Reflector 45°: 0.2kg/0.441lb\nCarry Case: 1.4kg/3.09lb"
+],
+[
+"Certification",
+"CE, UKCA, RoHS, PSE Circle, KCC, FCC-ID, ETL+cETL, NCC"
+]
+],
+"nt-fc-120b": [
+[
+"Input Voltage / Current",
+"DC24V/6.25A Max\nAC100-240V 50/60Hz"
+],
+[
+"Dimming",
+"0-100%"
+],
+[
+"Control",
+"On-board, Remote Controller, NANLINK APP, DMX/RDM"
+],
+[
+"Special Effects",
+"CCT Loop、INT Loop、Flash、Pulse、Storm、TV、Paparazzi、Candle/Fire、Bad Bulb、\nFirework、Explosion and Welding\nproduct Size\nLight Fixture (without COB protective cap):  169.2×106.4×180.4mm / 6.66×4.19×7.10\"\nPower Adapter (without strap):  141×82×50mm / 5.55×3.23×1.97\"\nLight Fixture (without COB protective cap):  191.2×115×193.1mm / 7.53×4.53×7.60\"\nPower Adapter (without strap):  160×64×30mm / 6.30×2.52×1.18\""
+],
+[
+"Product Weight",
+"Light Fixture: 0.98kg / 2.16lb\nPower Adapter: 0.52kg / 1.15lb\nReflector: 0.1445kg / 0.32lb"
+],
+[
+"Certifications",
+"CE, UKCA, RoHS, KCC, BIS, FCC-ID, NCC, KUKAS"
+]
+],
+"nt-fc-120c": [
+[
+"Input Voltage / Current",
+"DC 24V/6.25A Max\nAC 100-240V 50/60Hz\nPD3.1（15-28V）30W Min"
+],
+[
+"Dimming",
+"0-100%"
+],
+[
+"Control",
+"On-board, Remote Controller, NANLINK APP, DMX/RDM"
+],
+[
+"Special Effects",
+"HUE Loop, CCT Loop, INT Loop, Flash, Pulse, Storm, Police Car, TV, Paparazzi, Candle/Fire, Disco, Bad Bulb, Firework, Explosion and Welding"
+],
+[
+"Product Size",
+"Light Fixture (without COB protective cap): 191.2 × 115 × 193.1mm / 7.53 × 4.53 × 7.60\"\nPower Adapter (without strap): 160 × 64 × 30mm / 6.30 × 2.52 × 1.18\""
+],
+[
+"Product Weight",
+"Light Fixture: 1.13kg / 2.49lb\nPower Adapter: 0.52kg / 1.15lb"
+],
+[
+"Certifications",
+"CE, UKCA, RoHS, PSE Diamond Mark, KCC, BIS, FCC-ID, NCC, Test Report, RCM"
+]
+],
+"nt-fc-300b": [
+[
+"Input Voltage / Current",
+"AC100-240V 50/60Hz, DC48V/6.6A Max"
+],
+[
+"Dimming",
+"0-100%"
+],
+[
+"Control",
+"On-board, Remote Controller, NANLINK APP, DMX/RDM"
+],
+[
+"Effects",
+"CCT Loop, INT Loop, Flash, Pulse, Storm, TV, Paparazzi, Candle/Fire, Bad Bulb,\nFirework, Explosion and Welding"
+],
+[
+"Product Size",
+"Light Fixture: 360.3 × 246.4 × 134.8mm / 14.19 × 9.70 × 5.31\""
+],
+[
+"Product Weight",
+"Light Fixture: 2.6kg / 5.73lb\nReflector: 0.2kg / 0.44lb\nAC Power Cable 6M: 0.5kg / 1.10lb"
+],
+[
+"Certifications",
+"CE, UKCA, RoHS, FCC, NCC, PSE, RCM, KCC, BIS, ETL+CETL, KUKAS"
+]
+],
+"nt-fc-500b": [
+[
+"Input Voltage / Current",
+"AC100-240V 50/60Hz, DC48V/10.4A Max"
+],
+[
+"Dimming",
+"0-100%, by 0.1% increment"
+],
+[
+"Control",
+"On-board, Remote Controller, NANLINK APP, DMX/RDM"
+],
+[
+"Effects",
+"CCT Loop, INT Loop, Flash, Pulse, Storm, TV, Paparazzi, Candle/Fire, Bad Bulb,\nFirework, Explosion and Welding"
+],
+[
+"Product Size",
+"Light Fixture: 373.2 × 246.4 × 149mm / 14.69 × 9.70 × 5.87\""
+],
+[
+"Product Weight",
+"Light Fixture: 3.16kg / 6.97lb\nReflector: 0.2kg / 0.44lb\nAC Power Cable 6M: 0.5kg / 1.10lb\nDC Connection Cable 3M: 0.39kg / 0.86lb"
+],
+[
+"Certifications",
+"CE, UKCA, RoHS, FCC, NCC, PSE, RCM, KCC, BIS, ETL+CETL, KUKAS"
+]
+],
+"nt-fc-500c": [
+[
+"Input Voltage / Current",
+"AC100-240V 50/60Hz, DC48V/10.8A Max"
+],
+[
+"SSI (3200K)",
+"84"
+],
+[
+"SSI (5600K)",
+"71"
+],
+[
+"Dimming",
+"0-100%, by 0.1% increment"
+],
+[
+"Control",
+"On-board, Remote Controller, NANLINK APP, DMX/RDM, FC PowerController"
+],
+[
+"LED Type",
+"RGBW"
+],
+[
+"Special Effects",
+"HUE Loop, CCT Loop, INT Loop, Flash, Pulse, Storm, Police Car, TV, Paparazzi, Candle/Fire, Disco, Bad Bulb, Firework, Explosion and Welding"
+],
+[
+"Product Size",
+"Light Fixture (without COB protective cap): 373.2×246.4×149mm / 14.69×9.70×5.87\"\nPower Supply (without safety strap): 113×91×281.8mm / 4.45×3.58×11.09\""
+],
+[
+"Product Weight",
+"Light Fixture: 3.91kg / 8.62lb\nPower Supply : 1.55kg / 3.42lb"
+],
+[
+"Certifications",
+"CE, UKCA, RoHS, PSE, KCC, FCC-ID, ETL+cETL, NCC, BIS, RCM, KUKAS"
+]
+],
+"nt-fc-60b": [
+[
+"Input Voltage / Current",
+"DC15V/6A Max\nAC100-240V 50/60Hz"
+],
+[
+"Dimming",
+"0-100%"
+],
+[
+"Control",
+"On-board, Remote Controller, NANLINK APP, DMX/RDM"
+],
+[
+"Special Effects",
+"CCT Loop、INT Loop、Flash、Pulse、Storm、TV、Paparazzi、Candle/Fire、Bad Bulb、\nFirework、Explosion and Welding\nproduct Size\nLight Fixture (without COB protective cap):  169.2×106.4×180.4mm / 6.66×4.19×7.10\"\nPower Adapter (without strap):  141×82×50mm / 5.55×3.23×1.97\"\nLight Fixture (without COB protective cap):  191.2×115×193.1mm / 7.53×4.53×7.60\"\nPower Adapter (without strap):  160×64×30mm / 6.30×2.52×1.18\""
+],
+[
+"Product Weight",
+"Light Fixture: 0.7kg / 1.54lb\nPower Adapter: 0.45kg / 0.99lb\nReflector: 0.08kg / 0.18lb"
+],
+[
+"Certifications",
+"CE, UKCA, RoHS, KCC, BIS, FCC-ID, NCC, KUKAS"
+]
+],
+"nt-fc-720b": [
+[
+"Input Voltage / Current",
+"AC100-240V 50/60Hz"
+],
+[
+"Dimming",
+"0.0%-100.0%, by 0.1% increment"
+],
+[
+"Control",
+"On-board, NANLINK App, DMX/RDM, NFC"
+],
+[
+"Special Effect",
+"HUE Loop*, CCT Loop, INT Loop, Flash, Pulse, Storm, Police Car*, TV, Paparazzi, Candle/Fire, Disco*, Bad Bulb, Firework, Explosion and Welding (*FC-720C only)"
+],
+[
+"Product Size",
+"Light Fixture (without COB protective cap): 329.91×241.75×163.64mm"
+],
+[
+"Product Weight",
+"Light Fixture: 4.32kg/9.52lb\nPower Supply: 2.12kg/4.67lb"
+],
+[
+"Certification",
+"CE, UKCA, RoHS, PSE Circle, KCC, BIS, FCC-ID, ETL+cETL, NCC, KUKAS, Sound Test, RCM, VOC"
+]
+],
+"nt-fc-720c": [
+[
+"Input Voltage / Current",
+"DC45V/7.8A × 2"
+],
+[
+"Dimming",
+"0.0%-100.0%, by 0.1% increment"
+],
+[
+"Control",
+"On-board, NANLINK App, DMX/RDM, NFC"
+],
+[
+"Special Effect",
+"HUE Loop*, CCT Loop, INT Loop, Flash, Pulse, Storm, Police Car*, TV, Paparazzi, Candle/Fire, Disco*, Bad Bulb, Firework, Explosion and Welding (*FC-720C only)"
+],
+[
+"Product Size",
+"Power Supply (without safety strap): 140×99×285.21mm"
+],
+[
+"Product Weight",
+"Light Fixture: 4.43kg/9.77lb\nPower Supply: 2.12kg/4.67lb"
+],
+[
+"Certification",
+"CE, UKCA, RoHS, PSE Circle, KCC, BIS, FCC-ID, ETL+cETL, NCC, KUKAS, Sound Test, RCM, VOC"
+]
+],
+"nt-forza-150": [
+[
+"Input Voltage / Current",
+"DC 24V / 7.5A Max, AC 100-240V 50 / 60Hz"
+],
+[
+"Dimming",
+"0-100%"
+],
+[
+"Control",
+"On-board, Remote Controller, NANLINK APP, DMX/RDM"
+],
+[
+"Effect",
+"INT Loop, Flash, Pulse, Storm, TV, Paparazzi, Candle/Fire, Bad Bulb, Firework, Explosion and Welding"
+],
+[
+"Product Size",
+"Light Fixture: 227 × 133 × 115mm / 8.94 × 5.24 × 4.53\""
+],
+[
+"Product Weight",
+"Light Fixture: 1.36kg / 3.00lb\nPower Adapter: 0.64kg / 1.41lb\nPower Cable 4.5M: 0.4kg / 0.88lb\nReflector: 0.14kg / 0.31lb\nBowens Adapter: 0.19kg / 0.42lb"
+],
+[
+"Configuration",
+"Forza 150 × 1\nPower Adapter 24V/7.5A × 1\nPower Cable 4.5M × 1\nReflector × 1\nBowens Adapter × 1\nCarrying Bag × 1\nUser Manual × 1\nDMX Reference Guide × 1"
+],
+[
+"Certifications",
+"CE, UKCA, PSE, ROHS, KUCAS, NCC"
+]
+],
+"nt-forza-150b": [
+[
+"Input Voltage / Current",
+"DC 24V / 7.5A Max, AC 100-240V 50 / 60Hz"
+],
+[
+"Dimming",
+"0-100%"
+],
+[
+"Control",
+"On-board, Remote Controller, NANLINK APP, DMX/RDM"
+],
+[
+"Effect",
+"INT Loop, Flash, Pulse, Storm, TV, Paparazzi, Candle/Fire, Bad Bulb, Firework, Explosion and Welding"
+],
+[
+"Product Size",
+"Light Fixture: 227 × 133 × 115mm / 8.94 × 5.24 × 4.53\""
+],
+[
+"Product Weight",
+"Light Fixture: 1.36kg / 3.00lb\nPower Adapter: 0.64kg / 1.41lb\nPower Cable 4.5M: 0.4kg / 0.88lb\nReflector: 0.14kg / 0.31lb\nBowens Adapter: 0.19kg / 0.42lb"
+],
+[
+"Configuration",
+"Forza 150 × 1\nPower Adapter 24V/7.5A × 1\nPower Cable 4.5M × 1\nReflector × 1\nBowens Adapter × 1\nCarrying Bag × 1\nUser Manual × 1\nDMX Reference Guide × 1"
+],
+[
+"Certifications",
+"CE, UKCA, PSE, ROHS, KUCAS, NCC"
+]
+],
+"nt-forza-200": [
+[
+"Input Voltage / Current",
+"DC24V/10.4A Max, AC100-240V 50/60Hz"
+],
+[
+"Dimming",
+"0 - 100 % continuous"
+],
+[
+"Control",
+"On-board, Remote Controller, NANLINK APP, DMX\nDimensions\nLight Fixture(without COB protective cap): 315 x 210 x 115mm / 12.40 x 8.27 x 4.53\"\nControl Unit: 140 x 125 x 300mm / 5.12 x 4.92 x 11.81\"\nPower Adapter: 170 × 105 × 43mm / 6.69 × 4.13 × 1.69\""
+],
+[
+"Weight",
+"Light fixture: 1.78kg / 3.92lb\nLight Fixture+Power Adapter+Control Unit: 4.04kg / 8.91lb"
+],
+[
+"Certifications",
+"CE, UKCA, PSE, FCC, ROHS, KUCAS, NCC"
+]
+],
+"nt-forza-300-ii": [
+[
+"Input Voltage / Current",
+"DC(Battery) 14.4V-14.8V/12A, AC100-240V 50/60Hz"
+],
+[
+"Dimming",
+"0-100%, by 1% increment"
+],
+[
+"Control",
+"On-board, Remote Controller, NANLINK APP, DMX/RDM"
+],
+[
+"Effect",
+"INT Loop, Flash, Pulse, Storm, TV, Paparazzi, Candle/Fire, Bad Bulb, Firework, Explosion and Welding"
+],
+[
+"Product Size",
+"Light Fixture (without COB protective cap): 330 x 228 x 123mm / 12.99 x 8.98 x 4.84\"\nControl Unit: 156 x 139 x 232mm / 6.14 x 5.47 x 9.13\""
+],
+[
+"Product Weight",
+"Light Fixture: 2.88kg / 6.35lb\nControl Unit: 2.45kg / 5.41lb\nAC Power Cable 6M: 0.55kg / 1.21lb\nDC Connection Cable 3M: 0.47kg / 1.04lb\nQuick Release Clamp: 0.6kg / 1.32lb\nReflector: 0.2kg / 0.44lb"
+],
+[
+"Master Carton Size",
+"550 x 380 x 610mm / 21.65 x 14.96 x 24.02\""
+],
+[
+"Packing Quantity",
+"2"
+],
+[
+"Certification",
+"RoHS, NCC, FCC-ID, CE, PSE, KCC, ETL, cETL"
+]
+],
+"nt-forza-300b-ii": [
+[
+"Input Voltage / Current",
+"DC(Battery) 14.4V-14.8V/12A, AC100-240V 50/60Hz"
+],
+[
+"Dimming",
+"0-100%, by 1% increment"
+],
+[
+"Control",
+"On-board, Remote Controller, NANLINK APP, DMX/RDM"
+],
+[
+"Effect",
+"CCT Loop, INT Loop, Flash, Pulse, Storm, TV, Paparazzi, Candle/Fire, Bad Bulb, Firework, Explosion and Welding"
+],
+[
+"Product Size",
+"Light Fixture (without COB protective cap): 330 x 228 x 123mm / 12.99 x 8.98 x 4.84\"\nControl Unit: 156 x 139 x 232mm / 6.14 x 5.47 x 9.13\""
+],
+[
+"Product Weight",
+"Light Fixture: 2.90kg / 6.39lb\nControl Unit: 2.75kg / 6.06lb\nAC Power Cable 6M: 0.55kg / 1.21lb\nDC Connection Cable 3M: 0.47kg / 1.04lb\nQuick Release Clamp: 0.6kg / 1.32lb\nReflector: 0.2kg / 0.44lb"
+],
+[
+"Master Carton Size",
+"550 × 380 × 610mm / 21.65 × 14.96 × 24.02\""
+],
+[
+"Packing Quantity",
+"2"
+],
+[
+"Certifications",
+"RoHS, NCC, FCC-ID, CE, PSE, KCC, ETL, cETL"
+]
+],
+"nt-forza-500-ii": [
+[
+"Input Voltage / Current",
+"DC(Battery) 14.4V-26V/12A, AC100-240V 50/60Hz"
+],
+[
+"Dimming",
+"0-100%, by 0.1% increment"
+],
+[
+"Control",
+"On-board, Remote Controller, NANLINK APP, DMX/RDM"
+],
+[
+"Special Effects",
+"INT Loop, Flash, Pulse, Storm, TV, Paparazzi, Candle/Fire, Bad Bulb, Firework, Explosion and Welding"
+],
+[
+"Product Size",
+"Light Fixture (without COB protective cap): 352 x 230 x 142mm / 13.9 x 9.1 x 5.6\"\nControl Unit: 156 x 139 x 307mm / 6.1 x 5.5 x 12.1\""
+],
+[
+"Product Weight",
+"Light Fixture: 3.88kg / 8.55lb\nControl Unit: 3.58kg / 7.9lb\nAC Power Cable 6M: 0.55kg / 1.21lb\nDC Connection Cable 3M: 0.47kg / 1.04lb\nQuick Release Clamp: 0.6kg / 1.32lb\nReflector: 0.2kg / 0.44lb"
+],
+[
+"Master Carton Size",
+"550 x 390 x 630mm / 21.7 x 15.0 x 24.0\""
+],
+[
+"Packing Quantity",
+"2"
+],
+[
+"Certifications",
+"RoHS, FCC-ID, NCC, ETL, cETL, PSE"
+]
+],
+"nt-forza-500b-ii": [
+[
+"Input Voltage / Current",
+"DC(Battery) 14.4V-26V/12A, AC100-240V 50/60Hz"
+],
+[
+"Dimming",
+"0-100%, by 0.1% increment"
+],
+[
+"Control",
+"On-board, Remote Controller, NANLINK APP, DMX/RDM"
+],
+[
+"Special Effects",
+"CCT Loop, INT Loop, Flash, Pulse, Storm, TV, Paparazzi, Candle/Fire, Bad Bulb, Firework, Explosion and Welding"
+],
+[
+"Product Size",
+"Light Fixture (without COB protective cap): 400 x 230 x 142mm / 15.7 x 9.1 x 5.6\"\nControl Unit: 156 x 139 x 307mm / 6.1 x 5.5 x 12.1\""
+],
+[
+"Product Weight",
+"Light Fixture: 4.34kg / 9.57lb\nControl Unit: 3.58kg / 7.9lb\nAC Power Cable 6M: 0.55kg / 1.21lb\nDC Connection Cable 3M: 0.47kg / 1.04lb\nQuick Release Clamp: 0.6kg / 1.32lb\nReflector: 0.2kg / 0.44lb"
+],
+[
+"Master Carton Size",
+"550 x 380 x 610mm / 21.7 x 15.0 x 24.0\""
+],
+[
+"Packing Quantity",
+"2"
+],
+[
+"Certifications",
+"RoHS, FCC-ID, NCC, ETL, cETL, PSE"
+]
+],
+"nt-forza-60-ii": [
+[
+"Input Voltage / Current",
+"DC15V/6A Max, AC100-240V 50/60Hz"
+],
+[
+"Dimming",
+"0-100%"
+],
+[
+"Control",
+"On-board, Remote Controller, NANLINK APP, DMX/RDM"
+],
+[
+"Effect",
+"INT Loop, Flash, Pulse, Storm, TV, Paparazzi, Bad Bulb, Candle/Fire, Firework, Explosion and Welding"
+],
+[
+"Product Size",
+"Light Fixture(without COB protective cap): 200 × 108 × 84mm / 7.87 × 4.25 × 3.31\"\nPower Adapter(with holder base): 141 × 82 × 50mm / 5.55 × 3.23 × 1.97\""
+],
+[
+"Product Weight",
+"Light Fixture: 0.84kg / 1.85lb\nPower Adapter: 0.45kg / 0.99lb\nPower Cable 3M: 0.12kg / 0.26lb\nReflector: 0.08kg / 0.18lb"
+],
+[
+"Master Carton Size",
+"200 × 108 × 84mm/7.87 × 4.25 × 3.31\""
+],
+[
+"Packing Quantity",
+"4"
+],
+[
+"Certification",
+"NCC, FCC-ID, KCC, RoHS"
+]
+],
+"nt-forza-60b-ii": [
+[
+"Input Voltage / Current",
+"DC15V/6A Max, AC100-240V 50/60Hz"
+],
+[
+"Dimming",
+"0-100%"
+],
+[
+"Control",
+"On-board, Remote Controller, NANLINK APP, DMX/RDM"
+],
+[
+"Effect",
+"CCT Loop, INT Loop, Flash, Pulse, Storm, TV, Paparazzi, Candle/Fire, Bad Bulb, Firework, Explosion and Welding"
+],
+[
+"Product Size",
+"Light fixture(without COB protective cap): 200 × 108 × 84mm / 7.87 × 4.25 × 3.31\"\nPower Adapter(with holder base): 141 × 82 × 50mm / 5.55 × 3.23 × 1.97\""
+],
+[
+"Product Weight",
+"Light Fixture: 0.7kg / 1.54lb\nPower Adapter: 0.45kg / 0.99lb\nPower Cable 3M: 0.12kg / 0.26lb\nReflector: 0.08kg / 0.18lb"
+],
+[
+"Master Carton Size",
+"200 × 108 × 84mm/7.87 × 4.25 × 3.31\""
+],
+[
+"Packing Quantity",
+"4"
+],
+[
+"Certification",
+"NCC, FCC-ID, KCC, RoHS"
+]
+],
+"nt-forza-60c": [
+[
+"Input Voltage / Current",
+"DC15V/6A Max, AC100-240V 50/60Hz"
+],
+[
+"SSI (3200K)",
+"81"
+],
+[
+"SSI (5600K)",
+"71"
+],
+[
+"Dimming",
+"0-100%"
+],
+[
+"Control",
+"On-board, Remote Controller, NANLINK APP, DMX/RDM,\n*LumenRadio CRMX (*Only available for Forza 60CR)"
+],
+[
+"Special Effects",
+"HUE Loop, CCT Loop, INT Loop, Flash, Pulse, Storm, Police Car, TV, Paparazzi,\nCandle/Fire, Disco, Bad Bulb, Firework, Explosion and Welding"
+],
+[
+"Product Size",
+"Light Fixture (without COB Protective Cap): 224 × 110 × 88mm / 8.82 × 4.33 × 3.46\"\nPower Adapter (with Holder Base): 141 × 82 × 50mm / 5.55 × 3.23 × 1.97\""
+],
+[
+"Product Weight",
+"Light Fixture:\n1.08kg / 2.38lb (Forza 60C)\n1.16kg / 2.56lb (Forza 60CR)\nPower Adapter: 0.47kg / 1.04lb (with Holder Base)\nPower Cable 3M: 0.12kg / 0.26lb\nReflector: 0.08kg / 0.18lb"
+],
+[
+"Certifications",
+"CE, UKCA, RoHS, PSE Circle Mark, KCC, BIS, FCC-ID, SAA+C-Tick, ETL+cETL, NCC"
+]
+],
+"nt-forza-720": [
+[
+"Input Voltage / Current",
+"DC48V/16.67A Max, AC100-240V 50/60Hz"
+],
+[
+"Dimming",
+"0-100%"
+],
+[
+"Control",
+"On-board, 2.4G, Bluetooth, DMX/RDM"
+],
+[
+"Effect",
+"INT Loop, Flash, Pulse, Storm, Paparazzi, Firework, TV, Candle/Fire, Bad Bulb, Explosion and Welding."
+],
+[
+"Product Size",
+"Light Fixture: 475×231×142mm / 18.7×9.09×5.59\"\nControl Unit: 156×140×332mm / 6.14×5.51×13.07\""
+],
+[
+"Product Weight",
+"Light Fixture: 4.8kg / 10.58lb\nControl Unit: 4.2kg / 9.26lb"
+],
+[
+"Certifications",
+"CE, UKCA, ROHS, NCC, PSE, ETL+cETL, FCC-ID"
+]
+],
+"nt-forza-720b": [
+[
+"Input Voltage / Current",
+"DC48V/16.67A Max, AC100-240V 50/60Hz"
+],
+[
+"Dimming",
+"0-100%"
+],
+[
+"Control",
+"On-board, 2.4G, Bluetooth, DMX/RDM"
+],
+[
+"Effect",
+"CCT Loop, INT Loop, Flash, Pulse, Storm, TV, Paparazzi, Candle/Fire, Bad Bulb, Firework, Explosion and Welding."
+],
+[
+"Product Size",
+"Light Fixture: 518×228×142mm / 20.39×8.98×5.59\"\nControl Unit: 156×140×332mm / 6.14×5.51×13.07\""
+],
+[
+"Product Weight",
+"Light Fixture: 5.3kg / 11.7lb\nControl Unit: 4.2kg / 9.26lb"
+],
+[
+"Certifications",
+"CE, UKCA, ROHS, NCC, PSE, FCC-ID"
+]
+],
+"nt-fs-300b": [
+[
+"Input Voltage / Current",
+"AC100-240V 50/60Hz"
+],
+[
+"Dimming",
+"0-100%"
+],
+[
+"Control",
+"On-board, Remote Controller, NANLINK APP"
+],
+[
+"Master Carton Size",
+"505 × 480 × 460mm / 19.88 × 18.90 × 18.11\""
+],
+[
+"Packing Quantity",
+"4"
+],
+[
+"Certifications",
+"CE, UKCA, NCC, FCC-ID, ROHS, ETL, cETL"
+]
+],
+"nt-fs-300c": [
+[
+"Input Voltage / Current",
+"AC220-240V 50/60Hz"
+],
+[
+"SSI (3200K)",
+"84"
+],
+[
+"SSI (5600K)",
+"71"
+],
+[
+"Dimming",
+"0%-100%"
+],
+[
+"Control",
+"On-board, Remote Controller, NANLINK APP"
+],
+[
+"LED Type",
+"RGBW"
+],
+[
+"Special Effects",
+"HUE Loop, CCT Loop, INT Loop, Flash, Pulse, Storm, Police Car, TV, Paparazzi, Candle/Fire,\nDisco, Bad Bulb, Firework, Explosion and Welding"
+],
+[
+"Product Size",
+"Light Fixture (without COB protective cap):\n346 × 233 × 123mm / 13.62 × 9.17 × 4.84\""
+],
+[
+"Product Weight",
+"Light Fixture: 3.23kg / 7.12lb\nPower Cable 4.5M: 0.4kg / 0.88lb\nReflector: 0.2kg / 0.44lb"
+],
+[
+"Certifications",
+"CE, UKCA, RoHS, PSE, KCC, FCC-ID, SAA+C-Tick, ETL+cETL, NCC, BIS, KUKAS"
+]
+],
+"nt-fs-60b": [
+[
+"Input Voltage / Current",
+"AC100-240V 50/60Hz"
+],
+[
+"Dimming",
+"0-100% continuous"
+],
+[
+"Control",
+"On-board , Remote Controller, NANLINK APP"
+],
+[
+"Certifications",
+"ROHS, CE, UKCA, PSE, NCC, KCC, FCC-ID"
+]
+],
+"nt-pavoslim-120b": [
+[
+"Input Voltage / Current",
+"DC24V\nDC(Battery)14.4-26V\nAC100-240V 50/60Hz"
+],
+[
+"SSI (3200K)",
+"83"
+],
+[
+"SSI (5600K)",
+"73"
+],
+[
+"Dimming",
+"0-100%"
+],
+[
+"Control",
+"On-board, Remote Controller, NANLINK APP, DMX/RDM"
+],
+[
+"Special Effects",
+"CCT Loop, INT Loop, Flash, Pulse, Storm, TV, Paparazzi, Candle/Fire, Bad Bulb, Firework, Explosion and Welding"
+],
+[
+"Product Size",
+"Light Fixture:  602 × 306.3 × 18.6mm / 23.7 × 12.06 × 0.73\"\nControl Unit:  140.3 × 111.48 × 203mm / 5.52 × 4.39 × 7.99\""
+],
+[
+"Product Weight",
+"Light Fixture: 1.65kg / 3.64lb\nControl Unit: 1.84kg / 4.06lb"
+],
+[
+"Certifications",
+"RoHS, CE, UKCA, FCC-ID, NCC, KCC, PSE, BIS, ETL+cETL, KUKAS"
+]
+],
+"nt-pavoslim-120c": [
+[
+"Input Voltage / Current",
+"DC24V\nDC(Battery)14.4-26V\nAC100-240V 50/60Hz"
+],
+[
+"SSI (3200K)",
+"83"
+],
+[
+"SSI (5600K)",
+"74"
+],
+[
+"Dimming",
+"0-100%"
+],
+[
+"LED Type",
+"RGBWW"
+],
+[
+"Control",
+"On-board, Remote Controller, NANLINK APP, LumenRadio CRMX, DMX/RDM"
+],
+[
+"Special Effects",
+"HUE Loop, CCT Loop, INT Loop, Flash, Pulse, Storm, Police Car, TV, Paparazzi, Candle/Fire, Disco, Bad Bulb, Firework, Explosion and Welding"
+],
+[
+"Product Size",
+"Light Fixture:  602 × 306.3 × 18.6mm / 23.7 × 12.06 × 0.73\"\nControl Unit:  140.3 × 111.48 × 203mm / 5.52 × 4.39 × 7.99\""
+],
+[
+"Product Weight",
+"Light Fixture: 1.76kg / 3.88lb\nControl Unit: 1.84kg / 4.06lb"
+],
+[
+"Certifications",
+"RoHS, CE, UKCA, FCC-ID, NCC, KCC, PSE, BIS, ETL+cETL, KUKAS"
+]
+],
+"nt-pavoslim-240b": [
+[
+"Input Voltage / Current",
+"AC 100-240V 50/60HZ\nDC 48V/5.6A\nDC(Battery)14.4-26V"
+],
+[
+"Dimming",
+"0-100%"
+],
+[
+"LED Type",
+"WW"
+],
+[
+"Control",
+"On-board, Remote Controller, DMX/RDM, NANLINK App"
+],
+[
+"Special Effects",
+"CCT Loop, INT Loop, Flash, Pulse, Storm, TV, Paparazzi, Candle/Fire, Bad Bulb, Firework, Explosion and Welding"
+],
+[
+"Product Size",
+"Light Fixture: Unfolded: 608.7 × 602.1 × 28.6mm / 23.96 × 23.70 × 1.13\"\nFolded: 318.4 × 602.1 × 38.2mm / 12.54 × 23.70 × 1.50\"\nControl Unit: 152.6 × 111.5 × 283mm / 6.01 × 4.39 × 11.14\""
+],
+[
+"Product Weight",
+"Light Fixture: 3.44kg / 7.58lb\nControl Unit: 2.65kg / 5.84lb"
+],
+[
+"Certifications",
+"CE, UKCA, RoHS, PSE, KCC, BIS, FCC-ID, SAA+C-Tick, ETL+cETL, NCC, KUKAS"
+]
+],
+"nt-pavoslim-240c": [
+[
+"Input Voltage / Current",
+"AC 100-240V 50/60HZ\nDC 48V/5.6A\nDC(Battery)14.4-26V"
+],
+[
+"Dimming",
+"0-100%"
+],
+[
+"LED Type",
+"RGBWW"
+],
+[
+"Control",
+"On-board, Remote Controller, DMX/RDM, LumenRadio CRMX, NANLINK App"
+],
+[
+"Special Effects",
+"HUE Loop, CCT Loop, INT Loop, Flash, Pulse, Storm, Police Car, TV, Paparazzi, Candle/Fire, Disco, Bad Bulb, Firework, Explosion and Welding"
+],
+[
+"Product Size",
+"Light Fixture: Unfolded: 608.7 × 602.1 × 28.6mm / 23.96 × 23.70 × 1.13\"\nFolded: 318.4 × 602.1 × 38.2mm / 12.54 × 23.70 × 1.50\"\nControl Unit: 152.6 × 111.5 × 283mm / 6.01 × 4.39 × 11.14\""
+],
+[
+"Product Weight",
+"Light Fixture: 3.65kg / 8.05lb\nControl Unit: 2.76kg / 6.08lb"
+],
+[
+"Certifications",
+"CE, UKCA, RoHS, PSE, KCC, BIS, FCC-ID, SAA+C-Tick, ETL+cETL, NCC, KUKAS"
+]
+],
+"nt-pavoslim-240cl": [
+[
+"Input Voltage / Current",
+"AC 100-240V 50/60HZ\nDC 48V/5.6A\nDC(Battery)14.4-26V"
+],
+[
+"SSI (3200K)",
+"84"
+],
+[
+"SSI (5600K)",
+"74"
+],
+[
+"Dimming",
+"0-100%"
+],
+[
+"Control",
+"On-board, Remote Controller, NANLINK APP, DMX/RDM, LumenRadio CRMX"
+],
+[
+"Special Effects",
+"HUE Loop, CCT Loop, INT Loop, Flash, Pulse, Storm, Police Car, TV, Paparazzi, Candle/Fire, Disco, Bad Bulb, Firework, Explosion and Welding"
+],
+[
+"Product Size",
+"Light Fixture: 1205.5 × 307.3 × 19.6mm / 47.46 × 12.10 × 0.77\"\nControl Unit: 152.6 × 111.5 × 283mm / 6.01 × 4.39 × 11.14\""
+],
+[
+"Product Weight",
+"Light Fixture: 3.62kg / 7.98lb\nControl Unit: 2.76kg / 6.08lb"
+],
+[
+"Certifications",
+"CE, UKCA, RoHS, KCC, BIS, FCC-ID, PSE Circle Mark, PSE Diamond Mark, SAA+C-Tick, ETL+cETL, NCC, KUKAS"
+]
+],
+"nt-pavoslim-360c": [
+[
+"Input Voltage / Current",
+"AC100-240V 50/60Hz\nDC 48V/8A\nDC(Battery)14.4-28.8V/12A(MIN)"
+],
+[
+"LED Type",
+"RGBWW"
+],
+[
+"SSI (3200K)",
+"84"
+],
+[
+"SSI (5600K)",
+"74"
+],
+[
+"Dimming",
+"0-100%"
+],
+[
+"Control",
+"On-board, Remote Controller, NANLINK APP, DMX/RDM, LumenRadio CRMX"
+],
+[
+"Special Effect",
+"HUE Loop, CCT Loop, INT Loop, Flash, Pulse, Storm, Police Car, TV, Paparazzi,\nCandle/Fire, Disco, Bad Bulb, Firework, Explosion and Welding"
+],
+[
+"Product Size",
+"Light Fixture: 1203×606.3×19.6mm / 47.36×23.87×0.77\"\nControl Unit: 152.6×111.48×30mm / 6.01×4.39×11.93\""
+],
+[
+"Product Weight",
+"Light Fixture: 5.73kg / 12.63lb\nControl Unit: 3.28kg / 7.23lb"
+],
+[
+"Certification",
+"CE, UKCA, RoHS, PSE Circle, KCC, BIS, FCC-ID, ETL+cETL, NCC, KUKAS, Sound Test, RCM, VOC"
+]
+],
+"nt-pavoslim-60b": [
+[
+"Input Voltage / Current",
+"DC(Battery)14.4-26V\nDC(Battery)7.4V × 2\nAC100-240V 50/60Hz"
+],
+[
+"SSI (3200K)",
+"83"
+],
+[
+"SSI (5600K)",
+"73"
+],
+[
+"Dimming",
+"0-100%"
+],
+[
+"Control",
+"On-board, Remote Controller, NANLINK APP, DMX/RDM"
+],
+[
+"Special Effects",
+"CCT Loop, INT Loop, Flash, Pulse, Storm, TV, Paparazzi, Candle/Fire, Bad Bulb, Firework, Explosion and Welding"
+],
+[
+"Product Size",
+"Light Fixture:  306.3 × 300.65 × 18.6mm / 12.06 × 11.84 × 0.73\"\nControl Unit:  146.45 × 111.48 × 175mm / 5.77 × 4.39 × 6.89\""
+],
+[
+"Product Weight",
+"Light Fixture: 0.91kg / 2.01lb\nControl Unit: 1.37kg / 3.02lb"
+],
+[
+"Certifications",
+"RoHS, CE, UKCA, FCC-ID, NCC, KCC, PSE, BIS, ETL+cETL, KUKAS"
+]
+],
+"nt-pavoslim-60c": [
+[
+"Input Voltage / Current",
+"DC(Battery)14.4-26V\nDC(Battery)7.4V × 2\nAC100-240V 50/60Hz"
+],
+[
+"SSI (3200K)",
+"83"
+],
+[
+"SSI (5600K)",
+"74"
+],
+[
+"Dimming",
+"0-100%"
+],
+[
+"LED Type",
+"RGBWW"
+],
+[
+"Control",
+"On-board, Remote Controller, NANLINK APP, LumenRadio CRMX, DMX/RDM"
+],
+[
+"Special Effects",
+"HUE Loop, CCT Loop, INT Loop, Flash, Pulse, Storm, Police Car, TV, Paparazzi, Candle/Fire, Disco, Bad Bulb, Firework, Explosion and Welding"
+],
+[
+"Product Size",
+"Light Fixture:  306.3 × 300.65 × 18.6mm / 12.06 × 11.84 × 0.73\"\nControl Unit:  146.45 × 111.48 × 175mm / 5.77 × 4.39 × 6.89\""
+],
+[
+"Product Weight",
+"Light Fixture: 0.94kg / 2.07lb\nControl Unit: 1.37kg / 3.02lb"
+],
+[
+"Certifications",
+"RoHS, CE, UKCA, FCC-ID, NCC, KCC, PSE, BIS, ETL+cETL, KUKAS"
+]
+],
+"nt-pavoslim-60cl": [
+[
+"Input Voltage / Current",
+"DC(Battery)14.4-26V\nDC(Battery)7.4V × 2\nAC100-240V 50/60Hz"
+],
+[
+"SSI (3200K)",
+"83"
+],
+[
+"SSI (5600K)",
+"74"
+],
+[
+"Dimming",
+"0-100%"
+],
+[
+"LED Type",
+"RGBWW"
+],
+[
+"Control",
+"On-board, Remote Controller, NANLINK APP, LumenRadio CRMX, DMX/RDM"
+],
+[
+"Special Effects",
+"HUE Loop, CCT Loop, INT Loop, Flash, Pulse, Storm, Police Car, TV, Paparazzi, Candle/Fire, Disco, Bad Bulb, Firework, Explosion and Welding"
+],
+[
+"Product Size",
+"Light Fixture: 602 × 152 × 18.6mm / 23.70 × 5.98 × 0.73\"\nControl Unit: 146.45 × 111.48 × 175mm / 5.77 × 4.39 × 6.89\""
+],
+[
+"Product Weight",
+"Light Fixture: 0.98kg / 2.16lb\nControl Unit: 1.37kg / 3.02lb"
+],
+[
+"Certifications",
+"CE, UKCA, RoHS, PSE, KCC, BIS, FCC-ID, ETL+cETL, NCC, KUKAS"
+]
+],
+"nt-pavotube-ii-15c": [
+[
+"Input Voltage / Current",
+"DC15V/2A Max, AC100-240V 50/60Hz\nPD3.0(9-20V)20W Min"
+],
+[
+"Dimming",
+"0-100%"
+],
+[
+"Control",
+"On-board, Remote Controller, NANLINK APP, DMX/RDM"
+],
+[
+"Effect",
+"Hue Loop, CCT Loop, INT Loop, CCT Flash, HUE Flash, CCT Pulse, Hue Pulse, Storm Auto, Police Car, TV, Paparazzi, Candle/Fire, Disco, Bad Bulb, Firework, Explosion and Welding"
+],
+[
+"Product Size",
+"φ48 × 770mm / φ1.89 × 30.31\""
+],
+[
+"Product Weight",
+"Light Fixture: 0.85kg / 1.87lb\nPower Adapter: 0.2kg / 0.44lb\nPower Cable 3M: 0.05kg / 0.11lb"
+],
+[
+"Master Carton Size",
+"605 × 305 × 890mm / 23.82 × 12.01 × 35.04\" (1KIT)\n455 × 305 × 890mm / 17.91 × 12.01 × 35.04\" (2KIT)\n365 × 185 × 885mm / 14.37 × 7.28 × 34.84\" (4KIT)\nQuantity of Boxes Per Carton\n1KIT: 8 / 2KIT: 6 / 4KIT: 2"
+],
+[
+"Certification",
+"CE, UKCA, RoHS, PSE, KCC, FCC-ID, NCC, KC"
+]
+],
+"nt-pavotube-ii-15x": [
+[
+"Input Voltage / Current",
+"DC 15V/2A Max\nAC 100-240V 50/60Hz"
+],
+[
+"Dimming",
+"0-100%"
+],
+[
+"Control",
+"On-board, Remote Controller, NANLINK APP, DMX/RDM, *LumenRadio CRMX (*Only available for PavoTube II 15XR/30XR/60XR)"
+],
+[
+"Effect",
+"HUE Loop, CCT Loop, INT Loop, Flash, Pulse, Storm, Police Car, TV, Paparazzi, Candle/Fire, Disco, Bad Bulb, Firework, Explosion and Welding"
+],
+[
+"Pixel Effect",
+"HUE Loop, CCT Loop, INT Loop, Multi-color, Fade, Scroll, Rainbow, *Process, *Fire, *Driving (*Only APP Control)"
+],
+[
+"Product Size",
+"Light Fixture: φ43 × 600mm / φ1.69 × 23.6\""
+],
+[
+"Product Weight",
+"Light Fixture: 0.82kg / 1.81lb\n15V/2A Power Adapter: 0.2kg / 0.44lb\nPower Cable 3M: 0.05kg / 0.11lb"
+],
+[
+"Certifications",
+"RoHS, FCC, CE, UKCA, PSE, NCC, KUKAS\nRoHS, CE, UKCA, PSE, KUKAS"
+]
+],
+"nt-pavotube-ii-30c": [
+[
+"Input Voltage / Current",
+"DC15V/4A Max, AC100-240V 50/60Hz\nPD3.0(12-20V)30W Min"
+],
+[
+"Dimming",
+"0-100%"
+],
+[
+"Control",
+"On-board, Remote Controller, NANLINK APP, DMX/RDM"
+],
+[
+"Effect",
+"Hue Loop, CCT Loop, INT Loop, CCT Flash, HUE Flash, CCT Pulse, Hue Pulse, Storm Auto, Police Car, TV, Paparazzi, Candle/Fire, Disco, Bad Bulb, Firework, Explosion and Welding"
+],
+[
+"Product Size",
+"φ48×1170mm/φ1.89×46.06\""
+],
+[
+"Product Weight",
+"Light Fixture: 1.4kg / 3.09lb\nPower Adapter: 0.2kg / 0.44lb\nPower Cable 3M: 0.05kg / 0.11lb"
+],
+[
+"Master Carton Size",
+"455 × 305 × 1300mm / 17.91 × 12.01 × 51.18\" (1KIT)\n305 × 305 × 1300mm / 12.01 × 12.01 × 51.18\" (2KIT)\n375 × 190 × 1300mm / 14.76 × 7.48 × 51.18\" (4KIT)\nQuantity of Boxes Per Carton\n1KIT: 8 / 2KIT: 6 / 4KIT: 2"
+],
+[
+"Certification",
+"CE, UKCA, RoHS, PSE, KCC, FCC-ID, NCC, KC"
+]
+],
+"nt-pavotube-ii-30x": [
+[
+"Input Voltage / Current",
+"DC 15V/4A Max\nAC 100-240V 50/60Hz"
+],
+[
+"Dimming",
+"0-100%"
+],
+[
+"Control",
+"On-board, Remote Controller, NANLINK APP, DMX/RDM, *LumenRadio CRMX (*Only available for PavoTube II 15XR/30XR/60XR)"
+],
+[
+"Effect",
+"HUE Loop, CCT Loop, INT Loop, Flash, Pulse, Storm, Police Car, TV, Paparazzi, Candle/Fire, Disco, Bad Bulb, Firework, Explosion and Welding"
+],
+[
+"Pixel Effect",
+"HUE Loop, CCT Loop, INT Loop, Multi-color, Fade, Scroll, Rainbow, *Process, *Fire, *Driving (*Only APP Control)"
+],
+[
+"Product Size",
+"Light Fixture: φ43 × 1145mm / φ1.69 × 45.07\""
+],
+[
+"Product Weight",
+"Light Fixture: 1.58kg / 3.48lb\n15V/4A Power Adapter: 0.27kg / 0.60lb\nPower Cable 3M: 0.05kg / 0.11lb"
+],
+[
+"Certifications",
+"RoHS, FCC, CE, UKCA, PSE, NCC, KUKAS\nRoHS, CE, UKCA, PSE, KUKAS"
+]
+],
+"nt-pavotube-ii-60x": [
+[
+"Input Voltage / Current",
+"DC 15V/6.5A Max\nAC 100-240V 50/60Hz"
+],
+[
+"Dimming",
+"0-100%"
+],
+[
+"Control",
+"On-board, Remote Controller, NANLINK APP, DMX/RDM, *LumenRadio CRMX (*Only available for PavoTube II 15XR/30XR/60XR)"
+],
+[
+"Effect",
+"HUE Loop, CCT Loop, INT Loop, Flash, Pulse, Storm, Police Car, TV, Paparazzi, Candle/Fire, Disco, Bad Bulb, Firework, Explosion and Welding"
+],
+[
+"Pixel Effect",
+"HUE Loop, CCT Loop, INT Loop, Multi-color, Fade, Scroll, Rainbow, *Process, *Fire, *Driving (*Only APP Control)"
+],
+[
+"Product Size",
+"Light Fixture: φ43 × 2220mm / φ1.69 × 87.4″"
+],
+[
+"Product Weight",
+"Light Fixture: 2.9kg / 6.39lb\n15V/6.5A Power Adapter: 0.55kg / 1.21lb\nPower Cable 3M: 0.05kg / 0.11lb"
+],
+[
+"Certifications",
+"RoHS, FCC, CE, UKCA, PSE, NCC, KUKAS\nRoHS, CE, UKCA, PSE, KUKAS"
+]
+],
+"nt-pavotube-ii-6c": [
+[
+"LED total power",
+"6W×5"
+],
+[
+"Input voltage / current",
+"DC 5V/2A"
+],
+[
+"Color Temperature",
+"2700K-7500K (G/M±100)"
+],
+[
+"Dimming",
+"0 to 100 % continuous"
+],
+[
+"Control",
+"On-board controller, 2.4G, Bluetooth"
+],
+[
+"Product Size",
+"250 × 39 × 38 mm / 9.84 × 1.54 × 1.47\""
+],
+[
+"Weight",
+"0.26 kg / 0.57lb"
+],
+[
+"Battery capacity",
+"3.7V/2200mAh 8.14Wh"
+],
+[
+"Charging Time",
+"2.5 Hours"
+],
+[
+"Battery Run Time",
+"100% brightness:~60 mins; 75% brightness:~90 mins; 50% brightness: ~110 mins 10% brightness: ~4 hours; 1% brightness:~6 hours"
+],
+[
+"Configuration",
+"PavoTube II 6C x 1; Standard Iron Plate x 3; USB Type-C Cable x 1; Safety Strap x 1; Carrying Bag x 1; User Manual × 1; Giftbox x 1"
+],
+[
+"Certifications",
+"CE, PSE, ROHS, NCC, KUCAS"
+]
+],
+"nt-pavotube-t8-7x": [
+[
+"Input Voltage / Current",
+"DC5V/2A"
+],
+[
+"Dimming",
+"On-board Control: 0, 20, 40, 60, 80, 100\nNANLINK APP Control: 0-100"
+],
+[
+"Control",
+"On-board, Bluetooth, DMX/RDM, Wire Control"
+],
+[
+"Effect",
+"Hue Loop, CCT Loop, INT Loop, Flash, Pulse, Storm, Police Car, TV, Paparazzi, Candle/Fire, Disco, Bad Bulb, Firework, Explosion and Welding."
+],
+[
+"Pixel Effect",
+"Hue Loop, CCT Loop, INT Loop, Multicolor, Fade, Process, Scroll, Fire, Rainbow, Driving"
+],
+[
+"Product Size",
+"φ39×1002mm / φ1.53×39.44\""
+],
+[
+"Product Weight",
+"0.28kg / 0.61lb"
+],
+[
+"Certifications",
+"CE, UKCA, NCC"
 ]
 ],
 "rb-arianne-12": [
@@ -12039,7 +23830,7 @@ window.MORE = {
 "Patented 4Door™ internal barndoors module:\nBlades: 4 blades, each with separate movement control\nRotation: +/- 90° module rotation"
 ],
 [
-"Internal scrim",
+"Internal Scrim",
 "Patented RotaScrim™ internal Scrim module:\nGraduated filter position control\nRotation: +/- 180° of the entire module"
 ],
 [
@@ -12175,7 +23966,7 @@ window.MORE = {
 "Patented 4Door™ internal barndoors module:\nBlades: 4 blades, each with separate movement control\nRotation: +/- 90° module rotation"
 ],
 [
-"Internal scrim",
+"Internal Scrim",
 "Patented RotaScrim™ internal Scrim module:\nGraduated filter position control\nRotation: +/- 180° of the entire module"
 ],
 [
@@ -12555,7 +24346,7 @@ window.MORE = {
 "Patented 4Door™ internal barndoors module:\nBarndoors with individual control of the four leaves\nRotation: +/- 90° of the entire module"
 ],
 [
-"Internal scrim",
+"Internal Scrim",
 "Patented RotaScrim™ internal Scrim module:\nGraduated filter position control\nRotation: +/- 180° of the entire module"
 ],
 [
@@ -12687,7 +24478,7 @@ window.MORE = {
 "Patented 4Door™ internal barndoors module:\nBarndoors with individual control of the four leaves\nRotation: +/- 90° of the entire module"
 ],
 [
-"Internal scrim",
+"Internal Scrim",
 "Patented RotaScrim™ internal Scrim module:\nGraduated filter position control\nRotation: +/- 180° of the entire module"
 ],
 [
@@ -13081,7 +24872,7 @@ window.MORE = {
 "Patented 4Door™ internal barndoors module:\nBarndoors: 4 blades, each with separate movement control\nRotation: +/- 90° module rotation"
 ],
 [
-"Internal scrim",
+"Internal Scrim",
 "Patented RotaScrim™ internal Scrim module:\nGraduated filter position control\nRotation: +/- 180° of the entire module"
 ],
 [
@@ -13345,7 +25136,7 @@ window.MORE = {
 "Patented Plano4™ framing shutters module\nShutters: 4 Blades, each with separate movement and +- 25° rotation control\nMovement: Smooth with variable speed, ultra-fast for creating mid-air effects\nRotation: +- 60° of the complete framing system"
 ],
 [
-"Internal scrim",
+"Internal Scrim",
 "Patented RotaScrim™ internal Scrim module:\nGraduated filter position control\nRotation: +/- 180° of the entire module"
 ],
 [
@@ -14881,7 +26672,7 @@ window.MORE = {
 "Patented 4Door™ internal barndoors module\nBlades: 4 blades, each with separate movement control\nRotation: +/- 90° module rotation"
 ],
 [
-"Internal scrim",
+"Internal Scrim",
 "Patented RotaScrim™ internal Scrim module\nGraduated filter position control\nRotation: +/- 180° of the entire module"
 ],
 [
@@ -15631,7 +27422,7 @@ window.MORE = {
 "Patented 4Door™ internal barndoors module:\nBlades: 4 blades, each with separate movement control\nRotation: +/- 90° module rotation"
 ],
 [
-"Internal scrim",
+"Internal Scrim",
 "Patented RotaScrim™ internal Scrim module:\nGraduated filter position control\nRotation: +/- 180° of the entire module"
 ],
 [
@@ -15693,7 +27484,7 @@ window.MORE = {
 "Patented 4Door™ internal barndoors module:\nBlades: 4 blades, each with separate movement control\nRotation: +/- 90° module rotation"
 ],
 [
-"Internal scrim",
+"Internal Scrim",
 "Patented RotaScrim™ internal Scrim module:\nGraduated filter position control\nRotation: +/- 180° of the entire module"
 ],
 [
@@ -16399,7 +28190,7 @@ window.MORE = {
 "Patented 4Door™ internal barndoors module:\nBlades: 4 blades, each with separate movement control\nRotation: +/- 90° module rotation"
 ],
 [
-"Internal scrim",
+"Internal Scrim",
 "Patented RotaScrim™ internal Scrim module:\nGraduated filter position control\nRotation: +/- 180° of the entire module"
 ],
 [
@@ -16461,7 +28252,7 @@ window.MORE = {
 "Patented 4Door™ internal barndoors module:\nBlades: 4 blades, each with separate movement control\nRotation: +/- 90° module rotation"
 ],
 [
-"Internal scrim",
+"Internal Scrim",
 "Patented RotaScrim™ internal Scrim module:\nGraduated filter position control\nRotation: +/- 180° of the entire module"
 ],
 [
@@ -16667,7 +28458,7 @@ window.MORE = {
 "Patented 4Door™ internal barndoors module:\nBarndoors: 4 blades, each with separate movement control\nRotation: +/- 90° module rotation"
 ],
 [
-"Internal scrim",
+"Internal Scrim",
 "Patented RotaScrim™ internal Scrim module:\nGraduated filter position control\nRotation: +/- 180° of the entire module"
 ],
 [
@@ -16729,7 +28520,7 @@ window.MORE = {
 "Patented 4Door™ internal barndoors module: Barndoors: 4 blades, each with separate movement control\nRotation: +/- 90° module rotation"
 ],
 [
-"Internal scrim",
+"Internal Scrim",
 "Patented RotaScrim™ internal Scrim module: Graduated filter position control\nRotation: +/- 180° of the entire module"
 ],
 [
