@@ -19,6 +19,9 @@ create table if not exists public.packages (
 -- Row-level security: each signed-in user can only see and change their own packages.
 alter table public.packages enable row level security;
 
+-- Let signed-in users reach the table through the Data API (RLS above still limits them to their own rows).
+grant select, insert, update, delete on public.packages to authenticated;
+
 drop policy if exists "Users read own packages" on public.packages;
 create policy "Users read own packages" on public.packages
   for select to authenticated using (user_id = (select auth.uid()));
