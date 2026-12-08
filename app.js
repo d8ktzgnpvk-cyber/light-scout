@@ -1,0 +1,947 @@
+'use strict';
+/* Light Scout — pick, compare and package motion-picture lighting.
+   No build step: data/*.js set window.LIGHTS, window.ACCESSORIES, window.IMAGES. */
+
+const LIGHTS = window.LIGHTS || [];
+const ACCS = window.ACCESSORIES || [];
+const IMAGES = window.IMAGES || {};
+const byId = Object.fromEntries(LIGHTS.map((l) => [l.id, l]));
+const accById = Object.fromEntries(ACCS.map((a) => [a.id, a]));
+const MAX_CMP = 6;
+const CIRCUIT_A = 16; // usable continuous amps on a 20A, 120V circuit (80% rule)
+
+/* ---------- vocab ---------- */
+const TIERS = [null,
+  { n: 1, label: 'Practical / Accent', eq: '≈ 150–300W tungsten', use: 'Practicals, eye lights, accents, car interiors, hiding in frame.' },
+  { n: 2, label: 'Small Key', eq: '≈ 650W–1K tungsten', use: 'Close key or fill in small rooms, interviews, product tabletop.' },
+  { n: 3, label: 'Medium Key', eq: '≈ 2K tungsten · 575–800W HMI', use: 'Key for most interiors, bouncing into a 4×4, through a medium softbox.' },
+  { n: 4, label: 'Large Key', eq: '≈ 5K tungsten · 1.2–1.8K HMI', use: 'Big soft sources through 8×8 / 12×12, window punch, small exteriors.' },
+  { n: 5, label: 'Heavy Hitter', eq: '≈ 2.5–4K HMI', use: 'Sun through windows, large bounces, night exterior backlight.' },
+  { n: 6, label: 'Big Gun', eq: '≈ 6K–18K HMI', use: 'Daylight exterior fill, moonlight over large areas, condor work.' },
+];
+const COLOR = { daylight: 'Daylight', bicolor: 'Bi-color', fullcolor: 'Full color', tungsten: 'Tungsten' };
+const FORM = { point: 'Point source', fresnel: 'Fresnel', openface: 'Open face / PAR', panel: 'Panel / soft', tube: 'Tube', linear: 'Batten / bar', mat: 'Mat', pocket: 'Pocket / mini' };
+const WCLS = [
+  { k: 'pocket', label: 'Pocket', max: 1, hint: 'under 2 lb · clip / magnet' },
+  { k: 'light', label: 'Light', max: 6, hint: 'under 13 lb · baby / C-stand' },
+  { k: 'medium', label: 'Medium', max: 15, hint: 'under 33 lb · C-stand / combo' },
+  { k: 'heavy', label: 'Heavy', max: 30, hint: 'under 66 lb · combo / roller' },
+  { k: 'xheavy', label: 'Very heavy', max: Infinity, hint: '66 lb+ · crank stand, 2 people' },
+];
+
+/* ---------- storage ---------- */
+const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : { ...d, ...v }; } catch { return d; } };
+const loadArr = (k) => { try { const v = JSON.parse(localStorage.getItem(k)); return Array.isArray(v) ? v : []; } catch { return []; } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode */ } };
+
+const SET = load('ls.set', { units: 'imp', iso: 800, t: 2.8, fps: 24, ang: 180 });
+const F = load('ls.filters', { q: '', brand: [], tier: [], color: [], cct: [], source: [], form: [], wt: [], pwr: [], feat: [], sort: 'bright', view: 'grid', open: false });
+let CMP = loadArr('ls.cmp').filter((id) => byId[id]);
+let PKG = load('ls.pkg', { name: '', notes: '', items: [] });
+PKG.items = PKG.items.filter((it) => byId[it.id]);
+const CMPSORT = { k: null, dir: -1, diff: false };
+
+/* ---------- helpers ---------- */
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const $ = (sel, el = document) => el.querySelector(sel);
+const imgOf = (id) => IMAGES[id] || 'icons/placeholder.svg';
+const imp = () => SET.units === 'imp';
+const KG_LB = 2.20462, M_FT = 3.28084, LUX_FC = 10.7639;
+
+const weightKg = (l) => l.headKg ?? l.systemKg ?? null;
+const totalKg = (l) => (weightKg(l) == null ? null : weightKg(l) + (l.boxKg ?? 0));
+const drawW = (l) => l.powerW; // rated draw; HMI = lamp watts (PFC ballasts add only a few %)
+const ampsOf = (l) => drawW(l) / 120;
+const ipScore = (l) => { const m = /IP(\d)(\d)/.exec(l.ip || ''); return m ? +m[1] * 10 + +m[2] : null; };
+const weatherOK = (l) => { const m = /IP(\d)(\d)/.exec(l.ip || ''); return !!m && +m[1] >= 5 && +m[2] >= 4; };
+const wClass = (l) => { const w = weightKg(l); return w == null ? null : WCLS.find((c) => w <= c.max).k; };
+const norm3 = (p) => p.lux * (p.d / 3) ** 2; // inverse square to 3 m
+const stdPhoto = (l) => l.photo.find((p) => p.std) || l.photo[0] || null;
+const lux3 = (l) => { const p = stdPhoto(l); return p ? norm3(p) : null; };
+const peak3 = (l) => (l.photo.length ? Math.max(...l.photo.map(norm3)) : null);
+const isApprox = (l, f) => (l.approx || []).includes(f);
+
+function fmtKg(kg, dec) {
+  if (kg == null) return '—';
+  if (imp()) { const lb = kg * KG_LB; return `${lb.toFixed(dec ?? (lb < 10 ? 1 : 0))} lb`; }
+  return `${kg.toFixed(dec ?? (kg < 10 ? 1 : 0))} kg`;
+}
+const fmtDist = (m) => (imp() ? `${Math.round(m * M_FT)} ft` : `${m < 10 ? m.toFixed(1) : Math.round(m)} m`);
+const fmtLux = (lux) => (lux == null ? '—' : imp() ? `${Math.round(lux / LUX_FC).toLocaleString()} fc` : `${Math.round(lux).toLocaleString()} lux`);
+const fmtLuxBoth = (lux) => (imp() ? `${Math.round(lux / LUX_FC).toLocaleString()} fc · ${Math.round(lux).toLocaleString()} lux` : `${Math.round(lux).toLocaleString()} lux · ${Math.round(lux / LUX_FC).toLocaleString()} fc`);
+const at3 = () => (imp() ? '@ 10 ft' : '@ 3 m');
+const fmtW = (w) => (w >= 1000 ? `${(w / 1000).toFixed(w % 1000 ? 1 : 0)} kW` : `${w} W`);
+const cctStr = (l) => (l.cct[0] === l.cct[1] ? `${l.cct[0]}K` : `${l.cct[0].toLocaleString()}–${l.cct[1].toLocaleString()}K`);
+/* Tubes and bars: always show the physical length next to the name — photos don't show scale. */
+function lenStr(l) {
+  if (!l.lengthMm) return '';
+  if (imp()) {
+    const inch = l.lengthMm / 25.4; let ft = Math.floor(inch / 12), i = Math.round(inch - ft * 12);
+    if (i === 12) { ft++; i = 0; }
+    return ft ? `${ft}′${i ? ` ${i}″` : ''}` : `${i}″`;
+  }
+  return l.lengthMm >= 1000 ? `${(l.lengthMm / 1000).toFixed(2)} m` : `${Math.round(l.lengthMm / 10)} cm`;
+}
+const lenTxt = (l) => (l.lengthMm ? `${lenStr(l)} ${l.form === 'tube' ? 'tube' : 'bar'}` : '');
+const lenTag = (l) => (l.lengthMm ? ` <span class="len">${esc(lenTxt(l))}</span>` : '');
+const nameTxt = (l) => `${l.model}${l.lengthMm ? ` (${lenTxt(l)})` : ''}`;
+const colorStr = (l) => `${COLOR[l.color]} ${cctStr(l)}`;
+const bars = (n, big) => `<span class="tier${big ? ' big' : ''}"><span class="bars">${[1, 2, 3, 4, 5, 6].map((i) => `<i class="${i <= n ? 'f' : ''}"></i>`).join('')}</span>${esc(TIERS[n].label)}</span>`;
+
+/* Exposure: incident-meter equation E = C·N²/(t·ISO), C = 250 (lux). */
+const shutterT = () => SET.ang / 360 / SET.fps;
+const luxNeeded = () => (250 * SET.t * SET.t) / (shutterT() * SET.iso);
+const throwM = (lux3m) => 3 * Math.sqrt(lux3m / luxNeeded());
+
+function compatAccs(l) {
+  // An accessory fits if it names this light explicitly, or shares one of its mounts.
+  return ACCS.filter((a) => (a.fits && a.fits.includes(l.id)) || (a.mount && l.mount.includes(a.mount)));
+}
+
+/* Closest comparison: rank by light output first, then color-temp range overlap.
+   Output = total light, not center-beam lux (which depends on lens/reflector): rated watts,
+   with tungsten at ~⅓ the efficiency of LED/HMI — the same basis as the brightness tiers. */
+const outputOf = (l) => l.powerW * (l.source === 'Tungsten' ? 0.3 : 1);
+function cctDist(a, b) { // 0 = identical range, 1 = no overlap (plus the gap)
+  const ov = Math.min(a.cct[1], b.cct[1]) - Math.max(a.cct[0], b.cct[0]);
+  const un = Math.max(a.cct[1], b.cct[1]) - Math.min(a.cct[0], b.cct[0]);
+  if (un === 0) return 0;
+  return ov > 0 ? 1 - ov / un : 1 + -ov / 10000;
+}
+// Fixture families: same type ranks first, then a related type (e.g. Fresnel ↔ point source), then the rest.
+const FAMILY = { point: 'hard', fresnel: 'hard', openface: 'hard', panel: 'soft', mat: 'soft', tube: 'linear', linear: 'linear', pocket: 'mini' };
+const typeRank = (a, b) => (a.form === b.form ? 0 : FAMILY[a.form] === FAMILY[b.form] ? 1 : 2);
+const fidelity = (l) => l.tlci ?? l.cri ?? null; // TLCI preferred (camera-based), CRI as fallback
+function fidelityRank(a, b) { // buckets so small spec differences don't outrank color range
+  const fa = fidelity(a), fb = fidelity(b);
+  if (fa == null || fb == null) return fa == null && fb == null ? 0 : 2;
+  const d = Math.abs(fa - fb);
+  return d <= 2 ? 0 : d <= 5 ? 1 : 2;
+}
+function closestMatches(l, n = 8) {
+  const me = outputOf(l);
+  return LIGHTS.filter((x) => x.id !== l.id).map((x) => {
+    const stops = Math.log2(outputOf(x) / me);
+    return { l: x, stops, type: typeRank(l, x), out: Math.round(Math.abs(stops) * 2), fid: fidelityRank(l, x), cd: cctDist(l, x) };
+  }).sort((a, b) => a.type - b.type // 1. type of fixture
+    || a.out - b.out // 2. light output, in half-stop steps
+    || a.fid - b.fid // 3. color fidelity
+    || a.cd - b.cd // 4. color temperature range
+    || Math.abs(a.stops) - Math.abs(b.stops)).slice(0, n);
+}
+function stopsStr(s) {
+  if (Math.abs(s) < 0.25) return 'About the same output';
+  const v = Math.abs(s).toFixed(1).replace(/\.0$/, '');
+  return `≈ ${v} stop${v === '1' ? '' : 's'} ${s > 0 ? 'brighter' : 'dimmer'}`;
+}
+const CCT_MIN = 1000, CCT_MAX = 20000;
+function cctBar(l, ref) { // log-scale range bar 1,000–20,000K; the reference light shown as an outline
+  const pos = (k) => (Math.log(k / CCT_MIN) / Math.log(CCT_MAX / CCT_MIN)) * 100;
+  const seg = (c, cls) => { const a = pos(c[0]); const w = Math.max(pos(c[1]) - a, 1.5); return `<i class="${cls}" style="left:${a.toFixed(1)}%;width:${w.toFixed(1)}%"></i>`; };
+  return `<span class="cctbar">${ref ? seg(ref.cct, 'ref') : ''}${seg(l.cct, 'rng')}</span>`;
+}
+
+let toastT;
+function toast(msg) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 1700);
+}
+
+/* ---------- compare & package state ---------- */
+function toggleCmp(id) {
+  const i = CMP.indexOf(id);
+  if (i >= 0) CMP.splice(i, 1);
+  else if (CMP.length >= MAX_CMP) { toast(`Compare holds ${MAX_CMP} lights`); return false; }
+  else CMP.push(id);
+  save('ls.cmp', CMP); syncChrome(); return true;
+}
+function addToPkg(id, qty = 1) {
+  const it = PKG.items.find((x) => x.id === id);
+  if (it) it.qty += qty; else PKG.items.push({ id, qty, batt: false, acc: [], note: '' });
+  savePkg(); toast(`Added ${byId[id].model} to package`);
+}
+const pkgCount = () => PKG.items.reduce((s, it) => s + it.qty, 0);
+const savePkg = () => { save('ls.pkg', PKG); syncChrome(); };
+
+function syncChrome() {
+  $('#cmpBadge').textContent = CMP.length || '';
+  $('#pkgBadge').textContent = pkgCount() || '';
+  $('#units').textContent = imp() ? 'ft · lb' : 'm · kg';
+  const tray = $('#tray');
+  const showTray = CMP.length > 0 && currentRoute().name === 'catalog';
+  tray.hidden = !showTray;
+  document.body.classList.toggle('has-tray', showTray);
+  if (showTray) {
+    tray.innerHTML = `<div class="thumbs">${CMP.map((id) => `<img src="${esc(imgOf(id))}" alt="${esc(nameTxt(byId[id]))}" title="${esc(nameTxt(byId[id]))}">`).join('')}</div>
+      <button class="xbtn" data-act="cmp-clear" aria-label="Clear compare">×</button>
+      <a class="btn" href="#/compare">Compare ${CMP.length}</a>`;
+  }
+  document.querySelectorAll('.card').forEach((c) => {
+    const on = CMP.includes(c.dataset.id);
+    c.classList.toggle('sel', on);
+    const b = c.querySelector('[data-act="cmp"]');
+    if (b) { b.classList.toggle('on', on); b.textContent = on ? '✓ Compare' : 'Compare'; }
+  });
+}
+
+/* ---------- routing ---------- */
+function currentRoute() {
+  const parts = (location.hash.replace(/^#\/?/, '') || '').split('/');
+  const [a, b] = parts;
+  if (a === 'light' && byId[b] && parts[2] === 'photometrics') return { name: 'photo', id: b };
+  if (a === 'light' && byId[b]) return { name: 'detail', id: b };
+  if (a === 'compare') return { name: 'compare' };
+  if (a === 'package') return { name: 'package' };
+  if (a === 'pkg' && b) return { name: 'shared', data: parts.slice(1).join('/') };
+  return { name: 'catalog' };
+}
+const scrollMem = {};
+let lastRouteKey = '';
+function render() {
+  const r = currentRoute();
+  const key = location.hash;
+  const view = $('#view');
+  if (lastRouteKey) scrollMem[lastRouteKey] = window.scrollY;
+  ({ catalog: renderCatalog, detail: renderDetail, photo: renderPhoto, compare: renderCompare, package: renderPackage, shared: renderShared })[r.name](view, r);
+  document.querySelectorAll('.tabbar a').forEach((a) => a.classList.toggle('on',
+    a.dataset.tab === ({ catalog: 'lights', detail: 'lights', photo: 'lights', compare: 'compare', package: 'package', shared: 'package' })[r.name]));
+  syncChrome();
+  window.scrollTo(0, scrollMem[key] || 0);
+  lastRouteKey = key;
+}
+
+/* ---------- catalog ---------- */
+const GROUPS = [
+  { k: 'tier', label: 'Brightness', opts: TIERS.slice(1).map((t) => [String(t.n), t.label, t.eq]) },
+  { k: 'brand', label: 'Brand', opts: [['Aputure', 'Aputure'], ['NANLUX', 'NANLUX'], ['ARRI', 'ARRI'], ['Litepanels', 'Litepanels'], ['Astera', 'Astera'], ['LiteGear', 'LiteGear']] },
+  { k: 'color', label: 'Color', opts: [['daylight', 'Daylight', '5600K fixed'], ['bicolor', 'Bi-color', 'tungsten ↔ daylight'], ['fullcolor', 'Full color', 'CCT + RGB / gels'], ['tungsten', 'Tungsten', '3200K']] },
+  { k: 'cct', label: 'Color temperature range', opts: [['hi10000', 'Up to 10,000K+', 'overcast / blue hour'], ['hi15000', 'Up to 15,000K+', 'deep shade blue'], ['hi20000', 'Up to 20,000K+', 'extreme blue / moonlight'],
+    ['lo2700', 'Down to 2,700K', 'household tungsten'], ['lo2000', '2,000K or warmer', 'candle / sodium vapor']] },
+  { k: 'source', label: 'Source', opts: [['LED', 'LED'], ['HMI', 'HMI'], ['Tungsten', 'Tungsten']] },
+  { k: 'form', label: 'Type', opts: Object.entries(FORM) },
+  { k: 'wt', label: 'Size / weight (head)', opts: WCLS.map((w) => [w.k, w.label, w.hint]) },
+  { k: 'pwr', label: 'Power', opts: [['batt', 'Runs on battery'], ['house', 'House circuit OK', '≤ 16A @ 120V'], ['distro', 'Needs distro', '> 16A @ 120V']] },
+  { k: 'feat', label: 'Must have', opts: [['wx', 'Weather-resistant', 'IP54 or better'], ['crmx', 'Wireless DMX', 'CRMX built in'], ['photo', 'Published photometrics']] },
+];
+const SORTS = {
+  bright: ['Brightest first', (a, b) => b.tier - a.tier || (lux3(b) ?? 0) - (lux3(a) ?? 0) || b.powerW - a.powerW],
+  dim: ['Dimmest first', (a, b) => a.tier - b.tier || (lux3(a) ?? 0) - (lux3(b) ?? 0) || a.powerW - b.powerW],
+  output: ['Measured output @ 3 m', (a, b) => (lux3(b) ?? -1) - (lux3(a) ?? -1)],
+  light: ['Lightest first', (a, b) => (weightKg(a) ?? 1e9) - (weightKg(b) ?? 1e9)],
+  power: ['Lowest power draw', (a, b) => a.powerW - b.powerW],
+  cri: ['Best color fidelity', (a, b) => ((b.tlci ?? b.cri ?? 0) - (a.tlci ?? a.cri ?? 0))],
+  name: ['Brand & model', (a, b) => a.brand.localeCompare(b.brand) || a.model.localeCompare(b.model, undefined, { numeric: true })],
+};
+
+function matches(l) {
+  const q = F.q.trim().toLowerCase();
+  if (q) {
+    const hay = `${l.brand} ${l.series} ${l.model} ${l.subtitle || ''} ${l.source} ${COLOR[l.color]} ${FORM[l.form]}`.toLowerCase();
+    if (!q.split(/\s+/).every((w) => hay.includes(w))) return false;
+  }
+  if (F.brand.length && !F.brand.includes(l.brand)) return false;
+  if (F.tier.length && !F.tier.includes(String(l.tier))) return false;
+  if (F.color.length && !F.color.includes(l.color)) return false;
+  if (F.source.length && !F.source.includes(l.source)) return false;
+  if (F.form.length && !F.form.includes(l.form)) return false;
+  if (F.wt.length && !F.wt.includes(wClass(l))) return false;
+  if (F.pwr.length) {
+    const ok = F.pwr.some((p) => (p === 'batt' && l.battery) || (p === 'house' && ampsOf(l) <= CIRCUIT_A) || (p === 'distro' && ampsOf(l) > CIRCUIT_A));
+    if (!ok) return false;
+  }
+  for (const c of F.cct) { // every chosen range must be reachable
+    const k = +c.slice(2);
+    if (c.startsWith('hi') ? l.cct[1] < k : l.cct[0] > k) return false;
+  }
+  for (const f of F.feat) {
+    if (f === 'wx' && !weatherOK(l)) return false;
+    if (f === 'crmx' && !l.control.some((c) => /CRMX/.test(c))) return false;
+    if (f === 'photo' && !l.photo.length) return false;
+  }
+  return true;
+}
+const activeFilterCount = () => GROUPS.reduce((n, g) => n + (g.k === 'tier' ? 0 : F[g.k].length), 0);
+const saveF = () => save('ls.filters', F);
+
+function card(l) {
+  const lx = lux3(l);
+  const w = weightKg(l);
+  const specs = [colorStr(l), w != null ? fmtKg(w) : null, fmtW(l.powerW), l.battery ? 'Battery' : null].filter(Boolean).join(' · ');
+  return `<article class="card" data-id="${l.id}">
+    <span class="card-tick">✓</span>
+    <a class="card-img" href="#/light/${l.id}"><img loading="lazy" src="${esc(imgOf(l.id))}" alt=""></a>
+    <a class="card-body" href="#/light/${l.id}">
+      <span class="brand">${esc(l.brand)} · ${esc(l.series)}</span>
+      <span class="model">${esc(l.model)}${lenTag(l)}</span>
+      ${bars(l.tier)}
+      <span class="specs">${esc(specs)}</span>
+      ${F.view === 'list' && lx ? `<span class="out num">${fmtLux(lx)} ${at3()} <span class="faint">(${esc(stdPhoto(l).c)})</span></span>` : ''}
+    </a>
+    <div class="card-actions">
+      <button type="button" data-act="cmp" data-id="${l.id}">Compare</button>
+      <button type="button" data-act="pkg" data-id="${l.id}">+ Package</button>
+    </div>
+  </article>`;
+}
+
+function renderCatalog(view) {
+  view.innerHTML = `
+    <div class="searchrow">
+      <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <input id="q" type="search" placeholder="Search lights…" value="${esc(F.q)}" autocomplete="off" enterkeyhint="search"></label>
+      <button class="iconbtn${F.open ? ' on' : ''}" id="ftoggle" type="button" aria-expanded="${F.open}">
+        <svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filters <span class="countpill" id="fcount"></span></button>
+    </div>
+    <div class="active" id="active" hidden></div>
+    <div class="quick" id="quick">${TIERS.slice(1).map((t) => `<button type="button" class="chip" data-g="tier" data-v="${t.n}">${esc(t.label)}<small>${esc(t.eq)}</small></button>`).join('')}</div>
+    <div class="filters" id="filters" ${F.open ? '' : 'hidden'}>
+      <button type="button" class="fclose" id="fclose" aria-label="Close filters">×</button>
+      ${GROUPS.filter((g) => g.k !== 'tier').map((g) => `<div class="fgroup"><h4>${esc(g.label)}</h4><div class="opts">
+        ${g.opts.map(([v, lab, hint]) => `<button type="button" class="chip" data-g="${g.k}" data-v="${esc(v)}">${esc(lab)}${hint ? `<small>${esc(hint)}</small>` : ''}</button>`).join('')}
+      </div></div>`).join('')}
+      <div class="foot"><button type="button" class="linkbtn" id="fclear">Clear all filters</button><button type="button" class="btn small" id="fdone">Done</button></div>
+    </div>
+    <div class="resultbar">
+      <span class="muted" id="rcount"></span>
+      <span style="display:flex;gap:6px;align-items:center">
+        <select id="sort" aria-label="Sort">${Object.entries(SORTS).map(([k, [lab]]) => `<option value="${k}"${F.sort === k ? ' selected' : ''}>${lab}</option>`).join('')}</select>
+        <button type="button" class="iconbtn" id="vtoggle" aria-label="Toggle grid or list">${F.view === 'grid'
+          ? '<svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>'
+          : '<svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg>'}</button>
+      </span>
+    </div>
+    <div id="results" class="grid${F.view === 'list' ? ' list' : ''}"></div>`;
+
+  const refresh = () => {
+    const list = LIGHTS.filter(matches).sort(SORTS[F.sort][1]);
+    $('#results').innerHTML = list.length ? list.map(card).join('')
+      : `<div class="empty" style="grid-column:1/-1">No lights match.<br><button class="linkbtn" data-act="fclear">Clear filters</button></div>`;
+    $('#rcount').textContent = `${list.length} light${list.length === 1 ? '' : 's'}`;
+    const n = activeFilterCount(); $('#fcount').textContent = n || ''; $('#fcount').hidden = !n;
+    // Summary of the dropdown's selections, in accent color; tap one to remove it.
+    const sel = GROUPS.filter((g) => g.k !== 'tier').flatMap((g) => F[g.k].map((v) => [g.k, v, (g.opts.find((o) => o[0] === v) || [v, v])[1]]));
+    $('#active').hidden = !sel.length;
+    $('#active').innerHTML = sel.map(([g, v, lab]) => `<button type="button" class="afilter" data-rm-g="${g}" data-rm-v="${esc(v)}" aria-label="Remove filter ${esc(lab)}">${esc(lab)}<span aria-hidden="true">×</span></button>`).join('')
+      + (sel.length > 1 ? '<button type="button" class="afilter clear" data-act="fclear">Clear all</button>' : '');
+    view.querySelectorAll('.chip[data-g]').forEach((c) => c.classList.toggle('on', F[c.dataset.g].includes(c.dataset.v)));
+    syncChrome(); saveF();
+  };
+  const clearAll = () => { GROUPS.forEach((g) => { F[g.k] = []; }); F.q = ''; $('#q').value = ''; refresh(); };
+
+  $('#q').addEventListener('input', (e) => { F.q = e.target.value; refresh(); });
+  $('#q').addEventListener('keydown', (e) => { if (e.key === 'Enter') e.target.blur(); });
+  $('#ftoggle').onclick = () => { F.open = !F.open; $('#filters').hidden = !F.open; $('#ftoggle').classList.toggle('on', F.open); saveF(); };
+  $('#fclose').onclick = () => $('#fdone').click();
+  $('#fdone').onclick = () => { F.open = false; $('#filters').hidden = true; $('#ftoggle').classList.remove('on'); saveF(); };
+  $('#fclear').onclick = clearAll;
+  $('#sort').onchange = (e) => { F.sort = e.target.value; refresh(); };
+  $('#vtoggle').onclick = () => { F.view = F.view === 'grid' ? 'list' : 'grid'; saveF(); renderCatalog(view); };
+  view.onclick = (e) => {
+    const c = e.target.closest('.chip[data-g]');
+    if (c) { const arr = F[c.dataset.g]; const i = arr.indexOf(c.dataset.v); if (i >= 0) arr.splice(i, 1); else arr.push(c.dataset.v); refresh(); }
+    const rm = e.target.closest('[data-rm-g]');
+    if (rm) { const arr = F[rm.dataset.rmG]; const i = arr.indexOf(rm.dataset.rmV); if (i >= 0) arr.splice(i, 1); refresh(); }
+    if (e.target.closest('[data-act="fclear"]')) clearAll();
+  };
+  refresh();
+}
+
+/* ---------- detail ---------- */
+const ISOS = [100, 200, 400, 640, 800, 1280, 1600, 2500, 3200, 6400];
+const STOPS = [1.4, 2, 2.8, 4, 5.6, 8, 11, 16];
+const FPSS = [24, 25, 30, 48, 60, 72, 96, 120, 140, 200, 240, 300, 400, 500, 600, 700, 800];
+function expoControls(extra = '') {
+  const sel = (id, vals, cur, fmt) => `<select data-set="${id}">${vals.map((v) => `<option value="${v}"${v === cur ? ' selected' : ''}>${fmt(v)}</option>`).join('')}</select>`;
+  return `<div class="expo">
+    <label>ISO ${sel('iso', ISOS, SET.iso, (v) => v)}</label>
+    <label>T-stop ${sel('t', STOPS, SET.t, (v) => `T${v}`)}</label>
+    <label>fps ${sel('fps', FPSS, SET.fps, (v) => v)}</label>
+    <label>Shutter ${sel('ang', [90, 144, 172.8, 180, 360], SET.ang, (v) => `${v}°`)}</label>
+    ${extra}
+    <div class="need">Need<b class="num">${fmtLux(luxNeeded())}</b></div>
+  </div>`;
+}
+function bindExpo(root, rerender) {
+  root.querySelectorAll('select[data-set]').forEach((s) => {
+    s.onchange = () => { SET[s.dataset.set] = +s.value; save('ls.set', SET); rerender(); };
+  });
+}
+
+function renderDetail(view, { id }) {
+  const l = byId[id];
+  const t = TIERS[l.tier];
+  const inPkg = PKG.items.find((x) => x.id === id);
+  const accs = compatAccs(l);
+  const ax = (f) => (isApprox(l, f) ? ' <span class="approx" title="Approximate">≈</span>' : '');
+  const kv = [
+    ['Source', `${l.source} · ${FORM[l.form]}`],
+    ['Color', colorStr(l)],
+    ['CRI / TLCI', [l.cri, l.tlci].map((v) => v ?? '—').join(' / ') + (l.tm30 ? ` · TM-30 Rf ${l.tm30}` : '')],
+    l.gm ? ['Green / magenta', esc(l.gm)] : null,
+    l.engine ? ['Light engine', esc(l.engine)] : null,
+    ['Power draw', `${fmtW(l.powerW)}${l.source === 'HMI' ? ' lamp' : ''} · ${ampsOf(l).toFixed(1)} A @ 120V`],
+    ['Battery', l.battery ? esc(l.battery) : 'No — AC only'],
+    ['Head weight', `${fmtKg(weightKg(l))}${ax('headKg')}${l.headKg == null && l.systemKg ? ' (system)' : ''}`],
+    ['Control box / ballast', `${l.boxKg ? fmtKg(l.boxKg) : '—'}${ax('boxKg')}`],
+    ['Weather rating', esc(l.ip || '—')],
+    ['Fan noise', l.noise != null ? `${l.noise} dBA` : '—'],
+    l.lengthMm ? ['Length', `${esc(lenStr(l))} (${l.lengthMm.toLocaleString()} mm)`] : null,
+    ['Beam / optics', esc(l.beam || '—')],
+    ['Mount', esc(l.mount.join(', '))],
+    ['Control', esc(l.control.join(', '))],
+  ].filter(Boolean);
+
+  const photoRows = l.photo.map((p) => {
+    const lx = norm3(p);
+    return `<tr class="${p.std ? 'std' : ''}"><td>${esc(p.c)}<span class="faint" style="display:block;font-size:11px">${p.d !== 3 ? `≈ converted from ${p.lux.toLocaleString()} lux @ ${p.d} m` : `${p.lux.toLocaleString()} lux @ 3 m`}</span></td>
+      <td class="n num">${fmtLux(lx)}</td><td class="n num">${fmtDist(throwM(lx))}</td></tr>`;
+  }).join('');
+
+  const groups = {};
+  accs.forEach((a) => { (groups[a.type] = groups[a.type] || []).push(a); });
+  const matches = closestMatches(l);
+  const peers = LIGHTS.filter((x) => x.tier === l.tier && x.id !== l.id).sort((a, b) => (a.brand === l.brand) - (b.brand === l.brand));
+
+  view.innerHTML = `
+    <button class="back" data-act="back">‹ Back</button>
+    <div class="hero">
+      <div class="hero-img"><img src="${esc(imgOf(l.id))}" alt="${esc(l.model)}"></div>
+      <div>
+        <div class="brand">${esc(l.brand)} · ${esc(l.series)}</div>
+        <h1>${esc(l.model)}${lenTag(l)}</h1>
+        ${l.subtitle ? `<div class="sub">${esc(l.subtitle)}</div>` : ''}
+        <div class="tierbox">${bars(l.tier, true)}<p><b style="color:var(--text)">${esc(t.eq)}.</b> ${esc(t.use)}</p></div>
+        <div class="actions">
+          <button class="btn" data-act="pkg" data-id="${l.id}">+ Add to package${inPkg ? ` (${inPkg.qty})` : ''}</button>
+          <button class="btn ghost" data-act="cmp" data-id="${l.id}">${CMP.includes(l.id) ? '✓ In compare' : 'Add to compare'}</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="section"><h2>Output & throw</h2><div class="box" id="expoBox">
+      ${expoControls(l.photo.length
+        ? `<a class="btn ghost photobtn" href="#/light/${l.id}/photometrics">${PHOTO_ICON}FULL PHOTOMETRICS</a>`
+        : `<button class="btn ghost photobtn" disabled title="No published photometric data">${PHOTO_ICON}FULL PHOTOMETRICS</button>`)}
+      ${l.photo.length ? `<table class="ptable"><thead><tr><th>Configuration</th><th class="n">${imp() ? '@ 10 ft' : '@ 3 m'}</th><th class="n">Throw*</th></tr></thead><tbody>${photoRows}</tbody></table>
+        <div class="note">* Farthest distance the center of the beam still gives ${fmtLux(luxNeeded())} — enough for T${SET.t} at ISO ${SET.iso}, ${SET.fps} fps, ${SET.ang}°. No diffusion. ★ = manufacturer's standard configuration.</div>`
+        : `<div class="note">${esc(l.brand)} doesn't publish a single photometric figure for this fixture in our dataset. ${l.brand === 'ARRI' ? 'Use the ARRI Photometric app for exact numbers.' : 'Check the manufacturer photometric chart.'} Brightness tier is based on power and source type.</div>`}
+    </div></div>
+
+    <div class="section"><h2>Specs</h2><div class="box"><div class="kv">${kv.map(([k, v]) => `<div class="k">${k}</div><div>${v}</div>`).join('')}</div>
+      ${l.notes ? `<div class="note">${esc(l.notes)}</div>` : ''}
+      ${(l.approx || []).length ? `<div class="note"><span class="approx">≈</span> Approximate — not in the manufacturer's spec sheet.</div>` : ''}
+      <div class="note"><a href="${esc(l.url)}" target="_blank" rel="noopener" style="color:var(--accent)">Manufacturer page ↗</a></div>
+    </div></div>
+
+    <div class="section"><h2>Accessories & modifiers (${accs.length})</h2>
+      ${accs.length ? Object.entries(groups).map(([type, list]) => `<div class="accgroup"><h3>${esc(type)}</h3><div class="accgrid">
+        ${list.map((a) => `<a class="acc" href="${esc(a.url)}" target="_blank" rel="noopener"><div class="ai"><img loading="lazy" src="${esc(imgOf(a.id))}" alt=""></div>
+          <div class="at"><b>${esc(a.name)}</b><span>${esc(a.desc)}</span></div></a>`).join('')}
+      </div></div>`).join('') : '<div class="box"><div class="note">No dedicated modifiers in our list yet.</div></div>'}
+    </div>
+
+    ${peers.length ? `<div class="section"><h2>Other ${esc(t.label)} lights</h2><div class="hscroll">
+      ${peers.map((p) => `<a class="mini" href="#/light/${p.id}"><div class="ai"><img loading="lazy" src="${esc(imgOf(p.id))}" alt=""></div>
+        <div class="t"><span class="faint">${esc(p.brand)}</span><b>${esc(p.model)}${lenTag(p)}</b>${esc(COLOR[p.color])} · ${esc(fmtKg(weightKg(p)))}</div></a>`).join('')}
+    </div></div>` : ''}
+
+    <div class="section"><h2>Closest comparison</h2>
+      <p class="hint" style="margin:-4px 2px 9px">Ranked by fixture type, then total light output (power, adjusted for source type), then color fidelity (TLCI, or CRI), then how closely the color temperature range matches.
+        Bars show 1,000–20,000K; the outline is ${esc(l.model)}.</p>
+      <div class="box">
+        <div class="match me">${cctBar(l)}<span class="faint">${esc(nameTxt(l))} · ${esc(FORM[l.form])} · ${fidelity(l) != null ? `${l.tlci != null ? 'TLCI' : 'CRI'} ${fidelity(l)}` : 'fidelity n/a'} · ${esc(cctStr(l))}</span></div>
+        ${matches.map((m) => `<div class="match">
+          <a class="mi" href="#/light/${m.l.id}"><img loading="lazy" src="${esc(imgOf(m.l.id))}" alt=""></a>
+          <a class="mt" href="#/light/${m.l.id}"><span class="faint">${esc(m.l.brand)}</span> <b>${esc(m.l.model)}</b>${lenTag(m.l)}
+            <span class="mo ${Math.abs(m.stops) < 0.25 ? 'same' : ''}">${stopsStr(m.stops)}</span>
+            <span class="mc"><span class="${m.type === 0 ? 'same' : ''}">${esc(FORM[m.l.form])}</span> · ${fidelity(m.l) != null ? `${m.l.tlci != null ? 'TLCI' : 'CRI'} ${fidelity(m.l)}` : 'Fidelity n/a'}</span>
+            <span class="mc">${esc(COLOR[m.l.color])} ${esc(cctStr(m.l))}</span>${cctBar(m.l, l)}</a>
+          <button class="btn small ghost" data-act="cmp" data-id="${m.l.id}">${CMP.includes(m.l.id) ? '✓' : '+'} Compare</button>
+        </div>`).join('')}
+      </div>
+      <button class="btn" style="width:100%;margin-top:10px" data-act="cmp-set" data-ids="${[l.id, ...matches.slice(0, MAX_CMP - 1).map((m) => m.l.id)].join(',')}">Compare ${esc(l.model)} with top ${MAX_CMP - 1}</button>
+    </div>`;
+
+  bindExpo(view, () => { const y = window.scrollY; renderDetail(view, { id }); window.scrollTo(0, y); });
+}
+
+/* ---------- photometrics ---------- */
+const PHOTO_ICON = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h3M4 6l2 2M4 18l2-2M10 5l10 3v8l-10 3z"/></svg>';
+const DISTS_FT = [5, 8, 10, 12, 15, 20, 25, 30, 40, 50, 60, 80, 100, 125, 150, 200];
+const DISTS_M = [1.5, 2, 2.5, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30, 40, 50, 60];
+const beamAngle = (p) => { const m = /(\d+(?:\.\d+)?)\s*°/.exec(p.c); return m ? +m[1] : null; };
+const PH = { cfg: {}, open: false };
+// Approximate center-beam loss in stops for common diffusion, grid cloth, silks and ND.
+// Real loss depends on distance to the source and how far the diffusion sits from it.
+const DIFF_GROUPS = [
+  ['Frost', [
+    ['hamp', 'Hampshire Frost', 0.3], ['lopal', 'Light Opal', 0.3], ['opal', 'Opal Frost', 0.5],
+    ['qsf', '¼ Soft Frost', 0.5], ['hsf', '½ Soft Frost', 0.75], ['fsf', 'Full Soft Frost', 1.5],
+    ['hfrost', 'Hollywood Frost', 0.5], ['tfrost', 'Tough Frost', 1], ['216', 'Full White (216)', 1.5],
+  ]],
+  ['White diffusion', [
+    ['qwd', '¼ White Diff (251)', 0.5], ['hwd', '½ White Diff (250)', 1], ['tspun', 'Tough Spun', 1],
+    ['qspun', '¼ Tough Spun', 0.5], ['lwd', 'Light Tough Frost', 0.5],
+  ]],
+  ['Grid cloth', [
+    ['qgrid', '¼ Grid', 0.75], ['lgrid', 'Light Grid', 1.25], ['hgrid', '½ Grid', 1.5], ['grid', 'Full Grid', 2],
+    ['bgrid', 'Bleached Grid', 2.25],
+  ]],
+  ['Silks & cloth', [
+    ['qsilk', '¼ Silk', 0.33], ['hsilk', '½ Silk', 0.67], ['csilk', 'Full Silk (China)', 1],
+    ['silent', 'Silent Frost', 1], ['magic', 'Magic Cloth', 1.5], ['ultra', 'Ultrabounce (thru)', 2.5],
+    ['bmus', 'Bleached Muslin', 2], ['umus', 'Unbleached Muslin', 2.5],
+  ]],
+];
+const DIFF = Object.fromEntries(DIFF_GROUPS.flatMap(([, xs]) => xs.map(([k, n, s]) => [k, { n, s }])));
+const DSTACK = loadArr('ls.diff').filter((k) => DIFF[k]);
+const saveDiff = () => save('ls.diff', DSTACK);
+const fmtStop = (s) => (Math.round(s * 100) / 100).toString().replace(/^0\./, '.');
+
+function renderPhoto(view, { id }) {
+  const l = byId[id];
+  if (!l.photo.length) { location.replace(`#/light/${id}`); return; }
+  const stdIdx = Math.max(0, l.photo.findIndex((p) => p.std));
+  const ci = Math.min(PH.cfg[id] ?? stdIdx, l.photo.length - 1);
+  const p = l.photo[ci];
+  const dStops = DSTACK.reduce((a, k) => a + DIFF[k].s, 0);
+  const dk = 2 ** -dStops; // light left after the diffusion stack
+  const l3 = norm3(p) * dk, need = luxNeeded(), thr = throwM(l3);
+  const ang = dStops ? null : beamAngle(p); // diffusion spreads the beam, so the angle no longer applies
+  const dists = (imp() ? DISTS_FT.map((f) => f / M_FT) : DISTS_M);
+  // Show distances from close-up to a little past the throw distance (at least 6 rows).
+  let rows = dists.filter((d) => d <= Math.max(thr * 1.6, dists[5]));
+  if (rows.length < 6) rows = dists.slice(0, 6);
+  const maxLux = l3 * (3 / rows[0]) ** 2;
+  const logPos = (x) => Math.max(0, Math.min(100, (Math.log(x) - Math.log(maxLux / 1000)) / (Math.log(maxLux) - Math.log(maxLux / 1000)) * 100));
+  const needPos = logPos(need);
+  const fmtD = (m) => (imp() ? `${Math.round(m * M_FT)} ft` : `${m} m`);
+
+  const table = rows.map((d) => {
+    const lx = l3 * (3 / d) ** 2, ok = lx >= need;
+    const stopsOver = Math.log2(lx / need);
+    const dia = ang ? 2 * d * Math.tan((ang * Math.PI) / 360) : null;
+    return `<tr class="${ok ? 'ok' : 'low'}">
+      <td class="num">${fmtD(d)}</td>
+      <td class="n num">${fmtLux(lx)}</td>
+      <td class="bar"><span style="width:${logPos(lx).toFixed(1)}%"></span><i style="left:${needPos.toFixed(1)}%"></i></td>
+      <td class="n num sm">${ok ? (stopsOver >= 0.25 ? `+${stopsOver.toFixed(1)}` : '✓') : `−${(-stopsOver).toFixed(1)}`}</td>
+      ${ang ? `<td class="n num sm">${imp() ? `${(dia * M_FT).toFixed(dia * M_FT < 10 ? 1 : 0)} ft` : `${dia.toFixed(dia < 10 ? 1 : 0)} m`}</td>` : ''}
+    </tr>`;
+  }).join('');
+
+  const all = l.photo.map((q, i) => {
+    const x = norm3(q) * dk, ref = imp() ? 10 / M_FT : 3; // exact 10 ft so it matches the chart above
+    return `<tr class="${i === ci ? 'cur' : ''}${q.std ? ' std' : ''}" data-ci="${i}"><td>${esc(q.c)}</td><td class="n num">${fmtLux(x * (3 / ref) ** 2)}</td><td class="n num">${fmtDist(throwM(x))}</td></tr>`;
+  }).join('');
+
+  view.innerHTML = `
+    <button class="back" data-act="back">‹ Back</button>
+    <div class="phead"><img src="${esc(imgOf(l.id))}" alt=""><div><div class="brand">${esc(l.brand)} · ${esc(l.series)}</div><h1>${esc(l.model)}${lenTag(l)}</h1><div class="faint" style="font-size:13px">Photometrics</div></div></div>
+
+    <div class="box" id="expoBox">${expoControls()}</div>
+
+    <div class="section"><h2>Configuration</h2>
+      <div class="opts cfgs">${l.photo.map((q, i) => `<button type="button" class="chip${i === ci ? ' on' : ''}" data-ci="${i}">${esc(q.c)}${q.std ? ' ★' : ''}</button>`).join('')}</div>
+    </div>
+
+    <div class="section"><h2>Modifiers${dStops ? ` <span class="dtot num">−${fmtStop(dStops)} stops</span>` : ''}</h2><div class="box diffbox">
+      ${DSTACK.length ? `<div class="dstack">${DSTACK.map((k, i) => `<button type="button" class="dlayer" data-drm="${i}" aria-label="Remove ${esc(DIFF[k].n)}"><span>${esc(DIFF[k].n)}</span><span class="num faint">−${fmtStop(DIFF[k].s)}</span><b>×</b></button>`).join('')}<button type="button" class="dclear" data-act="dclear">Clear</button></div>`
+        : '<div class="faint dempty">No modifiers added. Tap below to add layers; tap one again to stack it twice.</div>'}
+      <button type="button" class="dtoggle" data-act="dtoggle">${PH.open ? 'Hide modifier list ▴' : 'Add diffusion / grid / silk ▾'}</button>
+      ${PH.open ? DIFF_GROUPS.map(([g, xs]) => `<div class="dgroup"><div class="dgh">${esc(g)}</div><div class="opts">${xs.map(([k, n, st]) => { const c = DSTACK.filter((x) => x === k).length; return `<button type="button" class="chip${c ? ' on' : ''}" data-dadd="${k}">${esc(n)} <span class="num faint">−${fmtStop(st)}</span>${c > 1 ? ` <b>×${c}</b>` : ''}</button>`; }).join('')}</div></div>`).join('') : ''}
+      <div class="note">Stop losses are typical center-beam figures and add up when stacked; actual loss varies with the frame's distance from the source. Diffusion also widens and softens the beam.</div>
+    </div></div>
+
+    <div class="section"><h2>Center of beam by distance${dStops ? ' <span class="dtot sm">with modifiers</span>' : ''}</h2><div class="box">
+      <div class="throwline">Reaches <b class="num">${fmtLux(need)}</b> out to <b class="num">${fmtDist(thr)}</b> <span class="faint">(T${SET.t} · ISO ${SET.iso} · ${SET.fps} fps · ${SET.ang}°)</span></div>
+      <table class="ptable photo"><thead><tr><th>Distance</th><th class="n">Level</th><th></th><th class="n">Stops</th>${ang ? '<th class="n">Beam Ø</th>' : ''}</tr></thead><tbody>${table}</tbody></table>
+      <div class="note">Green rows give at least the exposure you need; “Stops” is how far above (+) or below (−) it each distance is. The tick on each bar marks your target.
+        ${ang ? `Beam Ø uses the ${ang}° angle in the configuration name.` : ''}
+        Calculated by inverse-square law from the manufacturer's figure of <b>${p.lux.toLocaleString()} lux @ ${p.d} m</b>${dStops ? `, less ${fmtStop(dStops)} stops for the modifier stack (≈${Math.round(dk * 100)}% of the light)` : ''} — real beams can differ at very short distances and with diffusion.</div>
+    </div></div>
+
+    ${l.photo.length > 1 ? `<div class="section"><h2>All configurations</h2><div class="box">
+      <table class="ptable cfgtable"><thead><tr><th>Configuration</th><th class="n">${at3()}</th><th class="n">Throw</th></tr></thead><tbody>${all}</tbody></table>
+      <div class="note">Tap a row to chart it. ★ = manufacturer's standard configuration.</div>
+    </div></div>` : ''}`;
+
+  const rerender = () => { const y = window.scrollY; renderPhoto(view, { id }); window.scrollTo(0, y); };
+  bindExpo(view, rerender);
+  view.querySelectorAll('[data-ci]').forEach((b) => { b.onclick = () => { PH.cfg[id] = +b.dataset.ci; rerender(); }; });
+  view.querySelectorAll('[data-dadd]').forEach((b) => { b.onclick = () => { DSTACK.push(b.dataset.dadd); saveDiff(); rerender(); }; });
+  view.querySelectorAll('[data-drm]').forEach((b) => { b.onclick = () => { DSTACK.splice(+b.dataset.drm, 1); saveDiff(); rerender(); }; });
+  view.querySelector('[data-act="dtoggle"]').onclick = () => { PH.open = !PH.open; rerender(); };
+  const dc = view.querySelector('[data-act="dclear"]'); if (dc) dc.onclick = () => { DSTACK.length = 0; saveDiff(); rerender(); };
+}
+
+/* ---------- compare ---------- */
+const ROWS = [
+  { k: 'tier', label: 'Brightness', v: (l) => l.tier, f: (l) => `${'▮'.repeat(l.tier)}<span class="sm">${esc(TIERS[l.tier].label)}</span>`, best: 'max' },
+  { k: 'lux', label: () => `Output ${at3()} (standard)`, v: lux3, f: (l) => (lux3(l) == null ? '—' : `${fmtLux(lux3(l))}<span class="sm">${esc(stdPhoto(l).c)}</span>`), best: 'max' },
+  { k: 'peak', label: () => `Peak ${at3()} (any modifier)`, v: peak3, f: (l) => fmtLux(peak3(l)), best: 'max' },
+  { k: 'throw', label: () => `Throw for T${SET.t} @ ISO ${SET.iso}`, v: (l) => (lux3(l) ? throwM(lux3(l)) : null), f: (l) => (lux3(l) ? fmtDist(throwM(lux3(l))) : '—'), best: 'max' },
+  { k: 'source', label: 'Source', v: (l) => l.source, f: (l) => `${esc(l.source)}<span class="sm">${esc(FORM[l.form])}</span>` },
+  { k: 'color', label: 'Color', v: (l) => COLOR[l.color] },
+  { k: 'cct', label: 'CCT range', v: (l) => l.cct[1] - l.cct[0], f: cctStr, best: 'max' },
+  { k: 'cri', label: 'CRI', v: (l) => l.cri, best: 'max' },
+  { k: 'tlci', label: 'TLCI', v: (l) => l.tlci, best: 'max' },
+  { k: 'tm30', label: 'TM-30 Rf', v: (l) => l.tm30, best: 'max' },
+  { k: 'power', label: 'Power draw', v: (l) => l.powerW, f: (l) => fmtW(l.powerW), best: 'min' },
+  { k: 'amps', label: 'Amps @ 120V', v: ampsOf, f: (l) => `${ampsOf(l).toFixed(1)} A${ampsOf(l) > CIRCUIT_A ? '<span class="sm">needs distro</span>' : ''}`, best: 'min' },
+  { k: 'batt', label: 'Battery', v: (l) => (l.battery ? 1 : 0), f: (l) => esc(l.battery || 'No'), best: 'max' },
+  { k: 'head', label: 'Head weight', v: weightKg, f: (l) => fmtKg(weightKg(l)) + (isApprox(l, 'headKg') ? ' ≈' : ''), best: 'min' },
+  { k: 'box', label: 'Control box / ballast', v: (l) => l.boxKg || null, f: (l) => (l.boxKg ? fmtKg(l.boxKg) + (isApprox(l, 'boxKg') ? ' ≈' : '') : '—'), best: 'min' },
+  { k: 'total', label: 'Total weight', v: totalKg, f: (l) => fmtKg(totalKg(l)), best: 'min' },
+  { k: 'ip', label: 'Weather rating', v: ipScore, f: (l) => esc(l.ip || '—'), best: 'max' },
+  { k: 'noise', label: 'Fan noise', v: (l) => l.noise, f: (l) => (l.noise != null ? `${l.noise} dBA` : '—'), best: 'min' },
+  { k: 'beam', label: 'Beam / optics', v: (l) => l.beam },
+  { k: 'mount', label: 'Mount', v: (l) => l.mount.join(', ') },
+  { k: 'control', label: 'Control', v: (l) => l.control.join(', ') },
+  { k: 'acc', label: 'Modifiers in list', v: (l) => compatAccs(l).length, best: 'max' },
+];
+const rowLabel = (r) => (typeof r.label === 'function' ? r.label() : r.label);
+
+function renderCompare(view) {
+  if (!CMP.length) {
+    view.innerHTML = `<div class="cmphead"><h1>Compare</h1></div><div class="empty">Tap <b>Compare</b> on up to ${MAX_CMP} lights to see them side by side.<br><br><a class="btn" href="#/">Browse lights</a></div>`;
+    return;
+  }
+  let cols = CMP.map((id) => byId[id]);
+  const sortRow = ROWS.find((r) => r.k === CMPSORT.k);
+  if (sortRow) {
+    cols = [...cols].sort((a, b) => {
+      const va = sortRow.v(a), vb = sortRow.v(b);
+      if (va == null) return 1; if (vb == null) return -1;
+      return (typeof va === 'number' ? va - vb : String(va).localeCompare(String(vb))) * CMPSORT.dir;
+    });
+  }
+  const body = ROWS.map((r) => {
+    const vals = cols.map((l) => r.v(l));
+    const shown = cols.map((l) => (r.f ? r.f(l) : esc(r.v(l) ?? '—')));
+    if (CMPSORT.diff && new Set(shown).size <= 1) return '';
+    let bestV = null;
+    const nums = vals.filter((v) => typeof v === 'number');
+    if (r.best && nums.length >= 2 && new Set(nums).size > 1) bestV = r.best === 'max' ? Math.max(...nums) : Math.min(...nums);
+    const on = CMPSORT.k === r.k;
+    return `<tr><th class="rl${on ? ' sorted' : ''}" scope="row"><button data-sort="${r.k}">${esc(rowLabel(r))}${on ? `<span class="arr">${CMPSORT.dir < 0 ? '▼' : '▲'}</span>` : ''}</button></th>
+      ${shown.map((s, i) => `<td class="${bestV != null && vals[i] === bestV ? 'best' : ''}">${s}</td>`).join('')}</tr>`;
+  }).join('');
+
+  view.innerHTML = `
+    <div class="cmphead"><h1>Compare <span class="faint" style="font-size:15px">${cols.length}/${MAX_CMP}</span></h1>
+      <span style="display:flex;gap:12px;align-items:center">
+        <label class="toggle"><input type="checkbox" id="diff"${CMPSORT.diff ? ' checked' : ''}> Differences only</label>
+        <button class="linkbtn" data-act="cmp-clear">Clear</button></span></div>
+    <div class="cmpwrap"><table class="cmp">
+      <thead><tr><th class="rl">${sortRow ? `Sorted by<br><span style="color:var(--accent)">${esc(rowLabel(sortRow))}</span>` : 'Tap a row name to sort'}</th>
+        ${cols.map((l) => `<th class="colhead"><a href="#/light/${l.id}"><img src="${esc(imgOf(l.id))}" alt=""><span class="faint" style="font-size:11px;font-weight:400">${esc(l.brand)}</span>${esc(l.model)}${lenTag(l)}</a>
+          <button class="xbtn" data-act="cmp-rm" data-id="${l.id}" aria-label="Remove ${esc(l.model)}">×</button>
+          <button class="btn small ghost" data-act="pkg" data-id="${l.id}" style="margin-top:4px">+ Package</button></th>`).join('')}</tr></thead>
+      <tbody>${body}</tbody></table></div>
+    <p class="hint">▲ green = best in this row. Tap a row name to sort columns by it; tap again to flip. Throw uses your exposure settings (change them on any light's page).</p>`;
+
+  $('#diff').onchange = (e) => { CMPSORT.diff = e.target.checked; renderCompare(view); };
+  view.querySelectorAll('[data-sort]').forEach((b) => {
+    b.onclick = () => {
+      const r = ROWS.find((x) => x.k === b.dataset.sort);
+      if (CMPSORT.k === r.k) CMPSORT.dir *= -1; else { CMPSORT.k = r.k; CMPSORT.dir = r.best === 'min' ? 1 : -1; }
+      renderCompare(view);
+    };
+  });
+}
+
+/* ---------- package ---------- */
+function pkgTotals(items) {
+  let fixtures = 0, kg = 0, acW = 0, batt = 0, unknownKg = false;
+  const units = [], big = new Set();
+  items.forEach((it) => {
+    const l = byId[it.id]; if (!l) return;
+    fixtures += it.qty;
+    const tk = totalKg(l); if (tk == null) unknownKg = true; else kg += tk * it.qty;
+    if (it.batt && l.battery) { batt += it.qty; return; }
+    const a = ampsOf(l);
+    for (let i = 0; i < it.qty; i++) { units.push(a); acW += drawW(l); }
+    if (a > CIRCUIT_A) big.add(l.model);
+  });
+  const bins = [];
+  units.filter((a) => a <= CIRCUIT_A).sort((x, y) => y - x).forEach((a) => {
+    const i = bins.findIndex((b) => b + a <= CIRCUIT_A + 1e-9);
+    if (i >= 0) bins[i] += a; else bins.push(a);
+  });
+  const bigUnits = units.filter((a) => a > CIRCUIT_A).length;
+  return { fixtures, kg, acW, amps: acW / 120, batt, circuits: bins.length, bigUnits, big: [...big], unknownKg, gennyKW: (acW * 1.25) / 1000 };
+}
+
+function pkgText(p) {
+  const T = pkgTotals(p.items);
+  const lines = [`LIGHT PACKAGE${p.name ? ` — ${p.name}` : ''}`, ''];
+  p.items.forEach((it) => {
+    const l = byId[it.id]; if (!l) return;
+    lines.push(`${it.qty}× ${l.brand} ${nameTxt(l)}${l.subtitle ? ` (${l.subtitle})` : ''} — ${it.batt && l.battery ? 'battery' : `AC ${fmtW(drawW(l))} ea`}`);
+    const acc = (it.acc || []).map((id) => accById[id]?.name).filter(Boolean);
+    if (acc.length) lines.push(`   + ${acc.join(', ')}`);
+    if (it.note) lines.push(`   Note: ${it.note}`);
+  });
+  lines.push('', `${T.fixtures} fixtures · ${fmtW(T.acW)} on AC (${T.amps.toFixed(1)} A @ 120V)`);
+  if (T.circuits || T.bigUnits) lines.push(`Circuits: ${T.circuits}× 20A household${T.bigUnits ? ` + ${T.bigUnits} feed(s) >20A (${T.big.join(', ')})` : ''}`);
+  if (T.acW) lines.push(`Suggested generator: ≥ ${T.gennyKW.toFixed(1)} kW (25% headroom)`);
+  if (T.batt) lines.push(`${T.batt} fixture(s) on battery`);
+  lines.push(`Weight (heads + boxes): ${Math.round(T.kg * KG_LB)} lb / ${Math.round(T.kg)} kg${T.unknownKg ? ' + items without published weight' : ''}`);
+  if (p.notes) lines.push('', p.notes);
+  return lines.join('\n');
+}
+
+const b64u = (s) => btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const unb64u = (s) => decodeURIComponent(escape(atob(s.replace(/-/g, '+').replace(/_/g, '/'))));
+function encodePkg(p) {
+  return b64u(JSON.stringify({ n: p.name, o: p.notes, i: p.items.map((it) => [it.id, it.qty, it.batt ? 1 : 0, it.acc || [], it.note || '']) }));
+}
+function decodePkg(s) {
+  const o = JSON.parse(unb64u(s));
+  return { name: o.n || '', notes: o.o || '', items: (o.i || []).filter((x) => byId[x[0]]).map(([id, qty, b, acc, note]) => ({ id, qty: Math.max(1, qty | 0), batt: !!b, acc: (acc || []).filter((a) => accById[a]), note: note || '' })) };
+}
+const shareUrl = (p) => `${location.origin}${location.pathname}#/pkg/${encodePkg(p)}`;
+
+function totalsHtml(p) {
+  const T = pkgTotals(p.items);
+  const warns = [];
+  if (T.bigUnits) warns.push(`<div class="warn">${T.big.map(esc).join(', ')} draw${T.big.length === 1 ? 's' : ''} more than a 20A house circuit can carry — plan 208/240V or a 30A+ feed from distro or a generator.</div>`);
+  if (T.circuits > 2) warns.push(`<div class="info">${T.circuits} separate 20A circuits needed. Most houses have only 2–3 free circuits per room — map the panel on the scout or plan a tie-in / generator.</div>`);
+  return `<div class="totals">
+    <div class="stat"><b>${T.fixtures}</b><span>fixtures${T.batt ? ` · ${T.batt} on battery` : ''}</span></div>
+    <div class="stat"><b>${fmtW(T.acW)}</b><span>${T.amps.toFixed(1)} A @ 120V</span></div>
+    <div class="stat"><b>${T.circuits}${T.bigUnits ? `+${T.bigUnits}` : ''}</b><span>20A circuits${T.bigUnits ? ' + big feeds' : ''}</span></div>
+    <div class="stat"><b>${fmtKg(T.kg, 0)}</b><span>heads + boxes${T.unknownKg ? ' (some unknown)' : ''}</span></div>
+  </div>
+  ${T.acW ? `<div class="info" style="margin-bottom:8px">Suggested generator: <b>≥ ${T.gennyKW.toFixed(1)} kW</b> (25% headroom).</div>` : ''}
+  <div class="warns">${warns.join('')}</div>`;
+}
+
+function pkgItemHtml(it, idx, editable) {
+  const l = byId[it.id];
+  const accs = compatAccs(l);
+  const chosen = (it.acc || []).map((a) => accById[a]).filter(Boolean);
+  const powerStr = it.batt && l.battery ? 'Battery' : `${fmtW(drawW(l))} · ${ampsOf(l).toFixed(1)} A each`;
+  if (!editable) {
+    return `<div class="pitem"><a class="pi" href="#/light/${l.id}"><img src="${esc(imgOf(l.id))}" alt=""></a><div>
+      <div class="nm">${it.qty}× ${esc(l.model)}${lenTag(l)}</div><div class="meta">${esc(l.brand)} · ${powerStr}</div>
+      ${chosen.length ? `<div class="meta">+ ${chosen.map((a) => esc(a.name)).join(', ')}</div>` : ''}
+      ${it.note ? `<div class="meta">Note: ${esc(it.note)}</div>` : ''}</div></div>`;
+  }
+  return `<div class="pitem" data-idx="${idx}">
+    <a class="pi" href="#/light/${l.id}"><img src="${esc(imgOf(l.id))}" alt=""></a>
+    <div>
+      <div class="top"><div><a class="nm" href="#/light/${l.id}">${esc(l.model)}</a>${lenTag(l)}<div class="meta">${esc(l.brand)} · ${esc(TIERS[l.tier].label)} · ${powerStr}</div></div>
+        <button class="xbtn" data-pact="rm" aria-label="Remove">×</button></div>
+      <div class="row2">
+        <span class="stepper"><button data-pact="dec" aria-label="Fewer">−</button><span>${it.qty}</span><button data-pact="inc" aria-label="More">+</button></span>
+        ${l.battery ? `<span class="seg"><button data-pact="ac" class="${it.batt ? '' : 'on'}">AC</button><button data-pact="batt" class="${it.batt ? 'on' : ''}">Battery</button></span>` : ''}
+      </div>
+      <input class="pnote" data-pact="note" placeholder="Note (e.g. key through 8×8 at window)" value="${esc(it.note || '')}">
+    </div>
+    ${chosen.length ? `<div class="chosen">+ ${chosen.map((a) => esc(a.name)).join(', ')}</div>` : ''}
+    ${accs.length ? `<details><summary>${chosen.length ? 'Change' : 'Add'} modifiers & accessories (${accs.length} fit)</summary><div class="accsel">
+      ${accs.map((a) => `<label class="accopt"><input type="checkbox" data-pact="acc" value="${a.id}"${(it.acc || []).includes(a.id) ? ' checked' : ''}>
+        <img loading="lazy" src="${esc(imgOf(a.id))}" alt=""><span>${esc(a.name)}<span class="ty">${esc(a.type)}</span></span></label>`).join('')}
+    </div></details>` : ''}
+  </div>`;
+}
+
+function renderPackage(view) {
+  view.innerHTML = `
+    <input class="pkgname" id="pname" placeholder="Package name (e.g. Smith House — Day 2)" value="${esc(PKG.name)}">
+    ${PKG.items.length ? '' : `<div class="empty">Your package is empty.<br>Tap <b>+ Package</b> on any light while you scout.<br><br><a class="btn" href="#/">Browse lights</a></div>`}
+    <div id="ptotals">${PKG.items.length ? totalsHtml(PKG) : ''}</div>
+    <div id="pitems">${PKG.items.map((it, i) => pkgItemHtml(it, i, true)).join('')}</div>
+    ${PKG.items.length ? `
+      <div class="section"><h2>Notes for the gaffer</h2><textarea class="pnote" id="pnotes" placeholder="Location power, access, call times…">${esc(PKG.notes)}</textarea></div>
+      <div class="sharebar">
+        <button class="btn" id="pshare"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M12 3v12M7 8l5-5 5 5M5 13v7h14v-7"/></svg>Share package</button>
+      </div>
+      <p class="hint">Send it as a PDF, a link that opens in Light Scout, or plain text.</p>
+      <div style="text-align:center;margin-top:14px"><button class="linkbtn" id="pclear" style="color:var(--warn)">Clear package</button></div>` : ''}`;
+
+  const refreshTotals = () => { const t = $('#ptotals'); if (t) t.innerHTML = PKG.items.length ? totalsHtml(PKG) : ''; };
+  $('#pname').oninput = (e) => { PKG.name = e.target.value; savePkg(); };
+  const notes = $('#pnotes'); if (notes) notes.oninput = (e) => { PKG.notes = e.target.value; savePkg(); };
+
+  $('#pitems').onclick = (e) => {
+    const b = e.target.closest('[data-pact]'); if (!b) return;
+    const idx = +b.closest('.pitem').dataset.idx; const it = PKG.items[idx];
+    const act = b.dataset.pact;
+    if (act === 'inc') it.qty++;
+    else if (act === 'dec') { if (it.qty > 1) it.qty--; else { PKG.items.splice(idx, 1); } }
+    else if (act === 'rm') PKG.items.splice(idx, 1);
+    else if (act === 'ac') it.batt = false;
+    else if (act === 'batt') it.batt = true;
+    else return;
+    savePkg(); renderPackage(view);
+  };
+  $('#pitems').onchange = (e) => {
+    const t = e.target; if (t.dataset.pact !== 'acc') return;
+    const pi = t.closest('.pitem'); const it = PKG.items[+pi.dataset.idx];
+    it.acc = [...pi.querySelectorAll('input[data-pact="acc"]:checked')].map((x) => x.value);
+    savePkg();
+    const chosen = it.acc.map((a) => accById[a].name);
+    let c = pi.querySelector('.chosen');
+    if (chosen.length) { if (!c) { c = document.createElement('div'); c.className = 'chosen'; pi.insertBefore(c, pi.querySelector('details')); } c.textContent = '+ ' + chosen.join(', '); }
+    else if (c) c.remove();
+  };
+  $('#pitems').oninput = (e) => {
+    const t = e.target; if (t.dataset.pact !== 'note') return;
+    PKG.items[+t.closest('.pitem').dataset.idx].note = t.value; savePkg();
+  };
+  refreshTotals();
+
+  if ($('#pshare')) {
+    $('#pshare').onclick = () => openShareSheet(PKG);
+    $('#pclear').onclick = () => { if (confirm('Remove everything from this package?')) { PKG = { name: '', notes: '', items: [] }; savePkg(); renderPackage(view); } };
+  }
+}
+
+/* ---------- sharing ---------- */
+const copyText = async (txt, msg) => {
+  try { await navigator.clipboard.writeText(txt); toast(msg); }
+  catch { window.prompt('Copy this:', txt); }
+};
+const pdfName = (p) => `${(p.name || 'Light package').replace(/[\\/:*?"<>|]+/g, '-').trim()}.pdf`;
+
+function pkgPdfDoc(p) {
+  const T = pkgTotals(p.items);
+  const alerts = [];
+  if (T.acW) alerts.push({ kind: 'info', text: `Suggested generator: ≥ ${T.gennyKW.toFixed(1)} kW (25% headroom).` });
+  if (T.bigUnits) alerts.push({ kind: 'warn', text: `${T.big.join(', ')} draw${T.big.length === 1 ? 's' : ''} more than a 20A house circuit can carry — plan 208/240V or a 30A+ feed from distro or a generator.` });
+  if (T.circuits > 2) alerts.push({ kind: 'info', text: `${T.circuits} separate 20A circuits needed. Most houses have only 2–3 free circuits per room — map the panel on the scout or plan a tie-in / generator.` });
+  const date = new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+  return {
+    title: p.name || 'Light package',
+    subtitle: `Prepared ${date}`,
+    stats: [
+      [String(T.fixtures), `fixtures${T.batt ? ` · ${T.batt} on battery` : ''}`],
+      [fmtW(T.acW), `${T.amps.toFixed(1)} A @ 120V`],
+      [`${T.circuits}${T.bigUnits ? `+${T.bigUnits}` : ''}`, `20A circuits${T.bigUnits ? ' + big feeds' : ''}`],
+      [fmtKg(T.kg, 0), `heads + boxes${T.unknownKg ? ' (some unknown)' : ''}`],
+    ],
+    alerts,
+    items: p.items.map((it) => {
+      const l = byId[it.id];
+      const acc = (it.acc || []).map((a) => accById[a]?.name).filter(Boolean);
+      const power = it.batt && l.battery ? 'on battery' : `${fmtW(drawW(l))} · ${ampsOf(l).toFixed(1)} A each`;
+      return {
+        img: imgOf(l.id),
+        title: `${it.qty}× ${l.brand} ${nameTxt(l)}${l.subtitle ? ` (${l.subtitle})` : ''}`,
+        meta: [`${TIERS[l.tier].label} · ${COLOR[l.color]} ${cctStr(l)} · ${power}`],
+        lines: [...(acc.length ? [`+ ${acc.join(', ')}`] : []), ...(it.note ? [`Note: ${it.note}`] : [])],
+      };
+    }),
+    notes: p.notes,
+    link: shareUrl(p),
+  };
+}
+
+function openShareSheet(p) {
+  const url = shareUrl(p), text = pkgText(p), name = pdfName(p);
+  // Build the PDF as soon as the sheet opens, so tapping "PDF" can hand it to the share sheet immediately
+  // (iOS only allows sharing while the tap is still "fresh").
+  let pdfFile = null;
+  const pdfReady = PkgPDF.build(pkgPdfDoc(p)).then((blob) => (pdfFile = new File([blob], name, { type: 'application/pdf' })));
+  const canShareFiles = (f) => !!(navigator.canShare && f && navigator.canShare({ files: [f] }));
+
+  const el = document.createElement('div');
+  el.className = 'sheetwrap';
+  el.innerHTML = `<div class="sheet" role="dialog" aria-label="Share package">
+    <div class="sheethead"><b>Share package</b><button class="xbtn" data-s="close" aria-label="Close">×</button></div>
+    <button class="sopt" data-s="pdf"><span class="sic">PDF</span><span><b>Send as PDF</b><small>Spec sheet with photos, power and notes. Messages, Mail, AirDrop or Files.</small></span></button>
+    <button class="sopt" data-s="link"><span class="sic">🔗</span><span><b>Send as link</b><small>Opens this exact package in Light Scout on their phone.</small></span></button>
+    <button class="sopt" data-s="text"><span class="sic">Aa</span><span><b>Send as text</b><small>Plain list that pastes into any message or email.</small></span></button>
+    <div class="sminor">
+      <button data-s="copytext">Copy text</button><button data-s="copylink">Copy link</button><button data-s="savepdf">Save PDF</button>
+    </div>
+  </div>`;
+  document.body.appendChild(el);
+  requestAnimationFrame(() => el.classList.add('open'));
+  const close = () => { el.classList.remove('open'); setTimeout(() => el.remove(), 200); };
+  const share = async (data, fallback) => {
+    if (navigator.share) { try { await navigator.share(data); close(); } catch (e) { if (e.name !== 'AbortError') fallback(); } }
+    else fallback();
+  };
+  const savePdf = async () => {
+    await pdfReady;
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(pdfFile); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+    toast('PDF saved'); close();
+  };
+  el.onclick = async (e) => {
+    if (e.target === el) return close();
+    const b = e.target.closest('[data-s]'); if (!b) return;
+    const s = b.dataset.s;
+    if (s === 'close') close();
+    else if (s === 'pdf') {
+      if (!pdfFile) { b.classList.add('busy'); await pdfReady; b.classList.remove('busy'); }
+      if (canShareFiles(pdfFile)) share({ files: [pdfFile], title: p.name || 'Light package' }, savePdf);
+      else savePdf();
+    } else if (s === 'link') share({ title: p.name || 'Light package', text: `Light package${p.name ? `: ${p.name}` : ''} — open in Light Scout`, url }, () => { copyText(url, 'Link copied'); close(); });
+    else if (s === 'text') share({ title: p.name || 'Light package', text }, () => { copyText(text, 'Package text copied'); close(); });
+    else if (s === 'copytext') { copyText(text, 'Package text copied'); close(); }
+    else if (s === 'copylink') { copyText(url, 'Link copied'); close(); }
+    else if (s === 'savepdf') savePdf();
+  };
+}
+
+function renderShared(view, { data }) {
+  let p;
+  try { p = decodePkg(data); } catch { view.innerHTML = '<div class="empty">This package link is damaged or incomplete.<br><br><a class="btn" href="#/">Browse lights</a></div>'; return; }
+  view.innerHTML = `
+    <div class="info" style="margin-bottom:12px">Shared package — not saved yet.</div>
+    <h1 style="font-size:22px;margin-bottom:4px">${esc(p.name || 'Light package')}</h1>
+    ${totalsHtml(p)}
+    ${p.items.map((it, i) => pkgItemHtml(it, i, false)).join('')}
+    ${p.notes ? `<div class="section"><h2>Notes</h2><div class="box"><div class="note" style="white-space:pre-wrap">${esc(p.notes)}</div></div></div>` : ''}
+    <div class="sharebar">
+      <button class="btn" id="simport">Save as my package</button>
+      ${PKG.items.length ? '<button class="btn ghost" id="smerge">Add to my package</button>' : ''}
+    </div>`;
+  $('#simport').onclick = () => {
+    if (PKG.items.length && !confirm('Replace your current package with this one?')) return;
+    PKG = p; savePkg(); location.hash = '#/package';
+  };
+  const m = $('#smerge');
+  if (m) m.onclick = () => {
+    p.items.forEach((it) => { const ex = PKG.items.find((x) => x.id === it.id); if (ex) { ex.qty += it.qty; ex.acc = [...new Set([...ex.acc, ...it.acc])]; } else PKG.items.push(it); });
+    savePkg(); location.hash = '#/package';
+  };
+}
+
+/* ---------- global events ---------- */
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const act = b.dataset.act, id = b.dataset.id;
+  if (act === 'cmp') {
+    e.preventDefault();
+    if (toggleCmp(id) && currentRoute().name === 'detail') {
+      const inc = CMP.includes(id);
+      b.textContent = b.closest('.match') ? `${inc ? '✓' : '+'} Compare` : inc ? '✓ In compare' : 'Add to compare';
+    }
+  } else if (act === 'pkg') {
+    e.preventDefault(); addToPkg(id);
+    if (currentRoute().name === 'detail') b.textContent = `+ Add to package (${PKG.items.find((x) => x.id === id).qty})`;
+  } else if (act === 'cmp-clear') {
+    CMP = []; save('ls.cmp', CMP); if (currentRoute().name === 'compare') render(); else syncChrome();
+  } else if (act === 'cmp-set') {
+    CMP = b.dataset.ids.split(',').filter((x) => byId[x]).slice(0, MAX_CMP); save('ls.cmp', CMP); location.hash = '#/compare';
+  } else if (act === 'cmp-rm') {
+    toggleCmp(id); render();
+  } else if (act === 'back') {
+    if (history.length > 1) history.back(); else location.hash = '#/';
+  }
+});
+$('#units').onclick = () => { SET.units = imp() ? 'met' : 'imp'; save('ls.set', SET); const y = window.scrollY; render(); window.scrollTo(0, y); };
+window.addEventListener('hashchange', render);
+render();
+
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}

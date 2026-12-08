@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111214">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Light Scout">
+<title>Light Scout</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="topbar">
+  <a href="#/" class="logo"><span class="logo-dot"></span>Light Scout</a>
+  <button class="units" id="units" type="button" aria-label="Switch units">ft · lb</button>
+</header>
+
+<main id="view" tabindex="-1"></main>
+
+<div id="tray" class="tray" hidden></div>
+
+<nav class="tabbar" aria-label="Sections">
+  <a href="#/" data-tab="lights"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V17h5v-1.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z"/></svg>Lights</a>
+  <a href="#/compare" data-tab="compare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6v14H4zM14 5h6v14h-6z"/></svg>Compare<b class="badge" id="cmpBadge"></b></a>
+  <a href="#/package" data-tab="package"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v12H4zM9 8V5h6v3M4 12h16"/></svg>Package<b class="badge" id="pkgBadge"></b></a>
+</nav>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="data/lights.js"></script>
+<script src="data/accessories.js"></script>
+<script src="data/images.js"></script>
+<script src="pkgpdf.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
