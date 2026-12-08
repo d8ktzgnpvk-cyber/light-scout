@@ -21,7 +21,7 @@ const TIERS = [null,
   { n: 6, label: 'Big Gun', eq: '≈ 6K–18K HMI', use: 'Daylight exterior fill, moonlight over large areas, condor work.' },
 ];
 const COLOR = { daylight: 'Daylight', bicolor: 'Bi-color', fullcolor: 'Full color', tungsten: 'Tungsten' };
-const FORM = { point: 'Point source', fresnel: 'Fresnel', openface: 'Open face / PAR', panel: 'Panel / soft', tube: 'Tube', linear: 'Batten / bar', mat: 'Mat', pocket: 'Pocket / mini', profile: 'Ellipsoidal / profile' };
+const FORM = { point: 'Point source', fresnel: 'Fresnel', openface: 'Open face / PAR', panel: 'Panel / soft', tube: 'Tube', linear: 'Batten / bar', mat: 'Mat', pocket: 'Pocket / mini', profile: 'Ellipsoidal / profile', movespot: 'Moving head · spot / profile', movewash: 'Moving head · wash', movebeam: 'Moving head · beam / hybrid', strobe: 'Strobe / blinder FX', decor: 'Decorative / eye candy' };
 const WCLS = [
   { k: 'pocket', label: 'Pocket', max: 1, hint: 'under 2 lb · clip / magnet' },
   { k: 'light', label: 'Light', max: 6, hint: 'under 13 lb · baby / C-stand' },
@@ -120,7 +120,15 @@ function emitter(l) {
   if (/Lustr X8/.test(e)) return '8-CH';
   if (/x7 7-color/.test(e)) return '7-CH';
   if (/^RGBIL/.test(e)) return 'RGBIL';
-  if (/^RGB-L/.test(e)) return 'RGBL';
+  if (/^RGB-L|\bRGBL\b/.test(e)) return 'RGBL';
+  if (/\+ CMY/.test(e)) return 'CMY';
+  if (/^MSL/.test(e)) return 'MSL';
+  if (/RGBMA/.test(e)) return 'RGBMA';
+  if (/RGBWLC|6-in-1/.test(e)) return '6-CH';
+  if (/RGBALC/.test(e)) return 'RGBACL';
+  if (/RGBWL\b/.test(e)) return 'RGBWL';
+  if (/RGBLA|RGBAL|RGBAWL/.test(e)) return 'RGBAL';
+  if (/\bRGBA\b/.test(e)) return 'RGBA';
   return 'RGB+';
 }
 // Output chip: footcandles at 10 ft (lux at 3 m in metric) on a greyscale, log-scaled across the catalog.
@@ -175,11 +183,12 @@ function cctDist(a, b) { // 0 = identical range, 1 = no overlap (plus the gap)
   return ov > 0 ? 1 - ov / un : 1 + -ov / 10000;
 }
 // Fixture families: same type ranks first, then a related type (e.g. Fresnel ↔ point source), then the rest.
-const FAMILY = { point: 'hard', fresnel: 'hard', openface: 'hard', profile: 'hard', panel: 'soft', mat: 'soft', tube: 'linear', linear: 'linear', pocket: 'mini' };
+const FAMILY = { point: 'hard', fresnel: 'hard', openface: 'hard', profile: 'hard', panel: 'soft', mat: 'soft', tube: 'linear', linear: 'linear', pocket: 'mini', movespot: 'moving', movewash: 'moving', movebeam: 'moving', strobe: 'hard', decor: 'mini' };
 // Beam type: the form, split further for open-face units so PARs match PARs, Molefays match multi-PAR arrays, etc.
 function beamType(l) {
+  if (l.bt) return l.bt; // explicit override in the data (e.g. a multi-PAR array or a narrow beam unit)
   if (l.form !== 'openface') return l.form;
-  const t = `${l.series} ${l.model}`;
+  const t = `${l.series || ''} ${l.model}`;
   if (/Molefay|Moleeno|\d+-Light|Maxi/.test(t)) return 'multipar';
   if (/Molebeam/.test(t)) return 'beam';
   if (/Skypan/.test(t)) return 'skypan';
@@ -366,10 +375,14 @@ function render() {
 // follows the same order, then bi-color, daylight, tungsten.
 const EMITTERS = [
   ['8-CH', 'NANLUX Nebula C8, ETC Lustr X8 · avg TLCI 98'], ['RGBWW', 'RGB + warm & cool white · avg TLCI 97'],
-  ['BLAIR', 'Aputure: blue, lime, amber, indigo, red · avg TLCI 97'], ['RGBMA', 'Astera Titan: RGB + mint, amber · avg TLCI 96'],
-  ['6-CH', 'LiteGear Spectrum, ARRI Orbiter · avg TLCI 95'], ['RGBACL', 'RGB + amber, cyan, lime · avg TLCI 94'],
-  ['4-CH', 'NANLITE Nebula C4 · avg TLCI 94'], ['RGBW', 'RGB + white · avg TLCI 91'], ['7-CH', 'ETC x7 (Lustr+ / Lustr) · CRI 90–93, no TLCI'],
-  ['RGBIL', 'ETC ColorSource V: RGB + indigo, lime · TLCI 68'], ['RGBL', 'ETC ColorSource: RGB + lime · TLCI 67'], ['RGB+', 'mix not published'],
+  ['BLAIR', 'Aputure: blue, lime, amber, indigo, red · avg TLCI 97'], ['RGBACL', 'RGB + amber, cyan, lime · avg TLCI 95'],
+  ['6-CH', 'LiteGear Spectrum, ARRI Orbiter, Elation KL Panel · avg TLCI 94'], ['RGBMA', 'Astera Titan, Elation KL / FUZE: RGB + mint, amber · avg TLCI 94'],
+  ['4-CH', 'NANLITE Nebula C4 · avg TLCI 94'], ['MSL', 'Robe multi-spectral LED · avg TLCI 93'],
+  ['RGBWL', 'RGB + white, lime · avg TLCI 86'], ['RGBAL', 'RGB + amber, lime (some add white or UV) · avg TLCI 84'],
+  ['RGBW', 'RGB + white · avg TLCI 83'], ['7-CH', 'ETC x7 (Lustr+ / Lustr) · CRI 90–93, no TLCI'],
+  ['RGBL', 'RGB + lime: ETC ColorSource, LED wash movers · avg TLCI 70'], ['RGBIL', 'ETC ColorSource V: RGB + indigo, lime · TLCI 68'],
+  ['CMY', 'White LED / lamp / laser + CMY flags (moving heads) · avg TLCI 62'], ['RGBA', 'RGB + amber · no TLCI published'],
+  ['RGB+', 'RGB only, or mix not published'],
 ];
 const EMIT_RANK = Object.fromEntries([...EMITTERS.map((e) => e[0]), 'bicolor', 'daylight', 'tungsten'].map((k, i) => [k, i]));
 const emitRank = (l) => EMIT_RANK[l.color === 'fullcolor' ? emitter(l) : l.color] ?? 99;
@@ -391,7 +404,7 @@ const GROUPS = [
   { k: 'emit', label: 'Emitter type (full color)', opts: EMITTERS.map(([k, hint]) => [k, k, hint]) },
   { k: 'wt', label: 'Size / weight (head)', opts: WCLS.map((w) => [w.k, w.label, w.hint]) },
   { k: 'pwr', label: 'Power', opts: [['batt', 'Runs on battery'], ['house', 'House circuit OK', '≤ 16A @ 120V'], ['distro', 'Needs distro', '> 16A @ 120V']] },
-  { k: 'feat', label: 'Must have', opts: [['wx', 'Weather-resistant', 'IP54 or better'], ['crmx', 'Wireless DMX', 'CRMX built in'], ['photo', 'Published photometrics']] },
+  { k: 'feat', label: 'Must have', opts: [['wx', 'Weather-resistant', 'IP54 or better'], ['crmx', 'Wireless DMX', 'CRMX built in'], ['photo', 'Published photometrics'], ['moving', 'Moving head', 'motorized pan / tilt']] },
 ];
 const SORTS = {
   bright: ['Brightest first', (a, b) => b.tier - a.tier || (lux3(b) ?? 0) - (lux3(a) ?? 0) || b.powerW - a.powerW],
@@ -407,7 +420,7 @@ const SORTS = {
 function matches(l) {
   const q = F.q.trim().toLowerCase();
   if (q) {
-    const hay = `${l.brand} ${l.series} ${l.model} ${l.subtitle || ''} ${l.source} ${colorName(l)} ${FORM[l.form]}`.toLowerCase();
+    const hay = `${l.brand} ${l.series || ''} ${l.model} ${l.subtitle || ''} ${l.source} ${colorName(l)} ${FORM[l.form]}`.toLowerCase();
     if (!q.split(/\s+/).every((w) => hay.includes(w))) return false;
   }
   if (F.brand.length && !F.brand.includes(l.brand)) return false;
@@ -429,6 +442,7 @@ function matches(l) {
     if (f === 'wx' && !weatherOK(l)) return false;
     if (f === 'crmx' && !l.control.some((c) => /CRMX/.test(c))) return false;
     if (f === 'photo' && !l.photo.length) return false;
+    if (f === 'moving' && !l.moving) return false;
   }
   return true;
 }
@@ -445,7 +459,7 @@ function card(l) {
     <span class="card-tick">✓</span>
     <a class="card-img" href="#/light/${l.id}"><img loading="lazy" src="${esc(imgOf(l.id))}" alt=""></a>
     <a class="card-body" href="#/light/${l.id}">
-      <span class="brand">${esc(l.brand)} · ${esc(l.series)}</span>
+      <span class="brand">${esc(l.brand)}${l.series && l.series !== l.model ? ` · ${esc(l.series)}` : ''}</span>
       <span class="model">${esc(l.model)}${lenTag(l)}</span>
       ${tags(l)}
       <span class="tierrow">${bars(l.tier, false, true)}${outTag(l)}</span>
@@ -625,7 +639,7 @@ function renderDetail(view, { id }) {
     <div class="hero">
       <div class="hero-img"><img src="${esc(imgOf(l.id))}" alt="${esc(l.model)}"></div>
       <div>
-        <div class="brand">${esc(l.brand)} · ${esc(l.series)}</div>
+        <div class="brand">${esc(l.brand)}${l.series && l.series !== l.model ? ` · ${esc(l.series)}` : ''}</div>
         <h1>${esc(l.model)}${lenTag(l)}</h1>
         ${l.subtitle ? `<div class="sub">${esc(l.subtitle)}</div>` : ''}
         <div class="herotags">${tags(l)}</div>
@@ -753,7 +767,7 @@ function renderPhoto(view, { id }) {
 
   view.innerHTML = `
     ${backBtn()}
-    <div class="phead"><img src="${esc(imgOf(l.id))}" alt=""><div><div class="brand">${esc(l.brand)} · ${esc(l.series)}</div><h1>${esc(l.model)}${lenTag(l)}</h1><div class="faint" style="font-size:13px">Photometrics</div></div></div>
+    <div class="phead"><img src="${esc(imgOf(l.id))}" alt=""><div><div class="brand">${esc(l.brand)}${l.series && l.series !== l.model ? ` · ${esc(l.series)}` : ''}</div><h1>${esc(l.model)}${lenTag(l)}</h1><div class="faint" style="font-size:13px">Photometrics</div></div></div>
 
     <div class="box" id="expoBox">${expoControls()}</div>
 
