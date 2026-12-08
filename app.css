@@ -127,13 +127,22 @@ main { max-width: 1100px; margin: 0 auto; padding: 12px 14px 24px; outline: none
 /* Source + color tags: LED grey · HMI ice blue · TUNG orange; DAY blue · 3.2K amber · BI amber→blue · full color spectrum */
 .tags { display: flex; flex-wrap: wrap; gap: 4px; }
 .tag { font-size: 10.5px; font-weight: 750; letter-spacing: .03em; line-height: 1.25; padding: 2px 6px; border-radius: 5px; white-space: nowrap; border: 1px solid transparent; }
-.tag.led { background: #2a2e34; color: #d9dde3; border-color: #3b4047; }
-.tag.hmi { background: #0f3247; color: #8fd8ff; border-color: #1d5d80; }
-.tag.tung { background: #40230c; color: #ffad5c; border-color: #7a4317; }
-.tag.day { background: #15294a; color: #a6ccff; }
-.tag.t32 { background: #3d2a10; color: #ffc679; }
-.tag.bi { background: linear-gradient(90deg, #6a4210, #1b3c6a); color: #fff; }
-.tag.full { background: linear-gradient(90deg, #7a1f33, #7a5a12, #1f6a3a, #1c4f86, #5a2a8a); color: #fff; }
+.tag.led, .chip.tc.led { background: #2a2e34; color: #d9dde3; border-color: #3b4047; }
+.tag.hmi, .chip.tc.hmi { background: #0f3247; color: #8fd8ff; border-color: #1d5d80; }
+.tag.tung, .chip.tc.tung { background: #40230c; color: #ffad5c; border-color: #7a4317; }
+.tag.day, .chip.tc.day { background: #15294a; color: #a6ccff; }
+.tag.t32, .chip.tc.t32 { background: #3d2a10; color: #ffc679; }
+.tag.bi, .chip.tc.bi { background: linear-gradient(90deg, #6a4210, #1b3c6a); color: #fff; }
+.tag.full, .chip.tc.full { background: linear-gradient(90deg, #7a1f33, #7a5a12, #1f6a3a, #1c4f86, #5a2a8a); color: #fff; }
+.chip.tc { color: #fff; }
+.chip.tc.k10 { background: #1d3557; color: #b9d6ff; border-color: #2d5185; }
+.chip.tc.k15 { background: #1b2f72; color: #aec4ff; border-color: #2c46a3; }
+.chip.tc.k20 { background: #2b2272; color: #c9bcff; border-color: #4536a8; }
+.chip.tc.k27 { background: #4a3010; color: #ffd08a; border-color: #7a5019; }
+.chip.tc.k20w { background: #561f0b; color: #ff9f66; border-color: #8a3414; }
+.chip.tc small { color: rgba(255, 255, 255, .7); }
+.chip.tc.on { box-shadow: 0 0 0 2px var(--accent); border-color: var(--accent); }
+.chip.tc.on::before { content: '✓ '; color: var(--accent); font-weight: 800; }
 .card-actions { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
 .card-actions button { background: none; border: 0; padding: 9px 4px; font-size: 13px; color: var(--dim); }
 .card-actions button + button { border-left: 1px solid var(--line); }

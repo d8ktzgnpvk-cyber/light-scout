@@ -238,22 +238,32 @@ function render() {
 }
 
 /* ---------- catalog ---------- */
-// Emitter mixes, most color channels first (the "Emitter type" sort follows this order, then bi-color, daylight, tungsten).
+// Emitter mixes, best color rendition first: ranked by the average published TLCI (then CRI) of the
+// lights in this catalog that use each mix. RGB+ (mix not published) goes last. The "Emitter type" sort
+// follows the same order, then bi-color, daylight, tungsten.
 const EMITTERS = [
-  ['8-CH', 'NANLITE 8-channel engine'], ['BLAIR', 'Aputure: blue, lime, amber, indigo, red'], ['RGBACL', 'red, green, blue, amber, cyan, lime'],
-  ['6-CH', '6-color engine'], ['RGBMA', 'ARRI Titan: red, green, blue, mint, amber'], ['RGBWW', 'RGB + warm & cool white'],
-  ['4-CH', 'NANLITE 4-channel engine'], ['RGBW', 'RGB + white'], ['RGB+', 'mix not published'],
+  ['8-CH', 'NANLITE 8-channel · avg TLCI 98'], ['RGBWW', 'RGB + warm & cool white · avg TLCI 97'],
+  ['BLAIR', 'Aputure: blue, lime, amber, indigo, red · avg TLCI 97'], ['RGBMA', 'Astera Titan: RGB + mint, amber · avg TLCI 96'],
+  ['6-CH', '6-color engine · avg TLCI 95'], ['RGBACL', 'RGB + amber, cyan, lime · avg TLCI 94'],
+  ['4-CH', 'NANLITE 4-channel · avg TLCI 94'], ['RGBW', 'RGB + white · avg TLCI 91'], ['RGB+', 'mix not published'],
 ];
 const EMIT_RANK = Object.fromEntries([...EMITTERS.map((e) => e[0]), 'bicolor', 'daylight', 'tungsten'].map((k, i) => [k, i]));
 const emitRank = (l) => EMIT_RANK[l.color === 'fullcolor' ? emitter(l) : l.color] ?? 99;
+// Filter chips that carry the same colors as the card tags.
+const CHIPCLS = {
+  source: { LED: 'led', HMI: 'hmi', Tungsten: 'tung' },
+  color: { daylight: 'day', bicolor: 'bi', fullcolor: 'full', tungsten: 't32' },
+  emit: Object.fromEntries(EMITTERS.map(([k]) => [k, 'full'])),
+  cct: { hi10000: 'k10', hi15000: 'k15', hi20000: 'k20', lo2700: 'k27', lo2000: 'k20w' },
+};
 const GROUPS = [
   { k: 'tier', label: 'Brightness', opts: TIERS.slice(1).map((t) => [String(t.n), t.label, t.eq]) },
   { k: 'brand', label: 'Brand', opts: [['Aputure', 'Aputure'], ['NANLUX', 'NANLUX'], ['ARRI', 'ARRI'], ['Litepanels', 'Litepanels'], ['Astera', 'Astera'], ['LiteGear', 'LiteGear'], ['NANLITE', 'NANLITE']] },
+  { k: 'source', label: 'Source', opts: [['LED', 'LED'], ['HMI', 'HMI'], ['Tungsten', 'Tungsten']] },
   { k: 'color', label: 'Color', opts: [['daylight', 'Daylight', '5600K fixed'], ['bicolor', 'Bi-color', 'tungsten ↔ daylight'], ['fullcolor', 'Full color', 'CCT + RGB / gels'], ['tungsten', 'Tungsten', '3200K']] },
   { k: 'emit', label: 'Emitter type (full color)', opts: EMITTERS.map(([k, hint]) => [k, k, hint]) },
   { k: 'cct', label: 'Color temperature range', opts: [['hi10000', 'Up to 10,000K+', 'overcast / blue hour'], ['hi15000', 'Up to 15,000K+', 'deep shade blue'], ['hi20000', 'Up to 20,000K+', 'extreme blue / moonlight'],
     ['lo2700', 'Down to 2,700K', 'household tungsten'], ['lo2000', '2,000K or warmer', 'candle / sodium vapor']] },
-  { k: 'source', label: 'Source', opts: [['LED', 'LED'], ['HMI', 'HMI'], ['Tungsten', 'Tungsten']] },
   { k: 'form', label: 'Type', opts: Object.entries(FORM) },
   { k: 'wt', label: 'Size / weight (head)', opts: WCLS.map((w) => [w.k, w.label, w.hint]) },
   { k: 'pwr', label: 'Power', opts: [['batt', 'Runs on battery'], ['house', 'House circuit OK', '≤ 16A @ 120V'], ['distro', 'Needs distro', '> 16A @ 120V']] },
@@ -336,7 +346,7 @@ function renderCatalog(view) {
     <div class="filters" id="filters" ${F.open ? '' : 'hidden'}>
       <button type="button" class="fclose" id="fclose" aria-label="Close filters">×</button>
       ${GROUPS.filter((g) => g.k !== 'tier').map((g) => `<div class="fgroup"><h4>${esc(g.label)}</h4><div class="opts">
-        ${g.opts.map(([v, lab, hint]) => `<button type="button" class="chip" data-g="${g.k}" data-v="${esc(v)}">${esc(lab)}${hint ? `<small>${esc(hint)}</small>` : ''}</button>`).join('')}
+        ${g.opts.map(([v, lab, hint]) => `<button type="button" class="chip${CHIPCLS[g.k]?.[v] ? ` tc ${CHIPCLS[g.k][v]}` : ''}" data-g="${g.k}" data-v="${esc(v)}">${esc(lab)}${hint ? `<small>${esc(hint)}</small>` : ''}</button>`).join('')}
       </div></div>`).join('')}
       <div class="foot"><button type="button" class="linkbtn" id="fclear">Clear all filters</button><button type="button" class="btn small" id="fdone">Done</button></div>
     </div>
