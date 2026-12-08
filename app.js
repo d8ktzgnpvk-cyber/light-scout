@@ -565,7 +565,7 @@ const PHOTO_ICON = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><pat
 const DISTS_FT = [5, 8, 10, 12, 15, 20, 25, 30, 40, 50, 60, 80, 100, 125, 150, 200];
 const DISTS_M = [1.5, 2, 2.5, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30, 40, 50, 60];
 const beamAngle = (p) => { const m = /(\d+(?:\.\d+)?)\s*°/.exec(p.c); return m ? +m[1] : null; };
-const PH = { cfg: {}, open: false };
+const PH = { cfg: {}, open: false, sort: localStorage.getItem('ls.dsort') === 'stops' ? 'stops' : 'cat' };
 // Approximate center-beam loss in stops for common diffusion, grid cloth, silks and ND.
 // Real loss depends on distance to the source and how far the diffusion sits from it.
 const DIFF_GROUPS = [
@@ -645,12 +645,12 @@ function renderPhoto(view, { id }) {
 
     <div class="section"><h2>Modifiers${dStops ? ` <span class="dtot num">−${fmtStop(dStops)} stops</span>` : ''}</h2><div class="box diffbox">
       ${DSTACK.length ? `<div class="dstack">${DSTACK.map((k, i) => `<button type="button" class="dlayer" data-drm="${i}" aria-label="Remove ${esc(DIFF[k].n)}"><span>${esc(DIFF[k].n)}</span><span class="num faint">−${fmtStop(DIFF[k].s)}</span><b>×</b></button>`).join('')}<button type="button" class="dclear" data-act="dclear">Clear</button></div>`
-        : '<div class="faint dempty">No modifiers added. Tap below to add layers; use − / + to stack more of one.</div>'}
+        : ''}
       <button type="button" class="dtoggle" data-act="dtoggle">${PH.open ? 'Hide modifier list ▴' : 'Add diffusion / grid / silk ▾'}</button>
-      ${PH.open ? DIFF_GROUPS.map(([g, xs]) => `<div class="dgroup"><div class="dgh">${esc(g)}</div><div class="opts">${xs.map(([k, n, st]) => { const c = DSTACK.filter((x) => x === k).length; return c
+      ${PH.open ? `<div class="dsort"><span class="faint">Sort</span><span class="seg"><button type="button" data-dsort="cat" class="${PH.sort === 'cat' ? 'on' : ''}">By category</button><button type="button" data-dsort="stops" class="${PH.sort === 'stops' ? 'on' : ''}">By strength</button></span></div>` : ''}
+      ${PH.open ? (PH.sort === 'stops' ? [['Lightest to heaviest', DIFF_GROUPS.flatMap(([, xs]) => xs).sort((a, b) => a[2] - b[2])]] : DIFF_GROUPS).map(([g, xs]) => `<div class="dgroup"><div class="dgh">${esc(g)}</div><div class="opts">${xs.map(([k, n, st]) => { const c = DSTACK.filter((x) => x === k).length; return c
         ? `<span class="chip on dsel"><button type="button" class="dstep" data-ddec="${k}" aria-label="One less ${esc(n)}">−</button><span class="dname">${esc(n)} <span class="num faint">−${fmtStop(st)}</span>${c > 1 ? ` <b>×${c}</b>` : ''}</span><button type="button" class="dstep" data-dadd="${k}" aria-label="One more ${esc(n)}">+</button><button type="button" class="dstep dx" data-dx="${k}" aria-label="Remove ${esc(n)}">×</button></span>`
         : `<button type="button" class="chip" data-dadd="${k}">${esc(n)} <span class="num faint">−${fmtStop(st)}</span></button>`; }).join('')}</div></div>`).join('') : ''}
-      <div class="note">Stop losses are typical center-beam figures and add up when stacked; actual loss varies with the frame's distance from the source. Diffusion also widens and softens the beam.</div>
     </div></div>
 
     <div class="section"><h2>Center of beam by distance${dStops ? ' <span class="dtot sm">with modifiers</span>' : ''}</h2><div class="box">
@@ -673,6 +673,7 @@ function renderPhoto(view, { id }) {
   view.querySelectorAll('[data-ddec]').forEach((b) => { b.onclick = () => { const i = DSTACK.lastIndexOf(b.dataset.ddec); if (i >= 0) DSTACK.splice(i, 1); saveDiff(); rerender(); }; });
   view.querySelectorAll('[data-dx]').forEach((b) => { b.onclick = () => { for (let i = DSTACK.length - 1; i >= 0; i--) if (DSTACK[i] === b.dataset.dx) DSTACK.splice(i, 1); saveDiff(); rerender(); }; });
   view.querySelectorAll('[data-drm]').forEach((b) => { b.onclick = () => { DSTACK.splice(+b.dataset.drm, 1); saveDiff(); rerender(); }; });
+  view.querySelectorAll('[data-dsort]').forEach((b) => { b.onclick = () => { PH.sort = b.dataset.dsort; localStorage.setItem('ls.dsort', PH.sort); rerender(); }; });
   view.querySelector('[data-act="dtoggle"]').onclick = () => { PH.open = !PH.open; rerender(); };
   const dc = view.querySelector('[data-act="dclear"]'); if (dc) dc.onclick = () => { DSTACK.length = 0; saveDiff(); rerender(); };
 }
