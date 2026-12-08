@@ -35,7 +35,7 @@ const loadArr = (k) => { try { const v = JSON.parse(localStorage.getItem(k)); re
 const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode */ } };
 
 const SET = load('ls.set', { units: 'imp', iso: 800, t: 2.8, fps: 24, ang: 180 });
-const F = load('ls.filters', { q: '', brand: [], tier: [], color: [], cct: [], source: [], form: [], wt: [], pwr: [], feat: [], sort: 'bright', view: 'grid', open: false });
+const F = load('ls.filters', { q: '', brand: [], tier: [], color: [], emit: [], cct: [], source: [], form: [], wt: [], pwr: [], feat: [], sort: 'bright', view: 'grid', open: false });
 let CMP = loadArr('ls.cmp').filter((id) => byId[id]);
 let PKG = load('ls.pkg', { name: '', notes: '', items: [] });
 PKG.items = PKG.items.filter((it) => byId[it.id]);
@@ -238,10 +238,19 @@ function render() {
 }
 
 /* ---------- catalog ---------- */
+// Emitter mixes, most color channels first (the "Emitter type" sort follows this order, then bi-color, daylight, tungsten).
+const EMITTERS = [
+  ['8-CH', 'NANLITE 8-channel engine'], ['BLAIR', 'Aputure: blue, lime, amber, indigo, red'], ['RGBACL', 'red, green, blue, amber, cyan, lime'],
+  ['6-CH', '6-color engine'], ['RGBMA', 'ARRI Titan: red, green, blue, mint, amber'], ['RGBWW', 'RGB + warm & cool white'],
+  ['4-CH', 'NANLITE 4-channel engine'], ['RGBW', 'RGB + white'], ['RGB+', 'mix not published'],
+];
+const EMIT_RANK = Object.fromEntries([...EMITTERS.map((e) => e[0]), 'bicolor', 'daylight', 'tungsten'].map((k, i) => [k, i]));
+const emitRank = (l) => EMIT_RANK[l.color === 'fullcolor' ? emitter(l) : l.color] ?? 99;
 const GROUPS = [
   { k: 'tier', label: 'Brightness', opts: TIERS.slice(1).map((t) => [String(t.n), t.label, t.eq]) },
   { k: 'brand', label: 'Brand', opts: [['Aputure', 'Aputure'], ['NANLUX', 'NANLUX'], ['ARRI', 'ARRI'], ['Litepanels', 'Litepanels'], ['Astera', 'Astera'], ['LiteGear', 'LiteGear'], ['NANLITE', 'NANLITE']] },
   { k: 'color', label: 'Color', opts: [['daylight', 'Daylight', '5600K fixed'], ['bicolor', 'Bi-color', 'tungsten ↔ daylight'], ['fullcolor', 'Full color', 'CCT + RGB / gels'], ['tungsten', 'Tungsten', '3200K']] },
+  { k: 'emit', label: 'Emitter type (full color)', opts: EMITTERS.map(([k, hint]) => [k, k, hint]) },
   { k: 'cct', label: 'Color temperature range', opts: [['hi10000', 'Up to 10,000K+', 'overcast / blue hour'], ['hi15000', 'Up to 15,000K+', 'deep shade blue'], ['hi20000', 'Up to 20,000K+', 'extreme blue / moonlight'],
     ['lo2700', 'Down to 2,700K', 'household tungsten'], ['lo2000', '2,000K or warmer', 'candle / sodium vapor']] },
   { k: 'source', label: 'Source', opts: [['LED', 'LED'], ['HMI', 'HMI'], ['Tungsten', 'Tungsten']] },
@@ -256,6 +265,7 @@ const SORTS = {
   output: ['Measured output @ 3 m', (a, b) => (lux3(b) ?? -1) - (lux3(a) ?? -1)],
   light: ['Lightest first', (a, b) => (weightKg(a) ?? 1e9) - (weightKg(b) ?? 1e9)],
   power: ['Lowest power draw', (a, b) => a.powerW - b.powerW],
+  emit: ['Emitter type', (a, b) => emitRank(a) - emitRank(b) || b.tier - a.tier || (lux3(b) ?? 0) - (lux3(a) ?? 0)],
   cri: ['Best color fidelity', (a, b) => ((b.tlci ?? b.cri ?? 0) - (a.tlci ?? a.cri ?? 0))],
   name: ['Brand & model', (a, b) => a.brand.localeCompare(b.brand) || a.model.localeCompare(b.model, undefined, { numeric: true })],
 };
@@ -269,6 +279,7 @@ function matches(l) {
   if (F.brand.length && !F.brand.includes(l.brand)) return false;
   if (F.tier.length && !F.tier.includes(String(l.tier))) return false;
   if (F.color.length && !F.color.includes(l.color)) return false;
+  if (F.emit.length && !(l.color === 'fullcolor' && F.emit.includes(emitter(l)))) return false;
   if (F.source.length && !F.source.includes(l.source)) return false;
   if (F.form.length && !F.form.includes(l.form)) return false;
   if (F.wt.length && !F.wt.includes(wClass(l))) return false;
