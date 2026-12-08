@@ -8851,7 +8851,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/pulse-panel-fx',
   },
   {
-    id: 'el-paragon-lt', brand: 'Elation', model: 'PARagon LT', series: 'Paragon', subtitle: '1900W white LED + CMY moving profile',
+    id: 'el-paragon-lt', brand: 'Elation', model: 'Paragon LT', series: 'Paragon', subtitle: '1900W white LED + CMY moving profile',
     source: 'LED', color: 'fullcolor', form: 'movespot', moving: true,
     cct: [6500, 6500], cri: 78, tlci: null, tm30: null, gm: null, engine: 'White LED + CMY / CTO',
     powerW: 1900, battery: null, ip: 'IP54',
@@ -8863,7 +8863,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/paragon-lt',
   },
   {
-    id: 'el-paragon-m', brand: 'Elation', model: 'PARagon M', series: 'Paragon', subtitle: '1400W white LED + CMY moving profile',
+    id: 'el-paragon-m', brand: 'Elation', model: 'Paragon M', series: 'Paragon', subtitle: '1400W white LED + CMY moving profile',
     source: 'LED', color: 'fullcolor', form: 'movespot', moving: true,
     cct: [2600, 6500], cri: 83, tlci: 77, tm30: null, gm: null, engine: 'White LED + CMY / CTO',
     powerW: 1400, battery: null, ip: 'IP54',
@@ -8881,7 +8881,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/paragon-m',
   },
   {
-    id: 'el-paragon-s', brand: 'Elation', model: 'PARagon S', series: 'Paragon', subtitle: '900W white LED + CMY moving profile',
+    id: 'el-paragon-s', brand: 'Elation', model: 'Paragon S', series: 'Paragon', subtitle: '900W white LED + CMY moving profile',
     source: 'LED', color: 'fullcolor', form: 'movespot', moving: true,
     cct: [2600, 6500], cri: 81, tlci: 74, tm30: null, gm: null, engine: 'White LED + CMY / CTO',
     powerW: 900, battery: null, ip: 'IP54',
@@ -8955,7 +8955,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/proteus-brutus',
   },
   {
-    id: 'el-proteus-brutus-fs', brand: 'Elation', model: 'Proteus Brutus Fs', series: 'Proteus', subtitle: '1500W white LED + CMY moving profile',
+    id: 'el-proteus-brutus-fs', brand: 'Elation', model: 'Proteus Brutus FS', series: 'Proteus', subtitle: '1500W white LED + CMY moving profile',
     source: 'LED', color: 'fullcolor', form: 'movespot', moving: true,
     cct: [6500, 6500], cri: 70, tlci: null, tm30: null, gm: null, engine: 'White LED + CMY / CTO',
     powerW: 1500, battery: null, ip: 'IP66',
@@ -9265,7 +9265,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/seven-par-7ip',
   },
   {
-    id: 'el-six-bar-l', brand: 'Elation', model: 'SIX+ BAR L', series: 'SIX+', subtitle: '210W full-color LED batten',
+    id: 'el-six-bar-l', brand: 'Elation', model: 'SIX+ Bar L', series: 'SIX+', subtitle: '210W full-color LED batten',
     source: 'LED', color: 'fullcolor', form: 'linear',
     cct: [2400, 8500], cri: 90, tlci: 84, tm30: null, gm: null, engine: 'RGBLA+UV (red, green, blue, lime, amber, UV)',
     powerW: 210, battery: null, ip: 'IP65',
@@ -9281,7 +9281,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/six-bar-l',
   },
   {
-    id: 'el-six-bar-s', brand: 'Elation', model: 'SIX+ BAR S', series: 'SIX+', subtitle: '110W full-color LED batten',
+    id: 'el-six-bar-s', brand: 'Elation', model: 'SIX+ Bar S', series: 'SIX+', subtitle: '110W full-color LED batten',
     source: 'LED', color: 'fullcolor', form: 'linear',
     cct: [2400, 8500], cri: 90, tlci: 82, tm30: null, gm: null, engine: 'RGBLA+UV (red, green, blue, lime, amber, UV)',
     powerW: 110, battery: null, ip: 'IP65',
@@ -9376,7 +9376,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/sol-i-acl',
   },
   {
-    id: 'el-sol-i-blinder', brand: 'Elation', model: 'SŌL I BLINDER', series: 'SŌL', subtitle: '285W full-color LED PAR / flood',
+    id: 'el-sol-i-blinder', brand: 'Elation', model: 'SŌL I Blinder', series: 'SŌL', subtitle: '285W full-color LED PAR / flood',
     source: 'LED', color: 'fullcolor', form: 'openface',
     cct: [1800, 8500], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBLAW (red, green, blue, lime, amber, white)',
     powerW: 285, battery: null, ip: 'IP65',
@@ -9390,7 +9390,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/sol-i-blinder',
   },
   {
-    id: 'el-sol-i-strobe', brand: 'Elation', model: 'SŌL I STROBE', series: 'SŌL', subtitle: '267W full-color LED strobe',
+    id: 'el-sol-i-strobe', brand: 'Elation', model: 'SŌL I Strobe', series: 'SŌL', subtitle: '267W full-color LED strobe',
     source: 'LED', color: 'fullcolor', form: 'strobe',
     cct: [1800, 8500], cri: null, tlci: null, tm30: null, gm: null, engine: 'Cool-white strobe LEDs + RGB',
     powerW: 267, battery: null, ip: 'IP65',
@@ -9402,7 +9402,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/sol-i-strobe',
   },
   {
-    id: 'el-sol-ii-blinder', brand: 'Elation', model: 'SŌL II BLINDER', series: 'SŌL', subtitle: '650W full-color LED PAR / flood',
+    id: 'el-sol-ii-blinder', brand: 'Elation', model: 'SŌL II Blinder', series: 'SŌL', subtitle: '650W full-color LED PAR / flood',
     source: 'LED', color: 'fullcolor', form: 'openface',
     cct: [1800, 8500], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBLAW (red, green, blue, lime, amber, white)',
     powerW: 650, battery: null, ip: 'IP65',
@@ -9414,7 +9414,7 @@ window.LIGHTS = [
     url: 'https://www.elationlighting.com/products/sol-ii-blinder',
   },
   {
-    id: 'el-sol-iv-blinder', brand: 'Elation', model: 'SŌL IV BLINDER', series: 'SŌL', subtitle: '1300W full-color LED PAR / flood',
+    id: 'el-sol-iv-blinder', brand: 'Elation', model: 'SŌL IV Blinder', series: 'SŌL', subtitle: '1300W full-color LED PAR / flood',
     source: 'LED', color: 'fullcolor', form: 'openface',
     cct: [1800, 8500], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBLAW (red, green, blue, lime, amber, white)',
     powerW: 1300, battery: null, ip: 'IP65',
