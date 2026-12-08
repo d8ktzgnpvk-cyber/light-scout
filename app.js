@@ -319,7 +319,8 @@ const CHIPCLS = {
 };
 const GROUPS = [
   { k: 'tier', label: 'Brightness', opts: TIERS.slice(1).map((t) => [String(t.n), t.label, t.eq]) },
-  { k: 'brand', label: 'Brand', opts: [['Aputure', 'Aputure'], ['NANLUX', 'NANLUX'], ['ARRI', 'ARRI'], ['Litepanels', 'Litepanels'], ['Astera', 'Astera'], ['LiteGear', 'LiteGear'], ['NANLITE', 'NANLITE'], ['Mole-Richardson', 'Mole-Richardson'], ['ETC', 'ETC']] },
+  // Brands come from the data, A–Z (case-insensitive), so new brands appear in order automatically.
+  { k: 'brand', label: 'Brand', opts: [...new Set(LIGHTS.map((l) => l.brand))].sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' })).map((b) => [b, b]) },
   { k: 'form', label: 'Type', opts: Object.entries(FORM) },
   { k: 'source', label: 'Source', opts: [['Tungsten', 'Tungsten', '3200K'], ['HMI', 'HMI', 'daylight'], ['LED', 'LED', 'varies by fixture']] },
   { k: 'color', label: 'Color', opts: [['tungsten', 'Tungsten', '3200K'], ['bicolor', 'Bi-color', 'tungsten ↔ daylight'], ['daylight', 'Daylight', '5600K fixed'], ['fullcolor', 'Full color', 'CCT + RGB / gels']] },
