@@ -519,7 +519,7 @@ function renderDetail(view, { id }) {
       ${expoControls(l.photo.length
         ? `<a class="btn ghost photobtn" href="#/light/${l.id}/photometrics">${PHOTO_ICON}FULL PHOTOMETRICS</a>`
         : `<button class="btn ghost photobtn" disabled title="No published photometric data">${PHOTO_ICON}FULL PHOTOMETRICS</button>`)}
-      ${l.photo.length ? `<table class="ptable"><thead><tr><th>Configuration</th><th class="n">${imp() ? '@ 10 ft' : '@ 3 m'}</th><th class="n">Throw*</th></tr></thead><tbody>${photoRows}</tbody></table>
+      ${l.photo.length ? `<table class="ptable"><thead><tr><th>Configuration</th><th class="n">${imp() ? '@ 10 ft' : '@ 3 m'}</th><th class="n">${fmtLux(luxNeeded())} at*</th></tr></thead><tbody>${photoRows}</tbody></table>
         <div class="note">* Farthest distance the center of the beam still gives ${fmtLux(luxNeeded())} — ${SET.need > 0 ? 'your typed-in target' : `enough for ${expoTxt()}`}. No diffusion. ★ = manufacturer's standard configuration.</div>`
         : `<div class="note">${esc(l.brand)} doesn't publish a single photometric figure for this fixture in our dataset. ${l.brand === 'ARRI' ? 'Use the ARRI Photometric app for exact numbers.' : 'Check the manufacturer photometric chart.'} Brightness tier is based on power and source type.</div>`}
     </div></div>
@@ -662,7 +662,7 @@ function renderPhoto(view, { id }) {
     </div></div>
 
     ${l.photo.length > 1 ? `<div class="section"><h2>All configurations</h2><div class="box">
-      <table class="ptable cfgtable"><thead><tr><th>Configuration</th><th class="n">${at3()}</th><th class="n">Throw</th></tr></thead><tbody>${all}</tbody></table>
+      <table class="ptable cfgtable"><thead><tr><th>Configuration</th><th class="n">${at3()}</th><th class="n">${fmtLux(need)} at</th></tr></thead><tbody>${all}</tbody></table>
       <div class="note">Tap a row to chart it. ★ = manufacturer's standard configuration.</div>
     </div></div>` : ''}`;
 
@@ -683,7 +683,7 @@ const ROWS = [
   { k: 'tier', label: 'Brightness', v: (l) => l.tier, f: (l) => `${'▮'.repeat(l.tier)}<span class="sm">${esc(TIERS[l.tier].label)}</span>`, best: 'max' },
   { k: 'lux', label: () => `Output ${at3()} (standard)`, v: lux3, f: (l) => (lux3(l) == null ? '—' : `${fmtAt3(lux3(l))}<span class="sm">${esc(stdPhoto(l).c)}</span>`), best: 'max' },
   { k: 'peak', label: () => `Peak ${at3()} (any modifier)`, v: peak3, f: (l) => fmtAt3(peak3(l)), best: 'max' },
-  { k: 'throw', label: () => (SET.need > 0 ? `Throw to ${fmtLux(luxNeeded())}` : `Throw for T${SET.t} @ ISO ${SET.iso}`), v: (l) => (lux3(l) ? throwM(lux3(l)) : null), f: (l) => (lux3(l) ? fmtDist(throwM(lux3(l))) : '—'), best: 'max' },
+  { k: 'throw', label: () => `${fmtLux(luxNeeded())} at`, v: (l) => (lux3(l) ? throwM(lux3(l)) : null), f: (l) => (lux3(l) ? fmtDist(throwM(lux3(l))) : '—'), best: 'max' },
   { k: 'source', label: 'Source', v: (l) => l.source, f: (l) => `${esc(l.source)}<span class="sm">${esc(FORM[l.form])}</span>` },
   { k: 'color', label: 'Color', v: (l) => COLOR[l.color] },
   { k: 'cct', label: 'CCT range', v: (l) => l.cct[1] - l.cct[0], f: cctStr, best: 'max' },
@@ -742,7 +742,7 @@ function renderCompare(view) {
           <button class="xbtn" data-act="cmp-rm" data-id="${l.id}" aria-label="Remove ${esc(l.model)}">×</button>
           <button class="btn small ghost" data-act="pkg" data-id="${l.id}" style="margin-top:4px">+ Package</button></th>`).join('')}</tr></thead>
       <tbody>${body}</tbody></table></div>
-    <p class="hint">▲ green = best in this row. Tap a row name to sort columns by it; tap again to flip. Throw uses your exposure settings (change them on any light's page).</p>`;
+    <p class="hint">▲ green = best in this row. Tap a row name to sort columns by it; tap again to flip. The distance row uses your exposure settings (change them on any light's page).</p>`;
 
   $('#diff').onchange = (e) => { CMPSORT.diff = e.target.checked; renderCompare(view); };
   view.querySelectorAll('[data-sort]').forEach((b) => {
