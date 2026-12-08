@@ -58,9 +58,11 @@ const images = {};
 let ok = 0, skipped = 0, failed = [];
 
 async function fetchOne(job) {
-  const url = resolveUrl(job.src);
   const existing = fs.readdirSync(path.join(root, job.dir)).find((f) => f.startsWith(job.id + '.'));
-  if (existing && !force) { images[job.id] = `${job.dir}/${existing}`; skipped++; return; }
+  if (existing && (!force || job.src === 'local')) { // 'local' = photo cut from a spec sheet PDF, kept in img/ by hand
+    images[job.id] = `${job.dir}/${existing}`; skipped++; return; }
+  if (job.src === 'local') throw new Error('local photo missing from ' + job.dir);
+  const url = resolveUrl(job.src);
   if (byUrl.has(url)) {
     const shared = byUrl.get(url);
     const ext = path.extname(shared);
