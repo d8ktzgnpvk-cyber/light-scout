@@ -13,12 +13,12 @@ const CIRCUIT_A = 16; // usable continuous amps on a 20A, 120V circuit (80% rule
 
 /* ---------- vocab ---------- */
 const TIERS = [null,
-  { n: 1, label: 'Accent / Practical', eq: '≈ 150–300W tungsten', use: 'Practicals, eye lights, accents, car interiors, hiding in frame.' },
-  { n: 2, label: 'Small Key', eq: '≈ 650W–1K tungsten', use: 'Close key or fill in small rooms, interviews, product tabletop.' },
-  { n: 3, label: 'Medium Key', eq: '≈ 2K tungsten · 575–800W HMI', use: 'Key for most interiors, bouncing into a 4×4, through a medium softbox.' },
-  { n: 4, label: 'Large Key', eq: '≈ 5K tungsten · 1.2–1.8K HMI', use: 'Big soft sources through 8×8 / 12×12, window punch, small exteriors.' },
-  { n: 5, label: 'Heavy Hitter', eq: '≈ 2.5–4K HMI', use: 'Sun through windows, large bounces, night exterior backlight.' },
-  { n: 6, label: 'Big Gun', eq: '≈ 6K–18K HMI', use: 'Daylight exterior fill, moonlight over large areas, condor work.' },
+  { n: 1, label: 'Slightly Bright', eq: '≈ 150–300W tungsten', use: 'Practicals, eye lights, accents, car interiors, hiding in frame.' },
+  { n: 2, label: 'Somewhat Bright', eq: '≈ 650W–1K tungsten', use: 'Close key or fill in small rooms, interviews, product tabletop.' },
+  { n: 3, label: 'Bright', eq: '≈ 2K tungsten · 575–800W HMI', use: 'Key for most interiors, bouncing into a 4×4, through a medium softbox.' },
+  { n: 4, label: 'Very Bright', eq: '≈ 5K tungsten · 1.2–1.8K HMI', use: 'Big soft sources through 8×8 / 12×12, window punch, small exteriors.' },
+  { n: 5, label: 'Intense', eq: '≈ 2.5–4K HMI', use: 'Sun through windows, large bounces, night exterior backlight.' },
+  { n: 6, label: 'Extreme', eq: '≈ 6K–18K HMI', use: 'Daylight exterior fill, moonlight over large areas, condor work.' },
 ];
 const COLOR = { daylight: 'Daylight', bicolor: 'Bi-color', fullcolor: 'Full color', tungsten: 'Tungsten' };
 const FORM = { point: 'Point source', fresnel: 'Fresnel', openface: 'Open face / PAR', panel: 'Panel / soft', tube: 'Tube', linear: 'Batten / bar', mat: 'Mat', pocket: 'Pocket / mini', profile: 'Ellipsoidal / profile', movespot: 'Moving head · spot / profile', movewash: 'Moving head · wash', movebeam: 'Moving head · beam / hybrid', strobe: 'Strobe / blinder FX', decor: 'Decorative / eye candy' };
@@ -644,7 +644,7 @@ function renderDetail(view, { id }) {
         ${l.subtitle ? `<div class="sub">${esc(l.subtitle)}</div>` : ''}
         <div class="herotags">${tags(l)}</div>
         <div class="ltype">${esc(FORM[l.form])}</div>
-        <div class="tierbox">${bars(l.tier, true)}<p><b style="color:var(--text)">${esc(t.eq)}.</b> ${esc(t.use)}</p></div>
+        <div class="tierbox"><div class="tierhd">Brightness</div>${bars(l.tier, true)}<p><b style="color:var(--text)">${esc(t.eq)}.</b> ${esc(t.use)}</p></div>
         <div class="actions">
           <button class="btn" data-act="pkg" data-id="${l.id}">+ Add to package</button>
           <button class="btn ghost" data-act="cmp" data-id="${l.id}">${CMP.includes(l.id) ? '✓ In compare' : 'Add to compare'}</button>
