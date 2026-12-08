@@ -676,3 +676,15 @@ a.projname b::after { content: ' ›'; color: var(--accent); }
 .actpkg:active { border-color: var(--accent); }
 .sopt.on { border-color: var(--accent); }
 .tbbreak { flex-basis: 100%; height: 0; }
+
+/* Pinned search + filter/sort rows on the catalog (offsets set from JS: --hdr-h, --srch-h) */
+.searchrow {
+  position: sticky; top: var(--hdr-h, 56px); z-index: 21;
+  margin: -12px -14px 0; padding: 12px 14px 8px; background: var(--bg);
+}
+.resultbar {
+  position: sticky; top: calc(var(--hdr-h, 56px) + var(--srch-h, 60px)); z-index: 20;
+  margin: 4px -14px 2px; padding: 8px 14px; background: var(--bg);
+  border-bottom: 1px solid transparent; transition: border-color .15s, box-shadow .15s;
+}
+.resultbar.stuck { border-bottom-color: var(--line); box-shadow: 0 8px 16px -10px rgba(0,0,0,.6); }

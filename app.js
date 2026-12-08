@@ -663,7 +663,11 @@ function renderCatalog(view) {
 
   $('#q').addEventListener('input', (e) => { F.q = e.target.value; refresh(); });
   $('#q').addEventListener('keydown', (e) => { if (e.key === 'Enter') e.target.blur(); });
-  $('#ftoggle').onclick = () => { F.open = !F.open; $('#filters').hidden = !F.open; $('#ftoggle').classList.toggle('on', F.open); saveF(); };
+  $('#ftoggle').onclick = () => {
+    F.open = !F.open; $('#filters').hidden = !F.open; $('#ftoggle').classList.toggle('on', F.open); saveF();
+    // When scrolled down, the panel opens above the pinned bars; bring it into view just below them.
+    if (F.open) { const gap = $('#filters').getBoundingClientRect().top - $('.resultbar').getBoundingClientRect().bottom; if (gap < 0) window.scrollBy(0, gap); }
+  };
   $('#fclose').onclick = () => $('#fdone').click();
   $('#fdone').onclick = () => { F.open = false; $('#filters').hidden = true; $('#ftoggle').classList.remove('on'); saveF(); };
   $('#fclear').onclick = clearAll;
@@ -678,7 +682,33 @@ function renderCatalog(view) {
     if (e.target.closest('[data-act="fclear"]')) clearAll();
   };
   refresh();
+  pinCatalogBars();
 }
+
+// Search row and filter/sort row stay pinned under the top bar while scrolling.
+// Their sticky offsets come from the live heights of the bars above them.
+let pinRO = null;
+function pinCatalogBars() {
+  const root = document.documentElement.style;
+  const hdr = $('.topbar'), srch = $('.searchrow'), rbar = $('.resultbar');
+  if (!hdr || !srch || !rbar) return;
+  const measure = () => {
+    root.setProperty('--hdr-h', `${hdr.offsetHeight}px`);
+    root.setProperty('--srch-h', `${srch.offsetHeight}px`);
+    onPinScroll();
+  };
+  pinRO?.disconnect();
+  pinRO = new ResizeObserver(measure);
+  pinRO.observe(hdr); pinRO.observe(srch);
+  measure();
+}
+function onPinScroll() {
+  const rbar = $('.resultbar'), srch = $('.searchrow');
+  if (!rbar || !srch) return;
+  const stuckAt = srch.getBoundingClientRect().bottom;
+  rbar.classList.toggle('stuck', rbar.getBoundingClientRect().top <= stuckAt + 1 && window.scrollY > 0);
+}
+window.addEventListener('scroll', onPinScroll, { passive: true });
 
 /* ---------- detail ---------- */
 const ISOS = [100, 200, 400, 640, 800, 1280, 1600, 2500, 3200, 6400];
