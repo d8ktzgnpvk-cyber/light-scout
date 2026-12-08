@@ -70,6 +70,9 @@ const fmtDist = (m) => (imp() ? `${Math.round(m * M_FT)} ft` : `${m < 10 ? m.toF
 const fmtLux = (lux) => (lux == null ? '—' : imp() ? `${Math.round(lux / LUX_FC).toLocaleString()} fc` : `${Math.round(lux).toLocaleString()} lux`);
 const fmtLuxBoth = (lux) => (imp() ? `${Math.round(lux / LUX_FC).toLocaleString()} fc · ${Math.round(lux).toLocaleString()} lux` : `${Math.round(lux).toLocaleString()} lux · ${Math.round(lux / LUX_FC).toLocaleString()} fc`);
 const at3 = () => (imp() ? '@ 10 ft' : '@ 3 m');
+// A 3 m reading shown at the label's distance: exactly 10 ft (3.048 m) in imperial, 3 m in metric.
+const atRef = (lux3m) => (lux3m == null ? null : imp() ? lux3m * (3 / (10 / M_FT)) ** 2 : lux3m);
+const fmtAt3 = (lux3m) => fmtLux(atRef(lux3m));
 const fmtW = (w) => (w >= 1000 ? `${(w / 1000).toFixed(w % 1000 ? 1 : 0)} kW` : `${w} W`);
 const cctStr = (l) => (l.cct[0] === l.cct[1] ? `${l.cct[0]}K` : `${l.cct[0].toLocaleString()}–${l.cct[1].toLocaleString()}K`);
 /* Tubes and bars: always show the physical length next to the name — photos don't show scale. */
@@ -101,6 +104,18 @@ function emitter(l) {
   if (/Nebula C(\d)/.test(e)) return `${e.match(/Nebula C(\d)/)[1]}-CH`;
   return 'RGB+';
 }
+// Output chip: footcandles at 10 ft (lux at 3 m in metric) on a greyscale, log-scaled across the catalog.
+let OUT_RANGE = null;
+function outTag(l) {
+  const lx = lux3(l);
+  if (lx == null) return '<span class="tag out none" title="No published photometrics">— fc</span>';
+  if (!OUT_RANGE) { const v = LIGHTS.map(lux3).filter((x) => x > 0); OUT_RANGE = [Math.log(Math.min(...v)), Math.log(Math.max(...v))]; }
+  const t = Math.min(1, Math.max(0, (Math.log(lx) - OUT_RANGE[0]) / (OUT_RANGE[1] - OUT_RANGE[0])));
+  const L = Math.round(14 + t * 86); // 14% (dimmest) → 100% white (brightest)
+  const v = atRef(lx), n = imp() ? v / LUX_FC : v;
+  const txt = `${n < 10 ? n.toFixed(1) : Math.round(n).toLocaleString()} ${imp() ? 'fc' : 'lux'}`;
+  return `<span class="tag out" style="background:hsl(0 0% ${L}%);color:${L > 55 ? '#111' : '#eee'}" title="${esc(`${txt} ${at3()} · ${stdPhoto(l).c}`)}">${txt}</span>`;
+}
 function tags(l) {
   const src = { LED: ['led', 'LED'], HMI: ['hmi', 'HMI'], Tungsten: ['tung', 'TUNG'] }[l.source] || ['led', l.source];
   const col = {
@@ -109,7 +124,7 @@ function tags(l) {
     bicolor: ['bi', `BI ${cctShort(l)}`],
     fullcolor: ['full', `${emitter(l)} ${cctShort(l)}`],
   }[l.color];
-  return `<span class="tags"><span class="tag ${src[0]}">${src[1]}</span><span class="tag ${col[0]}" title="${esc(colorStr(l))}${l.engine ? ' · ' + esc(l.engine) : ''}">${esc(col[1])}</span></span>`;
+  return `<span class="tags"><span class="tag ${src[0]}">${src[1]}</span><span class="tag ${col[0]}" title="${esc(colorStr(l))}${l.engine ? ' · ' + esc(l.engine) : ''}">${esc(col[1])}</span>${outTag(l)}</span>`;
 }
 const bars = (n, big) => `<span class="tier${big ? ' big' : ''}"><span class="bars">${[1, 2, 3, 4, 5, 6].map((i) => `<i class="${i <= n ? 'f' : ''}"></i>`).join('')}</span>${esc(TIERS[n].label)}</span>`;
 
@@ -323,7 +338,7 @@ function card(l) {
       ${tags(l)}
       ${bars(l.tier)}
       <span class="specs">${esc(specs)}</span>
-      ${F.view === 'list' && lx ? `<span class="out num">${fmtLux(lx)} ${at3()} <span class="faint">(${esc(stdPhoto(l).c)})</span></span>` : ''}
+      ${F.view === 'list' && lx ? `<span class="out num">${fmtAt3(lx)} ${at3()} <span class="faint">(${esc(stdPhoto(l).c)})</span></span>` : ''}
     </a>
     <div class="card-actions">
       <button type="button" data-act="cmp" data-id="${l.id}">Compare</button>
@@ -442,7 +457,7 @@ function renderDetail(view, { id }) {
   const photoRows = l.photo.map((p) => {
     const lx = norm3(p);
     return `<tr class="${p.std ? 'std' : ''}"><td>${esc(p.c)}<span class="faint" style="display:block;font-size:11px">${p.d !== 3 ? `≈ converted from ${p.lux.toLocaleString()} lux @ ${p.d} m` : `${p.lux.toLocaleString()} lux @ 3 m`}</span></td>
-      <td class="n num">${fmtLux(lx)}</td><td class="n num">${fmtDist(throwM(lx))}</td></tr>`;
+      <td class="n num">${fmtAt3(lx)}</td><td class="n num">${fmtDist(throwM(lx))}</td></tr>`;
   }).join('');
 
   const groups = {};
@@ -626,8 +641,8 @@ function renderPhoto(view, { id }) {
 /* ---------- compare ---------- */
 const ROWS = [
   { k: 'tier', label: 'Brightness', v: (l) => l.tier, f: (l) => `${'▮'.repeat(l.tier)}<span class="sm">${esc(TIERS[l.tier].label)}</span>`, best: 'max' },
-  { k: 'lux', label: () => `Output ${at3()} (standard)`, v: lux3, f: (l) => (lux3(l) == null ? '—' : `${fmtLux(lux3(l))}<span class="sm">${esc(stdPhoto(l).c)}</span>`), best: 'max' },
-  { k: 'peak', label: () => `Peak ${at3()} (any modifier)`, v: peak3, f: (l) => fmtLux(peak3(l)), best: 'max' },
+  { k: 'lux', label: () => `Output ${at3()} (standard)`, v: lux3, f: (l) => (lux3(l) == null ? '—' : `${fmtAt3(lux3(l))}<span class="sm">${esc(stdPhoto(l).c)}</span>`), best: 'max' },
+  { k: 'peak', label: () => `Peak ${at3()} (any modifier)`, v: peak3, f: (l) => fmtAt3(peak3(l)), best: 'max' },
   { k: 'throw', label: () => `Throw for T${SET.t} @ ISO ${SET.iso}`, v: (l) => (lux3(l) ? throwM(lux3(l)) : null), f: (l) => (lux3(l) ? fmtDist(throwM(lux3(l))) : '—'), best: 'max' },
   { k: 'source', label: 'Source', v: (l) => l.source, f: (l) => `${esc(l.source)}<span class="sm">${esc(FORM[l.form])}</span>` },
   { k: 'color', label: 'Color', v: (l) => COLOR[l.color] },
