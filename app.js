@@ -590,6 +590,25 @@ function bindExpo(root, rerender) {
   if (na) na.onclick = (e) => { e.preventDefault(); delete SET.need; save('ls.set', SET); rerender(); };
 }
 
+// Extra manufacturer specs ("More" under Specs) live in data/more.js, loaded on first use.
+let moreLoading = false;
+function moreHtml(id) {
+  if (!window.MORE) {
+    if (!moreLoading) {
+      moreLoading = true;
+      const s = document.createElement('script');
+      s.src = 'data/more.js';
+      s.onload = () => { const slot = document.getElementById('moreslot'); if (slot && slot.dataset.id) slot.innerHTML = moreHtml(slot.dataset.id); };
+      s.onerror = () => { moreLoading = false; };
+      document.head.appendChild(s);
+    }
+    return '';
+  }
+  const secs = window.MORE[id] || [];
+  if (!secs.length) return '';
+  return `<details class="more"><summary>More</summary><div class="kv">${secs.map(([k, v]) => `<div class="k">${esc(k)}</div><div>${esc(v).replace(/\n/g, '<br>')}</div>`).join('')}</div></details>`;
+}
+
 function renderDetail(view, { id }) {
   const l = byId[id];
   const t = TIERS[l.tier];
@@ -664,6 +683,7 @@ function renderDetail(view, { id }) {
     <div class="section"><h2>Specs</h2><div class="box"><div class="kv">${kv.map(([k, v]) => `<div class="k">${k}</div><div>${v}</div>`).join('')}</div>
       ${l.notes ? `<div class="note">${esc(l.notes)}</div>` : ''}
       ${(l.approx || []).length ? `<div class="note"><span class="approx">≈</span> Approximate — not in the manufacturer's spec sheet.</div>` : ''}
+      <div id="moreslot" data-id="${l.id}">${moreHtml(l.id)}</div>
       <div class="note"><a href="${esc(l.url)}" target="_blank" rel="noopener" style="color:var(--accent)">Manufacturer page ↗</a></div>
     </div></div>
 

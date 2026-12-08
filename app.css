@@ -219,6 +219,12 @@ main { max-width: 1100px; margin: 0 auto; padding: 12px 14px 24px; outline: none
 .kv > div { padding: 9px 13px; border-top: 1px solid var(--line); font-size: 14px; }
 .kv > div:nth-child(-n+2) { border-top: 0; }
 .kv .k { color: var(--dim); }
+.more { border-top: 1px solid var(--line); }
+.more > summary { list-style: none; cursor: pointer; padding: 9px 13px; color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; display: flex; align-items: center; gap: 6px; }
+.more > summary::-webkit-details-marker { display: none; }
+.more > summary::after { content: ''; width: 6px; height: 6px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform .15s; }
+.more[open] > summary::after { transform: rotate(-135deg) translateY(-1px); }
+.more .kv > div:nth-child(-n+2) { border-top: 1px solid var(--line); }
 .approx { color: var(--warn); font-weight: 700; }
 .note { font-size: 13px; color: var(--dim); padding: 10px 13px; border-top: 1px solid var(--line); }
 .note:first-child { border-top: 0; }
