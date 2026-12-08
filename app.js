@@ -415,7 +415,7 @@ function renderCatalog(view) {
 
 /* ---------- detail ---------- */
 const ISOS = [100, 200, 400, 640, 800, 1280, 1600, 2500, 3200, 6400];
-const STOPS = [1.4, 2, 2.8, 4, 5.6, 8, 11, 16];
+const STOPS = [1.4, 1.6, 1.8, 2, 2.2, 2.5, 2.8, 3.2, 3.5, 4, 4.5, 5, 5.6, 6.3, 7.1, 8, 9, 10, 11, 13, 14, 16, 18, 20, 22]; // ⅓ stops
 const FPSS = [24, 25, 30, 48, 60, 72, 96, 120, 140, 200, 240, 300, 400, 500, 600, 700, 800];
 function expoControls(extra = '') {
   const sel = (id, vals, cur, fmt) => `<select data-set="${id}">${vals.map((v) => `<option value="${v}"${v === cur ? ' selected' : ''}>${fmt(v)}</option>`).join('')}</select>`;
@@ -429,9 +429,25 @@ function expoControls(extra = '') {
       <span class="needin"><input class="num${SET.need > 0 ? ' ov' : ''}" type="number" inputmode="decimal" min="0" step="any" data-need value="${Math.round(imp() ? luxNeeded() / LUX_FC : luxNeeded())}" aria-label="Light level needed"><i>${imp() ? 'fc' : 'lux'}</i></span></label>
   </div>`;
 }
+// Match the camera to a typed-in light level: pick the T-stop that exposes it correctly at the
+// current ISO; if that runs past the widest or tightest stop, move the ISO (nearest to the current one) until it fits.
+function fitExpo(lux) {
+  const tStop = (iso) => Math.sqrt((lux * shutterT() * iso) / 250);
+  const fits = (n) => n >= STOPS[0] * 2 ** -(1 / 12) && n <= STOPS[STOPS.length - 1] * 2 ** (1 / 12);
+  const base = SET.baseIso || SET.iso; // the ISO the user picked, so it comes back once the level allows
+  let iso = base;
+  if (!fits(tStop(iso))) {
+    const ok = ISOS.filter((i) => fits(tStop(i)));
+    if (ok.length) iso = ok.reduce((b, i) => (Math.abs(Math.log(i / base)) < Math.abs(Math.log(b / base)) ? i : b));
+    else iso = tStop(base) > STOPS[STOPS.length - 1] ? ISOS[0] : ISOS[ISOS.length - 1];
+  }
+  const n = tStop(iso);
+  SET.iso = iso;
+  SET.t = STOPS.reduce((b, x) => (Math.abs(Math.log(x / n)) < Math.abs(Math.log(b / n)) ? x : b));
+}
 function bindExpo(root, rerender) {
   root.querySelectorAll('select[data-set]').forEach((s) => {
-    s.onchange = () => { SET[s.dataset.set] = +s.value; delete SET.need; save('ls.set', SET); rerender(); };
+    s.onchange = () => { SET[s.dataset.set] = +s.value; if (s.dataset.set === 'iso') SET.baseIso = +s.value; delete SET.need; save('ls.set', SET); rerender(); };
   });
   const ni = root.querySelector('[data-need]');
   if (ni) {
@@ -439,7 +455,7 @@ function bindExpo(root, rerender) {
     ni.onkeydown = (e) => { if (e.key === 'Enter') ni.blur(); };
     ni.onchange = () => {
       const v = parseFloat(ni.value);
-      if (v > 0) SET.need = imp() ? v * LUX_FC : v; else delete SET.need;
+      if (v > 0) { SET.need = imp() ? v * LUX_FC : v; fitExpo(SET.need); } else delete SET.need;
       save('ls.set', SET); rerender();
     };
   }
