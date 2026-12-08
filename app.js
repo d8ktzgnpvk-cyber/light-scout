@@ -46,6 +46,9 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const $ = (sel, el = document) => el.querySelector(sel);
 const imgOf = (id) => IMAGES[id] || 'icons/placeholder.svg';
 const imp = () => SET.units === 'imp';
+// Light level unit is its own setting (fc or lux), separate from ft/lb vs metric.
+if (SET.lu !== 'fc' && SET.lu !== 'lux') SET.lu = SET.units === 'imp' ? 'fc' : 'lux';
+const fc = () => SET.lu === 'fc';
 const KG_LB = 2.20462, M_FT = 3.28084, LUX_FC = 10.7639;
 
 const weightKg = (l) => l.headKg ?? l.systemKg ?? null;
@@ -67,8 +70,8 @@ function fmtKg(kg, dec) {
   return `${kg.toFixed(dec ?? (kg < 10 ? 1 : 0))} kg`;
 }
 const fmtDist = (m) => (imp() ? `${Math.round(m * M_FT)} ft` : `${m < 10 ? m.toFixed(1) : Math.round(m)} m`);
-const fmtLux = (lux) => (lux == null ? '—' : imp() ? `${Math.round(lux / LUX_FC).toLocaleString()} fc` : `${Math.round(lux).toLocaleString()} lux`);
-const fmtLuxBoth = (lux) => (imp() ? `${Math.round(lux / LUX_FC).toLocaleString()} fc · ${Math.round(lux).toLocaleString()} lux` : `${Math.round(lux).toLocaleString()} lux · ${Math.round(lux / LUX_FC).toLocaleString()} fc`);
+const fmtLux = (lux) => (lux == null ? '—' : fc() ? `${Math.round(lux / LUX_FC).toLocaleString()} fc` : `${Math.round(lux).toLocaleString()} lux`);
+const fmtLuxBoth = (lux) => (fc() ? `${Math.round(lux / LUX_FC).toLocaleString()} fc · ${Math.round(lux).toLocaleString()} lux` : `${Math.round(lux).toLocaleString()} lux · ${Math.round(lux / LUX_FC).toLocaleString()} fc`);
 const at3 = () => (imp() ? '@ 10 ft' : '@ 3 m');
 // A 3 m reading shown at the label's distance: exactly 10 ft (3.048 m) in imperial, 3 m in metric.
 const atRef = (lux3m) => (lux3m == null ? null : imp() ? lux3m * (3 / (10 / M_FT)) ** 2 : lux3m);
@@ -112,9 +115,9 @@ function outTag(l) {
   if (!OUT_RANGE) { const v = LIGHTS.map(lux3).filter((x) => x > 0); OUT_RANGE = [Math.log(Math.min(...v)), Math.log(Math.max(...v))]; }
   const t = Math.min(1, Math.max(0, (Math.log(lx) - OUT_RANGE[0]) / (OUT_RANGE[1] - OUT_RANGE[0])));
   const L = Math.round(14 + t * 86); // 14% (dimmest) → 100% white (brightest)
-  const v = atRef(lx), n = imp() ? v / LUX_FC : v;
+  const v = atRef(lx), n = fc() ? v / LUX_FC : v;
   const num = n < 10 ? n.toFixed(1) : n < 1000 ? String(Math.round(n)) : `${+(n / 1000).toFixed(n < 9950 ? 1 : 0)}k`; // compact for the small chip
-  const txt = `${num} ${imp() ? 'fc' : 'lux'}`;
+  const txt = `${num} ${fc() ? 'fc' : 'lux'}`;
   return `<span class="tag out" style="background:hsl(0 0% ${L}%);color:${L > 55 ? '#111' : '#eee'}" title="${esc(`${txt} ${at3()} · ${stdPhoto(l).c}`)}">${txt}</span>`;
 }
 function tags(l) {
@@ -424,9 +427,10 @@ function expoControls(extra = '') {
     <label>T-stop ${sel('t', STOPS, SET.t, (v) => `T${v}`)}</label>
     <label>fps ${sel('fps', FPSS, SET.fps, (v) => v)}</label>
     <label>Shutter ${sel('ang', [90, 144, 172.8, 180, 360], SET.ang, (v) => `${v}°`)}</label>
+    <span class="lu"><span>Units</span><span class="seg"><button type="button" data-lu="fc" class="${fc() ? 'on' : ''}">fc</button><button type="button" data-lu="lux" class="${fc() ? '' : 'on'}">lux</button></span></span>
     ${extra}
     <label class="need"><span class="needh">${SET.need > 0 ? '<button type="button" class="needauto" data-act="needauto">↺ auto</button> ' : ''}Need</span>
-      <span class="needin"><input class="num${SET.need > 0 ? ' ov' : ''}" type="number" inputmode="decimal" min="0" step="any" data-need value="${Math.round(imp() ? luxNeeded() / LUX_FC : luxNeeded())}" aria-label="Light level needed"><i>${imp() ? 'fc' : 'lux'}</i></span></label>
+      <span class="needin"><input class="num${SET.need > 0 ? ' ov' : ''}" type="number" inputmode="decimal" min="0" step="any" data-need value="${Math.round(fc() ? luxNeeded() / LUX_FC : luxNeeded())}" aria-label="Light level needed"><i>${fc() ? 'fc' : 'lux'}</i></span></label>
   </div>`;
 }
 // Match the camera to a typed-in light level: pick the T-stop that exposes it correctly at the
@@ -449,13 +453,14 @@ function bindExpo(root, rerender) {
   root.querySelectorAll('select[data-set]').forEach((s) => {
     s.onchange = () => { SET[s.dataset.set] = +s.value; if (s.dataset.set === 'iso') SET.baseIso = +s.value; delete SET.need; save('ls.set', SET); rerender(); };
   });
+  root.querySelectorAll('[data-lu]').forEach((b) => { b.onclick = () => { SET.lu = b.dataset.lu; save('ls.set', SET); rerender(); }; });
   const ni = root.querySelector('[data-need]');
   if (ni) {
     ni.onfocus = () => ni.select();
     ni.onkeydown = (e) => { if (e.key === 'Enter') ni.blur(); };
     ni.onchange = () => {
       const v = parseFloat(ni.value);
-      if (v > 0) { SET.need = imp() ? v * LUX_FC : v; fitExpo(SET.need); } else delete SET.need;
+      if (v > 0) { SET.need = fc() ? v * LUX_FC : v; fitExpo(SET.need); } else delete SET.need;
       save('ls.set', SET); rerender();
     };
   }
