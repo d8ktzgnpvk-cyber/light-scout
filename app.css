@@ -120,7 +120,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 12px 14px 24px; outline: none
 .card.sel { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
 .card-img { aspect-ratio: 1 / 1; background: radial-gradient(circle at 50% 40%, #2c3036, #1d1f23 70%); display: flex; align-items: center; justify-content: center; padding: 10px; }
 .card-img img { max-height: 100%; object-fit: contain; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .45)); }
-.card-body { padding: 9px 11px 4px; flex: 1; display: flex; flex-direction: column; gap: 4px; }
+.card-body { padding: 9px 8px 4px; flex: 1; display: flex; flex-direction: column; gap: 4px; }
 .card .brand { font-size: 11px; color: var(--dim); text-transform: uppercase; letter-spacing: .06em; }
 .card .model { font-weight: 650; font-size: 15px; line-height: 1.2; }
 .card .specs { font-size: 12px; color: var(--dim); }
@@ -407,3 +407,8 @@ h1 .len { font-size: 13px; vertical-align: 4px; }
 }
 .btn.ghost.photobtn:not([disabled]) .ico { stroke: #ffc979; }
 .btn.ghost.photobtn:not([disabled]):active { filter: brightness(1.2); }
+.tierrow { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 4px; }
+.tierrow .tier { gap: 3px; font-size: 11px; letter-spacing: -.01em; white-space: nowrap; }
+.tierrow .bars { gap: 1.5px; }
+.tierrow .bars i { width: 4px; height: 10px; }
+.tierrow .tag.out { font-size: 9px; font-weight: 700; padding: 1px 4px; border-radius: 4px; letter-spacing: .01em; }

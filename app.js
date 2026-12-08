@@ -113,7 +113,8 @@ function outTag(l) {
   const t = Math.min(1, Math.max(0, (Math.log(lx) - OUT_RANGE[0]) / (OUT_RANGE[1] - OUT_RANGE[0])));
   const L = Math.round(14 + t * 86); // 14% (dimmest) → 100% white (brightest)
   const v = atRef(lx), n = imp() ? v / LUX_FC : v;
-  const txt = `${n < 10 ? n.toFixed(1) : Math.round(n).toLocaleString()} ${imp() ? 'fc' : 'lux'}`;
+  const num = n < 10 ? n.toFixed(1) : n < 1000 ? String(Math.round(n)) : `${+(n / 1000).toFixed(n < 9950 ? 1 : 0)}k`; // compact for the small chip
+  const txt = `${num} ${imp() ? 'fc' : 'lux'}`;
   return `<span class="tag out" style="background:hsl(0 0% ${L}%);color:${L > 55 ? '#111' : '#eee'}" title="${esc(`${txt} ${at3()} · ${stdPhoto(l).c}`)}">${txt}</span>`;
 }
 function tags(l) {
@@ -124,9 +125,9 @@ function tags(l) {
     bicolor: ['bi', `BI ${cctShort(l)}`],
     fullcolor: ['full', `${emitter(l)} ${cctShort(l)}`],
   }[l.color];
-  return `<span class="tags"><span class="tag ${src[0]}">${src[1]}</span><span class="tag ${col[0]}" title="${esc(colorStr(l))}${l.engine ? ' · ' + esc(l.engine) : ''}">${esc(col[1])}</span>${outTag(l)}</span>`;
+  return `<span class="tags"><span class="tag ${src[0]}">${src[1]}</span><span class="tag ${col[0]}" title="${esc(colorStr(l))}${l.engine ? ' · ' + esc(l.engine) : ''}">${esc(col[1])}</span></span>`;
 }
-const bars = (n, big) => `<span class="tier${big ? ' big' : ''}"><span class="bars">${[1, 2, 3, 4, 5, 6].map((i) => `<i class="${i <= n ? 'f' : ''}"></i>`).join('')}</span>${esc(TIERS[n].label)}</span>`;
+const bars = (n, big, short) => `<span class="tier${big ? ' big' : ''}"><span class="bars">${[1, 2, 3, 4, 5, 6].map((i) => `<i class="${i <= n ? 'f' : ''}"></i>`).join('')}</span>${esc(short ? TIERS[n].label.split(' / ')[0] : TIERS[n].label)}</span>`;
 
 /* Exposure: incident-meter equation E = C·N²/(t·ISO), C = 250 (lux). */
 const shutterT = () => SET.ang / 360 / SET.fps;
@@ -336,7 +337,7 @@ function card(l) {
       <span class="brand">${esc(l.brand)} · ${esc(l.series)}</span>
       <span class="model">${esc(l.model)}${lenTag(l)}</span>
       ${tags(l)}
-      ${bars(l.tier)}
+      <span class="tierrow">${bars(l.tier, false, true)}${outTag(l)}</span>
       <span class="specs">${esc(specs)}</span>
       ${F.view === 'list' && lx ? `<span class="out num">${fmtAt3(lx)} ${at3()} <span class="faint">(${esc(stdPhoto(l).c)})</span></span>` : ''}
     </a>
