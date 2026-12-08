@@ -8,6 +8,7 @@ const IMAGES = window.IMAGES || {};
 const byId = Object.fromEntries(LIGHTS.map((l) => [l.id, l]));
 const accById = Object.fromEntries(ACCS.map((a) => [a.id, a]));
 const MAX_CMP = 6;
+const CMP_SRC = {}; // detail page: which source's closest comparison is showing, per light
 const CIRCUIT_A = 16; // usable continuous amps on a 20A, 120V circuit (80% rule)
 
 /* ---------- vocab ---------- */
@@ -543,8 +544,8 @@ function renderDetail(view, { id }) {
   accs.forEach((a) => { (groups[a.type] = groups[a.type] || []).push(a); });
   // Closest matches of the same source first, then the other two sources (HMI → LED, Tungsten; Tungsten → LED, HMI; LED → HMI, Tungsten).
   const OTHER_SRC = { HMI: ['LED', 'Tungsten'], Tungsten: ['LED', 'HMI'], LED: ['HMI', 'Tungsten'] };
-  const matchSets = [l.source, ...(OTHER_SRC[l.source] || [])].map((src) => ({ src, list: closestMatches(l, 6, src) })).filter((g) => g.list.length);
-  const matches = matchSets[0] ? matchSets[0].list : [];
+  const matchSets = [l.source, ...(OTHER_SRC[l.source] || [])].map((src) => ({ src, list: closestMatches(l, MAX_CMP - 1, src) })).filter((g) => g.list.length);
+  const curSrc = matchSets.some((g) => g.src === CMP_SRC[l.id]) ? CMP_SRC[l.id] : matchSets[0]?.src;
   const matchRow = (m) => `<div class="match">
           <a class="mi" href="#/light/${m.l.id}"><img loading="lazy" src="${esc(imgOf(m.l.id))}" alt=""></a>
           <a class="mt" href="#/light/${m.l.id}"><span class="faint">${esc(m.l.brand)}</span> <b>${esc(m.l.model)}</b>${lenTag(m.l)}
@@ -553,8 +554,6 @@ function renderDetail(view, { id }) {
             <span class="mc">${esc(COLOR[m.l.color])} ${esc(cctStr(m.l))}</span>${cctBar(m.l, l)}</a>
           <button class="btn small ghost" data-act="cmp" data-id="${m.l.id}">${CMP.includes(m.l.id) ? '✓' : '+'} Compare</button>
         </div>`;
-  const matchBox = (list, head = '') => `<div class="box">${head}${list.slice(0, 3).map(matchRow).join('')}
-        ${list.length > 3 ? `<div class="moreitems">${list.slice(3).map(matchRow).join('')}</div><button type="button" class="morebtn" onclick="this.closest('.box').classList.toggle('open')"><span class="sm-more">Show ${list.length - 3} more</span><span class="sm-less">Show less</span></button>` : ''}</div>`;
 
   view.innerHTML = `
     ${backBtn()}
@@ -595,11 +594,22 @@ function renderDetail(view, { id }) {
       </div></div>`).join('') : '<div class="box"><div class="note">No dedicated modifiers in our list yet.</div></div>'}
     </div>
 
-    ${matchSets.map((g, i) => `<div class="section"><h2>Closest ${g.src === 'Tungsten' ? 'tungsten' : g.src} comparison</h2>
-      ${matchBox(g.list, i === 0 ? `<div class="match me">${cctBar(l)}<span class="faint">${esc(nameTxt(l))} · ${esc(FORM[l.form])} · ${fidelity(l) != null ? `${l.tlci != null ? 'TLCI' : 'CRI'} ${fidelity(l)}` : 'fidelity n/a'} · ${esc(cctStr(l))}</span></div>` : '')}
-      ${i === 0 ? `<button class="btn" style="width:100%;margin-top:10px" data-act="cmp-set" data-ids="${[l.id, ...matches.slice(0, MAX_CMP - 1).map((m) => m.l.id)].join(',')}">Compare ${esc(l.model)} with top ${Math.min(matches.length, MAX_CMP - 1)}</button>` : ''}
-    </div>`).join('')}`;
+    ${matchSets.length ? `<div class="section" id="cmpSec"><h2 class="cmph2">Closest
+      <span class="cmpsw" role="tablist">${matchSets.map((g) => `<button type="button" role="tab" class="chip tc ${CHIPCLS.source[g.src]}${g.src === curSrc ? ' on' : ''}" data-src="${g.src}" aria-selected="${g.src === curSrc}">${g.src === 'Tungsten' ? 'TUNG' : g.src}</button>`).join('')}</span>
+      comparison</h2>
+      ${matchSets.map((g) => `<div class="cmpset" data-src="${g.src}"${g.src === curSrc ? '' : ' hidden'}>
+        <div class="box"><div class="match me">${cctBar(l)}<span class="faint">${esc(nameTxt(l))} · ${esc(FORM[l.form])} · ${fidelity(l) != null ? `${l.tlci != null ? 'TLCI' : 'CRI'} ${fidelity(l)}` : 'fidelity n/a'} · ${esc(cctStr(l))}</span></div>${g.list.map(matchRow).join('')}</div>
+        <button class="btn" style="width:100%;margin-top:10px" data-act="cmp-set" data-ids="${[l.id, ...g.list.map((m) => m.l.id)].join(',')}">Compare ${esc(l.model)} with these ${g.list.length}</button>
+      </div>`).join('')}
+    </div>` : ''}`;
 
+  const sw = view.querySelector('.cmpsw');
+  if (sw) sw.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-src]'); if (!b) return;
+    CMP_SRC[l.id] = b.dataset.src;
+    sw.querySelectorAll('[data-src]').forEach((x) => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-selected', on); });
+    view.querySelectorAll('.cmpset').forEach((x) => { x.hidden = x.dataset.src !== b.dataset.src; });
+  });
   bindExpo(view, () => { const y = window.scrollY; renderDetail(view, { id }); window.scrollTo(0, y); });
 }
 
