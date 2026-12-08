@@ -445,3 +445,14 @@ h1 .len { font-size: 13px; vertical-align: 4px; }
 .srcbar .chip { justify-content: center; padding: 7px 8px; border-radius: 10px; font-size: 13px; font-weight: 700; letter-spacing: .04em; }
 .srcbar .chip.tc.on::before { content: none; }
 .srcbar .chip.tc.on { box-shadow: 0 0 0 2px var(--accent); }
+
+/* iPhone Safari layout hardening: keep the detail page inside the screen */
+main { overflow-x: clip; }
+.hero { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 760px) { .hero { grid-template-columns: 380px minmax(0, 1fr); } }
+.hero > * { min-width: 0; }
+.hero-img { position: relative; width: 100%; }
+.hero-img img { position: absolute; top: 18px; left: 18px; width: calc(100% - 36px); height: calc(100% - 36px); max-height: none; object-fit: contain; }
+.section, .box { min-width: 0; max-width: 100%; }
+.expo > * { min-width: 0; }
+.expo select { max-width: 100%; }
