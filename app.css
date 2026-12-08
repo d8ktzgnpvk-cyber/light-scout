@@ -398,3 +398,12 @@ h1 .len { font-size: 13px; vertical-align: 4px; }
 
 .expo .photobtn { margin-left: auto; align-self: flex-end; padding: 8px 12px; font-size: 12px; font-weight: 700; letter-spacing: .04em; white-space: nowrap; }
 .expo .photobtn + .need { margin-left: 12px; }
+/* FULL PHOTOMETRICS: warm-to-cool beam gradient so it stands out from the plain buttons. */
+.btn.ghost.photobtn:not([disabled]) {
+  color: #fff; font-weight: 750; letter-spacing: .03em; border: 1px solid transparent;
+  background: linear-gradient(100deg, #5a3a0c, #2a2f3a 50%, #0f3a56) padding-box,
+              linear-gradient(100deg, #ffb43c, #8fd8ff) border-box;
+  box-shadow: 0 0 14px rgba(255, 180, 60, .18), 0 0 14px rgba(143, 216, 255, .12);
+}
+.btn.ghost.photobtn:not([disabled]) .ico { stroke: #ffc979; }
+.btn.ghost.photobtn:not([disabled]):active { filter: brightness(1.2); }
