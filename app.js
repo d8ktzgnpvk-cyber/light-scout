@@ -274,7 +274,7 @@ const CHIPCLS = {
 };
 const GROUPS = [
   { k: 'tier', label: 'Brightness', opts: TIERS.slice(1).map((t) => [String(t.n), t.label, t.eq]) },
-  { k: 'brand', label: 'Brand', opts: [['Aputure', 'Aputure'], ['NANLUX', 'NANLUX'], ['ARRI', 'ARRI'], ['Litepanels', 'Litepanels'], ['Astera', 'Astera'], ['LiteGear', 'LiteGear'], ['NANLITE', 'NANLITE']] },
+  { k: 'brand', label: 'Brand', opts: [['Aputure', 'Aputure'], ['NANLUX', 'NANLUX'], ['ARRI', 'ARRI'], ['Litepanels', 'Litepanels'], ['Astera', 'Astera'], ['LiteGear', 'LiteGear'], ['NANLITE', 'NANLITE'], ['Mole-Richardson', 'Mole-Richardson']] },
   { k: 'source', label: 'Source', opts: [['Tungsten', 'Tungsten', '3200K'], ['HMI', 'HMI', 'daylight'], ['LED', 'LED', 'varies by fixture']] },
   { k: 'color', label: 'Color', opts: [['tungsten', 'Tungsten', '3200K'], ['bicolor', 'Bi-color', 'tungsten ↔ daylight'], ['daylight', 'Daylight', '5600K fixed'], ['fullcolor', 'Full color', 'CCT + RGB / gels']] },
   { k: 'emit', label: 'Emitter type (full color)', opts: EMITTERS.map(([k, hint]) => [k, k, hint]) },
@@ -457,7 +457,7 @@ function renderDetail(view, { id }) {
 
   const photoRows = l.photo.map((p) => {
     const lx = norm3(p);
-    return `<tr class="${p.std ? 'std' : ''}"><td>${esc(p.c)}<span class="faint" style="display:block;font-size:11px">${p.d !== 3 ? `≈ converted from ${p.lux.toLocaleString()} lux @ ${p.d} m` : `${p.lux.toLocaleString()} lux @ 3 m`}</span></td>
+    return `<tr class="${p.std ? 'std' : ''}"><td>${esc(p.c)}<span class="faint" style="display:block;font-size:11px">${p.src ? `Published: ${esc(p.src)}` : p.d !== 3 ? `≈ converted from ${p.lux.toLocaleString()} lux @ ${p.d} m` : `${p.lux.toLocaleString()} lux @ 3 m`}</span></td>
       <td class="n num">${fmtAt3(lx)}</td><td class="n num">${fmtDist(throwM(lx))}</td></tr>`;
   }).join('');
 

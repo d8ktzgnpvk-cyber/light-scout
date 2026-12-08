@@ -32,6 +32,10 @@ function resolveUrl(src) {
   if (src.includes('nanlux.com/release/') || src.includes('nanlite.com/release/')) {
     return src.split('?')[0] + `?x-oss-process=image/resize,w_${WIDTH}`;
   }
+  if (src.includes('static.wixstatic.com/media/') && !src.includes('/v1/')) { // Mole-Richardson (Wix): ask for a phone-sized copy
+    const file = src.split('/media/')[1];
+    return `${src}/v1/fit/w_${WIDTH},h_${WIDTH},q_85/${file.replace(/~/g, '_')}`;
+  }
   return src;
 }
 
