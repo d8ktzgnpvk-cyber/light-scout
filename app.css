@@ -449,6 +449,13 @@ h1 .len { font-size: 13px; vertical-align: 4px; }
 .expo .lu .seg button { padding: 7px 11px; font-size: 14px; }
 .back { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: inline-block; }
 
+/* Step 1 panel: brightness + source, the first thing to pick */
+.step1 { margin-top: 12px; padding: 12px 12px 12px; border-radius: 16px; background: linear-gradient(180deg, rgba(255,180,60,.07), rgba(255,180,60,.02)); border: 1px solid rgba(255,180,60,.38); box-shadow: 0 0 0 1px rgba(255,180,60,.06), 0 6px 24px rgba(255,180,60,.06); }
+.stephd { display: flex; align-items: center; gap: 9px; }
+.stepn { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-size: 13px; font-weight: 800; display: grid; place-items: center; }
+.steptx { font-size: 14px; color: var(--dim); }
+.steptx b { color: var(--accent); font-weight: 750; text-transform: uppercase; letter-spacing: .06em; font-size: 12px; margin-right: 6px; }
+.step1 .quick { padding-top: 10px; }
 /* Tungsten / HMI / LED quick toggles, under the brightness chips */
 .srcbar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding-top: 6px; }
 .srcbar .chip { justify-content: center; padding: 7px 8px; border-radius: 10px; font-size: 13px; font-weight: 700; letter-spacing: .04em; }

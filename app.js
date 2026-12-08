@@ -479,8 +479,11 @@ function renderCatalog(view) {
       <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
         <input id="q" type="search" placeholder="Search lights…" value="${esc(F.q)}" autocomplete="off" enterkeyhint="search"></label>
     </div>
+    <section class="step1" aria-labelledby="step1hd">
+      <div class="stephd" id="step1hd"><span class="stepn">1</span><span class="steptx"><b>Start here</b> How bright, and what source?</span></div>
     <div class="quick" id="quick">${TIERS.slice(1).map((t) => `<button type="button" class="chip" data-g="tier" data-v="${t.n}">${esc(t.label)}<small>${esc(t.eq)}</small></button>`).join('')}</div>
     <div class="srcbar">${[['Tungsten', 'TUNG'], ['HMI', 'HMI'], ['LED', 'LED']].map(([v, lab]) => `<button type="button" class="chip tc ${CHIPCLS.source[v]}" data-g="source" data-v="${v}" aria-label="${v} only">${lab}</button>`).join('')}</div>
+    </section>
     <div class="resultbar">
       <span class="fleft"><button class="fbtn${F.open ? ' on' : ''}" id="ftoggle" type="button" aria-expanded="${F.open}">
         <svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filters <span class="countpill" id="fcount"></span></button>
