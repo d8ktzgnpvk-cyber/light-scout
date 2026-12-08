@@ -22,6 +22,37 @@ alter table public.packages enable row level security;
 -- Let signed-in users reach the table through the Data API (RLS above still limits them to their own rows).
 grant select, insert, update, delete on public.packages to authenticated;
 
+-- Projects (v79): each package can belong to a project, keeps saved versions and a log of when it was shared.
+alter table public.packages add column if not exists project  text  not null default '';
+alter table public.packages add column if not exists versions jsonb not null default '[]'::jsonb;
+alter table public.packages add column if not exists shares   jsonb not null default '[]'::jsonb;
+
+create table if not exists public.projects (
+  user_id  uuid    not null default auth.uid() references auth.users (id) on delete cascade,
+  id       text    not null,
+  name     text    not null default '',
+  notes    text    not null default '',
+  created  bigint  not null default 0,
+  updated  bigint  not null default 0,
+  deleted  boolean not null default false,
+  primary key (user_id, id)
+);
+alter table public.projects enable row level security;
+grant select, insert, update, delete on public.projects to authenticated;
+
+drop policy if exists "Users read own projects" on public.projects;
+create policy "Users read own projects" on public.projects
+  for select to authenticated using (user_id = (select auth.uid()));
+drop policy if exists "Users add own projects" on public.projects;
+create policy "Users add own projects" on public.projects
+  for insert to authenticated with check (user_id = (select auth.uid()));
+drop policy if exists "Users change own projects" on public.projects;
+create policy "Users change own projects" on public.projects
+  for update to authenticated using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()));
+drop policy if exists "Users remove own projects" on public.projects;
+create policy "Users remove own projects" on public.projects
+  for delete to authenticated using (user_id = (select auth.uid()));
+
 drop policy if exists "Users read own packages" on public.packages;
 create policy "Users read own packages" on public.packages
   for select to authenticated using (user_id = (select auth.uid()));
@@ -39,7 +70,7 @@ create policy "Users remove own packages" on public.packages
   for delete to authenticated using (user_id = (select auth.uid()));
 
 -- In-app "Delete account" (required by the App Store): removes the user and,
--- through the foreign key above, all of their packages.
+-- through the foreign keys above, all of their projects and packages.
 create or replace function public.delete_my_account()
 returns void
 language plpgsql

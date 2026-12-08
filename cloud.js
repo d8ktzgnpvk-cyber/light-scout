@@ -105,10 +105,13 @@
     setSess(null);
   }
 
-  // Packages table
-  const COLS = 'id,name,notes,items,created,updated,deleted';
-  const pullPackages = () => api(`/rest/v1/packages?select=${COLS}`, { auth: true });
-  const pushPackages = (rows) => (rows.length ? api('/rest/v1/packages?on_conflict=user_id,id', {
+  // Synced tables (row-level security limits each user to their own rows)
+  const COLS = {
+    packages: 'id,name,notes,project,items,versions,shares,created,updated,deleted',
+    projects: 'id,name,notes,created,updated,deleted',
+  };
+  const pull = (table) => api(`/rest/v1/${table}?select=${COLS[table]}`, { auth: true });
+  const push = (table, rows) => (rows.length ? api(`/rest/v1/${table}?on_conflict=user_id,id`, {
     method: 'POST', auth: true, body: rows.map((r) => ({ ...r, user_id: sess.user.id })),
     headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
   }) : Promise.resolve());
@@ -119,6 +122,6 @@
     user: () => (sess ? sess.user : null),
     onChange: (f) => subs.add(f),
     sendCode, verifyCode, signInWithGoogle, finishRedirect, signOut, deleteAccount,
-    pullPackages, pushPackages,
+    pull, push,
   };
 })();

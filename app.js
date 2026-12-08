@@ -47,8 +47,15 @@ const PKGS = (() => {
   const now = Date.now();
   return { list: old && (old.items?.length || old.name || old.notes) ? [{ id: newPkgId(), name: old.name || '', notes: old.notes || '', items: old.items || [], created: now, updated: now }] : [] };
 })();
-PKGS.list.forEach((p) => { p.items = (p.items || []).filter((it) => byId[it.id]); });
+// Each package can belong to a project (project id or ''), keeps saved versions ({ n, at, label, items, notes })
+// and a log of when it was shared ({ at, how, v, to }).
+PKGS.list.forEach((p) => {
+  p.items = (p.items || []).filter((it) => byId[it.id]);
+  p.project = p.project || ''; p.versions = p.versions || []; p.shares = p.shares || [];
+});
 PKGS.gone = PKGS.gone || []; // deleted package ids + when, so the deletion syncs to other devices
+PKGS.projects = PKGS.projects || []; // { id, name, notes, created, updated }
+PKGS.goneProj = PKGS.goneProj || [];
 const CMPSORT = { k: null, dir: -1, diff: false };
 
 /* ---------- helpers ---------- */
@@ -256,10 +263,112 @@ const pkgsByRecent = () => [...PKGS.list].sort((a, b) => b.updated - a.updated);
 const pkgTitle = (p) => (p.name || '').trim() || 'Untitled package';
 const pkgFixtures = (p) => p.items.reduce((n, it) => n + it.qty, 0);
 const shortDate = (t) => new Date(t).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: new Date(t).getFullYear() === new Date().getFullYear() ? undefined : 'numeric' });
-function createPkg(name = '', from = null) {
+const clone = (x) => JSON.parse(JSON.stringify(x));
+
+/* Projects: a job (e.g. a commercial) holding packages such as Main unit, 2nd unit, Stage 5 or a location. */
+const newProjId = () => `j${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+const projById = (id) => PKGS.projects.find((j) => j.id === id);
+const projTitle = (j) => (j && (j.name || '').trim()) || 'Untitled project';
+const projOf = (p) => (p.project && projById(p.project) ? p.project : ''); // a project deleted elsewhere leaves its packages unfiled
+const pkgsIn = (pid) => PKGS.list.filter((p) => projOf(p) === pid).sort((a, b) => a.created - b.created);
+const projActivity = (j) => Math.max(j.updated, ...pkgsIn(j.id).map((p) => p.updated));
+const projectsByRecent = () => [...PKGS.projects].sort((a, b) => projActivity(b) - projActivity(a));
+const fullTitle = (p) => (projOf(p) ? `${projTitle(projById(projOf(p)))} · ${pkgTitle(p)}` : pkgTitle(p));
+const lastProj = () => { const id = localStorage.getItem('ls.lastProj') || ''; return projById(id) ? id : ''; };
+const setLastProj = (id) => { try { localStorage.setItem('ls.lastProj', id || ''); } catch { /* private mode */ } };
+function createProject(name = '') {
   const now = Date.now();
-  const p = { id: newPkgId(), name, notes: from ? from.notes || '' : '', items: from ? JSON.parse(JSON.stringify(from.items)) : [], created: now, updated: now };
-  PKGS.list.push(p); savePkgs(); return p;
+  const j = { id: newProjId(), name, notes: '', created: now, updated: now };
+  PKGS.projects.push(j); setLastProj(j.id); savePkgs(); return j;
+}
+function deleteProject(j, withPkgs) {
+  pkgsIn(j.id).forEach((p) => { if (withPkgs) deletePkg(p); else { p.project = ''; p.updated = Date.now(); } });
+  PKGS.projects.splice(PKGS.projects.indexOf(j), 1);
+  PKGS.goneProj.push({ id: j.id, updated: Date.now() });
+  savePkgs();
+}
+
+function createPkg(name = '', from = null, project = lastProj()) {
+  const now = Date.now();
+  const p = { id: newPkgId(), name, notes: from ? from.notes || '' : '', items: from ? clone(from.items) : [], project, versions: [], shares: [], created: now, updated: now };
+  PKGS.list.push(p); if (project) setLastProj(project); savePkgs(); return p;
+}
+
+/* Versions: a snapshot of the list is saved each time it is shared (or by hand), so earlier versions can be
+   viewed, compared and restored. "Current" is the list being edited. */
+const snapOf = (p) => ({ items: clone(p.items), notes: p.notes || '' });
+const sameSnap = (a, b) => JSON.stringify([a.items, a.notes || '']) === JSON.stringify([b.items, b.notes || '']);
+const lastVer = (p) => p.versions[p.versions.length - 1] || null;
+const isDirty = (p) => !lastVer(p) || !sameSnap(snapOf(p), lastVer(p));
+const nextVerN = (p) => (isDirty(p) ? (lastVer(p)?.n || 0) + 1 : lastVer(p).n);
+const verOf = (p, n) => (n === 'now' ? { n: 'now', at: p.updated, label: '', ...snapOf(p) } : p.versions.find((v) => v.n === +n) || null);
+const sentOf = (p, n) => p.shares.filter((s) => s.v === n);
+const fmtWhen = (t) => new Date(t).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+function saveVersion(p, label = '') {
+  if (!isDirty(p)) { if (label && !lastVer(p).label) { lastVer(p).label = label; touchPkg(p); } return lastVer(p); }
+  const v = { n: (lastVer(p)?.n || 0) + 1, at: Date.now(), label, ...snapOf(p) };
+  p.versions.push(v); touchPkg(p); return v;
+}
+function logShare(p, how) {
+  const v = saveVersion(p);
+  p.shares.push({ at: Date.now(), how, v: v.n, to: '' }); touchPkg(p);
+  toast(`Version ${v.n} logged as sent`);
+  if (['pkgedit', 'version'].includes(currentRoute().name)) { const y = window.scrollY; render(); window.scrollTo(0, y); }
+}
+
+// Small bottom sheets: ask for one line of text, or choose one of a few options. Resolve null when dismissed.
+function askText({ title, placeholder = '', value = '', ok = 'Save', hint = '' }) {
+  return new Promise((resolve) => {
+    const el = document.createElement('div');
+    el.className = 'sheetwrap';
+    el.innerHTML = `<div class="sheet" role="dialog" aria-label="${esc(title)}">
+      <div class="sheethead"><b>${esc(title)}</b><button class="xbtn" data-s="close" aria-label="Close">×</button></div>
+      <form class="pknew"><input id="asktext" placeholder="${esc(placeholder)}" value="${esc(value)}" autocomplete="off" enterkeyhint="done"><button class="btn" type="submit">${esc(ok)}</button></form>
+      ${hint ? `<p class="hint" style="margin:0 2px 8px">${esc(hint)}</p>` : ''}</div>`;
+    document.body.appendChild(el);
+    requestAnimationFrame(() => el.classList.add('open'));
+    const inp = el.querySelector('#asktext');
+    setTimeout(() => inp.focus(), 250);
+    let done = false;
+    const close = (v) => { if (done) return; done = true; el.classList.remove('open'); setTimeout(() => el.remove(), 200); resolve(v); };
+    el.querySelector('form').onsubmit = (e) => { e.preventDefault(); close(inp.value.trim()); };
+    el.onclick = (e) => { if (e.target === el || e.target.closest('[data-s="close"]')) close(null); };
+  });
+}
+function chooseSheet(title, opts) {
+  return new Promise((resolve) => {
+    const el = document.createElement('div');
+    el.className = 'sheetwrap';
+    el.innerHTML = `<div class="sheet" role="dialog" aria-label="${esc(title)}">
+      <div class="sheethead"><b>${esc(title)}</b><button class="xbtn" data-s="close" aria-label="Close">×</button></div>
+      ${opts.map((o) => `<button class="sopt" data-k="${esc(o.k)}"><span class="sic"${o.danger ? ' style="color:var(--warn)"' : ''}>${o.icon || '•'}</span><span><b${o.danger ? ' style="color:var(--warn)"' : ''}>${esc(o.label)}</b>${o.sub ? `<small>${esc(o.sub)}</small>` : ''}</span></button>`).join('')}</div>`;
+    document.body.appendChild(el);
+    requestAnimationFrame(() => el.classList.add('open'));
+    let done = false;
+    const close = (v) => { if (done) return; done = true; el.classList.remove('open'); setTimeout(() => el.remove(), 200); resolve(v); };
+    el.onclick = (e) => {
+      if (e.target === el || e.target.closest('[data-s="close"]')) return close(null);
+      const b = e.target.closest('[data-k]'); if (b) close(b.dataset.k);
+    };
+  });
+}
+// <select> of projects with "+ New project…" at the end. `extra` adds a "New project “name”" choice (for imports).
+function projOptions(sel, extra = '') {
+  return `<option value="">No project</option>${projectsByRecent().map((j) => `<option value="${j.id}"${j.id === sel ? ' selected' : ''}>${esc(projTitle(j))}</option>`).join('')}${extra ? `<option value="__mk" selected>New project “${esc(extra)}”</option>` : ''}<option value="__new">+ New project…</option>`;
+}
+function wireProjSelect(sel, onPick) {
+  let prev = sel.value;
+  sel.onchange = async () => {
+    if (sel.value === '__new') {
+      const name = await askText({ title: 'New project', placeholder: 'e.g. Taco Bell commercial', ok: 'Create' });
+      if (!name) { sel.value = prev; return; }
+      const j = createProject(name);
+      sel.innerHTML = projOptions(j.id);
+    }
+    prev = sel.value;
+    if (sel.value !== '__mk') setLastProj(sel.value);
+    onPick(sel.value);
+  };
 }
 function deletePkg(p) {
   PKGS.list.splice(PKGS.list.indexOf(p), 1);
@@ -278,21 +387,25 @@ function addToPkg(p, id, qty = 1) {
 function openPkgPicker({ title, has = () => 0, onPick }) {
   const el = document.createElement('div');
   el.className = 'sheetwrap';
-  const list = pkgsByRecent();
+  const list = PKGS.list;
+  // Packages grouped by project (most recently active first), unfiled ones last.
+  const groups = [...projectsByRecent().map((j) => [projTitle(j), pkgsIn(j.id)]), ['No project', pkgsIn('')]].filter((g) => g[1].length);
   el.innerHTML = `<div class="sheet pkpick" role="dialog" aria-label="${esc(title)}">
     <div class="sheethead"><b>${esc(title)}</b><button class="xbtn" data-s="close" aria-label="Close">×</button></div>
-    <form class="pknew"><input id="pknewname" placeholder="New package name" autocomplete="off" enterkeyhint="done"><button class="btn" type="submit">+ New</button></form>
-    ${list.length ? `<div class="pklabel">Saved packages</div><div class="pklist">${list.map((p) => { const n = has(p); return `<button class="sopt" data-pid="${p.id}">
-      <span class="sic">${pkgFixtures(p)}</span><span><b>${esc(pkgTitle(p))}</b><small>${pkgFixtures(p)} fixture${pkgFixtures(p) === 1 ? '' : 's'} · ${shortDate(p.updated)}${n ? ` · <span class="pkhas">already has ${n}</span>` : ''}</small></span></button>`; }).join('')}</div>` : '<p class="hint" style="margin:6px 2px 4px">No saved packages yet — name your first one above.</p>'}
+    <form class="pknew pknew2"><select class="pkpsel" id="pknewproj" aria-label="Project">${projOptions(lastProj())}</select>
+      <span class="pknewrow"><input id="pknewname" placeholder="New package (e.g. Main unit)" autocomplete="off" enterkeyhint="done"><button class="btn" type="submit">+ New</button></span></form>
+    ${list.length ? `<div class="pklist">${groups.map(([gt, ps]) => `<div class="pklabel">${esc(gt)}</div>${ps.map((p) => { const n = has(p); return `<button class="sopt" data-pid="${p.id}">
+      <span class="sic">${pkgFixtures(p)}</span><span><b>${esc(pkgTitle(p))}</b><small>${pkgFixtures(p)} fixture${pkgFixtures(p) === 1 ? '' : 's'} · ${shortDate(p.updated)}${n ? ` · <span class="pkhas">already has ${n}</span>` : ''}</small></span></button>`; }).join('')}`).join('')}</div>` : '<p class="hint" style="margin:6px 2px 4px">No saved packages yet — name your first one above.</p>'}
   </div>`;
   document.body.appendChild(el);
   requestAnimationFrame(() => el.classList.add('open'));
   const close = () => { el.classList.remove('open'); setTimeout(() => el.remove(), 200); };
   if (!list.length) setTimeout(() => el.querySelector('#pknewname').focus(), 250);
+  wireProjSelect(el.querySelector('#pknewproj'), () => {});
   el.querySelector('.pknew').onsubmit = (e) => {
     e.preventDefault();
     const name = el.querySelector('#pknewname').value.trim() || `Package ${PKGS.list.length + 1}`;
-    close(); onPick(createPkg(name), true);
+    close(); onPick(createPkg(name, null, el.querySelector('#pknewproj').value), true);
   };
   el.onclick = (e) => {
     if (e.target === el || e.target.closest('[data-s="close"]')) return close();
@@ -335,7 +448,12 @@ function currentRoute(hash = location.hash) {
   if (a === 'light' && byId[b]) return { name: 'detail', id: b };
   if (a === 'compare') return { name: 'compare' };
   if (a === 'account') return { name: 'account' };
-  if (a === 'package' && b && pkgById(b)) return { name: 'pkgedit', id: b };
+  if (a === 'project' && b && projById(b)) return { name: 'project', id: b };
+  if (a === 'package' && b && pkgById(b)) {
+    if (parts[2] === 'v' && pkgById(b).versions.some((v) => v.n === +parts[3])) return { name: 'version', id: b, n: +parts[3] };
+    if (parts[2] === 'compare') return { name: 'vdiff', id: b, a: parts[3] || '', b: parts[4] || '' };
+    return { name: 'pkgedit', id: b };
+  }
   if (a === 'package') return { name: 'package' };
   if (a === 'pkg' && b) return { name: 'shared', data: parts.slice(1).join('/') };
   return { name: 'catalog' };
@@ -345,12 +463,17 @@ let lastRouteKey = '';
 // In-app navigation trail, so Back can say where it goes.
 const NAV = [];
 function routeLabel(r) {
-  return { catalog: 'Lights', detail: r.id && byId[r.id] ? byId[r.id].model : 'Light', photo: 'Photometrics', compare: 'Compare', package: 'Packages', pkgedit: r.id && pkgById(r.id) ? pkgTitle(pkgById(r.id)) : 'Package', shared: 'Shared package', account: 'Account' }[r.name];
+  return { catalog: 'Lights', detail: r.id && byId[r.id] ? byId[r.id].model : 'Light', photo: 'Photometrics', compare: 'Compare', package: 'Packages', pkgedit: r.id && pkgById(r.id) ? pkgTitle(pkgById(r.id)) : 'Package', shared: 'Shared package', account: 'Account',
+    project: r.id && projById(r.id) ? projTitle(projById(r.id)) : 'Project', version: `Version ${r.n}`, vdiff: 'Compare versions' }[r.name];
 }
 function backTarget() {
   if (NAV.length > 1) return { hash: NAV[NAV.length - 2], hist: true };
   const r = currentRoute();
-  return { hash: r.name === 'photo' ? `#/light/${r.id}` : r.name === 'pkgedit' ? '#/package' : '#/', hist: false };
+  const up = r.name === 'photo' ? `#/light/${r.id}`
+    : r.name === 'version' || r.name === 'vdiff' ? `#/package/${r.id}`
+    : r.name === 'pkgedit' ? (projOf(pkgById(r.id)) ? `#/project/${projOf(pkgById(r.id))}` : '#/package')
+    : r.name === 'project' ? '#/package' : '#/';
+  return { hash: up, hist: false };
 }
 const backBtn = () => `<button class="back" data-act="back">‹ ${esc(routeLabel(currentRoute(backTarget().hash)))}</button>`;
 function render() {
@@ -361,9 +484,9 @@ function render() {
   }
   const view = $('#view');
   if (lastRouteKey) scrollMem[lastRouteKey] = window.scrollY;
-  ({ catalog: renderCatalog, detail: renderDetail, photo: renderPhoto, compare: renderCompare, package: renderPackages, pkgedit: renderPackage, shared: renderShared, account: renderAccount })[r.name](view, r);
+  ({ catalog: renderCatalog, detail: renderDetail, photo: renderPhoto, compare: renderCompare, package: renderPackages, pkgedit: renderPackage, shared: renderShared, account: renderAccount, project: renderProject, version: renderVersion, vdiff: renderVdiff })[r.name](view, r);
   document.querySelectorAll('.tabbar a').forEach((a) => a.classList.toggle('on',
-    a.dataset.tab === ({ catalog: 'lights', detail: 'lights', photo: 'lights', compare: 'compare', package: 'package', pkgedit: 'package', shared: 'package', account: '' })[r.name]));
+    a.dataset.tab === ({ catalog: 'lights', detail: 'lights', photo: 'lights', compare: 'compare', package: 'package', pkgedit: 'package', shared: 'package', account: '', project: 'package', version: 'package', vdiff: 'package' })[r.name]));
   syncChrome();
   window.scrollTo(0, scrollMem[key] || 0);
   lastRouteKey = key;
@@ -932,9 +1055,10 @@ function pkgTotals(items) {
   return { fixtures, kg, acW, amps: acW / 120, batt, circuits: bins.length, bigUnits, big: [...big], unknownKg, gennyKW: (acW * 1.25) / 1000 };
 }
 
-function pkgText(p) {
+function pkgText(p, n) {
   const T = pkgTotals(p.items);
-  const lines = [`LIGHT PACKAGE${p.name ? ` — ${p.name}` : ''}`, ''];
+  const head = p.id ? fullTitle(p) : p.name;
+  const lines = [`LIGHT PACKAGE${head ? ` — ${head}` : ''}${n ? ` (v${n})` : ''}`, ''];
   p.items.forEach((it) => {
     const l = byId[it.id]; if (!l) return;
     lines.push(`${it.qty}× ${l.brand} ${nameTxt(l)}${l.subtitle ? ` (${l.subtitle})` : ''} — ${it.batt && l.battery ? 'battery' : `AC ${fmtW(drawW(l))} ea`}`);
@@ -953,14 +1077,15 @@ function pkgText(p) {
 
 const b64u = (s) => btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const unb64u = (s) => decodeURIComponent(escape(atob(s.replace(/-/g, '+').replace(/_/g, '/'))));
-function encodePkg(p) {
-  return b64u(JSON.stringify({ n: p.name, o: p.notes, i: p.items.map((it) => [it.id, it.qty, it.batt ? 1 : 0, it.acc || [], it.note || '']) }));
+function encodePkg(p, n) {
+  const j = projOf(p) ? projTitle(projById(projOf(p))) : '';
+  return b64u(JSON.stringify({ n: p.name, o: p.notes, ...(j ? { j } : {}), ...(n ? { v: n } : {}), i: p.items.map((it) => [it.id, it.qty, it.batt ? 1 : 0, it.acc || [], it.note || '']) }));
 }
 function decodePkg(s) {
   const o = JSON.parse(unb64u(s));
-  return { name: o.n || '', notes: o.o || '', items: (o.i || []).filter((x) => byId[x[0]]).map(([id, qty, b, acc, note]) => ({ id, qty: Math.max(1, qty | 0), batt: !!b, acc: (acc || []).filter((a) => accById[a]), note: note || '' })) };
+  return { name: o.n || '', notes: o.o || '', project: o.j || '', v: o.v || 0, items: (o.i || []).filter((x) => byId[x[0]]).map(([id, qty, b, acc, note]) => ({ id, qty: Math.max(1, qty | 0), batt: !!b, acc: (acc || []).filter((a) => accById[a]), note: note || '' })) };
 }
-const shareUrl = (p) => `${location.origin}${location.pathname}#/pkg/${encodePkg(p)}`;
+const shareUrl = (p, n) => `${location.origin}${location.pathname}#/pkg/${encodePkg(p, n)}`;
 
 function totalsHtml(p) {
   const T = pkgTotals(p.items);
@@ -1007,26 +1132,106 @@ function pkgItemHtml(it, idx, editable) {
   </div>`;
 }
 
-function renderPackages(view) {
-  const list = pkgsByRecent();
-  view.innerHTML = `
-    <div class="pkhead"><h1>Packages</h1><button class="btn small" id="pnew">+ New package</button></div>
-    ${list.length ? `<div class="pkcards">${list.map((p) => { const T = pkgTotals(p.items); return `<div class="pkcard" data-pid="${p.id}">
-      <a class="pkmain" href="#/package/${p.id}">
-        <span class="pkthumbs">${p.items.length ? p.items.slice(0, 4).map((it) => `<img loading="lazy" src="${esc(imgOf(it.id))}" alt="">`).join('') : '<i>empty</i>'}</span>
-        <span class="pkinfo"><b>${esc(pkgTitle(p))}</b><small>${pkgFixtures(p)} fixture${pkgFixtures(p) === 1 ? '' : 's'}${T.acW ? ` · ${fmtW(T.acW)}` : ''}</small><small class="faint">Edited ${shortDate(p.updated)}</small></span>
-      </a>
-      <div class="pkacts"><button type="button" data-pk="dup">Duplicate</button><button type="button" data-pk="del" class="danger">Delete</button></div>
-    </div>`; }).join('')}</div>
-    <p class="hint">Packages are saved on this device. Tap one to edit or share it.</p>`
-    : `<div class="empty">No packages yet.<br>Tap <b>+ Package</b> on any light while you scout,<br>or start one here.<br><br><a class="btn" href="#/">Browse lights</a></div>`}`;
-  $('#pnew').onclick = () => { const p = createPkg(''); location.hash = `#/package/${p.id}`; setTimeout(() => $('#pname')?.focus(), 50); };
+function pkCardHtml(p) {
+  const T = pkgTotals(p.items), lv = lastVer(p), sent = p.shares[p.shares.length - 1];
+  const verLine = lv ? `v${isDirty(p) ? `${lv.n} + edits` : lv.n}${sent ? ` · sent ${shortDate(sent.at)}` : ' · not sent'}` : 'No versions yet';
+  return `<div class="pkcard" data-pid="${p.id}">
+    <a class="pkmain" href="#/package/${p.id}">
+      <span class="pkthumbs">${p.items.length ? p.items.slice(0, 4).map((it) => `<img loading="lazy" src="${esc(imgOf(it.id))}" alt="">`).join('') : '<i>empty</i>'}</span>
+      <span class="pkinfo"><b>${esc(pkgTitle(p))}</b><small>${pkgFixtures(p)} fixture${pkgFixtures(p) === 1 ? '' : 's'}${T.acW ? ` · ${fmtW(T.acW)}` : ''}</small><small class="pkver">${esc(verLine)}</small><small class="faint">Edited ${shortDate(p.updated)}</small></span>
+    </a>
+    <div class="pkacts"><button type="button" data-pk="dup">Duplicate</button><button type="button" data-pk="del" class="danger">Delete</button></div>
+  </div>`;
+}
+// Duplicate / Delete buttons on package cards (Packages and project screens).
+function wirePkCards(view, redraw) {
   view.onclick = (e) => {
     const b = e.target.closest('[data-pk]'); if (!b) return;
     const p = pkgById(b.closest('.pkcard').dataset.pid); if (!p) return;
-    if (b.dataset.pk === 'dup') { const c = createPkg(`${pkgTitle(p)} (copy)`, p); toast(`Duplicated as ${pkgTitle(c)}`); renderPackages(view); }
-    else if (b.dataset.pk === 'del' && confirm(`Delete "${pkgTitle(p)}"? This can't be undone.`)) { deletePkg(p); renderPackages(view); }
+    if (b.dataset.pk === 'dup') { const c = createPkg(`${pkgTitle(p)} (copy)`, p, projOf(p)); toast(`Duplicated as ${pkgTitle(c)}`); redraw(); }
+    else if (b.dataset.pk === 'del' && confirm(`Delete "${pkgTitle(p)}" and its version history? This can't be undone.`)) { deletePkg(p); redraw(); }
   };
+}
+
+function renderPackages(view) {
+  const projs = projectsByRecent(), loose = pkgsIn('');
+  const projHtml = (j) => {
+    const ps = pkgsIn(j.id);
+    return `<section class="projsec">
+      <div class="projhd"><a class="projname" href="#/project/${j.id}"><b>${esc(projTitle(j))}</b><small>${ps.length} package${ps.length === 1 ? '' : 's'} · edited ${shortDate(projActivity(j))}</small></a>
+        <button class="btn small ghost" data-jadd="${j.id}">+ Package</button></div>
+      ${ps.length ? `<div class="pkcards">${ps.map(pkCardHtml).join('')}</div>` : '<p class="hint" style="margin:0 2px">No packages yet — add Main unit, 2nd unit, a stage or a location.</p>'}
+    </section>`;
+  };
+  view.innerHTML = `
+    <div class="pkhead"><h1>Packages</h1><div class="pkheadbtns"><button class="btn small ghost" id="jnew">+ Project</button><button class="btn small" id="pnew">+ Package</button></div></div>
+    ${projs.length || loose.length ? `${projs.map(projHtml).join('')}
+      ${loose.length ? `<section class="projsec"><div class="projhd"><span class="projname"><b class="noproj">No project</b><small>${loose.length} package${loose.length === 1 ? '' : 's'}</small></span></div>
+        <div class="pkcards">${loose.map(pkCardHtml).join('')}</div></section>` : ''}
+      <p class="hint">Projects hold the packages for one job: e.g. a commercial with Main unit, 2nd unit, Stage and location packages. Tap a package to edit or share it.</p>`
+    : `<div class="empty">No packages yet.<br>Start a project (e.g. a commercial), then add<br>a package for each unit, stage or location.<br><br><button class="btn" id="jnew2">+ New project</button><br><br><a class="linkbtn" href="#/">or browse lights first</a></div>`}`;
+  const newProj = async () => {
+    const name = await askText({ title: 'New project', placeholder: 'e.g. Taco Bell commercial', ok: 'Create' });
+    if (name) { const j = createProject(name); location.hash = `#/project/${j.id}`; }
+  };
+  $('#jnew').onclick = newProj;
+  const j2 = $('#jnew2'); if (j2) j2.onclick = newProj;
+  const newPkgIn = async (pid) => {
+    const name = await askText({ title: pid ? `New package in ${projTitle(projById(pid))}` : 'New package', placeholder: 'e.g. Main unit, 2nd unit, Stage 5', ok: 'Create' });
+    if (name === null) return;
+    const p = createPkg(name, null, pid); location.hash = `#/package/${p.id}`;
+  };
+  $('#pnew').onclick = () => newPkgIn(lastProj());
+  wirePkCards(view, () => renderPackages(view));
+  const cards = view.onclick;
+  view.onclick = (e) => { const a = e.target.closest('[data-jadd]'); if (a) { newPkgIn(a.dataset.jadd); return; } cards(e); };
+}
+
+function renderProject(view, { id }) {
+  const J = projById(id), ps = pkgsIn(id);
+  view.innerHTML = `
+    ${backBtn()}
+    <div class="projtag">Project</div>
+    <input class="pkgname" id="jname" placeholder="Project name (e.g. Taco Bell commercial)" value="${esc(J.name)}">
+    <textarea class="pnote jnotes" id="jnotes" placeholder="Project notes: shoot dates, gaffer, rental house…">${esc(J.notes || '')}</textarea>
+    <div class="pkhead sub"><h2>Packages</h2><button class="btn small" id="jpadd">+ Package</button></div>
+    ${ps.length ? `<div class="pkcards">${ps.map(pkCardHtml).join('')}</div>` : '<div class="empty" style="padding:24px 16px">No packages in this project yet.<br>Add one for each unit, stage or location.</div>'}
+    <div class="pkfoot"><button class="linkbtn" id="jdel" style="color:var(--warn)">Delete project…</button></div>`;
+  const touch = () => { J.updated = Date.now(); savePkgs(); };
+  $('#jname').oninput = (e) => { J.name = e.target.value; touch(); };
+  $('#jnotes').oninput = (e) => { J.notes = e.target.value; touch(); };
+  setLastProj(id);
+  $('#jpadd').onclick = async () => {
+    const name = await askText({ title: `New package in ${projTitle(J)}`, placeholder: 'e.g. Main unit, 2nd unit, Stage 5', ok: 'Create' });
+    if (name === null) return;
+    const p = createPkg(name, null, id); location.hash = `#/package/${p.id}`;
+  };
+  $('#jdel').onclick = async () => {
+    const n = ps.length;
+    const k = await chooseSheet(`Delete “${projTitle(J)}”?`, n ? [
+      { k: 'keep', icon: '📦', label: 'Delete project, keep packages', sub: `Its ${n} package${n === 1 ? '' : 's'} move to “No project”.` },
+      { k: 'all', icon: '🗑', label: `Delete project and its ${n} package${n === 1 ? '' : 's'}`, sub: 'Including their version history. Can’t be undone.', danger: true },
+    ] : [{ k: 'keep', icon: '🗑', label: 'Delete project', sub: 'It has no packages.', danger: true }]);
+    if (!k) return;
+    deleteProject(J, k === 'all'); toast('Project deleted'); location.replace('#/package');
+  };
+  wirePkCards(view, () => renderProject(view, { id }));
+}
+
+function versionsHtml(P) {
+  const vs = P.versions, lv = lastVer(P), dirty = isDirty(P);
+  if (!vs.length && !P.items.length) return '';
+  const cmp = dirty && lv ? `${lv.n}/now` : vs.length >= 2 ? `${vs[vs.length - 2].n}/${lv.n}` : '';
+  const shares = P.shares.map((s, i) => ({ ...s, i })).reverse();
+  return `<div class="section vsec">
+    <div class="vhead"><h2>Versions</h2><span>
+      <button class="btn small ghost" id="vsave">Save version</button>
+      ${cmp ? `<a class="btn small ghost" href="#/package/${P.id}/compare/${cmp}">Compare</a>` : ''}</span></div>
+    <div class="vstrip" id="vstrip">${vs.map((v) => { const sn = sentOf(P, v.n).length; return `<a class="vchip${sn ? ' sent' : ''}" href="#/package/${P.id}/v/${v.n}"><b>v${v.n}</b><small>${shortDate(v.at)}</small>${v.label ? `<small class="vl">${esc(v.label)}</small>` : ''}${sn ? `<i>sent${sn > 1 ? ` ×${sn}` : ''}</i>` : ''}</a>`; }).join('')}
+      ${dirty ? `<span class="vchip cur"><b>Current</b><small>${lv ? `edited since v${lv.n}` : 'not saved yet'}</small></span>` : ''}</div>
+    ${shares.length ? `<div class="sentlog"><h3>Sent</h3>${shares.map((s) => `<div class="sentrow"><span><a href="#/package/${P.id}/v/${s.v}"><b>v${s.v}</b></a> · ${esc(s.how)} · ${fmtWhen(s.at)}</span><button class="linkbtn" data-sto="${s.i}">${s.to ? `to ${esc(s.to)}` : '+ who'}</button></div>`).join('')}</div>`
+      : '<p class="hint">Sharing saves the list as a version and logs when it was sent, so you can look back and compare.</p>'}
+  </div>`;
 }
 
 function renderPackage(view, { id }) {
@@ -1035,7 +1240,8 @@ function renderPackage(view, { id }) {
   view.onclick = null;
   view.innerHTML = `
     ${backBtn()}
-    <input class="pkgname" id="pname" placeholder="Package name (e.g. Smith House — Day 2)" value="${esc(PKG.name)}">
+    <label class="projpick"><span>Project</span><select id="pproj">${projOptions(projOf(PKG))}</select></label>
+    <input class="pkgname" id="pname" placeholder="Package name (e.g. Main unit, 2nd unit, Stage 5)" value="${esc(PKG.name)}">
     ${PKG.items.length ? '' : `<div class="empty">Your package is empty.<br>Tap <b>+ Package</b> on any light while you scout.<br><br><a class="btn" href="#/">Browse lights</a></div>`}
     <div id="ptotals">${PKG.items.length ? totalsHtml(PKG) : ''}</div>
     <div id="pitems">${PKG.items.map((it, i) => pkgItemHtml(it, i, true)).join('')}</div>
@@ -1046,11 +1252,15 @@ function renderPackage(view, { id }) {
       </div>
       <p class="hint">Send it as a PDF, a link that opens in Light Scout, or plain text.</p>
 ` : ''}
+    <div id="pvers">${versionsHtml(PKG)}</div>
     <div class="pkfoot"><button class="linkbtn" id="pdup">Duplicate package</button><button class="linkbtn" id="pdel" style="color:var(--warn)">Delete package</button></div>`;
 
   const refreshTotals = () => { const t = $('#ptotals'); if (t) t.innerHTML = PKG.items.length ? totalsHtml(PKG) : ''; };
+  // Typing doesn't redraw the page, but the "Current / edited since" chip should follow along.
+  const refreshVers = () => { const v = $('#pvers'); if (v) { v.innerHTML = versionsHtml(PKG); wireVers(); } };
   $('#pname').oninput = (e) => { PKG.name = e.target.value; savePkg(); };
-  const notes = $('#pnotes'); if (notes) notes.oninput = (e) => { PKG.notes = e.target.value; savePkg(); };
+  const notes = $('#pnotes'); if (notes) notes.oninput = (e) => { PKG.notes = e.target.value; savePkg(); refreshVers(); };
+  wireProjSelect($('#pproj'), (pid) => { PKG.project = pid; savePkg(); });
 
   $('#pitems').onclick = (e) => {
     const b = e.target.closest('[data-pact]'); if (!b) return;
@@ -1068,7 +1278,7 @@ function renderPackage(view, { id }) {
     const t = e.target; if (t.dataset.pact !== 'acc') return;
     const pi = t.closest('.pitem'); const it = PKG.items[+pi.dataset.idx];
     it.acc = [...pi.querySelectorAll('input[data-pact="acc"]:checked')].map((x) => x.value);
-    savePkg();
+    savePkg(); refreshVers();
     const chosen = it.acc.map((a) => accById[a].name);
     let c = pi.querySelector('.chosen');
     if (chosen.length) { if (!c) { c = document.createElement('div'); c.className = 'chosen'; pi.insertBefore(c, pi.querySelector('details')); } c.textContent = '+ ' + chosen.join(', '); }
@@ -1076,20 +1286,183 @@ function renderPackage(view, { id }) {
   };
   $('#pitems').oninput = (e) => {
     const t = e.target; if (t.dataset.pact !== 'note') return;
-    PKG.items[+t.closest('.pitem').dataset.idx].note = t.value; savePkg();
+    PKG.items[+t.closest('.pitem').dataset.idx].note = t.value; savePkg(); refreshVers();
   };
   refreshTotals();
+
+  function wireVers() {
+    const strip = $('#vstrip'); if (strip) strip.scrollLeft = strip.scrollWidth; // newest in view
+    const vs = $('#vsave');
+    if (vs) vs.onclick = async () => {
+      if (!isDirty(PKG)) { toast(`No changes since v${lastVer(PKG).n}`); return; }
+      const label = await askText({ title: `Save as version ${nextVerN(PKG)}`, placeholder: 'Label (optional), e.g. after tech scout', ok: 'Save' });
+      if (label === null) return;
+      saveVersion(PKG, label); toast(`Saved version ${lastVer(PKG).n}`); refreshVers();
+    };
+    const log = $('#pvers .sentlog');
+    if (log) log.onclick = async (e) => {
+      const b = e.target.closest('[data-sto]'); if (!b) return;
+      const s = PKG.shares[+b.dataset.sto];
+      const to = await askText({ title: `Who got v${s.v}?`, placeholder: 'e.g. Gaffer — Mike, production office', value: s.to || '', hint: 'Optional. Shown in the Sent list.' });
+      if (to === null) return;
+      s.to = to; savePkg(); refreshVers();
+    };
+  }
+  wireVers();
 
   if ($('#pshare')) {
     $('#pshare').onclick = () => openShareSheet(PKG);
   }
-  $('#pdup').onclick = () => { const c = createPkg(`${pkgTitle(PKG)} (copy)`, PKG); toast('Duplicated — now editing the copy'); location.hash = `#/package/${c.id}`; };
-  $('#pdel').onclick = () => { if (confirm(`Delete "${pkgTitle(PKG)}"? This can't be undone.`)) { deletePkg(PKG); location.replace('#/package'); } };
+  $('#pdup').onclick = () => { const c = createPkg(`${pkgTitle(PKG)} (copy)`, PKG, projOf(PKG)); toast('Duplicated — now editing the copy'); location.hash = `#/package/${c.id}`; };
+  $('#pdel').onclick = () => { if (confirm(`Delete "${pkgTitle(PKG)}" and its version history? This can't be undone.`)) { deletePkg(PKG); location.replace(projOf(PKG) ? `#/project/${projOf(PKG)}` : '#/package'); } };
+}
+
+// One saved version, read-only. Swipe or use ‹ › to thumb through versions.
+function renderVersion(view, { id, n }) {
+  const P = pkgById(id), vs = P.versions, i = vs.findIndex((v) => v.n === n), V = vs[i];
+  const prev = vs[i - 1], next = vs[i + 1];
+  const items = V.items.filter((it) => byId[it.id]);
+  const sent = sentOf(P, n);
+  const same = !isDirty(P) && lastVer(P).n === n;
+  view.onclick = null;
+  view.innerHTML = `
+    ${backBtn()}
+    <div class="vnav">
+      <button data-vgo="${prev ? prev.n : ''}" aria-label="Previous version"${prev ? '' : ' disabled'}>‹</button>
+      <div class="vtitle"><b>Version ${n} <span class="faint">of ${lastVer(P).n}</span></b><small>${fmtWhen(V.at)}${V.label ? ` · ${esc(V.label)}` : ''}</small></div>
+      <button data-vgo="${next ? next.n : ''}" aria-label="Next version"${next ? '' : ' disabled'}>›</button>
+    </div>
+    <h1 class="vpk">${esc(fullTitle(P))}</h1>
+    ${sent.length ? `<div class="vsent">${sent.map((s) => `✓ Sent · ${esc(s.how)} · ${fmtWhen(s.at)}${s.to ? ` · to ${esc(s.to)}` : ''}`).join('<br>')}</div>` : '<div class="vsent no">Not sent</div>'}
+    ${same ? '<div class="info" style="margin-bottom:10px">Same as the current list.</div>' : ''}
+    ${items.length ? totalsHtml({ items }) : ''}
+    ${items.map((it, k) => pkgItemHtml(it, k, false)).join('') || '<div class="empty">This version was empty.</div>'}
+    ${V.notes ? `<div class="section"><h2>Notes</h2><div class="box"><div class="note" style="white-space:pre-wrap">${esc(V.notes)}</div></div></div>` : ''}
+    <div class="vacts">
+      ${prev ? `<a class="btn ghost" href="#/package/${id}/compare/${prev.n}/${n}">Changes from v${prev.n}</a>` : ''}
+      ${same ? '' : `<a class="btn ghost" href="#/package/${id}/compare/${n}/now">Compare with current</a>`}
+      ${same ? '' : '<button class="btn ghost" id="vrestore">Make this the current list</button>'}
+    </div>`;
+  const go = (m) => { if (m) location.replace(`#/package/${id}/v/${m}`); };
+  view.querySelectorAll('[data-vgo]').forEach((b) => { b.onclick = () => go(b.dataset.vgo); });
+  let sx = null, sy = 0;
+  view.ontouchstart = (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; };
+  view.ontouchend = (e) => {
+    if (sx === null) return;
+    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
+    if (Math.abs(dx) > 70 && Math.abs(dy) < 50) go(dx < 0 ? next?.n : prev?.n);
+  };
+  const r = $('#vrestore');
+  if (r) r.onclick = () => {
+    if (!confirm(`Replace the current list with version ${n}? ${isDirty(P) ? 'Your unsaved edits are kept as a new version first.' : 'Every version stays in the history.'}`)) return;
+    if (isDirty(P)) saveVersion(P, `Before restoring v${n}`);
+    P.items = clone(V.items).filter((it) => byId[it.id]); P.notes = V.notes || '';
+    touchPkg(P); toast(`v${n} is now the current list`);
+    NAV.pop(); location.replace(`#/package/${id}`);
+  };
+}
+// Leaving the version screen: drop its swipe handlers.
+window.addEventListener('hashchange', () => { const v = $('#view'); if (currentRoute().name !== 'version') { v.ontouchstart = null; v.ontouchend = null; } });
+
+// What changed between two versions of a package ('now' = current list).
+function diffItems(A, B) {
+  const ma = new Map(A.filter((it) => byId[it.id]).map((it) => [it.id, it]));
+  const mb = new Map(B.filter((it) => byId[it.id]).map((it) => [it.id, it]));
+  return [...new Set([...ma.keys(), ...mb.keys()])].map((id) => {
+    const a = ma.get(id), b = mb.get(id);
+    if (!a) return { kind: 'add', id, b };
+    if (!b) return { kind: 'rm', id, a };
+    const ch = [];
+    if (a.qty !== b.qty) ch.push(`Quantity ${a.qty} → ${b.qty}`);
+    const aa = new Set(a.acc || []), bb = new Set(b.acc || []);
+    const accAdd = [...bb].filter((x) => !aa.has(x)).map((x) => accById[x]?.name).filter(Boolean);
+    const accRm = [...aa].filter((x) => !bb.has(x)).map((x) => accById[x]?.name).filter(Boolean);
+    if (accAdd.length) ch.push(`Added ${accAdd.join(', ')}`);
+    if (accRm.length) ch.push(`Dropped ${accRm.join(', ')}`);
+    if (!!a.batt !== !!b.batt) ch.push(b.batt ? 'Now on battery' : 'Now on AC');
+    if ((a.note || '') !== (b.note || '')) ch.push(b.note ? `Note: “${b.note}”` : 'Note removed');
+    return { kind: ch.length ? 'chg' : 'same', id, a, b, ch };
+  });
+}
+function renderVdiff(view, { id, a, b }) {
+  const P = pkgById(id), vs = P.versions;
+  const ok = (x) => x === 'now' || vs.some((v) => v.n === +x);
+  if (!ok(a)) a = vs.length ? String(vs[Math.max(0, vs.length - (isDirty(P) ? 1 : 2))].n) : 'now';
+  if (!ok(b)) b = 'now';
+  const A = verOf(P, a === 'now' ? 'now' : +a), B = verOf(P, b === 'now' ? 'now' : +b);
+  const name = (v) => (v.n === 'now' ? 'Current' : `v${v.n}`);
+  const opts = (sel) => `${vs.map((v) => `<option value="${v.n}"${String(v.n) === sel ? ' selected' : ''}>v${v.n} · ${shortDate(v.at)}${sentOf(P, v.n).length ? ' · sent' : ''}${v.label ? ` · ${esc(v.label)}` : ''}</option>`).join('')}<option value="now"${sel === 'now' ? ' selected' : ''}>Current${isDirty(P) ? '' : ` (same as v${lastVer(P)?.n})`}</option>`;
+  const D = diffItems(A.items, B.items);
+  const cnt = (k) => D.filter((d) => d.kind === k).length;
+  const TA = pkgTotals(A.items.filter((it) => byId[it.id])), TB = pkgTotals(B.items.filter((it) => byId[it.id]));
+  const delta = (x, y, f) => (x === y ? `<b>${f(y)}</b>` : `<b><span class="faint">${f(x)} →</span> <span class="${y > x ? 'up' : 'down'}">${f(y)}</span></b>`);
+  const row = (d) => {
+    const l = byId[d.id], it = d.b || d.a;
+    const tag = { add: 'Added', rm: 'Dropped', chg: 'Changed', same: '' }[d.kind];
+    const qty = d.kind === 'chg' && d.a.qty !== d.b.qty ? `${d.a.qty}→${d.b.qty}` : it.qty;
+    return `<a class="drow ${d.kind}" href="#/light/${l.id}"><img src="${esc(imgOf(l.id))}" alt=""><span>
+      ${tag ? `<span class="tag">${tag}</span>` : ''}<span class="nm">${qty}× ${esc(l.model)}</span><span class="meta">${esc(l.brand)}</span>
+      ${d.ch ? d.ch.map((c) => `<span class="meta chg">${esc(c)}</span>`).join('') : ''}</span></a>`;
+  };
+  const changed = D.filter((d) => d.kind !== 'same'), same = D.filter((d) => d.kind === 'same');
+  const order = { rm: 0, add: 1, chg: 2 };
+  const notesChanged = (A.notes || '') !== (B.notes || '');
+  view.onclick = null;
+  view.innerHTML = `
+    ${backBtn()}
+    <h1 class="vpk">Compare versions</h1>
+    <div class="muted" style="margin-bottom:6px">${esc(fullTitle(P))}</div>
+    <div class="vpick"><select id="va" aria-label="From">${opts(a)}</select><button class="btn small ghost" id="vswap" aria-label="Swap">⇄</button><select id="vb" aria-label="To">${opts(b)}</select></div>
+    <div class="dsum">${changed.length || notesChanged ? `${cnt('rm') ? `<span class="rm">${cnt('rm')} dropped</span>` : ''}${cnt('add') ? `<span class="add">${cnt('add')} added</span>` : ''}${cnt('chg') ? `<span class="chg">${cnt('chg')} changed</span>` : ''}${notesChanged ? '<span class="chg">notes changed</span>' : ''}` : '<span>No differences</span>'}</div>
+    <div class="dtot">
+      <div>${delta(TA.fixtures, TB.fixtures, String)}<small>fixtures</small></div>
+      <div>${delta(TA.acW, TB.acW, fmtW)}<small>on AC</small></div>
+      <div>${delta(Math.round(TA.kg), Math.round(TB.kg), (k) => fmtKg(k, 0))}<small>weight</small></div>
+    </div>
+    <div class="faint dhint">From <b>${name(A)}</b> to <b>${name(B)}</b></div>
+    ${changed.sort((x, y) => order[x.kind] - order[y.kind]).map(row).join('')}
+    ${notesChanged ? `<div class="drow chg notes"><span><span class="tag">Notes changed</span>${A.notes ? `<span class="meta">Before: ${esc(A.notes)}</span>` : ''}<span class="meta chg">${B.notes ? `Now: ${esc(B.notes)}` : 'Notes removed'}</span></span></div>` : ''}
+    ${same.length ? `<details class="dsame"><summary>${same.length} unchanged</summary>${same.map(row).join('')}</details>` : ''}`;
+  const go = () => location.replace(`#/package/${id}/compare/${$('#va').value}/${$('#vb').value}`);
+  $('#va').onchange = go; $('#vb').onchange = go;
+  $('#vswap').onclick = () => location.replace(`#/package/${id}/compare/${b}/${a}`);
 }
 
 /* ---------- account + sync ---------- */
 // Packages are saved on the device first (works offline on a scout); when signed in they also sync
 // to the account. Each package carries an edit time; the newer copy wins.
+// Projects and packages sync the same way: newest edit wins, deletions travel as "deleted" rows.
+const SYNC_KINDS = [
+  { table: 'projects', list: () => PKGS.projects, gone: 'goneProj',
+    from: (r) => ({ id: r.id, name: r.name, notes: r.notes || '', created: r.created, updated: r.updated }),
+    to: (l) => ({ id: l.id, name: l.name || '', notes: l.notes || '', created: l.created || l.updated, updated: l.updated }),
+    blank: { name: '', notes: '' } },
+  { table: 'packages', list: () => PKGS.list, gone: 'gone',
+    from: (r) => ({ id: r.id, name: r.name, notes: r.notes || '', project: r.project || '', items: (r.items || []).filter((it) => byId[it.id]), versions: r.versions || [], shares: r.shares || [], created: r.created, updated: r.updated }),
+    to: (l) => ({ id: l.id, name: l.name || '', notes: l.notes || '', project: l.project || '', items: l.items, versions: l.versions || [], shares: l.shares || [], created: l.created || l.updated, updated: l.updated }),
+    blank: { name: '', notes: '', project: '', items: [], versions: [], shares: [] } },
+];
+async function syncKind(K) {
+  const list = K.list(), remote = await Cloud.pull(K.table);
+  const rById = Object.fromEntries(remote.map((r) => [r.id, r]));
+  let changed = false;
+  for (const r of remote) {
+    const l = list.find((x) => x.id === r.id), gone = PKGS[K.gone].find((g) => g.id === r.id);
+    if (r.deleted) {
+      if (l && l.updated <= r.updated) { list.splice(list.indexOf(l), 1); changed = true; }
+    } else if (!l) {
+      if (!(gone && gone.updated >= r.updated)) { list.push(K.from(r)); changed = true; }
+    } else if (r.updated > l.updated) { Object.assign(l, K.from(r)); changed = true; }
+  }
+  const rows = [
+    ...list.filter((l) => !rById[l.id] || l.updated > rById[l.id].updated).map((l) => ({ ...K.to(l), deleted: false })),
+    ...PKGS[K.gone].filter((g) => rById[g.id] && !rById[g.id].deleted && g.updated >= rById[g.id].updated) // only ones the account has
+      .map((g) => ({ id: g.id, ...K.blank, created: rById[g.id].created || g.updated, updated: g.updated, deleted: true })),
+  ];
+  await Cloud.push(K.table, rows);
+  PKGS[K.gone] = [];
+  return changed;
+}
 const SYNC = { state: 'idle', at: +localStorage.getItem('ls.syncedAt') || 0, err: '' };
 let syncTimer = null, syncing = null, syncAgain = false;
 function syncSoon(ms = 1500) {
@@ -1102,27 +1475,8 @@ async function syncNow() {
   syncing = (async () => {
     SYNC.state = 'syncing'; SYNC.err = ''; syncUi();
     try {
-      const remote = await Cloud.pullPackages();
-      const rById = Object.fromEntries(remote.map((r) => [r.id, r]));
       let changed = false;
-      for (const r of remote) {
-        const l = pkgById(r.id), gone = PKGS.gone.find((g) => g.id === r.id);
-        if (r.deleted) {
-          if (l && l.updated <= r.updated) { PKGS.list.splice(PKGS.list.indexOf(l), 1); changed = true; }
-        } else if (!l) {
-          if (!(gone && gone.updated >= r.updated)) { PKGS.list.push({ id: r.id, name: r.name, notes: r.notes, items: (r.items || []).filter((it) => byId[it.id]), created: r.created, updated: r.updated }); changed = true; }
-        } else if (r.updated > l.updated) {
-          Object.assign(l, { name: r.name, notes: r.notes, items: (r.items || []).filter((it) => byId[it.id]), created: r.created, updated: r.updated }); changed = true;
-        }
-      }
-      const rows = [
-        ...PKGS.list.filter((l) => !rById[l.id] || l.updated > rById[l.id].updated)
-          .map((l) => ({ id: l.id, name: l.name || '', notes: l.notes || '', items: l.items, created: l.created || l.updated, updated: l.updated, deleted: false })),
-        ...PKGS.gone.filter((g) => rById[g.id] && !rById[g.id].deleted && g.updated >= rById[g.id].updated) // only ones the account has
-          .map((g) => ({ id: g.id, name: '', notes: '', items: [], created: rById[g.id]?.created || g.updated, updated: g.updated, deleted: true })),
-      ];
-      await Cloud.pushPackages(rows);
-      PKGS.gone = [];
+      for (const K of SYNC_KINDS) changed = (await syncKind(K)) || changed; // projects first, then their packages
       savePkgs(true);
       SYNC.state = 'ok'; SYNC.at = Date.now(); localStorage.setItem('ls.syncedAt', String(SYNC.at));
       if (changed) refreshPkgViews();
@@ -1139,9 +1493,10 @@ async function syncNow() {
 // Re-draw package screens after a sync brought changes, unless the user is typing in one.
 function refreshPkgViews() {
   const r = currentRoute(), a = document.activeElement;
-  if (!['package', 'pkgedit', 'account'].includes(r.name)) return;
+  if (!['package', 'pkgedit', 'account', 'project', 'version', 'vdiff'].includes(r.name)) return;
   if (a && /INPUT|TEXTAREA/.test(a.tagName) && $('#view').contains(a)) return;
-  if (r.name === 'pkgedit' && !pkgById(r.id)) { location.replace('#/package'); return; }
+  if (['pkgedit', 'version', 'vdiff'].includes(r.name) && !pkgById(r.id)) { location.replace('#/package'); return; }
+  if (r.name === 'project' && !projById(r.id)) { location.replace('#/package'); return; }
   const y = window.scrollY; render(); window.scrollTo(0, y);
 }
 const ago = (t) => { const s = (Date.now() - t) / 1000; return s < 50 ? 'just now' : s < 3600 ? `${Math.round(s / 60)} min ago` : s < 86400 ? `${Math.round(s / 3600)} hr ago` : shortDate(t); };
@@ -1168,7 +1523,7 @@ function renderAccount(view) {
     view.innerHTML = `${backBtn()}<h1 class="acct-h">Account</h1>
       <div class="box acctbox">
         <div class="acctrow"><span class="faint">Signed in as</span><b>${esc(u.email || 'your account')}</b></div>
-        <div class="acctrow"><span class="faint">Packages</span><b>${PKGS.list.length} saved · backed up to your account</b></div>
+        <div class="acctrow"><span class="faint">Packages</span><b>${PKGS.projects.length} project${PKGS.projects.length === 1 ? '' : 's'} · ${PKGS.list.length} package${PKGS.list.length === 1 ? '' : 's'} · backed up</b></div>
         <div class="acctrow"><span class="faint">Sync</span><span id="syncline" class="syncline ${SYNC.state}">${esc(syncLine())}</span></div>
       </div>
       <div class="acctbtns">
@@ -1182,7 +1537,7 @@ function renderAccount(view) {
       await syncNow();
       if (SYNC.state !== 'ok' && !confirm('Some changes haven\'t synced yet (no connection). Sign out anyway and lose them on this device?')) return;
       await Cloud.signOut();
-      PKGS.list = []; PKGS.gone = []; savePkgs(true); localStorage.removeItem('ls.syncedAt'); SYNC.at = 0; SYNC.state = 'idle';
+      PKGS.list = []; PKGS.gone = []; PKGS.projects = []; PKGS.goneProj = []; savePkgs(true); localStorage.removeItem('ls.syncedAt'); SYNC.at = 0; SYNC.state = 'idle';
       toast('Signed out'); render();
     };
     $('#adel').onclick = async () => {
@@ -1190,7 +1545,7 @@ function renderAccount(view) {
       if (prompt('Type DELETE to confirm.') !== 'DELETE') return;
       try {
         await Cloud.deleteAccount();
-        PKGS.list = []; PKGS.gone = []; savePkgs(true); localStorage.removeItem('ls.syncedAt'); SYNC.at = 0; SYNC.state = 'idle';
+        PKGS.list = []; PKGS.gone = []; PKGS.projects = []; PKGS.goneProj = []; savePkgs(true); localStorage.removeItem('ls.syncedAt'); SYNC.at = 0; SYNC.state = 'idle';
         toast('Account deleted'); render();
       } catch (e) { alert(`Couldn't delete the account: ${e.message}`); }
     };
@@ -1242,9 +1597,9 @@ const copyText = async (txt, msg) => {
   try { await navigator.clipboard.writeText(txt); toast(msg); }
   catch { window.prompt('Copy this:', txt); }
 };
-const pdfName = (p) => `${(p.name || 'Light package').replace(/[\\/:*?"<>|]+/g, '-').trim()}.pdf`;
+const pdfName = (p, n) => `${(fullTitle(p) || 'Light package').replace(/ · /g, ' - ').replace(/[\\/:*?"<>|]+/g, '-').trim()}${n ? ` v${n}` : ''}.pdf`;
 
-function pkgPdfDoc(p) {
+function pkgPdfDoc(p, n) {
   const T = pkgTotals(p.items);
   const alerts = [];
   if (T.acW) alerts.push({ kind: 'info', text: `Suggested generator: ≥ ${T.gennyKW.toFixed(1)} kW (25% headroom).` });
@@ -1252,8 +1607,8 @@ function pkgPdfDoc(p) {
   if (T.circuits > 2) alerts.push({ kind: 'info', text: `${T.circuits} separate 20A circuits needed. Most houses have only 2–3 free circuits per room — map the panel on the scout or plan a tie-in / generator.` });
   const date = new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
   return {
-    title: p.name || 'Light package',
-    subtitle: `Prepared ${date}`,
+    title: fullTitle(p) || 'Light package',
+    subtitle: `${n ? `Version ${n} · ` : ''}Prepared ${date}`,
     stats: [
       [String(T.fixtures), `fixtures${T.batt ? ` · ${T.batt} on battery` : ''}`],
       [fmtW(T.acW), `${T.amps.toFixed(1)} A @ 120V`],
@@ -1273,22 +1628,26 @@ function pkgPdfDoc(p) {
       };
     }),
     notes: p.notes,
-    link: shareUrl(p),
+    link: shareUrl(p, n),
   };
 }
 
 function openShareSheet(p) {
-  const url = shareUrl(p), text = pkgText(p), name = pdfName(p);
+  // What gets sent is the next version (or the latest one, if nothing changed since). It's saved and logged
+  // once the share goes through; who it went to can't be read from the share sheet, so that's optional to add.
+  const n = nextVerN(p), lv = lastVer(p), title = fullTitle(p);
+  const url = shareUrl(p, n), text = pkgText(p, n), name = pdfName(p, n);
   // Build the PDF as soon as the sheet opens, so tapping "PDF" can hand it to the share sheet immediately
   // (iOS only allows sharing while the tap is still "fresh").
   let pdfFile = null;
-  const pdfReady = PkgPDF.build(pkgPdfDoc(p)).then((blob) => (pdfFile = new File([blob], name, { type: 'application/pdf' })));
+  const pdfReady = PkgPDF.build(pkgPdfDoc(p, n)).then((blob) => (pdfFile = new File([blob], name, { type: 'application/pdf' })));
   const canShareFiles = (f) => !!(navigator.canShare && f && navigator.canShare({ files: [f] }));
 
   const el = document.createElement('div');
   el.className = 'sheetwrap';
   el.innerHTML = `<div class="sheet" role="dialog" aria-label="Share package">
     <div class="sheethead"><b>Share package</b><button class="xbtn" data-s="close" aria-label="Close">×</button></div>
+    <p class="hint sharever">Sends <b>version ${n}</b>${lv && n !== lv.n ? ` (changed since v${lv.n})` : lv ? ' (no changes since it was saved)' : ''}. It's logged on the package when you send it.</p>
     <button class="sopt" data-s="pdf"><span class="sic">PDF</span><span><b>Send as PDF</b><small>Spec sheet with photos, power and notes. Messages, Mail, AirDrop or Files.</small></span></button>
     <button class="sopt" data-s="link"><span class="sic">🔗</span><span><b>Send as link</b><small>Opens this exact package in Light Scout on their phone.</small></span></button>
     <button class="sopt" data-s="text"><span class="sic">Aa</span><span><b>Send as text</b><small>Plain list that pastes into any message or email.</small></span></button>
@@ -1299,8 +1658,8 @@ function openShareSheet(p) {
   document.body.appendChild(el);
   requestAnimationFrame(() => el.classList.add('open'));
   const close = () => { el.classList.remove('open'); setTimeout(() => el.remove(), 200); };
-  const share = async (data, fallback) => {
-    if (navigator.share) { try { await navigator.share(data); close(); } catch (e) { if (e.name !== 'AbortError') fallback(); } }
+  const share = async (data, how, fallback) => {
+    if (navigator.share) { try { await navigator.share(data); close(); logShare(p, how); } catch (e) { if (e.name !== 'AbortError') fallback(); } }
     else fallback();
   };
   const savePdf = async () => {
@@ -1309,7 +1668,7 @@ function openShareSheet(p) {
     a.href = URL.createObjectURL(pdfFile); a.download = name;
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 60000);
-    toast('PDF saved'); close();
+    close(); logShare(p, 'Saved PDF');
   };
   el.onclick = async (e) => {
     if (e.target === el) return close();
@@ -1318,12 +1677,12 @@ function openShareSheet(p) {
     if (s === 'close') close();
     else if (s === 'pdf') {
       if (!pdfFile) { b.classList.add('busy'); await pdfReady; b.classList.remove('busy'); }
-      if (canShareFiles(pdfFile)) share({ files: [pdfFile], title: p.name || 'Light package' }, savePdf);
+      if (canShareFiles(pdfFile)) share({ files: [pdfFile], title }, 'PDF', savePdf);
       else savePdf();
-    } else if (s === 'link') share({ title: p.name || 'Light package', text: `Light package${p.name ? `: ${p.name}` : ''} — open in Light Scout`, url }, () => { copyText(url, 'Link copied'); close(); });
-    else if (s === 'text') share({ title: p.name || 'Light package', text }, () => { copyText(text, 'Package text copied'); close(); });
-    else if (s === 'copytext') { copyText(text, 'Package text copied'); close(); }
-    else if (s === 'copylink') { copyText(url, 'Link copied'); close(); }
+    } else if (s === 'link') share({ title, text: `Light package: ${title} (v${n}) — open in Light Scout`, url }, 'Link', () => { copyText(url, 'Link copied'); close(); logShare(p, 'Copied link'); });
+    else if (s === 'text') share({ title, text }, 'Text', () => { copyText(text, 'Package text copied'); close(); logShare(p, 'Copied text'); });
+    else if (s === 'copytext') { copyText(text, 'Package text copied'); close(); logShare(p, 'Copied text'); }
+    else if (s === 'copylink') { copyText(url, 'Link copied'); close(); logShare(p, 'Copied link'); }
     else if (s === 'savepdf') savePdf();
   };
 }
@@ -1331,17 +1690,25 @@ function openShareSheet(p) {
 function renderShared(view, { data }) {
   let p;
   try { p = decodePkg(data); } catch { view.innerHTML = '<div class="empty">This package link is damaged or incomplete.<br><br><a class="btn" href="#/">Browse lights</a></div>'; return; }
+  const match = p.project ? PKGS.projects.find((j) => projTitle(j).toLowerCase() === p.project.toLowerCase()) : null;
   view.innerHTML = `
     <div class="info" style="margin-bottom:12px">Shared package — not saved yet.</div>
-    <h1 style="font-size:22px;margin-bottom:4px">${esc(p.name || 'Light package')}</h1>
+    ${p.project ? `<div class="projtag">${esc(p.project)}</div>` : ''}
+    <h1 style="font-size:22px;margin-bottom:4px">${esc(p.name || 'Light package')}${p.v ? ` <span class="faint">v${p.v}</span>` : ''}</h1>
     ${totalsHtml(p)}
     ${p.items.map((it, i) => pkgItemHtml(it, i, false)).join('')}
     ${p.notes ? `<div class="section"><h2>Notes</h2><div class="box"><div class="note" style="white-space:pre-wrap">${esc(p.notes)}</div></div></div>` : ''}
+    <label class="projpick" style="margin-top:14px"><span>Save into</span><select id="sproj">${projOptions(match ? match.id : '', match ? '' : p.project)}</select></label>
     <div class="sharebar">
       <button class="btn" id="simport">Save as new package</button>
       ${PKGS.list.length ? '<button class="btn ghost" id="smerge">Add to a saved package…</button>' : ''}
     </div>`;
-  $('#simport').onclick = () => { const n = createPkg(p.name || '', p); location.hash = `#/package/${n.id}`; };
+  wireProjSelect($('#sproj'), () => {});
+  $('#simport').onclick = () => {
+    let pid = $('#sproj').value;
+    if (pid === '__mk') pid = createProject(p.project).id;
+    const n = createPkg(p.name || '', p, pid); location.hash = `#/package/${n.id}`;
+  };
   const m = $('#smerge');
   if (m) m.onclick = () => openPkgPicker({ title: 'Add these lights to…', onPick: (t) => { mergeInto(t, p.items); location.hash = `#/package/${t.id}`; } });
 }
