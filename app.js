@@ -771,6 +771,9 @@ function currentRoute(hash = location.hash) {
   return { name: 'catalog' };
 }
 const scrollMem = {};
+// Scroll position inside each light card's open accessory list, so coming back from an accessory page
+// puts the list where it was (keyed by light id; the open state itself lives in ACCOPEN).
+const accScrollMem = {};
 let lastRouteKey = '';
 /* Navigation model
    - Back means "up": every page has a fixed parent (package → its project, project → Projects,
@@ -828,16 +831,18 @@ function crumbsHtml(p) {
 const projCrumbsHtml = (J) => `<nav class="crumbs" aria-label="Location"><a href="#/package">Projects</a><span>›</span><b aria-current="page">${esc(projTitle(J))}</b></nav>`;
 function render() {
   const r = currentRoute();
-  const key = location.hash;
+  const key = location.hash || '#/';
   trackHistory();
   const view = $('#view');
   if (lastRouteKey) scrollMem[lastRouteKey] = window.scrollY;
+  document.querySelectorAll('[data-accfor] .acclist').forEach((el) => { accScrollMem[el.closest('[data-accfor]').dataset.accfor] = el.scrollTop; });
   ({ catalog: renderCatalog, detail: renderDetail, acc: renderAcc, photo: renderPhoto, compare: renderCompare, package: renderPackages, pkgedit: renderPackage, shared: renderShared, account: renderAccount, project: renderProject, version: renderVersion, vdiff: renderVdiff })[r.name](view, r);
   // The current-package tab lights up only for the package being added to; other packages sit under Projects.
   const inCur = ['pkgedit', 'version', 'vdiff'].includes(r.name) && r.id === activePkg()?.id;
   const tabOf = inCur ? 'pkgedit' : ({ catalog: 'lights', detail: 'lights', acc: 'lights', photo: 'lights', compare: 'compare', package: 'package', pkgedit: 'package', shared: 'package', account: '', project: 'package', version: 'package', vdiff: 'package' })[r.name];
   document.querySelectorAll('.tabbar a').forEach((a) => a.classList.toggle('on', a.dataset.tab === tabOf));
   syncChrome();
+  document.querySelectorAll('[data-accfor] .acclist').forEach((el) => { const v = accScrollMem[el.closest('[data-accfor]').dataset.accfor]; if (v) el.scrollTop = v; });
   window.scrollTo(0, scrollMem[key] || 0);
   lastRouteKey = key;
 }

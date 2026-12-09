@@ -929,6 +929,13 @@ textarea.jnotes:focus, textarea.jnotes.has { height: 72px; overflow: auto; resiz
 .accstep b { text-align: center; font-size: 14px; color: var(--good); }
 .accstep.add { grid-template-columns: 30px; justify-self: end; margin-left: 56px; border-color: var(--line); }
 .accstep.add button { color: var(--accent); }
+/* Narrow cards (5-across grid): the name gets the full width, the + / − n + control sits under it on the right. */
+.acclist { container-type: inline-size; }
+@container (max-width: 300px) {
+  .accline { flex-wrap: wrap; row-gap: 4px; }
+  .accline .acclink { flex-basis: 100%; }
+  .accline .accstep, .accline .accstep.add { margin-left: auto; }
+}
 .grid.list .card { flex-wrap: wrap; }
 .grid.list .accpanel { flex-basis: 100%; }
 .accpanel.none .acctoggle { color: var(--dim); cursor: pointer; font-size: 13px; }
