@@ -73,7 +73,7 @@
   const n = (v) => +v.toFixed(2);
 
   async function build(doc) {
-    const photos = await Promise.all(doc.items.map((it) => (it.heading || doc.noPhotos ? null : photoJpeg(it.img))));
+    const photos = await Promise.all(doc.items.map((it) => (it.heading || it.loose || doc.noPhotos ? null : photoJpeg(it.img))));
     const pages = []; let ops, y, annots;
     const newPage = () => { ops = []; annots = []; pages.push({ ops, annots }); y = H - M; };
     const text = (str, x, yy, size, { bold = false, color = '1b1c1f' } = {}) =>
@@ -144,17 +144,27 @@
       const titleL = wrap(it.title, 12.5, true, tw);
       const metaL = (it.meta || []).flatMap((m) => wrap(m, 9.5, false, tw));
       const lineL = (it.lines || []).flatMap((m) => wrap(m, 9.5, false, tw));
-      const h = Math.max(img, titleL.length * 15 + (metaL.length + lineL.length) * 12.5) + (doc.noPhotos ? 10 : 16);
+      // Accessories added to this light: one per line, bold on a tinted band so they stand out.
+      const accL = (it.acc || []).flatMap((m) => wrap(`+ ${m}`, 9.5, true, tw - 12));
+      const accH = accL.length ? accL.length * 12.5 + 8 : 0;
+      const h = Math.max(img, titleL.length * 15 + (metaL.length + lineL.length) * 12.5 + accH) + (doc.noPhotos ? 10 : 16);
       ensure(h);
       ops.push(`${rgb('e2e3e8')} RG 0.6 w ${M} ${n(y)} m ${W - M} ${n(y)} l S`);
       const top = y - 8;
       if (photos[i]) {
         const name = 'Im' + i; xobjs.push({ name, ...photos[i] });
         ops.push(`q ${img} 0 0 ${img} ${M} ${n(top - img)} cm /${name} Do Q`);
-      } else if (img) rect(M, top - img, img, img, 'f1f1f3');
+      } else if (img && !it.loose) rect(M, top - img, img, img, 'f1f1f3');
       let yy = top - 12;
       titleL.forEach((l) => { text(l, tx, yy, 12.5, { bold: true }); yy -= 15; });
       metaL.forEach((l) => { text(l, tx, yy, 9.5, { color: '5c5f66' }); yy -= 12.5; });
+      if (accL.length) {
+        rect(tx, yy - accH + 12.5 - 2, W - M - tx, accH - 2, 'fff3d6');
+        ops.push(`${rgb('f0a020')} rg ${n(tx)} ${n(yy - accH + 12.5 - 2)} 2 ${n(accH - 2)} re f`);
+        yy -= 2;
+        accL.forEach((l) => { text(l, tx + 8, yy, 9.5, { bold: true, color: '7a4a00' }); yy -= 12.5; });
+        yy -= 6;
+      }
       lineL.forEach((l) => { text(l, tx, yy, 9.5, { color: '1b1c1f' }); yy -= 12.5; });
       y -= h;
     });

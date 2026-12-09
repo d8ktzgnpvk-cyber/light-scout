@@ -993,3 +993,46 @@ textarea.jnotes:focus, textarea.jnotes.has { height: 72px; overflow: auto; resiz
 .pkwhere a { color: var(--good); }
 .pkpick .sic:has(img) { background: #23262b; padding: 3px; }
 .pkpick .sic img { width: 30px; height: 30px; object-fit: contain; }
+/* Accessories added to a light in a package: amber chips that stand out from the meta text */
+.accchips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+.pitem .meta + .accchips, .pitem .nm + .accchips { margin-top: 6px; }
+.accchip { display: inline-flex; align-items: center; gap: 7px; max-width: 100%; padding: 3px 10px 3px 3px; border-radius: 99px; background: rgba(255, 180, 60, .12); border: 1px solid rgba(255, 180, 60, .45); color: var(--text); font-size: 13px; font-weight: 600; text-decoration: none; }
+.accchip img { width: 26px; height: 26px; object-fit: contain; flex: none; background: #23262b; border-radius: 99px; }
+.accchip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.accchip b { color: var(--accent); font-size: 12px; }
+.pitem .chosen { color: var(--text); }
+/* Fit sections in the package accessory picker and on the light page */
+.pitem .accsel .accsec { position: static; background: none; border: 0; padding: 8px 2px 0; color: var(--accent); }
+.pitem .accsel .accsec:first-child { padding-top: 0; }
+.accfitsec + .accfitsec { margin-top: 18px; }
+.accfith { font-size: 12px; text-transform: uppercase; letter-spacing: .07em; color: var(--accent); margin: 0 0 8px; }
+.accfitsec .accgroup h3 { font-size: 13px; }
+/* Light page: category groups flow side by side, so short groups (one cable, one bag) share a row */
+.accgroups { display: flex; flex-wrap: wrap; gap: 16px 14px; align-items: flex-start; }
+.accgroups .accgroup { flex: 0 1 auto; min-width: 0; max-width: 100%; }
+.accgroups .accgroup + .accgroup { margin-top: 0; }
+.accgroups .accgrid { display: flex; flex-wrap: wrap; gap: 9px; }
+.accgroups .acc { width: 160px; }
+@media (max-width: 380px) { .accgroups .acc { width: calc(50vw - 22px); } }
+/* Accessory tiles: link on top, stepper pinned to the bottom right */
+.acc .accmain { display: flex; flex-direction: column; flex: 1; color: inherit; text-decoration: none; }
+.acc .accctl { display: flex; justify-content: flex-end; padding: 0 8px 8px; margin-top: auto; }
+.accctl .accstep.add, .accopt .tstep .accstep.add { margin-left: 0; }
+.tstep { display: inline-flex; flex: none; }
+/* Package page: accessories not tied to a light */
+.tag.accsrc { background: rgba(255, 180, 60, .12); color: var(--accent); border-color: rgba(255, 180, 60, .45); }
+.pitem.loose { display: block; }
+.pitem.loose .accsel { display: grid; gap: 6px; }
+.pitem.loose .hint { margin-top: 8px; }
+.accgroups .acc .ai { aspect-ratio: auto; height: 120px; }
+.accgroups .acc .ai img { max-width: 100%; max-height: 100%; }
+/* Accessory favorites: heart beside the name on its page, top-right corner on tiles */
+.acch1 { display: flex; align-items: flex-start; gap: 6px; }
+.acch1 h1 { flex: 1; min-width: 0; }
+.acch1 .favbtn { position: static; flex: none; margin-top: 2px; }
+.acch1 .favbtn svg { width: 24px; height: 24px; }
+.acc { position: relative; }
+.acc .favbtn { top: 4px; right: 4px; bottom: auto; background: rgba(20, 22, 26, .55); border-radius: 99px; width: 32px; height: 32px; }
+.acc .favbtn svg { width: 18px; height: 18px; }
+/* Package button on its own: don't stretch across the whole column */
+.actions .bigpk:only-child { flex: 0 1 320px; }

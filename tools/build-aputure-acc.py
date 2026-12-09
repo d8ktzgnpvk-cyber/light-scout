@@ -235,8 +235,6 @@ def main():
         e['cat'] = 'Modifier parts' if e.get('for') and ty not in ('Case',) and CAT[ty] in ('Optics', 'Softboxes & lanterns', 'Spare parts') else CAT[ty]
         if p.get('ty') == 'Discontinued' or slug in ('light-dome-iii', 'light-dome-mini-iii', 'light-octadome-120', 'light-box-45x45', 'light-box-60x90', 'light-box-30x120', 'light-dome-se', 'fresnel-2x', 'spotlight-mini-zoom', 'ls-60-softbox', 'aputure-barndoors'):
             e['disc'] = True
-        if p.get('p'):
-            e['price'] = round(p['p'])
         if p.get('sku'):
             e['sku'] = p['sku']
         e['desc'] = prev.get('desc') or (p.get('d') or '').strip()
@@ -253,7 +251,7 @@ def main():
             entries.append(a); print('kept old entry not in scrape:', a['id'], file=sys.stderr)
 
     entries.sort(key=lambda e: (CAT_ORDER.index(e['cat']), bool(e.get('disc')), e['name'].lower()))
-    keys = ['id', 'brand', 'name', 'type', 'cat', 'mount', 'maxW', 'fits', 'designed', 'avoid', 'for', 'src', 'disc', 'price', 'sku', 'desc', 'img', 'url']
+    keys = ['id', 'brand', 'name', 'type', 'cat', 'mount', 'maxW', 'fits', 'designed', 'avoid', 'for', 'src', 'disc', 'sku', 'desc', 'img', 'url']
     lines, cur = [START], None
     for e in entries:
         if e['cat'] != cur:
