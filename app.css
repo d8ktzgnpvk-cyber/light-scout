@@ -1173,3 +1173,5 @@ input:autofill { background: none; }
   .grid.list .card .specs { font-size: 14px; }
   .grid.list .card .out { font-size: 14px; }
 }
+/* Project details: production contact block */
+.jinfo .jsubh { font-size: 12px; text-transform: uppercase; letter-spacing: .07em; color: var(--accent); margin: 16px 0 8px; }

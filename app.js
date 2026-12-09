@@ -503,11 +503,14 @@ function accTally(it) { const m = new Map(); (it?.acc || []).forEach((a) => { if
 const accStepHtml = (a, n) => (n
   ? `<span class="pkstep accstep"><button type="button" data-pact="accdec" data-acc="${a.id}" aria-label="One less ${esc(a.name)}">−</button><b class="num">${n}</b><button type="button" data-pact="accinc" data-acc="${a.id}" aria-label="One more ${esc(a.name)}">+</button></span>`
   : `<span class="accstep add"><button type="button" data-pact="accinc" data-acc="${a.id}" aria-label="Add ${esc(a.name)}">+</button></span>`);
-function accRowsHtml(it, editable) {
+function accRowsHtml(it, editable, brand = false) {
   const t = [...accTally(it)]; if (!t.length) return '';
-  return `<div class="accrows">${t.map(([aid, n]) => { const a = accById[aid]; return `<div class="accrow"><a class="acclink" href="#/acc/${aid}"><img loading="lazy" src="${esc(imgOf(aid))}" alt=""><span class="accnm">${esc(a.name)}<span class="ty">${esc(a.type)}</span></span></a>${editable ? `<span class="stepper sm"><button data-pact="accdec" data-acc="${aid}" aria-label="One less ${esc(a.name)}">−</button><span>${n}</span><button data-pact="accinc" data-acc="${aid}" aria-label="One more ${esc(a.name)}">+</button></span><button class="xbtn" data-pact="accrm" data-acc="${aid}" aria-label="Remove ${esc(a.name)}">×</button>` : `<b class="accqty">×${n}</b>`}</div>`; }).join('')}</div>`;
+  return `<div class="accrows">${t.map(([aid, n]) => { const a = accById[aid]; return `<div class="accrow"><a class="acclink" href="#/acc/${aid}"><img loading="lazy" src="${esc(imgOf(aid))}" alt=""><span class="accnm">${esc(a.name)}<span class="ty">${esc(accTy(a, brand))}</span></span></a>${editable ? `<span class="stepper sm"><button data-pact="accdec" data-acc="${aid}" aria-label="One less ${esc(a.name)}">−</button><span>${n}</span><button data-pact="accinc" data-acc="${aid}" aria-label="One more ${esc(a.name)}">+</button></span><button class="xbtn" data-pact="accrm" data-acc="${aid}" aria-label="Remove ${esc(a.name)}">×</button>` : `<b class="accqty">×${n}</b>`}</div>`; }).join('')}</div>`;
 }
-const looseList = (p) => accList({ acc: p.acc || [] });
+// A loose accessory (not on a light) says whose it is, unless its name already starts with the brand.
+const accBrandName = (a) => (a.brand && !a.name.toLowerCase().startsWith(a.brand.toLowerCase()) ? `${a.brand} ${a.name}` : a.name);
+const looseList = (p) => [...accTally({ acc: p.acc || [] })].map(([a, n]) => `${n > 1 ? `${n}× ` : ''}${accBrandName(accById[a])}`);
+const accTy = (a, brand) => (brand && a.brand ? `${a.brand} · ${a.type}` : a.type);
 const accList = (it) => [...accTally(it)].map(([a, n]) => `${n > 1 ? `${n}× ` : ''}${accById[a].name}`);
 function mergeInto(p, items) {
   if (items.acc?.length) p.acc = [...(p.acc || []), ...items.acc];
@@ -681,8 +684,8 @@ function accPkHtml(a) {
 function looseHtml(p, editable) {
   const t = [...accTally({ acc: p.acc || [] })]; if (!t.length) return '';
   return `<div class="ptable"><section class="srcgrp loosegrp"><h3 class="srchd"><span class="tag accsrc">Accessories</span><small>Not assigned to a light</small></h3>
-    ${editable ? `<div class="pitem loose"><div class="accsel">${t.map(([aid]) => `<div class="accopt"><a class="acclink" href="#/acc/${aid}"><img loading="lazy" src="${esc(imgOf(aid))}" alt=""><span class="accnm">${esc(accById[aid].name)}<span class="ty">${esc(accById[aid].type)}</span></span></a>${tileStepHtml(aid, '', p.id)}</div>`).join('')}</div></div>`
-      : `<div class="pitem loose">${accRowsHtml({ acc: p.acc }, false)}</div>`}</section></div>`;
+    ${editable ? `<div class="pitem loose"><div class="accsel">${t.map(([aid]) => `<div class="accopt"><a class="acclink" href="#/acc/${aid}"><img loading="lazy" src="${esc(imgOf(aid))}" alt=""><span class="accnm">${esc(accById[aid].name)}<span class="ty">${esc(accTy(accById[aid], true))}</span></span></a>${tileStepHtml(aid, '', p.id)}</div>`).join('')}</div></div>`
+      : `<div class="pitem loose">${accRowsHtml({ acc: p.acc }, false, true)}</div>`}</section></div>`;
 }
 function stepPkg(id, d) {
   const a = activePkg(); if (!a) return;
@@ -1526,13 +1529,25 @@ function projDetails(J) {
   }
   return out;
 }
+// The project's production contact (UPM, coordinator…), offered as a tick box when sharing.
+function prodRows(J) {
+  const f = (J && J.info) || {}, t = (k) => (f[k] || '').trim(), out = [];
+  if (t('pcName') || t('pcRole')) out.push(['Production contact', [t('pcName'), t('pcRole')].filter(Boolean).join(', ')]);
+  if (t('pcEmail')) out.push(['Production email', t('pcEmail')]);
+  if (t('pcPhone')) out.push(['Production phone', t('pcPhone')]);
+  return out;
+}
+const prodCk = (J) => { const r = prodRows(J); return r.length
+  ? `<label class="shck"><input type="checkbox" id="shprod" checked><span><b>Include production contact</b><small>${esc(r.map(([, v]) => v).join(' · '))}</small></span></label>`
+  : `<label class="shck off"><input type="checkbox" disabled><span><b>Include production contact</b><small>Add one in the project's Production details</small></span></label>`; };
 const detailsText = (d) => d.map(([k, v]) => `${k}: ${String(v).replace(/\n+/g, ', ')}`);
 
-function pkgText(p, n) {
+function pkgText(p, n, extra = []) {
   const head = p.id ? fullTitle(p) : p.name;
   const lines = [`LIGHT PACKAGE${head ? ` — ${head}` : ''}${n ? ` (v${n})` : ''}`];
   const det = p.details || (p.id ? projDetails(projById(projOf(p))) : []);
-  if (det.length && !p.noDetails) lines.push(...detailsText(det));
+  const all = [...(p.noDetails ? [] : det), ...extra];
+  if (all.length) lines.push(...detailsText(all));
   srcGroups(p.items).forEach(([lab, g]) => { lines.push('', `${lab.toUpperCase()}:`); g.forEach(([it]) => {
     const l = byId[it.id];
     lines.push(`${it.qty}× ${l.brand} ${nameTxt(l)}${l.subtitle ? ` (${l.subtitle})` : ''} — ${it.batt && l.battery ? 'battery' : `AC ${fmtW(drawW(l))} ea`}`);
@@ -1548,16 +1563,16 @@ function pkgText(p, n) {
 
 const b64u = (s) => btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const unb64u = (s) => decodeURIComponent(escape(atob(s.replace(/-/g, '+').replace(/_/g, '/'))));
-function encodePkg(p, n) {
+function encodePkg(p, n, extra = []) {
   const j = projOf(p) ? projTitle(projById(projOf(p))) : '';
-  const d = projDetails(projById(projOf(p)));
+  const d = [...projDetails(projById(projOf(p))), ...extra];
   return b64u(JSON.stringify({ n: p.name, o: p.notes, ...(j ? { j } : {}), ...(d.length ? { d } : {}), ...(n ? { v: n } : {}), i: p.items.map((it) => [it.id, it.qty, it.batt ? 1 : 0, it.acc || [], it.note || '']), ...(p.acc?.length ? { a: p.acc } : {}) }));
 }
 function decodePkg(s) {
   const o = JSON.parse(unb64u(s));
   return { name: o.n || '', notes: o.o || '', project: o.j || '', details: Array.isArray(o.d) ? o.d.filter((x) => Array.isArray(x) && x.length === 2).map(([k, v]) => [String(k), String(v)]) : [], v: o.v || 0, acc: (o.a || []).filter((a) => accById[a]), items: (o.i || []).filter((x) => byId[x[0]]).map(([id, qty, b, acc, note]) => ({ id, qty: Math.max(1, qty | 0), batt: !!b, acc: (acc || []).filter((a) => accById[a]), note: note || '' })) };
 }
-const shareUrl = (p, n) => `${location.origin}${location.pathname}#/pkg/${encodePkg(p, n)}`;
+const shareUrl = (p, n, extra) => `${location.origin}${location.pathname}#/pkg/${encodePkg(p, n, extra)}`;
 
 // Compact power / weight summary for the package screens (on-screen only: not in the PDF, link or text).
 function totalsHtml(p) {
@@ -1770,6 +1785,13 @@ function projInfoHtml(J) {
       <label><input type="radio" name="jmode" value="delivery"${f.mode === 'delivery' ? ' checked' : ''}><span>Delivery</span></label>
     </div>
     <div id="jlog">${projLogHtml(f)}</div>
+    <h3 class="jsubh">Production contact</h3>
+    <div class="jgrid">
+      ${inp('pcRole', 'Role', 'text', 'e.g. UPM, Line producer, Coordinator')}
+      ${inp('pcName', 'Name', 'text', 'Full name')}
+      ${inp('pcEmail', 'Email', 'email', 'name@production.com')}
+      ${inp('pcPhone', 'Phone', 'tel', '(555) 555-0123')}
+    </div>
     <label class="jf wide jnotesf"><span>Project notes</span><textarea class="pnote jnotes${J.notes ? ' has' : ''}" id="jnotes" rows="2" placeholder="Anything else about this project (optional)">${esc(J.notes || '')}</textarea></label>
   </details>`;
 }
@@ -2065,7 +2087,7 @@ function renderVdiff(view, { id, a, b }) {
   const accRow = (aid, na, nb, lid, editable) => {
     const x = accById[aid], dq = nb - na, kind = !na ? 'add' : !nb ? 'rm' : dq > 0 ? 'up' : dq < 0 ? 'down' : 'same';
     return `<div class="dtr dacc ${kind}">
-      <a class="dnm" href="#/acc/${aid}"><img loading="lazy" src="${esc(imgOf(aid))}" alt=""><span><b>${esc(x.name)}</b><small>${esc(x.type)}</small></span></a>
+      <a class="dnm" href="#/acc/${aid}"><img loading="lazy" src="${esc(imgOf(aid))}" alt=""><span><b>${esc(x.name)}</b><small>${esc(accTy(x, !lid))}</small></span></a>
       <span class="dq">${cell(na)}</span>
       <span class="dq dd">${dq ? delta(dq) : '<span class="faint">·</span>'}</span>
       ${EDIT && editable ? `<span class="dq dnewq"><span class="stepper sm"><button data-daq="-1" data-acc="${aid}" data-id="${lid}" aria-label="One less ${esc(x.name)}">−</button><span>${nb}</span><button data-daq="1" data-acc="${aid}" data-id="${lid}" aria-label="One more ${esc(x.name)}">+</button></span></span>`
@@ -2240,9 +2262,6 @@ const hasContact = () => PROFILE_FIELDS.some(([k]) => (PROFILE[k] || '').trim())
 const contactRows = () => [
   ['Prepared by', [PROFILE.name, PROFILE.title].map((x) => (x || '').trim()).filter(Boolean).join(', ')],
   ['Email', (PROFILE.email || '').trim()], ['Phone', (PROFILE.phone || '').trim()]].filter(([, v]) => v);
-const contactText = () => contactRows().map(([k, v]) => `${k}: ${v}`);
-// Contact lines go right under the title line of a text message.
-const withContactText = (text) => { const [h, ...rest] = text.split('\n'); return [h, ...contactText(), ...rest].join('\n'); };
 const profileHtml = () => `<h2 class="acct-sub">Contact details</h2>
   <p class="muted acct-p">Optional. When you send a package as a PDF or text you can choose to include these.</p>
   <div class="box acctbox profbox">${PROFILE_FIELDS.map(([k, lab, type, ac, ph]) => `<label class="acctrow"><span class="faint">${lab}</span><input data-prof="${k}" type="${type}" autocomplete="${ac}" placeholder="${esc(ph)}" value="${esc(PROFILE[k] || '')}"></label>`).join('')}</div>`;
@@ -2374,8 +2393,8 @@ const projShareable = (J) => pkgsIn(J.id).filter((p) => p.items.some((it) => byI
 // `sel` (from the share sheet) limits which packages and which production details go out; default is everything.
 const selPkgs = (J, sel) => projShareable(J).filter((p) => !sel || sel.pkgs.has(p.id));
 const selDetails = (J, sel) => projDetails(J).filter(([k]) => !sel || sel.det.has(k));
-function projText(J, sel) {
-  return [`LIGHTING — ${projTitle(J)}`, ...detailsText(selDetails(J, sel)), ...selPkgs(J, sel).map((p) => pkgText({ ...p, noDetails: true, id: p.id }, nextVerN(p)).replace(/^LIGHT PACKAGE — .*?(\(v\d+\))?$/m, (_, v) => `\n=== ${pkgTitle(p)}${v ? ` ${v}` : ''} ===`))].join('\n');
+function projText(J, sel, extra = []) {
+  return [`LIGHTING — ${projTitle(J)}`, ...detailsText([...selDetails(J, sel), ...extra]), ...selPkgs(J, sel).map((p) => pkgText({ ...p, noDetails: true, id: p.id }, nextVerN(p)).replace(/^LIGHT PACKAGE — .*?(\(v\d+\))?$/m, (_, v) => `\n=== ${pkgTitle(p)}${v ? ` ${v}` : ''} ===`))].join('\n');
 }
 function projPdfDoc(J, sel) {
   const date = new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
@@ -2391,11 +2410,12 @@ function openProjShareSheet(J) {
   const name = `${title.replace(/[\\/:*?"<>|]+/g, '-').trim() || 'Project'}.pdf`;
   const PS = projShareable(J), DET = projDetails(J);
   // Everything is ticked to start with; the PDF and text follow the ticks.
-  const sel = { pkgs: new Set(PS.map((p) => p.id)), det: new Set(DET.map(([k]) => k)), photos: true, contact: hasContact() };
+  const sel = { pkgs: new Set(PS.map((p) => p.id)), det: new Set(DET.map(([k]) => k)), photos: true, contact: hasContact(), prod: prodRows(J).length > 0 };
   let text = '', pdfFile = null, pdfReady = null, gen = 0;
   const rebuild = () => {
-    text = projText(J, sel); if (sel.contact) text = withContactText(text);
-    const d = projPdfDoc(J, sel); if (sel.contact) d.details = [...(d.details || []), ...contactRows()];
+    const extra = [...(sel.prod ? prodRows(J) : []), ...(sel.contact ? contactRows() : [])];
+    text = projText(J, sel, extra);
+    const d = projPdfDoc(J, sel); d.details = [...(d.details || []), ...extra];
     pdfFile = null; const g = ++gen;
     pdfReady = PkgPDF.build({ ...d, noPhotos: !sel.photos }).then((blob) => { const f = new File([blob], name, { type: 'application/pdf' }); if (g === gen) pdfFile = f; return f; });
   };
@@ -2410,7 +2430,7 @@ function openProjShareSheet(J) {
       ${PS.length ? `<div class="shgrp"><h4>Packages</h4>${PS.map((p) => tick('pkg', p.id, pkgTitle(p), `v${nextVerN(p)} · ${pkgFixtures(p)} fixture${pkgFixtures(p) === 1 ? '' : 's'}`)).join('')}</div>` : ''}
       ${DET.length ? `<div class="shgrp"><h4>Production details</h4>${DET.map(([k, v]) => tick('det', k, k, String(v).replace(/\n+/g, ', '))).join('')}</div>` : ''}
       <div class="shgrp"><h4>PDF</h4>${tick('photos', '1', 'Photo thumbnails', 'A small picture of each light')}</div>
-      <div class="shgrp"><h4>Contact</h4>${contactCk()}</div>
+      <div class="shgrp"><h4>Contact</h4>${prodCk(J)}${contactCk()}</div>
     </div>
     <button class="sopt" data-s="pdf"><span class="sic">PDF</span><span><b>Send as PDF</b><small>The ticked packages and notes. Messages, Mail, AirDrop or Files.</small></span></button>
     <button class="sopt" data-s="text"><span class="sic">Aa</span><span><b>Send as text</b><small>Plain lists that paste into any message or email.</small></span></button>
@@ -2421,6 +2441,7 @@ function openProjShareSheet(J) {
   const close = () => { el.classList.remove('open'); setTimeout(() => el.remove(), 200); };
   el.addEventListener('change', (e) => {
     if (e.target.id === 'shcontact') { sel.contact = e.target.checked; rebuild(); return; }
+    if (e.target.id === 'shprod') { sel.prod = e.target.checked; rebuild(); return; }
     const c = e.target.closest('[data-ck]'); if (!c) return;
     if (c.dataset.ck === 'photos') sel.photos = c.checked;
     else { const set = c.dataset.ck === 'pkg' ? sel.pkgs : sel.det; if (c.checked) set.add(c.value); else set.delete(c.value); }
@@ -2463,14 +2484,15 @@ function openShareSheet(p) {
   // What gets sent is the next version (or the latest one, if nothing changed since). It's saved and logged
   // once the share goes through; who it went to can't be read from the share sheet, so that's optional to add.
   const n = nextVerN(p), lv = baseVer(p), title = fullTitle(p);
-  const url = shareUrl(p, n), baseText = pkgText(p, n), name = pdfName(p, n);
-  let withContact = hasContact(), photos = true, text = baseText;
+  const name = pdfName(p, n), J = projById(projOf(p));
+  let withContact = hasContact(), withProd = prodRows(J).length > 0, photos = true, text = '', url = '';
   // Build the PDF as soon as the sheet opens, so tapping "PDF" can hand it to the share sheet immediately
   // (iOS only allows sharing while the tap is still "fresh").
   let pdfFile = null, pdfReady = null, gen = 0;
   const buildPdf = () => {
-    text = withContact ? withContactText(baseText) : baseText;
-    const d = pkgPdfDoc(p, n); if (withContact) d.details = [...(d.details || []), ...contactRows()];
+    const extra = [...(withProd ? prodRows(J) : []), ...(withContact ? contactRows() : [])];
+    text = pkgText(p, n, extra); url = shareUrl(p, n, extra);
+    const d = pkgPdfDoc(p, n); d.details = [...(d.details || []), ...extra]; d.link = url;
     pdfFile = null; const g = ++gen; pdfReady = PkgPDF.build({ ...d, noPhotos: !photos }).then((blob) => { const f = new File([blob], name, { type: 'application/pdf' }); if (g === gen) pdfFile = f; return f; }); };
   buildPdf();
   const canShareFiles = (f) => !!(navigator.canShare && f && navigator.canShare({ files: [f] }));
@@ -2481,6 +2503,7 @@ function openShareSheet(p) {
     <div class="sheethead"><b>Share package</b><button class="xbtn" data-s="close" aria-label="Close">×</button></div>
     <p class="hint sharever">Sends <b>version ${n}</b>${lv && n !== lv.n ? ` (changed since v${lv.n})` : lv ? ' (no changes since it was saved)' : ''}. It's logged on the package when you send it.</p>
     <label class="shck"><input type="checkbox" id="shphotos" checked><span><b>Photo thumbnails in the PDF</b><small>A small picture of each light</small></span></label>
+    ${prodCk(J)}
     ${contactCk()}
     <button class="sopt" data-s="pdf"><span class="sic">PDF</span><span><b>Send as PDF</b><small>Spec sheet with power and notes. Messages, Mail, AirDrop or Files.</small></span></button>
     <button class="sopt" data-s="link"><span class="sic">🔗</span><span><b>Send as link</b><small>Opens this exact package in Light Scout on their phone.</small></span></button>
@@ -2493,6 +2516,7 @@ function openShareSheet(p) {
   requestAnimationFrame(() => el.classList.add('open'));
   el.querySelector('#shphotos').onchange = (e) => { photos = e.target.checked; buildPdf(); };
   const cc = el.querySelector('#shcontact'); if (cc) cc.onchange = (e) => { withContact = e.target.checked; buildPdf(); };
+  const pc = el.querySelector('#shprod'); if (pc) pc.onchange = (e) => { withProd = e.target.checked; buildPdf(); };
   const close = () => { el.classList.remove('open'); setTimeout(() => el.remove(), 200); };
   const share = async (data, how, fallback) => {
     if (navigator.share) { try { await navigator.share(data); close(); logShare(p, how); } catch (e) { if (e.name !== 'AbortError') fallback(); } }
