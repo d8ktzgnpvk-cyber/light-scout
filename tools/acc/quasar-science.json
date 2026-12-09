@@ -1,0 +1,1090 @@
+{
+ "brand": "Quasar Science",
+ "scraped": "2026-12-09",
+ "sources": [
+  [
+   "Quasar Science store (quasarscience.com)",
+   "https://www.quasarscience.com/"
+  ]
+ ],
+ "items": [
+  {
+   "id": "qs-t12-clamps",
+   "name": "Ossium T12 Tube Clip (x2pcs)",
+   "type": "Rigging",
+   "sku": "929-0252",
+   "fits": [
+    "qs-rainbow-2-2ft",
+    "qs-rainbow-2-4ft",
+    "qs-rainbow-2-8ft",
+    "qs-double-rainbow-2ft",
+    "qs-double-rainbow-4ft"
+   ],
+   "designed": [
+    "qs-rainbow-2-2ft",
+    "qs-rainbow-2-4ft",
+    "qs-rainbow-2-8ft",
+    "qs-double-rainbow-2ft",
+    "qs-double-rainbow-4ft"
+   ],
+   "src": "manual",
+   "desc": "Use the Ossium T12 Tube Clip to directly attach your existing Quasar Science Crossfade fixtures to the Ossium Ladder Brackets.",
+   "img": "https://cdn.shopify.com/s/files/1/0903/0580/files/QS_929-0252_Ossium-T12-clamp_Duo-Kit_01.jpg?v=1707749042",
+   "url": "https://www.quasarscience.com/products/t12-clamps",
+   "full": [
+    "Use the Ossium T12 Tube Clip to directly attach your existing Quasar Science Crossfade fixtures to the Ossium Ladder Brackets. Also compatible with any other LED tube with a T12 profile In The Box 2x Ossium T12 Tube Clips"
+   ]
+  },
+  {
+   "id": "qs-ossium-ladder-8-cables",
+   "name": "Ossium Ladder 8' Cables (x4pcs)",
+   "type": "Rigging",
+   "sku": "929-0253",
+   "fits": [
+    "qs-rainbow-2-2ft",
+    "qs-rainbow-2-4ft",
+    "qs-rainbow-2-8ft",
+    "qs-double-rainbow-2ft",
+    "qs-double-rainbow-4ft"
+   ],
+   "designed": [
+    "qs-rainbow-2-2ft",
+    "qs-rainbow-2-4ft",
+    "qs-rainbow-2-8ft",
+    "qs-double-rainbow-2ft",
+    "qs-double-rainbow-4ft"
+   ],
+   "src": "manual",
+   "desc": "Additional 8' lengths of steel cable to extend your run of LED tubes.",
+   "img": "https://cdn.shopify.com/s/files/1/0903/0580/files/QS_929-0253_8ft-metal-rope-kit.jpg?v=1707749253",
+   "url": "https://www.quasarscience.com/products/ossium-ladder-8-cables",
+   "full": [
+    "Additional 8' lengths of steel cable to extend your run of LED tubes. In The Box 4x Ossium Ladder 8' cables"
+   ]
+  },
+  {
+   "id": "qs-ossium-ladder-kit",
+   "name": "Ossium Ladder Kit (with lift bar)",
+   "type": "Rigging",
+   "sku": "929-0250",
+   "fits": [
+    "qs-rainbow-2-2ft",
+    "qs-rainbow-2-4ft",
+    "qs-rainbow-2-8ft",
+    "qs-double-rainbow-2ft",
+    "qs-double-rainbow-4ft"
+   ],
+   "designed": [
+    "qs-rainbow-2-2ft",
+    "qs-rainbow-2-4ft",
+    "qs-rainbow-2-8ft",
+    "qs-double-rainbow-2ft",
+    "qs-double-rainbow-4ft"
+   ],
+   "src": "manual",
+   "desc": "Top Product Highlights Designed to hold up to 16 Quasar Science Rainbow fixtures Simply loosen the screws to easily adjust the density of the lights Mount directly to the back of the NATO rails on the back of the Rainbow.",
+   "img": "https://cdn.shopify.com/s/files/1/0903/0580/files/QS_929-0250_OssiumLadderKit_Lift-Bar_03-WEB.jpg?v=1708097597",
+   "url": "https://www.quasarscience.com/products/ossium-ladder-kit",
+   "full": [
+    "Top Product Highlights Designed to hold up to 16 Quasar Science Rainbow fixtures Simply loosen the screws to easily adjust the density of the lights Mount directly to the back of the NATO rails on the back of the Rainbow tubes, or add in the Ossium T12 Tube Clips to mount any LED tube with a T12 profile Fast and space efficient way of rigging a large number of tubes for different applications, from simple backings all the way up to pixelated, virtual production setups Adjustable width Lift Bar to allow for installation of 2', 4', or 8' tubes"
+   ]
+  },
+  {
+   "id": "qs-dmx-5-pin-to-rj45-connector",
+   "name": "DMX 5-Pin to RJ45 Connector",
+   "type": "Cable",
+   "sku": "DMX-5M-RJ45",
+   "fits": [
+    "qs-rainbow-2-2ft",
+    "qs-rainbow-2-4ft",
+    "qs-rainbow-2-8ft",
+    "qs-double-rainbow-2ft",
+    "qs-double-rainbow-4ft"
+   ],
+   "designed": [
+    "qs-rainbow-2-2ft",
+    "qs-rainbow-2-4ft",
+    "qs-rainbow-2-8ft",
+    "qs-double-rainbow-2ft",
+    "qs-double-rainbow-4ft"
+   ],
+   "src": "manual",
+   "desc": "The DMX 5-Pin to RJ45 Connector allows you to hardline your lights directly to your DMX board.",
+   "img": "https://cdn.shopify.com/s/files/1/0903/0580/products/dmx-5-pin-to-rj45-connector-both.jpg?v=1616784830",
+   "url": "https://www.quasarscience.com/products/dmx-5-pin-to-rj45-connector",
+   "tables": [
+    {
+     "t": "Variants",
+     "h": [
+      "Option",
+      "SKU"
+     ],
+     "r": [
+      [
+       "Male",
+       "DMX-5M-RJ45"
+      ],
+      [
+       "Female",
+       "DMX-5F-RJ45"
+      ]
+     ]
+    }
+   ],
+   "full": [
+    "The DMX 5-Pin to RJ45 Connector allows you to hardline your lights directly to your DMX board. Simply plug in the applicable CAT5 cord to the connector then into your DMX board, and you are off the to the races."
+   ]
+  },
+  {
+   "id": "qs-q-block-w-fastening-bolts",
+   "name": "Q-Block W/ Fastening Bolts",
+   "type": "Rigging",
+   "sku": "QBKT12",
+   "fits": [
+    "qs-crossfade-1ft",
+    "qs-crossfade-2ft",
+    "qs-crossfade-4ft",
+    "qs-crossfade-6ft",
+    "qs-crossfade-8ft",
+    "qs-crossfade-x-2ft",
+    "qs-crossfade-x-4ft",
+    "qs-crossfade-x-8ft"
+   ],
+   "designed": [
+    "qs-crossfade-1ft",
+    "qs-crossfade-2ft",
+    "qs-crossfade-4ft",
+    "qs-crossfade-6ft",
+    "qs-crossfade-8ft",
+    "qs-crossfade-x-2ft",
+    "qs-crossfade-x-4ft",
+    "qs-crossfade-x-8ft"
+   ],
+   "src": "manual",
+   "desc": "Overview The Quasar Science Q Block - T12 Mounting Clip allows you to easily mount your Quasar tube lights to most surfaces including drywall, wood, metal, and more.",
+   "img": "https://cdn.shopify.com/s/files/1/0903/0580/products/QS_QBKT12_Q-Blocks-with-fastenting-bolts_01.jpg?v=1668000303",
+   "url": "https://www.quasarscience.com/products/q-block-w-fastening-bolts",
+   "full": [
+    "Overview The Quasar Science Q Block - T12 Mounting Clip allows you to easily mount your Quasar tube lights to most surfaces including drywall, wood, metal, and more. Once attached, these Quasar Science Q Block - T12 Mounting Clips can be used to hang your lights easily and without taking up space. Required for mounting Crossfade X fixtures in Ossium Shells"
+   ]
+  },
+  {
+   "id": "qs-super-g-mounting-system",
+   "name": "Super G Mounting System",
+   "type": "Rigging",
+   "sku": "929-0161",
+   "fits": [
+    "qs-rainbow-2-2ft",
+    "qs-rainbow-2-4ft",
+    "qs-rainbow-2-8ft",
+    "qs-double-rainbow-2ft",
+    "qs-double-rainbow-4ft",
+    "qs-crossfade-1ft",
+    "qs-crossfade-2ft",
+    "qs-crossfade-4ft",
+    "qs-crossfade-6ft",
+    "qs-crossfade-8ft",
+    "qs-crossfade-x-2ft",
+    "qs-crossfade-x-4ft",
+    "qs-crossfade-x-8ft"
+   ],
+   "designed": [
+    "qs-rainbow-2-2ft",
+    "qs-rainbow-2-4ft",
+    "qs-rainbow-2-8ft",
+    "qs-double-rainbow-2ft",
+    "qs-double-rainbow-4ft",
+    "qs-crossfade-1ft",
+    "qs-crossfade-2ft",
+    "qs-crossfade-4ft",
+    "qs-crossfade-6ft",
+    "qs-crossfade-8ft",
+    "qs-crossfade-x-2ft",
+    "qs-crossfade-x-4ft",
+    "qs-crossfade-x-8ft"
+   ],
+   "src": "manual",
+   "desc": "Overview The Super G Mounting System provides maximum control over the tilt, pan and rotation of your Quasar Ossium Shells.",
+   "img": "https://cdn.shopify.com/s/files/1/0903/0580/products/QS_929-0161_Super-G-Mounting-System_01.jpg?v=1667559723",
+   "url": "https://www.quasarscience.com/products/super-g-mounting-system",
+   "full": [
+    "Overview The Super G Mounting System provides maximum control over the tilt, pan and rotation of your Quasar Ossium Shells. Directly attaching to the back of the Quasar Plate, the Super G has a locking grip handle that allows the end user to aim the fixture wherever they want and then securely lock in place. The Super G has a baby pin receiver to mount to the top of a stand. Dimensions Metric Imperial Length 206 mm 8.1 in Width 130 mm 5.1 in Depth 88 mm 3.5 in Weight 1.3 kg 2.9 lbs"
+   ]
+  },
+  {
+   "id": "qs-snapgrid-40-eggcrate-for-double-rainbow",
+   "name": "Snapgrid 40° Eggcrate For Double Rainbow",
+   "type": "Grid",
+   "sku": "929-0215",
+   "fits": [
+    "qs-double-rainbow-2ft",
+    "qs-double-rainbow-4ft"
+   ],
+   "designed": [
+    "qs-double-rainbow-2ft",
+    "qs-double-rainbow-4ft"
+   ],
+   "src": "manual",
+   "desc": "Top Product Highlights Adds Directional Control Controls Spill Light Folds Flat 40° grid Narrows Light Beam Overview With its semi-rigid design and setup in seconds, the 40° SnapGrid for Double Rainbow lives up to its na.",
+   "img": "https://cdn.shopify.com/s/files/1/0903/0580/products/QS_929-0215_Snapgrid-40-Eggcrate-for-2-foot-Double-Rainbow_01.jpg?v=1667494515",
+   "url": "https://www.quasarscience.com/products/snapgrid-40-eggcrate-for-double-rainbow",
+   "tables": [
+    {
+     "t": "Variants",
+     "h": [
+      "Option",
+      "SKU"
+     ],
+     "r": [
+      [
+       "2 ft",
+       "929-0215"
+      ],
+      [
+       "4 ft",
+       "929-0216"
+      ]
+     ]
+    }
+   ],
+   "full": [
+    "Top Product Highlights Adds Directional Control Controls Spill Light Folds Flat 40° grid Narrows Light Beam Overview With its semi-rigid design and setup in seconds, the 40° SnapGrid for Double Rainbow lives up to its name. Made of pre-stretched, fireproof fabric with a stainless steel frame the SnapGrid attaches directly to the Double Rainbow via touch-fasteners and narrows the light beam while controlling spill light and providing easy directional control. The SnapGrid folds down when not in use and stows in the included carry bag. In-The-Box 40° Snapgrid and Carrying Bag Dimensions Snapgrid 40° Eggcrate for Double Rainbow (2ft) Metric Imperial Length 490 mm 19.3 in Width 90 mm 3.5 in Depth 90 mm 3.5 in Weight 220 g 0.48 lbs Snapgrid 40° Eggcrate for Double Rainbow (4ft) Metric Imperial Length 1100 mm 43.3 in Width 100 mm 3.9 in Depth 95 mm 3.7 in Weight 450 g 1 lb Snapgrid 50° Eggcrate for Ossium shell 4-Bank (2ft) Metric Imperial Length 690 mm 27.2 in Width 345 mm 13.6 in Depth 82 mm 3.2 in Weight 600 g 1.3 lbs Snapgrid 50° Eggcrate for Ossium shell 4-Bank (4ft) Metric Imperial Length 1308 mm 51.5 in Width 180 mm 7.1 in Depth 81 mm 3.2 in Weight 1.04 kg 2.3 lbs"
+   ]
+  },
+  {
+   "id": "qs-snapgrid-40-eggcrate-for-rainbow-2",
+   "name": "Snapgrid 40° Eggcrate For Rainbow 2",
+   "type": "Grid",
+   "sku": "929-0212",
+   "fits": [
+    "qs-rainbow-2-2ft",
+    "qs-rainbow-2-4ft",
+    "qs-rainbow-2-8ft"
+   ],
+   "designed": [
+    "qs-rainbow-2-2ft",
+    "qs-rainbow-2-4ft",
+    "qs-rainbow-2-8ft"
+   ],
+   "src": "manual",
+   "desc": "Overview With its semi-rigid design and setup in seconds, the 40° SnapGrid for Rainbow 2 lives up to its name.",
+   "img": "https://cdn.shopify.com/s/files/1/0903/0580/products/QS_929-0212_Snapgrid-40-Eggcrate-for-2-foot-Rainbow-2_01.jpg?v=1667493739",
+   "url": "https://www.quasarscience.com/products/snapgrid-40-eggcrate-for-rainbow-2",
+   "tables": [
+    {
+     "t": "Variants",
+     "h": [
+      "Option",
+      "SKU"
+     ],
+     "r": [
+      [
+       "2 ft",
+       "929-0212"
+      ],
+      [
+       "4 ft",
+       "929-0213"
+      ],
+      [
+       "8 ft",
+       "929-0214"
+      ]
+     ]
+    }
+   ],
+   "full": [
+    "Overview With its semi-rigid design and setup in seconds, the 40° SnapGrid for Rainbow 2 lives up to its name. Made of pre-stretched, fireproof fabric with a stainless steel frame the SnapGrid attaches directly to the Rainbow 2 via touch-fasteners and narrows the light beam while controlling spill light and providing easy directional control. The SnapGrid folds down when not in use and stows in the included carry bag. In-The-Box 40° Snapgrid and Carrying Bag"
+   ]
+  },
+  {
+   "id": "qs-snapgrid-50-eggcrate-for-ossium-shell-bank",
+   "name": "Snapgrid 50° Eggcrate For Ossium Shell Bank",
+   "type": "Grid",
+   "sku": "929-0221",
+   "fits": [
+    "qs-rainbow-2-2ft",
+    "qs-rainbow-2-4ft",
+    "qs-rainbow-2-8ft",
+    "qs-double-rainbow-2ft",
+    "qs-double-rainbow-4ft",
+    "qs-crossfade-x-2ft",
+    "qs-crossfade-x-4ft",
+    "qs-crossfade-x-8ft"
+   ],
+   "designed": [
+    "qs-rainbow-2-2ft",
+    "qs-rainbow-2-4ft",
+    "qs-rainbow-2-8ft",
+    "qs-double-rainbow-2ft",
+    "qs-double-rainbow-4ft",
+    "qs-crossfade-x-2ft",
+    "qs-crossfade-x-4ft",
+    "qs-crossfade-x-8ft"
+   ],
+   "src": "manual",
+   "desc": "Top Product Highlights Mounts directly onto Ossium shell 50° grid Narrows Light Beam Diffusion softens and unifies lights output Side vents for Multibank power Adds Directional Control Controls Spill Light Overview With .",
+   "url": "https://www.quasarscience.com/products/snapgrid-50-eggcrate-for-ossium-shell-bank",
+   "tables": [
+    {
+     "t": "Variants",
+     "h": [
+      "Option",
+      "SKU"
+     ],
+     "r": [
+      [
+       "2-Bank Shell / 2 ft",
+       "929-0221"
+      ],
+      [
+       "2-Bank Shell / 4 ft",
+       "929-0222"
+      ],
+      [
+       "4-Bank Shell / 2 ft",
+       "929-0223"
+      ],
+      [
+       "4-Bank Shell / 4 ft",
+       "929-0224"
+      ]
+     ]
+    }
+   ],
+   "full": [
+    "Top Product Highlights Mounts directly onto Ossium shell 50° grid Narrows Light Beam Diffusion softens and unifies lights output Side vents for Multibank power Adds Directional Control Controls Spill Light Overview With its semi-rigid design and setup in seconds, the 50° SnapGrid for Ossium shell lives up to its name. Made of pre-stretched, fireproof fabric with a stainless steel frame the SnapGrid attaches directly to the shell via touch-fasteners and narrows the light beam while controlling spill light providing easy directional control and the included diffusion softens and unifies the lights output. The SnapGrid folds down when not in use and stows in the included carry bag. In-The-Box 50° Snapgrid, Diffusion and Carrying Bag Dimensions Snapgrid 50° Eggcrate for Ossium shell 2-Bank (2ft) Metric Imperial Length 693 mm 27.3 in Width 180 mm 7.1 in Depth 82 mm 3.2 in Weight 363 g 0.8 lbs Snapgrid 50° Eggcrate for Ossium shell 2-Bank (4ft) Metric Imperial Length 1326 mm 52.2 in Width 180 mm 7.1 in Depth 82 mm 3.2 in Weight 1.2 kg 1.2 lbs Snapgrid 50° Eggcrate for Ossium shell 4-Bank (2ft) Metric Imperial Length 690 mm 27.2 in Width 345 mm 13.6 in Depth 82 mm 3.2 in Weight 600 g 1.3 lbs Snapgrid 50° Eggcrate for Ossium shell 4-Bank (4ft) Metric Imperial Length 1308 mm 51.5 in Width 180 mm 7.1 in Depth 81 mm 3.2 in Weight 1.04 kg 2.3 lbs"
+   ]
+  },
+  {
+   "id": "qs-bank-shell-c-w-ossium-plate",
+   "name": "Bank Shell c/w Ossium Plate",
+   "type": "Softbox",
+   "sku": "929-1001",
+   "fits": [
+    "qs-rainbow-2-2ft",
+    "qs-rainbow-2-4ft",
+    "qs-rainbow-2-8ft",
+    "qs-double-rainbow-2ft",
+    "qs-double-rainbow-4ft",
+    "qs-crossfade-x-2ft",
+    "qs-crossfade-x-4ft",
+    "qs-crossfade-x-8ft"
+   ],
+   "designed": [
+    "qs-rainbow-2-2ft",
+    "qs-rainbow-2-4ft",
+    "qs-rainbow-2-8ft",
+    "qs-double-rainbow-2ft",
+    "qs-double-rainbow-4ft",
+    "qs-crossfade-x-2ft",
+    "qs-crossfade-x-4ft",
+    "qs-crossfade-x-8ft"
+   ],
+   "src": "manual",
+   "desc": "Top Product Highlights To be used with Crossfade X, Rainbow 2 and Double Rainbow tubes Control shape and spill with articulated Shell Secure tubes quickly into a bank using Ossium Plate Ossium Baby Pin included for riggi.",
+   "img": "https://cdn.shopify.com/s/files/1/0903/0580/products/QS_929-1001_2-foot-2-Bank-Shell-with-Ossiu_01.jpg?v=1667486373",
+   "url": "https://www.quasarscience.com/products/bank-shell-c-w-ossium-plate",
+   "tables": [
+    {
+     "t": "Variants",
+     "h": [
+      "Option",
+      "SKU"
+     ],
+     "r": [
+      [
+       "2-Bank Shell / 2 ft",
+       "929-1001"
+      ],
+      [
+       "2-Bank Shell / 4 ft",
+       "929-1101"
+      ],
+      [
+       "4-Bank Shell / 2 ft",
+       "929-1201"
+      ],
+      [
+       "4-Bank Shell / 4 ft",
+       "929-1301"
+      ]
+     ]
+    }
+   ],
+   "full": [
+    "Top Product Highlights To be used with Crossfade X, Rainbow 2 and Double Rainbow tubes Control shape and spill with articulated Shell Secure tubes quickly into a bank using Ossium Plate Ossium Baby Pin included for rigging Q-Blocks included for Crossfade X mounting Rainbow 2 and Double Rainbows mount using integrated Ossium Rail Overview Take control of your Quasar Science tubes with an Ossium Shell. Complete with Ossium Plate to secure your tubes quickly into a bank, the Shell gives control over shape and spill using articulating doors. An Ossium Baby Pin is included to mount to the back ready for rigging. Ossium Shells are compatible with Crossfade X, Rainbow 2 and Double Rainbow tubes. One Double Rainbow is needed per 2-bank. In The Box 2-Bank Shell c/w Ossium Plate (2ft) - 929-1001 (1x) 2' 2-Bank Shell (1x) Ossium Plate, 2-Bank (1x) Ossium Baby Pin 2-Bank Shell c/w Ossium Plate (4ft) - 929-1201 (1x) 4' 2-Bank Shell (1x) Ossium Plate, 2-Bank (1x) Ossium Baby Pin 4-Bank Shell c/w Ossium Plate (2ft) - 929-1101 (1x) 2' 4-Bank Shell (1x) Ossium Plate, 4-Bank (1x) Ossium Baby Pin 4-Bank Shell c/w Ossium Plate (4ft) - 929-1301 (1x) 4' 4-Bank Shell (1x) Ossium Plate, 4-Bank (1x) Ossium Baby Pin Dimensions 2-Bank Shell c/w Ossium Plate (2ft) Metric Imperial Length 720 mm 28.3 in Width 240 mm 9.4 in Depth 220 mm 8.7 in 2-Bank Shell c/w Ossium Plate (4ft) Metric Imperial Length 1320 mm 52 in Width 240 mm 9.4 in Depth 220 mm 8.7 in 4-Bank Shell c/w Ossium Plate (2ft) Metric Imperial "
+   ]
+  },
+  {
+   "id": "qs-snapbag-softbox-snapgrid-for-ossium-frame",
+   "name": "Snapbag Softbox Snapgrid For Ossium Frame",
+   "type": "Grid",
+   "sku": "929-0231",
+   "fits": [
+    "qs-rainbow-2-2ft",
+    "qs-rainbow-2-4ft",
+    "qs-rainbow-2-8ft",
+    "qs-double-rainbow-2ft",
+    "qs-double-rainbow-4ft"
+   ],
+   "designed": [
+    "qs-rainbow-2-2ft",
+    "qs-rainbow-2-4ft",
+    "qs-rainbow-2-8ft",
+    "qs-double-rainbow-2ft",
+    "qs-double-rainbow-4ft"
+   ],
+   "src": "manual",
+   "desc": "Top Product Highlights Mounts directly onto Snapbag Adds Directional Control Controls Spill Light Folds Flat 40° grid Narrows Light Beam Product Overview With its semi-rigid design and setup in seconds, the 40° SnapGrid .",
+   "url": "https://www.quasarscience.com/products/snapbag-softbox-snapgrid-for-ossium-frame",
+   "tables": [
+    {
+     "t": "Variants",
+     "h": [
+      "Option",
+      "SKU"
+     ],
+     "r": [
+      [
+       "2'",
+       "929-0231"
+      ],
+      [
+       "4'",
+       "929-0234"
+      ]
+     ]
+    }
+   ],
+   "full": [
+    "Top Product Highlights Mounts directly onto Snapbag Adds Directional Control Controls Spill Light Folds Flat 40° grid Narrows Light Beam Product Overview With its semi-rigid design and setup in seconds, the 40° SnapGrid for Ossium Frame lives up to its name. Made of pre-stretched, fireproof fabric with a stainless-steel frame, the grid must be used in conjunction with the SnapBag . The SnapGrid attaches to the SnapBag via touch-fasteners and narrows the light beam while controlling spill light and providing easy directional control. The SnapGrid folds down when not in use and stows in the included carry bag. In-The-Box 1 X 40° Snapgrid for snapbag and carrying bag Dimensions Snapbag Softbox Snapgrid For 2' Ossium Frame Metric Imperial Length 730 mm 28.7 in Width 660 mm 26.0 in Depth 75 mm 3 in Weight 630 g 1.4 lbs Snapbag Softbox Snapgrid For 4' Ossium Frame Metric Imperial Length 1630 mm 64.2 in Width 670 mm 26.4 in Depth 80 mm 3.1 in Weight 1 kg 2.2 lbs"
+   ]
+  },
+  {
+   "id": "qs-snapbag-softbox-for-ossium-frame",
+   "name": "Snapbag Softbox For Ossium Frame",
+   "type": "Softbox",
+   "sku": "929-0230",
+   "fits": [
+    "qs-rainbow-2-2ft",
+    "qs-rainbow-2-4ft",
+    "qs-rainbow-2-8ft",
+    "qs-double-rainbow-2ft",
+    "qs-double-rainbow-4ft"
+   ],
+   "designed": [
+    "qs-rainbow-2-2ft",
+    "qs-rainbow-2-4ft",
+    "qs-rainbow-2-8ft",
+    "qs-double-rainbow-2ft",
+    "qs-double-rainbow-4ft"
+   ],
+   "src": "manual",
+   "desc": "Top Product Highlights Mounts directly onto frame No Speed Ring Needed Snaps into Place in Seconds Reflective Silver interior Quarter Grid inner baffle Quarter Grid Front Diffusers Product Overview The Snapbag Softbox fo.",
+   "img": "https://cdn.shopify.com/s/files/1/0903/0580/products/QS_929-0230_Snapbag-Softbox-for-2-foot-Ossium-Frame_01.jpg?v=1667401029",
+   "url": "https://www.quasarscience.com/products/snapbag-softbox-for-ossium-frame",
+   "tables": [
+    {
+     "t": "Variants",
+     "h": [
+      "Option",
+      "SKU"
+     ],
+     "r": [
+      [
+       "2'",
+       "929-0230"
+      ],
+      [
+       "4'",
+       "929-0233"
+      ]
+     ]
+    }
+   ],
+   "full": [
+    "Top Product Highlights Mounts directly onto frame No Speed Ring Needed Snaps into Place in Seconds Reflective Silver interior Quarter Grid inner baffle Quarter Grid Front Diffusers Product Overview The Snapbag Softbox for Ossium Frame mounts directly onto the Ossium Frame and softens the output of the LEDs The softbox comes with a quarter grid Inner baffle to spead the light into all corners of the included quarter grid front diffuser and can be packed away in the carry bag. An optional grid is available to narrow the Snapbag's beam spread. In-The-Box 1 X Snapbag softbox 1 X quarter grid baffle 1 X Magic cloth diffusion 1 X carrying bag"
+   ]
+  },
+  {
+   "id": "qs-rr100-double-kit-case-foam",
+   "name": "RR100 Double Kit Case & Foam",
+   "type": "Case",
+   "sku": "CASE-RR100-DOUBLE",
+   "fits": [
+    "qs-double-rainbow-4ft"
+   ],
+   "designed": [
+    "qs-double-rainbow-4ft"
+   ],
+   "src": "manual",
+   "desc": "RR100 Double Kit Case & Foam",
+   "img": "https://cdn.shopify.com/s/files/1/0903/0580/products/4ft-kit-case-closed_15bbbe03-b1bd-43ed-9bf5-81e74ec4c82e.jpg?v=1645301156",
+   "url": "https://www.quasarscience.com/products/rr100-double-kit-case-foam"
+  },
+  {
+   "id": "qs-q50r2-quad-kit-case-foam",
+   "name": "Q50R2 Quad Kit Case & Foam",
+   "type": "Case",
+   "sku": "CASE-Q50R2-QUAD",
+   "fits": [
+    "qs-rainbow-2-4ft"
+   ],
+   "designed": [
+    "qs-rainbow-2-4ft"
+   ],
+   "src": "manual",
+   "desc": "Q50R2 Quad Kit Case & Foam",
+   "img": "https://cdn.shopify.com/s/files/1/0903/0580/products/4ft-kit-case-closed_9ba255b3-e7ca-4afd-812b-d4a72dda99d3.jpg?v=1645301136",
+   "url": "https://www.quasarscience.com/products/q50r2-quad-kit-case-foam"
+  },
+  {
+   "id": "qs-rr50-double-kit-case-foam",
+   "name": "RR50 Double Kit Case & Foam",
+   "type": "Case",
+   "sku": "CASE-RR50-DOUBLE",
+   "fits": [
+    "qs-double-rainbow-2ft"
+   ],
+   "designed": [
+    "qs-double-rainbow-2ft"
+   ],
+   "src": "manual",
+   "desc": "RR50 Double Kit Case & Foam",
+   "img": "https://cdn.shopify.com/s/files/1/0903/0580/products/2ft-kit-case-closed_cf417a05-c803-4166-a167-83312eb6c022.jpg?v=1645300747",
+   "url": "https://www.quasarscience.com/products/rr50-double-kit-case-foam"
+  },
+  {
+   "id": "qs-q25r2-quad-kit-case-foam",
+   "name": "Q25R2 Quad Kit Case & Foam",
+   "type": "Case",
+   "sku": "CASE-Q25R2-QUAD",
+   "fits": [
+    "qs-rainbow-2-2ft"
+   ],
+   "designed": [
+    "qs-rainbow-2-2ft"
+   ],
+   "src": "manual",
+   "desc": "Q25R2 Quad Kit Case & Foam",
+   "img": "https://cdn.shopify.com/s/files/1/0903/0580/products/2ft-kit-case-closed_57c773f6-7fad-4265-9568-4b5e88306bd8.jpg?v=1645300603",
+   "url": "https://www.quasarscience.com/products/q25r2-quad-kit-case-foam"
+  },
+  {
+   "id": "qs-true1-power-cable-compatible-8ft",
+   "name": "TRUE1 Compatible Power Cable 8'",
+   "type": "Cable",
+   "sku": "P1RT-183-B",
+   "fits": [
+    "qs-rainbow-2-2ft",
+    "qs-rainbow-2-4ft",
+    "qs-rainbow-2-8ft",
+    "qs-double-rainbow-2ft",
+    "qs-double-rainbow-4ft",
+    "qs-crossfade-x-2ft",
+    "qs-crossfade-x-4ft",
+    "qs-crossfade-x-8ft"
+   ],
+   "designed": [
+    "qs-rainbow-2-2ft",
+    "qs-rainbow-2-4ft",
+    "qs-rainbow-2-8ft",
+    "qs-double-rainbow-2ft",
+    "qs-double-rainbow-4ft",
+    "qs-crossfade-x-2ft",
+    "qs-crossfade-x-4ft",
+    "qs-crossfade-x-8ft"
+   ],
+   "src": "manual",
+   "desc": "TRUE1 Compatible Power Cable 8'",
+   "img": "https://cdn.shopify.com/s/files/1/0903/0580/products/true1-compatible-power-cable-8ft.jpg?v=1645577041",
+   "url": "https://www.quasarscience.com/products/true1-power-cable-compatible-8ft"
+  },
+  {
+   "id": "qs-neutrik-true1-power-cable-8ft",
+   "name": "Neutrik TRUE1 Power Cable 8'",
+   "type": "Cable",
+   "sku": "P1NT-183-B",
+   "fits": [
+    "qs-rainbow-2-2ft",
+    "qs-rainbow-2-4ft",
+    "qs-rainbow-2-8ft",
+    "qs-double-rainbow-2ft",
+    "qs-double-rainbow-4ft",
+    "qs-crossfade-x-2ft",
+    "qs-crossfade-x-4ft",
+    "qs-crossfade-x-8ft"
+   ],
+   "designed": [
+    "qs-rainbow-2-2ft",
+    "qs-rainbow-2-4ft",
+    "qs-rainbow-2-8ft",
+    "qs-double-rainbow-2ft",
+    "qs-double-rainbow-4ft",
+    "qs-crossfade-x-2ft",
+    "qs-crossfade-x-4ft",
+    "qs-crossfade-x-8ft"
+   ],
+   "src": "manual",
+   "desc": "Neutrik TRUE1 Power Cable 8'",
+   "img": "https://cdn.shopify.com/s/files/1/0903/0580/products/neutrik-true-1-power-adapter_38d93ceb-5b60-4147-845f-2452206c46e3.jpg?v=1645576992",
+   "url": "https://www.quasarscience.com/products/neutrik-true1-power-cable-8ft"
+  },
+  {
+   "id": "qs-q-lion-universal-charger",
+   "name": "Q-Lion, Universal Charger",
+   "type": "Power",
+   "sku": "922-2001",
+   "fits": [
+    "qs-q-lion-7in",
+    "qs-q-lion-12in",
+    "qs-q-lion-24in"
+   ],
+   "designed": [
+    "qs-q-lion-7in",
+    "qs-q-lion-12in",
+    "qs-q-lion-24in"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "The Q-Lion Linear Battery Light is a turnkey lighting solution that has become a staple in the tool belt of many technicians.",
+   "img": "https://cdn.shopify.com/s/files/1/0903/0580/products/q-lion-3-sizes_ed58c4f3-947f-4369-afa9-b6b0481ded59.jpg?v=1644472513",
+   "url": "https://www.quasarscience.com/products/q-lion-universal-charger",
+   "tables": [
+    {
+     "t": "Variants",
+     "h": [
+      "Option",
+      "SKU"
+     ],
+     "r": [
+      [
+       "7\"",
+       "922-2001"
+      ],
+      [
+       "12\"",
+       "922-2002"
+      ],
+      [
+       "24\"",
+       "922-2003"
+      ]
+     ]
+    }
+   ],
+   "full": [
+    "The Q-Lion Linear Battery Light is a turnkey lighting solution that has become a staple in the tool belt of many technicians. Suited with 5 dimming levels set at 100%, 75%, 50%, 25%, and 10%, the Q-Lion is customizable to any lighting scenario! Never worry about your lights dying, Q-Lions are able to operate while charging. An internal lithium ion battery provides a 4-hour runtime at 100% intensity. Q-Lions are offered in 3 lengths, 7\", 12\", & 24\". These lights also offer 3 switchable white light temperatures of 3000K, 4300K, & 5600K; all with the same high color fidelity Quasar is known for. Magnetic feet and a M10 baby pin receiver allow for expansive rigging capabilities on any location. Single button operation offers simple yet intuitive user interface. Quick tap to change dimming levels, hold to change color temperatures, and double tap tap turn off. A sturdy yet lightweight build makes the Q-Lion perfect for travel and shooting on-the-go. IN THE BOX 1 - 7\", 12\", or 24\" Q-Lion Light 1 - QC3.0 Universal Charger 1 - USB Charger Cable Quickstart Guide ﻿"
+   ]
+  },
+  {
+   "id": "qs-true1-multibank-power-adaptor",
+   "name": "TRUE1 Multibank Power Adaptor",
+   "type": "Power",
+   "sku": "P2MB-NT-B-A",
+   "fits": [
+    "qs-rainbow-2-2ft",
+    "qs-rainbow-2-4ft",
+    "qs-rainbow-2-8ft",
+    "qs-double-rainbow-2ft",
+    "qs-double-rainbow-4ft",
+    "qs-crossfade-x-2ft",
+    "qs-crossfade-x-4ft",
+    "qs-crossfade-x-8ft"
+   ],
+   "designed": [
+    "qs-rainbow-2-2ft",
+    "qs-rainbow-2-4ft",
+    "qs-rainbow-2-8ft",
+    "qs-double-rainbow-2ft",
+    "qs-double-rainbow-4ft",
+    "qs-crossfade-x-2ft",
+    "qs-crossfade-x-4ft",
+    "qs-crossfade-x-8ft"
+   ],
+   "src": "manual",
+   "desc": "Looking to stack your Quasars into amazing AC powered arrays? Look no further than the TRUE1 Multibank Power Adaptors! Seamlessly rig these power adaptors to the back of your array with the new molded body.",
+   "img": "https://cdn.shopify.com/s/files/1/0903/0580/products/true1-multibank-power-adapter-2.jpg?v=1615508940",
+   "url": "https://www.quasarscience.com/products/true1-multibank-power-adaptor",
+   "tables": [
+    {
+     "t": "Variants",
+     "h": [
+      "Option",
+      "SKU"
+     ],
+     "r": [
+      [
+       "2-Bank / US",
+       "P2MB-NT-B-A"
+      ],
+      [
+       "4-Bank / US",
+       "P4MB-NT-B-A"
+      ]
+     ]
+    }
+   ],
+   "full": [
+    "Looking to stack your Quasars into amazing AC powered arrays? Look no further than the TRUE1 Multibank Power Adaptors! Seamlessly rig these power adaptors to the back of your array with the new molded body. They are compatible with Q-Blocks that fit onto Legacy Quasar lights, or you can screw them directly to the Ossium Rail. Offered in 2-Bank & 4-Bank, these pair perfectly with QuasarPlates or any shell housing you already own."
+   ]
+  },
+  {
+   "id": "qs-ossium-mounting-system-magnets",
+   "name": "Ossium Magnets",
+   "type": "Rigging",
+   "sku": "QSMF",
+   "fits": [
+    "qs-rainbow-2-2ft",
+    "qs-rainbow-2-4ft",
+    "qs-rainbow-2-8ft",
+    "qs-double-rainbow-2ft",
+    "qs-double-rainbow-4ft"
+   ],
+   "designed": [
+    "qs-rainbow-2-2ft",
+    "qs-rainbow-2-4ft",
+    "qs-rainbow-2-8ft",
+    "qs-double-rainbow-2ft",
+    "qs-double-rainbow-4ft"
+   ],
+   "src": "manual",
+   "desc": "Who needs stands? With the Ossium Magnets, sold in sets of two (2), turn any ferrous metal surface into your ideal rigging point.",
+   "img": "https://cdn.shopify.com/s/files/1/0903/0580/products/ossium-magnets-top.jpg?v=1631231912",
+   "url": "https://www.quasarscience.com/products/ossium-mounting-system-magnets",
+   "full": [
+    "Who needs stands? With the Ossium Magnets, sold in sets of two (2), turn any ferrous metal surface into your ideal rigging point. Perfect for warehouses and sound stages, or simply for anyone who doesn't want to lug around grip gear. Fitted with ¼ -20 threads, the Magnets sturdily attach to the Ossium Rail or Slider."
+   ]
+  },
+  {
+   "id": "qs-ossium-mounting-system-battery-plate",
+   "name": "Ossium Battery Plate",
+   "type": "Power",
+   "sku": "QSVBP",
+   "fits": [
+    "qs-rainbow-2-2ft",
+    "qs-rainbow-2-4ft",
+    "qs-rainbow-2-8ft",
+    "qs-double-rainbow-2ft",
+    "qs-double-rainbow-4ft"
+   ],
+   "designed": [
+    "qs-rainbow-2-2ft",
+    "qs-rainbow-2-4ft",
+    "qs-rainbow-2-8ft",
+    "qs-double-rainbow-2ft",
+    "qs-double-rainbow-4ft"
+   ],
+   "src": "manual",
+   "desc": "The Ossium Battery Plate is a must have when filming on-the-go or without access to AC power.",
+   "img": "https://cdn.shopify.com/s/files/1/0903/0580/products/ossium-battery-plate-multi-view.jpg?v=1619564555",
+   "url": "https://www.quasarscience.com/products/ossium-mounting-system-battery-plate",
+   "full": [
+    "The Ossium Battery Plate is a must have when filming on-the-go or without access to AC power. Easily attach directly to the Ossium Rail or to the Slider, allowing you to seamlessly rig your batteries to the back of the light. No need to re-rig a light when the internal battery dies, simply swap out the dead battery and roll camera!"
+   ]
+  },
+  {
+   "id": "qs-dynamite-dmx-tester",
+   "name": "Dynamite DMX Tester",
+   "type": "Control",
+   "sku": "DC-DDT",
+   "desc": "Using the Dynamite DMX Tester allows every cable in your Universe tell you what Universe it is! Leverage the untapped power of \"The Universe Channel 512\" and simply connect the Dynamite DMX Tester to any cable in your Un.",
+   "img": "https://cdn.shopify.com/s/files/1/0903/0580/products/dmx-tester-front-on.jpg?v=1616795442",
+   "url": "https://www.quasarscience.com/products/dynamite-dmx-tester",
+   "full": [
+    "Using the Dynamite DMX Tester allows every cable in your Universe tell you what Universe it is! Leverage the untapped power of \"The Universe Channel 512\" and simply connect the Dynamite DMX Tester to any cable in your Universe to: Read the Universe Channel Check for a DMX signal Check the level of a DMX Channel Channel level can be read in percent or value Terminate the DMX Line Tiny and compact, coming in at 5\"L x 1.5\"W x 1.75\"D and weighing under 5 ounces, the Dynamite DMX Tester will be an essential tool in every Lighting Professional's kit with sets utilizing more and more data-centric technologies."
+   ]
+  },
+  {
+   "id": "qs-ossium-mounting-system-rotator",
+   "name": "Ossium Rotator",
+   "type": "Rigging",
+   "sku": "817-0206",
+   "fits": [
+    "qs-rainbow-2-2ft",
+    "qs-rainbow-2-4ft",
+    "qs-rainbow-2-8ft",
+    "qs-double-rainbow-2ft",
+    "qs-double-rainbow-4ft"
+   ],
+   "designed": [
+    "qs-rainbow-2-2ft",
+    "qs-rainbow-2-4ft",
+    "qs-rainbow-2-8ft",
+    "qs-double-rainbow-2ft",
+    "qs-double-rainbow-4ft"
+   ],
+   "src": "manual",
+   "desc": "Sold separately in the Ossium Mounting System is the Ossium Rotator, which acts as a mini-grip head, giving you the most flexibility in positioning your lights or batteries.",
+   "img": "https://cdn.shopify.com/s/files/1/0903/0580/products/Ossium_Rotator_3_View.jpg?v=1613763470",
+   "url": "https://www.quasarscience.com/products/ossium-mounting-system-rotator",
+   "full": [
+    "Sold separately in the Ossium Mounting System is the Ossium Rotator, which acts as a mini-grip head, giving you the most flexibility in positioning your lights or batteries. Screw directly to the Rail, Slider, or even the Battery Plate, allowing you to attach your batteries to any ⅝” or ⅜” rod. Screw two Rotator Blocks back to back, giving you two swivel points on two separate axes."
+   ]
+  },
+  {
+   "id": "qs-ossium-mounting-system-slider",
+   "name": "Ossium Slider",
+   "type": "Rigging",
+   "sku": "QSOS",
+   "fits": [
+    "qs-rainbow-2-2ft",
+    "qs-rainbow-2-4ft",
+    "qs-rainbow-2-8ft",
+    "qs-double-rainbow-2ft",
+    "qs-double-rainbow-4ft"
+   ],
+   "designed": [
+    "qs-rainbow-2-2ft",
+    "qs-rainbow-2-4ft",
+    "qs-rainbow-2-8ft",
+    "qs-double-rainbow-2ft",
+    "qs-double-rainbow-4ft"
+   ],
+   "src": "manual",
+   "desc": "The Ossium Slider expands the versatility of nearly every accessory in the Ossium Mounting System.",
+   "img": "https://cdn.shopify.com/s/files/1/0903/0580/products/Ossium_Slider_3_View.jpg?v=1613763477",
+   "url": "https://www.quasarscience.com/products/ossium-mounting-system-slider",
+   "full": [
+    "The Ossium Slider expands the versatility of nearly every accessory in the Ossium Mounting System. Included with every RR and R2 purchased, the Slider is fitted to maneuver seamlessly along the Ossium Rail, and can be tightened to your preferred spot with the turn of a knob. Change your mounting point with ease when paired with the Ossium Baby Pin, Rotator, or Battery Plate. 4 ¼-20 threads allow for multiple accessories to be attached, allowing you to get the most out of the Ossium Mounting System."
+   ]
+  },
+  {
+   "id": "qs-ossium-mounting-system-baby-pin",
+   "name": "Ossium Baby Pin",
+   "type": "Rigging",
+   "sku": "817-0204",
+   "fits": [
+    "qs-rainbow-2-2ft",
+    "qs-rainbow-2-4ft",
+    "qs-rainbow-2-8ft",
+    "qs-double-rainbow-2ft",
+    "qs-double-rainbow-4ft"
+   ],
+   "designed": [
+    "qs-rainbow-2-2ft",
+    "qs-rainbow-2-4ft",
+    "qs-rainbow-2-8ft",
+    "qs-double-rainbow-2ft",
+    "qs-double-rainbow-4ft"
+   ],
+   "src": "manual",
+   "desc": "Included with every purchase of an RR or R2, the Ossium Baby Pin allows for rigging with C-Stands, Gobo Heads, and most traditional hardware on set.",
+   "img": "https://cdn.shopify.com/s/files/1/0903/0580/products/Ossium_Baby_Pin_3_View.jpg?v=1614806368",
+   "url": "https://www.quasarscience.com/products/ossium-mounting-system-baby-pin",
+   "full": [
+    "Included with every purchase of an RR or R2, the Ossium Baby Pin allows for rigging with C-Stands, Gobo Heads, and most traditional hardware on set. Our dual screw design insures a sturdy hold every time. Rig directly to the Ossium Rail, or to the Slider for easy movement of your rigging point."
+   ]
+  },
+  {
+   "id": "qs-matthews-mq-mount",
+   "name": "MQ Mount",
+   "type": "Rigging",
+   "sku": "QS420114",
+   "fits": [
+    "qs-crossfade-1ft",
+    "qs-crossfade-2ft",
+    "qs-crossfade-4ft",
+    "qs-crossfade-6ft",
+    "qs-crossfade-8ft",
+    "qs-crossfade-x-2ft",
+    "qs-crossfade-x-4ft",
+    "qs-crossfade-x-8ft"
+   ],
+   "designed": [
+    "qs-crossfade-1ft",
+    "qs-crossfade-2ft",
+    "qs-crossfade-4ft",
+    "qs-crossfade-6ft",
+    "qs-crossfade-8ft",
+    "qs-crossfade-x-2ft",
+    "qs-crossfade-x-4ft",
+    "qs-crossfade-x-8ft"
+   ],
+   "src": "manual",
+   "desc": "The Matthews MQ Mount is designed to securely hold T-12 LED fixtures with minimal or no light loss.",
+   "img": "https://cdn.shopify.com/s/files/1/0903/0580/products/mq-mount.jpg?v=1616789634",
+   "url": "https://www.quasarscience.com/products/matthews-mq-mount",
+   "full": [
+    "The Matthews MQ Mount is designed to securely hold T-12 LED fixtures with minimal or no light loss. The mount terminates to an industry standard 3/8” pin which can be used with any industry grip head. The 3/8” pin is knurled to prevent unwanted rotation and is internally tapped ¼”-20 to expand its length and rigging capabilities. Key Features: Jaws designed for T-12 LED light tubes Knurled 3/8” pin compatible with all grip heads, including 2.5”, 4.5”, mini and microgrip heads. Tapped ¼”-20 pin for expanded rigging and expanded length. Manufactured from lightweight, high impact plastic and aluminum parts. Patent Pending Note: True T-12 is measured 1.5\" in diameter. We are not responsible for those light tube manufacturers that have gone beyond spec of 1.5\" in diameter."
+   ]
+  },
+  {
+   "id": "qs-q-lion-1x3-case-and-foam",
+   "name": "Q-Lion 3x1 Case & Foam",
+   "type": "Case",
+   "sku": "CASE-QL3x1",
+   "fits": [
+    "qs-q-lion-7in",
+    "qs-q-lion-12in",
+    "qs-q-lion-24in"
+   ],
+   "designed": [
+    "qs-q-lion-7in",
+    "qs-q-lion-12in",
+    "qs-q-lion-24in"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Q-Lion 3x1 Case & Foam",
+   "img": "https://cdn.shopify.com/s/files/1/0903/0580/products/3x1caseonly.png?v=1599591004",
+   "url": "https://www.quasarscience.com/products/q-lion-1x3-case-and-foam"
+  },
+  {
+   "id": "qs-cat5-cable",
+   "name": "CAT5 Cable",
+   "type": "Cable",
+   "sku": "CAT5-0.5",
+   "fits": [
+    "qs-rainbow-2-2ft",
+    "qs-rainbow-2-4ft",
+    "qs-rainbow-2-8ft",
+    "qs-double-rainbow-2ft",
+    "qs-double-rainbow-4ft"
+   ],
+   "designed": [
+    "qs-rainbow-2-2ft",
+    "qs-rainbow-2-4ft",
+    "qs-rainbow-2-8ft",
+    "qs-double-rainbow-2ft",
+    "qs-double-rainbow-4ft"
+   ],
+   "src": "manual",
+   "desc": "CAT5 cables are our number one go-to when sending wired data from one light to another.",
+   "img": "https://cdn.shopify.com/s/files/1/0903/0580/products/cat5-6-inches.jpg?v=1616791127",
+   "url": "https://www.quasarscience.com/products/cat5-cable",
+   "tables": [
+    {
+     "t": "Variants",
+     "h": [
+      "Option",
+      "SKU"
+     ],
+     "r": [
+      [
+       "6\"",
+       "CAT5-0.5"
+      ],
+      [
+       "1'",
+       "CAT5-1"
+      ],
+      [
+       "10'",
+       "CAT5-10"
+      ],
+      [
+       "25'",
+       "CAT5-25"
+      ],
+      [
+       "100'",
+       "CAT5-100"
+      ]
+     ]
+    }
+   ],
+   "full": [
+    "CAT5 cables are our number one go-to when sending wired data from one light to another. The RR and R2 are fitted with RJ45 ports, allowing you to easily daisy chain your lights. When paired with CAT5 cable, sending data to multiple lights across set has never been easier."
+   ]
+  },
+  {
+   "id": "qs-m10-accessory-pin",
+   "name": "M10 Accessory Pin",
+   "type": "Rigging",
+   "sku": "QAP-4",
+   "fits": [
+    "qs-q-lion-7in",
+    "qs-q-lion-12in",
+    "qs-q-lion-24in"
+   ],
+   "designed": [
+    "qs-q-lion-7in",
+    "qs-q-lion-12in",
+    "qs-q-lion-24in"
+   ],
+   "src": "manual",
+   "desc": "M10 Accessory Pin",
+   "img": "https://cdn.shopify.com/s/files/1/0903/0580/products/m10-accessory-pin-1.jpg?v=1617147704",
+   "url": "https://www.quasarscience.com/products/m10-accessory-pin"
+  },
+  {
+   "id": "qs-swampbox-distribution-platform",
+   "name": "Swampbox Distribution Platform",
+   "type": "Control",
+   "sku": "SB101",
+   "desc": "The Swampbox Distribution Platform is the best way to keep portable power distribution systems safe and dry.",
+   "img": "https://cdn.shopify.com/s/files/1/0903/0580/products/SB101.png?v=1594404187",
+   "url": "https://www.quasarscience.com/products/swampbox-distribution-platform",
+   "full": [
+    "The Swampbox Distribution Platform is the best way to keep portable power distribution systems safe and dry. Constructed from a highly durable mix of virgin and recycled polypropylene plastic, the Swampbox will outlast traditional wooden swamp boxes and store easy with its nesting design. Nesting design for easy storage 30% recycled polypropylene plastic"
+   ]
+  },
+  {
+   "id": "qs-quasarplate",
+   "name": "QuasarPlate",
+   "type": "Rigging",
+   "sku": "QMP1-T8",
+   "fits": [
+    "qs-crossfade-1ft",
+    "qs-crossfade-2ft",
+    "qs-crossfade-4ft",
+    "qs-crossfade-6ft",
+    "qs-crossfade-8ft",
+    "qs-crossfade-x-2ft",
+    "qs-crossfade-x-4ft",
+    "qs-crossfade-x-8ft"
+   ],
+   "designed": [
+    "qs-crossfade-1ft",
+    "qs-crossfade-2ft",
+    "qs-crossfade-4ft",
+    "qs-crossfade-6ft",
+    "qs-crossfade-8ft",
+    "qs-crossfade-x-2ft",
+    "qs-crossfade-x-4ft",
+    "qs-crossfade-x-8ft"
+   ],
+   "src": "manual",
+   "desc": "QuasarPlate",
+   "img": "https://cdn.shopify.com/s/files/1/0903/0580/products/t12-single-plate-front.jpg?v=1617747326",
+   "url": "https://www.quasarscience.com/products/quasarplate",
+   "tables": [
+    {
+     "t": "Variants",
+     "h": [
+      "Option",
+      "SKU"
+     ],
+     "r": [
+      [
+       "Single / T8",
+       "QMP1-T8"
+      ],
+      [
+       "Single / T12",
+       "QMP1"
+      ],
+      [
+       "Double / T8",
+       "QMP2-T8"
+      ],
+      [
+       "Double / T12",
+       "QMP2"
+      ],
+      [
+       "Quad / T8",
+       "QMP4-T8"
+      ],
+      [
+       "Quad / T12",
+       "QMP4"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

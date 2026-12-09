@@ -1,0 +1,75 @@
+{
+ "brand": "Lightning Strikes",
+ "scraped": "2026-12-09",
+ "sources": [
+  [
+   "Archived luminyscorp.com (Lightning Strikes)",
+   "https://web.archive.org/web/2016/http://www.luminyscorp.com/"
+  ]
+ ],
+ "items": [
+  {
+   "id": "ls-thundervoltz-70k",
+   "name": "Thundervoltz 70K Battery Pack",
+   "type": "Power",
+   "fits": [
+    "ls-70k-linear",
+    "ls-40k-linear",
+    "ls-40k-parabolic",
+    "ls-40k-omniblast"
+   ],
+   "designed": [
+    "ls-70k-linear"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Rolling battery pack for running lightning units without a generator. Charger feed 8 A @ 110 V or 4 A @ 220 V; about 15 h / 150 full flash sequences off the charger. Pneumatic tires.",
+   "url": "https://web.archive.org/web/2016/http://www.luminyscorp.com/"
+  },
+  {
+   "id": "ls-thundervoltz-500k",
+   "name": "Thundervoltz 500K Battery Pack",
+   "type": "Power",
+   "fits": [
+    "ls-8k-paparazzi",
+    "ls-40k-omniblast",
+    "ls-40k-parabolic",
+    "ls-200k-parabolic",
+    "ls-25k-linear",
+    "ls-40k-linear",
+    "ls-70k-linear",
+    "ls-250k-linear",
+    "ls-99k-longstrike"
+   ],
+   "designed": [
+    "ls-99k-longstrike",
+    "ls-250k-linear",
+    "ls-200k-parabolic"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Largest Thundervoltz pack; runs the LongStrike 99K at full 99,999 W. Charger feed 8 A @ 110 V or 4 A @ 220 V. Pneumatic tires.",
+   "url": "https://web.archive.org/web/2016/http://www.luminyscorp.com/"
+  },
+  {
+   "id": "ls-controller",
+   "name": "Handheld Programmable Controller",
+   "type": "Control",
+   "fits": [
+    "ls-8k-paparazzi",
+    "ls-40k-omniblast",
+    "ls-40k-parabolic",
+    "ls-200k-parabolic",
+    "ls-25k-linear",
+    "ls-40k-linear",
+    "ls-70k-linear",
+    "ls-250k-linear",
+    "ls-99k-longstrike"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Handheld controller for triggering and programming lightning sequences. Lightning Strikes did not publish a model list.",
+   "url": "https://web.archive.org/web/2016/http://www.luminyscorp.com/"
+  }
+ ]
+}

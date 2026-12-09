@@ -1,0 +1,2625 @@
+{
+ "brand": "Kino Flo",
+ "scraped": "2026-12-09",
+ "sources": [
+  [
+   "Kino Flo fixture pages (kinoflo.com)",
+   "https://kinoflo.com/"
+  ]
+ ],
+ "items": [
+  {
+   "id": "kf-lvr-ce290-p",
+   "name": "Celeb 250 Louver/HP 90°",
+   "type": "Grid",
+   "sku": "LVR-CE290-P",
+   "fits": [
+    "kf-celeb-250"
+   ],
+   "designed": [
+    "kf-celeb-250"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Celeb 250 Louver/HP 90° (Included) — ships with the fixture.",
+   "url": "https://kinoflo.com/celeb-250-led-dmx/"
+  },
+  {
+   "id": "kf-mtp-lbc",
+   "name": "Kino 41 Lollipop w/ Baby Receiver Curve (16mm)",
+   "type": "Rigging",
+   "sku": "MTP-LBC",
+   "fits": [
+    "kf-celeb-250",
+    "kf-diva-lite-20",
+    "kf-diva-lite-21",
+    "kf-diva-lite-30",
+    "kf-diva-lite-31",
+    "kf-diva-lite-41"
+   ],
+   "designed": [
+    "kf-celeb-250",
+    "kf-diva-lite-20",
+    "kf-diva-lite-21",
+    "kf-diva-lite-30",
+    "kf-diva-lite-31",
+    "kf-diva-lite-41"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Kino 41 Lollipop w/ Baby Receiver Curve (16mm) (Included) — ships with the fixture.",
+   "url": "https://kinoflo.com/celeb-250-led-dmx/"
+  },
+  {
+   "id": "kf-dfs-ce200-s",
+   "name": "Celeb 250 SnapBag w/ 2 x Diffusion",
+   "type": "Softbox",
+   "sku": "DFS-CE200-S",
+   "fits": [
+    "kf-celeb-250"
+   ],
+   "designed": [
+    "kf-celeb-250"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Celeb 250 SnapBag w/ 2 x Diffusion",
+   "url": "https://kinoflo.com/celeb-250-led-dmx/"
+  },
+  {
+   "id": "kf-lvr-fs240-s",
+   "name": "Celeb 250 SnapGrid 40°",
+   "type": "Grid",
+   "sku": "LVR-FS240-S",
+   "fits": [
+    "kf-celeb-250",
+    "kf-diva-lite-20",
+    "kf-diva-lite-21",
+    "kf-diva-lite-30",
+    "kf-freestyle-21"
+   ],
+   "designed": [
+    "kf-celeb-250",
+    "kf-diva-lite-20",
+    "kf-diva-lite-21",
+    "kf-diva-lite-30",
+    "kf-freestyle-21"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Celeb 250 SnapGrid 40°",
+   "url": "https://kinoflo.com/celeb-250-led-dmx/"
+  },
+  {
+   "id": "kf-brd-ce2",
+   "name": "Celeb 250 Barndoors (Set of 4)",
+   "type": "Barn doors",
+   "sku": "BRD-CE2",
+   "fits": [
+    "kf-celeb-250"
+   ],
+   "designed": [
+    "kf-celeb-250"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Celeb 250 Barndoors (Set of 4)",
+   "url": "https://kinoflo.com/celeb-250-led-dmx/"
+  },
+  {
+   "id": "kf-brd-ce2p",
+   "name": "Celeb 250 Barndoors (Pole-Op) (Set of 4)",
+   "type": "Barn doors",
+   "sku": "BRD-CE2P",
+   "fits": [
+    "kf-celeb-250"
+   ],
+   "designed": [
+    "kf-celeb-250"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Celeb 250 Barndoors (Pole-Op) (Set of 4)",
+   "url": "https://kinoflo.com/celeb-250-led-dmx/"
+  },
+  {
+   "id": "kf-lvr-ce260-p",
+   "name": "Celeb 250 Louver/HP 60°",
+   "type": "Grid",
+   "sku": "LVR-CE260-P",
+   "fits": [
+    "kf-celeb-250"
+   ],
+   "designed": [
+    "kf-celeb-250"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Celeb 250 Louver/HP 60°",
+   "url": "https://kinoflo.com/celeb-250-led-dmx/"
+  },
+  {
+   "id": "kf-mtp-b41f",
+   "name": "Kino Offset w/ Baby Receiver (16mm)",
+   "type": "Rigging",
+   "sku": "MTP-B41F",
+   "fits": [
+    "kf-celeb-250",
+    "kf-diva-lite-20",
+    "kf-diva-lite-21",
+    "kf-diva-lite-30",
+    "kf-diva-lite-31",
+    "kf-diva-lite-41",
+    "kf-freestyle-21",
+    "kf-freestyle-31",
+    "kf-freestyle-41"
+   ],
+   "designed": [
+    "kf-celeb-250",
+    "kf-diva-lite-20",
+    "kf-diva-lite-21",
+    "kf-diva-lite-30",
+    "kf-diva-lite-31",
+    "kf-diva-lite-41",
+    "kf-freestyle-21",
+    "kf-freestyle-31",
+    "kf-freestyle-41"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Kino Offset w/ Baby Receiver (16mm)",
+   "url": "https://kinoflo.com/celeb-250-led-dmx/"
+  },
+  {
+   "id": "kf-mtp-i40",
+   "name": "Baby Receiver Assembly for Yoke (16mm)",
+   "type": "Rigging",
+   "sku": "MTP-I40",
+   "fits": [
+    "kf-celeb-250",
+    "kf-diva-lite-21",
+    "kf-diva-lite-31",
+    "kf-diva-lite-41",
+    "kf-image-l40"
+   ],
+   "designed": [
+    "kf-celeb-250",
+    "kf-diva-lite-21",
+    "kf-diva-lite-31",
+    "kf-diva-lite-41",
+    "kf-image-l40"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Baby Receiver Assembly for Yoke (16mm)",
+   "url": "https://kinoflo.com/celeb-250-led-dmx/"
+  },
+  {
+   "id": "kf-mtp-i80",
+   "name": "Junior Pin Assembly for Yoke (28mm)",
+   "type": "Rigging",
+   "sku": "MTP-I80",
+   "fits": [
+    "kf-celeb-250",
+    "kf-celeb-450",
+    "kf-celeb-450q",
+    "kf-celeb-850",
+    "kf-diva-lite-21",
+    "kf-diva-lite-31",
+    "kf-diva-lite-41",
+    "kf-image-l40",
+    "kf-image-l80"
+   ],
+   "designed": [
+    "kf-celeb-250",
+    "kf-celeb-450",
+    "kf-celeb-450q",
+    "kf-celeb-850",
+    "kf-diva-lite-21",
+    "kf-diva-lite-31",
+    "kf-diva-lite-41",
+    "kf-image-l40",
+    "kf-image-l80"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Junior Pin Assembly for Yoke (28mm)",
+   "url": "https://kinoflo.com/celeb-250-led-dmx/"
+  },
+  {
+   "id": "kf-kas-ce2",
+   "name": "Celeb 250 Flight Case",
+   "type": "Case",
+   "sku": "KAS-CE2",
+   "fits": [
+    "kf-celeb-250"
+   ],
+   "designed": [
+    "kf-celeb-250"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Celeb 250 Flight Case",
+   "url": "https://kinoflo.com/celeb-250-led-dmx/"
+  },
+  {
+   "id": "kf-lvr-ce490-p",
+   "name": "Celeb 450 Louver/HP 90°",
+   "type": "Grid",
+   "sku": "LVR-CE490-P",
+   "fits": [
+    "kf-celeb-450"
+   ],
+   "designed": [
+    "kf-celeb-450"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Celeb 450 Louver/HP 90° (Included) — ships with the fixture.",
+   "url": "https://kinoflo.com/celeb-450-led-dmx/"
+  },
+  {
+   "id": "kf-mtp-lm",
+   "name": "Kino 81 Lollipop w/ Junior Pin (28mm)",
+   "type": "Rigging",
+   "sku": "MTP-LM",
+   "fits": [
+    "kf-celeb-450"
+   ],
+   "designed": [
+    "kf-celeb-450"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Kino 81 Lollipop w/ Junior Pin (28mm) (Included) — ships with the fixture.",
+   "url": "https://kinoflo.com/celeb-450-led-dmx/"
+  },
+  {
+   "id": "kf-dfs-ce400-s",
+   "name": "Celeb 450 SnapBag w/ 2 x Diffusion",
+   "type": "Softbox",
+   "sku": "DFS-CE400-S",
+   "fits": [
+    "kf-celeb-450"
+   ],
+   "designed": [
+    "kf-celeb-450"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Celeb 450 SnapBag w/ 2 x Diffusion",
+   "url": "https://kinoflo.com/celeb-450-led-dmx/"
+  },
+  {
+   "id": "kf-lvr-ce440-s",
+   "name": "Celeb 450 SnapGrid 40°",
+   "type": "Grid",
+   "sku": "LVR-CE440-S",
+   "fits": [
+    "kf-celeb-450"
+   ],
+   "designed": [
+    "kf-celeb-450"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Celeb 450 SnapGrid 40°",
+   "url": "https://kinoflo.com/celeb-450-led-dmx/"
+  },
+  {
+   "id": "kf-brd-ce4",
+   "name": "Celeb 450 Barndoors (Set of 4)",
+   "type": "Barn doors",
+   "sku": "BRD-CE4",
+   "fits": [
+    "kf-celeb-450"
+   ],
+   "designed": [
+    "kf-celeb-450"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Celeb 450 Barndoors (Set of 4)",
+   "url": "https://kinoflo.com/celeb-450-led-dmx/"
+  },
+  {
+   "id": "kf-brd-ce4p",
+   "name": "Celeb 450 Barndoors (Pole-Op) (Set of 4)",
+   "type": "Barn doors",
+   "sku": "BRD-CE4P",
+   "fits": [
+    "kf-celeb-450"
+   ],
+   "designed": [
+    "kf-celeb-450"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Celeb 450 Barndoors (Pole-Op) (Set of 4)",
+   "url": "https://kinoflo.com/celeb-450-led-dmx/"
+  },
+  {
+   "id": "kf-lvr-ce460-p",
+   "name": "Celeb 450 Louver/HP, 60°",
+   "type": "Grid",
+   "sku": "LVR-CE460-P",
+   "fits": [
+    "kf-celeb-450"
+   ],
+   "designed": [
+    "kf-celeb-450"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Celeb 450 Louver/HP, 60°",
+   "url": "https://kinoflo.com/celeb-450-led-dmx/"
+  },
+  {
+   "id": "kf-kas-ce4",
+   "name": "Celeb 450 Center Flight Case",
+   "type": "Case",
+   "sku": "KAS-CE4",
+   "fits": [
+    "kf-celeb-450"
+   ],
+   "designed": [
+    "kf-celeb-450"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Celeb 450 Center Flight Case",
+   "url": "https://kinoflo.com/celeb-450-led-dmx/"
+  },
+  {
+   "id": "kf-kas-ce4-c",
+   "name": "Celeb 450 Center Travel Case",
+   "type": "Case",
+   "sku": "KAS-CE4-C",
+   "fits": [
+    "kf-celeb-450"
+   ],
+   "designed": [
+    "kf-celeb-450"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Celeb 450 Center Travel Case",
+   "url": "https://kinoflo.com/celeb-450-led-dmx/"
+  },
+  {
+   "id": "kf-lvr-ce490-qp",
+   "name": "Celeb 450Q Louver/HP, 90°",
+   "type": "Grid",
+   "sku": "LVR-CE490-QP",
+   "fits": [
+    "kf-celeb-450q"
+   ],
+   "designed": [
+    "kf-celeb-450q"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Celeb 450Q Louver/HP, 90° (Included) — ships with the fixture.",
+   "url": "https://kinoflo.com/celeb-450q-led-dmx/"
+  },
+  {
+   "id": "kf-dfs-ce400q-s",
+   "name": "Celeb 450Q SnapBag w/ 2 x Diffusion",
+   "type": "Softbox",
+   "sku": "DFS-CE400Q-S",
+   "fits": [
+    "kf-celeb-450q"
+   ],
+   "designed": [
+    "kf-celeb-450q"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Celeb 450Q SnapBag w/ 2 x Diffusion",
+   "url": "https://kinoflo.com/celeb-450q-led-dmx/"
+  },
+  {
+   "id": "kf-lvr-ce440q-s",
+   "name": "Celeb 450Q SnapGrid 40°",
+   "type": "Grid",
+   "sku": "LVR-CE440Q-S",
+   "fits": [
+    "kf-celeb-450q"
+   ],
+   "designed": [
+    "kf-celeb-450q"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Celeb 450Q SnapGrid 40°",
+   "url": "https://kinoflo.com/celeb-450q-led-dmx/"
+  },
+  {
+   "id": "kf-brd-ce4-q",
+   "name": "Celeb 450Q Barndoors (Set of 4)",
+   "type": "Barn doors",
+   "sku": "BRD-CE4-Q",
+   "fits": [
+    "kf-celeb-450q"
+   ],
+   "designed": [
+    "kf-celeb-450q"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Celeb 450Q Barndoors (Set of 4)",
+   "url": "https://kinoflo.com/celeb-450q-led-dmx/"
+  },
+  {
+   "id": "kf-brd-ce4-qp",
+   "name": "Celeb 450Q Barndoors (Pole-Op) (Set of 4)",
+   "type": "Barn doors",
+   "sku": "BRD-CE4-QP",
+   "fits": [
+    "kf-celeb-450q"
+   ],
+   "designed": [
+    "kf-celeb-450q"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Celeb 450Q Barndoors (Pole-Op) (Set of 4)",
+   "url": "https://kinoflo.com/celeb-450q-led-dmx/"
+  },
+  {
+   "id": "kf-lvr-ce460-qp",
+   "name": "Celeb 450Q Louver/HP, 60°",
+   "type": "Grid",
+   "sku": "LVR-CE460-QP",
+   "fits": [
+    "kf-celeb-450q"
+   ],
+   "designed": [
+    "kf-celeb-450q"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Celeb 450Q Louver/HP, 60°",
+   "url": "https://kinoflo.com/celeb-450q-led-dmx/"
+  },
+  {
+   "id": "kf-kas-ce4-q",
+   "name": "Celeb 450Q Yoke Ship Case",
+   "type": "Case",
+   "sku": "KAS-CE4-Q",
+   "fits": [
+    "kf-celeb-450q"
+   ],
+   "designed": [
+    "kf-celeb-450q"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Celeb 450Q Yoke Ship Case",
+   "url": "https://kinoflo.com/celeb-450q-led-dmx/"
+  },
+  {
+   "id": "kf-lvr-ce890",
+   "name": "Celeb 850 Louver/Honeycomb, 90°",
+   "type": "Grid",
+   "sku": "LVR-CE890",
+   "fits": [
+    "kf-celeb-850"
+   ],
+   "designed": [
+    "kf-celeb-850"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Celeb 850 Louver/Honeycomb, 90° (Included) — ships with the fixture.",
+   "url": "https://kinoflo.com/celeb-850-led-dmx/"
+  },
+  {
+   "id": "kf-mtp-v63c",
+   "name": "Celeb 850 Center Mount Assembly",
+   "type": "Rigging",
+   "sku": "MTP-V63C",
+   "fits": [
+    "kf-celeb-850"
+   ],
+   "designed": [
+    "kf-celeb-850"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Celeb 850 Center Mount Assembly (Included) — ships with the fixture.",
+   "url": "https://kinoflo.com/celeb-850-led-dmx/"
+  },
+  {
+   "id": "kf-mtp-v63jr",
+   "name": "Celeb 850 Center Junior Adapter (28mm)",
+   "type": "Rigging",
+   "sku": "MTP-V63JR",
+   "fits": [
+    "kf-celeb-850"
+   ],
+   "designed": [
+    "kf-celeb-850"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Celeb 850 Center Junior Adapter (28mm) (Included) — ships with the fixture.",
+   "url": "https://kinoflo.com/celeb-850-led-dmx/"
+  },
+  {
+   "id": "kf-dfs-ce800-s",
+   "name": "Celeb 850 SnapBag w/ 2 x Diffusion",
+   "type": "Softbox",
+   "sku": "DFS-CE800-S",
+   "fits": [
+    "kf-celeb-850"
+   ],
+   "designed": [
+    "kf-celeb-850"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Celeb 850 SnapBag w/ 2 x Diffusion",
+   "url": "https://kinoflo.com/celeb-850-led-dmx/"
+  },
+  {
+   "id": "kf-lvr-ce840-s",
+   "name": "Celeb 850 SnapGrid 40°",
+   "type": "Grid",
+   "sku": "LVR-CE840-S",
+   "fits": [
+    "kf-celeb-850",
+    "kf-image-l80"
+   ],
+   "designed": [
+    "kf-celeb-850",
+    "kf-image-l80"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Celeb 850 SnapGrid 40°",
+   "url": "https://kinoflo.com/celeb-850-led-dmx/"
+  },
+  {
+   "id": "kf-brd-ce8",
+   "name": "Celeb 850 Barndoors (Set of 4)",
+   "type": "Barn doors",
+   "sku": "BRD-CE8",
+   "fits": [
+    "kf-celeb-850"
+   ],
+   "designed": [
+    "kf-celeb-850"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Celeb 850 Barndoors (Set of 4)",
+   "url": "https://kinoflo.com/celeb-850-led-dmx/"
+  },
+  {
+   "id": "kf-mtp-v63h1",
+   "name": "Celeb 850 Center Hanging Adapter (28mm)",
+   "type": "Rigging",
+   "sku": "MTP-V63H1",
+   "fits": [
+    "kf-celeb-850"
+   ],
+   "designed": [
+    "kf-celeb-850"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Celeb 850 Center Hanging Adapter (28mm)",
+   "url": "https://kinoflo.com/celeb-850-led-dmx/"
+  },
+  {
+   "id": "kf-kas-ce850",
+   "name": "Celeb 850 Center Ship Case",
+   "type": "Case",
+   "sku": "KAS-CE850",
+   "fits": [
+    "kf-celeb-850"
+   ],
+   "designed": [
+    "kf-celeb-850"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Celeb 850 Center Ship Case",
+   "url": "https://kinoflo.com/celeb-850-led-dmx/"
+  },
+  {
+   "id": "kf-kas-ce850-y",
+   "name": "Celeb 850 Yoke Ship Case",
+   "type": "Case",
+   "sku": "KAS-CE850-Y",
+   "fits": [
+    "kf-celeb-850"
+   ],
+   "designed": [
+    "kf-celeb-850"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Celeb 850 Yoke Ship Case",
+   "url": "https://kinoflo.com/celeb-850-led-dmx/"
+  },
+  {
+   "id": "kf-lvr-sl290-p",
+   "name": "Diva-Lite 20 Louver/HP, 90°",
+   "type": "Grid",
+   "sku": "LVR-SL290-P",
+   "fits": [
+    "kf-diva-lite-20"
+   ],
+   "designed": [
+    "kf-diva-lite-20"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Diva-Lite 20 Louver/HP, 90° (Included) — ships with the fixture.",
+   "url": "https://kinoflo.com/diva-lite-20-30-led/"
+  },
+  {
+   "id": "kf-lvr-sl390-p",
+   "name": "Diva-Lite 30 Louver/HP, 90°",
+   "type": "Grid",
+   "sku": "LVR-SL390-P",
+   "fits": [
+    "kf-diva-lite-30"
+   ],
+   "designed": [
+    "kf-diva-lite-30"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Diva-Lite 30 Louver/HP, 90° (Included) — ships with the fixture.",
+   "url": "https://kinoflo.com/diva-lite-20-30-led/"
+  },
+  {
+   "id": "kf-dfs-sl20",
+   "name": "Diva-Lite 20 Flozier, Full",
+   "type": "Diffusion",
+   "sku": "DFS-SL20",
+   "fits": [
+    "kf-diva-lite-20"
+   ],
+   "designed": [
+    "kf-diva-lite-20"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Diva-Lite 20 Flozier, Full",
+   "url": "https://kinoflo.com/diva-lite-20-30-led/"
+  },
+  {
+   "id": "kf-dfs-sl20-h",
+   "name": "Diva-Lite 20 Flozier, Half",
+   "type": "Diffusion",
+   "sku": "DFS-SL20-H",
+   "fits": [
+    "kf-diva-lite-20"
+   ],
+   "designed": [
+    "kf-diva-lite-20"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Diva-Lite 20 Flozier, Half",
+   "url": "https://kinoflo.com/diva-lite-20-30-led/"
+  },
+  {
+   "id": "kf-dfs-sl30-h",
+   "name": "Diva-Lite 30 Flozier, Half",
+   "type": "Diffusion",
+   "sku": "DFS-SL30-H",
+   "fits": [
+    "kf-diva-lite-30"
+   ],
+   "designed": [
+    "kf-diva-lite-30"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Diva-Lite 30 Flozier, Half",
+   "url": "https://kinoflo.com/diva-lite-20-30-led/"
+  },
+  {
+   "id": "kf-lvr-sl260-p",
+   "name": "Diva-Lite 20 Louver/HP, 60°",
+   "type": "Grid",
+   "sku": "LVR-SL260-P",
+   "fits": [
+    "kf-diva-lite-20"
+   ],
+   "designed": [
+    "kf-diva-lite-20"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Diva-Lite 20 Louver/HP, 60°",
+   "url": "https://kinoflo.com/diva-lite-20-30-led/"
+  },
+  {
+   "id": "kf-lvr-sl360-p",
+   "name": "Diva-Lite 30 Louver/HP, 60°",
+   "type": "Grid",
+   "sku": "LVR-SL360-P",
+   "fits": [
+    "kf-diva-lite-30"
+   ],
+   "designed": [
+    "kf-diva-lite-30"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Diva-Lite 30 Louver/HP, 60°",
+   "url": "https://kinoflo.com/diva-lite-20-30-led/"
+  },
+  {
+   "id": "kf-dfs-fs21-s",
+   "name": "Diva-Lite 20 SnapBag w/ 2 x Diffusion",
+   "type": "Softbox",
+   "sku": "DFS-FS21-S",
+   "fits": [
+    "kf-diva-lite-20"
+   ],
+   "designed": [
+    "kf-diva-lite-20"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Diva-Lite 20 SnapBag w/ 2 x Diffusion",
+   "url": "https://kinoflo.com/diva-lite-20-30-led/"
+  },
+  {
+   "id": "kf-dfs-fs31-s",
+   "name": "Diva-Lite 30 SnapBag w/ 2 x Diffusion",
+   "type": "Softbox",
+   "sku": "DFS-FS31-S",
+   "fits": [
+    "kf-diva-lite-30"
+   ],
+   "designed": [
+    "kf-diva-lite-30"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Diva-Lite 30 SnapBag w/ 2 x Diffusion",
+   "url": "https://kinoflo.com/diva-lite-20-30-led/"
+  },
+  {
+   "id": "kf-lvr-fs340-s",
+   "name": "Diva-Lite 30 SnapGrid 40°",
+   "type": "Grid",
+   "sku": "LVR-FS340-S",
+   "fits": [
+    "kf-diva-lite-30"
+   ],
+   "designed": [
+    "kf-diva-lite-30"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Diva-Lite 30 SnapGrid 40°",
+   "url": "https://kinoflo.com/diva-lite-20-30-led/"
+  },
+  {
+   "id": "kf-kas-dl30",
+   "name": "Diva-Lite 30 Flight Case",
+   "type": "Case",
+   "sku": "KAS-DL30",
+   "fits": [
+    "kf-diva-lite-30"
+   ],
+   "designed": [
+    "kf-diva-lite-30"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Diva-Lite 30 Flight Case",
+   "url": "https://kinoflo.com/diva-lite-20-30-led/"
+  },
+  {
+   "id": "kf-kas-dl20-c",
+   "name": "Diva-Lite 20 Travel Case",
+   "type": "Case",
+   "sku": "KAS-DL20-C",
+   "fits": [
+    "kf-diva-lite-20"
+   ],
+   "designed": [
+    "kf-diva-lite-20"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Diva-Lite 20 Travel Case",
+   "url": "https://kinoflo.com/diva-lite-20-30-led/"
+  },
+  {
+   "id": "kf-kas-dl22",
+   "name": "Diva-Lite 20 Flight Case (2-Unit)",
+   "type": "Case",
+   "sku": "KAS-DL22",
+   "fits": [
+    "kf-diva-lite-20"
+   ],
+   "designed": [
+    "kf-diva-lite-20"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Diva-Lite 20 Flight Case (2-Unit)",
+   "url": "https://kinoflo.com/diva-lite-20-30-led/"
+  },
+  {
+   "id": "kf-brd-d21",
+   "name": "Diva-Lite 21 Barndoors (Set of 2)",
+   "type": "Barn doors",
+   "sku": "BRD-D21",
+   "fits": [
+    "kf-diva-lite-21"
+   ],
+   "designed": [
+    "kf-diva-lite-21"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Diva-Lite 21 Barndoors (Set of 2)",
+   "url": "https://kinoflo.com/diva-lite-21-led/"
+  },
+  {
+   "id": "kf-mtp-lbs",
+   "name": "Kino 41 Lollipop w/ Baby Rcvr Short (16mm)",
+   "type": "Rigging",
+   "sku": "MTP-LBS",
+   "fits": [
+    "kf-diva-lite-21",
+    "kf-diva-lite-31",
+    "kf-diva-lite-41"
+   ],
+   "designed": [
+    "kf-diva-lite-21",
+    "kf-diva-lite-31",
+    "kf-diva-lite-41"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Kino 41 Lollipop w/ Baby Rcvr Short (16mm)",
+   "url": "https://kinoflo.com/diva-lite-21-led/"
+  },
+  {
+   "id": "kf-kas-dl21-c",
+   "name": "Diva-Lite 21 Travel Case",
+   "type": "Case",
+   "sku": "KAS-DL21-C",
+   "fits": [
+    "kf-diva-lite-21",
+    "kf-freestyle-21"
+   ],
+   "designed": [
+    "kf-diva-lite-21",
+    "kf-freestyle-21"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Diva-Lite 21 Travel Case",
+   "url": "https://kinoflo.com/diva-lite-21-led/"
+  },
+  {
+   "id": "kf-brd-d31",
+   "name": "Diva-Lite 31 Barndoors (Set of 2)",
+   "type": "Barn doors",
+   "sku": "BRD-D31",
+   "fits": [
+    "kf-diva-lite-31"
+   ],
+   "designed": [
+    "kf-diva-lite-31"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Diva-Lite 31 Barndoors (Set of 2)",
+   "url": "https://kinoflo.com/diva-lite-31-led/"
+  },
+  {
+   "id": "kf-kas-dl31-c",
+   "name": "Diva-Lite 31 Travel Case",
+   "type": "Case",
+   "sku": "KAS-DL31-C",
+   "fits": [
+    "kf-diva-lite-31",
+    "kf-freestyle-31"
+   ],
+   "designed": [
+    "kf-diva-lite-31",
+    "kf-freestyle-31"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Diva-Lite 31 Travel Case",
+   "url": "https://kinoflo.com/diva-lite-31-led/"
+  },
+  {
+   "id": "kf-lvr-sl490-p",
+   "name": "Diva-Lite 41 Louver/HP, 90°",
+   "type": "Grid",
+   "sku": "LVR-SL490-P",
+   "fits": [
+    "kf-diva-lite-41",
+    "kf-freestyle-41",
+    "kf-freestyle-t22",
+    "kf-freestyle-t42"
+   ],
+   "designed": [
+    "kf-diva-lite-41",
+    "kf-freestyle-41",
+    "kf-freestyle-t22",
+    "kf-freestyle-t42"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Diva-Lite 41 Louver/HP, 90° (Included) — ships with the fixture.",
+   "url": "https://kinoflo.com/diva-lite-41-led/"
+  },
+  {
+   "id": "kf-brd-d41",
+   "name": "Diva-Lite 41 Barndoors (Set of 2)",
+   "type": "Barn doors",
+   "sku": "BRD-D41",
+   "fits": [
+    "kf-diva-lite-41"
+   ],
+   "designed": [
+    "kf-diva-lite-41"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Diva-Lite 41 Barndoors (Set of 2)",
+   "url": "https://kinoflo.com/diva-lite-41-led/"
+  },
+  {
+   "id": "kf-dfs-fs41-s",
+   "name": "Diva-Lite 41 SnapBag w/ 2 x Diffusion",
+   "type": "Softbox",
+   "sku": "DFS-FS41-S",
+   "fits": [
+    "kf-diva-lite-41",
+    "kf-freestyle-41"
+   ],
+   "designed": [
+    "kf-diva-lite-41",
+    "kf-freestyle-41"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Diva-Lite 41 SnapBag w/ 2 x Diffusion",
+   "url": "https://kinoflo.com/diva-lite-41-led/"
+  },
+  {
+   "id": "kf-lvr-fs440-s",
+   "name": "Diva-Lite 41 SnapGrid, 40°",
+   "type": "Grid",
+   "sku": "LVR-FS440-S",
+   "fits": [
+    "kf-diva-lite-41",
+    "kf-freestyle-41"
+   ],
+   "designed": [
+    "kf-diva-lite-41",
+    "kf-freestyle-41"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Diva-Lite 41 SnapGrid, 40°",
+   "url": "https://kinoflo.com/diva-lite-41-led/"
+  },
+  {
+   "id": "kf-lvr-sl460-p",
+   "name": "Diva-Lite 41 Louver/HP, 60°",
+   "type": "Grid",
+   "sku": "LVR-SL460-P",
+   "fits": [
+    "kf-diva-lite-41",
+    "kf-freestyle-41"
+   ],
+   "designed": [
+    "kf-diva-lite-41",
+    "kf-freestyle-41"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Diva-Lite 41 Louver/HP, 60°",
+   "url": "https://kinoflo.com/diva-lite-41-led/"
+  },
+  {
+   "id": "kf-led-152x-120u",
+   "name": "FreeStyle 152 LED DMX Controller, Univ 120U",
+   "type": "Control",
+   "sku": "LED-152X-120U",
+   "fits": [
+    "kf-freestyle-21",
+    "kf-freestyle-31",
+    "kf-freestyle-41"
+   ],
+   "designed": [
+    "kf-freestyle-21",
+    "kf-freestyle-31",
+    "kf-freestyle-41"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "FreeStyle 152 LED DMX Controller, Univ 120U",
+   "url": "https://kinoflo.com/freestyle-21/"
+  },
+  {
+   "id": "kf-led-152x-230u",
+   "name": "FreeStyle 152 LED DMX Controller, Univ 230U",
+   "type": "Control",
+   "sku": "LED-152X-230U",
+   "fits": [
+    "kf-freestyle-21",
+    "kf-freestyle-31",
+    "kf-freestyle-41"
+   ],
+   "designed": [
+    "kf-freestyle-21",
+    "kf-freestyle-31",
+    "kf-freestyle-41"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "FreeStyle 152 LED DMX Controller, Univ 230U",
+   "url": "https://kinoflo.com/freestyle-21/"
+  },
+  {
+   "id": "kf-mtp-bg41",
+   "name": "KinoGrip 41K Mount w/ Baby Receiver (16mm)",
+   "type": "Rigging",
+   "sku": "MTP-BG41",
+   "fits": [
+    "kf-freestyle-21",
+    "kf-freestyle-31",
+    "kf-freestyle-41",
+    "kf-freestyle-air",
+    "kf-freestyle-air-max",
+    "kf-freestyle-air-mini",
+    "kf-freestyle-mini",
+    "kf-freestyle-t21",
+    "kf-freestyle-t22",
+    "kf-freestyle-t24",
+    "kf-freestyle-t41",
+    "kf-freestyle-t42",
+    "kf-freestyle-t44"
+   ],
+   "designed": [
+    "kf-freestyle-21",
+    "kf-freestyle-31",
+    "kf-freestyle-41",
+    "kf-freestyle-air",
+    "kf-freestyle-air-max",
+    "kf-freestyle-air-mini",
+    "kf-freestyle-mini",
+    "kf-freestyle-t21",
+    "kf-freestyle-t22",
+    "kf-freestyle-t24",
+    "kf-freestyle-t41",
+    "kf-freestyle-t42",
+    "kf-freestyle-t44"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "KinoGrip 41K Mount w/ Baby Receiver (16mm)",
+   "url": "https://kinoflo.com/freestyle-21/"
+  },
+  {
+   "id": "kf-mtp-bg41s",
+   "name": "KinoGrip 41K Mount w/ Baby Receiver Short (16mm)",
+   "type": "Rigging",
+   "sku": "MTP-BG41S",
+   "fits": [
+    "kf-freestyle-21",
+    "kf-freestyle-31",
+    "kf-freestyle-41",
+    "kf-freestyle-air",
+    "kf-freestyle-air-mini",
+    "kf-freestyle-mini",
+    "kf-freestyle-t21",
+    "kf-freestyle-t22",
+    "kf-freestyle-t24",
+    "kf-freestyle-t41",
+    "kf-freestyle-t42",
+    "kf-freestyle-t44"
+   ],
+   "designed": [
+    "kf-freestyle-21",
+    "kf-freestyle-31",
+    "kf-freestyle-41",
+    "kf-freestyle-air",
+    "kf-freestyle-air-mini",
+    "kf-freestyle-mini",
+    "kf-freestyle-t21",
+    "kf-freestyle-t22",
+    "kf-freestyle-t24",
+    "kf-freestyle-t41",
+    "kf-freestyle-t42",
+    "kf-freestyle-t44"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "KinoGrip 41K Mount w/ Baby Receiver Short (16mm)",
+   "url": "https://kinoflo.com/freestyle-21/"
+  },
+  {
+   "id": "kf-mtp-kg41",
+   "name": "KinoGrip 41K Mount w/ 3/8″ Pin (10mm)",
+   "type": "Rigging",
+   "sku": "MTP-KG41",
+   "fits": [
+    "kf-freestyle-21",
+    "kf-freestyle-31",
+    "kf-freestyle-41",
+    "kf-freestyle-air",
+    "kf-freestyle-air-max",
+    "kf-freestyle-air-mini",
+    "kf-freestyle-mini",
+    "kf-freestyle-t21",
+    "kf-freestyle-t22",
+    "kf-freestyle-t24",
+    "kf-freestyle-t41",
+    "kf-freestyle-t42",
+    "kf-freestyle-t44"
+   ],
+   "designed": [
+    "kf-freestyle-21",
+    "kf-freestyle-31",
+    "kf-freestyle-41",
+    "kf-freestyle-air",
+    "kf-freestyle-air-max",
+    "kf-freestyle-air-mini",
+    "kf-freestyle-mini",
+    "kf-freestyle-t21",
+    "kf-freestyle-t22",
+    "kf-freestyle-t24",
+    "kf-freestyle-t41",
+    "kf-freestyle-t42",
+    "kf-freestyle-t44"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "KinoGrip 41K Mount w/ 3/8″ Pin (10mm)",
+   "url": "https://kinoflo.com/freestyle-21/"
+  },
+  {
+   "id": "kf-mtp-bw41",
+   "name": "Kino 41K Mount Wing w/ Baby Receiver (16mm)",
+   "type": "Rigging",
+   "sku": "MTP-BW41",
+   "fits": [
+    "kf-freestyle-21",
+    "kf-freestyle-31",
+    "kf-freestyle-41",
+    "kf-freestyle-air",
+    "kf-freestyle-air-max",
+    "kf-freestyle-air-mini",
+    "kf-freestyle-mini",
+    "kf-freestyle-t21",
+    "kf-freestyle-t22",
+    "kf-freestyle-t24",
+    "kf-freestyle-t41",
+    "kf-freestyle-t42",
+    "kf-freestyle-t44"
+   ],
+   "designed": [
+    "kf-freestyle-21",
+    "kf-freestyle-31",
+    "kf-freestyle-41",
+    "kf-freestyle-air",
+    "kf-freestyle-air-max",
+    "kf-freestyle-air-mini",
+    "kf-freestyle-mini",
+    "kf-freestyle-t21",
+    "kf-freestyle-t22",
+    "kf-freestyle-t24",
+    "kf-freestyle-t41",
+    "kf-freestyle-t42",
+    "kf-freestyle-t44"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Kino 41K Mount Wing w/ Baby Receiver (16mm)",
+   "url": "https://kinoflo.com/freestyle-21/"
+  },
+  {
+   "id": "kf-mtp-bw41s",
+   "name": "Kino 41K Mount Wing w/ Baby Receiver Short (16mm)",
+   "type": "Rigging",
+   "sku": "MTP-BW41S",
+   "fits": [
+    "kf-freestyle-21",
+    "kf-freestyle-31",
+    "kf-freestyle-41",
+    "kf-freestyle-air",
+    "kf-freestyle-air-mini",
+    "kf-freestyle-mini",
+    "kf-freestyle-t21",
+    "kf-freestyle-t22",
+    "kf-freestyle-t24",
+    "kf-freestyle-t41",
+    "kf-freestyle-t42",
+    "kf-freestyle-t44"
+   ],
+   "designed": [
+    "kf-freestyle-21",
+    "kf-freestyle-31",
+    "kf-freestyle-41",
+    "kf-freestyle-air",
+    "kf-freestyle-air-mini",
+    "kf-freestyle-mini",
+    "kf-freestyle-t21",
+    "kf-freestyle-t22",
+    "kf-freestyle-t24",
+    "kf-freestyle-t41",
+    "kf-freestyle-t42",
+    "kf-freestyle-t44"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Kino 41K Mount Wing w/ Baby Receiver Short (16mm)",
+   "url": "https://kinoflo.com/freestyle-21/"
+  },
+  {
+   "id": "kf-mtp-kw41",
+   "name": "Kino 41K Mount Wing w/ 3/8″ Pin (10mm)",
+   "type": "Rigging",
+   "sku": "MTP-KW41",
+   "fits": [
+    "kf-freestyle-21",
+    "kf-freestyle-31",
+    "kf-freestyle-41",
+    "kf-freestyle-air",
+    "kf-freestyle-air-max",
+    "kf-freestyle-air-mini",
+    "kf-freestyle-mini",
+    "kf-freestyle-t21",
+    "kf-freestyle-t22",
+    "kf-freestyle-t24",
+    "kf-freestyle-t41",
+    "kf-freestyle-t42",
+    "kf-freestyle-t44"
+   ],
+   "designed": [
+    "kf-freestyle-21",
+    "kf-freestyle-31",
+    "kf-freestyle-41",
+    "kf-freestyle-air",
+    "kf-freestyle-air-max",
+    "kf-freestyle-air-mini",
+    "kf-freestyle-mini",
+    "kf-freestyle-t21",
+    "kf-freestyle-t22",
+    "kf-freestyle-t24",
+    "kf-freestyle-t41",
+    "kf-freestyle-t42",
+    "kf-freestyle-t44"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Kino 41K Mount Wing w/ 3/8″ Pin (10mm)",
+   "url": "https://kinoflo.com/freestyle-21/"
+  },
+  {
+   "id": "kf-mtp-bal1",
+   "name": "Kino Bal/LED Controller Mount (16mm)",
+   "type": "Rigging",
+   "sku": "MTP-BAL1",
+   "fits": [
+    "kf-freestyle-21",
+    "kf-freestyle-31",
+    "kf-freestyle-41",
+    "kf-freestyle-air",
+    "kf-freestyle-air-max",
+    "kf-freestyle-air-mini",
+    "kf-freestyle-mini",
+    "kf-freestyle-t21",
+    "kf-freestyle-t22",
+    "kf-freestyle-t24",
+    "kf-freestyle-t41",
+    "kf-freestyle-t42",
+    "kf-freestyle-t44"
+   ],
+   "designed": [
+    "kf-freestyle-21",
+    "kf-freestyle-31",
+    "kf-freestyle-41",
+    "kf-freestyle-air",
+    "kf-freestyle-air-max",
+    "kf-freestyle-air-mini",
+    "kf-freestyle-mini",
+    "kf-freestyle-t21",
+    "kf-freestyle-t22",
+    "kf-freestyle-t24",
+    "kf-freestyle-t41",
+    "kf-freestyle-t42",
+    "kf-freestyle-t44"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Kino Bal/LED Controller Mount (16mm)",
+   "url": "https://kinoflo.com/freestyle-21/"
+  },
+  {
+   "id": "kf-mtp-901",
+   "name": "Savior Mini Clamp & Lock Screw Pin (16mm)",
+   "type": "Rigging",
+   "sku": "MTP-901",
+   "fits": [
+    "kf-freestyle-21",
+    "kf-freestyle-31",
+    "kf-freestyle-41",
+    "kf-freestyle-mini",
+    "kf-freestyle-t21",
+    "kf-freestyle-t22",
+    "kf-freestyle-t24",
+    "kf-freestyle-t41",
+    "kf-freestyle-t42",
+    "kf-freestyle-t44"
+   ],
+   "designed": [
+    "kf-freestyle-21",
+    "kf-freestyle-31",
+    "kf-freestyle-41",
+    "kf-freestyle-mini",
+    "kf-freestyle-t21",
+    "kf-freestyle-t22",
+    "kf-freestyle-t24",
+    "kf-freestyle-t41",
+    "kf-freestyle-t42",
+    "kf-freestyle-t44"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Savior Mini Clamp & Lock Screw Pin (16mm)",
+   "url": "https://kinoflo.com/freestyle-21/"
+  },
+  {
+   "id": "kf-mtp-902",
+   "name": "KF/LED Controller Mount Assembly 2",
+   "type": "Rigging",
+   "sku": "MTP-902",
+   "fits": [
+    "kf-freestyle-21",
+    "kf-freestyle-31",
+    "kf-freestyle-41",
+    "kf-freestyle-mini",
+    "kf-freestyle-t21",
+    "kf-freestyle-t22",
+    "kf-freestyle-t24",
+    "kf-freestyle-t41",
+    "kf-freestyle-t42",
+    "kf-freestyle-t44"
+   ],
+   "designed": [
+    "kf-freestyle-21",
+    "kf-freestyle-31",
+    "kf-freestyle-41",
+    "kf-freestyle-mini",
+    "kf-freestyle-t21",
+    "kf-freestyle-t22",
+    "kf-freestyle-t24",
+    "kf-freestyle-t41",
+    "kf-freestyle-t42",
+    "kf-freestyle-t44"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "KF/LED Controller Mount Assembly 2",
+   "url": "https://kinoflo.com/freestyle-21/"
+  },
+  {
+   "id": "kf-mtp-903",
+   "name": "KF/LED Controller Mount Assembly 3",
+   "type": "Rigging",
+   "sku": "MTP-903",
+   "fits": [
+    "kf-freestyle-21",
+    "kf-freestyle-31",
+    "kf-freestyle-41",
+    "kf-freestyle-mini",
+    "kf-freestyle-t21",
+    "kf-freestyle-t22",
+    "kf-freestyle-t24",
+    "kf-freestyle-t41",
+    "kf-freestyle-t42",
+    "kf-freestyle-t44"
+   ],
+   "designed": [
+    "kf-freestyle-21",
+    "kf-freestyle-31",
+    "kf-freestyle-41",
+    "kf-freestyle-mini",
+    "kf-freestyle-t21",
+    "kf-freestyle-t22",
+    "kf-freestyle-t24",
+    "kf-freestyle-t41",
+    "kf-freestyle-t42",
+    "kf-freestyle-t44"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "KF/LED Controller Mount Assembly 3",
+   "url": "https://kinoflo.com/freestyle-21/"
+  },
+  {
+   "id": "kf-mtp-bra",
+   "name": "Baby Right Angle Offset (5/8″ Pin)",
+   "type": "Rigging",
+   "sku": "MTP-BRA",
+   "fits": [
+    "kf-freestyle-21",
+    "kf-freestyle-31",
+    "kf-freestyle-41",
+    "kf-freestyle-mini",
+    "kf-freestyle-t21",
+    "kf-freestyle-t22",
+    "kf-freestyle-t24",
+    "kf-freestyle-t41",
+    "kf-freestyle-t42",
+    "kf-freestyle-t44"
+   ],
+   "designed": [
+    "kf-freestyle-21",
+    "kf-freestyle-31",
+    "kf-freestyle-41",
+    "kf-freestyle-mini",
+    "kf-freestyle-t21",
+    "kf-freestyle-t22",
+    "kf-freestyle-t24",
+    "kf-freestyle-t41",
+    "kf-freestyle-t42",
+    "kf-freestyle-t44"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Baby Right Angle Offset (5/8″ Pin)",
+   "url": "https://kinoflo.com/freestyle-21/"
+  },
+  {
+   "id": "kf-kas-ft24c",
+   "name": "FreeStyle 21 Travel Case",
+   "type": "Case",
+   "sku": "KAS-FT24C",
+   "fits": [
+    "kf-freestyle-21",
+    "kf-freestyle-t24",
+    "kf-freestyle-t44"
+   ],
+   "designed": [
+    "kf-freestyle-21",
+    "kf-freestyle-t24",
+    "kf-freestyle-t44"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "FreeStyle 21 Travel Case",
+   "url": "https://kinoflo.com/freestyle-21/"
+  },
+  {
+   "id": "kf-kas-fs22",
+   "name": "Interview/FS 21 Ship Case (2-Unit)",
+   "type": "Case",
+   "sku": "KAS-FS22",
+   "fits": [
+    "kf-freestyle-21"
+   ],
+   "designed": [
+    "kf-freestyle-21"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Interview/FS 21 Ship Case (2-Unit)",
+   "url": "https://kinoflo.com/freestyle-21/"
+  },
+  {
+   "id": "kf-kas-fs32",
+   "name": "Gaffer/FS 31 Ship Case (2-Unit)",
+   "type": "Case",
+   "sku": "KAS-FS32",
+   "fits": [
+    "kf-freestyle-31"
+   ],
+   "designed": [
+    "kf-freestyle-31"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Gaffer/FS 31 Ship Case (2-Unit)",
+   "url": "https://kinoflo.com/freestyle-31/"
+  },
+  {
+   "id": "kf-kas-fs33",
+   "name": "FreeStyle 31 Fixture (3) Ship Case",
+   "type": "Case",
+   "sku": "KAS-FS33",
+   "fits": [
+    "kf-freestyle-31"
+   ],
+   "designed": [
+    "kf-freestyle-31"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "FreeStyle 31 Fixture (3) Ship Case",
+   "url": "https://kinoflo.com/freestyle-31/"
+  },
+  {
+   "id": "kf-dfs-fs40-h",
+   "name": "FreeStyle 41 Flozier, Half",
+   "type": "Diffusion",
+   "sku": "DFS-FS40-H",
+   "fits": [
+    "kf-freestyle-41"
+   ],
+   "designed": [
+    "kf-freestyle-41"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "FreeStyle 41 Flozier, Half",
+   "url": "https://kinoflo.com/freestyle-41/"
+  },
+  {
+   "id": "kf-kas-fs41-c",
+   "name": "FreeStyle 41 & 41GT Travel Case",
+   "type": "Case",
+   "sku": "KAS-FS41-C",
+   "fits": [
+    "kf-freestyle-41"
+   ],
+   "designed": [
+    "kf-freestyle-41"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "FreeStyle 41 & 41GT Travel Case",
+   "url": "https://kinoflo.com/freestyle-41/"
+  },
+  {
+   "id": "kf-dfs-famx",
+   "name": "FreeStyle Air Max SnapBox w/ 2 x Diffusion",
+   "type": "Softbox",
+   "sku": "DFS-FAMX",
+   "fits": [
+    "kf-freestyle-air-max"
+   ],
+   "designed": [
+    "kf-freestyle-air-max"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "FreeStyle Air Max SnapBox w/ 2 x Diffusion",
+   "url": "https://kinoflo.com/freestyle-air-max/"
+  },
+  {
+   "id": "kf-led-140x-120u",
+   "name": "FreeStyle 140 LED DMX Controller, Univ 120U",
+   "type": "Control",
+   "sku": "LED-140X-120U",
+   "fits": [
+    "kf-freestyle-air",
+    "kf-freestyle-air-max",
+    "kf-freestyle-air-mini",
+    "kf-freestyle-t22",
+    "kf-freestyle-t24",
+    "kf-freestyle-t42",
+    "kf-freestyle-t44"
+   ],
+   "designed": [
+    "kf-freestyle-air",
+    "kf-freestyle-air-max",
+    "kf-freestyle-air-mini",
+    "kf-freestyle-t22",
+    "kf-freestyle-t24",
+    "kf-freestyle-t42",
+    "kf-freestyle-t44"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "FreeStyle 140 LED DMX Controller, Univ 120U",
+   "url": "https://kinoflo.com/freestyle-air-max/"
+  },
+  {
+   "id": "kf-led-140x-230u",
+   "name": "FreeStyle 140 LED DMX Controller, Univ 230U",
+   "type": "Control",
+   "sku": "LED-140X-230U",
+   "fits": [
+    "kf-freestyle-air",
+    "kf-freestyle-air-max",
+    "kf-freestyle-air-mini",
+    "kf-freestyle-t22",
+    "kf-freestyle-t24",
+    "kf-freestyle-t42",
+    "kf-freestyle-t44"
+   ],
+   "designed": [
+    "kf-freestyle-air",
+    "kf-freestyle-air-max",
+    "kf-freestyle-air-mini",
+    "kf-freestyle-t22",
+    "kf-freestyle-t24",
+    "kf-freestyle-t42",
+    "kf-freestyle-t44"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "FreeStyle 140 LED DMX Controller, Univ 230U",
+   "url": "https://kinoflo.com/freestyle-air-max/"
+  },
+  {
+   "id": "kf-lvr-famx40",
+   "name": "FreeStyle Air Max SnapGrid, 40°",
+   "type": "Grid",
+   "sku": "LVR-FAMX40",
+   "fits": [
+    "kf-freestyle-air-max"
+   ],
+   "designed": [
+    "kf-freestyle-air-max"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "FreeStyle Air Max SnapGrid, 40°",
+   "url": "https://kinoflo.com/freestyle-air-max/"
+  },
+  {
+   "id": "kf-dfs-fam",
+   "name": "FreeStyle Air Mini SnapBox w/ 2 x Diffusion",
+   "type": "Softbox",
+   "sku": "DFS-FAM",
+   "fits": [
+    "kf-freestyle-air-mini"
+   ],
+   "designed": [
+    "kf-freestyle-air-mini"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "FreeStyle Air Mini SnapBox w/ 2 x Diffusion",
+   "url": "https://kinoflo.com/freestyle-air-mini/"
+  },
+  {
+   "id": "kf-lvr-fam40",
+   "name": "FreeStyle Air Mini SnapGrid, 40°",
+   "type": "Grid",
+   "sku": "LVR-FAM40",
+   "fits": [
+    "kf-freestyle-air-mini"
+   ],
+   "designed": [
+    "kf-freestyle-air-mini"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "FreeStyle Air Mini SnapGrid, 40°",
+   "url": "https://kinoflo.com/freestyle-air-mini/"
+  },
+  {
+   "id": "kf-dfs-fa",
+   "name": "FreeStyle Air SnapBox w/ 2 x Diffusion",
+   "type": "Softbox",
+   "sku": "DFS-FA",
+   "fits": [
+    "kf-freestyle-air"
+   ],
+   "designed": [
+    "kf-freestyle-air"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "FreeStyle Air SnapBox w/ 2 x Diffusion",
+   "url": "https://kinoflo.com/freestyle-air/"
+  },
+  {
+   "id": "kf-lvr-fa40",
+   "name": "FreeStyle Air SnapGrid, 40°",
+   "type": "Grid",
+   "sku": "LVR-FA40",
+   "fits": [
+    "kf-freestyle-air"
+   ],
+   "designed": [
+    "kf-freestyle-air"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "FreeStyle Air SnapGrid, 40°",
+   "url": "https://kinoflo.com/freestyle-air/"
+  },
+  {
+   "id": "kf-led-120x-120u",
+   "name": "FreeStyle 120 LED DMX Controller, Univ 120U",
+   "type": "Control",
+   "sku": "LED-120X-120U",
+   "fits": [
+    "kf-freestyle-mini",
+    "kf-freestyle-t21",
+    "kf-freestyle-t22",
+    "kf-freestyle-t41",
+    "kf-freestyle-t42"
+   ],
+   "designed": [
+    "kf-freestyle-mini",
+    "kf-freestyle-t21",
+    "kf-freestyle-t22",
+    "kf-freestyle-t41",
+    "kf-freestyle-t42"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "FreeStyle 120 LED DMX Controller, Univ 120U",
+   "url": "https://kinoflo.com/freestyle-mini/"
+  },
+  {
+   "id": "kf-led-120x-230u",
+   "name": "FreeStyle 120 LED DMX Controller, Univ 230U",
+   "type": "Control",
+   "sku": "LED-120X-230U",
+   "fits": [
+    "kf-freestyle-mini",
+    "kf-freestyle-t21",
+    "kf-freestyle-t22",
+    "kf-freestyle-t41",
+    "kf-freestyle-t42"
+   ],
+   "designed": [
+    "kf-freestyle-mini",
+    "kf-freestyle-t21",
+    "kf-freestyle-t22",
+    "kf-freestyle-t41",
+    "kf-freestyle-t42"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "FreeStyle 120 LED DMX Controller, Univ 230U",
+   "url": "https://kinoflo.com/freestyle-mini/"
+  },
+  {
+   "id": "kf-lvr-fs1090-p",
+   "name": "FreeStyle Mini Louver/HP, 90°",
+   "type": "Grid",
+   "sku": "LVR-FS1090-P",
+   "fits": [
+    "kf-freestyle-mini"
+   ],
+   "designed": [
+    "kf-freestyle-mini"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "FreeStyle Mini Louver/HP, 90°",
+   "url": "https://kinoflo.com/freestyle-mini/"
+  },
+  {
+   "id": "kf-dfs-fs10-s",
+   "name": "FreeStyle Mini SnapBag w/ 2 x Diffusion",
+   "type": "Softbox",
+   "sku": "DFS-FS10-S",
+   "fits": [
+    "kf-freestyle-mini"
+   ],
+   "designed": [
+    "kf-freestyle-mini"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "FreeStyle Mini SnapBag w/ 2 x Diffusion",
+   "url": "https://kinoflo.com/freestyle-mini/"
+  },
+  {
+   "id": "kf-lvr-fs140-s",
+   "name": "FreeStyle Mini SnapGrid 40°",
+   "type": "Grid",
+   "sku": "LVR-FS140-S",
+   "fits": [
+    "kf-freestyle-mini"
+   ],
+   "designed": [
+    "kf-freestyle-mini"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "FreeStyle Mini SnapGrid 40°",
+   "url": "https://kinoflo.com/freestyle-mini/"
+  },
+  {
+   "id": "kf-lvr-ft4190-p",
+   "name": "FreeStyle T41 Louver/HP, 90°",
+   "type": "Grid",
+   "sku": "LVR-FT4190-P",
+   "fits": [
+    "kf-freestyle-t41"
+   ],
+   "designed": [
+    "kf-freestyle-t41"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "FreeStyle T41 Louver/HP, 90°",
+   "url": "https://kinoflo.com/freestyle-t41-t21-led/"
+  },
+  {
+   "id": "kf-lvr-ft2190-p",
+   "name": "FreeStyle T21 Louver/HP, 90°",
+   "type": "Grid",
+   "sku": "LVR-FT2190-P",
+   "fits": [
+    "kf-freestyle-t21"
+   ],
+   "designed": [
+    "kf-freestyle-t21"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "FreeStyle T21 Louver/HP, 90°",
+   "url": "https://kinoflo.com/freestyle-t41-t21-led/"
+  },
+  {
+   "id": "kf-mtp-f101",
+   "name": "FreeStyle Tube Mount – Baby Pin (16mm)",
+   "type": "Rigging",
+   "sku": "MTP-F101",
+   "fits": [
+    "kf-freestyle-t21",
+    "kf-freestyle-t22",
+    "kf-freestyle-t24",
+    "kf-freestyle-t41",
+    "kf-freestyle-t42",
+    "kf-freestyle-t44"
+   ],
+   "designed": [
+    "kf-freestyle-t21",
+    "kf-freestyle-t22",
+    "kf-freestyle-t24",
+    "kf-freestyle-t41",
+    "kf-freestyle-t42",
+    "kf-freestyle-t44"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "FreeStyle Tube Mount – Baby Pin (16mm)",
+   "url": "https://kinoflo.com/freestyle-t41-t21-led/"
+  },
+  {
+   "id": "kf-mtp-f100",
+   "name": "FreeStyle Tube Mount – Anchor",
+   "type": "Rigging",
+   "sku": "MTP-F100",
+   "fits": [
+    "kf-freestyle-t21",
+    "kf-freestyle-t22",
+    "kf-freestyle-t24",
+    "kf-freestyle-t41",
+    "kf-freestyle-t42",
+    "kf-freestyle-t44"
+   ],
+   "designed": [
+    "kf-freestyle-t21",
+    "kf-freestyle-t22",
+    "kf-freestyle-t24",
+    "kf-freestyle-t41",
+    "kf-freestyle-t42",
+    "kf-freestyle-t44"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "FreeStyle Tube Mount – Anchor",
+   "url": "https://kinoflo.com/freestyle-t41-t21-led/"
+  },
+  {
+   "id": "kf-mtp-f102",
+   "name": "FreeStyle Tube Mount – Wall Plate",
+   "type": "Rigging",
+   "sku": "MTP-F102",
+   "fits": [
+    "kf-freestyle-t21",
+    "kf-freestyle-t22",
+    "kf-freestyle-t24",
+    "kf-freestyle-t41",
+    "kf-freestyle-t42",
+    "kf-freestyle-t44"
+   ],
+   "designed": [
+    "kf-freestyle-t21",
+    "kf-freestyle-t22",
+    "kf-freestyle-t24",
+    "kf-freestyle-t41",
+    "kf-freestyle-t42",
+    "kf-freestyle-t44"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "FreeStyle Tube Mount – Wall Plate",
+   "url": "https://kinoflo.com/freestyle-t41-t21-led/"
+  },
+  {
+   "id": "kf-mtp-f103",
+   "name": "FreeStyle Tube Mount – Hanging Kit, 4pk",
+   "type": "Rigging",
+   "sku": "MTP-F103",
+   "fits": [
+    "kf-freestyle-t21",
+    "kf-freestyle-t22",
+    "kf-freestyle-t24",
+    "kf-freestyle-t41",
+    "kf-freestyle-t42",
+    "kf-freestyle-t44"
+   ],
+   "designed": [
+    "kf-freestyle-t21",
+    "kf-freestyle-t22",
+    "kf-freestyle-t24",
+    "kf-freestyle-t41",
+    "kf-freestyle-t42",
+    "kf-freestyle-t44"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "FreeStyle Tube Mount – Hanging Kit, 4pk",
+   "url": "https://kinoflo.com/freestyle-t41-t21-led/"
+  },
+  {
+   "id": "kf-mtp-f103w",
+   "name": "FreeStyle Tube Mount – Hanging Wire, 50ft",
+   "type": "Rigging",
+   "sku": "MTP-F103W",
+   "fits": [
+    "kf-freestyle-t21",
+    "kf-freestyle-t22",
+    "kf-freestyle-t24",
+    "kf-freestyle-t41",
+    "kf-freestyle-t42",
+    "kf-freestyle-t44"
+   ],
+   "designed": [
+    "kf-freestyle-t21",
+    "kf-freestyle-t22",
+    "kf-freestyle-t24",
+    "kf-freestyle-t41",
+    "kf-freestyle-t42",
+    "kf-freestyle-t44"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "FreeStyle Tube Mount – Hanging Wire, 50ft",
+   "url": "https://kinoflo.com/freestyle-t41-t21-led/"
+  },
+  {
+   "id": "kf-mtp-f105",
+   "name": "FreeStyle Tube Mount – Combiner",
+   "type": "Rigging",
+   "sku": "MTP-F105",
+   "fits": [
+    "kf-freestyle-t21",
+    "kf-freestyle-t22",
+    "kf-freestyle-t24",
+    "kf-freestyle-t41",
+    "kf-freestyle-t42",
+    "kf-freestyle-t44"
+   ],
+   "designed": [
+    "kf-freestyle-t21",
+    "kf-freestyle-t22",
+    "kf-freestyle-t24",
+    "kf-freestyle-t41",
+    "kf-freestyle-t42",
+    "kf-freestyle-t44"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "FreeStyle Tube Mount – Combiner",
+   "url": "https://kinoflo.com/freestyle-t41-t21-led/"
+  },
+  {
+   "id": "kf-mtp-f200",
+   "name": "FreeStyle Tube Mount- Ball Mount w/ Anchor, Baby Rcvr (16mm)",
+   "type": "Rigging",
+   "sku": "MTP-F200",
+   "fits": [
+    "kf-freestyle-t21",
+    "kf-freestyle-t22",
+    "kf-freestyle-t24",
+    "kf-freestyle-t41",
+    "kf-freestyle-t42",
+    "kf-freestyle-t44"
+   ],
+   "designed": [
+    "kf-freestyle-t21",
+    "kf-freestyle-t22",
+    "kf-freestyle-t24",
+    "kf-freestyle-t41",
+    "kf-freestyle-t42",
+    "kf-freestyle-t44"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "FreeStyle Tube Mount- Ball Mount w/ Anchor, Baby Rcvr (16mm)",
+   "url": "https://kinoflo.com/freestyle-t41-t21-led/"
+  },
+  {
+   "id": "kf-mtp-f201",
+   "name": "FreeStyle Tube Mount- Floor Stand w/ Baby Pin (16mm)",
+   "type": "Rigging",
+   "sku": "MTP-F201",
+   "fits": [
+    "kf-freestyle-t21",
+    "kf-freestyle-t22",
+    "kf-freestyle-t24",
+    "kf-freestyle-t41",
+    "kf-freestyle-t42",
+    "kf-freestyle-t44"
+   ],
+   "designed": [
+    "kf-freestyle-t21",
+    "kf-freestyle-t22",
+    "kf-freestyle-t24",
+    "kf-freestyle-t41",
+    "kf-freestyle-t42",
+    "kf-freestyle-t44"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "FreeStyle Tube Mount- Floor Stand w/ Baby Pin (16mm)",
+   "url": "https://kinoflo.com/freestyle-t41-t21-led/"
+  },
+  {
+   "id": "kf-lvr-ft2290-p",
+   "name": "FreeStyle T22 Louver/HP, 90°",
+   "type": "Grid",
+   "sku": "LVR-FT2290-P",
+   "fits": [
+    "kf-freestyle-t22"
+   ],
+   "designed": [
+    "kf-freestyle-t22"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "FreeStyle T22 Louver/HP, 90°",
+   "url": "https://kinoflo.com/freestyle-t42-t22-led/"
+  },
+  {
+   "id": "kf-lvr-k490-p",
+   "name": "FreeStyle T44 Louver/HP, 90°",
+   "type": "Grid",
+   "sku": "LVR-K490-P",
+   "fits": [
+    "kf-freestyle-t44"
+   ],
+   "designed": [
+    "kf-freestyle-t44"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "FreeStyle T44 Louver/HP, 90°",
+   "url": "https://kinoflo.com/freestyle-t44-t24-led/"
+  },
+  {
+   "id": "kf-lvr-k290-p",
+   "name": "FreeStyle T24 Louver/HP, 90°",
+   "type": "Grid",
+   "sku": "LVR-K290-P",
+   "fits": [
+    "kf-freestyle-t24"
+   ],
+   "designed": [
+    "kf-freestyle-t24"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "FreeStyle T24 Louver/HP, 90°",
+   "url": "https://kinoflo.com/freestyle-t44-t24-led/"
+  },
+  {
+   "id": "kf-dfs-4804",
+   "name": "FreeStyle T44 Flozier, Full",
+   "type": "Diffusion",
+   "sku": "DFS-4804",
+   "fits": [
+    "kf-freestyle-t44"
+   ],
+   "designed": [
+    "kf-freestyle-t44"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "FreeStyle T44 Flozier, Full",
+   "url": "https://kinoflo.com/freestyle-t44-t24-led/"
+  },
+  {
+   "id": "kf-dfs-4804-h",
+   "name": "FreeStyle T44 Flozier, Half",
+   "type": "Diffusion",
+   "sku": "DFS-4804-H",
+   "fits": [
+    "kf-freestyle-t44"
+   ],
+   "designed": [
+    "kf-freestyle-t44"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "FreeStyle T44 Flozier, Half",
+   "url": "https://kinoflo.com/freestyle-t44-t24-led/"
+  },
+  {
+   "id": "kf-kas-ft44c",
+   "name": "FreeStyle T44 Travel Case",
+   "type": "Case",
+   "sku": "KAS-FT44C",
+   "fits": [
+    "kf-freestyle-t44"
+   ],
+   "designed": [
+    "kf-freestyle-t44"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "FreeStyle T44 Travel Case",
+   "url": "https://kinoflo.com/freestyle-t44-t24-led/"
+  },
+  {
+   "id": "kf-kas-ft44g",
+   "name": "FreeStyle T44 Gaffer Kit Ship Case (2)",
+   "type": "Case",
+   "sku": "KAS-FT44G",
+   "fits": [
+    "kf-freestyle-t44"
+   ],
+   "designed": [
+    "kf-freestyle-t44"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "FreeStyle T44 Gaffer Kit Ship Case (2)",
+   "url": "https://kinoflo.com/freestyle-t44-t24-led/"
+  },
+  {
+   "id": "kf-kas-ft24n",
+   "name": "FreeStyle T24 Interview Kit Ship Case (2)",
+   "type": "Case",
+   "sku": "KAS-FT24N",
+   "fits": [
+    "kf-freestyle-t24"
+   ],
+   "designed": [
+    "kf-freestyle-t24"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "FreeStyle T24 Interview Kit Ship Case (2)",
+   "url": "https://kinoflo.com/freestyle-t44-t24-led/"
+  },
+  {
+   "id": "kf-lvr-i40-s",
+   "name": "Image L40 Louver/Silver",
+   "type": "Grid",
+   "sku": "LVR-I40-S",
+   "fits": [
+    "kf-image-l40"
+   ],
+   "designed": [
+    "kf-image-l40"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Image L40 Louver/Silver (Included) — ships with the fixture.",
+   "url": "https://kinoflo.com/image-l40-led/"
+  },
+  {
+   "id": "kf-brd-i40",
+   "name": "Image L40 Barndoors",
+   "type": "Barn doors",
+   "sku": "BRD-I40",
+   "fits": [
+    "kf-image-l40"
+   ],
+   "designed": [
+    "kf-image-l40"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Image L40 Barndoors",
+   "url": "https://kinoflo.com/image-l40-led/"
+  },
+  {
+   "id": "kf-kas-i40-1",
+   "name": "Image L40 Ship Case",
+   "type": "Case",
+   "sku": "KAS-I40-1",
+   "fits": [
+    "kf-image-l40"
+   ],
+   "designed": [
+    "kf-image-l40"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Image L40 Ship Case",
+   "url": "https://kinoflo.com/image-l40-led/"
+  },
+  {
+   "id": "kf-lvr-i80-s",
+   "name": "Image L80 Louver/Silver",
+   "type": "Grid",
+   "sku": "LVR-I80-S",
+   "fits": [
+    "kf-image-l80"
+   ],
+   "designed": [
+    "kf-image-l80"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Image L80 Louver/Silver (Included) — ships with the fixture.",
+   "url": "https://kinoflo.com/image-l80-led/"
+  },
+  {
+   "id": "kf-dfs-l80-s",
+   "name": "Image L80 SnapBag w/ 2 x Diffusion",
+   "type": "Softbox",
+   "sku": "DFS-L80-S",
+   "fits": [
+    "kf-image-l80"
+   ],
+   "designed": [
+    "kf-image-l80"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Image L80 SnapBag w/ 2 x Diffusion",
+   "url": "https://kinoflo.com/image-l80-led/"
+  },
+  {
+   "id": "kf-dfs-l80-b",
+   "name": "Image L80 Bloomer",
+   "type": "Diffusion",
+   "sku": "DFS-L80-B",
+   "fits": [
+    "kf-image-l80"
+   ],
+   "designed": [
+    "kf-image-l80"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Image L80 Bloomer",
+   "url": "https://kinoflo.com/image-l80-led/"
+  },
+  {
+   "id": "kf-dfs-l80-d",
+   "name": "Image L80 Dome w/ Skirt",
+   "type": "Dome",
+   "sku": "DFS-L80-D",
+   "fits": [
+    "kf-image-l80"
+   ],
+   "designed": [
+    "kf-image-l80"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Image L80 Dome w/ Skirt",
+   "url": "https://kinoflo.com/image-l80-led/"
+  },
+  {
+   "id": "kf-brd-i80",
+   "name": "Image L80 Barndoors (Set of 4)",
+   "type": "Barn doors",
+   "sku": "BRD-I80",
+   "fits": [
+    "kf-image-l80"
+   ],
+   "designed": [
+    "kf-image-l80"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Image L80 Barndoors (Set of 4)",
+   "url": "https://kinoflo.com/image-l80-led/"
+  },
+  {
+   "id": "kf-kas-i80-1",
+   "name": "Image L80 Ship Case",
+   "type": "Case",
+   "sku": "KAS-I80-1",
+   "fits": [
+    "kf-image-l80"
+   ],
+   "designed": [
+    "kf-image-l80"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Image L80 Ship Case",
+   "url": "https://kinoflo.com/image-l80-led/"
+  },
+  {
+   "id": "kf-kas-i80-4",
+   "name": "Image L80 Ship Case (4)",
+   "type": "Case",
+   "sku": "KAS-I80-4",
+   "fits": [
+    "kf-image-l80"
+   ],
+   "designed": [
+    "kf-image-l80"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Image L80 Ship Case (4)",
+   "url": "https://kinoflo.com/image-l80-led/"
+  },
+  {
+   "id": "kf-mtp-mk210",
+   "name": "MIMIK 120 Junior Pin",
+   "type": "Rigging",
+   "sku": "MTP-MK210",
+   "fits": [
+    "kf-mimik-120"
+   ],
+   "designed": [
+    "kf-mimik-120"
+   ],
+   "src": "manual",
+   "desc": "MIMIK 120 Junior Pin",
+   "url": "https://kinoflo.com/mimik-120/"
+  },
+  {
+   "id": "kf-kas-mk1204",
+   "name": "MIMIK 120 Ship Case (4-Unit)",
+   "type": "Case",
+   "sku": "KAS-MK1204",
+   "fits": [
+    "kf-mimik-120"
+   ],
+   "designed": [
+    "kf-mimik-120"
+   ],
+   "src": "manual",
+   "desc": "MIMIK 120 Ship Case (4-Unit)",
+   "url": "https://kinoflo.com/mimik-120/"
+  },
+  {
+   "id": "kf-kas-mk1204y",
+   "name": "MIMIK 120 Yoke Ship Case (4-Unit)",
+   "type": "Case",
+   "sku": "KAS-MK1204Y",
+   "fits": [
+    "kf-mimik-120"
+   ],
+   "designed": [
+    "kf-mimik-120"
+   ],
+   "src": "manual",
+   "desc": "MIMIK 120 Yoke Ship Case (4-Unit)",
+   "url": "https://kinoflo.com/mimik-120/"
+  },
+  {
+   "id": "kf-lvr-mk120-s",
+   "name": "MIMIK 120 SnapGrid, 40°",
+   "type": "Grid",
+   "sku": "LVR-MK120-S",
+   "fits": [
+    "kf-mimik-120"
+   ],
+   "designed": [
+    "kf-mimik-120"
+   ],
+   "src": "manual",
+   "desc": "MIMIK 120 SnapGrid, 40°",
+   "url": "https://kinoflo.com/mimik-120/"
+  },
+  {
+   "id": "kf-mtp-mkg1",
+   "name": "MIMIK 120 Mount Assembly for GroundSupport2Kit",
+   "type": "Rigging",
+   "sku": "MTP-MKG1",
+   "fits": [
+    "kf-mimik-120"
+   ],
+   "designed": [
+    "kf-mimik-120"
+   ],
+   "src": "manual",
+   "desc": "MIMIK 120 Mount Assembly for GroundSupport2Kit",
+   "url": "https://kinoflo.com/mimik-120/"
+  },
+  {
+   "id": "kf-mtp-mk100",
+   "name": "MIMIK Ground Kit to Coupler Bracket",
+   "type": "Rigging",
+   "sku": "MTP-MK100",
+   "fits": [
+    "kf-mimik-120"
+   ],
+   "designed": [
+    "kf-mimik-120"
+   ],
+   "src": "manual",
+   "desc": "MIMIK Ground Kit to Coupler Bracket",
+   "url": "https://kinoflo.com/mimik-120/"
+  },
+  {
+   "id": "kf-mtp-mk101",
+   "name": "MIMIK 2-Point Coupler",
+   "type": "Rigging",
+   "sku": "MTP-MK101",
+   "fits": [
+    "kf-mimik-120"
+   ],
+   "designed": [
+    "kf-mimik-120"
+   ],
+   "src": "manual",
+   "desc": "MIMIK 2-Point Coupler",
+   "url": "https://kinoflo.com/mimik-120/"
+  },
+  {
+   "id": "kf-mtp-mk102",
+   "name": "MIMIK 4-Point Coupler",
+   "type": "Rigging",
+   "sku": "MTP-MK102",
+   "fits": [
+    "kf-mimik-120"
+   ],
+   "designed": [
+    "kf-mimik-120"
+   ],
+   "src": "manual",
+   "desc": "MIMIK 4-Point Coupler",
+   "url": "https://kinoflo.com/mimik-120/"
+  },
+  {
+   "id": "kf-mtp-mk103",
+   "name": "MIMIK Foot Support to Ground Support",
+   "type": "Rigging",
+   "sku": "MTP-MK103",
+   "fits": [
+    "kf-mimik-120"
+   ],
+   "designed": [
+    "kf-mimik-120"
+   ],
+   "src": "manual",
+   "desc": "MIMIK Foot Support to Ground Support",
+   "url": "https://kinoflo.com/mimik-120/"
+  },
+  {
+   "id": "kf-mtp-mk104",
+   "name": "MIMIK Foot Support 600mm Assembly",
+   "type": "Rigging",
+   "sku": "MTP-MK104",
+   "fits": [
+    "kf-mimik-120"
+   ],
+   "designed": [
+    "kf-mimik-120"
+   ],
+   "src": "manual",
+   "desc": "MIMIK Foot Support 600mm Assembly",
+   "url": "https://kinoflo.com/mimik-120/"
+  },
+  {
+   "id": "kf-mtp-mk105",
+   "name": "MIMIK Foot Support 1200mm Assembly",
+   "type": "Rigging",
+   "sku": "MTP-MK105",
+   "fits": [
+    "kf-mimik-120"
+   ],
+   "designed": [
+    "kf-mimik-120"
+   ],
+   "src": "manual",
+   "desc": "MIMIK Foot Support 1200mm Assembly",
+   "url": "https://kinoflo.com/mimik-120/"
+  },
+  {
+   "id": "kf-mtp-mk106",
+   "name": "MIMIK Locking Lever (Frame)",
+   "type": "Rigging",
+   "sku": "MTP-MK106",
+   "fits": [
+    "kf-mimik-120"
+   ],
+   "designed": [
+    "kf-mimik-120"
+   ],
+   "src": "manual",
+   "desc": "MIMIK Locking Lever (Frame)",
+   "url": "https://kinoflo.com/mimik-120/"
+  },
+  {
+   "id": "kf-mtp-mk200",
+   "name": "MIMIK 4-Point w/ Speedrail",
+   "type": "Rigging",
+   "sku": "MTP-MK200",
+   "fits": [
+    "kf-mimik-120"
+   ],
+   "designed": [
+    "kf-mimik-120"
+   ],
+   "src": "manual",
+   "desc": "MIMIK 4-Point w/ Speedrail",
+   "url": "https://kinoflo.com/mimik-120/"
+  },
+  {
+   "id": "kf-mtp-mk201",
+   "name": "MIMIK 1-Point w/ Speedrail",
+   "type": "Rigging",
+   "sku": "MTP-MK201",
+   "fits": [
+    "kf-mimik-120"
+   ],
+   "designed": [
+    "kf-mimik-120"
+   ],
+   "src": "manual",
+   "desc": "MIMIK 1-Point w/ Speedrail",
+   "url": "https://kinoflo.com/mimik-120/"
+  },
+  {
+   "id": "kf-mtp-mk202",
+   "name": "MIMIK 2-Point w/ Speedrail",
+   "type": "Rigging",
+   "sku": "MTP-MK202",
+   "fits": [
+    "kf-mimik-120"
+   ],
+   "designed": [
+    "kf-mimik-120"
+   ],
+   "src": "manual",
+   "desc": "MIMIK 2-Point w/ Speedrail",
+   "url": "https://kinoflo.com/mimik-120/"
+  },
+  {
+   "id": "kf-led-150x-120u",
+   "name": "Select LED 150 DMX Controller, Univ 120U",
+   "type": "Control",
+   "sku": "LED-150X-120U",
+   "fits": [
+    "kf-select-20",
+    "kf-select-30"
+   ],
+   "designed": [
+    "kf-select-20",
+    "kf-select-30"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Select LED 150 DMX Controller, Univ 120U",
+   "url": "https://kinoflo.com/select-led/"
+  },
+  {
+   "id": "kf-led-150x-230u",
+   "name": "Select LED 150 DMX Controller, Univ 230U",
+   "type": "Control",
+   "sku": "LED-150X-230U",
+   "fits": [
+    "kf-select-20",
+    "kf-select-30"
+   ],
+   "designed": [
+    "kf-select-20",
+    "kf-select-30"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Select LED 150 DMX Controller, Univ 230U",
+   "url": "https://kinoflo.com/select-led/"
+  }
+ ]
+}

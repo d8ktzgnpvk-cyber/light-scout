@@ -1,0 +1,661 @@
+{
+ "brand": "Creamsource",
+ "scraped": "2026-12-09",
+ "sources": [
+  [
+   "Creamsource accessories (creamsource.com)",
+   "https://creamsource.com/"
+  ]
+ ],
+ "items": [
+  {
+   "id": "cs-battery-system-mini-for-anton-bauer",
+   "name": "Battery System Mini+ (Anton Bauer)",
+   "type": "Power",
+   "fits": [
+    "cs-mini-plus-daylight",
+    "cs-mini-plus-bender"
+   ],
+   "designed": [
+    "cs-mini-plus-daylight",
+    "cs-mini-plus-bender"
+   ],
+   "src": "manual",
+   "desc": "Requires 2x batteries capable of 150WH each or greater. Creamsource mini runtime: 2x AB Dionic 160’s Approx 50 mins",
+   "url": "https://creamsource.com/accessory/battery-system-mini-for-anton-bauer/",
+   "disc": true
+  },
+  {
+   "id": "cs-battery-system-mini-v-mount",
+   "name": "Battery System Mini+ (V-Mount)",
+   "type": "Power",
+   "fits": [
+    "cs-mini-plus-daylight",
+    "cs-mini-plus-bender"
+   ],
+   "designed": [
+    "cs-mini-plus-daylight",
+    "cs-mini-plus-bender"
+   ],
+   "src": "manual",
+   "desc": "V-Mount Battery plates available for the Creamsource Mini+. Simply clip the battery mount onto the T-Rail slots and you’re ready to go.",
+   "url": "https://creamsource.com/accessory/battery-system-mini-v-mount/",
+   "disc": true
+  },
+  {
+   "id": "cs-creamtwist-wired-remote",
+   "name": "CreamTwist Wired Remote",
+   "type": "Control",
+   "fits": [
+    "cs-mini-plus-daylight",
+    "cs-mini-plus-bender",
+    "cs-doppio-plus-daylight",
+    "cs-doppio-plus-bender",
+    "cs-micro-colour",
+    "cs-micro-bender"
+   ],
+   "designed": [
+    "cs-mini-plus-daylight",
+    "cs-mini-plus-bender",
+    "cs-doppio-plus-daylight",
+    "cs-doppio-plus-bender",
+    "cs-micro-colour",
+    "cs-micro-bender"
+   ],
+   "src": "manual",
+   "desc": "For fast and precise adjustment of brightness, CCT, green/magenta, hue and saturation.",
+   "url": "https://creamsource.com/accessory/creamsource-creamtwist-wired-remote/"
+  },
+  {
+   "id": "cs-micro-power-supply-lead-3m",
+   "name": "Micro Power Supply Lead 3 m",
+   "type": "Cable",
+   "fits": [
+    "cs-micro-colour",
+    "cs-micro-bender"
+   ],
+   "designed": [
+    "cs-micro-colour",
+    "cs-micro-bender"
+   ],
+   "src": "manual",
+   "desc": "3m Power Supply Lead",
+   "url": "https://creamsource.com/accessory/creamsource-micro-power-supply-lead-3m/"
+  },
+  {
+   "id": "cs-micro-yoke",
+   "name": "Micro Yoke",
+   "type": "Rigging",
+   "fits": [
+    "cs-micro-colour",
+    "cs-micro-bender"
+   ],
+   "designed": [
+    "cs-micro-colour",
+    "cs-micro-bender"
+   ],
+   "src": "manual",
+   "desc": "Creamsource Micro Yoke with quick release mechanism.",
+   "url": "https://creamsource.com/accessory/creamsource-micro-yoke/"
+  },
+  {
+   "id": "cs-sky-handheld-wired-remote-controller",
+   "name": "Sky Handheld Wired Remote",
+   "type": "Control",
+   "fits": [
+    "cs-sky"
+   ],
+   "designed": [
+    "cs-sky"
+   ],
+   "src": "manual",
+   "desc": "For fast and precise adjustment of brightness & colour temperature.",
+   "url": "https://creamsource.com/accessory/creamsource-sky-handheld-wired-remote-controller/",
+   "disc": true
+  },
+  {
+   "id": "cs-sky-power-supply-lead-15m",
+   "name": "Sky Power Supply Lead 15 m",
+   "type": "Cable",
+   "fits": [
+    "cs-sky"
+   ],
+   "designed": [
+    "cs-sky"
+   ],
+   "src": "manual",
+   "desc": "15m Power Supply Lead.",
+   "url": "https://creamsource.com/accessory/creamsource-sky-power-supply-lead-15m/",
+   "disc": true
+  },
+  {
+   "id": "cs-sky-power-supply-lead-30m",
+   "name": "Sky Power Supply Lead 30 m",
+   "type": "Cable",
+   "fits": [
+    "cs-sky"
+   ],
+   "designed": [
+    "cs-sky"
+   ],
+   "src": "manual",
+   "desc": "30m Power Supply Lead.",
+   "url": "https://creamsource.com/accessory/creamsource-sky-power-supply-lead-30m/",
+   "disc": true
+  },
+  {
+   "id": "cs-creamtwist-remote-extension-lead-10m",
+   "name": "CreamTwist Remote Extension Lead 10 m",
+   "type": "Cable",
+   "fits": [
+    "cs-mini-plus-daylight",
+    "cs-mini-plus-bender",
+    "cs-doppio-plus-daylight",
+    "cs-doppio-plus-bender",
+    "cs-micro-colour",
+    "cs-micro-bender"
+   ],
+   "designed": [
+    "cs-mini-plus-daylight",
+    "cs-mini-plus-bender",
+    "cs-doppio-plus-daylight",
+    "cs-doppio-plus-bender",
+    "cs-micro-colour",
+    "cs-micro-bender"
+   ],
+   "src": "manual",
+   "desc": "For fast and precise adjustment of brightness, CCT, green/magenta, hue and saturation.",
+   "url": "https://creamsource.com/accessory/creamtwist-remote-extension-lead-10m/"
+  },
+  {
+   "id": "cs-csu-dmx-y",
+   "name": "CSU-DMX-Y DMX Splitter Cable",
+   "type": "Cable",
+   "fits": [
+    "cs-micro-colour",
+    "cs-micro-bender"
+   ],
+   "designed": [
+    "cs-micro-colour",
+    "cs-micro-bender"
+   ],
+   "src": "manual",
+   "desc": "DMX splitter cable for Creamsource Micro – plugs into Accessory socket and splits out to 5 pin XLR for DMX In/Thru",
+   "url": "https://creamsource.com/accessory/csu-dmx-y/"
+  },
+  {
+   "id": "cs-dop-choice-micro-snapbag-for-csu",
+   "name": "DoP Choice Micro Snapbag",
+   "type": "Softbox",
+   "fits": [
+    "cs-micro-colour",
+    "cs-micro-bender"
+   ],
+   "designed": [
+    "cs-micro-colour",
+    "cs-micro-bender"
+   ],
+   "src": "manual",
+   "desc": "Self-expanding softbox for Creamsource by DopChoice.",
+   "url": "https://creamsource.com/accessory/dop-choice-micro-snapbag-for-csu/"
+  },
+  {
+   "id": "cs-dop-choice-snap-bag-for-doppio",
+   "name": "DoP Choice Snapbag for Doppio+",
+   "type": "Softbox",
+   "fits": [
+    "cs-doppio-plus-daylight",
+    "cs-doppio-plus-bender"
+   ],
+   "designed": [
+    "cs-doppio-plus-daylight",
+    "cs-doppio-plus-bender"
+   ],
+   "src": "manual",
+   "desc": "Self-expanding softbox for Creamsource by DopChoice.",
+   "url": "https://creamsource.com/accessory/dop-choice-snap-bag-for-doppio/",
+   "disc": true
+  },
+  {
+   "id": "cs-dop-choice-snap-bag-for-mini",
+   "name": "DoP Choice Snapbag for Mini+",
+   "type": "Softbox",
+   "fits": [
+    "cs-mini-plus-daylight",
+    "cs-mini-plus-bender"
+   ],
+   "designed": [
+    "cs-mini-plus-daylight",
+    "cs-mini-plus-bender"
+   ],
+   "src": "manual",
+   "desc": "Self-expanding softbox for Creamsource by DopChoice.",
+   "url": "https://creamsource.com/accessory/dop-choice-snap-bag-for-mini/",
+   "disc": true
+  },
+  {
+   "id": "cs-dopchoice-snapgrid",
+   "name": "DoP Choice Snapgrid",
+   "type": "Grid",
+   "fits": [
+    "cs-mini-plus-daylight",
+    "cs-mini-plus-bender",
+    "cs-doppio-plus-daylight",
+    "cs-doppio-plus-bender"
+   ],
+   "designed": [
+    "cs-mini-plus-daylight",
+    "cs-mini-plus-bender",
+    "cs-doppio-plus-daylight",
+    "cs-doppio-plus-bender"
+   ],
+   "src": "manual",
+   "desc": "Simple snap on installation to add direction to your Creamsource Softlight.",
+   "url": "https://creamsource.com/accessory/dopchoice-snapgrid/",
+   "disc": true
+  },
+  {
+   "id": "cs-doppio-barn-door",
+   "name": "Doppio+ Barn Door",
+   "type": "Barn doors",
+   "fits": [
+    "cs-doppio-plus-daylight",
+    "cs-doppio-plus-bender"
+   ],
+   "designed": [
+    "cs-doppio-plus-daylight",
+    "cs-doppio-plus-bender"
+   ],
+   "src": "manual",
+   "desc": "Welded stainless steel frames & light weight aluminium doors, drop-in barn doors.",
+   "url": "https://creamsource.com/accessory/doppio-barn-door/",
+   "disc": true
+  },
+  {
+   "id": "cs-doppio-gel-frames",
+   "name": "Doppio+ Gel Frames",
+   "type": "Diffusion",
+   "fits": [
+    "cs-doppio-plus-daylight",
+    "cs-doppio-plus-bender"
+   ],
+   "designed": [
+    "cs-doppio-plus-daylight",
+    "cs-doppio-plus-bender"
+   ],
+   "src": "manual",
+   "desc": "Empty gel frame to allow you to use your preferred diffusion or gels custom made for Doppio+ series.",
+   "url": "https://creamsource.com/accessory/doppio-gel-frames/",
+   "disc": true
+  },
+  {
+   "id": "cs-doppio-softbag",
+   "name": "Doppio+ SoftBag",
+   "type": "Case",
+   "fits": [
+    "cs-doppio-plus-daylight",
+    "cs-doppio-plus-bender"
+   ],
+   "designed": [
+    "cs-doppio-plus-daylight",
+    "cs-doppio-plus-bender"
+   ],
+   "src": "manual",
+   "desc": "Protect your Creamsource in our hardwearing custom softcases.",
+   "url": "https://creamsource.com/accessory/doppio-softbag/",
+   "disc": true
+  },
+  {
+   "id": "cs-flashbandit",
+   "name": "Flashbandit",
+   "type": "Control",
+   "fits": [
+    "cs-mini-plus-daylight",
+    "cs-mini-plus-bender",
+    "cs-doppio-plus-daylight",
+    "cs-doppio-plus-bender"
+   ],
+   "designed": [
+    "cs-mini-plus-daylight",
+    "cs-mini-plus-bender",
+    "cs-doppio-plus-daylight",
+    "cs-doppio-plus-bender"
+   ],
+   "src": "manual",
+   "desc": "Trigger your Creamsource from a wide range of sources including video signals, sync generators & film cameras. For clean unbroken frames when using the flash effects on the Creamsource.",
+   "url": "https://creamsource.com/accessory/flashbandit/",
+   "disc": true
+  },
+  {
+   "id": "cs-micro-barndoor",
+   "name": "Micro Barndoor",
+   "type": "Barn doors",
+   "fits": [
+    "cs-micro-colour",
+    "cs-micro-bender"
+   ],
+   "designed": [
+    "cs-micro-colour",
+    "cs-micro-bender"
+   ],
+   "src": "manual",
+   "desc": "Welded stainless steel frames & light weight aluminium doors, drop-in barn doors.",
+   "url": "https://creamsource.com/accessory/micro-barndoor/"
+  },
+  {
+   "id": "cs-micro-softbag",
+   "name": "Micro Softbag",
+   "type": "Case",
+   "fits": [
+    "cs-micro-colour",
+    "cs-micro-bender"
+   ],
+   "designed": [
+    "cs-micro-colour",
+    "cs-micro-bender"
+   ],
+   "src": "manual",
+   "desc": "Softbag Padded Case with Rigid Internal Shell",
+   "url": "https://creamsource.com/accessory/micro-softbag/"
+  },
+  {
+   "id": "cs-mini-barn-door",
+   "name": "Mini+ Barn Door",
+   "type": "Barn doors",
+   "fits": [
+    "cs-mini-plus-daylight",
+    "cs-mini-plus-bender"
+   ],
+   "designed": [
+    "cs-mini-plus-daylight",
+    "cs-mini-plus-bender"
+   ],
+   "src": "manual",
+   "desc": "Welded stainless steel frames & light weight aluminium doors, drop-in barn doors.",
+   "url": "https://creamsource.com/accessory/mini-barn-door/",
+   "disc": true
+  },
+  {
+   "id": "cs-mini-gel-frame",
+   "name": "Mini+ Gel Frame",
+   "type": "Diffusion",
+   "fits": [
+    "cs-mini-plus-daylight",
+    "cs-mini-plus-bender"
+   ],
+   "designed": [
+    "cs-mini-plus-daylight",
+    "cs-mini-plus-bender"
+   ],
+   "src": "manual",
+   "desc": "Empty gel frame to allow you to use your preferred diffusion or gels custom made for Mini+ series.",
+   "url": "https://creamsource.com/accessory/mini-gel-frame/",
+   "disc": true
+  },
+  {
+   "id": "cs-mini-softbag",
+   "name": "Mini+ SoftBag",
+   "type": "Case",
+   "fits": [
+    "cs-mini-plus-daylight",
+    "cs-mini-plus-bender"
+   ],
+   "designed": [
+    "cs-mini-plus-daylight",
+    "cs-mini-plus-bender"
+   ],
+   "src": "manual",
+   "desc": "Softbag Padded Case with Rigid Internal Shell. Measurements: 27 x 19 cm",
+   "url": "https://creamsource.com/accessory/mini-softbag/",
+   "disc": true
+  },
+  {
+   "id": "cs-v-mount-battery-plate-for-micro",
+   "name": "V-Mount Battery Plate for Micro",
+   "type": "Power",
+   "fits": [
+    "cs-micro-colour",
+    "cs-micro-bender"
+   ],
+   "designed": [
+    "cs-micro-colour",
+    "cs-micro-bender"
+   ],
+   "src": "manual",
+   "desc": "V-Mount Battery plates available for the Creamsource Mini+. Simply clip the battery mount onto the T-Rail slots and you’re ready to go.",
+   "url": "https://creamsource.com/accessory/v-mount-battery-plate-for-micro/"
+  },
+  {
+   "id": "cs-lnx-4",
+   "name": "LNX 4",
+   "type": "Rigging",
+   "sku": "CS-LNX-4",
+   "fits": [
+    "cs-vortex8",
+    "cs-vortex8-soft",
+    "cs-vortex4",
+    "cs-vortex4-soft",
+    "cs-vortex24",
+    "cs-vortex24-soft",
+    "cs-vortex2",
+    "cs-vortex2-soft"
+   ],
+   "designed": [
+    "cs-vortex8",
+    "cs-vortex8-soft",
+    "cs-vortex4",
+    "cs-vortex4-soft",
+    "cs-vortex24",
+    "cs-vortex24-soft",
+    "cs-vortex2",
+    "cs-vortex2-soft"
+   ],
+   "src": "manual",
+   "desc": "LNX array hardware for building Vortex arrays. LNX is Creamsource's rigging system for building Vortex arrays; rated for transport, vibration and high wind loading. Use the LNX Calculator to design arrays.",
+   "url": "https://creamsource.com/lnx/"
+  },
+  {
+   "id": "cs-lnx-one",
+   "name": "LNX One",
+   "type": "Rigging",
+   "sku": "CS-LNX-ONE",
+   "fits": [
+    "cs-vortex8",
+    "cs-vortex8-soft",
+    "cs-vortex4",
+    "cs-vortex4-soft",
+    "cs-vortex24",
+    "cs-vortex24-soft",
+    "cs-vortex2",
+    "cs-vortex2-soft"
+   ],
+   "designed": [
+    "cs-vortex8",
+    "cs-vortex8-soft",
+    "cs-vortex4",
+    "cs-vortex4-soft",
+    "cs-vortex24",
+    "cs-vortex24-soft",
+    "cs-vortex2",
+    "cs-vortex2-soft"
+   ],
+   "src": "manual",
+   "desc": "Single-pin LNX mounting accessory with integrated rotating clamp for flexible Vortex arrays.",
+   "url": "https://creamsource.com/lnx/"
+  },
+  {
+   "id": "cs-lnx-pin",
+   "name": "LNX Pin",
+   "type": "Rigging",
+   "sku": "CS-LNX-PIN",
+   "fits": [
+    "cs-vortex8",
+    "cs-vortex8-soft",
+    "cs-vortex4",
+    "cs-vortex4-soft",
+    "cs-vortex24",
+    "cs-vortex24-soft",
+    "cs-vortex2",
+    "cs-vortex2-soft"
+   ],
+   "designed": [
+    "cs-vortex8",
+    "cs-vortex8-soft",
+    "cs-vortex4",
+    "cs-vortex4-soft",
+    "cs-vortex24",
+    "cs-vortex24-soft",
+    "cs-vortex2",
+    "cs-vortex2-soft"
+   ],
+   "src": "manual",
+   "desc": "Single pin for use in the LNX mounting system.",
+   "url": "https://creamsource.com/lnx/"
+  },
+  {
+   "id": "cs-vortex-intensifier",
+   "name": "Vortex Intensifier",
+   "type": "Reflector",
+   "fits": [
+    "cs-vortex8-soft",
+    "cs-vortex4-soft",
+    "cs-vortex24-soft",
+    "cs-vortex2-soft"
+   ],
+   "designed": [
+    "cs-vortex8-soft",
+    "cs-vortex4-soft"
+   ],
+   "src": "manual",
+   "desc": "Tightens the 110° beam of the Vortex Soft fixtures and concentrates more light where you need it (about 39% more than Soft + XWIDE).",
+   "url": "https://creamsource.com/vortex-intensifier/"
+  },
+  {
+   "id": "cs-vortex-diffuser",
+   "name": "Vortex Diffuser",
+   "type": "Diffusion",
+   "fits": [
+    "cs-vortex8-soft",
+    "cs-vortex4-soft",
+    "cs-vortex24"
+   ],
+   "designed": [
+    "cs-vortex8-soft",
+    "cs-vortex4-soft",
+    "cs-vortex24"
+   ],
+   "src": "manual",
+   "desc": "Front diffuser for the Vortex; latches on the front. Photometrics published for the Vortex8 Soft, Vortex4 Soft and Vortex24.",
+   "url": "https://creamsource.com/vortex8/"
+  },
+  {
+   "id": "cs-dome",
+   "name": "Creamsource Dome",
+   "type": "Dome",
+   "fits": [
+    "cs-vortex8",
+    "cs-vortex8-soft",
+    "cs-vortex4",
+    "cs-vortex4-soft"
+   ],
+   "designed": [
+    "cs-vortex8",
+    "cs-vortex8-soft",
+    "cs-vortex4",
+    "cs-vortex4-soft"
+   ],
+   "src": "manual",
+   "desc": "Diffusion dome that softens the Vortex 20° beam.",
+   "url": "https://creamsource.com/vortex8/"
+  },
+  {
+   "id": "cs-spacex-50-optics",
+   "name": "SpaceX 50° Intensifier Optics (set of 6)",
+   "type": "Reflector",
+   "fits": [
+    "cs-spacex"
+   ],
+   "designed": [
+    "cs-spacex"
+   ],
+   "src": "manual",
+   "desc": "Reflectors and lenses for each LED engine; nearly doubles on-axis output. Included in the SpaceX kit.",
+   "url": "https://creamsource.com/spacex/"
+  },
+  {
+   "id": "cs-sky-50-optics",
+   "name": "Sky 50° Optics Adaptors",
+   "type": "Reflector",
+   "fits": [
+    "cs-sky"
+   ],
+   "designed": [
+    "cs-sky"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Clip-on optics that turn the Sky from a wide source into a punch light.",
+   "url": "https://creamsource.com/creamsource-sky/"
+  },
+  {
+   "id": "cs-sky-snapbag",
+   "name": "Sky DoP Choice Snap-Bag Softbox",
+   "type": "Softbox",
+   "fits": [
+    "cs-sky"
+   ],
+   "designed": [
+    "cs-sky"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "DoP Choice Snap-Bag softbox for the Sky.",
+   "url": "https://creamsource.com/creamsource-sky/"
+  },
+  {
+   "id": "cs-sky-snapgrid",
+   "name": "Sky Snap Grid 40°",
+   "type": "Grid",
+   "fits": [
+    "cs-sky"
+   ],
+   "designed": [
+    "cs-sky"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "40° snap grid for the Sky softbox.",
+   "url": "https://creamsource.com/creamsource-sky/"
+  },
+  {
+   "id": "cs-sky-skirt",
+   "name": "Sky Half-Length Silk Skirt",
+   "type": "Diffusion",
+   "fits": [
+    "cs-sky"
+   ],
+   "designed": [
+    "cs-sky"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Half-length silk skirt for using the Sky as a space light.",
+   "url": "https://creamsource.com/creamsource-sky/"
+  },
+  {
+   "id": "cs-sky-hardcase",
+   "name": "Sky Hardcase (1 unit with power supply)",
+   "type": "Case",
+   "fits": [
+    "cs-sky"
+   ],
+   "designed": [
+    "cs-sky"
+   ],
+   "src": "manual",
+   "disc": true,
+   "desc": "Hard case for one Sky head and its power supply.",
+   "url": "https://creamsource.com/creamsource-sky/"
+  }
+ ]
+}

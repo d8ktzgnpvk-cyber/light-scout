@@ -1,0 +1,365 @@
+{
+ "brand": "K5600",
+ "scraped": "2026-12-09",
+ "sources": [
+  [
+   "K5600 product pages (k5600.com)",
+   "http://www.k5600.com/products/index.html"
+  ]
+ ],
+ "items": [
+  {
+   "id": "k5-big-eye",
+   "name": "Big Eye 24\" Fresnel",
+   "type": "Fresnel",
+   "fits": [
+    "k5-joker-bug-200",
+    "k5-joker2-400",
+    "k5-joker2-800"
+   ],
+   "designed": [
+    "k5-joker-bug-200",
+    "k5-joker2-400",
+    "k5-joker2-800"
+   ],
+   "src": "manual",
+   "desc": "Folding 24\" polymer Fresnel lens for Jokers; focuses from a 10° spot to a 60° flood, like a traditional 18K Fresnel from a small source.",
+   "img": "http://www.k5600.com/products/images/bigeye.jpg",
+   "url": "http://www.k5600.com/products/bigeye/index.html",
+   "specs": [
+    [
+     "Kit",
+     "Contents",
+     "24\" Fresnel lens and structure, light-center adapters for 200/400/800 W Jokers, reflector, black skirt, transport bag"
+    ],
+    [
+     "Kit",
+     "Weight",
+     "20 lb"
+    ],
+    [
+     "Kit",
+     "Size",
+     "26 × 15 in, folds flat"
+    ]
+   ],
+   "tables": [
+    {
+     "t": "Photometrics (fc)",
+     "h": [
+      "Joker",
+      "Distance",
+      "Spot",
+      "Flood"
+     ],
+     "r": [
+      [
+       "200 W",
+       "10 ft",
+       "470",
+       "76"
+      ],
+      [
+       "200 W",
+       "15 ft",
+       "209",
+       "34"
+      ],
+      [
+       "400 W",
+       "10 ft",
+       "853",
+       "151"
+      ],
+      [
+       "400 W",
+       "15 ft",
+       "379",
+       "67"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "k5-softube-200",
+   "name": "Softube 200",
+   "type": "Lantern",
+   "fits": [
+    "k5-joker-bug-200"
+   ],
+   "designed": [
+    "k5-joker-bug-200"
+   ],
+   "src": "manual",
+   "desc": "Turns the Joker beam into a soft, even linear source; window reinforcement and car interiors. 11 fc at 10 ft with the 200 W Joker.",
+   "img": "http://www.k5600.com/products/images/softube.jpg",
+   "url": "http://www.k5600.com/products/softube/index.html"
+  },
+  {
+   "id": "k5-softube-400",
+   "name": "Softube 400",
+   "type": "Lantern",
+   "fits": [
+    "k5-joker2-400"
+   ],
+   "designed": [
+    "k5-joker2-400"
+   ],
+   "src": "manual",
+   "desc": "Soft linear source for the 400 W Joker. 45 × 6 in, 3 lb. 30 fc at 10 ft.",
+   "img": "http://www.k5600.com/products/images/softube.jpg",
+   "url": "http://www.k5600.com/products/softube/index.html"
+  },
+  {
+   "id": "k5-softube-800",
+   "name": "Softube 800",
+   "type": "Lantern",
+   "fits": [
+    "k5-joker2-800"
+   ],
+   "designed": [
+    "k5-joker2-800"
+   ],
+   "src": "manual",
+   "desc": "Soft linear source for the 800 W Joker. 46.5 × 7.7 in, 4.6 lb. 52 fc at 10 ft.",
+   "img": "http://www.k5600.com/products/images/softube.jpg",
+   "url": "http://www.k5600.com/products/softube/index.html"
+  },
+  {
+   "id": "k5-softube-1600",
+   "name": "Softube 1600",
+   "type": "Lantern",
+   "fits": [
+    "k5-joker2-1600"
+   ],
+   "designed": [
+    "k5-joker2-1600"
+   ],
+   "src": "manual",
+   "desc": "Soft linear source for the 1600 W Joker. 69 × 9.5 in, 7.5 lb. 99 fc at 10 ft.",
+   "img": "http://www.k5600.com/products/images/softube.jpg",
+   "url": "http://www.k5600.com/products/softube/index.html"
+  },
+  {
+   "id": "k5-focal-spot",
+   "name": "Focal Spot",
+   "type": "Projection",
+   "fits": [
+    "k5-joker-bug-200",
+    "k5-joker2-400",
+    "k5-joker2-800"
+   ],
+   "designed": [
+    "k5-joker-bug-200",
+    "k5-joker2-400"
+   ],
+   "src": "manual",
+   "desc": "Projection attachment for Joker-Bugs with 20° and 40° lenses; takes M-size gobos and has shutter cutters. Under 10 in long, under 1.5 lb.",
+   "img": "http://www.k5600.com/products/images/focalspot.jpg",
+   "url": "http://www.k5600.com/products/focalspot/index.html"
+  },
+  {
+   "id": "k5-bug-a-beam",
+   "name": "Bug-A-Beam Adapter (400/800)",
+   "type": "Projection",
+   "fits": [
+    "k5-joker2-400",
+    "k5-joker2-800"
+   ],
+   "designed": [
+    "k5-joker2-400",
+    "k5-joker2-800"
+   ],
+   "src": "manual",
+   "desc": "Mates a 400 or 800 W Joker Bug-Lite to an ETC Source Four for HMI gobo projection — about two stops more than tungsten.",
+   "img": "http://www.k5600.com/products/images/bugabeam.jpg",
+   "url": "http://www.k5600.com/products/bugabeam/index.html"
+  },
+  {
+   "id": "k5-bug-a-beam-1600",
+   "name": "Bug-A-Beam Adapter 1600 (Joleko)",
+   "type": "Projection",
+   "fits": [
+    "k5-joker2-1600"
+   ],
+   "designed": [
+    "k5-joker2-1600"
+   ],
+   "src": "manual",
+   "desc": "Mates the 1600 W Joker to an ETC Source Four. Adapter 11 lb; 29 lb total with Source Four and Joker 1600.",
+   "url": "http://www.k5600.com/products/bugabeam_1600/index.html"
+  },
+  {
+   "id": "k5-multi-bug",
+   "name": "Multi-Bug Adapter",
+   "type": "Rigging",
+   "fits": [
+    "k5-joker-bug-200",
+    "k5-joker2-400",
+    "k5-joker2-800"
+   ],
+   "designed": [
+    "k5-joker-bug-200",
+    "k5-joker2-400",
+    "k5-joker2-800"
+   ],
+   "src": "manual",
+   "desc": "Holds up to four Joker Bug-Lites (200/400/800) inside a large Chimera lightbank or OctaPlus — up to 3200 W of soft HMI.",
+   "img": "http://www.k5600.com/products/images/multibug.jpg",
+   "url": "http://www.k5600.com/products/multibug/index.html"
+  },
+  {
+   "id": "k5-kurve",
+   "name": "Kurve Parabolic Reflector (3 / 4.5 / 6 ft)",
+   "type": "Reflector",
+   "fits": [
+    "k5-joker2-800",
+    "k5-joker2-1600"
+   ],
+   "designed": [
+    "k5-joker2-800",
+    "k5-joker2-1600"
+   ],
+   "src": "manual",
+   "desc": "Focusable parabolic reflectors in 3, 4.5 and 6 ft diameters, with H/T focus tube and geared yoke for the Joker 800 and 1600.",
+   "url": "http://www.k5600.com/products/kurve/index.html",
+   "tables": [
+    {
+     "t": "Kits",
+     "h": [
+      "Size",
+      "Total weight"
+     ],
+     "r": [
+      [
+       "3 ft",
+       "44.35 lb"
+      ],
+      [
+       "4.5 ft",
+       "52.80 lb"
+      ],
+      [
+       "6 ft",
+       "59.90 lb"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "k5-crossover",
+   "name": "Crossover Adapter",
+   "type": "Rigging",
+   "fits": [
+    "k5-joker-bug-200",
+    "k5-joker2-400",
+    "k5-joker2-800"
+   ],
+   "designed": [
+    "k5-joker-bug-200",
+    "k5-joker2-400",
+    "k5-joker2-800"
+   ],
+   "src": "manual",
+   "desc": "Machined adapter that fits Profoto-style photo reflectors and softboxes to 200, 400 and 800 W Jokers.",
+   "img": "http://www.k5600.com/products/images/crossover.jpg",
+   "url": "http://www.k5600.com/products/crossover/index.html"
+  },
+  {
+   "id": "k5-spacebeam",
+   "name": "Alpha 4K SpaceBeam",
+   "type": "Reflector",
+   "fits": [
+    "k5-alpha-4k"
+   ],
+   "designed": [
+    "k5-alpha-4k"
+   ],
+   "src": "manual",
+   "desc": "Snoot/beam projector or space-light attachment for the Alpha 4K (wrap with diffusion and hang the fixture straight down).",
+   "img": "http://www.k5600.com/products/images/spacebeam.jpg",
+   "url": "http://www.k5600.com/products/spacebeam/index.html"
+  },
+  {
+   "id": "k5-lenses",
+   "name": "Joker PAR Lens Set",
+   "type": "Diffusion",
+   "fits": [
+    "k5-joker-bug-200",
+    "k5-joker2-400",
+    "k5-joker2-800",
+    "k5-joker2-1600"
+   ],
+   "designed": [
+    "k5-joker-bug-200",
+    "k5-joker2-400",
+    "k5-joker2-800",
+    "k5-joker2-1600"
+   ],
+   "src": "manual",
+   "desc": "Medium, Wide, Super Wide and Frosted Fresnel spread lenses for the Joker PAR beamer.",
+   "img": "http://www.k5600.com/products/images/lenses.jpg",
+   "url": "http://www.k5600.com/products/jb200/index.html"
+  },
+  {
+   "id": "k5-lightbank",
+   "name": "Lightbanks",
+   "type": "Softbox",
+   "fits": [
+    "k5-joker-bug-200",
+    "k5-joker2-400",
+    "k5-joker2-800",
+    "k5-joker2-1600"
+   ],
+   "src": "manual",
+   "desc": "K5600 carries lightbanks sized for each Joker.",
+   "img": "http://www.k5600.com/products/images/lightbanks.jpg",
+   "url": "http://www.k5600.com/products/lightbank/index.html"
+  },
+  {
+   "id": "k5-lantern",
+   "name": "Lanterns",
+   "type": "Lantern",
+   "fits": [
+    "k5-joker-bug-200",
+    "k5-joker2-400",
+    "k5-joker2-800",
+    "k5-joker2-1600"
+   ],
+   "src": "manual",
+   "desc": "Lanterns for bare-bulb Joker Bug-Lites.",
+   "img": "http://www.k5600.com/products/images/lantern.jpg",
+   "url": "http://www.k5600.com/products/jb200/index.html"
+  },
+  {
+   "id": "k5-acdc-ballast",
+   "name": "AC/DC Ballast (200 W)",
+   "type": "Power",
+   "fits": [
+    "k5-joker-bug-200"
+   ],
+   "designed": [
+    "k5-joker-bug-200"
+   ],
+   "src": "manual",
+   "desc": "Runs the Joker-Bug 200 on 90–130 / 188–250 VAC, 28.8 VDC (2× 14.4 V Anton Bauer) or 30 VDC belts.",
+   "url": "http://www.k5600.com/products/acdc/index.html"
+  },
+  {
+   "id": "k5-slimverter-400",
+   "name": "Slimverter 400",
+   "type": "Power",
+   "fits": [
+    "k5-joker2-400"
+   ],
+   "designed": [
+    "k5-joker2-400"
+   ],
+   "src": "manual",
+   "desc": "Runs the Joker 400 AC ballast from two 28–30 V batteries; about 45 min on two 7 Ah belts. 3 lb.",
+   "url": "http://www.k5600.com/products/slimverter/index.html"
+  }
+ ]
+}
