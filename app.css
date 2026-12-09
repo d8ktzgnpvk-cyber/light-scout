@@ -1125,3 +1125,29 @@ textarea.jnotes:focus, textarea.jnotes.has { height: 72px; overflow: auto; resiz
 .actrow .btn .ico { margin: 0; width: 22px; height: 22px; vertical-align: 0; }
 .crumbs { font-size: 15px; }
 .crumbs b { color: var(--dim); font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Phones, list view: Compare and + Package move to a full-width row along the bottom of the card */
+@media (max-width: 619px) {
+  .grid.list .card-actions { flex-basis: 100%; width: auto; grid-template-columns: 1fr 1fr; border-left: 0; border-top: 1px solid var(--line); }
+  .grid.list .card-actions button + button, .grid.list .card-actions .pkstep { border-top: 0; }
+  .grid.list .card-actions > * + * { border-left: 1px solid var(--line); }
+  .grid.list .card-body { flex: 1; min-width: 0; }
+  .grid.list .favrow { position: static; height: auto; width: 0; }
+  .grid.list .favbtn { top: 2px; right: 2px; bottom: auto; }
+}
+/* Phones in portrait: a light's accessories use the full width, two tiles per row */
+@media (max-width: 619px) and (orientation: portrait) {
+  .accgroups { display: block; }
+  .accgroups .accgroup { width: 100%; }
+  .accgroups .accgroup + .accgroup { margin-top: 16px; }
+  .accgroups .accgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .accgroups .acc { width: auto; }
+}
+/* Package steppers: quick double taps add units instead of zooming the page */
+html, body, button, a, input, select, label { touch-action: manipulation; } /* pinch zoom still works */
+/* Account: contact details */
+.acct-sub { font-size: 13px; text-transform: uppercase; letter-spacing: .07em; color: var(--accent); margin: 22px 0 4px; }
+.profbox .acctrow { align-items: center; cursor: text; }
+.profbox input { width: 100%; min-width: 0; background: none; border: 0; color: var(--text); font: inherit; font-size: 16px; padding: 0; outline: none; }
+.profbox input::placeholder { color: var(--faint); }
+.shck.off { opacity: .55; cursor: default; }
+.dsave { margin-top: 12px; }

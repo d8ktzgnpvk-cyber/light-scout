@@ -282,6 +282,28 @@ function cctBar(l, ref) { // log-scale range bar 1,000–20,000K; the reference 
   return `<span class="cctbar">${ref ? seg(ref.cct, 'ref') : ''}${seg(l.cct, 'rng')}</span>`;
 }
 
+/* A light tap instead of a pop-up when something is added or removed: a short vibration where the
+   browser allows it (Android), the iOS 18 switch-checkbox haptic on iPhone, and a very quiet click. */
+let tickAudio, tickSwitch;
+function tick() {
+  try { if (navigator.vibrate) navigator.vibrate(8); } catch {}
+  try {
+    if (!tickSwitch) {
+      tickSwitch = document.createElement('label'); tickSwitch.setAttribute('aria-hidden', 'true');
+      tickSwitch.style.cssText = 'position:fixed;left:-99px;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none';
+      tickSwitch.innerHTML = '<input type="checkbox" switch tabindex="-1">'; document.body.appendChild(tickSwitch);
+    }
+    tickSwitch.click();
+  } catch {}
+  try {
+    const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
+    tickAudio = tickAudio || new C(); if (tickAudio.state === 'suspended') tickAudio.resume();
+    const t = tickAudio.currentTime, o = tickAudio.createOscillator(), g = tickAudio.createGain();
+    o.type = 'square'; o.frequency.setValueAtTime(1800, t);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.04, t + 0.002); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.03);
+    o.connect(g).connect(tickAudio.destination); o.start(t); o.stop(t + 0.035);
+  } catch {}
+}
 let toastT;
 function toast(msg) {
   const t = $('#toast'); t.textContent = msg; t.classList.add('show');
@@ -494,7 +516,7 @@ function mergeInto(p, items) {
 }
 function addToPkg(p, id, qty = 1) {
   mergeInto(p, [{ id, qty, batt: false, acc: [], note: '' }]);
-  toast(`Added ${byId[id].model} to ${pkgTitle(p)}`);
+  tick();
 }
 // Bottom sheet: pick one of the saved packages (most recent first) or name a new one.
 function openPkgPicker({ title, has = () => 0, onPick, cur = '' }) {
@@ -599,7 +621,7 @@ async function editLightNote(id) {
   let it = a.items.find((x) => x.id === id);
   const note = await askText({ title: `Note for ${byId[id].model}`, placeholder: 'e.g. bring spare bulb, needs 100A feed', value: it?.note || '', ok: 'Save', hint: it ? '' : `Adds 1× ${byId[id].model} to ${pkgTitle(a)}.` });
   if (note === null) return;
-  if (!it) { if (!note) return; it = { id, qty: 1, batt: false, acc: [], note: '' }; a.items.push(it); toast(`Added ${byId[id].model} with a note`); }
+  if (!it) { if (!note) return; it = { id, qty: 1, batt: false, acc: [], note: '' }; a.items.push(it); tick(); }
   it.note = note; touchPkg(a); refreshAccPanel(id);
 }
 function stepAcc(id, aid, d) {
@@ -607,12 +629,12 @@ function stepAcc(id, aid, d) {
   let it = a.items.find((x) => x.id === id);
   if (d > 0) {
     // An accessory rides on its light: adding one to a light that isn't in the package adds the light too.
-    if (!it) { it = { id, qty: 1, batt: false, acc: [], note: '' }; a.items.push(it); toast(`Added ${byId[id].model} with ${accById[aid].name}`); }
+    if (!it) { it = { id, qty: 1, batt: false, acc: [], note: '' }; a.items.push(it); }
     it.acc = [...(it.acc || []), aid];
   } else if (it) {
     const i = (it.acc || []).lastIndexOf(aid); if (i >= 0) it.acc.splice(i, 1);
   }
-  touchPkg(a); refreshAccPanel(id);
+  tick(); touchPkg(a); refreshAccPanel(id);
 }
 /* Accessory steppers outside the card dropdown (accessory pages, accessory tiles). Each adds to a target:
    the light it's shown for (light page tiles, or an accessory page opened from a light), else the
@@ -628,7 +650,8 @@ function accCtxLight() {
 function stepAccTo(aid, lid, d, pid = '') {
   const p = pid ? pkgById(pid) : activePkg(); if (!p) { chooseActivePkg(); return; }
   if (lid) { stepAcc(lid, aid, d); return; }
-  if (d > 0) { p.acc = [...(p.acc || []), aid]; if (!looseCount(p, aid) || looseCount(p, aid) === 1) toast(`Added ${accById[aid].name} to ${pkgTitle(p)} · Accessories`); }
+  tick();
+  if (d > 0) { p.acc = [...(p.acc || []), aid]; }
   else { const i = (p.acc || []).lastIndexOf(aid); if (i < 0) return; p.acc.splice(i, 1); }
   touchPkg(p);
 }
@@ -664,8 +687,8 @@ function looseHtml(p, editable) {
 function stepPkg(id, d) {
   const a = activePkg(); if (!a) return;
   const i = a.items.findIndex((x) => x.id === id); if (i < 0) return;
-  a.items[i].qty += d;
-  if (a.items[i].qty <= 0) { a.items.splice(i, 1); toast(`Removed ${byId[id].model} from ${pkgTitle(a)}`); }
+  a.items[i].qty += d; tick();
+  if (a.items[i].qty <= 0) { a.items.splice(i, 1); }
   touchPkg(a);
 }
 const chooseActivePkg = () => openPkgPicker({
@@ -1903,12 +1926,11 @@ function renderPackage(view, { id }) {
     ${PKG.items.length ? `<div class="section"><h2>Notes</h2><textarea class="pnote" id="pnotes" placeholder="Location power, access, call times…">${esc(PKG.notes)}</textarea></div>` : ''}
     <div class="addrow"><button class="btn ghost addto${activePkg() === PKG ? ' on' : ''}" id="paddto">${activePkg() === PKG ? '✓ Adding lights here · browse' : '+ Add to this package'}</button>
       <span id="vsave2w">${isDirty(PKG) ? `<button class="btn savebtn" data-vsave>Save v${nextVerN(PKG)}</button>` : ''}</span></div>
-    ${actRow('p', PKG.items.length)}
-    <div id="psent">${sentHtml(PKG)}</div>`;
+    ${actRow('p', PKG.items.length)}`;
 
   const refreshTotals = () => { const t = $('#ptotals'); if (t) t.innerHTML = PKG.items.length ? totalsHtml(PKG) : ''; };
   // Typing doesn't redraw the page, but the "Current / edited since" chip should follow along.
-  const refreshVers = () => { const v = $('#pvers'); if (v) { v.innerHTML = versionsHtml(PKG); $('#psent').innerHTML = sentHtml(PKG); $('#vsave2w').innerHTML = isDirty(PKG) ? `<button class="btn savebtn" data-vsave>Save v${nextVerN(PKG)}</button>` : ''; wireVers(); } };
+  const refreshVers = () => { const v = $('#pvers'); if (v) { v.innerHTML = versionsHtml(PKG); $('#vsave2w').innerHTML = isDirty(PKG) ? `<button class="btn savebtn" data-vsave>Save v${nextVerN(PKG)}</button>` : ''; wireVers(); } };
   $('#pname').oninput = (e) => { PKG.name = e.target.value; savePkg(); const c = view.querySelector('.crumbs b'); if (c) c.textContent = pkgTitle(PKG); };
   const notes = $('#pnotes'); if (notes) notes.oninput = (e) => { PKG.notes = e.target.value; savePkg(); refreshVers(); };
   $('#paddto').onclick = () => { setActivePkg(PKG); toast(`Adding lights to ${fullTitle(PKG)}`); LEAVE_OK = true; location.hash = '#/'; };
@@ -1919,6 +1941,7 @@ function renderPackage(view, { id }) {
     const b = e.target.closest('[data-pact]'); if (!b) return;
     const idx = +b.closest('.pitem').dataset.idx; const it = PKG.items[idx];
     const act = b.dataset.pact;
+    if (/^(inc|dec|rm|accinc|accdec|accrm)$/.test(act)) tick();
     if (act === 'inc') it.qty++;
     else if (act === 'dec') { if (it.qty > 1) it.qty--; else { PKG.items.splice(idx, 1); } }
     else if (act === 'rm') PKG.items.splice(idx, 1);
@@ -2079,6 +2102,7 @@ function renderVdiff(view, { id, a, b }) {
         ${looseIds.map((aid) => accRow(aid, la.get(aid) || 0, lb.get(aid) || 0, '', true)).join('')}` : ''}
       <div class="dtg dtot"><span>Total units</span><span class="dq">${ta}</span><span class="dq dd">${delta(tb - ta)}</span><span class="dq dnewq">${tb}</span></div>
     </div>
+    ${isDirty(P) ? `<div class="addrow dsave"><button class="btn savebtn" id="dsave">Save v${nextVerN(P)}</button></div>` : ''}
     ${notesChanged ? `<div class="drow chg notes"><span><span class="tag">Notes changed</span>${A.notes ? `<span class="meta">Before: ${esc(A.notes)}</span>` : ''}<span class="meta chg">${B.notes ? `Now: ${esc(B.notes)}` : 'Notes removed'}</span></span></div>` : ''}`;
   const go = () => replaceHash(`#/package/${id}/compare/${$('#va').value}/${$('#vb').value}`);
   $('#va').onchange = go; $('#vb').onchange = go;
@@ -2093,6 +2117,7 @@ function renderVdiff(view, { id, a, b }) {
       else { const k = (it.acc || []).lastIndexOf(aid); if (k >= 0) it.acc.splice(k, 1); }
     }
     const btn = e.target.closest('[data-dq]'); if (!btn && !ab) return;
+    tick();
     const lid = btn?.dataset.id, d = btn ? +btn.dataset.dq : 0;
     const i = btn ? P.items.findIndex((x) => x.id === lid) : -2;
     if (!btn) {}
@@ -2104,6 +2129,13 @@ function renderVdiff(view, { id, a, b }) {
     window.scrollTo(0, y);
   };
   $('#vswap').onclick = () => replaceHash(`#/package/${id}/compare/${b}/${a}`);
+  const ds = $('#dsave');
+  if (ds) ds.onclick = async () => {
+    const label = await askText({ title: `Save v${nextVerN(P)}`, value: '', placeholder: 'Add optional note', ok: 'Save' });
+    if (label === null) return;
+    const v = saveVersion(P, label); toast(`Saved version ${v.n}`);
+    replaceHash(`#/package/${id}/compare/${a}/${v.n}`);
+  };
 }
 
 /* ---------- account + sync ---------- */
@@ -2200,12 +2232,32 @@ function syncUi() {
 }
 
 const AUTH = { step: 'email', email: '', busy: false, msg: '' };
+/* Contact details (Account page). Kept on this device; offered as an option when sending a PDF or text. */
+let PROFILE = load('ls.profile', { name: '', email: '', phone: '', title: '' });
+const PROFILE_FIELDS = [['name', 'Name', 'text', 'name', 'Your name'], ['title', 'Job title', 'text', 'organization-title', 'e.g. Gaffer, Lighting designer'],
+  ['email', 'Email', 'email', 'email', 'you@example.com'], ['phone', 'Phone', 'tel', 'tel', '(555) 555-0123']];
+const hasContact = () => PROFILE_FIELDS.some(([k]) => (PROFILE[k] || '').trim());
+const contactRows = () => [
+  ['Prepared by', [PROFILE.name, PROFILE.title].map((x) => (x || '').trim()).filter(Boolean).join(', ')],
+  ['Email', (PROFILE.email || '').trim()], ['Phone', (PROFILE.phone || '').trim()]].filter(([, v]) => v);
+const contactText = () => contactRows().map(([k, v]) => `${k}: ${v}`);
+// Contact lines go right under the title line of a text message.
+const withContactText = (text) => { const [h, ...rest] = text.split('\n'); return [h, ...contactText(), ...rest].join('\n'); };
+const profileHtml = () => `<h2 class="acct-sub">Contact details</h2>
+  <p class="muted acct-p">Optional. When you send a package as a PDF or text you can choose to include these.</p>
+  <div class="box acctbox profbox">${PROFILE_FIELDS.map(([k, lab, type, ac, ph]) => `<label class="acctrow"><span class="faint">${lab}</span><input data-prof="${k}" type="${type}" autocomplete="${ac}" placeholder="${esc(ph)}" value="${esc(PROFILE[k] || '')}"></label>`).join('')}</div>`;
+const wireProfile = (view) => view.querySelectorAll('[data-prof]').forEach((i) => { i.oninput = () => { PROFILE[i.dataset.prof] = i.value; save('ls.profile', PROFILE); }; });
+// Share-sheet checkbox: ticked when there are details to include.
+const contactCk = () => hasContact()
+  ? `<label class="shck"><input type="checkbox" id="shcontact" checked><span><b>Include my contact details</b><small>${esc(contactRows().map(([, v]) => v).join(' · '))}</small></span></label>`
+  : `<label class="shck off"><input type="checkbox" disabled><span><b>Include my contact details</b><small>Add them on the Account page first</small></span></label>`;
+
 function renderAccount(view) {
   const u = window.Cloud && Cloud.user();
   if (!window.Cloud || !Cloud.enabled) {
     view.innerHTML = `<div class="modalhead"><h1 class="acct-h">Account</h1><button type="button" class="xbtn" data-act="back" aria-label="Close">×</button></div>
-      <div class="box"><div class="note">Accounts aren't switched on yet. Packages are saved on this device.</div></div>`;
-    return;
+      <div class="box"><div class="note">Accounts aren't switched on yet. Packages are saved on this device.</div></div>${profileHtml()}`;
+    wireProfile(view); return;
   }
   if (u) {
     view.innerHTML = `<div class="modalhead"><h1 class="acct-h">Account</h1><button type="button" class="xbtn" data-act="back" aria-label="Close">×</button></div>
@@ -2218,7 +2270,9 @@ function renderAccount(view) {
         <button class="btn ghost" id="async">Sync now</button>
         <button class="btn ghost" id="aout">Sign out</button>
       </div>
+      ${profileHtml()}
       <div class="pkfoot"><button class="linkbtn" id="adel" style="color:var(--warn)">Delete account…</button></div>`;
+    wireProfile(view);
     $('#async').onclick = () => syncNow();
     $('#aout').onclick = async () => {
       if (!await askConfirm({ title: 'Sign out?', body: 'Your packages stay in your account and come back when you sign in again. They\'ll be removed from this device.', ok: 'Sign out' })) return;
@@ -2254,7 +2308,9 @@ function renderAccount(view) {
         <button class="btn" type="submit"${AUTH.busy ? ' disabled' : ''}>${AUTH.busy ? 'Checking…' : 'Sign in'}</button>
         <div class="acct-links"><button type="button" class="linkbtn" id="aresend">Send a new code</button><button type="button" class="linkbtn" id="aback">Use a different email</button></div>
       </form>`}
-    ${AUTH.msg ? `<p class="acct-msg">${esc(AUTH.msg)}</p>` : ''}`;
+    ${AUTH.msg ? `<p class="acct-msg">${esc(AUTH.msg)}</p>` : ''}
+    ${profileHtml()}`;
+  wireProfile(view);
   const redraw = () => renderAccount(view);
   const send = async () => {
     AUTH.busy = true; AUTH.msg = ''; redraw();
@@ -2335,11 +2391,13 @@ function openProjShareSheet(J) {
   const name = `${title.replace(/[\\/:*?"<>|]+/g, '-').trim() || 'Project'}.pdf`;
   const PS = projShareable(J), DET = projDetails(J);
   // Everything is ticked to start with; the PDF and text follow the ticks.
-  const sel = { pkgs: new Set(PS.map((p) => p.id)), det: new Set(DET.map(([k]) => k)), photos: true };
-  let text = projText(J, sel), pdfFile = null, pdfReady = null, gen = 0;
+  const sel = { pkgs: new Set(PS.map((p) => p.id)), det: new Set(DET.map(([k]) => k)), photos: true, contact: hasContact() };
+  let text = '', pdfFile = null, pdfReady = null, gen = 0;
   const rebuild = () => {
-    text = projText(J, sel); pdfFile = null; const g = ++gen;
-    pdfReady = PkgPDF.build({ ...projPdfDoc(J, sel), noPhotos: !sel.photos }).then((blob) => { const f = new File([blob], name, { type: 'application/pdf' }); if (g === gen) pdfFile = f; return f; });
+    text = projText(J, sel); if (sel.contact) text = withContactText(text);
+    const d = projPdfDoc(J, sel); if (sel.contact) d.details = [...(d.details || []), ...contactRows()];
+    pdfFile = null; const g = ++gen;
+    pdfReady = PkgPDF.build({ ...d, noPhotos: !sel.photos }).then((blob) => { const f = new File([blob], name, { type: 'application/pdf' }); if (g === gen) pdfFile = f; return f; });
   };
   rebuild();
   const tick = (kind, key, label, sub) => `<label class="shck"><input type="checkbox" data-ck="${kind}" value="${esc(key)}" checked><span><b>${esc(label)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span></label>`;
@@ -2352,6 +2410,7 @@ function openProjShareSheet(J) {
       ${PS.length ? `<div class="shgrp"><h4>Packages</h4>${PS.map((p) => tick('pkg', p.id, pkgTitle(p), `v${nextVerN(p)} · ${pkgFixtures(p)} fixture${pkgFixtures(p) === 1 ? '' : 's'}`)).join('')}</div>` : ''}
       ${DET.length ? `<div class="shgrp"><h4>Production details</h4>${DET.map(([k, v]) => tick('det', k, k, String(v).replace(/\n+/g, ', '))).join('')}</div>` : ''}
       <div class="shgrp"><h4>PDF</h4>${tick('photos', '1', 'Photo thumbnails', 'A small picture of each light')}</div>
+      <div class="shgrp"><h4>Contact</h4>${contactCk()}</div>
     </div>
     <button class="sopt" data-s="pdf"><span class="sic">PDF</span><span><b>Send as PDF</b><small>The ticked packages and notes. Messages, Mail, AirDrop or Files.</small></span></button>
     <button class="sopt" data-s="text"><span class="sic">Aa</span><span><b>Send as text</b><small>Plain lists that paste into any message or email.</small></span></button>
@@ -2361,6 +2420,7 @@ function openProjShareSheet(J) {
   requestAnimationFrame(() => el.classList.add('open'));
   const close = () => { el.classList.remove('open'); setTimeout(() => el.remove(), 200); };
   el.addEventListener('change', (e) => {
+    if (e.target.id === 'shcontact') { sel.contact = e.target.checked; rebuild(); return; }
     const c = e.target.closest('[data-ck]'); if (!c) return;
     if (c.dataset.ck === 'photos') sel.photos = c.checked;
     else { const set = c.dataset.ck === 'pkg' ? sel.pkgs : sel.det; if (c.checked) set.add(c.value); else set.delete(c.value); }
@@ -2403,12 +2463,16 @@ function openShareSheet(p) {
   // What gets sent is the next version (or the latest one, if nothing changed since). It's saved and logged
   // once the share goes through; who it went to can't be read from the share sheet, so that's optional to add.
   const n = nextVerN(p), lv = baseVer(p), title = fullTitle(p);
-  const url = shareUrl(p, n), text = pkgText(p, n), name = pdfName(p, n);
+  const url = shareUrl(p, n), baseText = pkgText(p, n), name = pdfName(p, n);
+  let withContact = hasContact(), photos = true, text = baseText;
   // Build the PDF as soon as the sheet opens, so tapping "PDF" can hand it to the share sheet immediately
   // (iOS only allows sharing while the tap is still "fresh").
   let pdfFile = null, pdfReady = null, gen = 0;
-  const buildPdf = (photos) => { pdfFile = null; const g = ++gen; pdfReady = PkgPDF.build({ ...pkgPdfDoc(p, n), noPhotos: !photos }).then((blob) => { const f = new File([blob], name, { type: 'application/pdf' }); if (g === gen) pdfFile = f; return f; }); };
-  buildPdf(true);
+  const buildPdf = () => {
+    text = withContact ? withContactText(baseText) : baseText;
+    const d = pkgPdfDoc(p, n); if (withContact) d.details = [...(d.details || []), ...contactRows()];
+    pdfFile = null; const g = ++gen; pdfReady = PkgPDF.build({ ...d, noPhotos: !photos }).then((blob) => { const f = new File([blob], name, { type: 'application/pdf' }); if (g === gen) pdfFile = f; return f; }); };
+  buildPdf();
   const canShareFiles = (f) => !!(navigator.canShare && f && navigator.canShare({ files: [f] }));
 
   const el = document.createElement('div');
@@ -2417,6 +2481,7 @@ function openShareSheet(p) {
     <div class="sheethead"><b>Share package</b><button class="xbtn" data-s="close" aria-label="Close">×</button></div>
     <p class="hint sharever">Sends <b>version ${n}</b>${lv && n !== lv.n ? ` (changed since v${lv.n})` : lv ? ' (no changes since it was saved)' : ''}. It's logged on the package when you send it.</p>
     <label class="shck"><input type="checkbox" id="shphotos" checked><span><b>Photo thumbnails in the PDF</b><small>A small picture of each light</small></span></label>
+    ${contactCk()}
     <button class="sopt" data-s="pdf"><span class="sic">PDF</span><span><b>Send as PDF</b><small>Spec sheet with power and notes. Messages, Mail, AirDrop or Files.</small></span></button>
     <button class="sopt" data-s="link"><span class="sic">🔗</span><span><b>Send as link</b><small>Opens this exact package in Light Scout on their phone.</small></span></button>
     <button class="sopt" data-s="text"><span class="sic">Aa</span><span><b>Send as text</b><small>Plain list that pastes into any message or email.</small></span></button>
@@ -2426,7 +2491,8 @@ function openShareSheet(p) {
   </div>`;
   document.body.appendChild(el);
   requestAnimationFrame(() => el.classList.add('open'));
-  el.querySelector('#shphotos').onchange = (e) => buildPdf(e.target.checked);
+  el.querySelector('#shphotos').onchange = (e) => { photos = e.target.checked; buildPdf(); };
+  const cc = el.querySelector('#shcontact'); if (cc) cc.onchange = (e) => { withContact = e.target.checked; buildPdf(); };
   const close = () => { el.classList.remove('open'); setTimeout(() => el.remove(), 200); };
   const share = async (data, how, fallback) => {
     if (navigator.share) { try { await navigator.share(data); close(); logShare(p, how); } catch (e) { if (e.name !== 'AbortError') fallback(); } }
