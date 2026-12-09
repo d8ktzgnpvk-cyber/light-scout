@@ -1815,6 +1815,7 @@ function versionsHtml(P) {
     : `<span class="vchip on draft" style="--i:0"><b>v1</b><small>not saved yet</small></span>`;
   return `<div class="vsec">
     <div class="vhead"><h2>Versions</h2><span>
+      ${P.items.length || P.acc?.length ? '<button class="btn small ghost clearbtn" data-vclear>Clear list</button>' : ''}
       ${dirty ? `<button class="btn small savebtn" data-vsave>Save v${nextVerN(P)}</button>` : ''}
       ${vs.length ? `<button class="btn small ghost" data-vcmp="${dirty ? 'now' : bv.n}">Compare</button>` : ''}</span></div>
     <div class="vstrip${VFAN ? ' fanned' : ''}" id="vstrip"><div class="vdeck" style="--n:${Math.max(1, vs.length)}">${cards}</div></div>
@@ -1948,9 +1949,18 @@ function renderPackage(view, { id }) {
     if (label === null) return;
     const v = saveVersion(PKG, label); toast(`Saved version ${v.n}`); refreshVers();
   }
+  // Empty the list being edited (lights and their accessories, plus the package's own accessories).
+  // Saved versions and the notes stay, so a saved version can be loaded back.
+  async function clearList() {
+    const n = pkgFixtures(PKG), saved = PKG.versions.length;
+    if (!await askConfirm({ title: `Clear ${pkgTitle(PKG)}?`, body: `Removes ${n === 1 ? 'the 1 fixture and its' : `all ${n} fixtures and their`} accessories from the list. ${saved ? 'Saved versions stay, so you can load one back.' : "There's no saved version, so this can't be undone."}`, ok: 'Clear list', danger: true })) return;
+    PKG.items = []; PKG.acc = [];
+    savePkg(); renderPackage(view, { id }); toast(`Cleared ${pkgTitle(PKG)}`);
+  }
   function wireVers() {
     wireStrip(view, PKG, () => renderPackage(view, { id }));
     view.querySelectorAll('[data-vsave]').forEach((b) => { b.onclick = saveVer; });
+    view.querySelectorAll('[data-vclear]').forEach((b) => { b.onclick = clearList; });
     const log = $('#psent .sentlog');
     if (log) log.onclick = async (e) => {
       const b = e.target.closest('[data-sto]'); if (!b) return;

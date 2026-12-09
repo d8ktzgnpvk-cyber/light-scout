@@ -1067,3 +1067,4 @@ textarea.jnotes:focus, textarea.jnotes.has { height: 72px; overflow: auto; resiz
 /* small notch pointing up at the card it belongs to */
 .accdrop::before { content: ''; position: absolute; top: 0; left: 25%; width: 0; height: 0; border: 7px solid transparent; border-top-color: var(--accent); transform: translateX(-50%); z-index: 2; }
 .accdrop.right::before { left: 75%; }
+.btn.ghost.clearbtn { color: var(--warn); }
