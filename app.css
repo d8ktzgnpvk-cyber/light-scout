@@ -1462,3 +1462,11 @@ body.gated #view { max-width: 420px; margin: 0 auto; padding-top: 6vh; }
   .vhead > :last-child { display: flex; flex: 1 1 100%; gap: 6px; }
   .vhead > :last-child > .btn { flex: 1 1 0; min-width: 0; padding-left: 6px; padding-right: 6px; white-space: nowrap; }
 }
+.pknew:not(.pknew2) > .pknewrow { flex: 1; min-width: 0; }
+/* Accessories filter rows wrap onto more lines instead of scrolling sideways (nothing hides off-screen) */
+.axrow { align-items: flex-start; }
+.axlab { padding-top: 9px; }
+.axchips { flex-wrap: wrap; overflow: visible; -webkit-mask-image: none; mask-image: none; row-gap: 6px; }
+.axrow.sub::before { top: 6px; }
+.axchips .chip.dim { opacity: .35; }
+.axchips .chip.more { border-style: dashed; color: var(--dim); }
