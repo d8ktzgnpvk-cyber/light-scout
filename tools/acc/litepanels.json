@@ -1,0 +1,2406 @@
+{
+ "brand": "Litepanels",
+ "scraped": "2026-12-09",
+ "sources": [
+  [
+   "Litepanels accessories catalog (litepanels.com)",
+   "https://www.litepanels.com/en/product-category/accessories/"
+  ]
+ ],
+ "items": [
+  {
+   "id": "lp-g2x1-spacelight",
+   "name": "Space Light Kit for Gemini 2x1 (Short)",
+   "type": "Lantern",
+   "sku": "900-3671",
+   "fits": [
+    "lp-gemini-2x1-hard"
+   ],
+   "src": "guide",
+   "desc": "When paired with the Gemini 2×1 Hard, the Space Light Kit provides superior intensity and better falloff than traditional incandescent rigs.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2026/09/900-3671-Installed.png",
+   "url": "https://www.litepanels.com/en/product/space-light-kit-gemini-2x1-short/",
+   "full": [
+    "When paired with the Gemini 2×1 Hard, the Space Light Kit provides superior intensity and better falloff than traditional incandescent rigs. With integrated RGBWW color control, you gain the flexibility to adjust CCT or set the perfect mood instantly, all while consuming up to 90% less power.",
+    "Suitable for compact studio setups or when you need lower clearance and flexibility, the Short kit transforms your Gemini 2×1 into a high-performance, omnidirectional top light. Built to replace aging tungsten infrastructure, this kit delivers the classic, soft illumination cinematographers love while eliminating the excessive heat, high power draw, and heavy cabling of the past."
+   ],
+   "feat": [
+    [
+     "",
+     "Soft, even illumination with gradual falloff"
+    ],
+    [
+     "",
+     "Crafted for compact stages and studios"
+    ],
+    [
+     "",
+     "High-quality silk polyester, stainless steel hardware, and galvanized wire rigging"
+    ],
+    [
+     "",
+     "Designed for Gemini 2×1 Hard"
+    ]
+   ]
+  },
+  {
+   "id": "lp-900-3670",
+   "name": "Space Light Kit for Gemini 2x1 (Long)",
+   "type": "Lantern",
+   "sku": "900-3670",
+   "fits": [
+    "lp-gemini-2x1-hard"
+   ],
+   "src": "guide",
+   "desc": "When paired with the Gemini 2×1 Hard, the Space Light Kit provides superior intensity and better falloff than traditional incandescent rigs.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2026/09/900-3670-Installed.png",
+   "url": "https://www.litepanels.com/en/product/space-light-kit-gemini-2x1-long/",
+   "full": [
+    "When paired with the Gemini 2×1 Hard, the Space Light Kit provides superior intensity and better falloff than traditional incandescent rigs. With integrated RGBWW color control, you gain the flexibility to adjust CCT or set the perfect mood instantly, all while consuming up to 90% less power.",
+    "Perfect for large sound stages, the Long kit transforms your Gemini 2×1 into a high-performance, omnidirectional top light. Built to replace aging tungsten infrastructure, this kit delivers the classic, soft illumination cinematographers love while eliminating the excessive heat, high power draw, and heavy cabling of the past."
+   ],
+   "feat": [
+    [
+     "",
+     "Soft, even illumination with gradual falloff"
+    ],
+    [
+     "",
+     "Designed for large stages and studios"
+    ],
+    [
+     "",
+     "High-quality silk polyester, stainless steel hardware, and galvanized wire rigging"
+    ],
+    [
+     "",
+     "Designed for Gemini 2×1 Hard"
+    ]
+   ]
+  },
+  {
+   "id": "lp-g2x1h-snapbag",
+   "name": "SnapBag Softbox for Gemini 2x1 Hard",
+   "type": "Softbox",
+   "sku": "900-0041",
+   "mount": "Gemini 2x1 Hard",
+   "desc": "The Snapbag Softbox for Gemini 2×1 from Litepanels fits directly on the light without a speedring.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/900-0041_snapbag-softbox-gemini-2x1-hard-with-removable-baffle-1-min.jpg",
+   "url": "https://www.litepanels.com/en/product/snapbag-softbox-gemini-2x1-hard-with-removable-baffle/",
+   "full": [
+    "The Snapbag Softbox for Gemini 2×1 from Litepanels fits directly on the light without a speedring. The Snapbagd softens the LEDs, while its silver reflective interior maintains the highest possible output. The removable baffle spreads the light’s beam to all corners of the front diffusion to help create an even, soft source. The Snapbag gets its name from its pop-up design. It has a removable front diffuser, removeable baffle and accepts grids."
+   ],
+   "feat": [
+    [
+     "",
+     "Softens the LEDs output"
+    ],
+    [
+     "",
+     "Can be used with optional cloth set and Snapgrid for added control"
+    ],
+    [
+     "",
+     "Included baffle spreads the light to all corners of the included diffusion cloth"
+    ],
+    [
+     "",
+     "Velcro straps secure to the Light"
+    ],
+    [
+     "",
+     "No speedring required"
+    ]
+   ]
+  },
+  {
+   "id": "lp-g2x1h-dome",
+   "name": "Domed Diffuser for Gemini 2x1",
+   "type": "Diffusion",
+   "sku": "900-3649",
+   "fits": [
+    "lp-gemini-2x1-soft",
+    "lp-gemini-2x1-hard"
+   ],
+   "src": "guide",
+   "desc": "This medium level diffuser slides into the Gemini 2×1 accessory rails.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/900-3649_gemini-2x1-domed-diffuser-1-min.jpg",
+   "url": "https://www.litepanels.com/en/product/gemini-2x1-domed-diffuser/",
+   "full": [
+    "This medium level diffuser slides into the Gemini 2×1 accessory rails. The diffusor is set further away from the LEDs than a standard clip-in diffuser. This provides softer aesthetics, a wider beam angle and greater wrap on a subject."
+   ],
+   "feat": [
+    [
+     "",
+     "Sits further away from the LEDs for a wider beam angle and softer diffusion of the LEDs"
+    ],
+    [
+     "",
+     "Slides directly into the Gemini 2×1’s accessory rails"
+    ],
+    [
+     "",
+     "No Tools Necessary"
+    ]
+   ]
+  },
+  {
+   "id": "lp-900-3650",
+   "name": "Gemini 2x1 Diffuser — Heavy",
+   "type": "Diffusion",
+   "sku": "900-3650",
+   "fits": [
+    "lp-gemini-2x1-hard"
+   ],
+   "src": "guide",
+   "desc": "Designed to clip in and out of the front of the Gemini 2×1 Hard, the Heavy diffuser is designed to provide a thick layer of diffusion to the LEDs which creates a very soft light with a wide beam angle.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/900-3650_gemini-2x1-diffuser-heavy-1-min.jpg",
+   "url": "https://www.litepanels.com/en/product/gemini-2x1-diffuser-heavy/",
+   "full": [
+    "Designed to clip in and out of the front of the Gemini 2×1 Hard, the Heavy diffuser is designed to provide a thick layer of diffusion to the LEDs which creates a very soft light with a wide beam angle"
+   ],
+   "feat": [
+    [
+     "",
+     "Heavy diffusion and blending of the LEDs"
+    ],
+    [
+     "",
+     "Fits directly into the front of Gemini 2×1"
+    ],
+    [
+     "",
+     "No Tools Necessary"
+    ]
+   ]
+  },
+  {
+   "id": "lp-900-3651",
+   "name": "Gemini 2x1 Diffuser — Medium",
+   "type": "Diffusion",
+   "sku": "900-3651",
+   "fits": [
+    "lp-gemini-2x1-hard"
+   ],
+   "src": "guide",
+   "desc": "Designed to clip in and out of the front of the Gemini 2×1 Hard, the Medium diffuser is designed to provide a thicker layer of diffusion to the LEDs which creates a soft light with a good output.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/900-3651_gemini-2x1-diffuser-medium-1-min.jpg",
+   "url": "https://www.litepanels.com/en/product/gemini-2x1-diffuser-medium/",
+   "full": [
+    "Designed to clip in and out of the front of the Gemini 2×1 Hard, the Medium diffuser is designed to provide a thicker layer of diffusion to the LEDs which creates a soft light with a good output",
+    "Medium diffusion and blending of the LEDs"
+   ],
+   "feat": [
+    [
+     "",
+     "Medium diffusion and blending of the LEDs"
+    ],
+    [
+     "",
+     "Fits directly into the front of Gemini 2×1"
+    ],
+    [
+     "",
+     "No Tools Necessary"
+    ]
+   ]
+  },
+  {
+   "id": "lp-900-3652",
+   "name": "Gemini 2x1 Diffuser — Light",
+   "type": "Diffusion",
+   "sku": "900-3652",
+   "fits": [
+    "lp-gemini-2x1-hard"
+   ],
+   "src": "guide",
+   "desc": "Designed to clip in and out of the front of the Gemini 2×1 Hard, the Light diffuser is designed to provide a moderate layer of diffusion to the LEDs which helps homogenise the beam soften the light, while maintaining a high lig…",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/900-3652_gemini-2x1-diffuser-light-1-min.jpg",
+   "url": "https://www.litepanels.com/en/product/gemini-2x1-diffuser-light/",
+   "full": [
+    "Designed to clip in and out of the front of the Gemini 2×1 Hard, the Light diffuser is designed to provide a moderate layer of diffusion to the LEDs which helps homogenise the beam soften the light, while maintaining a high light output"
+   ],
+   "feat": [
+    [
+     "",
+     "Light diffusion and blending of the LEDs"
+    ],
+    [
+     "",
+     "Fits directly into the front of Gemini 2×1"
+    ],
+    [
+     "",
+     "No Tools Necessary"
+    ]
+   ]
+  },
+  {
+   "id": "lp-900-3653",
+   "name": "Gemini 2x1 Diffuser — Ultra Light",
+   "type": "Diffusion",
+   "sku": "900-3653",
+   "fits": [
+    "lp-gemini-2x1-hard"
+   ],
+   "src": "guide",
+   "desc": "Designed to clip in and out of the front of the Gemini 2×1 Hard, the Ultra Light diffuser is designed to provide a thin layer of diffusion to the LEDs which helps homogenise the beam and soften the light, while maintaining a hi…",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/900-3653_gemini-2x1-diffuser-ultra-light-1-min.jpg",
+   "url": "https://www.litepanels.com/en/product/gemini-2x1-diffuser-ultra-light/",
+   "full": [
+    "Designed to clip in and out of the front of the Gemini 2×1 Hard, the Ultra Light diffuser is designed to provide a thin layer of diffusion to the LEDs which helps homogenise the beam and soften the light, while maintaining a high light output",
+    "Ultra light diffusion and blending of the LEDs"
+   ],
+   "feat": [
+    [
+     "",
+     "Ultra light diffusion and blending of the LEDs"
+    ],
+    [
+     "",
+     "Fits directly into the front of Gemini 2×1"
+    ],
+    [
+     "",
+     "No Tools Necessary"
+    ]
+   ]
+  },
+  {
+   "id": "lp-900-3667",
+   "name": "Gemini 2x1 Diffuser — Super Ultra Light",
+   "type": "Diffusion",
+   "sku": "900-3667",
+   "fits": [
+    "lp-gemini-2x1-hard"
+   ],
+   "src": "guide",
+   "desc": "Designed to clip in and out of the front of the Gemini 2×1 Hard, the Super Ultra Light diffuser is designed to provide the thinnest layer of diffusion to the LEDs which helps homogenise the beam while maximising light output.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/900-3667_gemini-2x1-diffuser-super-ultra-light_1-min.jpg",
+   "url": "https://www.litepanels.com/en/product/gemini-2x1-diffuser-super-ultra-light/",
+   "full": [
+    "Designed to clip in and out of the front of the Gemini 2×1 Hard, the Super Ultra Light diffuser is designed to provide the thinnest layer of diffusion to the LEDs which helps homogenise the beam while maximising light output",
+    "Super ultra light diffusion and blending of the LEDs"
+   ],
+   "feat": [
+    [
+     "",
+     "Super ultra light diffusion and blending of the LEDs"
+    ],
+    [
+     "",
+     "Fits directly into the front of Gemini 2×1"
+    ],
+    [
+     "",
+     "No Tools Necessary"
+    ]
+   ]
+  },
+  {
+   "id": "lp-g2x1-snapbag",
+   "name": "DoPchoice SnapBag for Gemini 2x1 Soft",
+   "type": "Softbox",
+   "sku": "900-3627",
+   "mount": "Gemini 2x1 Soft",
+   "desc": "The DoPchoice SNAPBAG softbox for Litepanels Gemini 2×1 Soft RGBWW LED Panel creates a larger area of soft, flattering light with a manageable beam angle to control light spill.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/snapbag-for-gemini-2x1-1.jpg",
+   "url": "https://www.litepanels.com/en/product/dopchoice-snapbag-for-gemini-2x1-soft-rgbww-led-panel-horizontal-array/",
+   "full": [
+    "The DoPchoice SNAPBAG softbox for Litepanels Gemini 2×1 Soft RGBWW LED Panel creates a larger area of soft, flattering light with a manageable beam angle to control light spill. The softbox attaches directly to the front of two Litepanels Gemini 2×1 Soft RGBWW LED Panels that have been mounted together with the Horizontal Array (side-by-side). As an additional convenience, it easily folds away for storage and transportation."
+   ]
+  },
+  {
+   "id": "lp-g2x1-snapgrid",
+   "name": "DoPchoice SnapGrid for Gemini 2x1 Soft (direct fit)",
+   "type": "Grid",
+   "sku": "900-3628",
+   "mount": "Gemini 2x1 Soft",
+   "desc": "The DoPchoice SNAPGRID (direct fit) creates a 40-degree directional beam spread, eliminating light spill.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/snapgrid-for-gemini-2x1-horizontal-array.jpg",
+   "url": "https://www.litepanels.com/en/product/dopchoice-snapgrid-for-gemini-2x1-soft-rgbww-led-panel-horizontal-array-direct-fit/",
+   "full": [
+    "The DoPchoice SNAPGRID (direct fit) creates a 40-degree directional beam spread, eliminating light spill. This soft eggcrate attaches quickly with elastic loops to fit directly onto the front of two Litepanels Gemini 2×1 Soft RGBWW LED Panels that have been mounted together with the Horizontal Array (side-by-side). As an additional convenience, it easily folds away for storage and transportation."
+   ]
+  },
+  {
+   "id": "lp-900-3626",
+   "name": "DoPchoice SnapGrid for Gemini 2x1 Soft SnapBag",
+   "type": "Grid",
+   "sku": "900-3626",
+   "for": [
+    "lp-g2x1-snapbag"
+   ],
+   "desc": "The DoPchoice SNAPGRID (SNAPBAG fit) creates a 40-degree directional beam spread, eliminating light spill.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/snapgrid-40-deg-for-gemini-2x1-1.jpg",
+   "url": "https://www.litepanels.com/en/product/dopchoice-snapgrid-for-gemini-2x1-soft-rgbww-led-panel-horizontal-array-snapbag-fit/",
+   "full": [
+    "The DoPchoice SNAPGRID (SNAPBAG fit) creates a 40-degree directional beam spread, eliminating light spill. This soft eggcrate attaches quickly to the interior lip of a SNAPBAG with hook and loop fasteners. The SNAPGRID fits directly onto the front of two Litepanels Gemini 2×1 Soft RGBWW LED Panels fitted with a SNAPBAG that have been mounted together with the Horizontal Array (side-by-side). As an additional convenience, it easily folds away for storage and transportation."
+   ]
+  },
+  {
+   "id": "lp-g2x1s-quad-snapbag",
+   "name": "DoPchoice SnapBag for Gemini 2x1 Soft Quad Array",
+   "type": "Softbox",
+   "sku": "900-3630",
+   "fits": [
+    "lp-gemini-2x1-soft"
+   ],
+   "src": "guide",
+   "desc": "The DoPchoice SNAPBAG softbox for Gemini creates a large area of soft, flattering light with a manageable beam angle to control light spill.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/snapbag-softbox-for-gemini-2x1-quad-array-2-by-2.jpg",
+   "url": "https://www.litepanels.com/en/product/dopchoice-snapbag-softbox-for-gemini-2x1-soft-rgbww-led-panel-quad-array/",
+   "full": [
+    "The DoPchoice SNAPBAG softbox for Gemini creates a large area of soft, flattering light with a manageable beam angle to control light spill. The softbox attaches directly to the front of four Litepanels Gemini 2×1 Soft RGBWW LED Panels that have been mounted together with the Quad Array (2×2). As an additional convenience, it easily folds away for storage and transportation."
+   ]
+  },
+  {
+   "id": "lp-900-3631",
+   "name": "DoPchoice SnapGrid for Quad Array SnapBag",
+   "type": "Grid",
+   "sku": "900-3631",
+   "for": [
+    "lp-g2x1s-quad-snapbag"
+   ],
+   "desc": "The DoPchoice SNAPGRID (SNAPBAG fit) creates a 40-degree directional beam spread, eliminating light spill.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/snapgrid-for-gemini-2x1-quad-array-2-by-2-snapbag.jpg",
+   "url": "https://www.litepanels.com/en/product/dopchoice-snapgrid-for-gemini-2x1-soft-rgbww-led-panel-quad-array-snapbag-fit/",
+   "full": [
+    "The DoPchoice SNAPGRID (SNAPBAG fit) creates a 40-degree directional beam spread, eliminating light spill. This soft eggcrate attaches quickly to the interior lip of a SNAPBAG with hook and loop fasteners. The SNAPGRID fits directly onto the front of four Litepanels Gemini 2×1 Soft RGBWW LED Panels that have been fitted with a SNAPBAG and mounted together with the Quad Array (2×2). As an additional convenience, it easily folds away for storage and transportation."
+   ]
+  },
+  {
+   "id": "lp-900-3632",
+   "name": "DoPchoice SnapGrid for Gemini 2x1 Soft Quad Array (direct fit)",
+   "type": "Grid",
+   "sku": "900-3632",
+   "fits": [
+    "lp-gemini-2x1-soft"
+   ],
+   "src": "guide",
+   "desc": "The DoPchoice SNAPGRID (direct fit) creates a 40-degree directional beam spread, eliminating light spill.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/snapgrid-direct-fit-for-gemini-2x1-quad-array-2-by-2.jpg",
+   "url": "https://www.litepanels.com/en/product/dopchoice-snapgrid-for-gemini-2x1-soft-rgbww-led-panel-quad-array-direct-fit/",
+   "full": [
+    "The DoPchoice SNAPGRID (direct fit) creates a 40-degree directional beam spread, eliminating light spill. This soft eggcrate attaches quickly with elastic loops to fit directly onto the front of four Litepanels Gemini 2×1 Soft RGBWW LED Panels that have been mounted together with the Quad Array (2×2). As an additional convenience, it easily folds away for storage and transportation."
+   ]
+  },
+  {
+   "id": "lp-g2x1-array-snapbag",
+   "name": "SnapBag Softbox for Gemini 2x1 Dual Array",
+   "type": "Softbox",
+   "sku": "900-3622",
+   "fits": [
+    "lp-gemini-2x1-soft",
+    "lp-gemini-2x1-hard"
+   ],
+   "src": "guide",
+   "desc": "Fits Gemini 2×1 Array (use with 2 Gemini’s and 900-3604 Dual Gemini Stacking Kit.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/900-3622_image_1_-gemini-dual-snapbag.jpg",
+   "url": "https://www.litepanels.com/en/product/snapbag-softbox-for-gemini-2x1-array/",
+   "full": [
+    "Fits Gemini 2×1 Array (use with 2 Gemini’s and 900-3604 Dual Gemini Stacking Kit."
+   ]
+  },
+  {
+   "id": "lp-900-3623",
+   "name": "SnapGrid for Gemini 2x1 Dual Array (direct fit)",
+   "type": "Grid",
+   "sku": "900-3623",
+   "fits": [
+    "lp-gemini-2x1-soft",
+    "lp-gemini-2x1-hard"
+   ],
+   "src": "guide",
+   "desc": "Fits Gemini 2×1 Array (use with 2 Gemini’s and 900-3604 Dual Gemini Stacking Kit.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/900-3623_image_1_gemini-dual-snapgrid.jpg",
+   "url": "https://www.litepanels.com/en/product/snapgrid-direct-fit-for-gemini-2x1-array/",
+   "full": [
+    "Fits Gemini 2×1 Array (use with 2 Gemini’s and 900-3604 Dual Gemini Stacking Kit."
+   ]
+  },
+  {
+   "id": "lp-900-3624",
+   "name": "SnapGrid for Gemini 2x1 Dual Array SnapBag",
+   "type": "Grid",
+   "sku": "900-3624",
+   "for": [
+    "lp-g2x1-array-snapbag"
+   ],
+   "desc": "Fits Gemini 2×1 Array (use with 2 Gemini’s and 900-3604 Dual Gemini Stacking Kit.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/900-3624_image_1_snapgrid-for-gemini-2x1-snapbag.jpg",
+   "url": "https://www.litepanels.com/en/product/snapgrid-for-gemini-2x1-snapbag/",
+   "full": [
+    "Fits Gemini 2×1 Array (use with 2 Gemini’s and 900-3604 Dual Gemini Stacking Kit."
+   ]
+  },
+  {
+   "id": "lp-900-0036",
+   "name": "SnapGrid 40° for Gemini 2x1 (direct fit)",
+   "type": "Grid",
+   "sku": "900-0036",
+   "fits": [
+    "lp-gemini-2x1-soft",
+    "lp-gemini-2x1-hard"
+   ],
+   "src": "guide",
+   "desc": "Snapgrid 40° eggcrate fits Gemini directly (not for use with Snapbag).",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/900-0036_image_1_snapgrid-40-degree-eggcrate.jpg",
+   "url": "https://www.litepanels.com/en/product/snapgrid-40-deg-eggcrate-for-gemini-2x1-fixture/",
+   "full": [
+    "Snapgrid 40° eggcrate fits Gemini directly (not for use with Snapbag)."
+   ]
+  },
+  {
+   "id": "lp-900-0038",
+   "name": "SnapGrid 40° for Gemini 2x1 SnapBag",
+   "type": "Grid",
+   "sku": "900-0038",
+   "for": [
+    "lp-g2x1h-snapbag"
+   ],
+   "desc": "Snapgrid 40° eggcrate fits with Snapbag for Gemini 2×1 (does not fit directly on Gemini 2×1 fixture).",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/900-0038_image_1_snapgrid-40-deg-eggcrate.jpg",
+   "url": "https://www.litepanels.com/en/product/snapgrid-40-deg-eggcrate-for-gemini-snapbag/",
+   "full": [
+    "Snapgrid 40° eggcrate fits with Snapbag for Gemini 2×1 (does not fit directly on Gemini 2×1 fixture)."
+   ]
+  },
+  {
+   "id": "lp-900-0037",
+   "name": "SnapBag Cloth Set for Gemini 2x1 (¼, ½, Full)",
+   "type": "Diffusion",
+   "sku": "900-0037",
+   "for": [
+    "lp-g2x1h-snapbag"
+   ],
+   "desc": "This Cloth Set provides a choice of 3 different strengths of front diffusion panel for the Snapbag Softbox that fits the Litepanels Gemini.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/900-0037_image_1_gemini-snapbag.jpg",
+   "url": "https://www.litepanels.com/en/product/snapbag-cloth-set-gemini-1-4-1-2-full/",
+   "full": [
+    "This Cloth Set provides a choice of 3 different strengths of front diffusion panel for the Snapbag Softbox that fits the Litepanels Gemini.",
+    "• Set of 3 Diffusion Cloths • 1/4, 1/2, full diffusion"
+   ]
+  },
+  {
+   "id": "lp-g2x1-barndoors",
+   "name": "4-Way Barn Doors for Gemini 2x1",
+   "type": "Barn doors",
+   "sku": "900-3603",
+   "fits": [
+    "lp-gemini-2x1-soft",
+    "lp-gemini-2x1-hard"
+   ],
+   "src": "guide",
+   "desc": "The Litepanels 4-way Barndoors for Gemini is a lightweight metal light shaper that slides into the accessory rail system.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/900-3603_image_1_gemini-900-3603-barn-doors.jpg",
+   "url": "https://www.litepanels.com/en/product/gemini-4-way-barndoors/",
+   "full": [
+    "The Litepanels 4-way Barndoors for Gemini is a lightweight metal light shaper that slides into the accessory rail system. The barndoors are ideal for controlling light spill or flagging off portions of the beam."
+   ],
+   "feat": [
+    [
+     "",
+     "Four-Leaf Set"
+    ],
+    [
+     "",
+     "Diminishes Light Spill"
+    ],
+    [
+     "",
+     "Controls Beam Spread"
+    ]
+   ]
+  },
+  {
+   "id": "lp-900-3602",
+   "name": "Honeycomb 60° for Gemini 2x1",
+   "type": "Grid",
+   "sku": "900-3602",
+   "fits": [
+    "lp-gemini-2x1-soft",
+    "lp-gemini-2x1-hard"
+   ],
+   "src": "guide",
+   "desc": "Litepanels' Honeycomb Grids, offer a convenient means of controling the LED light beam.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/900-3602_image_1_gemini-honeycomb.jpg",
+   "url": "https://www.litepanels.com/en/product/honeycomb-60-deg-gemini/",
+   "full": [
+    "Litepanels' Honeycomb Grids, offer a convenient means of controling the LED light beam. Constructed of an extruded powder-coated aluminum frame with aluminum honeycomb material. In practice the grids, which slide into the Gemini's accessory rail system, function much like barndoors to control light spill."
+   ],
+   "feat": [
+    [
+     "",
+     "Adds Directional Control"
+    ],
+    [
+     "",
+     "Eliminates Light Spill"
+    ],
+    [
+     "",
+     "Slides into the front of Litepanels Gemini"
+    ]
+   ]
+  },
+  {
+   "id": "lp-900-3625",
+   "name": "Gemini Floor Stand Kit",
+   "type": "Rigging",
+   "sku": "900-3625",
+   "fits": [
+    "lp-gemini-2x1-soft",
+    "lp-gemini-2x1-hard"
+   ],
+   "src": "guide",
+   "desc": "Gemini Floor Stand Kit.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/900-3625_image_2_gemini-2x1-floor-mount-kit.jpg",
+   "url": "https://www.litepanels.com/en/product/gemini-floor-stand-kit/"
+  },
+  {
+   "id": "lp-900-3619",
+   "name": "1×2 Dual Gemini Array Kit with Yoke",
+   "type": "Rigging",
+   "sku": "900-3619",
+   "fits": [
+    "lp-gemini-2x1-soft",
+    "lp-gemini-2x1-hard"
+   ],
+   "src": "guide",
+   "desc": "Connects two Gemini units together side by side, includes yoke.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/900-3619_image_1_dual-gemini-array-kit-with-yoke.jpg",
+   "url": "https://www.litepanels.com/en/product/1-by-2-dual-gemini-array-kit-with-yoke/",
+   "full": [
+    "Connects two Gemini units together side by side, includes yoke."
+   ]
+  },
+  {
+   "id": "lp-900-3604",
+   "name": "Dual Gemini Stacking Kit with Yoke",
+   "type": "Rigging",
+   "sku": "900-3604",
+   "fits": [
+    "lp-gemini-2x1-soft",
+    "lp-gemini-2x1-hard"
+   ],
+   "src": "guide",
+   "desc": "This Litepanels Gemini Dual Frame/Yoke allows you to assemble two Litepanels Geminis creating a larger light source, quickly and easily.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/900-3604_image_1_gemini-dual-stacking-kit.jpg",
+   "url": "https://www.litepanels.com/en/product/dual-gemini-stacking-kit-with-yoke/",
+   "full": [
+    "This Litepanels Gemini Dual Frame/Yoke allows you to assemble two Litepanels Geminis creating a larger light source, quickly and easily. The same great light quality covering a much larger area."
+   ],
+   "feat": [
+    [
+     "",
+     "Mount for two Litepanels Gemini Lights vertically"
+    ]
+   ]
+  },
+  {
+   "id": "lp-900-3616",
+   "name": "Gemini 2x1 Pole-Operated Yoke",
+   "type": "Rigging",
+   "sku": "900-3616",
+   "fits": [
+    "lp-gemini-2x1-soft",
+    "lp-gemini-2x1-hard"
+   ],
+   "src": "guide",
+   "desc": "Gemini Pole Operated Yoke.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/900-3616_image_1_gemini-yoke-4091.jpg",
+   "url": "https://www.litepanels.com/en/product/gemini-pole-operated-yoke/"
+  },
+  {
+   "id": "lp-900-3618",
+   "name": "Gemini Dual Battery Bracket — V-Mount, with XLR cable",
+   "type": "Power",
+   "sku": "900-3618",
+   "fits": [
+    "lp-gemini-2x1-soft",
+    "lp-gemini-2x1-hard"
+   ],
+   "src": "guide",
+   "desc": "Powers Gemini 2×1 with 2 V Mount 14.4V Batteries.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/900-3618_image_1_dual-battery-bracket_pole.jpg",
+   "url": "https://www.litepanels.com/en/product/gemini-dual-battery-bracket-v-mount-with-xlr-cable/",
+   "full": [
+    "Powers Gemini 2×1 with 2 V Mount 14.4V Batteries."
+   ]
+  },
+  {
+   "id": "lp-900-3617",
+   "name": "Gemini Dual Battery Bracket — Gold Mount, with XLR cable",
+   "type": "Power",
+   "sku": "900-3617",
+   "fits": [
+    "lp-gemini-2x1-soft",
+    "lp-gemini-2x1-hard"
+   ],
+   "src": "guide",
+   "desc": "Powers Gemini 2×1 with 2 Gold Mount 14.4V Batteries.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/900-3617_image_1_dual-battery-bracket_gm-dc-cable.jpg",
+   "url": "https://www.litepanels.com/en/product/gemini-dual-battery-bracket-gold-mount-with-xlr-cable/",
+   "full": [
+    "Powers Gemini 2×1 with 2 Gold Mount 14.4V Batteries."
+   ]
+  },
+  {
+   "id": "lp-900-3621",
+   "name": "Soft Carry Case for Gemini 2x1",
+   "type": "Case",
+   "sku": "900-3621",
+   "fits": [
+    "lp-gemini-2x1-soft",
+    "lp-gemini-2x1-hard"
+   ],
+   "src": "guide",
+   "desc": "Soft Carry Case Gemini 2×1.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/900-3621_image_1_soft-carry-case-gemini-2x1-1.jpg",
+   "url": "https://www.litepanels.com/en/product/soft-carry-case-gemini-2x1/"
+  },
+  {
+   "id": "lp-900-3615",
+   "name": "Road Case for Gemini 2x1",
+   "type": "Case",
+   "sku": "900-3615",
+   "fits": [
+    "lp-gemini-2x1-soft",
+    "lp-gemini-2x1-hard"
+   ],
+   "src": "guide",
+   "desc": "Anvil style case, fits one Gemini fixture with yoke.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/900-3615_image_1_road-case-gemini.jpg",
+   "url": "https://www.litepanels.com/en/product/road-case-gemini/",
+   "full": [
+    "Anvil style case, fits one Gemini fixture with yoke."
+   ]
+  },
+  {
+   "id": "lp-900-3614",
+   "name": "Fixture Cover for Gemini 2x1",
+   "type": "Case",
+   "sku": "900-3614",
+   "fits": [
+    "lp-gemini-2x1-soft",
+    "lp-gemini-2x1-hard"
+   ],
+   "src": "guide",
+   "desc": "Fixture cover to protect Gemini from dust and elements.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/900-3614_image_1_gemini-2x1-fixture-cover.jpg",
+   "url": "https://www.litepanels.com/en/product/fixture-cover-gemini/",
+   "full": [
+    "Fixture cover to protect Gemini from dust and elements."
+   ]
+  },
+  {
+   "id": "lp-900-3601",
+   "name": "Gemini Wireless DMX Dongle (CRMX)",
+   "type": "Control",
+   "sku": "900-3601",
+   "fits": [
+    "lp-gemini-1x1-soft",
+    "lp-gemini-1x1-hard",
+    "lp-gemini-2x1-soft",
+    "lp-gemini-2x1-hard"
+   ],
+   "src": "guide",
+   "desc": "This Wireless DMX Dongle is a plug-in accessory compatible with Gemini 2×1 and Gemini 1×1.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/900-3601_image_1_gemini-wdmx.jpg",
+   "url": "https://www.litepanels.com/en/product/gemini-wireless-dmx-dongle/",
+   "full": [
+    "This Wireless DMX Dongle is a plug-in accessory compatible with Gemini 2×1 and Gemini 1×1. It receives DMX signals from an optional CRMX LumenRadio transmitter or transceiver.",
+    "DMX Receiver, works with all CRMX Lumen Radio transmitters"
+   ],
+   "feat": [
+    [
+     "",
+     "Receives DMX512 wirelessly"
+    ],
+    [
+     "",
+     "Low Lag Time"
+    ],
+    [
+     "",
+     "Plug and Play Operation"
+    ]
+   ]
+  },
+  {
+   "id": "lp-411-0055",
+   "name": "Gemini AC Power Cable — EU",
+   "type": "Cable",
+   "sku": "411-0055",
+   "fits": [
+    "lp-gemini-1x1-soft",
+    "lp-gemini-1x1-hard",
+    "lp-gemini-2x1-soft",
+    "lp-gemini-2x1-hard"
+   ],
+   "src": "guide",
+   "desc": "3m cable for connecting Gemini to EU AC Power Mains.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/411-0055_image_1_cable-gemini-eu-ac-power.jpg",
+   "url": "https://www.litepanels.com/en/product/cable-assembly-gemini-eu-ac-power/",
+   "full": [
+    "3m cable for connecting Gemini to EU AC Power Mains."
+   ]
+  },
+  {
+   "id": "lp-411-0056",
+   "name": "Gemini AC Power Cable — US",
+   "type": "Cable",
+   "sku": "411-0056",
+   "fits": [
+    "lp-gemini-1x1-soft",
+    "lp-gemini-1x1-hard",
+    "lp-gemini-2x1-soft",
+    "lp-gemini-2x1-hard"
+   ],
+   "src": "guide",
+   "desc": "3m cable for connecting Gemini to US AC Power Mains.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/411-0056_image_1_cable-gemini-us-ac-power.jpg",
+   "url": "https://www.litepanels.com/en/product/cable-assembly-gemini-us-ac-power/",
+   "full": [
+    "3m cable for connecting Gemini to US AC Power Mains."
+   ]
+  },
+  {
+   "id": "lp-411-0057",
+   "name": "Gemini AC Power Cable — UK",
+   "type": "Cable",
+   "sku": "411-0057",
+   "fits": [
+    "lp-gemini-1x1-soft",
+    "lp-gemini-1x1-hard",
+    "lp-gemini-2x1-soft",
+    "lp-gemini-2x1-hard"
+   ],
+   "src": "guide",
+   "desc": "3m cable for connecting Gemini to UK AC Power Mains.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/411-0057_image_1_gemini-power-con-eu.jpg",
+   "url": "https://www.litepanels.com/en/product/cable-assembly-gemini-uk-ac-power/",
+   "full": [
+    "3m cable for connecting Gemini to UK AC Power Mains."
+   ]
+  },
+  {
+   "id": "lp-411-0059",
+   "name": "Gemini AC Power Cable — bare ends",
+   "type": "Cable",
+   "sku": "411-0059",
+   "fits": [
+    "lp-gemini-1x1-soft",
+    "lp-gemini-1x1-hard",
+    "lp-gemini-2x1-soft",
+    "lp-gemini-2x1-hard"
+   ],
+   "src": "guide",
+   "desc": "This 3m/ 10' powerCON TRUE 1 to Bare ends Cable power the Litepanels Gemini.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/411-0059_image_1_gemini-power-con-eu-ac-power-cable.jpg",
+   "url": "https://www.litepanels.com/en/product/cable-assembly-gemini-eu-ac-bare-ends/",
+   "full": [
+    "This 3m/ 10' powerCON TRUE 1 to Bare ends Cable power the Litepanels Gemini.",
+    "• powerCON TRUE1 Connector • Mains Connector • Insulated rubber cable"
+   ]
+  },
+  {
+   "id": "lp-410-0086",
+   "name": "Gemini AC Power Thru Cable — US",
+   "type": "Cable",
+   "sku": "410-0086",
+   "fits": [
+    "lp-gemini-1x1-soft",
+    "lp-gemini-1x1-hard",
+    "lp-gemini-2x1-soft",
+    "lp-gemini-2x1-hard"
+   ],
+   "src": "guide",
+   "desc": "Connect (daisy chain) up to 4 Gemini Panels using 210-120V Power with this cable.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/410-0086_image_1_gemini-cable-assembly-us-ac.jpg",
+   "url": "https://www.litepanels.com/en/product/cable-assembly-gemini-us-ac-power-thru/",
+   "full": [
+    "Connect (daisy chain) up to 4 Gemini Panels using 210-120V Power with this cable."
+   ]
+  },
+  {
+   "id": "lp-410-0096",
+   "name": "Gemini AC Power Thru Cable — EU",
+   "type": "Cable",
+   "sku": "410-0096",
+   "fits": [
+    "lp-gemini-1x1-soft",
+    "lp-gemini-1x1-hard",
+    "lp-gemini-2x1-soft",
+    "lp-gemini-2x1-hard"
+   ],
+   "src": "guide",
+   "desc": "For connecting (daisy chain) up to 4 Gemini Panels using 220-240V Power.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/410-0096_image_1_cable-assembly-gemini-eu-power-thru.jpg",
+   "url": "https://www.litepanels.com/en/product/cable-assembly-gemini-eu-ac-power-thru/",
+   "full": [
+    "For connecting (daisy chain) up to 4 Gemini Panels using 220-240V Power."
+   ]
+  },
+  {
+   "id": "lp-410-0095",
+   "name": "Gemini XLR Battery Cable",
+   "type": "Cable",
+   "sku": "410-0095",
+   "fits": [
+    "lp-gemini-1x1-soft",
+    "lp-gemini-1x1-hard",
+    "lp-gemini-2x1-soft",
+    "lp-gemini-2x1-hard"
+   ],
+   "src": "guide",
+   "desc": "3 pin XLR male connector to 3 pin XLR female.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/410-0095_image_1_gemini-power-cable-10ft.jpg",
+   "url": "https://www.litepanels.com/en/product/cable-assembly-gemini-xlr-battery/",
+   "full": [
+    "3 pin XLR male connector to 3 pin XLR female. Power rated connectors and cable transfers power from a battery source (ie Anton/Bauer VCLX) to the Litepanels Gemini",
+    "• 3-Pin XLR Male to 3-Pin XLR Female • Connects 28V 3-Pin XLR Output to Input"
+   ]
+  },
+  {
+   "id": "lp-g1x1-snapbag",
+   "name": "SnapBag Softbox for Gemini 1x1",
+   "type": "Softbox",
+   "sku": "900-3722",
+   "mount": "Gemini 1x1",
+   "desc": "The Snapbag Softbox for Gemini 1×1 from Litepanels fits directly on the light without a speedring and softens the specular quality of the LEDs while its silver interior maintains the highest possible output.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/1_snapbag-softbox-gemini-1x1-hard-with-removable-baffle_01.jpg",
+   "url": "https://www.litepanels.com/en/product/snapbag-softbox-gemini-1x1-with-removable-baffle/",
+   "full": [
+    "The Snapbag Softbox for Gemini 1×1 from Litepanels fits directly on the light without a speedring and softens the specular quality of the LEDs while its silver interior maintains the highest possible output. The removable baffle spreads the light’s beam to all corners of the front diffusion to help create an even soft source. The Snapbag gets its name from its pop-up design, has a removable front diffuser, removeable baffle and accepts grids."
+   ],
+   "feat": [
+    [
+     "",
+     "Softens the LEDs output"
+    ],
+    [
+     "",
+     "Can be used with optional cloth set and Snapgrid for added control"
+    ],
+    [
+     "",
+     "Included Baffle spreads the light to all corners of the included diffusion cloth"
+    ],
+    [
+     "",
+     "Velcro Straps secure to the Light"
+    ],
+    [
+     "",
+     "No Speedring required"
+    ]
+   ]
+  },
+  {
+   "id": "lp-900-3720",
+   "name": "SnapGrid 40° for Gemini 1x1 SnapBag",
+   "type": "Grid",
+   "sku": "900-3720",
+   "for": [
+    "lp-g1x1-snapbag"
+   ],
+   "desc": "Featuring a snap-open design for fast setup, the Snapgrid for Gemini 1×1 Snapbag from Litepanels narrows the Gemini’s 93-degree beam angle to 40 degrees to direct the light to specific areas and eliminate spill light.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/900-3720_image_1_grid_for_snapbag_astra_hiliod12t12.jpg",
+   "url": "https://www.litepanels.com/en/product/snapgrid-40-deg-eggcrate-for-gemini-1x1-snapbag/",
+   "full": [
+    "Featuring a snap-open design for fast setup, the Snapgrid for Gemini 1×1 Snapbag from Litepanels narrows the Gemini’s 93-degree beam angle to 40 degrees to direct the light to specific areas and eliminate spill light. This version of the Snapgrid mounts onto the Gemini Snapbag."
+   ]
+  },
+  {
+   "id": "lp-900-3719",
+   "name": "SnapBag Cloth Set for Gemini 1x1 (¼, ½, Full)",
+   "type": "Diffusion",
+   "sku": "900-3719",
+   "for": [
+    "lp-g1x1-snapbag"
+   ],
+   "desc": "The Snapbag Diffusion Cloth Set for Gemini 1×1 from Litepanels replaces the front diffuser that ships with the Snapbag, offering diffusion and contrast options.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/900-3719_image_1_3_piece_diffusion.jpg",
+   "url": "https://www.litepanels.com/en/product/snapbag-cloth-set-gemini-1x1-1-4-1-2-full/",
+   "full": [
+    "The Snapbag Diffusion Cloth Set for Gemini 1×1 from Litepanels replaces the front diffuser that ships with the Snapbag, offering diffusion and contrast options. The set includes 1/4, 1/2 and full diffusion cloths."
+   ]
+  },
+  {
+   "id": "lp-g1x1-snapgrid",
+   "name": "SnapGrid 40° for Gemini 1x1 (direct fit)",
+   "type": "Grid",
+   "sku": "900-3717",
+   "mount": "Gemini 1x1",
+   "desc": "Featuring a snap-open design for fast setup, the Snapgrid for Gemini 1×1 from Litepanels narrows the Gemini’s 95-degree beam angle to 40 degrees to direct the light to specific areas and eliminate spill light.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/900-3717_image_1_snapgrid-40-deg-eggcrate-for-gemini-1x1-fixture-01.jpg",
+   "url": "https://www.litepanels.com/en/product/snapgrid-40-deg-eggcrate-for-gemini-1x1-fixture/",
+   "full": [
+    "Featuring a snap-open design for fast setup, the Snapgrid for Gemini 1×1 from Litepanels narrows the Gemini’s 95-degree beam angle to 40 degrees to direct the light to specific areas and eliminate spill light. This version of the Snapgrid mounts directly onto the Gemini 1×1."
+   ]
+  },
+  {
+   "id": "lp-g1x1-barndoors",
+   "name": "4-Way Barn Doors for Gemini 1x1",
+   "type": "Barn doors",
+   "sku": "900-3701",
+   "mount": "Gemini 1x1",
+   "desc": "Made exclusively for the Gemini 1×1 panel, these Litepanels Barndoors have four leaves, any combination of which can be swung into the light beam’s path to control what part of the subject gets light and what part doesn’t.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/900-3701_image_1_barn-door-gemini-1x1-1.jpg",
+   "url": "https://www.litepanels.com/en/product/barn-doors-4-way-gemini-1x1/",
+   "full": [
+    "Made exclusively for the Gemini 1×1 panel, these Litepanels Barndoors have four leaves, any combination of which can be swung into the light beam’s path to control what part of the subject gets light and what part doesn’t."
+   ]
+  },
+  {
+   "id": "lp-g1x1-honeycomb",
+   "name": "Honeycomb 60° for Gemini 1x1",
+   "type": "Grid",
+   "sku": "900-3702",
+   "mount": "Gemini 1x1",
+   "desc": "The Honeycomb Grid for Gemini 1×1 Soft panel from Litepanels narrows the Gemini’s 95-degree beam angle to 60 degrees to direct the light to specific areas and eliminate spill light.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/900-3702_image_1_honeycomb-60-deg-gemini-1x1-1.jpg",
+   "url": "https://www.litepanels.com/en/product/honeycomb-60-deg-gemini-1x1/",
+   "full": [
+    "The Honeycomb Grid for Gemini 1×1 Soft panel from Litepanels narrows the Gemini’s 95-degree beam angle to 60 degrees to direct the light to specific areas and eliminate spill light."
+   ]
+  },
+  {
+   "id": "lp-g1x1-intensifier",
+   "name": "Intensifier for Gemini 1x1",
+   "type": "Reflector",
+   "sku": "900-3710",
+   "mount": "Gemini 1x1",
+   "desc": "Gemini 1×1 Intensifier.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/01_intensifier-for-gemini-1x1_01.jpg",
+   "url": "https://www.litepanels.com/en/product/gemini-1x1-intensifier/"
+  },
+  {
+   "id": "lp-900-3707",
+   "name": "Gemini 1x1 Diffuser — Heavy",
+   "type": "Diffusion",
+   "sku": "900-3707",
+   "fits": [
+    "lp-gemini-1x1-hard"
+   ],
+   "src": "guide",
+   "desc": "Interchangeable diffuser, fits on face of Gemini 1×1 Soft Panel to provide even more soft light.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/900-3707_image_1_gemini-1x1-diffuser.jpg",
+   "url": "https://www.litepanels.com/en/product/gemini-1x1-diffuser-heavy/",
+   "full": [
+    "Interchangeable diffuser, fits on face of Gemini 1×1 Soft Panel to provide even more soft light."
+   ]
+  },
+  {
+   "id": "lp-900-3708",
+   "name": "Gemini 1x1 Diffuser — Medium",
+   "type": "Diffusion",
+   "sku": "900-3708",
+   "fits": [
+    "lp-gemini-1x1-hard"
+   ],
+   "src": "guide",
+   "desc": "Interchangeable diffuser, fits on face of Gemini 1×1 Soft Panel to provide soft, even light (standard on all Gemini 1×1 Soft Panels).",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/900-3708_image_1_gemini-1x1-diffuser-medium.jpg",
+   "url": "https://www.litepanels.com/en/product/gemini-1x1-diffuser-medium/",
+   "full": [
+    "Interchangeable diffuser, fits on face of Gemini 1×1 Soft Panel to provide soft, even light (standard on all Gemini 1×1 Soft Panels)."
+   ]
+  },
+  {
+   "id": "lp-900-3709",
+   "name": "Gemini 1x1 Diffuser — Lite",
+   "type": "Diffusion",
+   "sku": "900-3709",
+   "fits": [
+    "lp-gemini-1x1-hard"
+   ],
+   "src": "guide",
+   "desc": "Interchangeable diffuser, fits on face of Gemini 1×1 Soft Panel to provide a lighter diffusion level and more light output.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/900-3709_image_1_gemini-1x1-diffuser.jpg",
+   "url": "https://www.litepanels.com/en/product/gemini-1x1-diffuser-lite/",
+   "full": [
+    "Interchangeable diffuser, fits on face of Gemini 1×1 Soft Panel to provide a lighter diffusion level and more light output."
+   ]
+  },
+  {
+   "id": "lp-900-3718",
+   "name": "Gemini 1x1 Pole-Operated Yoke",
+   "type": "Rigging",
+   "sku": "900-3718",
+   "fits": [
+    "lp-gemini-1x1-soft",
+    "lp-gemini-1x1-hard"
+   ],
+   "src": "guide",
+   "desc": "Made exclusively for Litepanels Gemini 1×1, the Pole Operated Yoke allows lights hung overhead on a pipe or grid to have their panning and tilting adjustments made from below using a separately purchased pole.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/900-3718_image_1_1x1_pole_assisted_yoke.jpg",
+   "url": "https://www.litepanels.com/en/product/gemini-1x1-pole-operated-yoke/",
+   "full": [
+    "Made exclusively for Litepanels Gemini 1×1, the Pole Operated Yoke allows lights hung overhead on a pipe or grid to have their panning and tilting adjustments made from below using a separately purchased pole."
+   ]
+  },
+  {
+   "id": "lp-900-3705",
+   "name": "Dual Gemini 1x1 Array Kit with Yoke",
+   "type": "Rigging",
+   "sku": "900-3705",
+   "fits": [
+    "lp-gemini-1x1-soft",
+    "lp-gemini-1x1-hard"
+   ],
+   "src": "guide",
+   "desc": "The sturdy metal Dual Gemini 1×1 Array Kit with Yoke contains a yoke, bracket, and hardware to support two Gemini light fixtures in a side-by-side 1×2 configuration for use as a single large light source measuring approximately…",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/1_dual-gemini-1x1-array-kit-with-yoke_01.jpg",
+   "url": "https://www.litepanels.com/en/product/dual-gemini-1x1-array-kit-with-yoke/",
+   "full": [
+    "The sturdy metal Dual Gemini 1×1 Array Kit with Yoke contains a yoke, bracket, and hardware to support two Gemini light fixtures in a side-by-side 1×2 configuration for use as a single large light source measuring approximately 12.6 x 25.5″. Light output is doubled when the fixtures are combined, with a daylight output of 1,228 lux at 10ft/3m (5,600K) for a Gemini 1×1 Soft array, and 6,046 lux at 10ft/3m (5,600K) for a Gemini 1×1 Hard array. Gemini 1×1 fixtures are not included."
+   ]
+  },
+  {
+   "id": "lp-900-3706",
+   "name": "Quad Gemini 1x1 Array Kit with Yoke",
+   "type": "Rigging",
+   "sku": "900-3706",
+   "fits": [
+    "lp-gemini-1x1-soft",
+    "lp-gemini-1x1-hard"
+   ],
+   "src": "guide",
+   "desc": "The Quad Gemini 1×1 Array Kit with Yoke for Gemini 1×1 from Litepanels allows four Gemini 1×1 panels to be mounted together in a 2 x 2 configuration.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/1_quad-gemini-1x1-array-kit-with-yoke_01.jpg",
+   "url": "https://www.litepanels.com/en/product/quad-gemini-1x1-array-kit-with-yoke/",
+   "full": [
+    "The Quad Gemini 1×1 Array Kit with Yoke for Gemini 1×1 from Litepanels allows four Gemini 1×1 panels to be mounted together in a 2 x 2 configuration. The yoke has a TVMP receiver to mount to either a baby pin or fit into a junior pin (1 1/8 in) receiver."
+   ]
+  },
+  {
+   "id": "lp-900-3704",
+   "name": "Gemini 1x1 Battery Bracket — V-Mount",
+   "type": "Power",
+   "sku": "900-3704",
+   "fits": [
+    "lp-gemini-1x1-soft",
+    "lp-gemini-1x1-hard"
+   ],
+   "src": "guide",
+   "desc": "Battery Bracket with cable to be used with (1) 14.4V “V” Mount Battery.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/900-3704_image_1_battery-plate-v-mount-gemini-1x1-1.jpg",
+   "url": "https://www.litepanels.com/en/product/battery-bracket-v-mount-gemini-1x1/",
+   "full": [
+    "Battery Bracket with cable to be used with (1) 14.4V “V” Mount Battery. Fits on Gemini 1×1 yoke or directly on fixture."
+   ]
+  },
+  {
+   "id": "lp-900-3703",
+   "name": "Gemini 1x1 Battery Bracket — Gold Mount",
+   "type": "Power",
+   "sku": "900-3703",
+   "fits": [
+    "lp-gemini-1x1-soft",
+    "lp-gemini-1x1-hard"
+   ],
+   "src": "guide",
+   "desc": "Battery Bracket with cable to be used with (1) 14.4V Gold Mount Battery.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/900-3703_image_1_battery-plate-gold-mount-gemini-1x1-1.jpg",
+   "url": "https://www.litepanels.com/en/product/battery-bracket-gold-mount-gemini-1x1/",
+   "full": [
+    "Battery Bracket with cable to be used with (1) 14.4V Gold Mount Battery. Fits on Gemini 1×1 yoke or directly on fixture."
+   ]
+  },
+  {
+   "id": "lp-900-3732",
+   "name": "2× 26V 240Wh Gold Mount Plus Battery Set (Dual Array)",
+   "type": "Power",
+   "sku": "900-3732",
+   "fits": [
+    "lp-gemini-1x1-hard"
+   ],
+   "src": "guide",
+   "desc": "The ultimate portable power for a Gemini Dual Array.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/1_2x-26v-240wh-battery-set-for-dual-array-light-kit-gold-mount_01.jpg",
+   "url": "https://www.litepanels.com/en/product/2x-26v-240wh-battery-set-for-dual-array-light-kit-gold-mount-plus/",
+   "full": [
+    "The ultimate portable power for a Gemini Dual Array. The 2x 26V 240Wh kit contains 2x Anton/Bauer Dionic 26V 240Wh Gold Mount Plus batteries and 2x Anton/Bauer 26V Gold Mount Plus Dual Mounting Plates to power two Gemini panels at full intensity for longer."
+   ],
+   "feat": [
+    [
+     "",
+     "One battery powers each Gemini 1×1 up to 75 mins run time at 100% intensity"
+    ],
+    [
+     "",
+     "One battery powers each Gemini 2×1 up to 44 mins run time at 100% intensity"
+    ]
+   ]
+  },
+  {
+   "id": "lp-900-3734",
+   "name": "4× 26V 240Wh Gold Mount Plus Battery Set (Dual Array)",
+   "type": "Power",
+   "sku": "900-3734",
+   "fits": [
+    "lp-gemini-1x1-hard"
+   ],
+   "src": "guide",
+   "desc": "The ultimate portable power for a Gemini Dual Array.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/1_4x-26v-240wh-battery-set-for-dual-array-light-kit-gold-mount_01.jpg",
+   "url": "https://www.litepanels.com/en/product/4x-26v-240wh-battery-set-for-dual-array-light-kit-gold-mount-plus/",
+   "full": [
+    "The ultimate portable power for a Gemini Dual Array. The 4x 26V 240Wh kit contains 4x Anton/Bauer Dionic 26V 240Wh Gold Mount Plus batteries and 2x Anton/Bauer 26V Gold Mount Plus Dual Mounting Plates to power two Gemini panels at full intensity for longer."
+   ],
+   "feat": [
+    [
+     "",
+     "Two batteries power each Gemini 1×1 up to 144 mins run time at 100% intensity"
+    ],
+    [
+     "",
+     "Two batteries power each Gemini 2×1 up to 88 mins run time at 100% intensity"
+    ]
+   ]
+  },
+  {
+   "id": "lp-900-3736",
+   "name": "8× 26V 240Wh Gold Mount Plus Battery Set (Quad Array)",
+   "type": "Power",
+   "sku": "900-3736",
+   "fits": [
+    "lp-gemini-1x1-hard"
+   ],
+   "src": "guide",
+   "desc": "The ultimate portable power for a Gemini Quad Array.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/1_8x-26v-240wh-battery-set-for-quad-array-light-kit-gold-mount_01.jpg",
+   "url": "https://www.litepanels.com/en/product/8x-26v-240wh-battery-set-for-quad-array-light-kit-gold-mount-plus/",
+   "full": [
+    "The ultimate portable power for a Gemini Quad Array. The 8x 26V 240Wh kit contains 8x Anton/Bauer Dionic 26V 240Wh Gold Mount Plus batteries and 4x Anton/Bauer 26V Gold Mount Plus Dual Mounting Plates to power four Gemini panels at full intensity for longer."
+   ],
+   "feat": [
+    [
+     "",
+     "Two batteries power each Gemini 1×1 up to 144 mins run time at 100% intensity"
+    ],
+    [
+     "",
+     "Two batteries power each Gemini 2×1 up to 88 mins run time at 100% intensity"
+    ]
+   ]
+  },
+  {
+   "id": "lp-710-0032",
+   "name": "powerCON AC Adapter for Gemini 1x1 Soft",
+   "type": "Power",
+   "sku": "710-0032",
+   "fits": [
+    "lp-gemini-1x1-soft"
+   ],
+   "src": "guide",
+   "desc": "Provide AC power to a Litepanels Gemini 1×1 Soft RGBWW LED Panel with powerCON cables using the powerCON AC adapter.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/gemini-1x1-ac-power-supply-powercon-connector.png",
+   "url": "https://www.litepanels.com/en/product/powercon-ac-adapter-for-gemini-1x1-soft-rgbww-led-panel/",
+   "full": [
+    "Provide AC power to a Litepanels Gemini 1×1 Soft RGBWW LED Panel with powerCON cables using the powerCON AC adapter. The adapter allows a powerCON cable to be plugged into the IEC connector on the Litepanels Gemini 1×1 Soft RGBWW LED Panel power supply unit. Also, secure it to the yoke with a separate mounting plate for a clean, unobtrusive installation."
+   ]
+  },
+  {
+   "id": "lp-900-3714",
+   "name": "Hard Case for Gemini 1x1",
+   "type": "Case",
+   "sku": "900-3714",
+   "fits": [
+    "lp-gemini-1x1-soft",
+    "lp-gemini-1x1-hard"
+   ],
+   "src": "guide",
+   "desc": "The Litepanels Hard Case for the Gemini 1×1 Panel with Yoke is a sturdy waterproof Pelican case made for storage and transport of one Gemini fixture with its yoke and accessories or two Gemini 1×1 Panels.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/900-3714_image_1_duo-travel-case.jpg",
+   "url": "https://www.litepanels.com/en/product/hard-case-gemini-1x1/",
+   "full": [
+    "The Litepanels Hard Case for the Gemini 1×1 Panel with Yoke is a sturdy waterproof Pelican case made for storage and transport of one Gemini fixture with its yoke and accessories or two Gemini 1×1 Panels."
+   ]
+  },
+  {
+   "id": "lp-900-3715",
+   "name": "Traveler Case Trio for Astra and Gemini 1x1",
+   "type": "Case",
+   "sku": "900-3715",
+   "fits": [
+    "lp-gemini-1x1-soft",
+    "lp-gemini-1x1-hard",
+    "lp-astra-6x"
+   ],
+   "src": "guide",
+   "desc": "Crushproof.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/traveler-case-trio-astra-and-gemini-1x1-1.png",
+   "url": "https://www.litepanels.com/en/product/traveler-case-trio-for-astra-family-and-gemini-1x1/",
+   "full": [
+    "Crushproof. Dustproof. Waterproof. The Litepanels Trio Case is a Pelican Storm iM3075 Case with a custom-designed cut foam interior to fit three Astra Family LED Panels or three Gemini 1×1 LED Panels and accessories.",
+    "The ultimate in transportation or storage protection for your lights, this virtually unbreakable injection-molded case is made from dent-resistant, shatter-resistant, HPX high-performance resin. The tough, air-tight and water-tight case is remarkably light and features three double-layered, soft-grip handles in addition to a retractable telescoping handle and rugged in-line wheels to make transportation easy."
+   ]
+  },
+  {
+   "id": "lp-900-3521",
+   "name": "Carry Case for one Astra or Gemini 1x1",
+   "type": "Case",
+   "sku": "900-3521",
+   "fits": [
+    "lp-gemini-1x1-soft",
+    "lp-gemini-1x1-hard",
+    "lp-astra-6x"
+   ],
+   "src": "guide",
+   "desc": "Comfortably and securely transport one Astra or Gemini 1×1 fixture with yoke, power supply and gels.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/900-3521_image_1_image-2.jpg",
+   "url": "https://www.litepanels.com/en/product/light-carry-case-for-1-astra-or-1-gemini-1x1/",
+   "full": [
+    "Comfortably and securely transport one Astra or Gemini 1×1 fixture with yoke, power supply and gels."
+   ]
+  },
+  {
+   "id": "lp-900-3509",
+   "name": "Fixture Cover for Astra and Gemini 1x1",
+   "type": "Case",
+   "sku": "900-3509",
+   "fits": [
+    "lp-gemini-1x1-soft",
+    "lp-gemini-1x1-hard",
+    "lp-astra-6x"
+   ],
+   "src": "guide",
+   "desc": "With a clear plastic front to allow fixture operation in damp or dusty conditions.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/900-3509_image_1_astra-fixture-cover-back.jpg",
+   "url": "https://www.litepanels.com/en/product/fixture-cover-for-astra-gemini-1x1/",
+   "full": [
+    "With a clear plastic front to allow fixture operation in damp or dusty conditions."
+   ]
+  },
+  {
+   "id": "lp-aip-half-snapbag",
+   "name": "SnapBag Softbox for Astra IP Half",
+   "type": "Softbox",
+   "sku": "937-0001",
+   "mount": "Astra IP Half",
+   "desc": "The Astra IP Snapbag Softbox is engineered by modifier experts DoP Choice and uses a rapid mounting design that fits directly onto the fixture.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2024/04/LP_937-0001_Astra-IP-Half-Snapbag-Softbox_01.jpg",
+   "url": "https://www.litepanels.com/en/product/astra-ip-half-snapbag-softbox/",
+   "full": [
+    "The Astra IP Snapbag Softbox is engineered by modifier experts DoP Choice and uses a rapid mounting design that fits directly onto the fixture. The Snapbag’s high-intensity silver fabric interior maximises output through a 1/2 diffusion cloth that attaches using Velcro to prevent any light leaks.",
+    "This Snapbag Softbox is compatible with the Astra IP Half only. It folds flat when not in use and comes with a protective bag. Optional Snapgrids are available."
+   ],
+   "feat": [
+    [
+     "",
+     "Softbox with 1/2 diffusion cloth"
+    ],
+    [
+     "",
+     "Direct fit to fixture with rapid mounting design"
+    ],
+    [
+     "",
+     "Includes storage bag"
+    ]
+   ]
+  },
+  {
+   "id": "lp-aip-1x1-snapbag",
+   "name": "SnapBag Softbox for Astra IP 1x1",
+   "type": "Softbox",
+   "sku": "937-0002",
+   "mount": "Astra IP 1x1",
+   "desc": "The Astra IP Snapbag Softbox is engineered by modifier experts DoP Choice and uses a rapid mounting design that fits directly onto the fixture.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2024/04/LP_937-0002_Astra-IP-1x1-Snapbag-Softbox_01.jpg",
+   "url": "https://www.litepanels.com/en/product/astra-ip-1x1-snapbag-softbox/",
+   "full": [
+    "The Astra IP Snapbag Softbox is engineered by modifier experts DoP Choice and uses a rapid mounting design that fits directly onto the fixture. The Snapbag’s high-intensity silver fabric interior maximises output through a 1/2 diffusion cloth that attaches using Velcro to prevent any light leaks.",
+    "This Snapbag Softbox is compatible with the Astra IP 1×1 only. It folds flat when not in use and comes with a protective bag. Optional Snapgrids are available."
+   ],
+   "feat": [
+    [
+     "",
+     "Softbox with 1/2 diffusion cloth"
+    ],
+    [
+     "",
+     "Direct fit to fixture with rapid mounting design"
+    ],
+    [
+     "",
+     "Includes storage bag"
+    ]
+   ]
+  },
+  {
+   "id": "lp-aip-2x1-snapbag",
+   "name": "SnapBag Softbox for Astra IP 2x1",
+   "type": "Softbox",
+   "sku": "937-0003",
+   "mount": "Astra IP 2x1",
+   "desc": "The Astra IP Snapbag Softbox is engineered by modifier experts DoP Choice and uses a rapid mounting design that fits directly onto the fixture.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2024/04/LP_937-0003_Astra-IP-2x1-Snapbag-Softbox_01.jpg",
+   "url": "https://www.litepanels.com/en/product/astra-ip-2x1-snapbag-softbox/",
+   "full": [
+    "The Astra IP Snapbag Softbox is engineered by modifier experts DoP Choice and uses a rapid mounting design that fits directly onto the fixture. The Snapbag’s high-intensity silver fabric interior maximises output through a 1/2 diffusion cloth that attaches using Velcro to prevent any light leaks.",
+    "This Snapbag Softbox is compatible with the Astra IP 2×1 only. It folds flat when not in use and comes with a protective bag. Optional Snapgrids are available."
+   ],
+   "feat": [
+    [
+     "",
+     "Softbox with 1/2 diffusion cloth"
+    ],
+    [
+     "",
+     "Direct fit to fixture with rapid mounting design"
+    ],
+    [
+     "",
+     "Includes storage bag"
+    ]
+   ]
+  },
+  {
+   "id": "lp-937-0004",
+   "name": "SnapGrid 40° for Astra IP Half SnapBag",
+   "type": "Grid",
+   "sku": "937-0004",
+   "for": [
+    "lp-aip-half-snapbag"
+   ],
+   "desc": "Featuring a snap-open design for fast setup, the Snapgrid Eggcrate for the Astra IP Half Snapbag Softbox narrows the beam to 40 degrees to direct the softened light and eliminate spill.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2024/04/LP_937-0004_40deg-Snapgrid-Eggcrate-for-Snapbag-Softbox-for-Astra-IP-Half_01.jpg",
+   "url": "https://www.litepanels.com/en/product/40-snapgrid-eggcrate-for-snapbag-softbox-for-astra-ip-half/",
+   "full": [
+    "Featuring a snap-open design for fast setup, the Snapgrid Eggcrate for the Astra IP Half Snapbag Softbox narrows the beam to 40 degrees to direct the softened light and eliminate spill.",
+    "Engineered by modifier experts DoP Choice this Snapgrid Eggcrate mounts onto the interior lip of the Astra Half Snapbag Softbox (937-0001). It folds flat when not in use and comes with a protective bag. Direct fit Snapgrids for Astra IP are also available."
+   ],
+   "feat": [
+    [
+     "",
+     "40˚ Eggcrate for Astra IP Half Softbox"
+    ],
+    [
+     "",
+     "Snap-open design for fast setup"
+    ],
+    [
+     "",
+     "Includes storage bag"
+    ]
+   ]
+  },
+  {
+   "id": "lp-937-0005",
+   "name": "SnapGrid 40° for Astra IP 2x1 SnapBag",
+   "type": "Grid",
+   "sku": "937-0005",
+   "for": [
+    "lp-aip-2x1-snapbag"
+   ],
+   "desc": "Featuring a snap-open design for fast setup, the Snapgrid Eggcrate for the Astra IP 2×1 Snapbag Softbox narrows the beam to 40 degrees to direct the softened light and eliminate spill.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2024/04/LP_937-0005_40deg-Snapgrid-Eggcrate-for-Snapbag-Softbox-for-Astra-IP-2x1_02.jpg",
+   "url": "https://www.litepanels.com/en/product/40-snapgrid-eggcrate-for-snapbag-softbox-for-astra-ip-2x1/",
+   "full": [
+    "Featuring a snap-open design for fast setup, the Snapgrid Eggcrate for the Astra IP 2×1 Snapbag Softbox narrows the beam to 40 degrees to direct the softened light and eliminate spill.",
+    "Engineered by modifier experts DoP Choice this Snapgrid Eggcrate mounts onto the interior lip of the Astra 2×1 Snapbag Softbox (937-0003). It folds flat when not in use and comes with a protective bag. Direct fit Snapgrids for Astra IP are also available."
+   ],
+   "feat": [
+    [
+     "",
+     "40˚ Eggcrate for Astra IP 2×1 Softbox"
+    ],
+    [
+     "",
+     "Snap-open design for fast setup"
+    ],
+    [
+     "",
+     "Includes storage bag"
+    ]
+   ]
+  },
+  {
+   "id": "lp-aip-half-snapgrid",
+   "name": "SnapGrid for Astra IP Half (direct fit)",
+   "type": "Grid",
+   "sku": "937-0006",
+   "mount": "Astra IP Half",
+   "desc": "Featuring a snap-open design for fast setup, the Snapgrid Eggcrate for Astra IP directs the light output and eliminates light spill.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2024/03/LP_937-0006_Snapgrid-direct-fit-for-Astra-IP-Half-01.jpg",
+   "url": "https://www.litepanels.com/en/product/snapgrid-direct-fit-for-astra-ip-half/",
+   "full": [
+    "Featuring a snap-open design for fast setup, the Snapgrid Eggcrate for Astra IP directs the light output and eliminates light spill. This version of the Snapgrid mounts directly onto the Astra IP Half only.",
+    "Engineered by modifier experts DoP Choice, the Snapgrid folds flat when not in use and comes with a protective bag."
+   ],
+   "feat": [
+    [
+     "",
+     "Direct fit Eggcrate for Astra IP (Half, 1×1, or 2×1)"
+    ],
+    [
+     "",
+     "Snap-open design for fast setup"
+    ],
+    [
+     "",
+     "Includes storage bag"
+    ]
+   ]
+  },
+  {
+   "id": "lp-aip-1x1-snapgrid",
+   "name": "SnapGrid for Astra IP 1x1 (direct fit)",
+   "type": "Grid",
+   "sku": "937-0007",
+   "mount": "Astra IP 1x1",
+   "desc": "Featuring a snap-open design for fast setup, the Snapgrid Eggcrate for Astra IP directs the light output and eliminates light spill.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2024/04/LP_937-0007_Snapgrid-direct-fit-for-Astra-IP-01.jpg",
+   "url": "https://www.litepanels.com/en/product/snapgrid-direct-fit-for-astra-ip-1x1/",
+   "full": [
+    "Featuring a snap-open design for fast setup, the Snapgrid Eggcrate for Astra IP directs the light output and eliminates light spill. This version of the Snapgrid mounts directly onto the Astra IP 1×1 only.",
+    "Engineered by modifier experts DoP Choice, the Snapgrid folds flat when not in use and comes with a protective bag."
+   ],
+   "feat": [
+    [
+     "",
+     "Direct fit Eggcrate for Astra IP (Half, 1×1, or 2×1)"
+    ],
+    [
+     "",
+     "Snap-open design for fast setup"
+    ],
+    [
+     "",
+     "Includes storage bag"
+    ]
+   ]
+  },
+  {
+   "id": "lp-aip-2x1-snapgrid",
+   "name": "SnapGrid for Astra IP 2x1 (direct fit)",
+   "type": "Grid",
+   "sku": "937-0008",
+   "mount": "Astra IP 2x1",
+   "desc": "Featuring a snap-open design for fast setup, the Snapgrid Eggcrate for Astra IP directs the light output and eliminates light spill.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2024/04/LP_937-0008_Snapgrid-direct-fit-for-Astra-IP-01.jpg",
+   "url": "https://www.litepanels.com/en/product/snapgrid-direct-fit-for-astra-ip-2x1/",
+   "full": [
+    "Featuring a snap-open design for fast setup, the Snapgrid Eggcrate for Astra IP directs the light output and eliminates light spill. This version of the Snapgrid mounts directly onto the Astra IP 2×1 only.",
+    "Engineered by modifier experts DoP Choice, the Snapgrid folds flat when not in use and comes with a protective bag."
+   ],
+   "feat": [
+    [
+     "",
+     "Direct fit Eggcrate for Astra IP (Half, 1×1, or 2×1)"
+    ],
+    [
+     "",
+     "Snap-open design for fast setup"
+    ],
+    [
+     "",
+     "Includes storage bag"
+    ]
+   ]
+  },
+  {
+   "id": "lp-aip-half-dome",
+   "name": "Domed Diffuser for Astra IP Half",
+   "type": "Diffusion",
+   "sku": "937-0020",
+   "mount": "Astra IP Half",
+   "desc": "Domed Diffuser for the Astra IP Half only.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2024/03/LP_937-0020_Astra-IP-Half-Domed-Diffuser_WEB.jpg",
+   "url": "https://www.litepanels.com/en/product/astra-ip-half-domed-diffuser/",
+   "full": [
+    "Domed Diffuser for the Astra IP Half only. This medium level diffuser slides into the Astra IP accessory rails. The diffusor is set further away from the LED than a standard flat diffuser. This provides softer aesthetics, a wider beam angle and greater wrap on a subject."
+   ],
+   "feat": [
+    [
+     "",
+     "Sits away from the LEDs for a wider beam angle and softer diffusion"
+    ],
+    [
+     "",
+     "Slides directly into the Astra IP (Half, 1×1, or 2×1) accessory rails"
+    ]
+   ]
+  },
+  {
+   "id": "lp-aip-1x1-dome",
+   "name": "Domed Diffuser for Astra IP 1x1",
+   "type": "Diffusion",
+   "sku": "937-0021",
+   "mount": "Astra IP 1x1",
+   "desc": "Domed Diffuser for the Astra IP 1×1 only.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2024/03/LP_937-0021_Astra-IP-1x1-Domed-Diffuser_WEB.jpg",
+   "url": "https://www.litepanels.com/en/product/astra-ip-1x1-domed-diffuser/",
+   "full": [
+    "Domed Diffuser for the Astra IP 1×1 only. This medium level diffuser slides into the Astra IP accessory rails. The diffusor is set further away from the LED than a standard flat diffuser. This provides softer aesthetics, a wider beam angle and greater wrap on a subject."
+   ],
+   "feat": [
+    [
+     "",
+     "Sits away from the LEDs for a wider beam angle and softer diffusion"
+    ],
+    [
+     "",
+     "Slides directly into the Astra IP (Half, 1×1, or 2×1) accessory rails"
+    ]
+   ]
+  },
+  {
+   "id": "lp-aip-2x1-dome",
+   "name": "Domed Diffuser for Astra IP 2x1",
+   "type": "Diffusion",
+   "sku": "937-0022",
+   "mount": "Astra IP 2x1",
+   "desc": "Domed Diffuser for the Astra IP 2×1 only.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2024/03/LP_937-0022_Astra-IP-2x1-Domed-Diffuser_WEB.jpg",
+   "url": "https://www.litepanels.com/en/product/astra-ip-2x1-domed-diffuser/",
+   "full": [
+    "Domed Diffuser for the Astra IP 2×1 only. This medium level diffuser slides into the Astra IP accessory rails. The diffusor is set further away from the LED than a standard flat diffuser. This provides softer aesthetics, a wider beam angle and greater wrap on a subject."
+   ],
+   "feat": [
+    [
+     "",
+     "Sits away from the LEDs for a wider beam angle and softer diffusion"
+    ],
+    [
+     "",
+     "Slides directly into the Astra IP (Half, 1×1, or 2×1) accessory rails"
+    ]
+   ]
+  },
+  {
+   "id": "lp-937-0023",
+   "name": "Astra IP Half Diffuser — Medium",
+   "type": "Diffusion",
+   "sku": "937-0023",
+   "fits": [
+    "lp-astra-ip-half"
+   ],
+   "src": "guide",
+   "desc": "Flat diffusion panel for the Astra IP Half only.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2024/03/LP_937-0023_Astra-IP-Half-Diffuser-Medium_WEB.jpg",
+   "url": "https://www.litepanels.com/en/product/astra-ip-half-diffuser-medium/",
+   "full": [
+    "Flat diffusion panel for the Astra IP Half only. Designed to slide into the accessory rails at the front of the Astra IP Half, this Medium Diffuser provides a moderate layer of diffusion to the LEDs to blend and soften the output."
+   ],
+   "feat": [
+    [
+     "",
+     "Flat diffusion panel"
+    ],
+    [
+     "",
+     "Blends and softens the output of the LEDs"
+    ],
+    [
+     "",
+     "Slides directly into the Astra IP (Half, 1×1, or 2×1) accessory rails"
+    ]
+   ]
+  },
+  {
+   "id": "lp-937-0024",
+   "name": "Astra IP 1x1 Diffuser — Medium",
+   "type": "Diffusion",
+   "sku": "937-0024",
+   "fits": [
+    "lp-astra-ip-1x1"
+   ],
+   "src": "guide",
+   "desc": "Flat diffusion panel for the Astra IP 1×1 only.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2024/03/LP_937-0024_Astra-IP-1x1-Diffuser-Medium_WEB.jpg",
+   "url": "https://www.litepanels.com/en/product/astra-ip-1x1-diffuser-medium/",
+   "full": [
+    "Flat diffusion panel for the Astra IP 1×1 only. Designed to slide into the accessory rails at the front of the Astra IP 1×1, this Medium Diffuser provides a moderate layer of diffusion to the LEDs to blend and soften the output."
+   ],
+   "feat": [
+    [
+     "",
+     "Flat diffusion panel"
+    ],
+    [
+     "",
+     "Blends and softens the output of the LEDs"
+    ],
+    [
+     "",
+     "Slides directly into the Astra IP (Half, 1×1, or 2×1) accessory rails"
+    ]
+   ]
+  },
+  {
+   "id": "lp-937-0025",
+   "name": "Astra IP 2x1 Diffuser — Medium",
+   "type": "Diffusion",
+   "sku": "937-0025",
+   "fits": [
+    "lp-astra-ip-2x1"
+   ],
+   "src": "guide",
+   "desc": "Flat diffusion panel for the Astra IP 2×1 only.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2024/03/LP_937-0025_Astra-IP-2x1-Diffuser-Medium_WEB.jpg",
+   "url": "https://www.litepanels.com/en/product/astra-ip-2x1-diffuser-medium/",
+   "full": [
+    "Flat diffusion panel for the Astra IP 2×1 only. Designed to slide into the accessory rails at the front of the Astra IP 2×1, this Medium Diffuser provides a moderate layer of diffusion to the LEDs to blend and soften the output."
+   ],
+   "feat": [
+    [
+     "",
+     "Flat diffusion panel"
+    ],
+    [
+     "",
+     "Blends and softens the output of the LEDs"
+    ],
+    [
+     "",
+     "Slides directly into the Astra IP (Half, 1×1, or 2×1) accessory rails"
+    ]
+   ]
+  },
+  {
+   "id": "lp-937-0027",
+   "name": "Astra IP 1x1 Flat Diffusers",
+   "type": "Diffusion",
+   "sku": "937-0027",
+   "fits": [
+    "lp-astra-ip-1x1"
+   ],
+   "src": "guide",
+   "desc": "[vc_row type=”in_container” full_screen_row_position=”middle” column_margin=”default” column_direction=”default” column_direction_tablet=”default” column_direction_phone=”default” scene_position=”center” text_color=”dark” text_…",
+   "img": "https://www.litepanels.com/wp-content/uploads/2026/09/937-0027-Three-Quarters.png",
+   "url": "https://www.litepanels.com/en/product/astra-ip-1x1-flat-diffuser-heavy/",
+   "full": [
+    "[vc_row type=”in_container” full_screen_row_position=”middle” column_margin=”default” column_direction=”default” column_direction_tablet=”default” column_direction_phone=”default” scene_position=”center” text_color=”dark” text_align=”left” row_border_radius=”none” row_border_radius_applies=”bg” row_position_desktop=”default” row_position_tablet=”inherit” row_position_phone=”inherit” overflow=”visible” overlay_strength=”0.3″ gradient_direction=”left_to_right” shape_divider_position=”bottom” bg_image_animation=”none”][vc_column column_padding=”no-extra-padding” column_padding_tablet=”inherit” column_padding_phone=”inherit” column_padding_position=”all” flex_gap_desktop=”10px” column_element_direction_desktop=”default” column_element_spacing=”default” desktop_text_alignment=”default” tablet_text_alignment=”default” phone_text_alignment=”default” background_color_opacity=”1″ background_hover_color_opacity=”1″ column_backdrop_filter=”none” column_shadow=”none” column_border_radius=”none” column_link_target=”_self” column_position=”default” gradient_direction=”left_to_right” overlay_strength=”0.3″ width=”1/1″ tablet_width_inherit=”default” animation_type=”default” bg_image_animation=”none” border_type=”simple” column_border_width=”none” column_border_style=”solid”][vc_column_text css=”” text_direction=”default”]Flat diffusion panel for the Astra IP Half, 1×1, or 2×1. Designed to slide into the accessory rails at the front of the Astra IP, this diffuser provides a layer of diffusion to the LEDs to blend and soften the output. Available"
+   ],
+   "feat": [
+    [
+     "",
+     "Heavy: 937-0026"
+    ],
+    [
+     "",
+     "Medium: 937-0023"
+    ],
+    [
+     "",
+     "Light: 937-0029"
+    ],
+    [
+     "",
+     "Ultra Light: 937-0032"
+    ],
+    [
+     "",
+     "Super Ultra Light: 937-0035"
+    ],
+    [
+     "",
+     "Heavy: 937-0027"
+    ],
+    [
+     "",
+     "Medium: 937-0024"
+    ],
+    [
+     "",
+     "Light: 937-0030"
+    ],
+    [
+     "",
+     "Ultra Light: 937-0033"
+    ],
+    [
+     "",
+     "Super Ultra Light: 937-0036"
+    ]
+   ]
+  },
+  {
+   "id": "lp-937-3518",
+   "name": "Astra IP Pole-Operated Yoke for Half / 1x1",
+   "type": "Rigging",
+   "sku": "937-3518",
+   "fits": [
+    "lp-astra-ip-half",
+    "lp-astra-ip-1x1"
+   ],
+   "src": "guide",
+   "desc": "The Astra IP Pole-Operated Yoke provides effortless pan and tilt control for ceiling-mounted Astra IP Half and 1×1 fixtures.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2026/09/937-3518-Three-Quarter-Front.png",
+   "url": "https://www.litepanels.com/en/product/astra-ip-pole-operated-yoke-for-half-1x1/",
+   "full": [
+    "The Astra IP Pole-Operated Yoke provides effortless pan and tilt control for ceiling-mounted Astra IP Half and 1×1 fixtures. Designed for fast-paced studio environments, it allows for instant lighting adjustments from the floor, eliminating the need for complex re-rigging or heavy machinery."
+   ],
+   "feat": [
+    [
+     "",
+     "Easy ground-level adjustments"
+    ],
+    [
+     "",
+     "CNC brass gearbox for smooth, precise, and drift-free lamp positioning"
+    ],
+    [
+     "",
+     "Durable anodized aluminum construction"
+    ],
+    [
+     "",
+     "Quickly fine-tune your lights between segments"
+    ]
+   ]
+  },
+  {
+   "id": "lp-937-3519",
+   "name": "Astra IP Pole-Operated Yoke for 2x1",
+   "type": "Rigging",
+   "sku": "937-3519",
+   "fits": [
+    "lp-astra-ip-2x1"
+   ],
+   "src": "guide",
+   "desc": "The Astra IP Pole-Operated Yoke provides effortless pan and tilt control for ceiling-mounted Astra IP 2×1 fixtures.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2026/09/937-3519-Three-Quarter-Front.png",
+   "url": "https://www.litepanels.com/en/product/astra-ip-pole-operated-yoke-for-2x1/",
+   "full": [
+    "The Astra IP Pole-Operated Yoke provides effortless pan and tilt control for ceiling-mounted Astra IP 2×1 fixtures. Designed for fast-paced studio environments, it allows for instant lighting adjustments from the floor, eliminating the need for complex re-rigging or heavy machinery."
+   ],
+   "feat": [
+    [
+     "",
+     "Easy ground-level adjustments"
+    ],
+    [
+     "",
+     "CNC brass gearbox for smooth, precise, and drift-free lamp positioning"
+    ],
+    [
+     "",
+     "Durable anodized aluminum construction"
+    ],
+    [
+     "",
+     "Quickly fine-tune your lights between segments"
+    ]
+   ]
+  },
+  {
+   "id": "lp-937-0050",
+   "name": "Astra IP V-Mount / Gold Mount Mounting Plate",
+   "type": "Power",
+   "sku": "937-0050",
+   "fits": [
+    "lp-astra-ip-half",
+    "lp-astra-ip-1x1",
+    "lp-astra-ip-2x1"
+   ],
+   "src": "guide",
+   "desc": "The Astra IP VM/GM Mounting Plate allows the Anton/Bauer Gold Mount and V-Mount Battery Brackets, part numbers 900-3507 and 900-3508, to attach to Astra IP.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2024/03/LP_937-0050_Astra-IP-VM-GM-Mounting-Plate_01-1.jpg",
+   "url": "https://www.litepanels.com/en/product/astra-ip-vm-gm-mounting-plate/",
+   "full": [
+    "The Astra IP VM/GM Mounting Plate allows the Anton/Bauer Gold Mount and V-Mount Battery Brackets, part numbers 900-3507 and 900-3508, to attach to Astra IP. Once fixed, it allows the brackets to attach to the mounting rail on the back of the Astra IP 1×1 and 2×1 fixtures, and the yoke of all fixtures including the Astra IP Half. Note: this mounting plate is not required to mount the battery brackets to the back of the Astra IP Half because threaded attachment points are built into the chassis.",
+    "The Mounting Plate securely attaches to the fixture rail or yoke by clamping onto the threaded insert, providing a secure fixing point for mobile power over years of use.",
+    "(Not required for Battery Brackets 937-0051, 937-0052, 937-0053 or 937-0054)."
+   ],
+   "feat": [
+    [
+     "",
+     "Allows Anton/Bauer GM&VM battery plates (900-3507 and 900-3508) to attach to Astra IP"
+    ]
+   ]
+  },
+  {
+   "id": "lp-937-0051",
+   "name": "Astra IP Gold Mount Battery Bracket, single (weather resistant)",
+   "type": "Power",
+   "sku": "937-0051",
+   "fits": [
+    "lp-astra-ip-half",
+    "lp-astra-ip-1x1",
+    "lp-astra-ip-2x1"
+   ],
+   "src": "guide",
+   "desc": "Single position, weather resistant battery bracket to power your Astra IP in all conditions.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2024/04/LP_937-0051_Gold-Mount-Bracket_1.jpg",
+   "url": "https://www.litepanels.com/en/product/gold-mount-battery-bracket-single-w-3-pin-female-xlr-weather-resistant-for-astra-ip/",
+   "full": [
+    "Single position, weather resistant battery bracket to power your Astra IP in all conditions. Attaching directly to the fixture, place your battery on the plate, attach the lid and power via moulded XLR cable. Suitable for use with most Gold Mount batteries up to 150Wh."
+   ],
+   "feat": [
+    [
+     "",
+     "Weather resistant battery bracket"
+    ],
+    [
+     "",
+     "Suitable for most Gold Mount batteries up to 150Wh"
+    ],
+    [
+     "",
+     "Attaches directly to all Astra IP models"
+    ]
+   ]
+  },
+  {
+   "id": "lp-937-0052",
+   "name": "Astra IP V-Mount Battery Bracket, single (weather resistant)",
+   "type": "Power",
+   "sku": "937-0052",
+   "fits": [
+    "lp-astra-ip-half",
+    "lp-astra-ip-1x1",
+    "lp-astra-ip-2x1"
+   ],
+   "src": "guide",
+   "desc": "Single position, weather resistant battery bracket to power your Astra IP in all conditions.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2024/04/LP_937-0052_V-Mount-Battery-Bracket-Single-with-3-Pin-Female-XLR-Weather-Resistant-for-Astra-IP_01.jpg",
+   "url": "https://www.litepanels.com/en/product/v-mount-battery-bracket-single-w-3-pin-female-xlr-weather-resistant-for-astra-ip/",
+   "full": [
+    "Single position, weather resistant battery bracket to power your Astra IP in all conditions. Attaching directly to the fixture, place your battery on the plate, attach the lid and power via moulded XLR cable. Suitable for use with most V-Mount batteries up to 150Wh."
+   ],
+   "feat": [
+    [
+     "",
+     "Weather resistant battery bracket"
+    ],
+    [
+     "",
+     "Suitable for most V-Mount batteries up to 150Wh"
+    ],
+    [
+     "",
+     "Attaches directly to all Astra IP models"
+    ]
+   ]
+  },
+  {
+   "id": "lp-937-0053",
+   "name": "Astra IP BP-U Battery Bracket, single (weather resistant)",
+   "type": "Power",
+   "sku": "937-0053",
+   "fits": [
+    "lp-astra-ip-half",
+    "lp-astra-ip-1x1",
+    "lp-astra-ip-2x1"
+   ],
+   "src": "guide",
+   "desc": "Single position, weather resistant battery bracket to power your Astra IP in all conditions.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2024/04/LP_937-0053_BP-U-Battery-Bracket_1.jpg",
+   "url": "https://www.litepanels.com/en/product/bp-u-battery-bracket-single-w-3-pin-female-xlr-weather-resistant-for-astra-ip/",
+   "full": [
+    "Single position, weather resistant battery bracket to power your Astra IP in all conditions. Attaching directly to the fixture, place your battery on the plate, attach the lid and power via moulded XLR cable. Suitable for use with Sony BP-U batteries <100Wh"
+   ],
+   "feat": [
+    [
+     "",
+     "Weather resistant battery bracket"
+    ],
+    [
+     "",
+     "Suitable for most BP-U batteries <100Wh"
+    ],
+    [
+     "",
+     "Attaches directly to all Astra IP models"
+    ]
+   ]
+  },
+  {
+   "id": "lp-937-0054",
+   "name": "Astra IP BP-U Battery Bracket, dual (weather resistant)",
+   "type": "Power",
+   "sku": "937-0054",
+   "fits": [
+    "lp-astra-ip-half",
+    "lp-astra-ip-1x1",
+    "lp-astra-ip-2x1"
+   ],
+   "src": "guide",
+   "desc": "Dual position, hot-swappable, weather resistant battery bracket to power your Astra IP 1×1 or 2×1 in all conditions.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2024/04/LP_937-0054_1.jpg",
+   "url": "https://www.litepanels.com/en/product/bp-u-battery-bracket-dual-w-3-pin-female-xlr-weather-resistant-for-astra-ip/",
+   "full": [
+    "Dual position, hot-swappable, weather resistant battery bracket to power your Astra IP 1×1 or 2×1 in all conditions. Attaching directly to the fixture, place your battery on the plate, attach the lid and power via moulded XLR cable. Suitable for use with Sony BP-U batteries <100Wh"
+   ],
+   "feat": [
+    [
+     "",
+     "Weather resistant battery bracket for two BP-U batteries"
+    ],
+    [
+     "",
+     "Hot-swappable"
+    ],
+    [
+     "",
+     "Suitable for most BP-U batteries <100Wh"
+    ],
+    [
+     "",
+     "Attaches directly to Astra IP 1×1 and 2×1"
+    ]
+   ]
+  },
+  {
+   "id": "lp-937-0040",
+   "name": "DMX Module for Astra IP",
+   "type": "Control",
+   "sku": "937-0040",
+   "fits": [
+    "lp-astra-ip-half",
+    "lp-astra-ip-1x1",
+    "lp-astra-ip-2x1"
+   ],
+   "src": "guide",
+   "desc": "This communications module attaches securely to the back of all Astra IP models to enable wired DMX control via 5 pin XLR or RJ45.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2024/03/LP_937-0040_DMX-module-for-Astra-IP_01.jpg",
+   "url": "https://www.litepanels.com/en/product/dmx-module-for-astra-ip/",
+   "full": [
+    "This communications module attaches securely to the back of all Astra IP models to enable wired DMX control via 5 pin XLR or RJ45. In/out connections allow multiple fixtures to be ‘daisy chained’. The module includes an IP65 rated cover to ensure weatherproofing when not in use."
+   ],
+   "feat": [
+    [
+     "",
+     "Wired DMX module"
+    ],
+    [
+     "",
+     "Attaches securely to all Astra IP models"
+    ]
+   ]
+  },
+  {
+   "id": "lp-937-0060",
+   "name": "Traveler Case for two Astra IP Half",
+   "type": "Case",
+   "sku": "937-0060",
+   "fits": [
+    "lp-astra-ip-half"
+   ],
+   "src": "guide",
+   "desc": "Peli Storm case with custom-designed cut foam interior to fit two Astra IP Half LED panels and accessories.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2024/03/LP_937-0060_Traveler-Case-Astra-IP-Half-Duo-with-Cut-Foam.jpg",
+   "url": "https://www.litepanels.com/en/product/traveler-case-astra-ip-half-duo-w-cut-foam/",
+   "full": [
+    "Peli Storm case with custom-designed cut foam interior to fit two Astra IP Half LED panels and accessories.",
+    "The ultimate in transportation or storage protection for your lights, this virtually unbreakable injection-molded case is made from dent-resistant, shatter-resistant, HPX high-performance resin. The tough, air-tight and water-tight case features three double-layered, soft-grip handles in addition to a retractable telescoping handle and rugged in-line wheels to make transportation easy."
+   ],
+   "feat": [
+    [
+     "",
+     "Rugged, waterproof hard case"
+    ],
+    [
+     "",
+     "Custom foam fits (specify Astra IP model and quantity) and accessories"
+    ],
+    [
+     "",
+     "Easy to transport with telescopic handle and in-line wheels"
+    ]
+   ]
+  },
+  {
+   "id": "lp-937-0061",
+   "name": "Traveler Case Trio for Astra IP Half / 1x1",
+   "type": "Case",
+   "sku": "937-0061",
+   "fits": [
+    "lp-astra-ip-half",
+    "lp-astra-ip-1x1"
+   ],
+   "src": "guide",
+   "desc": "“Rugged Peli Storm case with custom-designed cut foam interior to fit three Astra IP Half/1×1 LED panels and accessories.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2024/03/LP_937-0061_Traveler-Case-Astra-IP-Half-Trio-with-Cut-Foam_01.jpg",
+   "url": "https://www.litepanels.com/en/product/traveler-case-astra-ip-half-trio-w-cut-foam/",
+   "full": [
+    "“Rugged Peli Storm case with custom-designed cut foam interior to fit three Astra IP Half/1×1 LED panels and accessories.",
+    "The ultimate in transportation or storage protection for your lights, this virtually unbreakable injection-molded case is made from dent-resistant, shatter-resistant, HPX high-performance resin. The tough, air-tight and water-tight case features two double-layered, soft-grip handles in addition to a retractable telescopic handle and rugged in-line wheels to make transportation easy.”"
+   ],
+   "feat": [
+    [
+     "",
+     "Rugged, waterproof hard case"
+    ],
+    [
+     "",
+     "Custom foam fits three Astra IP Half/1×1 panels and accessories"
+    ],
+    [
+     "",
+     "Easy to transport with telescopic handle and in-line wheels"
+    ]
+   ]
+  },
+  {
+   "id": "lp-937-0064",
+   "name": "Light Carry Case for one Astra IP Half",
+   "type": "Case",
+   "sku": "937-0064",
+   "fits": [
+    "lp-astra-ip-half"
+   ],
+   "src": "guide",
+   "desc": "Constructed out of hard-wearing fabric, this lightweight and durable carry case is custom fit to securely carry a single Astra IP Half panel and accessories, including power cable and battery bracket.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2024/03/LP_937-0064_Light-carry-case-for-1-Astra-IP-Half.jpg",
+   "url": "https://www.litepanels.com/en/product/light-carry-case-for-1-astra-ip-half/",
+   "full": [
+    "Constructed out of hard-wearing fabric, this lightweight and durable carry case is custom fit to securely carry a single Astra IP Half panel and accessories, including power cable and battery bracket. The case unzips on three sides to open flat and allow easy access. Padding provides extra protection for your lights and a padded handle and shoulder strap help you to stay comfortable on the move."
+   ],
+   "feat": [
+    [
+     "",
+     "Lightweight, durable soft case"
+    ],
+    [
+     "",
+     "Fits (specify one or two) Astra IP Half panel(s) and accessories"
+    ],
+    [
+     "",
+     "Padded carry handle and shoulder strap"
+    ]
+   ]
+  },
+  {
+   "id": "lp-937-0065",
+   "name": "Light Carry Case for two Astra IP Half",
+   "type": "Case",
+   "sku": "937-0065",
+   "fits": [
+    "lp-astra-ip-half"
+   ],
+   "src": "guide",
+   "desc": "Constructed out of hard-wearing fabric, this lightweight and durable carry case is custom fit to securely carry two Astra IP Half panels and accessories, including power cables and battery brackets.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2024/03/LP_937-0065_Light-carry-case-for-2-Astra-IP-Half.jpg",
+   "url": "https://www.litepanels.com/en/product/light-carry-case-for-2-astra-ip-half/",
+   "full": [
+    "Constructed out of hard-wearing fabric, this lightweight and durable carry case is custom fit to securely carry two Astra IP Half panels and accessories, including power cables and battery brackets. Padding provides extra protection."
+   ],
+   "feat": [
+    [
+     "",
+     "Lightweight, durable soft case"
+    ],
+    [
+     "",
+     "Fits (specify one or two) Astra IP Half panel(s) and accessories"
+    ],
+    [
+     "",
+     "Padded carry handle and shoulder strap"
+    ]
+   ]
+  },
+  {
+   "id": "lp-411-0061",
+   "name": "IEC AC Power Cable 3 m — EU",
+   "type": "Cable",
+   "sku": "411-0061",
+   "fits": [
+    "lp-astra-ip-half",
+    "lp-astra-ip-1x1",
+    "lp-astra-ip-2x1"
+   ],
+   "src": "guide",
+   "desc": "Cable Assembly, IEC EU AC Power 3m.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/411-0061_image_1_us-iec-power-cable.jpg",
+   "url": "https://www.litepanels.com/en/product/cable-assembly-iec-eu-ac-power-3m/"
+  },
+  {
+   "id": "lp-411-0062",
+   "name": "IEC AC Power Cable 3 m — US",
+   "type": "Cable",
+   "sku": "411-0062",
+   "fits": [
+    "lp-astra-ip-half",
+    "lp-astra-ip-1x1",
+    "lp-astra-ip-2x1"
+   ],
+   "src": "guide",
+   "desc": "Cable Assembly, IEC US AC Power 3m.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/411-0062_image_1_us-iec-power-cable.jpg",
+   "url": "https://www.litepanels.com/en/product/cable-assembly-iec-us-ac-power-3m/"
+  },
+  {
+   "id": "lp-411-0063",
+   "name": "IEC AC Power Cable 3 m — UK",
+   "type": "Cable",
+   "sku": "411-0063",
+   "fits": [
+    "lp-astra-ip-half",
+    "lp-astra-ip-1x1",
+    "lp-astra-ip-2x1"
+   ],
+   "src": "guide",
+   "desc": "Cable Assembly, IEC UK AC Power 3m.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/411-0063_image_1_uk-iec-power-cable.jpg",
+   "url": "https://www.litepanels.com/en/product/cable-assembly-iec-uk-ac-power-3m/"
+  },
+  {
+   "id": "lp-411-0064",
+   "name": "IEC AC Power Cable 3 m — bare ends",
+   "type": "Cable",
+   "sku": "411-0064",
+   "fits": [
+    "lp-astra-ip-half",
+    "lp-astra-ip-1x1",
+    "lp-astra-ip-2x1"
+   ],
+   "src": "guide",
+   "desc": "EU safety rated Fixture Power cable with Bare wire ends, IEC 3 meter length.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/411-0064_image_1_bare-ends-iec-power-cable.jpg",
+   "url": "https://www.litepanels.com/en/product/cable-assembly-iec-ac-bare-ends-3m/",
+   "full": [
+    "EU safety rated Fixture Power cable with Bare wire ends, IEC 3 meter length."
+   ]
+  },
+  {
+   "id": "lp-astra-snapbag",
+   "name": "SnapBag Softbox for Astra 1x1",
+   "type": "Softbox",
+   "sku": "900-0032",
+   "mount": "Astra 1x1",
+   "desc": "This Snapbag softbox is made to fit the Astra 1×1 family of LED panels and fits securely to soften the Astras output.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/900-0032_image_1_snapbag.jpg",
+   "url": "https://www.litepanels.com/en/product/astra-snapbag-softbox/",
+   "full": [
+    "This Snapbag softbox is made to fit the Astra 1×1 family of LED panels and fits securely to soften the Astras output. This come with a 1/2 diffusion and attaches via the incorporated velcro allowing seal its edges preventing any light leaks.",
+    "Whats in the Box: Softbox, 1/2 Grid Cloth and bag."
+   ]
+  },
+  {
+   "id": "lp-900-0028",
+   "name": "SnapGrid 40° for Astra SnapBag",
+   "type": "Grid",
+   "sku": "900-0028",
+   "for": [
+    "lp-astra-snapbag"
+   ],
+   "desc": "including bag; must be used with 900-0026 Snapbag Softbox.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/900-0028_image_1_snapbag-grid.jpg",
+   "url": "https://www.litepanels.com/en/product/40-snapgrid-eggcrate-for-snapbag-softbox-for-astra-1x1-and-hilio-d12-t12/",
+   "full": [
+    "including bag; must be used with 900-0026 Snapbag Softbox."
+   ]
+  },
+  {
+   "id": "lp-900-0027",
+   "name": "SnapBag Cloth Set for Astra 1x1",
+   "type": "Diffusion",
+   "sku": "900-0027",
+   "for": [
+    "lp-astra-snapbag"
+   ],
+   "desc": "Must be used with 900-0026 Snapbag Softbox.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/900-0027_image_1_cloth-set-for-snapbag-softbox-for-astra-and-hilio.jpg",
+   "url": "https://www.litepanels.com/en/product/cloth-set-for-snapbag-softbox-for-astra-1x1-and-hilio-d12-t12/",
+   "full": [
+    "Must be used with 900-0026 Snapbag Softbox.",
+    "Full Grid Cloth, 1/2 Grid Cloth and 1/4 Grid Cloth."
+   ]
+  },
+  {
+   "id": "lp-astra-barndoor",
+   "name": "4-Way Barn Doors for Astra (direct fit)",
+   "type": "Barn doors",
+   "sku": "900-3530",
+   "mount": "Astra 1x1",
+   "desc": "Fits directly on all Astra models (no adapter frame needed).",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/900-3530_image_1_barn-door-4-way-astra-direct-fit.jpg",
+   "url": "https://www.litepanels.com/en/product/barn-door-4-way-astra-direct-fit/",
+   "full": [
+    "Fits directly on all Astra models (no adapter frame needed)."
+   ]
+  },
+  {
+   "id": "lp-astra-honeycomb",
+   "name": "Honeycomb 60° for Astra (direct fit)",
+   "type": "Grid",
+   "sku": "900-3534",
+   "mount": "Astra 1x1",
+   "desc": "Fits directly on all Astra models (no adapter frame needed).",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/900-3534_image_1_honycomb-grid-astra-direct-fit-60-deg.jpg",
+   "url": "https://www.litepanels.com/en/product/honycomb-grid-astra-direct-fit-60-deg/",
+   "full": [
+    "Fits directly on all Astra models (no adapter frame needed)."
+   ]
+  },
+  {
+   "id": "lp-900-3505",
+   "name": "Astra Opal Frost Diffusion Gel",
+   "type": "Diffusion",
+   "sku": "900-3505",
+   "fits": [
+    "lp-astra-6x"
+   ],
+   "src": "guide",
+   "desc": "Astra 1×1 Individual Gel – Opal Frost Diffusion.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/900-3505_image_1_1x1-individual-gel-opal-frost-diffusion.jpg",
+   "url": "https://www.litepanels.com/en/product/astra-individual-gel-opal-frost-diffusion/",
+   "full": [
+    "Astra 1×1 Individual Gel – Opal Frost Diffusion."
+   ]
+  },
+  {
+   "id": "lp-900-3518",
+   "name": "Pole-Operated Yoke for Astra",
+   "type": "Rigging",
+   "sku": "900-3518",
+   "fits": [
+    "lp-astra-6x"
+   ],
+   "src": "guide",
+   "desc": "For tilt and panning control of ceiling-mounted Astra 1×1 fixtures with a dedicated pole.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/900-3518_image_1_astra-1x1-pole-opertated-yoke.jpg",
+   "url": "https://www.litepanels.com/en/product/pole-operated-yoke-for-astra/",
+   "full": [
+    "For tilt and panning control of ceiling-mounted Astra 1×1 fixtures with a dedicated pole."
+   ]
+  },
+  {
+   "id": "lp-900-3507",
+   "name": "Astra Gold Mount Battery Bracket with P-Tap to XLR cable",
+   "type": "Power",
+   "sku": "900-3507",
+   "fits": [
+    "lp-astra-6x"
+   ],
+   "src": "guide",
+   "desc": "Battery Bracket, Mounting Screws and P-Tap to XLR 3-Pin cable.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/900-3507_image_1_battery-plate-gold-mount-3pin-xlr-cable.jpg",
+   "url": "https://www.litepanels.com/en/product/a-b-gold-mount-battery-bracket-with-p-tap-to-3-pin-xlr-cable/",
+   "full": [
+    "Battery Bracket, Mounting Screws and P-Tap to XLR 3-Pin cable."
+   ]
+  },
+  {
+   "id": "lp-900-3508",
+   "name": "Astra V-Mount Battery Bracket with P-Tap to XLR cable",
+   "type": "Power",
+   "sku": "900-3508",
+   "fits": [
+    "lp-astra-6x"
+   ],
+   "src": "guide",
+   "desc": "Battery Bracket, Mounting Screws and P-Tap to XLR 3-Pin cable.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/900-3508_image_1_battery-adapter-v-lock-mount.jpg",
+   "url": "https://www.litepanels.com/en/product/a-b-v-mount-battery-bracket-with-p-tap-to-3-pin-xlr-cable/",
+   "full": [
+    "Battery Bracket, Mounting Screws and P-Tap to XLR 3-Pin cable"
+   ]
+  },
+  {
+   "id": "lp-900-0024",
+   "name": "P-Tap to 3-pin XLR Cable",
+   "type": "Cable",
+   "sku": "900-0024",
+   "fits": [
+    "lp-astra-6x",
+    "lp-gemini-1x1-soft",
+    "lp-gemini-1x1-hard",
+    "lp-gemini-2x1-soft",
+    "lp-gemini-2x1-hard"
+   ],
+   "src": "guide",
+   "desc": "P-Tap to 3-pin XLR cable.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/900-0024_image_1_3pin-xlr-cable.jpg",
+   "url": "https://www.litepanels.com/en/product/p-tap-to-3-pin-xlr-cable/"
+  },
+  {
+   "id": "lp-900-3501",
+   "name": "Astra DMX (RJ-45) Communications Module",
+   "type": "Control",
+   "sku": "900-3501",
+   "fits": [
+    "lp-astra-6x"
+   ],
+   "src": "guide",
+   "desc": "Control one Astra 1×1 fixture remotely using DMX 512 standard via RJ-45 cable.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/900-3501_image_1_astra-1x1-rj45-communications-module.jpg",
+   "url": "https://www.litepanels.com/en/product/astra-1x1-dmx-rj-45-communications-module/",
+   "full": [
+    "Control one Astra 1×1 fixture remotely using DMX 512 standard via RJ-45 cable."
+   ]
+  },
+  {
+   "id": "lp-900-3502",
+   "name": "Astra DMX 5-pin XLR Communications Module",
+   "type": "Control",
+   "sku": "900-3502",
+   "fits": [
+    "lp-astra-6x"
+   ],
+   "src": "guide",
+   "desc": "Astra 1×1 DMX XLR 5 pin Communications Module.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/900-3502_image_1_astra-1x1-5pinxlr-communications-module-1991-600x600-1.jpg",
+   "url": "https://www.litepanels.com/en/product/astra-dmx-xlr-5pin-communications-module/",
+   "full": [
+    "Astra 1×1 DMX XLR 5 pin Communications Module."
+   ]
+  },
+  {
+   "id": "lp-900-3519",
+   "name": "Astra Bluetooth Communications Module",
+   "type": "Control",
+   "sku": "900-3519",
+   "fits": [
+    "lp-astra-6x"
+   ],
+   "src": "guide",
+   "desc": "Download the “Litepanels Smartlite” APP from the Apple APP Store.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/900-3519_image_1_astra-bluetooth-communications-modulef-600x600-1.jpg",
+   "url": "https://www.litepanels.com/en/product/astra-bluetooth-communications-module/",
+   "full": [
+    "Download the “Litepanels Smartlite” APP from the Apple APP Store."
+   ]
+  },
+  {
+   "id": "lp-900-3536",
+   "name": "Astra Wireless DMX Module (CRMX)",
+   "type": "Control",
+   "sku": "900-3536",
+   "fits": [
+    "lp-astra-6x"
+   ],
+   "src": "guide",
+   "desc": "Astra Wireless DMX Module is a plug in accessory that picks up DMX signals from an optional CRMX lumen radio transmitter or transceiver.",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/astra-wireless-dmx-comms-module.png",
+   "url": "https://www.litepanels.com/en/product/astra-wireless-dmx-module/",
+   "full": [
+    "Astra Wireless DMX Module is a plug in accessory that picks up DMX signals from an optional CRMX lumen radio transmitter or transceiver.",
+    "DMX Receiver, works with all CRMX Lumen Radio transmitters"
+   ],
+   "feat": [
+    [
+     "",
+     "Transmits DMX512 wirelessly"
+    ]
+   ]
+  },
+  {
+   "id": "lp-900-3522",
+   "name": "Astra Two-Light Carrying Case",
+   "type": "Case",
+   "sku": "900-3522",
+   "fits": [
+    "lp-astra-6x"
+   ],
+   "src": "guide",
+   "desc": "This soft carrying case is made of ballistic material and offers padded protection to transport (2) Astra 1×1 LED panels and (2) compact stands safely (product code 900-3030) with room to add a couple of accessories such as Blu…",
+   "img": "https://www.litepanels.com/wp-content/uploads/2023/06/900-3522_image_1_astra-1x1-2-light-soft-bag-scaled.jpg",
+   "url": "https://www.litepanels.com/en/product/astra-two-light-carrying-case/",
+   "full": [
+    "This soft carrying case is made of ballistic material and offers padded protection to transport (2) Astra 1×1 LED panels and (2) compact stands safely (product code 900-3030) with room to add a couple of accessories such as Bluetooth communication modules, Snapbag softbox and Anton/Bauer Battery plates. The case features a handle and a an adjustable shoulder strap for easy handling.",
+    "Two Light Carrying case for the Astra 1×1 Family of LED panels"
+   ]
+  }
+ ]
+}

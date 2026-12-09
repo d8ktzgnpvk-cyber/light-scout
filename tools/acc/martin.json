@@ -1,0 +1,3672 @@
+{
+ "brand": "Martin",
+ "scraped": "2026-12-09",
+ "sources": [
+  [
+   "Martin product pages — Accessories (martin.com)",
+   "https://www.martin.com/en-US/products"
+  ]
+ ],
+ "items": [
+  {
+   "id": "mt-acc-mar-91700003",
+   "name": "BreakInOut Cable Power-DMX to PDE",
+   "type": "Cable",
+   "fits": [
+    "mt-vdo-atomic-bold",
+    "mt-vdo-atomic-dot-cld",
+    "mt-vdo-atomic-dot-wrm"
+   ],
+   "src": "guide",
+   "sku": "MAR-91700003",
+   "desc": "BreakInOut Cable Power-DMX to PDE — optional accessory Martin lists for the VDO Atomic Bold, VDO Atomic Dot CLD, VDO Atomic Dot WRM.",
+   "url": "https://www.martin.com/en-US/products/vdo-atomic-bold",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "MAR-91700003"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "VDO Atomic Bold, VDO Atomic Dot CLD, VDO Atomic Dot WRM"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-91611789",
+   "name": "Cable Connector, Neutrik PowerCON TRUE1 NAC3FX-W (female)",
+   "type": "Cable",
+   "fits": [
+    "mt-atomic-3000-led",
+    "mt-elp-cl",
+    "mt-era-300-profile",
+    "mt-era-400-performance-cld",
+    "mt-mac-encore-performance-cld",
+    "mt-mac-encore-performance-wrm",
+    "mt-mac-encore-wash-cld"
+   ],
+   "src": "guide",
+   "sku": "91611789",
+   "desc": "Cable Connector, Neutrik PowerCON TRUE1 NAC3FX-W (female) — optional accessory Martin lists for the Atomic 3000 LED, ELP CL, ERA 300 Profile +4.",
+   "url": "https://www.martin.com/en-US/products/atomic-3000-led",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "91611789"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "Atomic 3000 LED, ELP CL, ERA 300 Profile, ERA 400 Performance CLD, MAC Encore Performance CLD, MAC Encore Performance WRM, MAC Encore Wash CLD"
+    ]
+   ],
+   "full": [
+    "Also listed as: Power connector, cable mount, Neutrik TRUE1 NAC3FX-W (female)."
+   ]
+  },
+  {
+   "id": "mt-acc-91611789hu",
+   "name": "Neutrik PowerCON TRUE1 NAC3FX-W (female)",
+   "type": "Cable",
+   "fits": [
+    "mt-elp-cl-ip",
+    "mt-elp-manet-8f",
+    "mt-elp-par-ip",
+    "mt-elp-par",
+    "mt-era-150-wash",
+    "mt-era-600-performance",
+    "mt-era-600-profile",
+    "mt-era-700-performance-ip",
+    "mt-era-800-performance",
+    "mt-mac-aura-pxl",
+    "mt-mac-aura-raven-xip",
+    "mt-mac-aura-xb",
+    "mt-mac-aura-xip",
+    "mt-mac-encore-two",
+    "mt-mac-one-beam",
+    "mt-mac-one",
+    "mt-mac-quantum-xip",
+    "mt-mac-ultra-performance",
+    "mt-mac-ultra-wash",
+    "mt-mac-viper-xip"
+   ],
+   "src": "guide",
+   "sku": "91611789HU",
+   "desc": "Neutrik PowerCON TRUE1 NAC3FX-W (female) — optional accessory Martin lists for the ELP CL IP, ELP MANET 8f, ELP PAR IP +17.",
+   "url": "https://www.martin.com/en-US/products/elp-cl-ip",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "91611789HU"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "ELP CL IP, ELP MANET 8f, ELP PAR IP, ELP PAR, ERA 150 Wash, ERA 600 Performance, ERA 600 Profile, ERA 700 Performance IP, ERA 800 Performance, MAC Aura PXL, MAC Aura Raven XIP, MAC Aura XB …"
+    ]
+   ],
+   "full": [
+    "Also listed as: Cable Connector, Neutrik powerCON TRUE1 TOP Female; Cable Connector, Neutrik powerCON TRUE1 NAC3FX-W TOP (female); Power Connector, Cable Mount, Neutrik TRUE1 NAC3FX-W (female)."
+   ]
+  },
+  {
+   "id": "mt-acc-91611788hu",
+   "name": "Neutrik PowerCON TRUE1 NAC3MX-W (male)",
+   "type": "Cable",
+   "fits": [
+    "mt-elp-cl-ip",
+    "mt-elp-manet-8f",
+    "mt-elp-par-ip",
+    "mt-elp-par",
+    "mt-era-150-wash",
+    "mt-era-600-performance",
+    "mt-era-600-profile",
+    "mt-era-800-performance",
+    "mt-mac-aura-pxl",
+    "mt-mac-aura-raven-xip",
+    "mt-mac-aura-xb",
+    "mt-mac-aura-xip",
+    "mt-mac-encore-two",
+    "mt-mac-one-beam",
+    "mt-mac-one",
+    "mt-mac-quantum-xip",
+    "mt-mac-viper-xip"
+   ],
+   "src": "guide",
+   "sku": "91611788HU",
+   "desc": "Neutrik PowerCON TRUE1 NAC3MX-W (male) — optional accessory Martin lists for the ELP CL IP, ELP MANET 8f, ELP PAR IP +14.",
+   "url": "https://www.martin.com/en-US/products/elp-cl-ip",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "91611788HU"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "ELP CL IP, ELP MANET 8f, ELP PAR IP, ELP PAR, ERA 150 Wash, ERA 600 Performance, ERA 600 Profile, ERA 800 Performance, MAC Aura PXL, MAC Aura Raven XIP, MAC Aura XB, MAC Aura XIP …"
+    ]
+   ],
+   "full": [
+    "Also listed as: Cable Connector, Neutrik PowerCON TRUE1 TOP Male; Cable Connector, Neutrik powerCON TRUE1 NAC3MX-W TOP (male); Power Connector, Cable Mount, Neutrik TRUE1 NAC3MX-W (male)."
+   ]
+  },
+  {
+   "id": "mt-acc-91611797",
+   "name": "Power Input Cable, H07RN-F, 2.5 mm2, bare ends to TRUE1, 1.5 m (4.9 ft.)",
+   "type": "Cable",
+   "fits": [
+    "mt-atomic-3000-led",
+    "mt-elp-cl-ip",
+    "mt-elp-cl",
+    "mt-elp-manet-8f",
+    "mt-elp-par-ip",
+    "mt-elp-par",
+    "mt-era-150-wash",
+    "mt-era-300-profile",
+    "mt-era-400-performance-cld",
+    "mt-era-600-performance",
+    "mt-era-600-profile",
+    "mt-era-700-performance-ip",
+    "mt-era-800-performance",
+    "mt-mac-aura-pxl",
+    "mt-mac-aura-raven-xip",
+    "mt-mac-aura-xb",
+    "mt-mac-aura-xip",
+    "mt-mac-encore-performance-cld",
+    "mt-mac-encore-performance-wrm",
+    "mt-mac-encore-two",
+    "mt-mac-encore-wash-cld",
+    "mt-mac-encore-wash-wrm",
+    "mt-mac-one-beam",
+    "mt-mac-one",
+    "mt-mac-quantum-xip",
+    "mt-mac-ultra-performance",
+    "mt-mac-ultra-wash",
+    "mt-mac-viper-xip"
+   ],
+   "src": "guide",
+   "sku": "91611797",
+   "desc": "Power Input Cable, H07RN-F, 2.5 mm2, bare ends to TRUE1, 1.5 m (4.9 ft.) — optional accessory Martin lists for the Atomic 3000 LED, ELP CL IP, ELP CL +25.",
+   "url": "https://www.martin.com/en-US/products/atomic-3000-led",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "91611797"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "Atomic 3000 LED, ELP CL IP, ELP CL, ELP MANET 8f, ELP PAR IP, ELP PAR, ERA 150 Wash, ERA 300 Profile, ERA 400 Performance CLD, ERA 600 Performance, ERA 600 Profile, ERA 700 Performance IP …"
+    ]
+   ],
+   "full": [
+    "Also listed as: Power Input Cable, H07RN-F, 2.5 mm2, bare ends to TRUE1 NAC3FX-W (female), 1.5 m (4.9 ft.); , 14 AWG, bare ends to Neutrik TRUE1 NAC3FX-W (female), 1.5 m (4.9 ft.); Power Input Cable, H07RN-F, 2.5 mm2, bare ends to TRUE1 NAC3FX-W TOP (female), 1.5 m (4.9 ft.)."
+   ]
+  },
+  {
+   "id": "mt-acc-91611786",
+   "name": "Power Input Cable, H07RN-F, 2.5 mm2, bare ends to TRUE1, 5 m (16.4 ft.)",
+   "type": "Cable",
+   "fits": [
+    "mt-atomic-3000-led",
+    "mt-elp-cl-ip",
+    "mt-elp-cl",
+    "mt-elp-par",
+    "mt-era-150-wash",
+    "mt-era-300-profile",
+    "mt-era-400-performance-cld",
+    "mt-era-600-performance",
+    "mt-era-600-profile",
+    "mt-era-700-performance-ip",
+    "mt-era-800-performance",
+    "mt-mac-encore-performance-cld",
+    "mt-mac-encore-performance-wrm",
+    "mt-mac-encore-wash-cld",
+    "mt-mac-ultra-performance",
+    "mt-mac-ultra-wash"
+   ],
+   "src": "guide",
+   "sku": "91611786",
+   "desc": "Power Input Cable, H07RN-F, 2.5 mm2, bare ends to TRUE1, 5 m (16.4 ft.) — optional accessory Martin lists for the Atomic 3000 LED, ELP CL IP, ELP CL +13.",
+   "url": "https://www.martin.com/en-US/products/atomic-3000-led",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "91611786"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "Atomic 3000 LED, ELP CL IP, ELP CL, ELP PAR, ERA 150 Wash, ERA 300 Profile, ERA 400 Performance CLD, ERA 600 Performance, ERA 600 Profile, ERA 700 Performance IP, ERA 800 Performance, MAC Encore Performance CLD …"
+    ]
+   ],
+   "full": [
+    "Also listed as: Power Input Cable, H07RN-F, 2.5 mm2, bare ends to TRUE1 NAC3FX-W (female), 5 m (16.4 ft.); , 14 AWG, bare ends to Neutrik TRUE1 NAC3FX-W (female), 1.5 m (4.9 ft.), 14 AWG, bare ends to Neutrik TRUE1 NAC3FX-W (female), 5 m (16.4 ft.); Power input cable, SJOOW, 12 AWG, bare ends to Neutrik TRUE1 NAC3FX-W (female), 5 m (16.4 ft.), TRUE1-TRUE1 0.45 m (1.5 ft.), TRUE1-TRUE1 1.2 m (3.9 ft.), TRUE1-TRUE1 2.5 m (8.2 ft.)."
+   ]
+  },
+  {
+   "id": "mt-acc-91610173",
+   "name": "Power Input Cable, SJOOW, 12 AWG, bare ends to TRUE1, 1.5 m (4.9 ft.)",
+   "type": "Cable",
+   "fits": [
+    "mt-atomic-3000-led",
+    "mt-elp-cl-ip",
+    "mt-elp-cl",
+    "mt-elp-manet-8f",
+    "mt-elp-par-ip",
+    "mt-elp-par",
+    "mt-era-150-wash",
+    "mt-era-300-profile",
+    "mt-era-400-performance-cld",
+    "mt-era-600-performance",
+    "mt-era-600-profile",
+    "mt-era-700-performance-ip",
+    "mt-era-800-performance",
+    "mt-mac-aura-pxl",
+    "mt-mac-aura-raven-xip",
+    "mt-mac-aura-xb",
+    "mt-mac-aura-xip",
+    "mt-mac-encore-performance-cld",
+    "mt-mac-encore-performance-wrm",
+    "mt-mac-encore-two",
+    "mt-mac-encore-wash-cld",
+    "mt-mac-one-beam",
+    "mt-mac-one",
+    "mt-mac-quantum-xip",
+    "mt-mac-ultra-performance",
+    "mt-mac-ultra-wash",
+    "mt-mac-viper-xip"
+   ],
+   "src": "guide",
+   "sku": "91610173",
+   "desc": "Power Input Cable, SJOOW, 12 AWG, bare ends to TRUE1, 1.5 m (4.9 ft.) — optional accessory Martin lists for the Atomic 3000 LED, ELP CL IP, ELP CL +24.",
+   "url": "https://www.martin.com/en-US/products/atomic-3000-led",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "91610173"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "Atomic 3000 LED, ELP CL IP, ELP CL, ELP MANET 8f, ELP PAR IP, ELP PAR, ERA 150 Wash, ERA 300 Profile, ERA 400 Performance CLD, ERA 600 Performance, ERA 600 Profile, ERA 700 Performance IP …"
+    ]
+   ],
+   "full": [
+    "Also listed as: Power Input Cable, SJOOW, 12 AWG, bare ends to TRUE1 NAC3FX-W (female), 1.5 m (4.9 ft.); Power input cable, SJOOW, 12 AWG, bare ends to Neutrik TRUE1 NAC3FX-W (female), 1.5 m (4.9 ft.); Power Input Cable, SJOOW, 12 AWG, bare ends to TRUE1 NAC3FX-W TOP (female), 1.5 m (4.9 ft.)."
+   ]
+  },
+  {
+   "id": "mt-acc-91610174",
+   "name": "Power Input Cable, SJOOW, 12 AWG, bare ends to TRUE1, 5 m (16.4 ft.)",
+   "type": "Cable",
+   "fits": [
+    "mt-atomic-3000-led",
+    "mt-elp-cl-ip",
+    "mt-elp-cl",
+    "mt-elp-par",
+    "mt-era-150-wash",
+    "mt-era-300-profile",
+    "mt-era-400-performance-cld",
+    "mt-era-600-performance",
+    "mt-era-600-profile",
+    "mt-era-700-performance-ip",
+    "mt-era-800-performance",
+    "mt-mac-encore-performance-cld",
+    "mt-mac-encore-performance-wrm",
+    "mt-mac-encore-wash-cld",
+    "mt-mac-ultra-performance",
+    "mt-mac-ultra-wash"
+   ],
+   "src": "guide",
+   "sku": "91610174",
+   "desc": "Power Input Cable, SJOOW, 12 AWG, bare ends to TRUE1, 5 m (16.4 ft.) — optional accessory Martin lists for the Atomic 3000 LED, ELP CL IP, ELP CL +13.",
+   "url": "https://www.martin.com/en-US/products/atomic-3000-led",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "91610174"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "Atomic 3000 LED, ELP CL IP, ELP CL, ELP PAR, ERA 150 Wash, ERA 300 Profile, ERA 400 Performance CLD, ERA 600 Performance, ERA 600 Profile, ERA 700 Performance IP, ERA 800 Performance, MAC Encore Performance CLD …"
+    ]
+   ],
+   "full": [
+    "Also listed as: Power Input Cable, SJOOW, 12 AWG, bare ends to TRUE1 NAC3FX-W (female), 5 m (16.4 ft.); Power input cable, SJOOW, 12 AWG, bare ends to Neutrik TRUE1 NAC3FX-W (female), 5 m (16.4 ft.); Power Input Cable, SJOOW, 12 AWG, bare ends to TRUE1 NAC3FX-W TOP (female), 5 m (16.4 ft.)."
+   ]
+  },
+  {
+   "id": "mt-acc-91611796",
+   "name": "Power Relay Cable, H07RN-F, 2.5 mm2, TRUE1-TRUE1 2.5 m (8.2 ft.)",
+   "type": "Cable",
+   "fits": [
+    "mt-elp-cl-ip",
+    "mt-elp-manet-8f",
+    "mt-elp-par-ip",
+    "mt-elp-par",
+    "mt-era-150-wash",
+    "mt-era-600-performance",
+    "mt-era-600-profile",
+    "mt-era-800-performance",
+    "mt-mac-aura-pxl",
+    "mt-mac-aura-raven-xip",
+    "mt-mac-aura-xb",
+    "mt-mac-aura-xip",
+    "mt-mac-encore-two",
+    "mt-mac-one-beam",
+    "mt-mac-one",
+    "mt-mac-quantum-xip",
+    "mt-mac-viper-xip"
+   ],
+   "src": "guide",
+   "sku": "91611796",
+   "desc": "Power Relay Cable, H07RN-F, 2.5 mm2, TRUE1-TRUE1 2.5 m (8.2 ft.) — optional accessory Martin lists for the ELP CL IP, ELP MANET 8f, ELP PAR IP +14.",
+   "url": "https://www.martin.com/en-US/products/elp-cl-ip",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "91611796"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "ELP CL IP, ELP MANET 8f, ELP PAR IP, ELP PAR, ERA 150 Wash, ERA 600 Performance, ERA 600 Profile, ERA 800 Performance, MAC Aura PXL, MAC Aura Raven XIP, MAC Aura XB, MAC Aura XIP …"
+    ]
+   ],
+   "full": [
+    "Also listed as: Power relay cable, H07RN-F, 2.5 mm2, TRUE1 to TRUE1, 2.5 m (8.2 ft.); Power Relay Cable, H07RN-F, 2.5 mm2, TRUE1 to TRUE1, 2.5 m (8.2 ft.)."
+   ]
+  },
+  {
+   "id": "mt-acc-91611784",
+   "name": "Power Relay Cable, H07RN-F, 2.5 mm2, TRUE1-TRUE1, 0.45 m (1.5 ft.)",
+   "type": "Cable",
+   "fits": [
+    "mt-elp-cl-ip",
+    "mt-elp-cl",
+    "mt-elp-par",
+    "mt-era-150-wash",
+    "mt-era-300-profile",
+    "mt-era-400-performance-cld",
+    "mt-era-600-performance",
+    "mt-era-600-profile",
+    "mt-era-800-performance"
+   ],
+   "src": "guide",
+   "sku": "91611784",
+   "desc": "Power Relay Cable, H07RN-F, 2.5 mm2, TRUE1-TRUE1, 0.45 m (1.5 ft.) — optional accessory Martin lists for the ELP CL IP, ELP CL, ELP PAR +6.",
+   "url": "https://www.martin.com/en-US/products/elp-cl-ip",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "91611784"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "ELP CL IP, ELP CL, ELP PAR, ERA 150 Wash, ERA 300 Profile, ERA 400 Performance CLD, ERA 600 Performance, ERA 600 Profile, ERA 800 Performance"
+    ]
+   ],
+   "full": [
+    "Also listed as: Power input cable, SJOOW, 12 AWG, bare ends to Neutrik TRUE1 NAC3FX-W (female), 5 m (16.4 ft.), TRUE1-TRUE1 0.45 m (1.5 ft.); Power relay cable, H07RN-F, 2.5 mm², TRUE1 to TRUE1, 0.45 m (1.5 ft.); Power input cable, SJOOW, 12 AWG, bare ends to Neutrik TRUE1 NAC3FX-W (female), 5 m (16.4 ft.), TRUE1 to TRUE1, 0.45 m (1.5 ft.)."
+   ]
+  },
+  {
+   "id": "mt-acc-91611785",
+   "name": "Power Relay Cable, H07RN-F, 2.5 mm2, TRUE1-TRUE1, 1.2 m (3.9 ft.)",
+   "type": "Cable",
+   "fits": [
+    "mt-elp-cl-ip",
+    "mt-elp-cl",
+    "mt-elp-par",
+    "mt-era-150-wash",
+    "mt-era-300-profile",
+    "mt-era-400-performance-cld",
+    "mt-era-600-performance",
+    "mt-era-600-profile",
+    "mt-era-800-performance"
+   ],
+   "src": "guide",
+   "sku": "91611785",
+   "desc": "Power Relay Cable, H07RN-F, 2.5 mm2, TRUE1-TRUE1, 1.2 m (3.9 ft.) — optional accessory Martin lists for the ELP CL IP, ELP CL, ELP PAR +6.",
+   "url": "https://www.martin.com/en-US/products/elp-cl-ip",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "91611785"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "ELP CL IP, ELP CL, ELP PAR, ERA 150 Wash, ERA 300 Profile, ERA 400 Performance CLD, ERA 600 Performance, ERA 600 Profile, ERA 800 Performance"
+    ]
+   ],
+   "full": [
+    "Also listed as: Power input cable, SJOOW, 12 AWG, bare ends to Neutrik TRUE1 NAC3FX-W (female), 5 m (16.4 ft.), TRUE1-TRUE1 0.45 m (1.5 ft.), TRUE1-TRUE1 1.2 m (3.9 ft.); Power relay cable, H07RN-F, 2.5 mm2, TRUE1 to TRUE1, 1.2 m (3.9 ft.); Power input cable, SJOOW, 12 AWG, bare ends to Neutrik TRUE1 NAC3FX-W (female), 5 m (16.4 ft.), TRUE1 to TRUE1, 0.45 m (1.5 ft.), TRUE1 to TRUE1, 1.2 m (3.9 ft.)."
+   ]
+  },
+  {
+   "id": "mt-acc-91610170",
+   "name": "Power Relay Cable, SJOOW, 12 AWG, TRUE1-TRUE1, 0.45 m (1.5 ft.)",
+   "type": "Cable",
+   "fits": [
+    "mt-elp-cl-ip",
+    "mt-elp-cl",
+    "mt-elp-par",
+    "mt-era-150-wash",
+    "mt-era-300-profile",
+    "mt-era-400-performance-cld",
+    "mt-era-600-performance",
+    "mt-era-600-profile",
+    "mt-era-800-performance"
+   ],
+   "src": "guide",
+   "sku": "91610170",
+   "desc": "Power Relay Cable, SJOOW, 12 AWG, TRUE1-TRUE1, 0.45 m (1.5 ft.) — optional accessory Martin lists for the ELP CL IP, ELP CL, ELP PAR +6.",
+   "url": "https://www.martin.com/en-US/products/elp-cl-ip",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "91610170"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "ELP CL IP, ELP CL, ELP PAR, ERA 150 Wash, ERA 300 Profile, ERA 400 Performance CLD, ERA 600 Performance, ERA 600 Profile, ERA 800 Performance"
+    ]
+   ],
+   "full": [
+    "Also listed as: Power relay cable, SJOOW, 12 AWG, TRUE1 to TRUE1, 0.45 m (1.5 ft.); Power Relay Cable, SJOOW, 12 AWG, TRUE1 to TRUE1, 0.45 m (1.5 ft.)."
+   ]
+  },
+  {
+   "id": "mt-acc-91610171",
+   "name": "Power Relay Cable, SJOOW, 12 AWG, TRUE1-TRUE1, 1.2 m (3.9 ft.)",
+   "type": "Cable",
+   "fits": [
+    "mt-elp-cl-ip",
+    "mt-elp-cl",
+    "mt-elp-par",
+    "mt-era-150-wash",
+    "mt-era-300-profile",
+    "mt-era-400-performance-cld",
+    "mt-era-600-performance",
+    "mt-era-600-profile",
+    "mt-era-800-performance"
+   ],
+   "src": "guide",
+   "sku": "91610171",
+   "desc": "Power Relay Cable, SJOOW, 12 AWG, TRUE1-TRUE1, 1.2 m (3.9 ft.) — optional accessory Martin lists for the ELP CL IP, ELP CL, ELP PAR +6.",
+   "url": "https://www.martin.com/en-US/products/elp-cl-ip",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "91610171"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "ELP CL IP, ELP CL, ELP PAR, ERA 150 Wash, ERA 300 Profile, ERA 400 Performance CLD, ERA 600 Performance, ERA 600 Profile, ERA 800 Performance"
+    ]
+   ],
+   "full": [
+    "Also listed as: Power relay cable, SJOOW, 12 AWG, TRUE1 to TRUE1, 1.2 m (3.9 ft.); Power Relay Cable, SJOOW, 12 AWG, TRUE1 to TRUE1, 1.2 m (3.9 ft.)."
+   ]
+  },
+  {
+   "id": "mt-acc-91610172",
+   "name": "Power Relay Cable, SJOOW, 12 AWG, TRUE1-TRUE1, 2.5 m (8.2 ft.)",
+   "type": "Cable",
+   "fits": [
+    "mt-elp-cl-ip",
+    "mt-elp-cl",
+    "mt-elp-manet-8f",
+    "mt-elp-par-ip",
+    "mt-elp-par",
+    "mt-era-150-wash",
+    "mt-era-300-profile",
+    "mt-era-400-performance-cld",
+    "mt-era-600-performance",
+    "mt-era-600-profile",
+    "mt-era-800-performance",
+    "mt-mac-aura-pxl",
+    "mt-mac-aura-raven-xip",
+    "mt-mac-aura-xb",
+    "mt-mac-aura-xip",
+    "mt-mac-encore-two",
+    "mt-mac-one-beam",
+    "mt-mac-one",
+    "mt-mac-quantum-xip",
+    "mt-mac-viper-xip"
+   ],
+   "src": "guide",
+   "sku": "91610172",
+   "desc": "Power Relay Cable, SJOOW, 12 AWG, TRUE1-TRUE1, 2.5 m (8.2 ft.) — optional accessory Martin lists for the ELP CL IP, ELP CL, ELP MANET 8f +17.",
+   "url": "https://www.martin.com/en-US/products/elp-cl-ip",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "91610172"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "ELP CL IP, ELP CL, ELP MANET 8f, ELP PAR IP, ELP PAR, ERA 150 Wash, ERA 300 Profile, ERA 400 Performance CLD, ERA 600 Performance, ERA 600 Profile, ERA 800 Performance, MAC Aura PXL …"
+    ]
+   ],
+   "full": [
+    "Also listed as: Power relay cable, SJOOW, 12 AWG, TRUE1 to TRUE1, 2.5 m (8.2 ft.); Power Relay Cable, SJOOW, 12 AWG, TRUE1 to TRUE1, 2.5 m (8.2 ft.)."
+   ]
+  },
+  {
+   "id": "mt-acc-91611788",
+   "name": "Power connector, cable mount, Neutrik TRUE1 NAC3MX-W (male)",
+   "type": "Cable",
+   "fits": [
+    "mt-elp-cl",
+    "mt-era-300-profile",
+    "mt-era-400-performance-cld"
+   ],
+   "src": "guide",
+   "sku": "91611788",
+   "desc": "Power connector, cable mount, Neutrik TRUE1 NAC3MX-W (male) — optional accessory Martin lists for the ELP CL, ERA 300 Profile, ERA 400 Performance CLD.",
+   "url": "https://www.martin.com/en-US/products/elp-cl",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "91611788"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "ELP CL, ERA 300 Profile, ERA 400 Performance CLD"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-91616001",
+   "name": "Power+Data Cable Rental PDE-PDE 1 m",
+   "type": "Cable",
+   "fits": [
+    "mt-vdo-atomic-bold",
+    "mt-vdo-atomic-dot-cld",
+    "mt-vdo-atomic-dot-wrm"
+   ],
+   "src": "guide",
+   "sku": "91616001",
+   "desc": "Power+Data Cable Rental PDE-PDE 1 m — optional accessory Martin lists for the VDO Atomic Bold, VDO Atomic Dot CLD, VDO Atomic Dot WRM.",
+   "url": "https://www.martin.com/en-US/products/vdo-atomic-bold",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "91616001"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "VDO Atomic Bold, VDO Atomic Dot CLD, VDO Atomic Dot WRM"
+    ]
+   ],
+   "full": [
+    "Also listed as: Power+Data Cable Rental PDE-PDE 1m."
+   ]
+  },
+  {
+   "id": "mt-acc-91616004",
+   "name": "Power+Data Cable Rental PDE-PDE 10 m",
+   "type": "Cable",
+   "fits": [
+    "mt-vdo-atomic-bold",
+    "mt-vdo-atomic-dot-cld",
+    "mt-vdo-atomic-dot-wrm"
+   ],
+   "src": "guide",
+   "sku": "91616004",
+   "desc": "Power+Data Cable Rental PDE-PDE 10 m — optional accessory Martin lists for the VDO Atomic Bold, VDO Atomic Dot CLD, VDO Atomic Dot WRM.",
+   "url": "https://www.martin.com/en-US/products/vdo-atomic-bold",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "91616004"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "VDO Atomic Bold, VDO Atomic Dot CLD, VDO Atomic Dot WRM"
+    ]
+   ],
+   "full": [
+    "Also listed as: Power+Data Cable Rental PDE-PDE 10m."
+   ]
+  },
+  {
+   "id": "mt-acc-91616002",
+   "name": "Power+Data Cable Rental PDE-PDE 2.5 m",
+   "type": "Cable",
+   "fits": [
+    "mt-vdo-atomic-bold",
+    "mt-vdo-atomic-dot-cld",
+    "mt-vdo-atomic-dot-wrm"
+   ],
+   "src": "guide",
+   "sku": "91616002",
+   "desc": "Power+Data Cable Rental PDE-PDE 2.5 m — optional accessory Martin lists for the VDO Atomic Bold, VDO Atomic Dot CLD, VDO Atomic Dot WRM.",
+   "url": "https://www.martin.com/en-US/products/vdo-atomic-bold",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "91616002"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "VDO Atomic Bold, VDO Atomic Dot CLD, VDO Atomic Dot WRM"
+    ]
+   ],
+   "full": [
+    "Also listed as: Power+Data Cable Rental PDE-PDE 2,5m."
+   ]
+  },
+  {
+   "id": "mt-acc-91616005",
+   "name": "Power+Data Cable Rental PDE-PDE 25 m",
+   "type": "Cable",
+   "fits": [
+    "mt-vdo-atomic-bold",
+    "mt-vdo-atomic-dot-cld",
+    "mt-vdo-atomic-dot-wrm"
+   ],
+   "src": "guide",
+   "sku": "91616005",
+   "desc": "Power+Data Cable Rental PDE-PDE 25 m — optional accessory Martin lists for the VDO Atomic Bold, VDO Atomic Dot CLD, VDO Atomic Dot WRM.",
+   "url": "https://www.martin.com/en-US/products/vdo-atomic-bold",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "91616005"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "VDO Atomic Bold, VDO Atomic Dot CLD, VDO Atomic Dot WRM"
+    ]
+   ],
+   "full": [
+    "Also listed as: Power+Data Cable Rental PDE-PDE 25m."
+   ]
+  },
+  {
+   "id": "mt-acc-91616003",
+   "name": "Power+Data Cable Rental PDE-PDE 5 m",
+   "type": "Cable",
+   "fits": [
+    "mt-vdo-atomic-bold",
+    "mt-vdo-atomic-dot-cld",
+    "mt-vdo-atomic-dot-wrm"
+   ],
+   "src": "guide",
+   "sku": "91616003",
+   "desc": "Power+Data Cable Rental PDE-PDE 5 m — optional accessory Martin lists for the VDO Atomic Bold, VDO Atomic Dot CLD, VDO Atomic Dot WRM.",
+   "url": "https://www.martin.com/en-US/products/vdo-atomic-bold",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "91616003"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "VDO Atomic Bold, VDO Atomic Dot CLD, VDO Atomic Dot WRM"
+    ]
+   ],
+   "full": [
+    "Also listed as: Power+Data Cable Rental PDE-PDE 5m."
+   ]
+  },
+  {
+   "id": "mt-acc-91611702",
+   "name": "Power+Data Connector PDE Female",
+   "type": "Cable",
+   "fits": [
+    "mt-vdo-atomic-bold",
+    "mt-vdo-atomic-dot-cld",
+    "mt-vdo-atomic-dot-wrm"
+   ],
+   "src": "guide",
+   "sku": "91611702",
+   "desc": "Power+Data Connector PDE Female — optional accessory Martin lists for the VDO Atomic Bold, VDO Atomic Dot CLD, VDO Atomic Dot WRM.",
+   "url": "https://www.martin.com/en-US/products/vdo-atomic-bold",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "91611702"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "VDO Atomic Bold, VDO Atomic Dot CLD, VDO Atomic Dot WRM"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-91611701",
+   "name": "Power+Data Connector PDE Male",
+   "type": "Cable",
+   "fits": [
+    "mt-vdo-atomic-bold",
+    "mt-vdo-atomic-dot-cld",
+    "mt-vdo-atomic-dot-wrm"
+   ],
+   "src": "guide",
+   "sku": "91611701",
+   "desc": "Power+Data Connector PDE Male — optional accessory Martin lists for the VDO Atomic Bold, VDO Atomic Dot CLD, VDO Atomic Dot WRM.",
+   "url": "https://www.martin.com/en-US/products/vdo-atomic-bold",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "91611701"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "VDO Atomic Bold, VDO Atomic Dot CLD, VDO Atomic Dot WRM"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-91604006",
+   "name": "Safety Cable, SWL 60 kg, BGV C1 / DGUV 17, black",
+   "type": "Cable",
+   "fits": [
+    "mt-atomic-3000-led",
+    "mt-elp-cl-ip",
+    "mt-elp-cl",
+    "mt-elp-manet-8f",
+    "mt-elp-par-ip",
+    "mt-elp-par",
+    "mt-era-150-wash",
+    "mt-era-300-profile",
+    "mt-era-400-performance-cld",
+    "mt-era-600-performance",
+    "mt-era-600-profile",
+    "mt-era-700-performance-ip",
+    "mt-era-800-performance",
+    "mt-mac-aura-pxl",
+    "mt-mac-aura-raven-xip",
+    "mt-mac-aura-xb",
+    "mt-mac-aura-xip",
+    "mt-mac-encore-performance-cld",
+    "mt-mac-encore-performance-wrm",
+    "mt-mac-encore-two",
+    "mt-mac-encore-wash-cld",
+    "mt-mac-one-beam",
+    "mt-mac-one",
+    "mt-mac-quantum-xip",
+    "mt-mac-ultra-performance",
+    "mt-mac-ultra-wash",
+    "mt-mac-viper-xip",
+    "mt-vdo-atomic-bold",
+    "mt-vdo-atomic-dot-cld",
+    "mt-vdo-atomic-dot-wrm"
+   ],
+   "src": "guide",
+   "sku": "91604006",
+   "desc": "Safety Cable, SWL 60 kg, BGV C1 / DGUV 17, black — optional accessory Martin lists for the Atomic 3000 LED, ELP CL IP, ELP CL +27.",
+   "url": "https://www.martin.com/en-US/products/atomic-3000-led",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "91604006"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "Atomic 3000 LED, ELP CL IP, ELP CL, ELP MANET 8f, ELP PAR IP, ELP PAR, ERA 150 Wash, ERA 300 Profile, ERA 400 Performance CLD, ERA 600 Performance, ERA 600 Profile, ERA 700 Performance IP …"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-91604007",
+   "name": "Safety Cable, SWL 60 kg, BGV C1 / DGUV 17, silver",
+   "type": "Cable",
+   "fits": [
+    "mt-atomic-3000-led",
+    "mt-elp-cl-ip",
+    "mt-elp-cl",
+    "mt-elp-manet-8f",
+    "mt-elp-par-ip",
+    "mt-elp-par",
+    "mt-era-150-wash",
+    "mt-era-300-profile",
+    "mt-era-400-performance-cld",
+    "mt-era-600-performance",
+    "mt-era-600-profile",
+    "mt-era-700-performance-ip",
+    "mt-era-800-performance",
+    "mt-mac-aura-pxl",
+    "mt-mac-aura-raven-xip",
+    "mt-mac-aura-xb",
+    "mt-mac-aura-xip",
+    "mt-mac-encore-performance-cld",
+    "mt-mac-encore-performance-wrm",
+    "mt-mac-encore-two",
+    "mt-mac-encore-wash-cld",
+    "mt-mac-one-beam",
+    "mt-mac-one",
+    "mt-mac-quantum-xip",
+    "mt-mac-ultra-performance",
+    "mt-mac-ultra-wash",
+    "mt-mac-viper-xip",
+    "mt-vdo-atomic-bold",
+    "mt-vdo-atomic-dot-cld",
+    "mt-vdo-atomic-dot-wrm"
+   ],
+   "src": "guide",
+   "sku": "91604007",
+   "desc": "Safety Cable, SWL 60 kg, BGV C1 / DGUV 17, silver — optional accessory Martin lists for the Atomic 3000 LED, ELP CL IP, ELP CL +27.",
+   "url": "https://www.martin.com/en-US/products/atomic-3000-led",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "91604007"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "Atomic 3000 LED, ELP CL IP, ELP CL, ELP MANET 8f, ELP PAR IP, ELP PAR, ERA 150 Wash, ERA 300 Profile, ERA 400 Performance CLD, ERA 600 Performance, ERA 600 Profile, ERA 700 Performance IP …"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-91611860hu",
+   "name": "Additional SiP Foam Flightcase Insert for MAC Aura PXL",
+   "type": "Case",
+   "fits": [
+    "mt-mac-aura-pxl"
+   ],
+   "src": "guide",
+   "sku": "91611860HU",
+   "desc": "Additional SiP Foam Flightcase Insert for MAC Aura PXL — optional accessory Martin lists for the MAC Aura PXL.",
+   "url": "https://www.martin.com/en-US/products/mac-aura-pxl",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "91611860HU"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC Aura PXL"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-mar-91611864hu",
+   "name": "Additional SiP Foam Flightcase Insert for MAC Aura Raven XIP",
+   "type": "Case",
+   "fits": [
+    "mt-mac-aura-raven-xip"
+   ],
+   "src": "guide",
+   "sku": "MAR-91611864HU",
+   "desc": "Additional SiP Foam Flightcase Insert for MAC Aura Raven XIP — optional accessory Martin lists for the MAC Aura Raven XIP.",
+   "url": "https://www.martin.com/en-US/products/mac-aura-raven-xip",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "MAR-91611864HU"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC Aura Raven XIP"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-mar-91611867hu",
+   "name": "Additional SiP Foam Flightcase Insert for MAC Quantum XIP",
+   "type": "Case",
+   "fits": [
+    "mt-mac-quantum-xip"
+   ],
+   "src": "guide",
+   "sku": "MAR-91611867HU",
+   "desc": "Additional SiP Foam Flightcase Insert for MAC Quantum XIP — optional accessory Martin lists for the MAC Quantum XIP.",
+   "url": "https://www.martin.com/en-US/products/mac-quantum-xip",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "MAR-91611867HU"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC Quantum XIP"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-mar-91611863hu",
+   "name": "Additional SiP Foam Flightcase Insert for MAC Viper XIP",
+   "type": "Case",
+   "fits": [
+    "mt-mac-viper-xip"
+   ],
+   "src": "guide",
+   "sku": "MAR-91611863HU",
+   "desc": "Additional SiP Foam Flightcase Insert for MAC Viper XIP — optional accessory Martin lists for the MAC Viper XIP.",
+   "url": "https://www.martin.com/en-US/products/mac-viper-xip",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "MAR-91611863HU"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC Viper XIP"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-mar-91611861hu",
+   "name": "Additional dual SiP Foam Flightcase Insert for MAC Aura XIP",
+   "type": "Case",
+   "fits": [
+    "mt-mac-aura-xip"
+   ],
+   "src": "guide",
+   "sku": "MAR-91611861HU",
+   "desc": "Additional dual SiP Foam Flightcase Insert for MAC Aura XIP — optional accessory Martin lists for the MAC Aura XIP.",
+   "url": "https://www.martin.com/en-US/products/mac-aura-xip",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "MAR-91611861HU"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC Aura XIP"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-mar-91611865hu",
+   "name": "Additional dual SiP Foam Flightcase Insert for MAC One Beam and MAC One",
+   "type": "Case",
+   "fits": [
+    "mt-mac-one-beam",
+    "mt-mac-one"
+   ],
+   "src": "guide",
+   "sku": "MAR-91611865HU",
+   "desc": "Additional dual SiP Foam Flightcase Insert for MAC One Beam and MAC One — optional accessory Martin lists for the MAC One Beam, MAC One.",
+   "url": "https://www.martin.com/en-US/products/mac-one-beam",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "MAR-91611865HU"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC One Beam, MAC One"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-91515054",
+   "name": "Flightcase Extender for 15 x VDO Atomic Dot",
+   "type": "Case",
+   "fits": [
+    "mt-vdo-atomic-dot-cld",
+    "mt-vdo-atomic-dot-wrm"
+   ],
+   "src": "guide",
+   "sku": "91515054",
+   "desc": "Flightcase Extender for 15 x VDO Atomic Dot — optional accessory Martin lists for the VDO Atomic Dot CLD, VDO Atomic Dot WRM.",
+   "url": "https://www.martin.com/en-US/products/vdo-atomic-dot-cld",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "91515054"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "VDO Atomic Dot CLD, VDO Atomic Dot WRM"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-mar-91515069",
+   "name": "Flightcase for 1 x MAC Quantum XIP",
+   "type": "Case",
+   "fits": [
+    "mt-mac-quantum-xip"
+   ],
+   "src": "guide",
+   "sku": "MAR-91515069",
+   "desc": "Flightcase for 1 x MAC Quantum XIP — optional accessory Martin lists for the MAC Quantum XIP.",
+   "url": "https://www.martin.com/en-US/products/mac-quantum-xip",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "MAR-91515069"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC Quantum XIP"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-mar-91515060",
+   "name": "Flightcase for 1 x MAC Viper XIP / MAC Encore Two",
+   "type": "Case",
+   "fits": [
+    "mt-mac-encore-two",
+    "mt-mac-viper-xip"
+   ],
+   "src": "guide",
+   "sku": "MAR-91515060",
+   "desc": "Flightcase for 1 x MAC Viper XIP / MAC Encore Two — optional accessory Martin lists for the MAC Encore Two, MAC Viper XIP.",
+   "url": "https://www.martin.com/en-US/products/mac-encore-two",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "MAR-91515060"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC Encore Two, MAC Viper XIP"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-91515053",
+   "name": "Flightcase for 15 x VDO Atomic Dot",
+   "type": "Case",
+   "fits": [
+    "mt-vdo-atomic-dot-cld",
+    "mt-vdo-atomic-dot-wrm"
+   ],
+   "src": "guide",
+   "sku": "91515053",
+   "desc": "Flightcase for 15 x VDO Atomic Dot — optional accessory Martin lists for the VDO Atomic Dot CLD, VDO Atomic Dot WRM.",
+   "url": "https://www.martin.com/en-US/products/vdo-atomic-dot-cld",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "91515053"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "VDO Atomic Dot CLD, VDO Atomic Dot WRM"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-mar-91515064",
+   "name": "Flightcase for 2 x MAC Aura Raven XIP",
+   "type": "Case",
+   "fits": [
+    "mt-mac-aura-raven-xip"
+   ],
+   "src": "guide",
+   "sku": "MAR-91515064",
+   "desc": "Flightcase for 2 x MAC Aura Raven XIP — optional accessory Martin lists for the MAC Aura Raven XIP.",
+   "url": "https://www.martin.com/en-US/products/mac-aura-raven-xip",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "MAR-91515064"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC Aura Raven XIP"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-mar-91515070",
+   "name": "Flightcase for 2 x MAC Quantum XIP",
+   "type": "Case",
+   "fits": [
+    "mt-mac-quantum-xip"
+   ],
+   "src": "guide",
+   "sku": "MAR-91515070",
+   "desc": "Flightcase for 2 x MAC Quantum XIP — optional accessory Martin lists for the MAC Quantum XIP.",
+   "url": "https://www.martin.com/en-US/products/mac-quantum-xip",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "MAR-91515070"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC Quantum XIP"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-91515055",
+   "name": "Flightcase for 2 x MAC Ultra Performance/Wash without SIP inserts",
+   "type": "Case",
+   "fits": [
+    "mt-mac-ultra-performance",
+    "mt-mac-ultra-wash"
+   ],
+   "src": "guide",
+   "sku": "91515055",
+   "desc": "Flightcase for 2 x MAC Ultra Performance/Wash without SIP inserts — optional accessory Martin lists for the MAC Ultra Performance, MAC Ultra Wash.",
+   "url": "https://www.martin.com/en-US/products/mac-ultra-performance",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "91515055"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC Ultra Performance, MAC Ultra Wash"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-mar-91515061",
+   "name": "Flightcase for 2 x MAC Viper XIP / MAC Encore Two",
+   "type": "Case",
+   "fits": [
+    "mt-mac-encore-two",
+    "mt-mac-viper-xip"
+   ],
+   "src": "guide",
+   "sku": "MAR-91515061",
+   "desc": "Flightcase for 2 x MAC Viper XIP / MAC Encore Two — optional accessory Martin lists for the MAC Encore Two, MAC Viper XIP.",
+   "url": "https://www.martin.com/en-US/products/mac-encore-two",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "MAR-91515061"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC Encore Two, MAC Viper XIP"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-91515052",
+   "name": "Flightcase for 3 x MAC Aura PXL",
+   "type": "Case",
+   "fits": [
+    "mt-mac-aura-pxl"
+   ],
+   "src": "guide",
+   "sku": "91515052",
+   "desc": "Flightcase for 3 x MAC Aura PXL — optional accessory Martin lists for the MAC Aura PXL.",
+   "url": "https://www.martin.com/en-US/products/mac-aura-pxl",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "91515052"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC Aura PXL"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-91515020",
+   "name": "Flightcase for 6 x MAC Aura XB",
+   "type": "Case",
+   "fits": [
+    "mt-mac-aura-xb"
+   ],
+   "src": "guide",
+   "sku": "91515020",
+   "desc": "Flightcase for 6 x MAC Aura XB — optional accessory Martin lists for the MAC Aura XB.",
+   "url": "https://www.martin.com/en-US/products/mac-aura-xb",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "91515020"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC Aura XB"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-mar-91515057",
+   "name": "Flightcase for 6 x MAC Aura XIP",
+   "type": "Case",
+   "fits": [
+    "mt-mac-aura-xip"
+   ],
+   "src": "guide",
+   "sku": "MAR-91515057",
+   "desc": "Flightcase for 6 x MAC Aura XIP — optional accessory Martin lists for the MAC Aura XIP.",
+   "url": "https://www.martin.com/en-US/products/mac-aura-xip",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "MAR-91515057"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC Aura XIP"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-mar-91515056",
+   "name": "Flightcase for 6 x VDO Atomic Bold",
+   "type": "Case",
+   "fits": [
+    "mt-vdo-atomic-bold"
+   ],
+   "src": "guide",
+   "sku": "MAR-91515056",
+   "desc": "Flightcase for 6 x VDO Atomic Bold — optional accessory Martin lists for the VDO Atomic Bold.",
+   "url": "https://www.martin.com/en-US/products/vdo-atomic-bold",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "MAR-91515056"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "VDO Atomic Bold"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-mar-91515058",
+   "name": "Flightcase for 8 x MAC One (fits MAC One Beam and MAC One)",
+   "type": "Case",
+   "fits": [
+    "mt-mac-one-beam",
+    "mt-mac-one"
+   ],
+   "src": "guide",
+   "sku": "MAR-91515058",
+   "desc": "Flightcase for 8 x MAC One (fits MAC One Beam and MAC One) — optional accessory Martin lists for the MAC One Beam, MAC One.",
+   "url": "https://www.martin.com/en-US/products/mac-one-beam",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "MAR-91515058"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC One Beam, MAC One"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-mar-91515062",
+   "name": "MAC Viper Flightcase XIP Upgrade Kit",
+   "type": "Case",
+   "fits": [
+    "mt-mac-viper-xip"
+   ],
+   "src": "guide",
+   "sku": "MAR-91515062",
+   "desc": "MAC Viper Flightcase XIP Upgrade Kit — optional accessory Martin lists for the MAC Viper XIP.",
+   "url": "https://www.martin.com/en-US/products/mac-viper-xip",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "MAR-91515062"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC Viper XIP"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-91515048",
+   "name": "Two-unit Flightcase for MAC Encore™*",
+   "type": "Case",
+   "fits": [
+    "mt-mac-encore-performance-cld",
+    "mt-mac-encore-performance-wrm",
+    "mt-mac-encore-wash-cld",
+    "mt-mac-encore-wash-wrm"
+   ],
+   "src": "guide",
+   "sku": "91515048",
+   "desc": "Two-unit Flightcase for MAC Encore™* — optional accessory Martin lists for the MAC Encore Performance CLD, MAC Encore Performance WRM, MAC Encore Wash CLD +1.",
+   "url": "https://www.martin.com/en-US/products/mac-encore-performance-cld",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "91515048"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC Encore Performance CLD, MAC Encore Performance WRM, MAC Encore Wash CLD, MAC Encore Wash WRM"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-mar-91700002",
+   "name": "Active Junction Box Power-DMX-Ethernet to PDE",
+   "type": "Control",
+   "fits": [
+    "mt-vdo-atomic-bold",
+    "mt-vdo-atomic-dot-cld",
+    "mt-vdo-atomic-dot-wrm"
+   ],
+   "src": "guide",
+   "sku": "MAR-91700002",
+   "desc": "Active Junction Box Power-DMX-Ethernet to PDE — optional accessory Martin lists for the VDO Atomic Bold, VDO Atomic Dot CLD, VDO Atomic Dot WRM.",
+   "url": "https://www.martin.com/en-US/products/vdo-atomic-bold",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "MAR-91700002"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "VDO Atomic Bold, VDO Atomic Dot CLD, VDO Atomic Dot WRM"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-mar-91700000",
+   "name": "BreakIn Cable Power-DMX-Ethernet to PDE",
+   "type": "Control",
+   "fits": [
+    "mt-mac-one-beam",
+    "mt-mac-one",
+    "mt-vdo-atomic-bold",
+    "mt-vdo-atomic-dot-cld",
+    "mt-vdo-atomic-dot-wrm"
+   ],
+   "src": "guide",
+   "sku": "MAR-91700000",
+   "desc": "BreakIn Cable Power-DMX-Ethernet to PDE — optional accessory Martin lists for the MAC One Beam, MAC One, VDO Atomic Bold +2.",
+   "url": "https://www.martin.com/en-US/products/mac-one-beam",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "MAR-91700000"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC One Beam, MAC One, VDO Atomic Bold, VDO Atomic Dot CLD, VDO Atomic Dot WRM"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-mar-91700001",
+   "name": "BreakOut Cable PDE to Power-DMX-Ethernet",
+   "type": "Control",
+   "fits": [
+    "mt-mac-one-beam",
+    "mt-mac-one",
+    "mt-vdo-atomic-bold",
+    "mt-vdo-atomic-dot-cld",
+    "mt-vdo-atomic-dot-wrm"
+   ],
+   "src": "guide",
+   "sku": "MAR-91700001",
+   "desc": "BreakOut Cable PDE to Power-DMX-Ethernet — optional accessory Martin lists for the MAC One Beam, MAC One, VDO Atomic Bold +2.",
+   "url": "https://www.martin.com/en-US/products/mac-one-beam",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "MAR-91700001"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC One Beam, MAC One, VDO Atomic Bold, VDO Atomic Dot CLD, VDO Atomic Dot WRM"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-91610001",
+   "name": "Passive Junction Box Power-DMX-Ethernet to PDE",
+   "type": "Control",
+   "fits": [
+    "mt-vdo-atomic-bold",
+    "mt-vdo-atomic-dot-cld",
+    "mt-vdo-atomic-dot-wrm"
+   ],
+   "src": "guide",
+   "sku": "91610001",
+   "desc": "Passive Junction Box Power-DMX-Ethernet to PDE — optional accessory Martin lists for the VDO Atomic Bold, VDO Atomic Dot CLD, VDO Atomic Dot WRM.",
+   "url": "https://www.martin.com/en-US/products/vdo-atomic-bold",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "91610001"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "VDO Atomic Bold, VDO Atomic Dot CLD, VDO Atomic Dot WRM"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-91616006",
+   "name": "Power+Data Cable Power-DMX-Ethernet Rental 100 m",
+   "type": "Control",
+   "fits": [
+    "mt-vdo-atomic-bold",
+    "mt-vdo-atomic-dot-cld",
+    "mt-vdo-atomic-dot-wrm"
+   ],
+   "src": "guide",
+   "sku": "91616006",
+   "desc": "Power+Data Cable Power-DMX-Ethernet Rental 100 m — optional accessory Martin lists for the VDO Atomic Bold, VDO Atomic Dot CLD, VDO Atomic Dot WRM.",
+   "url": "https://www.martin.com/en-US/products/vdo-atomic-bold",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "91616006"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "VDO Atomic Bold, VDO Atomic Dot CLD, VDO Atomic Dot WRM"
+    ]
+   ],
+   "full": [
+    "Also listed as: Power+Data Cable Power-DMX-Ethernet Rental 100m."
+   ]
+  },
+  {
+   "id": "mt-acc-5145811-00",
+   "name": "Additional MAC Aura Raven XIP SoftLens",
+   "type": "Diffusion",
+   "fits": [
+    "mt-mac-aura-raven-xip"
+   ],
+   "src": "guide",
+   "sku": "5145811-00",
+   "desc": "Additional MAC Aura Raven XIP SoftLens — optional accessory Martin lists for the MAC Aura Raven XIP.",
+   "url": "https://www.martin.com/en-US/products/mac-aura-raven-xip",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "5145811-00"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC Aura Raven XIP"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-5136656-00",
+   "name": "Additional MAC Aura XIP SoftLens",
+   "type": "Diffusion",
+   "fits": [
+    "mt-mac-aura-xip"
+   ],
+   "src": "guide",
+   "sku": "5136656-00",
+   "desc": "Additional MAC Aura XIP SoftLens — optional accessory Martin lists for the MAC Aura XIP.",
+   "url": "https://www.martin.com/en-US/products/mac-aura-xip",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "5136656-00"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC Aura XIP"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-5137039-00",
+   "name": "Additional MAC One SoftLens",
+   "type": "Diffusion",
+   "fits": [
+    "mt-mac-one"
+   ],
+   "src": "guide",
+   "sku": "5137039-00",
+   "desc": "Additional MAC One SoftLens — optional accessory Martin lists for the MAC One.",
+   "url": "https://www.martin.com/en-US/products/mac-one",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "5137039-00"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC One"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-50400765",
+   "name": "Air filter, MAC Quantum / MAC Ultra / MAC Viper XIP / MAC Encore Two, set of 12",
+   "type": "Diffusion",
+   "fits": [
+    "mt-mac-encore-two",
+    "mt-mac-quantum-xip",
+    "mt-mac-ultra-performance",
+    "mt-mac-ultra-wash",
+    "mt-mac-viper-xip"
+   ],
+   "src": "guide",
+   "sku": "50400765",
+   "desc": "Air filter, MAC Quantum / MAC Ultra / MAC Viper XIP / MAC Encore Two, set of 12 — optional accessory Martin lists for the MAC Encore Two, MAC Quantum XIP, MAC Ultra Performance +2.",
+   "url": "https://www.martin.com/en-US/products/mac-encore-two",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "50400765"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC Encore Two, MAC Quantum XIP, MAC Ultra Performance, MAC Ultra Wash, MAC Viper XIP"
+    ]
+   ],
+   "full": [
+    "Also listed as: Air filter, MAC Quantum / MAC Ultra, set of 12."
+   ]
+  },
+  {
+   "id": "mt-acc-91001000",
+   "name": "Gelframe MAC Encore",
+   "type": "Diffusion",
+   "fits": [
+    "mt-mac-encore-performance-cld",
+    "mt-mac-encore-performance-wrm",
+    "mt-mac-encore-wash-cld",
+    "mt-mac-encore-wash-wrm"
+   ],
+   "src": "guide",
+   "sku": "91001000",
+   "desc": "Gelframe MAC Encore — optional accessory Martin lists for the MAC Encore Performance CLD, MAC Encore Performance WRM, MAC Encore Wash CLD +1.",
+   "url": "https://www.martin.com/en-US/products/mac-encore-performance-cld",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "91001000"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC Encore Performance CLD, MAC Encore Performance WRM, MAC Encore Wash CLD, MAC Encore Wash WRM"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-91001002hu",
+   "name": "Heavy Frost Assy MAC Encore Performance",
+   "type": "Diffusion",
+   "fits": [
+    "mt-mac-encore-performance-cld",
+    "mt-mac-encore-performance-wrm"
+   ],
+   "src": "guide",
+   "sku": "91001002HU",
+   "desc": "Heavy Frost Assy MAC Encore Performance — optional accessory Martin lists for the MAC Encore Performance CLD, MAC Encore Performance WRM.",
+   "url": "https://www.martin.com/en-US/products/mac-encore-performance-cld",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "91001002HU"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC Encore Performance CLD, MAC Encore Performance WRM"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-mar-91614063hu",
+   "name": "Heavy-frost/wash filter (light frost replacement)",
+   "type": "Diffusion",
+   "fits": [
+    "mt-mac-ultra-performance"
+   ],
+   "src": "guide",
+   "sku": "MAR-91614063HU",
+   "desc": "Heavy-frost/wash filter (light frost replacement) — optional accessory Martin lists for the MAC Ultra Performance.",
+   "url": "https://www.martin.com/en-US/products/mac-ultra-performance",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "MAR-91614063HU"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC Ultra Performance"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-mar-91614060hu",
+   "name": "Heavy-frost/wash filter (prism replacement)",
+   "type": "Diffusion",
+   "fits": [
+    "mt-mac-ultra-performance"
+   ],
+   "src": "guide",
+   "sku": "MAR-91614060HU",
+   "desc": "Heavy-frost/wash filter (prism replacement) — optional accessory Martin lists for the MAC Ultra Performance.",
+   "url": "https://www.martin.com/en-US/products/mac-ultra-performance",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "MAR-91614060HU"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC Ultra Performance"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-mar-91614062hu",
+   "name": "MAC Aura PXL SoftLens",
+   "type": "Diffusion",
+   "fits": [
+    "mt-mac-aura-pxl"
+   ],
+   "src": "guide",
+   "sku": "MAR-91614062HU",
+   "desc": "MAC Aura PXL SoftLens — optional accessory Martin lists for the MAC Aura PXL.",
+   "url": "https://www.martin.com/en-US/products/mac-aura-pxl",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "MAR-91614062HU"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC Aura PXL"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-91611730hu",
+   "name": "MAC Aura XB SoftLens",
+   "type": "Diffusion",
+   "fits": [
+    "mt-mac-aura-xb"
+   ],
+   "src": "guide",
+   "sku": "91611730HU",
+   "desc": "MAC Aura XB SoftLens — optional accessory Martin lists for the MAC Aura XB.",
+   "url": "https://www.martin.com/en-US/products/mac-aura-xb",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "91611730HU"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC Aura XB"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-mar-91614065hu",
+   "name": "MAC Viper XIP / MAC Encore Two Hotspot Filter (Gobo Replacement)",
+   "type": "Diffusion",
+   "fits": [
+    "mt-mac-encore-two",
+    "mt-mac-viper-xip"
+   ],
+   "src": "guide",
+   "sku": "MAR-91614065HU",
+   "desc": "MAC Viper XIP / MAC Encore Two Hotspot Filter (Gobo Replacement) — optional accessory Martin lists for the MAC Encore Two, MAC Viper XIP.",
+   "url": "https://www.martin.com/en-US/products/mac-encore-two",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "MAR-91614065HU"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC Encore Two, MAC Viper XIP"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-mar-91616120",
+   "name": "VDO Atomic Bold Diffuser 30 Degrees",
+   "type": "Diffusion",
+   "fits": [
+    "mt-vdo-atomic-bold"
+   ],
+   "src": "guide",
+   "sku": "MAR-91616120",
+   "desc": "VDO Atomic Bold Diffuser 30 Degrees — optional accessory Martin lists for the VDO Atomic Bold.",
+   "url": "https://www.martin.com/en-US/products/vdo-atomic-bold",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "MAR-91616120"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "VDO Atomic Bold"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-mar-91616119",
+   "name": "VDO Atomic Bold Diffuser 60 Degrees",
+   "type": "Diffusion",
+   "fits": [
+    "mt-vdo-atomic-bold"
+   ],
+   "src": "guide",
+   "sku": "MAR-91616119",
+   "desc": "VDO Atomic Bold Diffuser 60 Degrees — optional accessory Martin lists for the VDO Atomic Bold.",
+   "url": "https://www.martin.com/en-US/products/vdo-atomic-bold",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "MAR-91616119"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "VDO Atomic Bold"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-91610005",
+   "name": "VDO Atomic Dot Diffuser 30 Degrees",
+   "type": "Diffusion",
+   "fits": [
+    "mt-vdo-atomic-dot-cld",
+    "mt-vdo-atomic-dot-wrm"
+   ],
+   "src": "guide",
+   "sku": "91610005",
+   "desc": "VDO Atomic Dot Diffuser 30 Degrees — optional accessory Martin lists for the VDO Atomic Dot CLD, VDO Atomic Dot WRM.",
+   "url": "https://www.martin.com/en-US/products/vdo-atomic-dot-cld",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "91610005"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "VDO Atomic Dot CLD, VDO Atomic Dot WRM"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-91610002",
+   "name": "VDO Atomic Dot Diffuser 60 Degrees",
+   "type": "Diffusion",
+   "fits": [
+    "mt-vdo-atomic-dot-cld",
+    "mt-vdo-atomic-dot-wrm"
+   ],
+   "src": "guide",
+   "sku": "91610002",
+   "desc": "VDO Atomic Dot Diffuser 60 Degrees — optional accessory Martin lists for the VDO Atomic Dot CLD, VDO Atomic Dot WRM.",
+   "url": "https://www.martin.com/en-US/products/vdo-atomic-dot-cld",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "91610002"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "VDO Atomic Dot CLD, VDO Atomic Dot WRM"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-era-800-performance-concentric-ring",
+   "name": "ERA 800 Performance Concentric Ring",
+   "type": "Grid",
+   "fits": [
+    "mt-era-800-performance"
+   ],
+   "src": "guide",
+   "desc": "Verified third-party accessory listed by Martin for the ERA 800 Performance.",
+   "url": "https://www.martin.com/en-US/products/era-800-performance",
+   "specs": [
+    [
+     "Compatibility",
+     "Listed for",
+     "ERA 800 Performance"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-city-theatrical-2822",
+   "name": "ERA 800 Performance Hexcel Louver",
+   "type": "Grid",
+   "fits": [
+    "mt-era-800-performance"
+   ],
+   "src": "guide",
+   "sku": "City Theatrical 2822",
+   "desc": "Verified third-party accessory listed by Martin for the ERA 800 Performance.",
+   "url": "https://www.martin.com/en-US/products/era-800-performance",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "City Theatrical 2822"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "ERA 800 Performance"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-era-800-performance-top-hat",
+   "name": "ERA 800 Performance Top Hat",
+   "type": "Grid",
+   "fits": [
+    "mt-era-800-performance"
+   ],
+   "src": "guide",
+   "desc": "Verified third-party accessory listed by Martin for the ERA 800 Performance.",
+   "url": "https://www.martin.com/en-US/products/era-800-performance",
+   "specs": [
+    [
+     "Compatibility",
+     "Listed for",
+     "ERA 800 Performance"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-city-theatrical-2788",
+   "name": "MAC Aura PXL Concentric Ring",
+   "type": "Grid",
+   "fits": [
+    "mt-mac-aura-pxl"
+   ],
+   "src": "guide",
+   "sku": "City Theatrical 2788",
+   "desc": "Verified third-party accessory listed by Martin for the MAC Aura PXL.",
+   "url": "https://www.martin.com/en-US/products/mac-aura-pxl",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "City Theatrical 2788"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC Aura PXL"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-mac-aura-pxl-hexcel-louver",
+   "name": "MAC Aura PXL Hexcel Louver",
+   "type": "Grid",
+   "fits": [
+    "mt-mac-aura-pxl"
+   ],
+   "src": "guide",
+   "desc": "Verified third-party accessory listed by Martin for the MAC Aura PXL.",
+   "url": "https://www.martin.com/en-US/products/mac-aura-pxl",
+   "specs": [
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC Aura PXL"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-mac-aura-pxl-top-hat",
+   "name": "MAC Aura PXL Top Hat",
+   "type": "Grid",
+   "fits": [
+    "mt-mac-aura-pxl"
+   ],
+   "src": "guide",
+   "desc": "Verified third-party accessory listed by Martin for the MAC Aura PXL.",
+   "url": "https://www.martin.com/en-US/products/mac-aura-pxl",
+   "specs": [
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC Aura PXL"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-mar-91614064hu",
+   "name": "MAC Aura Raven XIP BeamShaper Module",
+   "type": "Grid",
+   "fits": [
+    "mt-mac-aura-raven-xip"
+   ],
+   "src": "guide",
+   "sku": "MAR-91614064HU",
+   "desc": "MAC Aura Raven XIP BeamShaper Module — optional accessory Martin lists for the MAC Aura Raven XIP.",
+   "url": "https://www.martin.com/en-US/products/mac-aura-raven-xip",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "MAR-91614064HU"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC Aura Raven XIP"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-city-theatrical-2823",
+   "name": "MAC Aura Raven XIP Concentric Ring",
+   "type": "Grid",
+   "fits": [
+    "mt-mac-aura-raven-xip"
+   ],
+   "src": "guide",
+   "sku": "City Theatrical 2823",
+   "desc": "Verified third-party accessory listed by Martin for the MAC Aura Raven XIP.",
+   "url": "https://www.martin.com/en-US/products/mac-aura-raven-xip",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "City Theatrical 2823"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC Aura Raven XIP"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-mac-aura-raven-xip-hexcel-louver",
+   "name": "MAC Aura Raven XIP Hexcel Louver",
+   "type": "Grid",
+   "fits": [
+    "mt-mac-aura-raven-xip"
+   ],
+   "src": "guide",
+   "desc": "Verified third-party accessory listed by Martin for the MAC Aura Raven XIP.",
+   "url": "https://www.martin.com/en-US/products/mac-aura-raven-xip",
+   "specs": [
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC Aura Raven XIP"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-city-theatrical-2825",
+   "name": "MAC Aura Raven XIP Top Hat",
+   "type": "Grid",
+   "fits": [
+    "mt-mac-aura-raven-xip"
+   ],
+   "src": "guide",
+   "sku": "City Theatrical 2825",
+   "desc": "Verified third-party accessory listed by Martin for the MAC Aura Raven XIP.",
+   "url": "https://www.martin.com/en-US/products/mac-aura-raven-xip",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "City Theatrical 2825"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC Aura Raven XIP"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-city-theatrical-2791",
+   "name": "MAC Aura XB Concentric Rings",
+   "type": "Grid",
+   "fits": [
+    "mt-mac-aura-xb"
+   ],
+   "src": "guide",
+   "sku": "City Theatrical 2791",
+   "desc": "Verified third-party accessory listed by Martin for the MAC Aura XB.",
+   "url": "https://www.martin.com/en-US/products/mac-aura-xb",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "City Theatrical 2791"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC Aura XB"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-mac-aura-xb-egg-crate",
+   "name": "MAC Aura XB Egg Crate",
+   "type": "Grid",
+   "fits": [
+    "mt-mac-aura-xb"
+   ],
+   "src": "guide",
+   "desc": "Verified third-party accessory listed by Martin for the MAC Aura XB.",
+   "url": "https://www.martin.com/en-US/products/mac-aura-xb",
+   "specs": [
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC Aura XB"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-mac-aura-xb-top-hat",
+   "name": "MAC Aura XB Top Hat",
+   "type": "Grid",
+   "fits": [
+    "mt-mac-aura-xb"
+   ],
+   "src": "guide",
+   "desc": "Verified third-party accessory listed by Martin for the MAC Aura XB.",
+   "url": "https://www.martin.com/en-US/products/mac-aura-xb",
+   "specs": [
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC Aura XB"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-city-theatrical-2796",
+   "name": "MAC Aura XIP Concentric Ring",
+   "type": "Grid",
+   "fits": [
+    "mt-mac-aura-xip"
+   ],
+   "src": "guide",
+   "sku": "City Theatrical 2796",
+   "desc": "Verified third-party accessory listed by Martin for the MAC Aura XIP.",
+   "url": "https://www.martin.com/en-US/products/mac-aura-xip",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "City Theatrical 2796"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC Aura XIP"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-mac-aura-xip-hexcel-louver",
+   "name": "MAC Aura XIP Hexcel Louver",
+   "type": "Grid",
+   "fits": [
+    "mt-mac-aura-xip"
+   ],
+   "src": "guide",
+   "desc": "Verified third-party accessory listed by Martin for the MAC Aura XIP.",
+   "url": "https://www.martin.com/en-US/products/mac-aura-xip",
+   "specs": [
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC Aura XIP"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-mac-aura-xip-top-hat",
+   "name": "MAC Aura XIP Top Hat",
+   "type": "Grid",
+   "fits": [
+    "mt-mac-aura-xip"
+   ],
+   "src": "guide",
+   "desc": "Verified third-party accessory listed by Martin for the MAC Aura XIP.",
+   "url": "https://www.martin.com/en-US/products/mac-aura-xip",
+   "specs": [
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC Aura XIP"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-mac-encore-performance-top-hat",
+   "name": "MAC Encore Performance Top Hat",
+   "type": "Grid",
+   "fits": [
+    "mt-mac-encore-performance-cld",
+    "mt-mac-encore-performance-wrm"
+   ],
+   "src": "guide",
+   "desc": "Verified third-party accessory listed by Martin for the MAC Encore Performance CLD, MAC Encore Performance WRM.",
+   "url": "https://www.martin.com/en-US/products/mac-encore-performance-cld",
+   "specs": [
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC Encore Performance CLD, MAC Encore Performance WRM"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-mac-encore-wash-top-hat",
+   "name": "MAC Encore Wash Top Hat",
+   "type": "Grid",
+   "fits": [
+    "mt-mac-encore-wash-cld",
+    "mt-mac-encore-wash-wrm"
+   ],
+   "src": "guide",
+   "desc": "Verified third-party accessory listed by Martin for the MAC Encore Wash CLD, MAC Encore Wash WRM.",
+   "url": "https://www.martin.com/en-US/products/mac-encore-wash-cld",
+   "specs": [
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC Encore Wash CLD, MAC Encore Wash WRM"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-city-theatrical-2810",
+   "name": "MAC One Concentric Ring",
+   "type": "Grid",
+   "fits": [
+    "mt-mac-one"
+   ],
+   "src": "guide",
+   "sku": "City Theatrical 2810",
+   "desc": "Verified third-party accessory listed by Martin for the MAC One.",
+   "url": "https://www.martin.com/en-US/products/mac-one",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "City Theatrical 2810"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC One"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-mac-one-hexcel-louver",
+   "name": "MAC One Hexcel Louver",
+   "type": "Grid",
+   "fits": [
+    "mt-mac-one"
+   ],
+   "src": "guide",
+   "desc": "Verified third-party accessory listed by Martin for the MAC One.",
+   "url": "https://www.martin.com/en-US/products/mac-one",
+   "specs": [
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC One"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-mac-one-top-hat",
+   "name": "MAC One Top Hat",
+   "type": "Grid",
+   "fits": [
+    "mt-mac-one"
+   ],
+   "src": "guide",
+   "desc": "Verified third-party accessory listed by Martin for the MAC One.",
+   "url": "https://www.martin.com/en-US/products/mac-one",
+   "specs": [
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC One"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-mac-quantum-xip-concentric-ring",
+   "name": "MAC Quantum XIP Concentric Ring",
+   "type": "Grid",
+   "fits": [
+    "mt-mac-quantum-xip"
+   ],
+   "src": "guide",
+   "desc": "Verified third-party accessory listed by Martin for the MAC Quantum XIP.",
+   "url": "https://www.martin.com/en-US/products/mac-quantum-xip",
+   "specs": [
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC Quantum XIP"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-mac-quantum-xip-hexcel-louver",
+   "name": "MAC Quantum XIP Hexcel Louver",
+   "type": "Grid",
+   "fits": [
+    "mt-mac-quantum-xip"
+   ],
+   "src": "guide",
+   "desc": "Verified third-party accessory listed by Martin for the MAC Quantum XIP.",
+   "url": "https://www.martin.com/en-US/products/mac-quantum-xip",
+   "specs": [
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC Quantum XIP"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-mac-ultra-performance-concentric-ring",
+   "name": "MAC Ultra Performance Concentric Ring",
+   "type": "Grid",
+   "fits": [
+    "mt-mac-ultra-performance"
+   ],
+   "src": "guide",
+   "desc": "Verified third-party accessory listed by Martin for the MAC Ultra Performance.",
+   "url": "https://www.martin.com/en-US/products/mac-ultra-performance",
+   "specs": [
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC Ultra Performance"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-city-theatrical-2801",
+   "name": "MAC Ultra Performance Hexcel Louver",
+   "type": "Grid",
+   "fits": [
+    "mt-mac-ultra-performance"
+   ],
+   "src": "guide",
+   "sku": "City Theatrical 2801",
+   "desc": "Verified third-party accessory listed by Martin for the MAC Ultra Performance.",
+   "url": "https://www.martin.com/en-US/products/mac-ultra-performance",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "City Theatrical 2801"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC Ultra Performance"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-mac-ultra-performance-top-hat",
+   "name": "MAC Ultra Performance Top Hat",
+   "type": "Grid",
+   "fits": [
+    "mt-mac-ultra-performance"
+   ],
+   "src": "guide",
+   "desc": "Verified third-party accessory listed by Martin for the MAC Ultra Performance.",
+   "url": "https://www.martin.com/en-US/products/mac-ultra-performance",
+   "specs": [
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC Ultra Performance"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-city-theatrical-2799",
+   "name": "MAC Ultra Performance Top Hat, 4\"",
+   "type": "Grid",
+   "fits": [
+    "mt-mac-ultra-performance"
+   ],
+   "src": "guide",
+   "sku": "City Theatrical 2799",
+   "desc": "Verified third-party accessory listed by Martin for the MAC Ultra Performance.",
+   "url": "https://www.martin.com/en-US/products/mac-ultra-performance",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "City Theatrical 2799"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC Ultra Performance"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-mac-ultra-wash-top-hat",
+   "name": "MAC Ultra Wash Top Hat",
+   "type": "Grid",
+   "fits": [
+    "mt-mac-ultra-wash"
+   ],
+   "src": "guide",
+   "desc": "Verified third-party accessory listed by Martin for the MAC Ultra Wash.",
+   "url": "https://www.martin.com/en-US/products/mac-ultra-wash",
+   "specs": [
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC Ultra Wash"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-city-theatrical-2816",
+   "name": "MAC Viper XIP / MAC Encore Two Concentric Ring",
+   "type": "Grid",
+   "fits": [
+    "mt-mac-encore-two",
+    "mt-mac-viper-xip"
+   ],
+   "src": "guide",
+   "sku": "City Theatrical 2816",
+   "desc": "Verified third-party accessory listed by Martin for the MAC Encore Two, MAC Viper XIP.",
+   "url": "https://www.martin.com/en-US/products/mac-encore-two",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "City Theatrical 2816"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC Encore Two, MAC Viper XIP"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-city-theatrical-2817",
+   "name": "MAC Viper XIP / MAC Encore Two Hexcel Louver",
+   "type": "Grid",
+   "fits": [
+    "mt-mac-encore-two"
+   ],
+   "src": "guide",
+   "sku": "City Theatrical 2817",
+   "desc": "Verified third-party accessory listed by Martin for the MAC Encore Two.",
+   "url": "https://www.martin.com/en-US/products/mac-encore-two",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "City Theatrical 2817"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC Encore Two"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-mac-viper-xip-mac-encore-two-hexcel-louv",
+   "name": "MAC Viper XIP / MAC Encore Two Hexcel Louver",
+   "type": "Grid",
+   "fits": [
+    "mt-mac-viper-xip"
+   ],
+   "src": "guide",
+   "desc": "Verified third-party accessory listed by Martin for the MAC Viper XIP.",
+   "url": "https://www.martin.com/en-US/products/mac-viper-xip",
+   "specs": [
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC Viper XIP"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-91001004",
+   "name": "Top Hat MAC Encore Performance",
+   "type": "Grid",
+   "fits": [
+    "mt-mac-encore-performance-cld",
+    "mt-mac-encore-performance-wrm"
+   ],
+   "src": "guide",
+   "sku": "91001004",
+   "desc": "Top Hat MAC Encore Performance — optional accessory Martin lists for the MAC Encore Performance CLD, MAC Encore Performance WRM.",
+   "url": "https://www.martin.com/en-US/products/mac-encore-performance-cld",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "91001004"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC Encore Performance CLD, MAC Encore Performance WRM"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-91611086",
+   "name": "Atomic Colors gel scroller",
+   "type": "Part",
+   "fits": [
+    "mt-atomic-3000-led"
+   ],
+   "src": "guide",
+   "sku": "91611086",
+   "desc": "Atomic Colors gel scroller — optional accessory Martin lists for the Atomic 3000 LED.",
+   "url": "https://www.martin.com/en-US/products/atomic-3000-led",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "91611086"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "Atomic 3000 LED"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-mar-91616130hu",
+   "name": "Dual VDO Header",
+   "type": "Part",
+   "fits": [
+    "mt-mac-one-beam",
+    "mt-mac-one"
+   ],
+   "src": "guide",
+   "sku": "MAR-91616130HU",
+   "desc": "Dual VDO Header — optional accessory Martin lists for the MAC One Beam, MAC One.",
+   "url": "https://www.martin.com/en-US/products/mac-one-beam",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "MAR-91616130HU"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC One Beam, MAC One"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-m12-installation-kit",
+   "name": "M12 Installation Kit",
+   "type": "Part",
+   "fits": [
+    "mt-era-700-performance-ip"
+   ],
+   "src": "guide",
+   "desc": "M12 Installation Kit — optional accessory Martin lists for the ERA 700 Performance IP.",
+   "url": "https://www.martin.com/en-US/products/era-700-performance-ip",
+   "specs": [
+    [
+     "Compatibility",
+     "Listed for",
+     "ERA 700 Performance IP"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-mar-91616127hu",
+   "name": "MAC One Family Fourbar",
+   "type": "Part",
+   "fits": [
+    "mt-mac-one-beam",
+    "mt-mac-one"
+   ],
+   "src": "guide",
+   "sku": "MAR-91616127HU",
+   "desc": "MAC One Family Fourbar — optional accessory Martin lists for the MAC One Beam, MAC One.",
+   "url": "https://www.martin.com/en-US/products/mac-one-beam",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "MAR-91616127HU"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC One Beam, MAC One"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-city-theatrical-5914",
+   "name": "Multiverse Connect Module 2.4GHz",
+   "type": "Part",
+   "fits": [
+    "mt-mac-aura-raven-xip",
+    "mt-mac-encore-two",
+    "mt-mac-quantum-xip",
+    "mt-mac-viper-xip"
+   ],
+   "src": "guide",
+   "sku": "City Theatrical 5914",
+   "desc": "Verified third-party accessory listed by Martin for the MAC Aura Raven XIP, MAC Encore Two, MAC Quantum XIP +1.",
+   "url": "https://www.martin.com/en-US/products/mac-aura-raven-xip",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "City Theatrical 5914"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC Aura Raven XIP, MAC Encore Two, MAC Quantum XIP, MAC Viper XIP"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-city-theatrical-5915",
+   "name": "Multiverse Connect Module 900MHz",
+   "type": "Part",
+   "fits": [
+    "mt-mac-aura-raven-xip",
+    "mt-mac-encore-two",
+    "mt-mac-quantum-xip",
+    "mt-mac-viper-xip"
+   ],
+   "src": "guide",
+   "sku": "City Theatrical 5915",
+   "desc": "Verified third-party accessory listed by Martin for the MAC Aura Raven XIP, MAC Encore Two, MAC Quantum XIP +1.",
+   "url": "https://www.martin.com/en-US/products/mac-aura-raven-xip",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "City Theatrical 5915"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC Aura Raven XIP, MAC Encore Two, MAC Quantum XIP, MAC Viper XIP"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-5127883-00",
+   "name": "Pressure Relief Valve with Gore membrane, M12 x 1.5",
+   "type": "Part",
+   "fits": [
+    "mt-elp-cl-ip"
+   ],
+   "src": "guide",
+   "sku": "5127883-00",
+   "desc": "Pressure Relief Valve with Gore membrane, M12 x 1.5 — optional accessory Martin lists for the ELP CL IP.",
+   "url": "https://www.martin.com/en-US/products/elp-cl-ip",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "5127883-00"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "ELP CL IP"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-91616115hu",
+   "name": "SIP Packaging MAC Encore Family",
+   "type": "Part",
+   "fits": [
+    "mt-mac-encore-performance-cld",
+    "mt-mac-encore-performance-wrm",
+    "mt-mac-encore-wash-cld",
+    "mt-mac-encore-wash-wrm"
+   ],
+   "src": "guide",
+   "sku": "91616115HU",
+   "desc": "SIP Packaging MAC Encore Family — optional accessory Martin lists for the MAC Encore Performance CLD, MAC Encore Performance WRM, MAC Encore Wash CLD +1.",
+   "url": "https://www.martin.com/en-US/products/mac-encore-performance-cld",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "91616115HU"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC Encore Performance CLD, MAC Encore Performance WRM, MAC Encore Wash CLD, MAC Encore Wash WRM"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-mar-91616135",
+   "name": "Set of 10 Single VDO Adapters",
+   "type": "Part",
+   "fits": [
+    "mt-mac-one-beam",
+    "mt-mac-one"
+   ],
+   "src": "guide",
+   "sku": "MAR-91616135",
+   "desc": "Set of 10 Single VDO Adapters — optional accessory Martin lists for the MAC One Beam, MAC One.",
+   "url": "https://www.martin.com/en-US/products/mac-one-beam",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "MAR-91616135"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC One Beam, MAC One"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-mar-91616122",
+   "name": "VDO Atomic Bold Interlock Doubler",
+   "type": "Part",
+   "fits": [
+    "mt-vdo-atomic-bold"
+   ],
+   "src": "guide",
+   "sku": "MAR-91616122",
+   "desc": "VDO Atomic Bold Interlock Doubler — optional accessory Martin lists for the VDO Atomic Bold.",
+   "url": "https://www.martin.com/en-US/products/vdo-atomic-bold",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "MAR-91616122"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "VDO Atomic Bold"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-91311001",
+   "name": "VDO Atomic Dot Demo Kit",
+   "type": "Part",
+   "fits": [
+    "mt-vdo-atomic-dot-cld",
+    "mt-vdo-atomic-dot-wrm"
+   ],
+   "src": "guide",
+   "sku": "91311001",
+   "desc": "VDO Atomic Dot Demo Kit — optional accessory Martin lists for the VDO Atomic Dot CLD, VDO Atomic Dot WRM.",
+   "url": "https://www.martin.com/en-US/products/vdo-atomic-dot-cld",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "91311001"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "VDO Atomic Dot CLD, VDO Atomic Dot WRM"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-91610006",
+   "name": "VDO Atomic Interlock Adapter",
+   "type": "Part",
+   "fits": [
+    "mt-vdo-atomic-bold",
+    "mt-vdo-atomic-dot-cld",
+    "mt-vdo-atomic-dot-wrm"
+   ],
+   "src": "guide",
+   "sku": "91610006",
+   "desc": "VDO Atomic Interlock Adapter — optional accessory Martin lists for the VDO Atomic Bold, VDO Atomic Dot CLD, VDO Atomic Dot WRM.",
+   "url": "https://www.martin.com/en-US/products/vdo-atomic-bold",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "91610006"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "VDO Atomic Bold, VDO Atomic Dot CLD, VDO Atomic Dot WRM"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-mar-91616118",
+   "name": "VDO Atomic Spigot Adapter 28mm",
+   "type": "Part",
+   "fits": [
+    "mt-vdo-atomic-bold",
+    "mt-vdo-atomic-dot-cld",
+    "mt-vdo-atomic-dot-wrm"
+   ],
+   "src": "guide",
+   "sku": "MAR-91616118",
+   "desc": "VDO Atomic Spigot Adapter 28mm — optional accessory Martin lists for the VDO Atomic Bold, VDO Atomic Dot CLD, VDO Atomic Dot WRM.",
+   "url": "https://www.martin.com/en-US/products/vdo-atomic-bold",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "MAR-91616118"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "VDO Atomic Bold, VDO Atomic Dot CLD, VDO Atomic Dot WRM"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-05801011",
+   "name": "CR123A 3-volt lithium battery",
+   "type": "Power",
+   "fits": [
+    "mt-mac-aura-pxl",
+    "mt-mac-aura-raven-xip",
+    "mt-mac-aura-xip",
+    "mt-mac-encore-two",
+    "mt-mac-one-beam",
+    "mt-mac-one",
+    "mt-mac-quantum-xip",
+    "mt-mac-ultra-performance",
+    "mt-mac-ultra-wash",
+    "mt-mac-viper-xip"
+   ],
+   "src": "guide",
+   "sku": "05801011",
+   "desc": "CR123A 3-volt lithium battery — optional accessory Martin lists for the MAC Aura PXL, MAC Aura Raven XIP, MAC Aura XIP +7.",
+   "url": "https://www.martin.com/en-US/products/mac-aura-pxl",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "05801011"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC Aura PXL, MAC Aura Raven XIP, MAC Aura XIP, MAC Encore Two, MAC One Beam, MAC One, MAC Quantum XIP, MAC Ultra Performance, MAC Ultra Wash, MAC Viper XIP"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-5125849-00",
+   "name": "Framing Module (converts ERA 600 Profile to Performance)",
+   "type": "Projection",
+   "fits": [
+    "mt-era-600-performance",
+    "mt-era-600-profile"
+   ],
+   "src": "guide",
+   "sku": "5125849-00",
+   "desc": "Framing Module (converts ERA 600 Profile to Performance) — optional accessory Martin lists for the ERA 600 Performance, ERA 600 Profile.",
+   "url": "https://www.martin.com/en-US/products/era-600-performance",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "5125849-00"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "ERA 600 Performance, ERA 600 Profile"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-5125961-00",
+   "name": "Framing Module (converts ERA 800 Profile to Performance)",
+   "type": "Projection",
+   "fits": [
+    "mt-era-800-performance"
+   ],
+   "src": "guide",
+   "sku": "5125961-00",
+   "desc": "Framing Module (converts ERA 800 Profile to Performance) — optional accessory Martin lists for the ERA 800 Performance.",
+   "url": "https://www.martin.com/en-US/products/era-800-performance",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "5125961-00"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "ERA 800 Performance"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-5131771-00",
+   "name": "Gobo Wheel 3 Effects Module (converts ERA 600 Performance to Profile)",
+   "type": "Projection",
+   "fits": [
+    "mt-era-600-performance",
+    "mt-era-600-profile"
+   ],
+   "src": "guide",
+   "sku": "5131771-00",
+   "desc": "Gobo Wheel 3 Effects Module (converts ERA 600 Performance to Profile) — optional accessory Martin lists for the ERA 600 Performance, ERA 600 Profile.",
+   "url": "https://www.martin.com/en-US/products/era-600-performance",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "5131771-00"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "ERA 600 Performance, ERA 600 Profile"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-5131799-00",
+   "name": "Gobo Wheel 3 Effects Module (converts ERA 800 Performance to Profile)",
+   "type": "Projection",
+   "fits": [
+    "mt-era-800-performance"
+   ],
+   "src": "guide",
+   "sku": "5131799-00",
+   "desc": "Gobo Wheel 3 Effects Module (converts ERA 800 Performance to Profile) — optional accessory Martin lists for the ERA 800 Performance.",
+   "url": "https://www.martin.com/en-US/products/era-800-performance",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "5131799-00"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "ERA 800 Performance"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-91616110hu",
+   "name": "PC Lens Assy MAC Encore Wash",
+   "type": "Projection",
+   "fits": [
+    "mt-mac-encore-wash-cld",
+    "mt-mac-encore-wash-wrm"
+   ],
+   "src": "guide",
+   "sku": "91616110HU",
+   "desc": "PC Lens Assy MAC Encore Wash — optional accessory Martin lists for the MAC Encore Wash CLD, MAC Encore Wash WRM.",
+   "url": "https://www.martin.com/en-US/products/mac-encore-wash-cld",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "91616110HU"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC Encore Wash CLD, MAC Encore Wash WRM"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-91001003",
+   "name": "Static GOBO Wheel MAC Encore Performance",
+   "type": "Projection",
+   "fits": [
+    "mt-mac-encore-performance-cld",
+    "mt-mac-encore-performance-wrm"
+   ],
+   "src": "guide",
+   "sku": "91001003",
+   "desc": "Static GOBO Wheel MAC Encore Performance — optional accessory Martin lists for the MAC Encore Performance CLD, MAC Encore Performance WRM.",
+   "url": "https://www.martin.com/en-US/products/mac-encore-performance-cld",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "91001003"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC Encore Performance CLD, MAC Encore Performance WRM"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-mar-90800021",
+   "name": "ELP MANET 8f Pole Operated Yoke",
+   "type": "Rigging",
+   "fits": [
+    "mt-elp-manet-8f"
+   ],
+   "src": "guide",
+   "sku": "MAR-90800021",
+   "desc": "ELP MANET 8f Pole Operated Yoke — optional accessory Martin lists for the ELP MANET 8f.",
+   "url": "https://www.martin.com/en-US/products/elp-manet-8f",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "MAR-90800021"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "ELP MANET 8f"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-91602003",
+   "name": "G-clamp (vertical hanging installation only)",
+   "type": "Rigging",
+   "fits": [
+    "mt-atomic-3000-led",
+    "mt-elp-cl-ip",
+    "mt-elp-cl",
+    "mt-elp-manet-8f",
+    "mt-elp-par-ip",
+    "mt-elp-par",
+    "mt-era-150-wash",
+    "mt-era-300-profile",
+    "mt-era-400-performance-cld",
+    "mt-era-600-performance",
+    "mt-era-600-profile",
+    "mt-era-700-performance-ip",
+    "mt-era-800-performance",
+    "mt-mac-aura-pxl",
+    "mt-mac-aura-raven-xip",
+    "mt-mac-aura-xb",
+    "mt-mac-aura-xip",
+    "mt-mac-encore-performance-cld",
+    "mt-mac-encore-performance-wrm",
+    "mt-mac-encore-two",
+    "mt-mac-encore-wash-cld",
+    "mt-mac-encore-wash-wrm",
+    "mt-mac-one-beam",
+    "mt-mac-one",
+    "mt-mac-quantum-xip",
+    "mt-mac-ultra-performance",
+    "mt-mac-ultra-wash",
+    "mt-mac-viper-xip",
+    "mt-vdo-atomic-bold",
+    "mt-vdo-atomic-dot-cld",
+    "mt-vdo-atomic-dot-wrm"
+   ],
+   "src": "guide",
+   "sku": "91602003",
+   "desc": "G-clamp (vertical hanging installation only) — optional accessory Martin lists for the Atomic 3000 LED, ELP CL IP, ELP CL +28.",
+   "url": "https://www.martin.com/en-US/products/atomic-3000-led",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "91602003"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "Atomic 3000 LED, ELP CL IP, ELP CL, ELP MANET 8f, ELP PAR IP, ELP PAR, ERA 150 Wash, ERA 300 Profile, ERA 400 Performance CLD, ERA 600 Performance, ERA 600 Profile, ERA 700 Performance IP …"
+    ]
+   ],
+   "full": [
+    "Also listed as: G-clamp (suspension with fixture hanging vertically downwards only); G-clamp (suspension vertically downwards only)."
+   ]
+  },
+  {
+   "id": "mt-acc-91602005",
+   "name": "Half-coupler clamp",
+   "type": "Rigging",
+   "fits": [
+    "mt-atomic-3000-led",
+    "mt-elp-cl-ip",
+    "mt-elp-cl",
+    "mt-elp-manet-8f",
+    "mt-elp-par-ip",
+    "mt-elp-par",
+    "mt-era-150-wash",
+    "mt-era-300-profile",
+    "mt-era-400-performance-cld",
+    "mt-era-600-performance",
+    "mt-era-600-profile",
+    "mt-era-700-performance-ip",
+    "mt-era-800-performance",
+    "mt-mac-aura-pxl",
+    "mt-mac-aura-raven-xip",
+    "mt-mac-aura-xb",
+    "mt-mac-aura-xip",
+    "mt-mac-encore-performance-cld",
+    "mt-mac-encore-performance-wrm",
+    "mt-mac-encore-two",
+    "mt-mac-encore-wash-cld",
+    "mt-mac-one-beam",
+    "mt-mac-one",
+    "mt-mac-quantum-xip",
+    "mt-mac-ultra-performance",
+    "mt-mac-ultra-wash",
+    "mt-mac-viper-xip",
+    "mt-vdo-atomic-bold",
+    "mt-vdo-atomic-dot-cld",
+    "mt-vdo-atomic-dot-wrm"
+   ],
+   "src": "guide",
+   "sku": "91602005",
+   "desc": "Half-coupler clamp — optional accessory Martin lists for the Atomic 3000 LED, ELP CL IP, ELP CL +27.",
+   "url": "https://www.martin.com/en-US/products/atomic-3000-led",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "91602005"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "Atomic 3000 LED, ELP CL IP, ELP CL, ELP MANET 8f, ELP PAR IP, ELP PAR, ERA 150 Wash, ERA 300 Profile, ERA 400 Performance CLD, ERA 600 Performance, ERA 600 Profile, ERA 700 Performance IP …"
+    ]
+   ],
+   "full": [
+    "Also listed as: Half-coupler Clamp."
+   ]
+  },
+  {
+   "id": "mt-acc-city-theatrical-27880001",
+   "name": "MAC Aura PXL Beam Control Accessory Mount Kit",
+   "type": "Rigging",
+   "fits": [
+    "mt-mac-aura-pxl"
+   ],
+   "src": "guide",
+   "sku": "City Theatrical 27880001",
+   "desc": "Verified third-party accessory listed by Martin for the MAC Aura PXL.",
+   "url": "https://www.martin.com/en-US/products/mac-aura-pxl",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "City Theatrical 27880001"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC Aura PXL"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-city-theatrical-104",
+   "name": "MAC Aura XB Beam Control Accessory Mount Kit",
+   "type": "Rigging",
+   "fits": [
+    "mt-mac-aura-xb"
+   ],
+   "src": "guide",
+   "sku": "City Theatrical 104",
+   "desc": "Verified third-party accessory listed by Martin for the MAC Aura XB.",
+   "url": "https://www.martin.com/en-US/products/mac-aura-xb",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "City Theatrical 104"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC Aura XB"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-mar-91616128hu",
+   "name": "MAC One Family VDO Grid Mount Ring",
+   "type": "Rigging",
+   "fits": [
+    "mt-mac-one-beam",
+    "mt-mac-one"
+   ],
+   "src": "guide",
+   "sku": "MAR-91616128HU",
+   "desc": "MAC One Family VDO Grid Mount Ring — optional accessory Martin lists for the MAC One Beam, MAC One.",
+   "url": "https://www.martin.com/en-US/products/mac-one-beam",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "MAR-91616128HU"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC One Beam, MAC One"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-city-theatrical-2809",
+   "name": "MAC Quantum XIP FolowSpot Handle",
+   "type": "Rigging",
+   "fits": [
+    "mt-mac-quantum-xip"
+   ],
+   "src": "guide",
+   "sku": "City Theatrical 2809",
+   "desc": "Verified third-party accessory listed by Martin for the MAC Quantum XIP.",
+   "url": "https://www.martin.com/en-US/products/mac-quantum-xip",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "City Theatrical 2809"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC Quantum XIP"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-city-theatrical-2815",
+   "name": "MAC Viper XIP / MAC Encore Two FollowSpot Handle",
+   "type": "Rigging",
+   "fits": [
+    "mt-mac-encore-two",
+    "mt-mac-viper-xip"
+   ],
+   "src": "guide",
+   "sku": "City Theatrical 2815",
+   "desc": "Verified third-party accessory listed by Martin for the MAC Encore Two, MAC Viper XIP.",
+   "url": "https://www.martin.com/en-US/products/mac-encore-two",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "City Theatrical 2815"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC Encore Two, MAC Viper XIP"
+    ]
+   ],
+   "full": [
+    "Also listed as: MAC Viper XIP / MAC Encore Two FolowSpot Handle."
+   ]
+  },
+  {
+   "id": "mt-acc-91602001",
+   "name": "Omega Bracket with 1/4 turn fasteners",
+   "type": "Rigging",
+   "fits": [
+    "mt-elp-manet-8f",
+    "mt-elp-par-ip"
+   ],
+   "src": "guide",
+   "sku": "91602001",
+   "desc": "Omega Bracket with 1/4 turn fasteners — optional accessory Martin lists for the ELP MANET 8f, ELP PAR IP.",
+   "url": "https://www.martin.com/en-US/products/elp-manet-8f",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "91602001"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "ELP MANET 8f, ELP PAR IP"
+    ]
+   ],
+   "full": [
+    "Also listed as: Martin Omega bracket for rigging clamp attachment."
+   ]
+  },
+  {
+   "id": "mt-acc-91606018",
+   "name": "Quick surface mounting bracket for MAC Aura XB, set of 5",
+   "type": "Rigging",
+   "fits": [
+    "mt-mac-aura-xb"
+   ],
+   "src": "guide",
+   "sku": "91606018",
+   "desc": "Quick surface mounting bracket for MAC Aura XB, set of 5 — optional accessory Martin lists for the MAC Aura XB.",
+   "url": "https://www.martin.com/en-US/products/mac-aura-xb",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "91606018"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC Aura XB"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-91602007",
+   "name": "Quick trigger clamp (vertical hanging installation only)",
+   "type": "Rigging",
+   "fits": [
+    "mt-atomic-3000-led",
+    "mt-elp-cl-ip",
+    "mt-elp-cl",
+    "mt-elp-manet-8f",
+    "mt-elp-par-ip",
+    "mt-elp-par",
+    "mt-era-150-wash",
+    "mt-era-300-profile",
+    "mt-era-400-performance-cld",
+    "mt-era-600-performance",
+    "mt-era-600-profile",
+    "mt-era-700-performance-ip",
+    "mt-era-800-performance",
+    "mt-mac-aura-pxl",
+    "mt-mac-aura-raven-xip",
+    "mt-mac-aura-xb",
+    "mt-mac-aura-xip",
+    "mt-mac-encore-performance-cld",
+    "mt-mac-encore-performance-wrm",
+    "mt-mac-encore-two",
+    "mt-mac-encore-wash-cld",
+    "mt-mac-one-beam",
+    "mt-mac-one",
+    "mt-mac-quantum-xip",
+    "mt-mac-ultra-performance",
+    "mt-mac-ultra-wash",
+    "mt-mac-viper-xip",
+    "mt-vdo-atomic-bold",
+    "mt-vdo-atomic-dot-cld",
+    "mt-vdo-atomic-dot-wrm"
+   ],
+   "src": "guide",
+   "sku": "91602007",
+   "desc": "Quick trigger clamp (vertical hanging installation only) — optional accessory Martin lists for the Atomic 3000 LED, ELP CL IP, ELP CL +27.",
+   "url": "https://www.martin.com/en-US/products/atomic-3000-led",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "91602007"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "Atomic 3000 LED, ELP CL IP, ELP CL, ELP MANET 8f, ELP PAR IP, ELP PAR, ERA 150 Wash, ERA 300 Profile, ERA 400 Performance CLD, ERA 600 Performance, ERA 600 Profile, ERA 700 Performance IP …"
+    ]
+   ],
+   "full": [
+    "Also listed as: Quick trigger clamp (suspension with fixture hanging vertically downwards only); Quick Trigger Clamp (suspension with fixture hanging vertically downwards only); Quick-trigger clamp (suspension vertically downwards only)."
+   ]
+  },
+  {
+   "id": "mt-acc-mar-91616129hu",
+   "name": "Set of 10 VDO Couplers",
+   "type": "Rigging",
+   "fits": [
+    "mt-mac-one-beam",
+    "mt-mac-one",
+    "mt-vdo-atomic-bold",
+    "mt-vdo-atomic-dot-cld",
+    "mt-vdo-atomic-dot-wrm"
+   ],
+   "src": "guide",
+   "sku": "MAR-91616129HU",
+   "desc": "Set of 10 VDO Couplers — optional accessory Martin lists for the MAC One Beam, MAC One, VDO Atomic Bold +2.",
+   "url": "https://www.martin.com/en-US/products/mac-one-beam",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "MAR-91616129HU"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC One Beam, MAC One, VDO Atomic Bold, VDO Atomic Dot CLD, VDO Atomic Dot WRM"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-91001001hu",
+   "name": "Set of Followspot Handles MAC Encore",
+   "type": "Rigging",
+   "fits": [
+    "mt-mac-encore-performance-cld",
+    "mt-mac-encore-performance-wrm",
+    "mt-mac-encore-wash-cld",
+    "mt-mac-encore-wash-wrm"
+   ],
+   "src": "guide",
+   "sku": "91001001HU",
+   "desc": "Set of Followspot Handles MAC Encore — optional accessory Martin lists for the MAC Encore Performance CLD, MAC Encore Performance WRM, MAC Encore Wash CLD +1.",
+   "url": "https://www.martin.com/en-US/products/mac-encore-performance-cld",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "91001001HU"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "MAC Encore Performance CLD, MAC Encore Performance WRM, MAC Encore Wash CLD, MAC Encore Wash WRM"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-91602018",
+   "name": "Super Lightweight Half Coupler Rigging Clamp, black",
+   "type": "Rigging",
+   "fits": [
+    "mt-vdo-atomic-bold",
+    "mt-vdo-atomic-dot-cld",
+    "mt-vdo-atomic-dot-wrm"
+   ],
+   "src": "guide",
+   "sku": "91602018",
+   "desc": "Super Lightweight Half Coupler Rigging Clamp, black — optional accessory Martin lists for the VDO Atomic Bold, VDO Atomic Dot CLD, VDO Atomic Dot WRM.",
+   "url": "https://www.martin.com/en-US/products/vdo-atomic-bold",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "91602018"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "VDO Atomic Bold, VDO Atomic Dot CLD, VDO Atomic Dot WRM"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-91602008",
+   "name": "T-shape omega bracket with 1/4 turn",
+   "type": "Rigging",
+   "fits": [
+    "mt-era-700-performance-ip"
+   ],
+   "src": "guide",
+   "sku": "91602008",
+   "desc": "T-shape omega bracket with 1/4 turn — optional accessory Martin lists for the ERA 700 Performance IP.",
+   "url": "https://www.martin.com/en-US/products/era-700-performance-ip",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "91602008"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "ERA 700 Performance IP"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-mar-91616121",
+   "name": "VDO Atomic Bold Double Width Bracket",
+   "type": "Rigging",
+   "fits": [
+    "mt-vdo-atomic-bold"
+   ],
+   "src": "guide",
+   "sku": "MAR-91616121",
+   "desc": "VDO Atomic Bold Double Width Bracket — optional accessory Martin lists for the VDO Atomic Bold.",
+   "url": "https://www.martin.com/en-US/products/vdo-atomic-bold",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "MAR-91616121"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "VDO Atomic Bold"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-91616117",
+   "name": "VDO Atomic Dot Double Width Bracket",
+   "type": "Rigging",
+   "fits": [
+    "mt-vdo-atomic-dot-cld",
+    "mt-vdo-atomic-dot-wrm"
+   ],
+   "src": "guide",
+   "sku": "91616117",
+   "desc": "VDO Atomic Dot Double Width Bracket — optional accessory Martin lists for the VDO Atomic Dot CLD, VDO Atomic Dot WRM.",
+   "url": "https://www.martin.com/en-US/products/vdo-atomic-dot-cld",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "91616117"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "VDO Atomic Dot CLD, VDO Atomic Dot WRM"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-91610004",
+   "name": "VDO Atomic Half Coupler",
+   "type": "Rigging",
+   "fits": [
+    "mt-vdo-atomic-bold",
+    "mt-vdo-atomic-dot-cld",
+    "mt-vdo-atomic-dot-wrm"
+   ],
+   "src": "guide",
+   "sku": "91610004",
+   "desc": "VDO Atomic Half Coupler — optional accessory Martin lists for the VDO Atomic Bold, VDO Atomic Dot CLD, VDO Atomic Dot WRM.",
+   "url": "https://www.martin.com/en-US/products/vdo-atomic-bold",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "91610004"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "VDO Atomic Bold, VDO Atomic Dot CLD, VDO Atomic Dot WRM"
+    ]
+   ]
+  },
+  {
+   "id": "mt-acc-91610007",
+   "name": "VDO Atomic Pivot Coupler",
+   "type": "Rigging",
+   "fits": [
+    "mt-vdo-atomic-bold",
+    "mt-vdo-atomic-dot-cld",
+    "mt-vdo-atomic-dot-wrm"
+   ],
+   "src": "guide",
+   "sku": "91610007",
+   "desc": "VDO Atomic Pivot Coupler — optional accessory Martin lists for the VDO Atomic Bold, VDO Atomic Dot CLD, VDO Atomic Dot WRM.",
+   "url": "https://www.martin.com/en-US/products/vdo-atomic-bold",
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "91610007"
+    ],
+    [
+     "Compatibility",
+     "Listed for",
+     "VDO Atomic Bold, VDO Atomic Dot CLD, VDO Atomic Dot WRM"
+    ]
+   ]
+  }
+ ]
+}

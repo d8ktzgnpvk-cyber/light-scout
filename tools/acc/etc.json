@@ -1,0 +1,6892 @@
+{
+ "brand": "ETC",
+ "scraped": "2026-12-09",
+ "sources": [
+  [
+   "fos/4 Fresnel datasheet",
+   "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737503247"
+  ],
+  [
+   "fos/4 Panel datasheet",
+   "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408"
+  ],
+  [
+   "Source Four LED Series 3 datasheet",
+   "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737506242"
+  ],
+  [
+   "Source Four LED Series 2 datasheet",
+   "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737483869"
+  ],
+  [
+   "ColorSource Spot V datasheet",
+   "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512730"
+  ],
+  [
+   "ColorSource Fresnel V datasheet",
+   "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512954"
+  ],
+  [
+   "Desire Fresnel datasheet",
+   "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737506619"
+  ],
+  [
+   "Desire D40 datasheet",
+   "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737484229"
+  ],
+  [
+   "ColorSource PAR datasheet",
+   "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737484145"
+  ],
+  [
+   "ColorSource PAR jr datasheet",
+   "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737516212"
+  ],
+  [
+   "ColorSource Spot jr datasheet",
+   "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737502586"
+  ],
+  [
+   "ColorSource Linear datasheet",
+   "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737487026"
+  ],
+  [
+   "ColorSource CYC datasheet",
+   "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737492679"
+  ],
+  [
+   "Source Four accessory sheet",
+   "https://www.fullcompass.com/common/files/16276-SourceFourAccessorySheet.pdf"
+  ]
+ ],
+ "items": [
+  {
+   "id": "etc-xdlt5",
+   "name": "XDLT 5° lens tube",
+   "type": "Projection",
+   "sku": "XDLT5 · 7462A2002-K",
+   "fits": [
+    "etc-s4-led-s3-lustr",
+    "etc-s4-led-s3-daylight"
+   ],
+   "src": "guide",
+   "desc": "5° XDLT lens tube with lens installed, made for the Source Four LED Series 3 XDLT shutter barrel.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737506242",
+   "docs": [
+    [
+     "Source Four LED Series 3 datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737506242"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "XDLT5"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7462A2002-K"
+    ],
+    [
+     "Specifications",
+     "Field angle",
+     "5°"
+    ],
+    [
+     "Specifications",
+     "Gel frame size",
+     "17.5 in"
+    ],
+    [
+     "Specifications",
+     "Weight",
+     "4.45 kg (9.8 lb)"
+    ]
+   ],
+   "full": [
+    "XDLT (Extra Definition Lens Tube) optics are tuned for the Series 3 array. They require the XDLT shutter barrel (7462A2012-K); the Series 3 \"with shutter barrel\" models ship with it."
+   ]
+  },
+  {
+   "id": "etc-xdlt10",
+   "name": "XDLT 10° lens tube",
+   "type": "Projection",
+   "sku": "XDLT10 · 7462A2003-K",
+   "fits": [
+    "etc-s4-led-s3-lustr",
+    "etc-s4-led-s3-daylight"
+   ],
+   "src": "guide",
+   "desc": "10° XDLT lens tube with lens installed, made for the Source Four LED Series 3 XDLT shutter barrel.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737506242",
+   "docs": [
+    [
+     "Source Four LED Series 3 datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737506242"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "XDLT10"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7462A2003-K"
+    ],
+    [
+     "Specifications",
+     "Field angle",
+     "10°"
+    ],
+    [
+     "Specifications",
+     "Gel frame size",
+     "14 in"
+    ],
+    [
+     "Specifications",
+     "Weight",
+     "2.77 kg (6.1 lb)"
+    ]
+   ],
+   "full": [
+    "XDLT (Extra Definition Lens Tube) optics are tuned for the Series 3 array. They require the XDLT shutter barrel (7462A2012-K); the Series 3 \"with shutter barrel\" models ship with it."
+   ]
+  },
+  {
+   "id": "etc-xdlt14",
+   "name": "XDLT 14° lens tube",
+   "type": "Projection",
+   "sku": "XDLT14 · 7462A2004-K",
+   "fits": [
+    "etc-s4-led-s3-lustr",
+    "etc-s4-led-s3-daylight"
+   ],
+   "src": "guide",
+   "desc": "14° XDLT lens tube with lens installed, made for the Source Four LED Series 3 XDLT shutter barrel.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737506242",
+   "docs": [
+    [
+     "Source Four LED Series 3 datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737506242"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "XDLT14"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7462A2004-K"
+    ],
+    [
+     "Specifications",
+     "Field angle",
+     "14°"
+    ],
+    [
+     "Specifications",
+     "Gel frame size",
+     "10 in"
+    ],
+    [
+     "Specifications",
+     "Weight",
+     "7.39 kg (16.3 lb)"
+    ]
+   ],
+   "full": [
+    "XDLT (Extra Definition Lens Tube) optics are tuned for the Series 3 array. They require the XDLT shutter barrel (7462A2012-K); the Series 3 \"with shutter barrel\" models ship with it."
+   ]
+  },
+  {
+   "id": "etc-xdlt19",
+   "name": "XDLT 19° lens tube",
+   "type": "Projection",
+   "sku": "XDLT19 · 7462A2005-K",
+   "fits": [
+    "etc-s4-led-s3-lustr",
+    "etc-s4-led-s3-daylight"
+   ],
+   "src": "guide",
+   "desc": "19° XDLT lens tube with lens installed, made for the Source Four LED Series 3 XDLT shutter barrel.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737506242",
+   "docs": [
+    [
+     "Source Four LED Series 3 datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737506242"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "XDLT19"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7462A2005-K"
+    ],
+    [
+     "Specifications",
+     "Field angle",
+     "19°"
+    ],
+    [
+     "Specifications",
+     "Gel frame size",
+     "10 in"
+    ],
+    [
+     "Specifications",
+     "Weight",
+     "6.4 kg (14.1 lb)"
+    ]
+   ],
+   "full": [
+    "XDLT (Extra Definition Lens Tube) optics are tuned for the Series 3 array. They require the XDLT shutter barrel (7462A2012-K); the Series 3 \"with shutter barrel\" models ship with it."
+   ]
+  },
+  {
+   "id": "etc-xdlt26",
+   "name": "XDLT 26° lens tube",
+   "type": "Projection",
+   "sku": "XDLT26 · 7462A2006-K",
+   "fits": [
+    "etc-s4-led-s3-lustr",
+    "etc-s4-led-s3-daylight"
+   ],
+   "src": "guide",
+   "desc": "26° XDLT lens tube with lens installed, made for the Source Four LED Series 3 XDLT shutter barrel.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737506242",
+   "docs": [
+    [
+     "Source Four LED Series 3 datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737506242"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "XDLT26"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7462A2006-K"
+    ],
+    [
+     "Specifications",
+     "Field angle",
+     "26°"
+    ],
+    [
+     "Specifications",
+     "Gel frame size",
+     "7.5 in"
+    ],
+    [
+     "Specifications",
+     "Weight",
+     "3.95 kg (8.7 lb)"
+    ]
+   ],
+   "full": [
+    "XDLT (Extra Definition Lens Tube) optics are tuned for the Series 3 array. They require the XDLT shutter barrel (7462A2012-K); the Series 3 \"with shutter barrel\" models ship with it."
+   ]
+  },
+  {
+   "id": "etc-xdlt36",
+   "name": "XDLT 36° lens tube",
+   "type": "Projection",
+   "sku": "XDLT36 · 7462A2007-K",
+   "fits": [
+    "etc-s4-led-s3-lustr",
+    "etc-s4-led-s3-daylight"
+   ],
+   "src": "guide",
+   "desc": "36° XDLT lens tube with lens installed, made for the Source Four LED Series 3 XDLT shutter barrel.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737506242",
+   "docs": [
+    [
+     "Source Four LED Series 3 datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737506242"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "XDLT36"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7462A2007-K"
+    ],
+    [
+     "Specifications",
+     "Field angle",
+     "36°"
+    ],
+    [
+     "Specifications",
+     "Gel frame size",
+     "7.5 in"
+    ],
+    [
+     "Specifications",
+     "Weight",
+     "3.95 kg (8.7 lb)"
+    ]
+   ],
+   "full": [
+    "XDLT (Extra Definition Lens Tube) optics are tuned for the Series 3 array. They require the XDLT shutter barrel (7462A2012-K); the Series 3 \"with shutter barrel\" models ship with it."
+   ]
+  },
+  {
+   "id": "etc-xdlt50",
+   "name": "XDLT 50° lens tube",
+   "type": "Projection",
+   "sku": "XDLT50 · 7462A2008-K",
+   "fits": [
+    "etc-s4-led-s3-lustr",
+    "etc-s4-led-s3-daylight"
+   ],
+   "src": "guide",
+   "desc": "50° XDLT lens tube with lens installed, made for the Source Four LED Series 3 XDLT shutter barrel.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737506242",
+   "docs": [
+    [
+     "Source Four LED Series 3 datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737506242"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "XDLT50"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7462A2008-K"
+    ],
+    [
+     "Specifications",
+     "Field angle",
+     "50°"
+    ],
+    [
+     "Specifications",
+     "Gel frame size",
+     "7.5 in"
+    ],
+    [
+     "Specifications",
+     "Weight",
+     "2.59 kg (5.7 lb)"
+    ]
+   ],
+   "full": [
+    "XDLT (Extra Definition Lens Tube) optics are tuned for the Series 3 array. They require the XDLT shutter barrel (7462A2012-K); the Series 3 \"with shutter barrel\" models ship with it."
+   ]
+  },
+  {
+   "id": "etc-xdlt70",
+   "name": "XDLT 70° lens tube",
+   "type": "Projection",
+   "sku": "XDLT70 · 7462A2009-K",
+   "fits": [
+    "etc-s4-led-s3-lustr",
+    "etc-s4-led-s3-daylight"
+   ],
+   "src": "guide",
+   "desc": "70° XDLT lens tube with lens installed, made for the Source Four LED Series 3 XDLT shutter barrel.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737506242",
+   "docs": [
+    [
+     "Source Four LED Series 3 datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737506242"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "XDLT70"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7462A2009-K"
+    ],
+    [
+     "Specifications",
+     "Field angle",
+     "70°"
+    ],
+    [
+     "Specifications",
+     "Gel frame size",
+     "7.5 in"
+    ],
+    [
+     "Specifications",
+     "Weight",
+     "2.59 kg (5.7 lb)"
+    ]
+   ],
+   "full": [
+    "XDLT (Extra Definition Lens Tube) optics are tuned for the Series 3 array. They require the XDLT shutter barrel (7462A2012-K); the Series 3 \"with shutter barrel\" models ship with it."
+   ]
+  },
+  {
+   "id": "etc-xdlt1530",
+   "name": "XDLT 15°–30° zoom lens tube",
+   "type": "Projection",
+   "sku": "XDLT1530 · 7462A2018-K",
+   "fits": [
+    "etc-s4-led-s3-lustr",
+    "etc-s4-led-s3-daylight",
+    "etc-s4-led-s2-lustr",
+    "etc-cs-spot-v",
+    "etc-cs-spot-vxt"
+   ],
+   "src": "guide",
+   "desc": "LED-only 15°–30° XDLT zoom lens assembly.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737506242",
+   "docs": [
+    [
+     "Source Four LED Series 3 datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737506242"
+    ],
+    [
+     "ColorSource Spot V datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512730"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "XDLT1530"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7462A2018-K"
+    ],
+    [
+     "Specifications",
+     "Field angle",
+     "15°–30° zoom"
+    ],
+    [
+     "Specifications",
+     "Gel frame size",
+     "7.5 in"
+    ],
+    [
+     "Specifications",
+     "Weight",
+     "8.16 kg (18 lb)"
+    ]
+   ]
+  },
+  {
+   "id": "etc-led50lt",
+   "name": "LED-specific 50° EDLT lens tube",
+   "type": "Projection",
+   "sku": "LED50LT · 7460A2008",
+   "fits": [
+    "etc-s4-led-s3-lustr",
+    "etc-s4-led-s3-daylight",
+    "etc-s4-led-s2-lustr",
+    "etc-cs-spot-v",
+    "etc-cs-spot-vxt"
+   ],
+   "src": "guide",
+   "desc": "LED-specific 50° EDLT lens tube with lens installed. Fits every Source Four–style shutter barrel.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737506242",
+   "docs": [
+    [
+     "Source Four LED Series 3 datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737506242"
+    ],
+    [
+     "Source Four LED Series 2 datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737483869"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "LED50LT"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7460A2008"
+    ],
+    [
+     "Specifications",
+     "Field angle",
+     "50°"
+    ],
+    [
+     "Specifications",
+     "Gel frame size",
+     "7.5 in"
+    ],
+    [
+     "Specifications",
+     "Weight",
+     "2.0 kg (4.4 lb)"
+    ]
+   ],
+   "full": [
+    "On the Series 3, EDLT and standard tubes need the Source Four LED shutter barrel (7060A2012-K) instead of the XDLT barrel. A white (-1) finish is also listed for most tubes."
+   ]
+  },
+  {
+   "id": "etc-436edlt",
+   "name": "36° EDLT lens tube",
+   "type": "Projection",
+   "sku": "436EDLT · 7060A2048",
+   "fits": [
+    "etc-s4-led-s3-lustr",
+    "etc-s4-led-s3-daylight",
+    "etc-s4-led-s2-lustr",
+    "etc-cs-spot-v",
+    "etc-cs-spot-vxt",
+    "etc-s4-750"
+   ],
+   "src": "guide",
+   "desc": "36° EDLT lens tube with lens installed — EDLT (Enhanced Definition) optics. Fits every Source Four–style shutter barrel.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737506242",
+   "docs": [
+    [
+     "Source Four LED Series 3 datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737506242"
+    ],
+    [
+     "Source Four LED Series 2 datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737483869"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "436EDLT"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7060A2048"
+    ],
+    [
+     "Specifications",
+     "Field angle",
+     "36°"
+    ],
+    [
+     "Specifications",
+     "Gel frame size",
+     "6.25 in"
+    ],
+    [
+     "Specifications",
+     "Weight",
+     "2.0 kg (4.4 lb)"
+    ]
+   ],
+   "full": [
+    "On the Series 3, EDLT and standard tubes need the Source Four LED shutter barrel (7060A2012-K) instead of the XDLT barrel. A white (-1) finish is also listed for most tubes."
+   ]
+  },
+  {
+   "id": "etc-426edlt",
+   "name": "26° EDLT lens tube",
+   "type": "Projection",
+   "sku": "426EDLT · 7060A2047",
+   "fits": [
+    "etc-s4-led-s3-lustr",
+    "etc-s4-led-s3-daylight",
+    "etc-s4-led-s2-lustr",
+    "etc-cs-spot-v",
+    "etc-cs-spot-vxt",
+    "etc-s4-750"
+   ],
+   "src": "guide",
+   "desc": "26° EDLT lens tube with lens installed — EDLT (Enhanced Definition) optics. Fits every Source Four–style shutter barrel.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737506242",
+   "docs": [
+    [
+     "Source Four LED Series 3 datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737506242"
+    ],
+    [
+     "Source Four LED Series 2 datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737483869"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "426EDLT"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7060A2047"
+    ],
+    [
+     "Specifications",
+     "Field angle",
+     "26°"
+    ],
+    [
+     "Specifications",
+     "Gel frame size",
+     "6.25 in"
+    ],
+    [
+     "Specifications",
+     "Weight",
+     "2.0 kg (4.4 lb)"
+    ]
+   ],
+   "full": [
+    "On the Series 3, EDLT and standard tubes need the Source Four LED shutter barrel (7060A2012-K) instead of the XDLT barrel. A white (-1) finish is also listed for most tubes."
+   ]
+  },
+  {
+   "id": "etc-419edlt",
+   "name": "19° EDLT lens tube",
+   "type": "Projection",
+   "sku": "419EDLT · 7060A2046",
+   "fits": [
+    "etc-s4-led-s3-lustr",
+    "etc-s4-led-s3-daylight",
+    "etc-s4-led-s2-lustr",
+    "etc-cs-spot-v",
+    "etc-cs-spot-vxt",
+    "etc-s4-750"
+   ],
+   "src": "guide",
+   "desc": "19° EDLT lens tube with lens installed — EDLT (Enhanced Definition) optics. Fits every Source Four–style shutter barrel.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737506242",
+   "docs": [
+    [
+     "Source Four LED Series 3 datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737506242"
+    ],
+    [
+     "Source Four LED Series 2 datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737483869"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "419EDLT"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7060A2046"
+    ],
+    [
+     "Specifications",
+     "Field angle",
+     "19°"
+    ],
+    [
+     "Specifications",
+     "Gel frame size",
+     "6.25 in"
+    ],
+    [
+     "Specifications",
+     "Weight",
+     "1.91 kg (4.2 lb)"
+    ]
+   ],
+   "full": [
+    "On the Series 3, EDLT and standard tubes need the Source Four LED shutter barrel (7060A2012-K) instead of the XDLT barrel. A white (-1) finish is also listed for most tubes."
+   ]
+  },
+  {
+   "id": "etc-490lt",
+   "name": "Source Four 90° lens tube",
+   "type": "Projection",
+   "sku": "490LT · 7060A2052-K",
+   "fits": [
+    "etc-s4-led-s3-lustr",
+    "etc-s4-led-s3-daylight",
+    "etc-s4-led-s2-lustr",
+    "etc-cs-spot-v",
+    "etc-cs-spot-vxt",
+    "etc-s4-750"
+   ],
+   "src": "guide",
+   "desc": "Source Four 90° lens tube with lens installed. Fits every Source Four–style shutter barrel.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737506242",
+   "docs": [
+    [
+     "Source Four LED Series 3 datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737506242"
+    ],
+    [
+     "Source Four LED Series 2 datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737483869"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "490LT"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7060A2052-K"
+    ],
+    [
+     "Specifications",
+     "Field angle",
+     "90°"
+    ],
+    [
+     "Specifications",
+     "Gel frame size",
+     "7.5 in"
+    ],
+    [
+     "Specifications",
+     "Weight",
+     "1.72 kg (3.8 lb)"
+    ]
+   ],
+   "full": [
+    "On the Series 3, EDLT and standard tubes need the Source Four LED shutter barrel (7060A2012-K) instead of the XDLT barrel. A white (-1) finish is also listed for most tubes."
+   ]
+  },
+  {
+   "id": "etc-470lt",
+   "name": "Source Four 70° lens tube",
+   "type": "Projection",
+   "sku": "470LT · 7060A2051-K",
+   "fits": [
+    "etc-s4-led-s3-lustr",
+    "etc-s4-led-s3-daylight",
+    "etc-s4-led-s2-lustr",
+    "etc-cs-spot-v",
+    "etc-cs-spot-vxt",
+    "etc-s4-750"
+   ],
+   "src": "guide",
+   "desc": "Source Four 70° lens tube with lens installed. Fits every Source Four–style shutter barrel.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737506242",
+   "docs": [
+    [
+     "Source Four LED Series 3 datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737506242"
+    ],
+    [
+     "Source Four LED Series 2 datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737483869"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "470LT"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7060A2051-K"
+    ],
+    [
+     "Specifications",
+     "Field angle",
+     "70°"
+    ],
+    [
+     "Specifications",
+     "Gel frame size",
+     "7.5 in"
+    ],
+    [
+     "Specifications",
+     "Weight",
+     "1.72 kg (3.8 lb)"
+    ]
+   ],
+   "full": [
+    "On the Series 3, EDLT and standard tubes need the Source Four LED shutter barrel (7060A2012-K) instead of the XDLT barrel. A white (-1) finish is also listed for most tubes."
+   ]
+  },
+  {
+   "id": "etc-414lt",
+   "name": "Source Four 14° lens tube",
+   "type": "Projection",
+   "sku": "414LT · 7060A2050-K",
+   "fits": [
+    "etc-s4-led-s3-lustr",
+    "etc-s4-led-s3-daylight",
+    "etc-s4-led-s2-lustr",
+    "etc-cs-spot-v",
+    "etc-cs-spot-vxt",
+    "etc-s4-750"
+   ],
+   "src": "guide",
+   "desc": "Source Four 14° lens tube with lens installed. Fits every Source Four–style shutter barrel.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737506242",
+   "docs": [
+    [
+     "Source Four LED Series 3 datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737506242"
+    ],
+    [
+     "Source Four LED Series 2 datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737483869"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "414LT"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7060A2050-K"
+    ],
+    [
+     "Specifications",
+     "Field angle",
+     "14°"
+    ],
+    [
+     "Specifications",
+     "Gel frame size",
+     "7.5 in"
+    ],
+    [
+     "Specifications",
+     "Weight",
+     "1.91 kg (4.2 lb)"
+    ]
+   ],
+   "full": [
+    "On the Series 3, EDLT and standard tubes need the Source Four LED shutter barrel (7060A2012-K) instead of the XDLT barrel. A white (-1) finish is also listed for most tubes."
+   ]
+  },
+  {
+   "id": "etc-410lt",
+   "name": "Source Four 10° lens tube",
+   "type": "Projection",
+   "sku": "410LT · 7060A2001-K",
+   "fits": [
+    "etc-s4-led-s3-lustr",
+    "etc-s4-led-s3-daylight",
+    "etc-s4-led-s2-lustr",
+    "etc-cs-spot-v",
+    "etc-cs-spot-vxt",
+    "etc-s4-750"
+   ],
+   "src": "guide",
+   "desc": "Source Four 10° lens tube with lens installed. Fits every Source Four–style shutter barrel.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737506242",
+   "docs": [
+    [
+     "Source Four LED Series 3 datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737506242"
+    ],
+    [
+     "Source Four LED Series 2 datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737483869"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "410LT"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7060A2001-K"
+    ],
+    [
+     "Specifications",
+     "Field angle",
+     "10°"
+    ],
+    [
+     "Specifications",
+     "Gel frame size",
+     "12 in"
+    ],
+    [
+     "Specifications",
+     "Weight",
+     "1.95 kg (4.3 lb)"
+    ]
+   ],
+   "full": [
+    "On the Series 3, EDLT and standard tubes need the Source Four LED shutter barrel (7060A2012-K) instead of the XDLT barrel. A white (-1) finish is also listed for most tubes."
+   ]
+  },
+  {
+   "id": "etc-405lt",
+   "name": "Source Four 5° lens tube",
+   "type": "Projection",
+   "sku": "405LT · 7060A2000-K",
+   "fits": [
+    "etc-s4-led-s3-lustr",
+    "etc-s4-led-s3-daylight",
+    "etc-s4-led-s2-lustr",
+    "etc-cs-spot-v",
+    "etc-cs-spot-vxt",
+    "etc-s4-750"
+   ],
+   "src": "guide",
+   "desc": "Source Four 5° lens tube with lens installed. Fits every Source Four–style shutter barrel.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737506242",
+   "docs": [
+    [
+     "Source Four LED Series 3 datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737506242"
+    ],
+    [
+     "Source Four LED Series 2 datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737483869"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "405LT"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7060A2000-K"
+    ],
+    [
+     "Specifications",
+     "Field angle",
+     "5°"
+    ],
+    [
+     "Specifications",
+     "Gel frame size",
+     "14 in"
+    ],
+    [
+     "Specifications",
+     "Weight",
+     "3.27 kg (7.2 lb)"
+    ]
+   ],
+   "full": [
+    "On the Series 3, EDLT and standard tubes need the Source Four LED shutter barrel (7060A2012-K) instead of the XDLT barrel. A white (-1) finish is also listed for most tubes."
+   ]
+  },
+  {
+   "id": "etc-41530lt",
+   "name": "Source Four 15°–30° zoom lens",
+   "type": "Projection",
+   "sku": "41530LT · 7060A2030-K",
+   "fits": [
+    "etc-s4-led-s3-lustr",
+    "etc-s4-led-s3-daylight",
+    "etc-s4-led-s2-lustr",
+    "etc-cs-spot-v",
+    "etc-cs-spot-vxt",
+    "etc-s4-750"
+   ],
+   "src": "guide",
+   "desc": "Source Four 15°–30° zoom lens with lens installed. Fits every Source Four–style shutter barrel.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737506242",
+   "docs": [
+    [
+     "Source Four LED Series 3 datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737506242"
+    ],
+    [
+     "Source Four LED Series 2 datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737483869"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "41530LT"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7060A2030-K"
+    ],
+    [
+     "Specifications",
+     "Field angle",
+     "15°–30° zoom"
+    ],
+    [
+     "Specifications",
+     "Gel frame size",
+     "7.5 in"
+    ],
+    [
+     "Specifications",
+     "Weight",
+     "7.44 kg (16.4 lb)"
+    ]
+   ],
+   "full": [
+    "On the Series 3, EDLT and standard tubes need the Source Four LED shutter barrel (7060A2012-K) instead of the XDLT barrel. A white (-1) finish is also listed for most tubes."
+   ]
+  },
+  {
+   "id": "etc-42550lt",
+   "name": "Source Four 25°–50° zoom lens",
+   "type": "Projection",
+   "sku": "42550LT · 7060A2032-K",
+   "fits": [
+    "etc-s4-led-s3-lustr",
+    "etc-s4-led-s3-daylight",
+    "etc-s4-led-s2-lustr",
+    "etc-cs-spot-v",
+    "etc-cs-spot-vxt",
+    "etc-s4-750"
+   ],
+   "src": "guide",
+   "desc": "Source Four 25°–50° zoom lens with lens installed. Fits every Source Four–style shutter barrel.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737506242",
+   "docs": [
+    [
+     "Source Four LED Series 3 datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737506242"
+    ],
+    [
+     "Source Four LED Series 2 datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737483869"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "42550LT"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7060A2032-K"
+    ],
+    [
+     "Specifications",
+     "Field angle",
+     "25°–50° zoom"
+    ],
+    [
+     "Specifications",
+     "Gel frame size",
+     "7.5 in"
+    ],
+    [
+     "Specifications",
+     "Weight",
+     "7.44 kg (16.4 lb)"
+    ]
+   ],
+   "full": [
+    "On the Series 3, EDLT and standard tubes need the Source Four LED shutter barrel (7060A2012-K) instead of the XDLT barrel. A white (-1) finish is also listed for most tubes."
+   ]
+  },
+  {
+   "id": "etc-s4ledfres",
+   "name": "Source Four LED Fresnel adapter",
+   "type": "Fresnel",
+   "sku": "S4LEDFRES · 7460A2016",
+   "fits": [
+    "etc-s4-led-s3-lustr",
+    "etc-s4-led-s3-daylight",
+    "etc-s4-led-s2-lustr",
+    "etc-cs-spot-v",
+    "etc-cs-spot-vxt"
+   ],
+   "src": "guide",
+   "desc": "Replaces the lens tube and shutter barrel to turn a Source Four LED engine into a Fresnel.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737506242",
+   "docs": [
+    [
+     "Source Four LED Series 3 datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737506242"
+    ],
+    [
+     "Source Four LED Series 2 datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737483869"
+    ],
+    [
+     "ColorSource Spot V datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512730"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "S4LEDFRES"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7460A2016"
+    ],
+    [
+     "Specifications",
+     "Gel frame size",
+     "7.5 in"
+    ],
+    [
+     "Specifications",
+     "Weight",
+     "4.2 kg (9.2 lb)"
+    ]
+   ]
+  },
+  {
+   "id": "etc-s4ledcyc",
+   "name": "Source Four LED Cyc adapter",
+   "type": "Reflector",
+   "sku": "S4LEDCYC · 7460A2011",
+   "fits": [
+    "etc-s4-led-s3-lustr",
+    "etc-s4-led-s3-daylight",
+    "etc-s4-led-s2-lustr",
+    "etc-cs-spot-v",
+    "etc-cs-spot-vxt"
+   ],
+   "src": "guide",
+   "desc": "Asymmetric cyc reflector that turns a Source Four LED engine into a cyc/wash light.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737506242",
+   "docs": [
+    [
+     "Source Four LED Series 3 datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737506242"
+    ],
+    [
+     "Source Four LED Series 2 datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737483869"
+    ],
+    [
+     "ColorSource Spot V datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512730"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "S4LEDCYC"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7460A2011"
+    ],
+    [
+     "Specifications",
+     "Weight",
+     "2.1 kg (4.5 lb)"
+    ]
+   ]
+  },
+  {
+   "id": "etc-s4led-sfd",
+   "name": "Source Four LED Soft Focus Diffuser",
+   "type": "Diffusion",
+   "sku": "S4LED-SFD · 7460A4019",
+   "fits": [
+    "etc-s4-led-s3-lustr",
+    "etc-s4-led-s3-daylight",
+    "etc-s4-led-s2-lustr",
+    "etc-cs-spot-v",
+    "etc-cs-spot-vxt"
+   ],
+   "src": "guide",
+   "desc": "Drop-in diffuser that softens the LED image (included with Source Four LED engines).",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737483869",
+   "docs": [
+    [
+     "Source Four LED Series 2 datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737483869"
+    ],
+    [
+     "ColorSource Spot V datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512730"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "S4LED-SFD"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7460A4019"
+    ]
+   ]
+  },
+  {
+   "id": "etc-s4led-swd6",
+   "name": "Source Four LED Smooth Wash Diffuser, 6.25 in",
+   "type": "Diffusion",
+   "sku": "S4LED-SWD6 · 7460K1001",
+   "fits": [
+    "etc-s4-led-s3-lustr",
+    "etc-s4-led-s3-daylight",
+    "etc-s4-led-s2-lustr",
+    "etc-cs-spot-v",
+    "etc-cs-spot-vxt"
+   ],
+   "src": "guide",
+   "desc": "Smooth Wash Diffuser for 159 mm (6.25 in) gel frame slots.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737483869",
+   "docs": [
+    [
+     "Source Four LED Series 2 datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737483869"
+    ],
+    [
+     "ColorSource Spot V datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512730"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "S4LED-SWD6"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7460K1001"
+    ]
+   ]
+  },
+  {
+   "id": "etc-s4led-swd7",
+   "name": "Source Four LED Smooth Wash Diffuser, 7.5 in",
+   "type": "Diffusion",
+   "sku": "S4LED-SWD7 · 7460K1002",
+   "fits": [
+    "etc-s4-led-s3-lustr",
+    "etc-s4-led-s3-daylight",
+    "etc-s4-led-s2-lustr",
+    "etc-cs-spot-v",
+    "etc-cs-spot-vxt"
+   ],
+   "src": "guide",
+   "desc": "Smooth Wash Diffuser for 190 mm (7.5 in) gel frame slots.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737483869",
+   "docs": [
+    [
+     "Source Four LED Series 2 datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737483869"
+    ],
+    [
+     "ColorSource Spot V datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512730"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "S4LED-SWD7"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7460K1002"
+    ]
+   ]
+  },
+  {
+   "id": "etc-s4led-swd12",
+   "name": "Source Four LED Smooth Wash Diffuser, 12 in",
+   "type": "Diffusion",
+   "sku": "S4LED-SWD12 · 7460K1003",
+   "fits": [
+    "etc-s4-led-s3-lustr",
+    "etc-s4-led-s3-daylight",
+    "etc-s4-led-s2-lustr",
+    "etc-cs-spot-v",
+    "etc-cs-spot-vxt"
+   ],
+   "src": "guide",
+   "desc": "Smooth Wash Diffuser for 305 mm (12 in) gel frame slots (10° standard lens tubes).",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737483869",
+   "docs": [
+    [
+     "Source Four LED Series 2 datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737483869"
+    ],
+    [
+     "ColorSource Spot V datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512730"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "S4LED-SWD12"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7460K1003"
+    ]
+   ]
+  },
+  {
+   "id": "etc-s4led-swd14",
+   "name": "Source Four LED Smooth Wash Diffuser, 14 in",
+   "type": "Diffusion",
+   "sku": "S4LED-SWD14 · 7460K1004",
+   "fits": [
+    "etc-s4-led-s3-lustr",
+    "etc-s4-led-s3-daylight",
+    "etc-s4-led-s2-lustr",
+    "etc-cs-spot-v",
+    "etc-cs-spot-vxt"
+   ],
+   "src": "guide",
+   "desc": "Smooth Wash Diffuser for 356 mm (14 in) gel frame slots (5° standard lens tubes).",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737483869",
+   "docs": [
+    [
+     "Source Four LED Series 2 datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737483869"
+    ],
+    [
+     "ColorSource Spot V datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512730"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "S4LED-SWD14"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7460K1004"
+    ]
+   ]
+  },
+  {
+   "id": "etc-400ph-a",
+   "name": "Pattern holder, A size",
+   "type": "Projection",
+   "sku": "400PH-A · 7060A1013",
+   "fits": [
+    "etc-s4-led-s3-lustr",
+    "etc-s4-led-s3-daylight",
+    "etc-s4-led-s2-lustr",
+    "etc-cs-spot-v",
+    "etc-cs-spot-vxt",
+    "etc-s4-750"
+   ],
+   "src": "guide",
+   "desc": "A-size gobo holder for the Source Four gate (included with ColorSource Spot V).",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512730",
+   "docs": [
+    [
+     "ColorSource Spot V datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512730"
+    ],
+    [
+     "Source Four accessory sheet",
+     "https://www.fullcompass.com/common/files/16276-SourceFourAccessorySheet.pdf"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "400PH-A"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7060A1013"
+    ],
+    [
+     "Specifications",
+     "Pattern size",
+     "X 3.25 in × Y 3.75 in"
+    ]
+   ]
+  },
+  {
+   "id": "etc-400ph-b",
+   "name": "Pattern holder, B size",
+   "type": "Projection",
+   "sku": "400PH-B · 7060A1014",
+   "fits": [
+    "etc-s4-led-s3-lustr",
+    "etc-s4-led-s3-daylight",
+    "etc-s4-led-s2-lustr",
+    "etc-cs-spot-v",
+    "etc-cs-spot-vxt",
+    "etc-s4-750"
+   ],
+   "src": "guide",
+   "desc": "B-size gobo holder for the Source Four gate.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512730",
+   "docs": [
+    [
+     "ColorSource Spot V datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512730"
+    ],
+    [
+     "Source Four accessory sheet",
+     "https://www.fullcompass.com/common/files/16276-SourceFourAccessorySheet.pdf"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "400PH-B"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7060A1014"
+    ],
+    [
+     "Specifications",
+     "Pattern size",
+     "X 2.75 in × Y 3.75 in"
+    ]
+   ]
+  },
+  {
+   "id": "etc-400ph-g",
+   "name": "Glass pattern holder",
+   "type": "Projection",
+   "sku": "400PH-G · 7060A1019",
+   "fits": [
+    "etc-s4-led-s3-lustr",
+    "etc-s4-led-s3-daylight",
+    "etc-s4-led-s2-lustr",
+    "etc-cs-spot-v",
+    "etc-cs-spot-vxt",
+    "etc-s4-750"
+   ],
+   "src": "guide",
+   "desc": "Glass gobo holder for the Source Four gate.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512730",
+   "docs": [
+    [
+     "ColorSource Spot V datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512730"
+    ],
+    [
+     "Source Four accessory sheet",
+     "https://www.fullcompass.com/common/files/16276-SourceFourAccessorySheet.pdf"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "400PH-G"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7060A1019"
+    ],
+    [
+     "Specifications",
+     "Pattern size",
+     "X 2.75 in × Y 3.75 in"
+    ]
+   ]
+  },
+  {
+   "id": "etc-400rs",
+   "name": "Drop-in iris",
+   "type": "Projection",
+   "sku": "400RS · 7060A1012",
+   "fits": [
+    "etc-s4-led-s3-lustr",
+    "etc-s4-led-s3-daylight",
+    "etc-s4-led-s2-lustr",
+    "etc-cs-spot-v",
+    "etc-cs-spot-vxt",
+    "etc-s4-750"
+   ],
+   "src": "guide",
+   "desc": "Drop-in iris for 5°–90° Source Four barrels.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512730",
+   "docs": [
+    [
+     "ColorSource Spot V datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512730"
+    ],
+    [
+     "Source Four accessory sheet",
+     "https://www.fullcompass.com/common/files/16276-SourceFourAccessorySheet.pdf"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "400RS"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7060A1012"
+    ]
+   ]
+  },
+  {
+   "id": "etc-400dn",
+   "name": "Donut, 6.25 in",
+   "type": "Projection",
+   "sku": "400DN · 7060A1015",
+   "fits": [
+    "etc-s4-led-s3-lustr",
+    "etc-s4-led-s3-daylight",
+    "etc-s4-led-s2-lustr",
+    "etc-cs-spot-v",
+    "etc-cs-spot-vxt",
+    "etc-s4-750"
+   ],
+   "src": "guide",
+   "desc": "Donut for 19°–50° tubes; sharpens focus and trims halo.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512730",
+   "docs": [
+    [
+     "ColorSource Spot V datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512730"
+    ],
+    [
+     "Source Four accessory sheet",
+     "https://www.fullcompass.com/common/files/16276-SourceFourAccessorySheet.pdf"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "400DN"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7060A1015"
+    ]
+   ]
+  },
+  {
+   "id": "etc-410dn",
+   "name": "Donut, 10° tube",
+   "type": "Projection",
+   "sku": "410DN · 7060A1028",
+   "fits": [
+    "etc-s4-led-s3-lustr",
+    "etc-s4-led-s3-daylight",
+    "etc-s4-led-s2-lustr",
+    "etc-cs-spot-v",
+    "etc-cs-spot-vxt",
+    "etc-s4-750"
+   ],
+   "src": "guide",
+   "desc": "Donut for the 10° Source Four lens tube.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512730",
+   "docs": [
+    [
+     "ColorSource Spot V datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512730"
+    ],
+    [
+     "Source Four accessory sheet",
+     "https://www.fullcompass.com/common/files/16276-SourceFourAccessorySheet.pdf"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "410DN"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7060A1028"
+    ]
+   ]
+  },
+  {
+   "id": "etc-405dn",
+   "name": "Donut, 5° tube",
+   "type": "Projection",
+   "sku": "405DN · 7060A1029",
+   "fits": [
+    "etc-s4-led-s3-lustr",
+    "etc-s4-led-s3-daylight",
+    "etc-s4-led-s2-lustr",
+    "etc-cs-spot-v",
+    "etc-cs-spot-vxt",
+    "etc-s4-750"
+   ],
+   "src": "guide",
+   "desc": "Donut for the 5° Source Four lens tube.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512730",
+   "docs": [
+    [
+     "ColorSource Spot V datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512730"
+    ],
+    [
+     "Source Four accessory sheet",
+     "https://www.fullcompass.com/common/files/16276-SourceFourAccessorySheet.pdf"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "405DN"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7060A1029"
+    ]
+   ]
+  },
+  {
+   "id": "etc-400th",
+   "name": "Top hat, 6.25 in",
+   "type": "Grid",
+   "sku": "400TH · PSF1021",
+   "fits": [
+    "etc-s4-led-s3-lustr",
+    "etc-s4-led-s3-daylight",
+    "etc-s4-led-s2-lustr",
+    "etc-cs-spot-v",
+    "etc-cs-spot-vxt",
+    "etc-s4-750",
+    "etc-fos4-fresnel-5-lustr",
+    "etc-fos4-fresnel-5-daylight",
+    "etc-desire-fresnel-5"
+   ],
+   "src": "guide",
+   "desc": "Top hat for 159 mm (6.25 in) gel slots (19°–50° tubes) — cuts spill and lens glare.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512730",
+   "docs": [
+    [
+     "ColorSource Spot V datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512730"
+    ],
+    [
+     "Source Four accessory sheet",
+     "https://www.fullcompass.com/common/files/16276-SourceFourAccessorySheet.pdf"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "400TH"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "PSF1021"
+    ],
+    [
+     "Specifications",
+     "Tube length",
+     "5 in"
+    ]
+   ]
+  },
+  {
+   "id": "etc-410th",
+   "name": "Top hat, 12 in (10° tubes)",
+   "type": "Grid",
+   "sku": "410TH · PSF1024",
+   "fits": [
+    "etc-s4-led-s3-lustr",
+    "etc-s4-led-s3-daylight",
+    "etc-s4-led-s2-lustr",
+    "etc-cs-spot-v",
+    "etc-cs-spot-vxt",
+    "etc-s4-750"
+   ],
+   "src": "guide",
+   "desc": "Top hat for 305 mm (12 in) gel slots — 10° standard lens tubes.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512730",
+   "docs": [
+    [
+     "ColorSource Spot V datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512730"
+    ],
+    [
+     "Source Four accessory sheet",
+     "https://www.fullcompass.com/common/files/16276-SourceFourAccessorySheet.pdf"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "410TH"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "PSF1024"
+    ]
+   ]
+  },
+  {
+   "id": "etc-405th",
+   "name": "Top hat, 14 in (5° tubes)",
+   "type": "Grid",
+   "sku": "405TH · PSF1025",
+   "fits": [
+    "etc-s4-led-s3-lustr",
+    "etc-s4-led-s3-daylight",
+    "etc-s4-led-s2-lustr",
+    "etc-cs-spot-v",
+    "etc-cs-spot-vxt",
+    "etc-s4-750"
+   ],
+   "src": "guide",
+   "desc": "Top hat for 356 mm (14 in) gel slots — 5° standard lens tubes.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512730",
+   "docs": [
+    [
+     "ColorSource Spot V datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512730"
+    ],
+    [
+     "Source Four accessory sheet",
+     "https://www.fullcompass.com/common/files/16276-SourceFourAccessorySheet.pdf"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "405TH"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "PSF1025"
+    ]
+   ]
+  },
+  {
+   "id": "etc-400hh",
+   "name": "Half hat, 6.25 in",
+   "type": "Grid",
+   "sku": "400HH · PSF1026",
+   "fits": [
+    "etc-s4-led-s3-lustr",
+    "etc-s4-led-s3-daylight",
+    "etc-s4-led-s2-lustr",
+    "etc-cs-spot-v",
+    "etc-cs-spot-vxt",
+    "etc-s4-750",
+    "etc-fos4-fresnel-5-lustr",
+    "etc-fos4-fresnel-5-daylight",
+    "etc-desire-fresnel-5"
+   ],
+   "src": "guide",
+   "desc": "Half top hat for 159 mm (6.25 in) gel slots.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512730",
+   "docs": [
+    [
+     "ColorSource Spot V datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512730"
+    ],
+    [
+     "Source Four accessory sheet",
+     "https://www.fullcompass.com/common/files/16276-SourceFourAccessorySheet.pdf"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "400HH"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "PSF1026"
+    ]
+   ]
+  },
+  {
+   "id": "etc-400cf",
+   "name": "Color frame, 6.25 in",
+   "type": "Diffusion",
+   "sku": "400CF · 7060A3043",
+   "fits": [
+    "etc-s4-led-s3-lustr",
+    "etc-s4-led-s3-daylight",
+    "etc-s4-led-s2-lustr",
+    "etc-cs-spot-v",
+    "etc-cs-spot-vxt",
+    "etc-s4-750",
+    "etc-fos4-fresnel-5-lustr",
+    "etc-fos4-fresnel-5-daylight",
+    "etc-desire-fresnel-5"
+   ],
+   "src": "guide",
+   "desc": "159 mm (6.25 in) gel frame.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512730",
+   "docs": [
+    [
+     "ColorSource Spot V datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512730"
+    ],
+    [
+     "Source Four accessory sheet",
+     "https://www.fullcompass.com/common/files/16276-SourceFourAccessorySheet.pdf"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "400CF"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7060A3043"
+    ]
+   ]
+  },
+  {
+   "id": "etc-400ge",
+   "name": "Gel extender, 6.25 in",
+   "type": "Diffusion",
+   "sku": "400GE · PSF1020",
+   "fits": [
+    "etc-s4-750"
+   ],
+   "src": "guide",
+   "desc": "5 in gel extender for 19°–50° Source Four — moves gel away from the lens.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512730",
+   "docs": [
+    [
+     "ColorSource Spot V datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512730"
+    ],
+    [
+     "Source Four accessory sheet",
+     "https://www.fullcompass.com/common/files/16276-SourceFourAccessorySheet.pdf"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "400GE"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "PSF1020"
+    ]
+   ]
+  },
+  {
+   "id": "etc-407cf",
+   "name": "Color frame, 7.5 in square",
+   "type": "Diffusion",
+   "sku": "407CF · 7061A3007",
+   "fits": [
+    "etc-s4-led-s3-lustr",
+    "etc-s4-led-s3-daylight",
+    "etc-s4-led-s2-lustr",
+    "etc-cs-spot-v",
+    "etc-cs-spot-vxt",
+    "etc-s4-750",
+    "etc-s4-par-750",
+    "etc-cs-par",
+    "etc-desire-d40",
+    "etc-fos4-fresnel-7-lustr",
+    "etc-fos4-fresnel-7-daylight",
+    "etc-desire-fresnel-7",
+    "etc-cs-fresnel-v",
+    "etc-cs-fresnel-v-max",
+    "etc-cs-fresnel-vxt-max"
+   ],
+   "src": "guide",
+   "desc": "190 mm (7.5 in) square gel frame.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512954",
+   "docs": [
+    [
+     "ColorSource Fresnel V datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512954"
+    ],
+    [
+     "ColorSource PAR datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737484145"
+    ],
+    [
+     "Source Four accessory sheet",
+     "https://www.fullcompass.com/common/files/16276-SourceFourAccessorySheet.pdf"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "407CF"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7061A3007"
+    ]
+   ]
+  },
+  {
+   "id": "etc-400pth3",
+   "name": "Top hat, 7.5 in (3 in tube)",
+   "type": "Grid",
+   "sku": "400PTH3 · PSF1022",
+   "fits": [
+    "etc-s4-par-750",
+    "etc-cs-par",
+    "etc-desire-d40",
+    "etc-fos4-fresnel-7-lustr",
+    "etc-fos4-fresnel-7-daylight",
+    "etc-desire-fresnel-7",
+    "etc-cs-fresnel-v",
+    "etc-cs-fresnel-v-max",
+    "etc-cs-fresnel-vxt-max"
+   ],
+   "src": "guide",
+   "desc": "Short top hat for 7.5 in accessory slots.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512954",
+   "docs": [
+    [
+     "ColorSource Fresnel V datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512954"
+    ],
+    [
+     "ColorSource PAR datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737484145"
+    ],
+    [
+     "Source Four accessory sheet",
+     "https://www.fullcompass.com/common/files/16276-SourceFourAccessorySheet.pdf"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "400PTH3"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "PSF1022"
+    ]
+   ]
+  },
+  {
+   "id": "etc-400pth6",
+   "name": "Top hat, 7.5 in (6 in tube)",
+   "type": "Grid",
+   "sku": "400PTH6 · PSF1023",
+   "fits": [
+    "etc-s4-par-750",
+    "etc-cs-par",
+    "etc-desire-d40",
+    "etc-fos4-fresnel-7-lustr",
+    "etc-fos4-fresnel-7-daylight",
+    "etc-desire-fresnel-7",
+    "etc-cs-fresnel-v",
+    "etc-cs-fresnel-v-max",
+    "etc-cs-fresnel-vxt-max",
+    "etc-s4-led-s3-lustr",
+    "etc-s4-led-s3-daylight",
+    "etc-s4-led-s2-lustr",
+    "etc-cs-spot-v",
+    "etc-cs-spot-vxt",
+    "etc-s4-750"
+   ],
+   "src": "guide",
+   "desc": "Full top hat for 7.5 in accessory slots.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512954",
+   "docs": [
+    [
+     "ColorSource Fresnel V datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512954"
+    ],
+    [
+     "ColorSource PAR datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737484145"
+    ],
+    [
+     "Source Four accessory sheet",
+     "https://www.fullcompass.com/common/files/16276-SourceFourAccessorySheet.pdf"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "400PTH6"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "PSF1023"
+    ]
+   ]
+  },
+  {
+   "id": "etc-400phh",
+   "name": "Half hat, 7.5 in",
+   "type": "Grid",
+   "sku": "400PHH · PSF1027",
+   "fits": [
+    "etc-s4-par-750",
+    "etc-cs-par",
+    "etc-desire-d40",
+    "etc-fos4-fresnel-7-lustr",
+    "etc-fos4-fresnel-7-daylight",
+    "etc-desire-fresnel-7",
+    "etc-cs-fresnel-v",
+    "etc-cs-fresnel-v-max",
+    "etc-cs-fresnel-vxt-max"
+   ],
+   "src": "guide",
+   "desc": "Half top hat for 7.5 in accessory slots.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512954",
+   "docs": [
+    [
+     "ColorSource Fresnel V datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512954"
+    ],
+    [
+     "ColorSource PAR datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737484145"
+    ],
+    [
+     "Source Four accessory sheet",
+     "https://www.fullcompass.com/common/files/16276-SourceFourAccessorySheet.pdf"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "400PHH"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "PSF1027"
+    ]
+   ]
+  },
+  {
+   "id": "etc-400xbth",
+   "name": "Cross baffle top hat",
+   "type": "Grid",
+   "sku": "400XBTH · PSF1031",
+   "fits": [
+    "etc-s4-par-750",
+    "etc-cs-par",
+    "etc-desire-d40",
+    "etc-fos4-fresnel-7-lustr",
+    "etc-fos4-fresnel-7-daylight",
+    "etc-desire-fresnel-7",
+    "etc-cs-fresnel-v",
+    "etc-cs-fresnel-v-max",
+    "etc-cs-fresnel-vxt-max"
+   ],
+   "src": "guide",
+   "desc": "Top hat with cross baffles to cut glare from the PAR lamp/lens.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512954",
+   "docs": [
+    [
+     "ColorSource Fresnel V datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512954"
+    ],
+    [
+     "ColorSource PAR datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737484145"
+    ],
+    [
+     "Source Four accessory sheet",
+     "https://www.fullcompass.com/common/files/16276-SourceFourAccessorySheet.pdf"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "400XBTH"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "PSF1031"
+    ]
+   ]
+  },
+  {
+   "id": "etc-400ccth",
+   "name": "Concentric-ring top hat",
+   "type": "Grid",
+   "sku": "400CCTH · PSF1035",
+   "fits": [
+    "etc-s4-par-750"
+   ],
+   "src": "guide",
+   "desc": "Top hat with concentric rings, for Source Four PAR.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512954",
+   "docs": [
+    [
+     "ColorSource Fresnel V datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512954"
+    ],
+    [
+     "ColorSource PAR datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737484145"
+    ],
+    [
+     "Source Four accessory sheet",
+     "https://www.fullcompass.com/common/files/16276-SourceFourAccessorySheet.pdf"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "400CCTH"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "PSF1035"
+    ]
+   ]
+  },
+  {
+   "id": "etc-400l",
+   "name": "Egg crate louver, 7.5 in",
+   "type": "Grid",
+   "sku": "400L · PSF1028",
+   "fits": [
+    "etc-s4-par-750",
+    "etc-cs-par",
+    "etc-desire-d40",
+    "etc-fos4-fresnel-7-lustr",
+    "etc-fos4-fresnel-7-daylight",
+    "etc-desire-fresnel-7",
+    "etc-cs-fresnel-v",
+    "etc-cs-fresnel-v-max",
+    "etc-cs-fresnel-vxt-max"
+   ],
+   "src": "guide",
+   "desc": "½ × ½ in egg-crate louver, ½ in deep, for 7.5 in slots.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512954",
+   "docs": [
+    [
+     "ColorSource Fresnel V datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512954"
+    ],
+    [
+     "ColorSource PAR datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737484145"
+    ],
+    [
+     "Source Four accessory sheet",
+     "https://www.fullcompass.com/common/files/16276-SourceFourAccessorySheet.pdf"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "400L"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "PSF1028"
+    ]
+   ]
+  },
+  {
+   "id": "etc-400pge3",
+   "name": "PAR gel extender, 3 in",
+   "type": "Diffusion",
+   "sku": "400PGE3 · PSF1030",
+   "fits": [
+    "etc-s4-par-750"
+   ],
+   "src": "guide",
+   "desc": "3 in gel extender for Source Four PAR.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512954",
+   "docs": [
+    [
+     "ColorSource Fresnel V datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512954"
+    ],
+    [
+     "ColorSource PAR datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737484145"
+    ],
+    [
+     "Source Four accessory sheet",
+     "https://www.fullcompass.com/common/files/16276-SourceFourAccessorySheet.pdf"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "400PGE3"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "PSF1030"
+    ]
+   ]
+  },
+  {
+   "id": "etc-400pge6",
+   "name": "PAR gel extender, 6 in",
+   "type": "Diffusion",
+   "sku": "400PGE6 · PSF1029",
+   "fits": [
+    "etc-s4-par-750"
+   ],
+   "src": "guide",
+   "desc": "6 in gel extender for Source Four PAR.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512954",
+   "docs": [
+    [
+     "ColorSource Fresnel V datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512954"
+    ],
+    [
+     "ColorSource PAR datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737484145"
+    ],
+    [
+     "Source Four accessory sheet",
+     "https://www.fullcompass.com/common/files/16276-SourceFourAccessorySheet.pdf"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "400PGE6"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "PSF1029"
+    ]
+   ]
+  },
+  {
+   "id": "etc-400bd",
+   "name": "Barn door, 4-leaf, 7.5 in (with extension ring)",
+   "type": "Barn doors",
+   "sku": "400BD · PSF1019",
+   "fits": [
+    "etc-s4-par-750",
+    "etc-cs-par",
+    "etc-desire-d40",
+    "etc-fos4-fresnel-7-lustr",
+    "etc-fos4-fresnel-7-daylight",
+    "etc-desire-fresnel-7",
+    "etc-cs-fresnel-v",
+    "etc-cs-fresnel-v-max",
+    "etc-cs-fresnel-vxt-max"
+   ],
+   "src": "guide",
+   "desc": "4-leaf barn door with extension ring. On PAR/Desire it is a flexible top hat to cut aperture glare, not a beam shaper; on Fresnels use it in the inner slot to reduce light leak.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512954",
+   "docs": [
+    [
+     "ColorSource Fresnel V datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512954"
+    ],
+    [
+     "ColorSource PAR datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737484145"
+    ],
+    [
+     "Source Four accessory sheet",
+     "https://www.fullcompass.com/common/files/16276-SourceFourAccessorySheet.pdf"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "400BD"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "PSF1019"
+    ]
+   ]
+  },
+  {
+   "id": "etc-400bds",
+   "name": "Barn door, 4-leaf, 7.5 in (short extension ring)",
+   "type": "Barn doors",
+   "sku": "400BDS · PSF1095",
+   "fits": [
+    "etc-fos4-fresnel-7-lustr",
+    "etc-fos4-fresnel-7-daylight",
+    "etc-desire-fresnel-7",
+    "etc-cs-fresnel-v",
+    "etc-cs-fresnel-v-max",
+    "etc-cs-fresnel-vxt-max"
+   ],
+   "src": "guide",
+   "desc": "4-leaf barn door with short extension ring, black.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512954",
+   "docs": [
+    [
+     "ColorSource Fresnel V datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512954"
+    ],
+    [
+     "ColorSource PAR datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737484145"
+    ],
+    [
+     "Source Four accessory sheet",
+     "https://www.fullcompass.com/common/files/16276-SourceFourAccessorySheet.pdf"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "400BDS"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "PSF1095"
+    ]
+   ]
+  },
+  {
+   "id": "etc-bds",
+   "name": "Studio barn door, 4-leaf, 7.5 in",
+   "type": "Barn doors",
+   "sku": "BDS · PSF1101",
+   "fits": [
+    "etc-fos4-fresnel-7-lustr",
+    "etc-fos4-fresnel-7-daylight",
+    "etc-desire-fresnel-7",
+    "etc-cs-fresnel-v",
+    "etc-cs-fresnel-v-max",
+    "etc-cs-fresnel-vxt-max"
+   ],
+   "src": "guide",
+   "desc": "Studio 4-leaf barn door, 190 mm (7.5 in), black.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512954",
+   "docs": [
+    [
+     "ColorSource Fresnel V datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512954"
+    ],
+    [
+     "ColorSource PAR datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737484145"
+    ],
+    [
+     "Source Four accessory sheet",
+     "https://www.fullcompass.com/common/files/16276-SourceFourAccessorySheet.pdf"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "BDS"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "PSF1101"
+    ]
+   ]
+  },
+  {
+   "id": "etc-400wb",
+   "name": "Weighted base",
+   "type": "Rigging",
+   "sku": "400WB · PSF1032",
+   "fits": [
+    "etc-s4-par-750",
+    "etc-fos4-fresnel-7-lustr",
+    "etc-fos4-fresnel-7-daylight",
+    "etc-desire-fresnel-7",
+    "etc-cs-fresnel-v",
+    "etc-cs-fresnel-v-max",
+    "etc-cs-fresnel-vxt-max"
+   ],
+   "src": "guide",
+   "desc": "5 lb weighted floor base.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512954",
+   "docs": [
+    [
+     "ColorSource Fresnel V datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512954"
+    ],
+    [
+     "ColorSource PAR datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737484145"
+    ],
+    [
+     "Source Four accessory sheet",
+     "https://www.fullcompass.com/common/files/16276-SourceFourAccessorySheet.pdf"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "400WB"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "PSF1032"
+    ]
+   ]
+  },
+  {
+   "id": "etc-fresbd5",
+   "name": "Fresnel barn door, 8-leaf, 5 in",
+   "type": "Barn doors",
+   "sku": "FRESBD5 · PSF1208",
+   "fits": [
+    "etc-fos4-fresnel-5-lustr",
+    "etc-fos4-fresnel-5-daylight",
+    "etc-desire-fresnel-5"
+   ],
+   "src": "guide",
+   "desc": "Fresnel barn door, 8-leaf, 5 in (black), from the fos/4 Fresnel and Desire Fresnel accessory tables.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737503247",
+   "docs": [
+    [
+     "fos/4 Fresnel datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737503247"
+    ],
+    [
+     "Desire Fresnel datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737506619"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "FRESBD5"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "PSF1208"
+    ]
+   ]
+  },
+  {
+   "id": "etc-fresbd7-5",
+   "name": "Fresnel barn door, 8-leaf, 7.5 in",
+   "type": "Barn doors",
+   "sku": "FRESBD7.5 · PSF1191",
+   "fits": [
+    "etc-fos4-fresnel-7-lustr",
+    "etc-fos4-fresnel-7-daylight",
+    "etc-desire-fresnel-7",
+    "etc-cs-fresnel-v",
+    "etc-cs-fresnel-v-max",
+    "etc-cs-fresnel-vxt-max"
+   ],
+   "src": "guide",
+   "desc": "Fresnel barn door, 8-leaf, 7.5 in (black), from the fos/4 Fresnel and Desire Fresnel accessory tables.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737503247",
+   "docs": [
+    [
+     "fos/4 Fresnel datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737503247"
+    ],
+    [
+     "Desire Fresnel datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737506619"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "FRESBD7.5"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "PSF1191"
+    ]
+   ]
+  },
+  {
+   "id": "etc-fresbd10",
+   "name": "Fresnel barn door, 8-leaf, 10 in",
+   "type": "Barn doors",
+   "sku": "FRESBD10 · PSF1206",
+   "fits": [
+    "etc-fos4-fresnel-10-lustr",
+    "etc-fos4-fresnel-10-daylight"
+   ],
+   "src": "guide",
+   "desc": "Fresnel barn door, 8-leaf, 10 in (black), from the fos/4 Fresnel and Desire Fresnel accessory tables.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737503247",
+   "docs": [
+    [
+     "fos/4 Fresnel datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737503247"
+    ],
+    [
+     "Desire Fresnel datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737506619"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "FRESBD10"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "PSF1206"
+    ]
+   ]
+  },
+  {
+   "id": "etc-th10",
+   "name": "Top hat, 10 in",
+   "type": "Grid",
+   "sku": "TH10 · PSF1198",
+   "fits": [
+    "etc-fos4-fresnel-10-lustr",
+    "etc-fos4-fresnel-10-daylight"
+   ],
+   "src": "guide",
+   "desc": "Top hat, 10 in (black), from the fos/4 Fresnel and Desire Fresnel accessory tables.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737503247",
+   "docs": [
+    [
+     "fos/4 Fresnel datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737503247"
+    ],
+    [
+     "Desire Fresnel datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737506619"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "TH10"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "PSF1198"
+    ]
+   ]
+  },
+  {
+   "id": "etc-hh10",
+   "name": "Half hat, 10 in",
+   "type": "Grid",
+   "sku": "HH10 · PSF1199",
+   "fits": [
+    "etc-fos4-fresnel-10-lustr",
+    "etc-fos4-fresnel-10-daylight"
+   ],
+   "src": "guide",
+   "desc": "Half hat, 10 in (black), from the fos/4 Fresnel and Desire Fresnel accessory tables.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737503247",
+   "docs": [
+    [
+     "fos/4 Fresnel datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737503247"
+    ],
+    [
+     "Desire Fresnel datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737506619"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "HH10"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "PSF1199"
+    ]
+   ]
+  },
+  {
+   "id": "etc-cf10",
+   "name": "Color frame, 10 in",
+   "type": "Diffusion",
+   "sku": "CF10 · PSF1201",
+   "fits": [
+    "etc-fos4-fresnel-10-lustr",
+    "etc-fos4-fresnel-10-daylight"
+   ],
+   "src": "guide",
+   "desc": "Color frame, 10 in (black), from the fos/4 Fresnel and Desire Fresnel accessory tables.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737503247",
+   "docs": [
+    [
+     "fos/4 Fresnel datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737503247"
+    ],
+    [
+     "Desire Fresnel datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737506619"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "CF10"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "PSF1201"
+    ]
+   ]
+  },
+  {
+   "id": "etc-fos4f7po",
+   "name": "Pole-operated yoke, fos/4 Fresnel 7",
+   "type": "Rigging",
+   "sku": "fos4F7PO · PSF1190",
+   "fits": [
+    "etc-fos4-fresnel-7-lustr",
+    "etc-fos4-fresnel-7-daylight"
+   ],
+   "src": "guide",
+   "desc": "Pole-operating yoke for the fos/4 7 inch Fresnel (pan, tilt and zoom from the floor).",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737503247",
+   "docs": [
+    [
+     "fos/4 Fresnel datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737503247"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "fos4F7PO"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "PSF1190"
+    ]
+   ]
+  },
+  {
+   "id": "etc-selln-7-5",
+   "name": "7.5 in narrow lens (linear)",
+   "type": "Diffusion",
+   "sku": "SELLN-7.5 · 7410K1018",
+   "fits": [
+    "etc-cs-par",
+    "etc-desire-d40"
+   ],
+   "src": "guide",
+   "desc": "Secondary 7.5 in / 190 mm narrow spread lens (linear) for ColorSource PAR and Desire D40. Use 407CF to hold round and oblong lenses.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737484145",
+   "docs": [
+    [
+     "ColorSource PAR datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737484145"
+    ],
+    [
+     "Desire D40 datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737484229"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "SELLN-7.5"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7410K1018"
+    ]
+   ]
+  },
+  {
+   "id": "etc-sellm-7-5",
+   "name": "7.5 in medium lens (linear)",
+   "type": "Diffusion",
+   "sku": "SELLM-7.5 · 7410K1019",
+   "fits": [
+    "etc-cs-par",
+    "etc-desire-d40"
+   ],
+   "src": "guide",
+   "desc": "Secondary 7.5 in / 190 mm medium spread lens (linear) for ColorSource PAR and Desire D40. Use 407CF to hold round and oblong lenses.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737484145",
+   "docs": [
+    [
+     "ColorSource PAR datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737484145"
+    ],
+    [
+     "Desire D40 datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737484229"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "SELLM-7.5"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7410K1019"
+    ]
+   ]
+  },
+  {
+   "id": "etc-sellw-7-5",
+   "name": "7.5 in wide lens (linear)",
+   "type": "Diffusion",
+   "sku": "SELLW-7.5 · 7410K1020",
+   "fits": [
+    "etc-cs-par",
+    "etc-desire-d40"
+   ],
+   "src": "guide",
+   "desc": "Secondary 7.5 in / 190 mm wide spread lens (linear) for ColorSource PAR and Desire D40. Use 407CF to hold round and oblong lenses.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737484145",
+   "docs": [
+    [
+     "ColorSource PAR datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737484145"
+    ],
+    [
+     "Desire D40 datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737484229"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "SELLW-7.5"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7410K1020"
+    ]
+   ]
+  },
+  {
+   "id": "etc-sellew-7-5",
+   "name": "7.5 in extra wide lens (linear)",
+   "type": "Diffusion",
+   "sku": "SELLEW-7.5 · 7410K1021",
+   "fits": [
+    "etc-cs-par",
+    "etc-desire-d40"
+   ],
+   "src": "guide",
+   "desc": "Secondary 7.5 in / 190 mm extra wide spread lens (linear) for ColorSource PAR and Desire D40. Use 407CF to hold round and oblong lenses.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737484145",
+   "docs": [
+    [
+     "ColorSource PAR datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737484145"
+    ],
+    [
+     "Desire D40 datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737484229"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "SELLEW-7.5"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7410K1021"
+    ]
+   ]
+  },
+  {
+   "id": "etc-selrn-7-5",
+   "name": "7.5 in narrow lens (round field)",
+   "type": "Diffusion",
+   "sku": "SELRN-7.5 · 7410K1011",
+   "fits": [
+    "etc-cs-par",
+    "etc-desire-d40"
+   ],
+   "src": "guide",
+   "desc": "Secondary 7.5 in / 190 mm narrow spread lens (round field) for ColorSource PAR and Desire D40. Use 407CF to hold round and oblong lenses.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737484145",
+   "docs": [
+    [
+     "ColorSource PAR datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737484145"
+    ],
+    [
+     "Desire D40 datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737484229"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "SELRN-7.5"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7410K1011"
+    ]
+   ]
+  },
+  {
+   "id": "etc-selrm-7-5",
+   "name": "7.5 in medium lens (round field)",
+   "type": "Diffusion",
+   "sku": "SELRM-7.5 · 7410K1012",
+   "fits": [
+    "etc-cs-par",
+    "etc-desire-d40"
+   ],
+   "src": "guide",
+   "desc": "Secondary 7.5 in / 190 mm medium spread lens (round field) for ColorSource PAR and Desire D40. Use 407CF to hold round and oblong lenses.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737484145",
+   "docs": [
+    [
+     "ColorSource PAR datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737484145"
+    ],
+    [
+     "Desire D40 datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737484229"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "SELRM-7.5"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7410K1012"
+    ]
+   ]
+  },
+  {
+   "id": "etc-selrw-7-5",
+   "name": "7.5 in wide lens (round field)",
+   "type": "Diffusion",
+   "sku": "SELRW-7.5 · 7410K1013",
+   "fits": [
+    "etc-cs-par",
+    "etc-desire-d40"
+   ],
+   "src": "guide",
+   "desc": "Secondary 7.5 in / 190 mm wide spread lens (round field) for ColorSource PAR and Desire D40. Use 407CF to hold round and oblong lenses.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737484145",
+   "docs": [
+    [
+     "ColorSource PAR datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737484145"
+    ],
+    [
+     "Desire D40 datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737484229"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "SELRW-7.5"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7410K1013"
+    ]
+   ]
+  },
+  {
+   "id": "etc-selrxw-7-5",
+   "name": "7.5 in extra wide lens (round field)",
+   "type": "Diffusion",
+   "sku": "SELRXW-7.5 · 7410K1039",
+   "fits": [
+    "etc-cs-par",
+    "etc-desire-d40"
+   ],
+   "src": "guide",
+   "desc": "Secondary 7.5 in / 190 mm extra wide spread lens (round field) for ColorSource PAR and Desire D40. Use 407CF to hold round and oblong lenses.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737484145",
+   "docs": [
+    [
+     "ColorSource PAR datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737484145"
+    ],
+    [
+     "Desire D40 datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737484229"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "SELRXW-7.5"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7410K1039"
+    ]
+   ]
+  },
+  {
+   "id": "etc-selon-7-5",
+   "name": "7.5 in narrow lens (oblong field)",
+   "type": "Diffusion",
+   "sku": "SELON-7.5 · 7410K1014",
+   "fits": [
+    "etc-cs-par",
+    "etc-desire-d40"
+   ],
+   "src": "guide",
+   "desc": "Secondary 7.5 in / 190 mm narrow spread lens (oblong field) for ColorSource PAR and Desire D40. Use 407CF to hold round and oblong lenses.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737484145",
+   "docs": [
+    [
+     "ColorSource PAR datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737484145"
+    ],
+    [
+     "Desire D40 datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737484229"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "SELON-7.5"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7410K1014"
+    ]
+   ]
+  },
+  {
+   "id": "etc-selom-7-5",
+   "name": "7.5 in medium lens (oblong field)",
+   "type": "Diffusion",
+   "sku": "SELOM-7.5 · 7410K1015",
+   "fits": [
+    "etc-cs-par",
+    "etc-desire-d40"
+   ],
+   "src": "guide",
+   "desc": "Secondary 7.5 in / 190 mm medium spread lens (oblong field) for ColorSource PAR and Desire D40. Use 407CF to hold round and oblong lenses.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737484145",
+   "docs": [
+    [
+     "ColorSource PAR datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737484145"
+    ],
+    [
+     "Desire D40 datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737484229"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "SELOM-7.5"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7410K1015"
+    ]
+   ]
+  },
+  {
+   "id": "etc-selow-7-5",
+   "name": "7.5 in wide lens (oblong field)",
+   "type": "Diffusion",
+   "sku": "SELOW-7.5 · 7410K1016",
+   "fits": [
+    "etc-cs-par",
+    "etc-desire-d40"
+   ],
+   "src": "guide",
+   "desc": "Secondary 7.5 in / 190 mm wide spread lens (oblong field) for ColorSource PAR and Desire D40. Use 407CF to hold round and oblong lenses.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737484145",
+   "docs": [
+    [
+     "ColorSource PAR datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737484145"
+    ],
+    [
+     "Desire D40 datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737484229"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "SELOW-7.5"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7410K1016"
+    ]
+   ]
+  },
+  {
+   "id": "etc-selln-d22",
+   "name": "5.5 in narrow lens (linear)",
+   "type": "Diffusion",
+   "sku": "SELLN-D22 · 7411K1010",
+   "fits": [
+    "etc-cs-par-jr",
+    "etc-desire-d22"
+   ],
+   "src": "guide",
+   "desc": "Secondary 5.5 in / 140 mm narrow spread lens (linear) for ColorSource PAR jr and Desire D22.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737516212",
+   "docs": [
+    [
+     "ColorSource PAR jr datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737516212"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "SELLN-D22"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7411K1010"
+    ]
+   ]
+  },
+  {
+   "id": "etc-sellm-d22",
+   "name": "5.5 in medium lens (linear)",
+   "type": "Diffusion",
+   "sku": "SELLM-D22 · 7411K1011",
+   "fits": [
+    "etc-cs-par-jr",
+    "etc-desire-d22"
+   ],
+   "src": "guide",
+   "desc": "Secondary 5.5 in / 140 mm medium spread lens (linear) for ColorSource PAR jr and Desire D22.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737516212",
+   "docs": [
+    [
+     "ColorSource PAR jr datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737516212"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "SELLM-D22"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7411K1011"
+    ]
+   ]
+  },
+  {
+   "id": "etc-sellw-d22",
+   "name": "5.5 in wide lens (linear)",
+   "type": "Diffusion",
+   "sku": "SELLW-D22 · 7411K1012",
+   "fits": [
+    "etc-cs-par-jr",
+    "etc-desire-d22"
+   ],
+   "src": "guide",
+   "desc": "Secondary 5.5 in / 140 mm wide spread lens (linear) for ColorSource PAR jr and Desire D22.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737516212",
+   "docs": [
+    [
+     "ColorSource PAR jr datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737516212"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "SELLW-D22"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7411K1012"
+    ]
+   ]
+  },
+  {
+   "id": "etc-sellxw-d22",
+   "name": "5.5 in extra wide lens (linear)",
+   "type": "Diffusion",
+   "sku": "SELLXW-D22 · 7411K1013",
+   "fits": [
+    "etc-cs-par-jr",
+    "etc-desire-d22"
+   ],
+   "src": "guide",
+   "desc": "Secondary 5.5 in / 140 mm extra wide spread lens (linear) for ColorSource PAR jr and Desire D22.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737516212",
+   "docs": [
+    [
+     "ColorSource PAR jr datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737516212"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "SELLXW-D22"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7411K1013"
+    ]
+   ]
+  },
+  {
+   "id": "etc-selrn-d22",
+   "name": "5.5 in narrow lens (round field)",
+   "type": "Diffusion",
+   "sku": "SELRN-D22 · 7411K1002",
+   "fits": [
+    "etc-cs-par-jr",
+    "etc-desire-d22"
+   ],
+   "src": "guide",
+   "desc": "Secondary 5.5 in / 140 mm narrow spread lens (round field) for ColorSource PAR jr and Desire D22.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737516212",
+   "docs": [
+    [
+     "ColorSource PAR jr datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737516212"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "SELRN-D22"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7411K1002"
+    ]
+   ]
+  },
+  {
+   "id": "etc-selrm-d22",
+   "name": "5.5 in medium lens (round field)",
+   "type": "Diffusion",
+   "sku": "SELRM-D22 · 7411K1003",
+   "fits": [
+    "etc-cs-par-jr",
+    "etc-desire-d22"
+   ],
+   "src": "guide",
+   "desc": "Secondary 5.5 in / 140 mm medium spread lens (round field) for ColorSource PAR jr and Desire D22.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737516212",
+   "docs": [
+    [
+     "ColorSource PAR jr datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737516212"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "SELRM-D22"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7411K1003"
+    ]
+   ]
+  },
+  {
+   "id": "etc-selrw-d22",
+   "name": "5.5 in wide lens (round field)",
+   "type": "Diffusion",
+   "sku": "SELRW-D22 · 7411K1004",
+   "fits": [
+    "etc-cs-par-jr",
+    "etc-desire-d22"
+   ],
+   "src": "guide",
+   "desc": "Secondary 5.5 in / 140 mm wide spread lens (round field) for ColorSource PAR jr and Desire D22.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737516212",
+   "docs": [
+    [
+     "ColorSource PAR jr datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737516212"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "SELRW-D22"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7411K1004"
+    ]
+   ]
+  },
+  {
+   "id": "etc-selrxw-d22",
+   "name": "5.5 in extra wide lens (round field)",
+   "type": "Diffusion",
+   "sku": "SELRXW-D22 · 7411K1005",
+   "fits": [
+    "etc-cs-par-jr",
+    "etc-desire-d22"
+   ],
+   "src": "guide",
+   "desc": "Secondary 5.5 in / 140 mm extra wide spread lens (round field) for ColorSource PAR jr and Desire D22.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737516212",
+   "docs": [
+    [
+     "ColorSource PAR jr datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737516212"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "SELRXW-D22"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7411K1005"
+    ]
+   ]
+  },
+  {
+   "id": "etc-selon-d22",
+   "name": "5.5 in narrow lens (oblong field)",
+   "type": "Diffusion",
+   "sku": "SELON-D22 · 7411K1006",
+   "fits": [
+    "etc-cs-par-jr",
+    "etc-desire-d22"
+   ],
+   "src": "guide",
+   "desc": "Secondary 5.5 in / 140 mm narrow spread lens (oblong field) for ColorSource PAR jr and Desire D22.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737516212",
+   "docs": [
+    [
+     "ColorSource PAR jr datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737516212"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "SELON-D22"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7411K1006"
+    ]
+   ]
+  },
+  {
+   "id": "etc-selom-d22",
+   "name": "5.5 in medium lens (oblong field)",
+   "type": "Diffusion",
+   "sku": "SELOM-D22 · 7411K1007",
+   "fits": [
+    "etc-cs-par-jr",
+    "etc-desire-d22"
+   ],
+   "src": "guide",
+   "desc": "Secondary 5.5 in / 140 mm medium spread lens (oblong field) for ColorSource PAR jr and Desire D22.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737516212",
+   "docs": [
+    [
+     "ColorSource PAR jr datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737516212"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "SELOM-D22"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7411K1007"
+    ]
+   ]
+  },
+  {
+   "id": "etc-selow-d22",
+   "name": "5.5 in wide lens (oblong field)",
+   "type": "Diffusion",
+   "sku": "SELOW-D22 · 7411K1008",
+   "fits": [
+    "etc-cs-par-jr",
+    "etc-desire-d22"
+   ],
+   "src": "guide",
+   "desc": "Secondary 5.5 in / 140 mm wide spread lens (oblong field) for ColorSource PAR jr and Desire D22.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737516212",
+   "docs": [
+    [
+     "ColorSource PAR jr datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737516212"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "SELOW-D22"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7411K1008"
+    ]
+   ]
+  },
+  {
+   "id": "etc-seld22bd",
+   "name": "Barn door, 5.5 in (PAR jr / D22)",
+   "type": "Barn doors",
+   "sku": "SELD22BD · PSF1113",
+   "fits": [
+    "etc-cs-par-jr",
+    "etc-desire-d22"
+   ],
+   "src": "guide",
+   "desc": "Use only as a flexible top hat to diminish aperture glare — not for beam shaping.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737516212",
+   "docs": [
+    [
+     "ColorSource PAR jr datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737516212"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "SELD22BD"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "PSF1113"
+    ]
+   ]
+  },
+  {
+   "id": "etc-seld22cf",
+   "name": "Color frame, 5.5 in (PAR jr / D22)",
+   "type": "Diffusion",
+   "sku": "SELD22CF · PSF1114",
+   "fits": [
+    "etc-cs-par-jr",
+    "etc-desire-d22"
+   ],
+   "src": "guide",
+   "desc": "Color frame; also holds round and oblong lenses.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737516212",
+   "docs": [
+    [
+     "ColorSource PAR jr datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737516212"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "SELD22CF"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "PSF1114"
+    ]
+   ]
+  },
+  {
+   "id": "etc-seld22ecl",
+   "name": "Egg crate louver, 5.5 in (PAR jr / D22)",
+   "type": "Grid",
+   "sku": "SELD22ECL · PSF1111",
+   "fits": [
+    "etc-cs-par-jr",
+    "etc-desire-d22"
+   ],
+   "src": "guide",
+   "desc": "Egg crate louver for the 5.5 in accessory slot.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737516212",
+   "docs": [
+    [
+     "ColorSource PAR jr datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737516212"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "SELD22ECL"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "PSF1111"
+    ]
+   ]
+  },
+  {
+   "id": "etc-seld22hs",
+   "name": "Half-shield, 5.5 in (PAR jr / D22)",
+   "type": "Grid",
+   "sku": "SELD22HS · PSF1112",
+   "fits": [
+    "etc-cs-par-jr",
+    "etc-desire-d22"
+   ],
+   "src": "guide",
+   "desc": "Half-shield (half hat) for the 5.5 in accessory slot.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737516212",
+   "docs": [
+    [
+     "ColorSource PAR jr datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737516212"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "SELD22HS"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "PSF1112"
+    ]
+   ]
+  },
+  {
+   "id": "etc-seld40fsy",
+   "name": "Desire D40 yoke with floor-stand attachment",
+   "type": "Rigging",
+   "sku": "SELD40FSY · 7410K1003",
+   "fits": [
+    "etc-desire-d40"
+   ],
+   "src": "guide",
+   "desc": "Replacement yoke that doubles as a floor stand.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737484229",
+   "docs": [
+    [
+     "Desire D40 datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737484229"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "SELD40FSY"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7410K1003"
+    ]
+   ]
+  },
+  {
+   "id": "etc-csparfsy",
+   "name": "ColorSource PAR yoke with floor-stand attachment",
+   "type": "Rigging",
+   "sku": "CSPARFSY · 7412K1000",
+   "fits": [
+    "etc-cs-par"
+   ],
+   "src": "guide",
+   "desc": "Replacement yoke that doubles as a floor stand.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737484145",
+   "docs": [
+    [
+     "ColorSource PAR datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737484145"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "CSPARFSY"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7412K1000"
+    ]
+   ]
+  },
+  {
+   "id": "etc-csparjrfsy",
+   "name": "ColorSource PAR jr yoke with floor-stand attachment",
+   "type": "Rigging",
+   "sku": "CSPARJRFSY · 7420K1001",
+   "fits": [
+    "etc-cs-par-jr"
+   ],
+   "src": "guide",
+   "desc": "Replacement yoke that doubles as a floor stand.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737516212",
+   "docs": [
+    [
+     "ColorSource PAR jr datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737516212"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "CSPARJRFSY"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7420K1001"
+    ]
+   ]
+  },
+  {
+   "id": "etc-csspotjrah",
+   "name": "ColorSource Spot jr accessory holder",
+   "type": "Rigging",
+   "sku": "CSSPOTJRAH · PSF1181",
+   "fits": [
+    "etc-cs-spot-jr"
+   ],
+   "src": "guide",
+   "desc": "Front accessory holder for the Spot jr. A white (-1) version is also listed.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737502586",
+   "docs": [
+    [
+     "ColorSource Spot jr datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737502586"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "CSSPOTJRAH"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "PSF1181"
+    ]
+   ]
+  },
+  {
+   "id": "etc-csspotjrth",
+   "name": "ColorSource Spot jr top hat",
+   "type": "Grid",
+   "sku": "CSSPOTJRTH · PSF1182",
+   "fits": [
+    "etc-cs-spot-jr"
+   ],
+   "src": "guide",
+   "desc": "Top hat for the Spot jr. A white (-1) version is also listed.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737502586",
+   "docs": [
+    [
+     "ColorSource Spot jr datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737502586"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "CSSPOTJRTH"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "PSF1182"
+    ]
+   ]
+  },
+  {
+   "id": "etc-csspotjrhh",
+   "name": "ColorSource Spot jr half top hat",
+   "type": "Grid",
+   "sku": "CSSPOTJRHH · PSF1183",
+   "fits": [
+    "etc-cs-spot-jr"
+   ],
+   "src": "guide",
+   "desc": "Half top hat for the Spot jr. A white (-1) version is also listed.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737502586",
+   "docs": [
+    [
+     "ColorSource Spot jr datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737502586"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "CSSPOTJRHH"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "PSF1183"
+    ]
+   ]
+  },
+  {
+   "id": "etc-csspotjrmh",
+   "name": "ColorSource Spot jr media holder",
+   "type": "Diffusion",
+   "sku": "CSSPOTJRMH · PSF1184",
+   "fits": [
+    "etc-cs-spot-jr"
+   ],
+   "src": "guide",
+   "desc": "Media (gel) holder, 13.8 × 13.8 cm (5.45 × 5.45 in). A white (-1) version is also listed.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737502586",
+   "docs": [
+    [
+     "ColorSource Spot jr datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737502586"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "CSSPOTJRMH"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "PSF1184"
+    ]
+   ]
+  },
+  {
+   "id": "etc-csspotjrdn",
+   "name": "ColorSource Spot jr donut",
+   "type": "Projection",
+   "sku": "CSSPOTJRDN · PSF1185",
+   "fits": [
+    "etc-cs-spot-jr"
+   ],
+   "src": "guide",
+   "desc": "Donut for sharper gobo focus. A white (-1) version is also listed.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737502586",
+   "docs": [
+    [
+     "ColorSource Spot jr datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737502586"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "CSSPOTJRDN"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "PSF1185"
+    ]
+   ]
+  },
+  {
+   "id": "etc-csspotjrph",
+   "name": "ColorSource Spot jr gobo holder",
+   "type": "Projection",
+   "sku": "CSSPOTJRPH · 7416A1301",
+   "fits": [
+    "etc-cs-spot-jr"
+   ],
+   "src": "guide",
+   "desc": "Gobo (pattern) holder.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737502586",
+   "docs": [
+    [
+     "ColorSource Spot jr datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737502586"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "CSSPOTJRPH"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7416A1301"
+    ]
+   ]
+  },
+  {
+   "id": "etc-csspotjrak",
+   "name": "ColorSource Spot jr accessory kit",
+   "type": "Grid",
+   "sku": "CSSPOTJRAK · 7416K1001",
+   "fits": [
+    "etc-cs-spot-jr"
+   ],
+   "src": "guide",
+   "desc": "Accessory kit for the Spot jr. A white (-1) version is also listed.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737502586",
+   "docs": [
+    [
+     "ColorSource Spot jr datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737502586"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "CSSPOTJRAK"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7416K1001"
+    ]
+   ]
+  },
+  {
+   "id": "etc-csspotjrd",
+   "name": "ColorSource Spot jr in-gate smooth wash diffuser",
+   "type": "Diffusion",
+   "sku": "CSSPOTJRD · 7416A4025",
+   "fits": [
+    "etc-cs-spot-jr"
+   ],
+   "src": "guide",
+   "desc": "In-gate diffuser for a smooth wash.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737502586",
+   "docs": [
+    [
+     "ColorSource Spot jr datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737502586"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "CSSPOTJRD"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7416A4025"
+    ]
+   ]
+  },
+  {
+   "id": "etc-csspotjrnwd",
+   "name": "ColorSource Spot jr 35° narrow wash diffuser",
+   "type": "Diffusion",
+   "sku": "CSSPOTJRNWD · 7411K1032",
+   "fits": [
+    "etc-cs-spot-jr"
+   ],
+   "src": "guide",
+   "desc": "Converts the Spot jr into a 35° narrow wash.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737502586",
+   "docs": [
+    [
+     "ColorSource Spot jr datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737502586"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "CSSPOTJRNWD"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7411K1032"
+    ]
+   ]
+  },
+  {
+   "id": "etc-csspotjrmwd",
+   "name": "ColorSource Spot jr 45° medium wash diffuser",
+   "type": "Diffusion",
+   "sku": "CSSPOTJRMWD · 7411K1033",
+   "fits": [
+    "etc-cs-spot-jr"
+   ],
+   "src": "guide",
+   "desc": "Converts the Spot jr into a 45° medium wash.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737502586",
+   "docs": [
+    [
+     "ColorSource Spot jr datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737502586"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "CSSPOTJRMWD"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7411K1033"
+    ]
+   ]
+  },
+  {
+   "id": "etc-cslvnlh-5",
+   "name": "ColorSource Linear very narrow linear horizontal lens",
+   "type": "Diffusion",
+   "sku": "CSLVNLH.5 · 7414K1001",
+   "fits": [
+    "etc-cs-linear-1"
+   ],
+   "src": "guide",
+   "desc": "Very narrow linear horizontal spread lens for ColorSource Linear (0.5 m section).",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737487026",
+   "docs": [
+    [
+     "ColorSource Linear datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737487026"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "CSLVNLH.5"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7414K1001"
+    ]
+   ]
+  },
+  {
+   "id": "etc-cslvnlv-5",
+   "name": "ColorSource Linear very narrow linear vertical lens",
+   "type": "Diffusion",
+   "sku": "CSLVNLV.5 · 7414K1002",
+   "fits": [
+    "etc-cs-linear-1"
+   ],
+   "src": "guide",
+   "desc": "Very narrow linear vertical spread lens for ColorSource Linear (0.5 m section).",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737487026",
+   "docs": [
+    [
+     "ColorSource Linear datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737487026"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "CSLVNLV.5"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7414K1002"
+    ]
+   ]
+  },
+  {
+   "id": "etc-cslvnr-5",
+   "name": "ColorSource Linear very narrow round lens",
+   "type": "Diffusion",
+   "sku": "CSLVNR.5 · 7414K1011",
+   "fits": [
+    "etc-cs-linear-1"
+   ],
+   "src": "guide",
+   "desc": "Very narrow round spread lens for ColorSource Linear (0.5 m section).",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737487026",
+   "docs": [
+    [
+     "ColorSource Linear datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737487026"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "CSLVNR.5"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7414K1011"
+    ]
+   ]
+  },
+  {
+   "id": "etc-cslnlh-5",
+   "name": "ColorSource Linear narrow linear horizontal lens",
+   "type": "Diffusion",
+   "sku": "CSLNLH.5 · 7414K1003",
+   "fits": [
+    "etc-cs-linear-1"
+   ],
+   "src": "guide",
+   "desc": "Narrow linear horizontal spread lens for ColorSource Linear (0.5 m section).",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737487026",
+   "docs": [
+    [
+     "ColorSource Linear datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737487026"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "CSLNLH.5"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7414K1003"
+    ]
+   ]
+  },
+  {
+   "id": "etc-cslnlv-5",
+   "name": "ColorSource Linear narrow linear vertical lens",
+   "type": "Diffusion",
+   "sku": "CSLNLV.5 · 7414K1004",
+   "fits": [
+    "etc-cs-linear-1"
+   ],
+   "src": "guide",
+   "desc": "Narrow linear vertical spread lens for ColorSource Linear (0.5 m section).",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737487026",
+   "docs": [
+    [
+     "ColorSource Linear datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737487026"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "CSLNLV.5"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7414K1004"
+    ]
+   ]
+  },
+  {
+   "id": "etc-cslnr-5",
+   "name": "ColorSource Linear narrow round lens",
+   "type": "Diffusion",
+   "sku": "CSLNR.5 · 7414K1012",
+   "fits": [
+    "etc-cs-linear-1"
+   ],
+   "src": "guide",
+   "desc": "Narrow round spread lens for ColorSource Linear (0.5 m section).",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737487026",
+   "docs": [
+    [
+     "ColorSource Linear datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737487026"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "CSLNR.5"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7414K1012"
+    ]
+   ]
+  },
+  {
+   "id": "etc-cslmlh-5",
+   "name": "ColorSource Linear medium linear horizontal lens",
+   "type": "Diffusion",
+   "sku": "CSLMLH.5 · 7414K1005",
+   "fits": [
+    "etc-cs-linear-1"
+   ],
+   "src": "guide",
+   "desc": "Medium linear horizontal spread lens for ColorSource Linear (0.5 m section).",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737487026",
+   "docs": [
+    [
+     "ColorSource Linear datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737487026"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "CSLMLH.5"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7414K1005"
+    ]
+   ]
+  },
+  {
+   "id": "etc-cslmlv-5",
+   "name": "ColorSource Linear medium linear vertical lens",
+   "type": "Diffusion",
+   "sku": "CSLMLV.5 · 7414K1006",
+   "fits": [
+    "etc-cs-linear-1"
+   ],
+   "src": "guide",
+   "desc": "Medium linear vertical spread lens for ColorSource Linear (0.5 m section).",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737487026",
+   "docs": [
+    [
+     "ColorSource Linear datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737487026"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "CSLMLV.5"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7414K1006"
+    ]
+   ]
+  },
+  {
+   "id": "etc-cslmr-5",
+   "name": "ColorSource Linear medium round lens",
+   "type": "Diffusion",
+   "sku": "CSLMR.5 · 7414K1013",
+   "fits": [
+    "etc-cs-linear-1"
+   ],
+   "src": "guide",
+   "desc": "Medium round spread lens for ColorSource Linear (0.5 m section).",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737487026",
+   "docs": [
+    [
+     "ColorSource Linear datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737487026"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "CSLMR.5"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7414K1013"
+    ]
+   ]
+  },
+  {
+   "id": "etc-cslwlh-5",
+   "name": "ColorSource Linear wide linear horizontal lens",
+   "type": "Diffusion",
+   "sku": "CSLWLH.5 · 7414K1007",
+   "fits": [
+    "etc-cs-linear-1"
+   ],
+   "src": "guide",
+   "desc": "Wide linear horizontal spread lens for ColorSource Linear (0.5 m section).",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737487026",
+   "docs": [
+    [
+     "ColorSource Linear datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737487026"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "CSLWLH.5"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7414K1007"
+    ]
+   ]
+  },
+  {
+   "id": "etc-cslwlv-5",
+   "name": "ColorSource Linear wide linear vertical lens",
+   "type": "Diffusion",
+   "sku": "CSLWLV.5 · 7414K1008",
+   "fits": [
+    "etc-cs-linear-1"
+   ],
+   "src": "guide",
+   "desc": "Wide linear vertical spread lens for ColorSource Linear (0.5 m section).",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737487026",
+   "docs": [
+    [
+     "ColorSource Linear datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737487026"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "CSLWLV.5"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7414K1008"
+    ]
+   ]
+  },
+  {
+   "id": "etc-cslwr-5",
+   "name": "ColorSource Linear wide round lens",
+   "type": "Diffusion",
+   "sku": "CSLWR.5 · 7414K1014",
+   "fits": [
+    "etc-cs-linear-1"
+   ],
+   "src": "guide",
+   "desc": "Wide round spread lens for ColorSource Linear (0.5 m section).",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737487026",
+   "docs": [
+    [
+     "ColorSource Linear datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737487026"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "CSLWR.5"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7414K1014"
+    ]
+   ]
+  },
+  {
+   "id": "etc-cslxwlh-5",
+   "name": "ColorSource Linear extra wide linear horizontal lens",
+   "type": "Diffusion",
+   "sku": "CSLXWLH.5 · 7414K1009",
+   "fits": [
+    "etc-cs-linear-1"
+   ],
+   "src": "guide",
+   "desc": "Extra wide linear horizontal spread lens for ColorSource Linear (0.5 m section).",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737487026",
+   "docs": [
+    [
+     "ColorSource Linear datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737487026"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "CSLXWLH.5"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7414K1009"
+    ]
+   ]
+  },
+  {
+   "id": "etc-cslxwlv-5",
+   "name": "ColorSource Linear extra wide linear vertical lens",
+   "type": "Diffusion",
+   "sku": "CSLXWLV.5 · 7414K1010",
+   "fits": [
+    "etc-cs-linear-1"
+   ],
+   "src": "guide",
+   "desc": "Extra wide linear vertical spread lens for ColorSource Linear (0.5 m section).",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737487026",
+   "docs": [
+    [
+     "ColorSource Linear datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737487026"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "CSLXWLV.5"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7414K1010"
+    ]
+   ]
+  },
+  {
+   "id": "etc-cslxwr-5",
+   "name": "ColorSource Linear extra wide round lens",
+   "type": "Diffusion",
+   "sku": "CSLXWR.5 · 7414K1015",
+   "fits": [
+    "etc-cs-linear-1"
+   ],
+   "src": "guide",
+   "desc": "Extra wide round spread lens for ColorSource Linear (0.5 m section).",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737487026",
+   "docs": [
+    [
+     "ColorSource Linear datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737487026"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "CSLXWR.5"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7414K1015"
+    ]
+   ]
+  },
+  {
+   "id": "etc-csl1y",
+   "name": "ColorSource Linear 1 yoke",
+   "type": "Rigging",
+   "sku": "CSL1Y · 7414K1017",
+   "fits": [
+    "etc-cs-linear-1"
+   ],
+   "src": "guide",
+   "desc": "Optional yoke for the 0.5 m ColorSource Linear 1.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737487026",
+   "docs": [
+    [
+     "ColorSource Linear datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737487026"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "CSL1Y"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7414K1017"
+    ]
+   ]
+  },
+  {
+   "id": "etc-csl1dy",
+   "name": "ColorSource Linear 1 double yoke",
+   "type": "Rigging",
+   "sku": "CSL1DY · 7414K1018",
+   "fits": [
+    "etc-cs-linear-1"
+   ],
+   "src": "guide",
+   "desc": "Double yoke for the ColorSource Linear 1.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737487026",
+   "docs": [
+    [
+     "ColorSource Linear datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737487026"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "CSL1DY"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7414K1018"
+    ]
+   ]
+  },
+  {
+   "id": "etc-cslbd",
+   "name": "ColorSource Linear barn door",
+   "type": "Barn doors",
+   "sku": "CSLBD · 7414K1020",
+   "fits": [
+    "etc-cs-linear-1"
+   ],
+   "src": "guide",
+   "desc": "Barn door, 2× 0.5 m sections.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737487026",
+   "docs": [
+    [
+     "ColorSource Linear datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737487026"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "CSLBD"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7414K1020"
+    ]
+   ]
+  },
+  {
+   "id": "etc-csll",
+   "name": "ColorSource Linear louver",
+   "type": "Grid",
+   "sku": "CSLL · 7414K1019",
+   "fits": [
+    "etc-cs-linear-1"
+   ],
+   "src": "guide",
+   "desc": "Louver, 0.5 m section.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737487026",
+   "docs": [
+    [
+     "ColorSource Linear datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737487026"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "CSLL"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7414K1019"
+    ]
+   ]
+  },
+  {
+   "id": "etc-fos4p8ld",
+   "name": "fos/4 Panel light diffusion, small",
+   "type": "Diffusion",
+   "sku": "fos4P8LD · 7471K1007",
+   "fits": [
+    "etc-fos4-panel-8-lustr",
+    "etc-fos4-panel-8-daylight"
+   ],
+   "src": "guide",
+   "desc": "Slides into the Panel accessory holder (one diffusion plus one other accessory).",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408",
+   "docs": [
+    [
+     "fos/4 Panel datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "fos4P8LD"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7471K1007"
+    ]
+   ]
+  },
+  {
+   "id": "etc-fos4p8sd",
+   "name": "fos/4 Panel standard diffusion, small",
+   "type": "Diffusion",
+   "sku": "fos4P8SD · 7471K1001",
+   "fits": [
+    "etc-fos4-panel-8-lustr",
+    "etc-fos4-panel-8-daylight"
+   ],
+   "src": "guide",
+   "desc": "Slides into the Panel accessory holder (one diffusion plus one other accessory).",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408",
+   "docs": [
+    [
+     "fos/4 Panel datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "fos4P8SD"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7471K1001"
+    ]
+   ]
+  },
+  {
+   "id": "etc-fos4p8hd",
+   "name": "fos/4 Panel heavy diffusion, small",
+   "type": "Diffusion",
+   "sku": "fos4P8HD · 7471K1010",
+   "fits": [
+    "etc-fos4-panel-8-lustr",
+    "etc-fos4-panel-8-daylight"
+   ],
+   "src": "guide",
+   "desc": "Slides into the Panel accessory holder (one diffusion plus one other accessory).",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408",
+   "docs": [
+    [
+     "fos/4 Panel datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "fos4P8HD"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7471K1010"
+    ]
+   ]
+  },
+  {
+   "id": "etc-fos4p8i",
+   "name": "fos/4 Panel intensifier, small",
+   "type": "Diffusion",
+   "sku": "fos4P8I · 7471K1004",
+   "fits": [
+    "etc-fos4-panel-8-lustr",
+    "etc-fos4-panel-8-daylight"
+   ],
+   "src": "guide",
+   "desc": "Slides into the Panel accessory holder (one diffusion plus one other accessory).",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408",
+   "docs": [
+    [
+     "fos/4 Panel datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "fos4P8I"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7471K1004"
+    ]
+   ]
+  },
+  {
+   "id": "etc-fos4p8lhdk",
+   "name": "fos/4 Panel light & heavy diffusion kit, small",
+   "type": "Diffusion",
+   "sku": "7471K1013",
+   "fits": [
+    "etc-fos4-panel-8-lustr",
+    "etc-fos4-panel-8-daylight"
+   ],
+   "src": "guide",
+   "desc": "Slides into the Panel accessory holder (one diffusion plus one other accessory).",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408",
+   "docs": [
+    [
+     "fos/4 Panel datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "7471K1013"
+    ]
+   ]
+  },
+  {
+   "id": "etc-fos4p8ec40",
+   "name": "fos/4 Panel Chimera egg crate, 40°, small",
+   "type": "Grid",
+   "sku": "fos4P8EC40 · PSF1137",
+   "fits": [
+    "etc-fos4-panel-8-lustr",
+    "etc-fos4-panel-8-daylight"
+   ],
+   "src": "guide",
+   "desc": "Slides into the Panel accessory holder.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408",
+   "docs": [
+    [
+     "fos/4 Panel datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "fos4P8EC40"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "PSF1137"
+    ]
+   ]
+  },
+  {
+   "id": "etc-fos4p8ec50",
+   "name": "fos/4 Panel Chimera egg crate, 50°, small",
+   "type": "Grid",
+   "sku": "fos4P8EC50 · PSF1140",
+   "fits": [
+    "etc-fos4-panel-8-lustr",
+    "etc-fos4-panel-8-daylight"
+   ],
+   "src": "guide",
+   "desc": "Slides into the Panel accessory holder.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408",
+   "docs": [
+    [
+     "fos/4 Panel datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "fos4P8EC50"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "PSF1140"
+    ]
+   ]
+  },
+  {
+   "id": "etc-fos4p8ec60",
+   "name": "fos/4 Panel Chimera egg crate, 60°, small",
+   "type": "Grid",
+   "sku": "fos4P8EC60 · PSF1143",
+   "fits": [
+    "etc-fos4-panel-8-lustr",
+    "etc-fos4-panel-8-daylight"
+   ],
+   "src": "guide",
+   "desc": "Slides into the Panel accessory holder.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408",
+   "docs": [
+    [
+     "fos/4 Panel datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "fos4P8EC60"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "PSF1143"
+    ]
+   ]
+  },
+  {
+   "id": "etc-fos4p8hc30",
+   "name": "fos/4 Panel honeycomb, 30°, small",
+   "type": "Grid",
+   "sku": "fos4P8HC30 · PSF1146",
+   "fits": [
+    "etc-fos4-panel-8-lustr",
+    "etc-fos4-panel-8-daylight"
+   ],
+   "src": "guide",
+   "desc": "Slides into the Panel accessory holder.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408",
+   "docs": [
+    [
+     "fos/4 Panel datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "fos4P8HC30"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "PSF1146"
+    ]
+   ]
+  },
+  {
+   "id": "etc-fos4p8hc60",
+   "name": "fos/4 Panel honeycomb, 60°, small",
+   "type": "Grid",
+   "sku": "fos4P8HC60 · PSF1149",
+   "fits": [
+    "etc-fos4-panel-8-lustr",
+    "etc-fos4-panel-8-daylight"
+   ],
+   "src": "guide",
+   "desc": "Slides into the Panel accessory holder.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408",
+   "docs": [
+    [
+     "fos/4 Panel datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "fos4P8HC60"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "PSF1149"
+    ]
+   ]
+  },
+  {
+   "id": "etc-fos4p8cpb",
+   "name": "fos/4 Panel Chimera pop bank, small",
+   "type": "Softbox",
+   "sku": "fos4P8CPB · PSF1152",
+   "fits": [
+    "etc-fos4-panel-8-lustr",
+    "etc-fos4-panel-8-daylight"
+   ],
+   "src": "guide",
+   "desc": "Chimera pop-up light bank sized for the Panel.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408",
+   "docs": [
+    [
+     "fos/4 Panel datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "fos4P8CPB"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "PSF1152"
+    ]
+   ]
+  },
+  {
+   "id": "etc-fos4p8bd",
+   "name": "fos/4 Panel barn door, small",
+   "type": "Barn doors",
+   "sku": "fos4P8BD · PSF1155",
+   "fits": [
+    "etc-fos4-panel-8-lustr",
+    "etc-fos4-panel-8-daylight"
+   ],
+   "src": "guide",
+   "desc": "4-leaf barn door for the Panel accessory holder.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408",
+   "docs": [
+    [
+     "fos/4 Panel datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "fos4P8BD"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "PSF1155"
+    ]
+   ]
+  },
+  {
+   "id": "etc-fos4p8rc",
+   "name": "fos/4 Panel road case, small",
+   "type": "Case",
+   "sku": "fos4P8RC · PSR1098",
+   "fits": [
+    "etc-fos4-panel-8-lustr",
+    "etc-fos4-panel-8-daylight"
+   ],
+   "src": "guide",
+   "desc": "Road case for the Panel.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408",
+   "docs": [
+    [
+     "fos/4 Panel datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "fos4P8RC"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "PSR1098"
+    ]
+   ]
+  },
+  {
+   "id": "etc-fos4p8cyc",
+   "name": "fos/4 Panel CYC adapter, small",
+   "type": "Reflector",
+   "sku": "fos4P8CYC · 7471A2013",
+   "fits": [
+    "etc-fos4-panel-8-lustr",
+    "etc-fos4-panel-8-daylight"
+   ],
+   "src": "guide",
+   "desc": "Turns the Panel into an asymmetric cyc/wash light.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408",
+   "docs": [
+    [
+     "fos/4 Panel datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "fos4P8CYC"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7471A2013"
+    ]
+   ]
+  },
+  {
+   "id": "etc-fos4p16ld",
+   "name": "fos/4 Panel light diffusion, medium",
+   "type": "Diffusion",
+   "sku": "fos4P16LD · 7471K1008",
+   "fits": [
+    "etc-fos4-panel-16-lustr",
+    "etc-fos4-panel-16-daylight"
+   ],
+   "src": "guide",
+   "desc": "Slides into the Panel accessory holder (one diffusion plus one other accessory).",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408",
+   "docs": [
+    [
+     "fos/4 Panel datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "fos4P16LD"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7471K1008"
+    ]
+   ]
+  },
+  {
+   "id": "etc-fos4p16sd",
+   "name": "fos/4 Panel standard diffusion, medium",
+   "type": "Diffusion",
+   "sku": "fos4P16SD · 7471K1002",
+   "fits": [
+    "etc-fos4-panel-16-lustr",
+    "etc-fos4-panel-16-daylight"
+   ],
+   "src": "guide",
+   "desc": "Slides into the Panel accessory holder (one diffusion plus one other accessory).",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408",
+   "docs": [
+    [
+     "fos/4 Panel datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "fos4P16SD"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7471K1002"
+    ]
+   ]
+  },
+  {
+   "id": "etc-fos4p16hd",
+   "name": "fos/4 Panel heavy diffusion, medium",
+   "type": "Diffusion",
+   "sku": "fos4P16HD · 7471K1011",
+   "fits": [
+    "etc-fos4-panel-16-lustr",
+    "etc-fos4-panel-16-daylight"
+   ],
+   "src": "guide",
+   "desc": "Slides into the Panel accessory holder (one diffusion plus one other accessory).",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408",
+   "docs": [
+    [
+     "fos/4 Panel datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "fos4P16HD"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7471K1011"
+    ]
+   ]
+  },
+  {
+   "id": "etc-fos4p16i",
+   "name": "fos/4 Panel intensifier, medium",
+   "type": "Diffusion",
+   "sku": "fos4P16I · 7471K1005",
+   "fits": [
+    "etc-fos4-panel-16-lustr",
+    "etc-fos4-panel-16-daylight"
+   ],
+   "src": "guide",
+   "desc": "Slides into the Panel accessory holder (one diffusion plus one other accessory).",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408",
+   "docs": [
+    [
+     "fos/4 Panel datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "fos4P16I"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7471K1005"
+    ]
+   ]
+  },
+  {
+   "id": "etc-fos4p16lhdk",
+   "name": "fos/4 Panel light & heavy diffusion kit, medium",
+   "type": "Diffusion",
+   "sku": "7471K1014",
+   "fits": [
+    "etc-fos4-panel-16-lustr",
+    "etc-fos4-panel-16-daylight"
+   ],
+   "src": "guide",
+   "desc": "Slides into the Panel accessory holder (one diffusion plus one other accessory).",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408",
+   "docs": [
+    [
+     "fos/4 Panel datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "7471K1014"
+    ]
+   ]
+  },
+  {
+   "id": "etc-fos4p16ec40",
+   "name": "fos/4 Panel Chimera egg crate, 40°, medium",
+   "type": "Grid",
+   "sku": "fos4P16EC40 · PSF1138",
+   "fits": [
+    "etc-fos4-panel-16-lustr",
+    "etc-fos4-panel-16-daylight"
+   ],
+   "src": "guide",
+   "desc": "Slides into the Panel accessory holder.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408",
+   "docs": [
+    [
+     "fos/4 Panel datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "fos4P16EC40"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "PSF1138"
+    ]
+   ]
+  },
+  {
+   "id": "etc-fos4p16ec50",
+   "name": "fos/4 Panel Chimera egg crate, 50°, medium",
+   "type": "Grid",
+   "sku": "fos4P16EC50 · PSF1141",
+   "fits": [
+    "etc-fos4-panel-16-lustr",
+    "etc-fos4-panel-16-daylight"
+   ],
+   "src": "guide",
+   "desc": "Slides into the Panel accessory holder.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408",
+   "docs": [
+    [
+     "fos/4 Panel datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "fos4P16EC50"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "PSF1141"
+    ]
+   ]
+  },
+  {
+   "id": "etc-fos4p16ec60",
+   "name": "fos/4 Panel Chimera egg crate, 60°, medium",
+   "type": "Grid",
+   "sku": "fos4P16EC60 · PSF1144",
+   "fits": [
+    "etc-fos4-panel-16-lustr",
+    "etc-fos4-panel-16-daylight"
+   ],
+   "src": "guide",
+   "desc": "Slides into the Panel accessory holder.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408",
+   "docs": [
+    [
+     "fos/4 Panel datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "fos4P16EC60"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "PSF1144"
+    ]
+   ]
+  },
+  {
+   "id": "etc-fos4p16hc30",
+   "name": "fos/4 Panel honeycomb, 30°, medium",
+   "type": "Grid",
+   "sku": "fos4P16HC30 · PSF1147",
+   "fits": [
+    "etc-fos4-panel-16-lustr",
+    "etc-fos4-panel-16-daylight"
+   ],
+   "src": "guide",
+   "desc": "Slides into the Panel accessory holder.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408",
+   "docs": [
+    [
+     "fos/4 Panel datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "fos4P16HC30"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "PSF1147"
+    ]
+   ]
+  },
+  {
+   "id": "etc-fos4p16hc60",
+   "name": "fos/4 Panel honeycomb, 60°, medium",
+   "type": "Grid",
+   "sku": "fos4P16HC60 · PSF1150",
+   "fits": [
+    "etc-fos4-panel-16-lustr",
+    "etc-fos4-panel-16-daylight"
+   ],
+   "src": "guide",
+   "desc": "Slides into the Panel accessory holder.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408",
+   "docs": [
+    [
+     "fos/4 Panel datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "fos4P16HC60"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "PSF1150"
+    ]
+   ]
+  },
+  {
+   "id": "etc-fos4p16cpb",
+   "name": "fos/4 Panel Chimera pop bank, medium",
+   "type": "Softbox",
+   "sku": "fos4P16CPB · PSF1153",
+   "fits": [
+    "etc-fos4-panel-16-lustr",
+    "etc-fos4-panel-16-daylight"
+   ],
+   "src": "guide",
+   "desc": "Chimera pop-up light bank sized for the Panel.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408",
+   "docs": [
+    [
+     "fos/4 Panel datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "fos4P16CPB"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "PSF1153"
+    ]
+   ]
+  },
+  {
+   "id": "etc-fos4p16bd",
+   "name": "fos/4 Panel barn door, medium",
+   "type": "Barn doors",
+   "sku": "fos4P16BD · PSF1156",
+   "fits": [
+    "etc-fos4-panel-16-lustr",
+    "etc-fos4-panel-16-daylight"
+   ],
+   "src": "guide",
+   "desc": "4-leaf barn door for the Panel accessory holder.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408",
+   "docs": [
+    [
+     "fos/4 Panel datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "fos4P16BD"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "PSF1156"
+    ]
+   ]
+  },
+  {
+   "id": "etc-fos4p16rc",
+   "name": "fos/4 Panel road case, medium",
+   "type": "Case",
+   "sku": "fos4P16RC · PSR1099",
+   "fits": [
+    "etc-fos4-panel-16-lustr",
+    "etc-fos4-panel-16-daylight"
+   ],
+   "src": "guide",
+   "desc": "Road case for the Panel.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408",
+   "docs": [
+    [
+     "fos/4 Panel datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "fos4P16RC"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "PSR1099"
+    ]
+   ]
+  },
+  {
+   "id": "etc-fos4p16cyc",
+   "name": "fos/4 Panel CYC adapter, medium",
+   "type": "Reflector",
+   "sku": "fos4P16CYC · 7471A2014",
+   "fits": [
+    "etc-fos4-panel-16-lustr",
+    "etc-fos4-panel-16-daylight"
+   ],
+   "src": "guide",
+   "desc": "Turns the Panel into an asymmetric cyc/wash light.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408",
+   "docs": [
+    [
+     "fos/4 Panel datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "fos4P16CYC"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7471A2014"
+    ]
+   ]
+  },
+  {
+   "id": "etc-fos4p24ld",
+   "name": "fos/4 Panel light diffusion, large",
+   "type": "Diffusion",
+   "sku": "fos4P24LD · 7471K1009",
+   "fits": [
+    "etc-fos4-panel-24-lustr",
+    "etc-fos4-panel-24-daylight"
+   ],
+   "src": "guide",
+   "desc": "Slides into the Panel accessory holder (one diffusion plus one other accessory).",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408",
+   "docs": [
+    [
+     "fos/4 Panel datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "fos4P24LD"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7471K1009"
+    ]
+   ]
+  },
+  {
+   "id": "etc-fos4p24sd",
+   "name": "fos/4 Panel standard diffusion, large",
+   "type": "Diffusion",
+   "sku": "fos4P24SD · 7471K1003",
+   "fits": [
+    "etc-fos4-panel-24-lustr",
+    "etc-fos4-panel-24-daylight"
+   ],
+   "src": "guide",
+   "desc": "Slides into the Panel accessory holder (one diffusion plus one other accessory).",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408",
+   "docs": [
+    [
+     "fos/4 Panel datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "fos4P24SD"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7471K1003"
+    ]
+   ]
+  },
+  {
+   "id": "etc-fos4p24hd",
+   "name": "fos/4 Panel heavy diffusion, large",
+   "type": "Diffusion",
+   "sku": "fos4P24HD · 7471K1012",
+   "fits": [
+    "etc-fos4-panel-24-lustr",
+    "etc-fos4-panel-24-daylight"
+   ],
+   "src": "guide",
+   "desc": "Slides into the Panel accessory holder (one diffusion plus one other accessory).",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408",
+   "docs": [
+    [
+     "fos/4 Panel datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "fos4P24HD"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7471K1012"
+    ]
+   ]
+  },
+  {
+   "id": "etc-fos4p24i",
+   "name": "fos/4 Panel intensifier, large",
+   "type": "Diffusion",
+   "sku": "fos4P24I · 7471K1006",
+   "fits": [
+    "etc-fos4-panel-24-lustr",
+    "etc-fos4-panel-24-daylight"
+   ],
+   "src": "guide",
+   "desc": "Slides into the Panel accessory holder (one diffusion plus one other accessory).",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408",
+   "docs": [
+    [
+     "fos/4 Panel datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "fos4P24I"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7471K1006"
+    ]
+   ]
+  },
+  {
+   "id": "etc-fos4p24lhdk",
+   "name": "fos/4 Panel light & heavy diffusion kit, large",
+   "type": "Diffusion",
+   "sku": "7471K1015",
+   "fits": [
+    "etc-fos4-panel-24-lustr",
+    "etc-fos4-panel-24-daylight"
+   ],
+   "src": "guide",
+   "desc": "Slides into the Panel accessory holder (one diffusion plus one other accessory).",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408",
+   "docs": [
+    [
+     "fos/4 Panel datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "Part number",
+     "7471K1015"
+    ]
+   ]
+  },
+  {
+   "id": "etc-fos4p24ec40",
+   "name": "fos/4 Panel Chimera egg crate, 40°, large",
+   "type": "Grid",
+   "sku": "fos4P24EC40 · PSF1139",
+   "fits": [
+    "etc-fos4-panel-24-lustr",
+    "etc-fos4-panel-24-daylight"
+   ],
+   "src": "guide",
+   "desc": "Slides into the Panel accessory holder.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408",
+   "docs": [
+    [
+     "fos/4 Panel datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "fos4P24EC40"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "PSF1139"
+    ]
+   ]
+  },
+  {
+   "id": "etc-fos4p24ec50",
+   "name": "fos/4 Panel Chimera egg crate, 50°, large",
+   "type": "Grid",
+   "sku": "fos4P24EC50 · PSF1142",
+   "fits": [
+    "etc-fos4-panel-24-lustr",
+    "etc-fos4-panel-24-daylight"
+   ],
+   "src": "guide",
+   "desc": "Slides into the Panel accessory holder.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408",
+   "docs": [
+    [
+     "fos/4 Panel datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "fos4P24EC50"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "PSF1142"
+    ]
+   ]
+  },
+  {
+   "id": "etc-fos4p24ec60",
+   "name": "fos/4 Panel Chimera egg crate, 60°, large",
+   "type": "Grid",
+   "sku": "fos4P24EC60 · PSF1145",
+   "fits": [
+    "etc-fos4-panel-24-lustr",
+    "etc-fos4-panel-24-daylight"
+   ],
+   "src": "guide",
+   "desc": "Slides into the Panel accessory holder.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408",
+   "docs": [
+    [
+     "fos/4 Panel datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "fos4P24EC60"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "PSF1145"
+    ]
+   ]
+  },
+  {
+   "id": "etc-fos4p24hc30",
+   "name": "fos/4 Panel honeycomb, 30°, large",
+   "type": "Grid",
+   "sku": "fos4P24HC30 · PSF1148",
+   "fits": [
+    "etc-fos4-panel-24-lustr",
+    "etc-fos4-panel-24-daylight"
+   ],
+   "src": "guide",
+   "desc": "Slides into the Panel accessory holder.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408",
+   "docs": [
+    [
+     "fos/4 Panel datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "fos4P24HC30"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "PSF1148"
+    ]
+   ]
+  },
+  {
+   "id": "etc-fos4p24hc60",
+   "name": "fos/4 Panel honeycomb, 60°, large",
+   "type": "Grid",
+   "sku": "fos4P24HC60 · PSF1151",
+   "fits": [
+    "etc-fos4-panel-24-lustr",
+    "etc-fos4-panel-24-daylight"
+   ],
+   "src": "guide",
+   "desc": "Slides into the Panel accessory holder.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408",
+   "docs": [
+    [
+     "fos/4 Panel datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "fos4P24HC60"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "PSF1151"
+    ]
+   ]
+  },
+  {
+   "id": "etc-fos4p24cpb",
+   "name": "fos/4 Panel Chimera pop bank, large",
+   "type": "Softbox",
+   "sku": "fos4P24CPB · PSF1154",
+   "fits": [
+    "etc-fos4-panel-24-lustr",
+    "etc-fos4-panel-24-daylight"
+   ],
+   "src": "guide",
+   "desc": "Chimera pop-up light bank sized for the Panel.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408",
+   "docs": [
+    [
+     "fos/4 Panel datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "fos4P24CPB"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "PSF1154"
+    ]
+   ]
+  },
+  {
+   "id": "etc-fos4p24bd",
+   "name": "fos/4 Panel barn door, large",
+   "type": "Barn doors",
+   "sku": "fos4P24BD · PSF1157",
+   "fits": [
+    "etc-fos4-panel-24-lustr",
+    "etc-fos4-panel-24-daylight"
+   ],
+   "src": "guide",
+   "desc": "4-leaf barn door for the Panel accessory holder.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408",
+   "docs": [
+    [
+     "fos/4 Panel datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "fos4P24BD"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "PSF1157"
+    ]
+   ]
+  },
+  {
+   "id": "etc-fos4p24rc",
+   "name": "fos/4 Panel road case, large",
+   "type": "Case",
+   "sku": "fos4P24RC · PSR1100",
+   "fits": [
+    "etc-fos4-panel-24-lustr",
+    "etc-fos4-panel-24-daylight"
+   ],
+   "src": "guide",
+   "desc": "Road case for the Panel.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408",
+   "docs": [
+    [
+     "fos/4 Panel datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "fos4P24RC"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "PSR1100"
+    ]
+   ]
+  },
+  {
+   "id": "etc-fos4p24cyc",
+   "name": "fos/4 Panel CYC adapter, large",
+   "type": "Reflector",
+   "sku": "fos4P24CYC · 7471A2015",
+   "fits": [
+    "etc-fos4-panel-24-lustr",
+    "etc-fos4-panel-24-daylight"
+   ],
+   "src": "guide",
+   "desc": "Turns the Panel into an asymmetric cyc/wash light.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408",
+   "docs": [
+    [
+     "fos/4 Panel datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "fos4P24CYC"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7471A2015"
+    ]
+   ]
+  },
+  {
+   "id": "etc-fos4ump",
+   "name": "fos/4 Panel griprail universal mounting plate",
+   "type": "Rigging",
+   "sku": "fos4UMP · 7471K1019",
+   "fits": [
+    "etc-fos4-panel-8-lustr",
+    "etc-fos4-panel-8-daylight",
+    "etc-fos4-panel-16-lustr",
+    "etc-fos4-panel-16-daylight",
+    "etc-fos4-panel-24-lustr",
+    "etc-fos4-panel-24-daylight"
+   ],
+   "src": "guide",
+   "desc": "Universal mounting plate for the Panel griprail.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408",
+   "docs": [
+    [
+     "fos/4 Panel datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "fos4UMP"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7471K1019"
+    ]
+   ]
+  },
+  {
+   "id": "etc-fos4pgh-s",
+   "name": "fos/4 Panel griprail handle, small",
+   "type": "Rigging",
+   "sku": "fos4PGH-S · 7471A2017",
+   "fits": [
+    "etc-fos4-panel-8-lustr",
+    "etc-fos4-panel-8-daylight"
+   ],
+   "src": "guide",
+   "desc": "Griprail handle for the small Panel.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408",
+   "docs": [
+    [
+     "fos/4 Panel datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737501408"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "fos4PGH-S"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7471A2017"
+    ]
+   ]
+  },
+  {
+   "id": "etc-400cc",
+   "name": "C-clamp",
+   "type": "Rigging",
+   "sku": "400CC · 7060A2009",
+   "fits": [
+    "etc-cs-cyc",
+    "etc-cs-fresnel-v",
+    "etc-cs-fresnel-v-max",
+    "etc-cs-fresnel-vxt-max",
+    "etc-cs-linear-1",
+    "etc-cs-par",
+    "etc-cs-par-jr",
+    "etc-cs-par-v-zoom",
+    "etc-cs-spot-jr",
+    "etc-cs-spot-v",
+    "etc-cs-spot-vxt",
+    "etc-desire-d22",
+    "etc-desire-d40",
+    "etc-desire-d60",
+    "etc-desire-fresnel-5",
+    "etc-desire-fresnel-7",
+    "etc-fos4-fresnel-10-daylight",
+    "etc-fos4-fresnel-10-lustr",
+    "etc-fos4-fresnel-5-daylight",
+    "etc-fos4-fresnel-5-lustr",
+    "etc-fos4-fresnel-7-daylight",
+    "etc-fos4-fresnel-7-lustr",
+    "etc-fos4-panel-16-daylight",
+    "etc-fos4-panel-16-lustr",
+    "etc-fos4-panel-24-daylight",
+    "etc-fos4-panel-24-lustr",
+    "etc-fos4-panel-8-daylight",
+    "etc-fos4-panel-8-lustr",
+    "etc-s4-750",
+    "etc-s4-led-s2-lustr",
+    "etc-s4-led-s3-daylight",
+    "etc-s4-led-s3-lustr",
+    "etc-s4-mini-led",
+    "etc-s4-par-750"
+   ],
+   "src": "guide",
+   "desc": "Standard ETC C-clamp (not shipped with Source Four PAR or ColorSource Spot V).",
+   "url": "https://www.fullcompass.com/common/files/16276-SourceFourAccessorySheet.pdf",
+   "docs": [
+    [
+     "Source Four accessory sheet",
+     "https://www.fullcompass.com/common/files/16276-SourceFourAccessorySheet.pdf"
+    ],
+    [
+     "ColorSource CYC datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737492679"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "400CC"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7060A2009"
+    ]
+   ]
+  },
+  {
+   "id": "etc-400sc",
+   "name": "Safety cable",
+   "type": "Rigging",
+   "sku": "400SC · 7060A1022",
+   "fits": [
+    "etc-cs-cyc",
+    "etc-cs-fresnel-v",
+    "etc-cs-fresnel-v-max",
+    "etc-cs-fresnel-vxt-max",
+    "etc-cs-linear-1",
+    "etc-cs-par",
+    "etc-cs-par-jr",
+    "etc-cs-par-v-zoom",
+    "etc-cs-spot-jr",
+    "etc-cs-spot-v",
+    "etc-cs-spot-vxt",
+    "etc-desire-d22",
+    "etc-desire-d40",
+    "etc-desire-d60",
+    "etc-desire-fresnel-5",
+    "etc-desire-fresnel-7",
+    "etc-fos4-fresnel-10-daylight",
+    "etc-fos4-fresnel-10-lustr",
+    "etc-fos4-fresnel-5-daylight",
+    "etc-fos4-fresnel-5-lustr",
+    "etc-fos4-fresnel-7-daylight",
+    "etc-fos4-fresnel-7-lustr",
+    "etc-fos4-panel-16-daylight",
+    "etc-fos4-panel-16-lustr",
+    "etc-fos4-panel-24-daylight",
+    "etc-fos4-panel-24-lustr",
+    "etc-fos4-panel-8-daylight",
+    "etc-fos4-panel-8-lustr",
+    "etc-s4-750",
+    "etc-s4-led-s2-lustr",
+    "etc-s4-led-s3-daylight",
+    "etc-s4-led-s3-lustr",
+    "etc-s4-mini-led",
+    "etc-s4-par-750"
+   ],
+   "src": "guide",
+   "desc": "30–32 in safety cable.",
+   "url": "https://www.fullcompass.com/common/files/16276-SourceFourAccessorySheet.pdf",
+   "docs": [
+    [
+     "Source Four accessory sheet",
+     "https://www.fullcompass.com/common/files/16276-SourceFourAccessorySheet.pdf"
+    ],
+    [
+     "ColorSource CYC datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737492679"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "400SC"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7060A1022"
+    ]
+   ]
+  },
+  {
+   "id": "etc-dpsj-25",
+   "name": "powerCON-to-Edison power cable, 25 ft, inline switch",
+   "type": "Cable",
+   "sku": "DPSJ-25 · 7400B7030",
+   "fits": [
+    "etc-cs-par",
+    "etc-desire-d40",
+    "etc-cs-par-jr",
+    "etc-cs-spot-jr",
+    "etc-cs-linear-1",
+    "etc-s4-led-s2-lustr"
+   ],
+   "src": "guide",
+   "desc": "7.6 m (25 ft) powerCON-to-Edison input cable with an inline switch (not CE).",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737484145",
+   "docs": [
+    [
+     "ColorSource PAR datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737484145"
+    ],
+    [
+     "ColorSource PAR jr datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737516212"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "DPSJ-25"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7400B7030"
+    ]
+   ]
+  },
+  {
+   "id": "etc-t1pa-a",
+   "name": "TRUE1 TOP to Edison (parallel blade U-ground), 5 ft",
+   "type": "Cable",
+   "sku": "T1PA-A · 2500B7029-A",
+   "fits": [
+    "etc-fos4-fresnel-5-lustr",
+    "etc-fos4-fresnel-5-daylight",
+    "etc-fos4-fresnel-7-lustr",
+    "etc-fos4-fresnel-7-daylight",
+    "etc-fos4-fresnel-10-lustr",
+    "etc-fos4-fresnel-10-daylight",
+    "etc-s4-led-s3-lustr",
+    "etc-s4-led-s3-daylight"
+   ],
+   "src": "guide",
+   "desc": "Power input lead; one is included with each fixture.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737503247",
+   "docs": [
+    [
+     "fos/4 Fresnel datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737503247"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "T1PA-A"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "2500B7029-A"
+    ]
+   ]
+  },
+  {
+   "id": "etc-t1pa-b",
+   "name": "TRUE1 TOP to 20 A stage pin, 5 ft",
+   "type": "Cable",
+   "sku": "T1PA-B · 2500B7029-B",
+   "fits": [
+    "etc-fos4-fresnel-5-lustr",
+    "etc-fos4-fresnel-5-daylight",
+    "etc-fos4-fresnel-7-lustr",
+    "etc-fos4-fresnel-7-daylight",
+    "etc-fos4-fresnel-10-lustr",
+    "etc-fos4-fresnel-10-daylight",
+    "etc-s4-led-s3-lustr",
+    "etc-s4-led-s3-daylight"
+   ],
+   "src": "guide",
+   "desc": "Power input lead; one is included with each fixture.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737503247",
+   "docs": [
+    [
+     "fos/4 Fresnel datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737503247"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "T1PA-B"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "2500B7029-B"
+    ]
+   ]
+  },
+  {
+   "id": "etc-t1pa-c",
+   "name": "TRUE1 TOP to 20 A twistlock, 5 ft",
+   "type": "Cable",
+   "sku": "T1PA-C · 2500B7029-C",
+   "fits": [
+    "etc-fos4-fresnel-5-lustr",
+    "etc-fos4-fresnel-5-daylight",
+    "etc-fos4-fresnel-7-lustr",
+    "etc-fos4-fresnel-7-daylight",
+    "etc-fos4-fresnel-10-lustr",
+    "etc-fos4-fresnel-10-daylight",
+    "etc-s4-led-s3-lustr",
+    "etc-s4-led-s3-daylight"
+   ],
+   "src": "guide",
+   "desc": "Power input lead; one is included with each fixture.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737503247",
+   "docs": [
+    [
+     "fos/4 Fresnel datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737503247"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "T1PA-C"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "2500B7029-C"
+    ]
+   ]
+  },
+  {
+   "id": "etc-t1pa-x",
+   "name": "TRUE1 TOP to bare end, 5 ft",
+   "type": "Cable",
+   "sku": "T1PA-X · 2500B7029-X",
+   "fits": [
+    "etc-fos4-fresnel-5-lustr",
+    "etc-fos4-fresnel-5-daylight",
+    "etc-fos4-fresnel-7-lustr",
+    "etc-fos4-fresnel-7-daylight",
+    "etc-fos4-fresnel-10-lustr",
+    "etc-fos4-fresnel-10-daylight",
+    "etc-s4-led-s3-lustr",
+    "etc-s4-led-s3-daylight"
+   ],
+   "src": "guide",
+   "desc": "Power input lead; one is included with each fixture.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737503247",
+   "docs": [
+    [
+     "fos/4 Fresnel datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737503247"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "T1PA-X"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "2500B7029-X"
+    ]
+   ]
+  },
+  {
+   "id": "etc-t1pj-5",
+   "name": "TRUE1 TOP jumper, 5 ft",
+   "type": "Cable",
+   "sku": "T1PJ-5 · 2500B7030",
+   "fits": [
+    "etc-fos4-fresnel-5-lustr",
+    "etc-fos4-fresnel-5-daylight",
+    "etc-fos4-fresnel-7-lustr",
+    "etc-fos4-fresnel-7-daylight",
+    "etc-fos4-fresnel-10-lustr",
+    "etc-fos4-fresnel-10-daylight",
+    "etc-s4-led-s3-lustr",
+    "etc-s4-led-s3-daylight"
+   ],
+   "src": "guide",
+   "desc": "Power-thru jumper to the next fixture (ETL only).",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737503247",
+   "docs": [
+    [
+     "fos/4 Fresnel datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737503247"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "T1PJ-5"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "2500B7030"
+    ]
+   ]
+  },
+  {
+   "id": "etc-t1pj-10",
+   "name": "TRUE1 TOP jumper, 10 ft",
+   "type": "Cable",
+   "sku": "T1PJ-10 · 2500B7031",
+   "fits": [
+    "etc-fos4-fresnel-5-lustr",
+    "etc-fos4-fresnel-5-daylight",
+    "etc-fos4-fresnel-7-lustr",
+    "etc-fos4-fresnel-7-daylight",
+    "etc-fos4-fresnel-10-lustr",
+    "etc-fos4-fresnel-10-daylight",
+    "etc-s4-led-s3-lustr",
+    "etc-s4-led-s3-daylight"
+   ],
+   "src": "guide",
+   "desc": "Power-thru jumper to the next fixture (ETL only).",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737503247",
+   "docs": [
+    [
+     "fos/4 Fresnel datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737503247"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "T1PJ-10"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "2500B7031"
+    ]
+   ]
+  },
+  {
+   "id": "etc-dpa-a",
+   "name": "powerCON to Edison, 5 ft",
+   "type": "Cable",
+   "sku": "DPA-A · 7410B7037-A",
+   "fits": [
+    "etc-cs-cyc",
+    "etc-cs-par",
+    "etc-desire-d40",
+    "etc-desire-d60",
+    "etc-cs-linear-1"
+   ],
+   "src": "guide",
+   "desc": "Power input lead (not CE).",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737492679",
+   "docs": [
+    [
+     "ColorSource CYC datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737492679"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "DPA-A"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7410B7037-A"
+    ]
+   ]
+  },
+  {
+   "id": "etc-dpa-b",
+   "name": "powerCON to 20 A stage pin, 5 ft",
+   "type": "Cable",
+   "sku": "DPA-B · 7410B7037-B",
+   "fits": [
+    "etc-cs-cyc",
+    "etc-cs-par",
+    "etc-desire-d40",
+    "etc-desire-d60",
+    "etc-cs-linear-1"
+   ],
+   "src": "guide",
+   "desc": "Power input lead (not CE).",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737492679",
+   "docs": [
+    [
+     "ColorSource CYC datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737492679"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "DPA-B"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7410B7037-B"
+    ]
+   ]
+  },
+  {
+   "id": "etc-dpa-c",
+   "name": "powerCON to 20 A twistlock, 5 ft",
+   "type": "Cable",
+   "sku": "DPA-C · 7410B7037-C",
+   "fits": [
+    "etc-cs-cyc",
+    "etc-cs-par",
+    "etc-desire-d40",
+    "etc-desire-d60",
+    "etc-cs-linear-1"
+   ],
+   "src": "guide",
+   "desc": "Power input lead (not CE).",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737492679",
+   "docs": [
+    [
+     "ColorSource CYC datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737492679"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "DPA-C"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7410B7037-C"
+    ]
+   ]
+  },
+  {
+   "id": "etc-dpa-x",
+   "name": "powerCON to bare end, 5 ft",
+   "type": "Cable",
+   "sku": "DPA-X · 7410B7037-X",
+   "fits": [
+    "etc-cs-cyc",
+    "etc-cs-par",
+    "etc-desire-d40",
+    "etc-desire-d60",
+    "etc-cs-linear-1"
+   ],
+   "src": "guide",
+   "desc": "Power input lead (not CE).",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737492679",
+   "docs": [
+    [
+     "ColorSource CYC datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737492679"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "DPA-X"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7410B7037-X"
+    ]
+   ]
+  },
+  {
+   "id": "etc-dpj-5",
+   "name": "powerCON jumper, 5 ft",
+   "type": "Cable",
+   "sku": "DPJ-5 · 7410B7020",
+   "fits": [
+    "etc-cs-cyc",
+    "etc-cs-par",
+    "etc-desire-d40",
+    "etc-desire-d60",
+    "etc-cs-linear-1"
+   ],
+   "src": "guide",
+   "desc": "Fixture-to-fixture power jumper.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737492679",
+   "docs": [
+    [
+     "ColorSource CYC datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737492679"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "DPJ-5"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7410B7020"
+    ]
+   ]
+  },
+  {
+   "id": "etc-dpj-10",
+   "name": "powerCON jumper, 10 ft",
+   "type": "Cable",
+   "sku": "DPJ-10 · 7410B7010",
+   "fits": [
+    "etc-cs-cyc",
+    "etc-cs-par",
+    "etc-desire-d40",
+    "etc-desire-d60",
+    "etc-cs-linear-1"
+   ],
+   "src": "guide",
+   "desc": "Fixture-to-fixture power jumper.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737492679",
+   "docs": [
+    [
+     "ColorSource CYC datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737492679"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "DPJ-10"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7410B7010"
+    ]
+   ]
+  },
+  {
+   "id": "etc-xtterm",
+   "name": "IP65 termination kit",
+   "type": "Cable",
+   "sku": "XTTERM · 7418K1006",
+   "fits": [
+    "etc-cs-spot-vxt",
+    "etc-cs-fresnel-vxt-max"
+   ],
+   "src": "guide",
+   "desc": "IP65-rated termination kit for XT (outdoor) fixtures.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512730",
+   "docs": [
+    [
+     "ColorSource Spot V datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512730"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "XTTERM"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7418K1006"
+    ]
+   ]
+  },
+  {
+   "id": "etc-cd5-dmx-xt",
+   "name": "Outdoor DMX extension cable, 5 ft",
+   "type": "Cable",
+   "sku": "CD5-DMX-XT · 7418B7012",
+   "fits": [
+    "etc-cs-spot-vxt",
+    "etc-cs-fresnel-vxt-max"
+   ],
+   "src": "guide",
+   "desc": "Outdoor (XT) DMX extension, 1.5 m (5 ft).",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512730",
+   "docs": [
+    [
+     "ColorSource Spot V datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512730"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "CD5-DMX-XT"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7418B7012"
+    ]
+   ]
+  },
+  {
+   "id": "etc-cd10-dmx-xt",
+   "name": "Outdoor DMX extension cable, 10 ft",
+   "type": "Cable",
+   "sku": "CD10-DMX-XT · 7418B7013",
+   "fits": [
+    "etc-cs-spot-vxt",
+    "etc-cs-fresnel-vxt-max"
+   ],
+   "src": "guide",
+   "desc": "Outdoor (XT) DMX extension, 3 m (10 ft).",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512730",
+   "docs": [
+    [
+     "ColorSource Spot V datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512730"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "CD10-DMX-XT"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "7418B7013"
+    ]
+   ]
+  },
+  {
+   "id": "etc-dpt1a-5",
+   "name": "powerCON to TRUE1 adapter cable, 5 ft",
+   "type": "Cable",
+   "sku": "DPT1A-5 · 2500B7038",
+   "fits": [
+    "etc-cs-spot-v",
+    "etc-cs-spot-vxt",
+    "etc-cs-fresnel-v",
+    "etc-cs-fresnel-v-max"
+   ],
+   "src": "guide",
+   "desc": "powerCON plug (gray) to TRUE1 receptacle adapter, 1.5 m.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512730",
+   "docs": [
+    [
+     "ColorSource Spot V datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512730"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "DPT1A-5"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "2500B7038"
+    ]
+   ]
+  },
+  {
+   "id": "etc-t1dpa-5",
+   "name": "TRUE1 to powerCON adapter cable, 5 ft",
+   "type": "Cable",
+   "sku": "T1DPA-5 · 2500B7039",
+   "fits": [
+    "etc-cs-spot-v",
+    "etc-cs-spot-vxt",
+    "etc-cs-fresnel-v",
+    "etc-cs-fresnel-v-max"
+   ],
+   "src": "guide",
+   "desc": "TRUE1 plug to powerCON receptacle (blue) adapter, 1.5 m.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512730",
+   "docs": [
+    [
+     "ColorSource Spot V datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737512730"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "T1DPA-5"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "2500B7039"
+    ]
+   ]
+  },
+  {
+   "id": "etc-ct-5900",
+   "name": "City Theatrical Multiverse SHoW Baby",
+   "type": "Control",
+   "sku": "CT-5900 · 4360A1091",
+   "fits": [
+    "etc-fos4-fresnel-5-lustr",
+    "etc-fos4-fresnel-5-daylight",
+    "etc-fos4-fresnel-7-lustr",
+    "etc-fos4-fresnel-7-daylight",
+    "etc-fos4-fresnel-10-lustr",
+    "etc-fos4-fresnel-10-daylight",
+    "etc-s4-led-s3-lustr",
+    "etc-s4-led-s3-daylight",
+    "etc-cs-spot-v",
+    "etc-cs-fresnel-v",
+    "etc-cs-fresnel-v-max",
+    "etc-desire-fresnel-5",
+    "etc-desire-fresnel-7",
+    "etc-fos4-panel-8-lustr",
+    "etc-fos4-panel-8-daylight",
+    "etc-fos4-panel-16-lustr",
+    "etc-fos4-panel-16-daylight",
+    "etc-fos4-panel-24-lustr",
+    "etc-fos4-panel-24-daylight"
+   ],
+   "src": "guide",
+   "desc": "Wireless DMX/RDM transmitter for fixtures with built-in Multiverse receivers.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737503247",
+   "docs": [
+    [
+     "fos/4 Fresnel datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737503247"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "CT-5900"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "4360A1091"
+    ]
+   ]
+  },
+  {
+   "id": "etc-ct-5903",
+   "name": "City Theatrical Multiverse Node 2.4 GHz",
+   "type": "Control",
+   "sku": "CT-5903 · 4360A1093",
+   "fits": [
+    "etc-fos4-fresnel-5-lustr",
+    "etc-fos4-fresnel-5-daylight",
+    "etc-fos4-fresnel-7-lustr",
+    "etc-fos4-fresnel-7-daylight",
+    "etc-fos4-fresnel-10-lustr",
+    "etc-fos4-fresnel-10-daylight",
+    "etc-s4-led-s3-lustr",
+    "etc-s4-led-s3-daylight",
+    "etc-cs-spot-v",
+    "etc-cs-fresnel-v",
+    "etc-cs-fresnel-v-max",
+    "etc-desire-fresnel-5",
+    "etc-desire-fresnel-7",
+    "etc-fos4-panel-8-lustr",
+    "etc-fos4-panel-8-daylight",
+    "etc-fos4-panel-16-lustr",
+    "etc-fos4-panel-16-daylight",
+    "etc-fos4-panel-24-lustr",
+    "etc-fos4-panel-24-daylight"
+   ],
+   "src": "guide",
+   "desc": "Wireless DMX/RDM transmitter for fixtures with built-in Multiverse receivers.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737503247",
+   "docs": [
+    [
+     "fos/4 Fresnel datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737503247"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "CT-5903"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "4360A1093"
+    ]
+   ]
+  },
+  {
+   "id": "etc-ct-5910",
+   "name": "City Theatrical Multiverse Transmitter 900 MHz / 2.4 GHz",
+   "type": "Control",
+   "sku": "CT-5910 · 4360A1094",
+   "fits": [
+    "etc-fos4-fresnel-5-lustr",
+    "etc-fos4-fresnel-5-daylight",
+    "etc-fos4-fresnel-7-lustr",
+    "etc-fos4-fresnel-7-daylight",
+    "etc-fos4-fresnel-10-lustr",
+    "etc-fos4-fresnel-10-daylight",
+    "etc-s4-led-s3-lustr",
+    "etc-s4-led-s3-daylight",
+    "etc-cs-spot-v",
+    "etc-cs-fresnel-v",
+    "etc-cs-fresnel-v-max",
+    "etc-desire-fresnel-5",
+    "etc-desire-fresnel-7",
+    "etc-fos4-panel-8-lustr",
+    "etc-fos4-panel-8-daylight",
+    "etc-fos4-panel-16-lustr",
+    "etc-fos4-panel-16-daylight",
+    "etc-fos4-panel-24-lustr",
+    "etc-fos4-panel-24-daylight"
+   ],
+   "src": "guide",
+   "desc": "Wireless DMX/RDM transmitter for fixtures with built-in Multiverse receivers.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737503247",
+   "docs": [
+    [
+     "fos/4 Fresnel datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737503247"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "CT-5910"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "4360A1094"
+    ]
+   ]
+  },
+  {
+   "id": "etc-ct-5911",
+   "name": "City Theatrical Multiverse Transmitter 2.4 GHz",
+   "type": "Control",
+   "sku": "CT-5911 · 4360A1095",
+   "fits": [
+    "etc-fos4-fresnel-5-lustr",
+    "etc-fos4-fresnel-5-daylight",
+    "etc-fos4-fresnel-7-lustr",
+    "etc-fos4-fresnel-7-daylight",
+    "etc-fos4-fresnel-10-lustr",
+    "etc-fos4-fresnel-10-daylight",
+    "etc-s4-led-s3-lustr",
+    "etc-s4-led-s3-daylight",
+    "etc-cs-spot-v",
+    "etc-cs-fresnel-v",
+    "etc-cs-fresnel-v-max",
+    "etc-desire-fresnel-5",
+    "etc-desire-fresnel-7",
+    "etc-fos4-panel-8-lustr",
+    "etc-fos4-panel-8-daylight",
+    "etc-fos4-panel-16-lustr",
+    "etc-fos4-panel-16-daylight",
+    "etc-fos4-panel-24-lustr",
+    "etc-fos4-panel-24-daylight"
+   ],
+   "src": "guide",
+   "desc": "Wireless DMX/RDM transmitter for fixtures with built-in Multiverse receivers.",
+   "url": "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737503247",
+   "docs": [
+    [
+     "fos/4 Fresnel datasheet",
+     "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737503247"
+    ]
+   ],
+   "specs": [
+    [
+     "Ordering",
+     "ETC model",
+     "CT-5911"
+    ],
+    [
+     "Ordering",
+     "Part number",
+     "4360A1095"
+    ]
+   ]
+  }
+ ]
+}

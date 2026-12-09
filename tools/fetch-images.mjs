@@ -94,7 +94,14 @@ if (haveCwebp) {
     if (rel.endsWith('.webp')) continue;
     const src = path.join(root, rel);
     const outRel = rel.replace(/\.[a-z]+$/, '.webp');
-    execFileSync('cwebp', ['-quiet', '-q', '78', '-alpha_q', '85', '-resize', '640', '0', src, '-o', path.join(root, outRel)]);
+    const webp = (inp) => execFileSync('cwebp', ['-quiet', '-q', '78', '-alpha_q', '85', '-resize', '640', '0', inp, '-o', path.join(root, outRel)], { stdio: 'pipe' });
+    try { webp(src); } catch {
+      // cwebp can't read CMYK JPEGs: re-encode as sRGB PNG with macOS sips, then retry.
+      const tmp = src + '.png';
+      try { execFileSync('sips', ['-s', 'format', 'png', '-m', '/System/Library/ColorSync/Profiles/sRGB Profile.icc', src, '--out', tmp], { stdio: 'pipe' }); webp(tmp); }
+      catch (e) { failed.push(`${id}: convert failed`); continue; }
+      finally { if (fs.existsSync(tmp)) fs.unlinkSync(tmp); }
+    }
     fs.unlinkSync(src);
     images[id] = outRel;
   }

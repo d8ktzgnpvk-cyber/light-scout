@@ -1,0 +1,3493 @@
+{
+ "brand": "Fiilex",
+ "scraped": "2026-12-09",
+ "sources": [
+  [
+   "Fiilex accessories (fiilex.com)",
+   "https://fiilex.com/products/index.php"
+  ]
+ ],
+ "items": [
+  {
+   "id": "fx-10-deg-leko-gel-holder",
+   "name": "10 deg Leko Gel Holder",
+   "type": "Projection",
+   "fits": [
+    "fx-g3-color",
+    "fx-g6-color"
+   ],
+   "src": "guide",
+   "sku": "FLXG3CLR-10DGELHOLDER",
+   "desc": "The Leko Gel Holder is a metal frame for securing color media to the Fiilex Ellipsoidal Attachment, offering precise color control and creative lighting effects.",
+   "img": "https://fiilex.com/images/product/accessories/FLXG9CLR-GELHOLDER/FLXG9CLR-GELHOLDER_img01.jpg",
+   "url": "https://fiilex.com/products/Accessories_10Dlekogelholder.php",
+   "full": [
+    "The Leko Gel Holder is a metal frame for securing color media to the Fiilex Ellipsoidal Attachment, offering precise color control and creative lighting effects. It's lightweight and durable and perfect for film, photography, and live production. Its lightweight and simple design makes it a must-have for lighting professionals."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Inner Diameter",
+     "5.5” / 14cm"
+    ],
+    [
+     "Specifications",
+     "Size",
+     "6\" x 6\" / 15.2cm x 15.2cm"
+    ],
+    [
+     "Specifications",
+     "Material",
+     "Stainless Steel / Plastic"
+    ]
+   ],
+   "feat": [
+    [
+     "",
+     "It fits into the fixture's slot and holds the gobo securely in place"
+    ],
+    [
+     "",
+     "The holder ensures accurate positioning and focus of the pattern"
+    ]
+   ],
+   "tables": [
+    {
+     "t": "Model numbers",
+     "h": [
+      "Model No"
+     ],
+     "r": [
+      [
+       "FLXG3CLR-10DGELHOLDER"
+      ],
+      [
+       "FLXG6CLR-10DGELHOLDER"
+      ],
+      [
+       "FLXP3L-10DGELHOLDER-BK"
+      ],
+      [
+       "FLXP3L-10DGELHOLDER-WH"
+      ],
+      [
+       "FLXP5L-10DGELHOLDER-BK"
+      ],
+      [
+       "FLXP5L-10DGELHOLDER-WH"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fx-3-inch-barndoor-4-leaf",
+   "name": "3 inch Barndoor 4 Leaf",
+   "type": "Barn doors",
+   "fits": [
+    "fx-p3-color"
+   ],
+   "src": "guide",
+   "sku": "FLXP3CLR-BD4",
+   "desc": "3 inch Barndoor 4 Leaf.",
+   "img": "https://fiilex.com/images/product/accessories/Barndoors/FLXP3CLR-BD4_img01.jpg",
+   "url": "https://fiilex.com/products/Accessories_3inBarndoors.php"
+  },
+  {
+   "id": "fx-5-inch-barndoor-8-leaf",
+   "name": "5 inch Barndoor 8 Leaf",
+   "type": "Barn doors",
+   "fits": [
+    "fx-q3-color",
+    "fx-q5-color"
+   ],
+   "src": "guide",
+   "sku": "FLXQ3CLR-BD8",
+   "desc": "5 inch Barndoor 8 Leaf.",
+   "img": "https://fiilex.com/images/product/accessories/Barndoors/FLXQ5CLR-BD8_img01.jpg",
+   "url": "https://fiilex.com/products/Accessories_5inBarndoors.php",
+   "tables": [
+    {
+     "t": "Model numbers",
+     "h": [
+      "Model No"
+     ],
+     "r": [
+      [
+       "FLXQ3CLR-BD8"
+      ],
+      [
+       "FLXQ5CLR-BD8"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fx-6-inch-barndoor-8-leaf",
+   "name": "6 inch Barndoor 8 Leaf",
+   "type": "Barn doors",
+   "fits": [
+    "fx-q6-color"
+   ],
+   "src": "guide",
+   "sku": "FLXQ6CLR-BD8",
+   "desc": "6 inch Barndoor 8 Leaf.",
+   "img": "https://fiilex.com/images/product/accessories/Barndoors/FLXQ6CLR-BD8_img01.jpg",
+   "url": "https://fiilex.com/products/Accessories_6inBarndoors.php"
+  },
+  {
+   "id": "fx-8-barndoor-8-leaf",
+   "name": "8” Barndoor 8 Leaf",
+   "type": "Barn doors",
+   "fits": [
+    "fx-q8-color"
+   ],
+   "src": "guide",
+   "sku": "FLXQ8CLR-BD8",
+   "desc": "8” Barndoor 8 Leaf.",
+   "img": "https://fiilex.com/images/product/accessories/Barndoors/FLXQ8CLR-BD8_img01.jpg",
+   "url": "https://fiilex.com/products/Accessories_8inBarndoors.php"
+  },
+  {
+   "id": "fx-dc-extension-cable-6ft-barrel-to-barrel",
+   "name": "DC Extension Cable 6ft Barrel to Barrel",
+   "type": "Cable",
+   "fits": [
+    "fx-g3-color",
+    "fx-q3-color",
+    "fx-p3-color"
+   ],
+   "src": "guide",
+   "sku": "FLXG3CLR-DCJ6-BRLBRL",
+   "desc": "This jumper cable connects the Fiilex fixture to its power supply.",
+   "img": "https://fiilex.com/images/product/accessories/FLXPSU-DC/FLXPSU-DCJ6-BRLBRL_img01.jpg",
+   "url": "https://fiilex.com/products/Accessories_Cable_6DCExtension.php",
+   "full": [
+    "This jumper cable connects the Fiilex fixture to its power supply. Additional cables can be used to extend power runs."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Connector 1",
+     "Barrel"
+    ],
+    [
+     "Specifications",
+     "Connector 2",
+     "Barrel"
+    ],
+    [
+     "Specifications",
+     "Length",
+     "70” / 177.9cm"
+    ]
+   ],
+   "tables": [
+    {
+     "t": "Model numbers",
+     "h": [
+      "Model No"
+     ],
+     "r": [
+      [
+       "FLXG3CLR-DCJ6-BRLBRL"
+      ],
+      [
+       "FLXQ3CLR-DCJ6-BRLBRL"
+      ],
+      [
+       "FLXPSU-DCJ6-BRLBRL"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fx-dc-splitter-xlr4-to-4x-barrel",
+   "name": "DC Splitter XLR4 to 4x Barrel",
+   "type": "Cable",
+   "fits": [
+    "fx-p3-color"
+   ],
+   "src": "guide",
+   "sku": "FLXPSU-DCJ3-XLR4BRL",
+   "desc": "This jumper / splitter cable can simultaneously connect up to four P3 COLOR fixtures to the Juice Box Energy Station.",
+   "img": "https://fiilex.com/images/product/accessories/FLXPSU-DC/FLXPSU-DCJ3-XLR4BRL3_img01.jpg",
+   "url": "https://fiilex.com/products/Accessories_Cable_XLR4Barrel.php",
+   "full": [
+    "This jumper / splitter cable can simultaneously connect up to four P3 COLOR fixtures to the Juice Box Energy Station."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Connector 1",
+     "XLR4"
+    ],
+    [
+     "Specifications",
+     "Connector 2",
+     "Barrel (split in four)"
+    ],
+    [
+     "Specifications",
+     "Length",
+     "36” / 91.4cm"
+    ]
+   ]
+  },
+  {
+   "id": "fx-d-tap-cable",
+   "name": "D-Tap Cable",
+   "type": "Cable",
+   "fits": [
+    "fx-g3-color",
+    "fx-q3-color",
+    "fx-p3-color",
+    "fx-p180s"
+   ],
+   "src": "guide",
+   "sku": "FLXPSU-DCJ2C-DTAPBRL",
+   "desc": "Provides a direct connection to external batteries without creating excess slack.",
+   "img": "https://fiilex.com/images/product/accessories/FLXPSU-DC/FLXPSU-DCJ2C-DTAPBRL_img01.jpg",
+   "url": "https://fiilex.com/products/Accessories_D-Tap_Cable.php",
+   "full": [
+    "Provides a direct connection to external batteries without creating excess slack."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Length",
+     "24 in"
+    ],
+    [
+     "Specifications",
+     "Battery Connector",
+     "2-Pin D-Tap"
+    ],
+    [
+     "Specifications",
+     "Input Port",
+     "2.5mm DC Jack"
+    ],
+    [
+     "Specifications",
+     "Model No",
+     "FLXPSU-DCJ96S-DTAPBRL"
+    ],
+    [
+     "Specifications",
+     "D-Tap to Barrel Cable, 96\"",
+     "Allows for the remote placement of external batteries."
+    ],
+    [
+     "Specifications",
+     "Specifications",
+     "Length"
+    ],
+    [
+     "Specifications",
+     "96 in",
+     "Battery Connector"
+    ],
+    [
+     "Specifications",
+     "2-Pin D-Tap",
+     "Input Port"
+    ],
+    [
+     "Specifications",
+     "2.5mm DC Jack",
+     "Separator"
+    ],
+    [
+     "Specifications",
+     "Recommended Battery",
+     "FLXJB"
+    ],
+    [
+     "Specifications",
+     "Accessories",
+     "FLXG6CLR-PSU-VMOUNT-BABY"
+    ],
+    [
+     "Specifications",
+     "Compatible with",
+     "G3 COLOR"
+    ]
+   ],
+   "tables": [
+    {
+     "t": "Model numbers",
+     "h": [
+      "Model No"
+     ],
+     "r": [
+      [
+       "FLXPSU-DCJ2C-DTAPBRL"
+      ],
+      [
+       "FLXPSU-DCJ96S-DTAPBRL"
+      ],
+      [
+       "FLXG6CLR-PSU-VMOUNT-BABY"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fx-d-tap-cable-2ft-curled-d-tap-to-xlr-3",
+   "name": "D-Tap Cable 2ft Curled D-Tap to XLR-3",
+   "type": "Cable",
+   "fits": [
+    "fx-g6-color",
+    "fx-q5-color",
+    "fx-q6-color"
+   ],
+   "src": "guide",
+   "sku": "FLXG6CLR-PSU-DCJ2C-DTAPXLR3",
+   "desc": "This D-Tap cable runs power from V-mount batteries to Fiilex lights with XLR DC input.",
+   "img": "https://fiilex.com/images/product/accessories/FLXPSU-DC/FLXPSU-DCJ2C-DTAPXLR3_img01.jpg",
+   "url": "https://fiilex.com/products/Accessories_DC_Jumper_Cable_18inch.php",
+   "full": [
+    "This D-Tap cable runs power from V-mount batteries to Fiilex lights with XLR DC input. The 2' length is intended for batteries attached to the V-mount on the yoke of compatible lights. For longer battery cable runs, connect this cable to the"
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Length",
+     "2' / 46 cm"
+    ],
+    [
+     "Specifications",
+     "Connectors",
+     "D-Tap to XLR3 Female"
+    ]
+   ],
+   "tables": [
+    {
+     "t": "Model numbers",
+     "h": [
+      "Model No"
+     ],
+     "r": [
+      [
+       "FLXG6CLR-PSU-DCJ2C-DTAPXLR3"
+      ],
+      [
+       "FLXQ6CLR-PSU-DCJ2C-DTAPXLR3"
+      ],
+      [
+       "FLXPSU-DCJ2C-DTAPXLR3"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fx-dc-extension-cable-6ft-xlr3-to-xlr3",
+   "name": "DC Extension Cable 6ft XLR3 to XLR3",
+   "type": "Cable",
+   "fits": [
+    "fx-g6-color",
+    "fx-q5-color",
+    "fx-q6-color",
+    "fx-q8-color",
+    "fx-matrix-color"
+   ],
+   "src": "guide",
+   "sku": "FLXG6CLR-PSU-DCJ6-XLR3XLR3",
+   "desc": "This jumper cable allows users of compatible Fiilex fixtures to extend cable runs between the PSU or battery and light head.",
+   "img": "https://fiilex.com/images/product/accessories/FLXPSU-DC/FLXPSU-DCJ6-XLR3XLR3_img01.jpg",
+   "url": "https://fiilex.com/products/Accessories_DC_Jumper_Cable_72inch.php",
+   "full": [
+    "This jumper cable allows users of compatible Fiilex fixtures to extend cable runs between the PSU or battery and light head."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Length",
+     "6' / 183 cm"
+    ],
+    [
+     "Specifications",
+     "Connector",
+     "XLR-3 Male to XLR-3 Female"
+    ]
+   ],
+   "tables": [
+    {
+     "t": "Model numbers",
+     "h": [
+      "Model No"
+     ],
+     "r": [
+      [
+       "FLXG6CLR-PSU-DCJ6-XLR3XLR3"
+      ],
+      [
+       "FLXPSU-DCJ6-XLR3XLR3"
+      ],
+      [
+       "FLXQ6CLR-PSU-DCJ6-XLR3XLR3"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fx-dmx-adapter-trrs-to-xlr5",
+   "name": "DMX Adapter TRRS to XLR5",
+   "type": "Control",
+   "fits": [
+    "fx-p3-color"
+   ],
+   "src": "guide",
+   "sku": "FLXCNTL-TRRS2XLR5",
+   "desc": "This DMX adapter attaches to the yoke of compatible Fiilex fixtures.",
+   "img": "https://fiilex.com/images/product/accessories/FLXCNTL-TRRS2XLR5/FLXCNTL-TRRS2XLR5_img01.jpg",
+   "url": "https://fiilex.com/products/Accessories_DMX_Adapter.php",
+   "full": [
+    "This DMX adapter attaches to the yoke of compatible Fiilex fixtures. The adapter splits into both male and female XLR5 connectors, allowing the fixture to be daisy-chained in a series of DMX controlled lights."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Fixture Connector",
+     "TRRS (DMX in & out)"
+    ],
+    [
+     "Specifications",
+     "DMX Breakout Connectors",
+     "XLR5 male & female"
+    ]
+   ],
+   "feat": [
+    [
+     "",
+     "Sends DMX in and out through single TRRS connection"
+    ],
+    [
+     "",
+     "Attaches securely via screws to fixture yoke"
+    ]
+   ]
+  },
+  {
+   "id": "fx-flexible-energy-source-270",
+   "name": "Flexible Energy Source 270",
+   "type": "Power",
+   "fits": [
+    "fx-g3-color",
+    "fx-g6-color",
+    "fx-q3-color",
+    "fx-q5-color",
+    "fx-q6-color",
+    "fx-q8-color",
+    "fx-matrix-color",
+    "fx-p3-color"
+   ],
+   "src": "guide",
+   "sku": "FLXFES-270",
+   "disc": true,
+   "desc": "The Flexible Energy Source 270 is a 270Wh battery that provides power to compatible Fiilex lights.",
+   "img": "https://fiilex.com/images/product/accessories/FLXFES-270/FLXFES-270_img01.jpg",
+   "url": "https://fiilex.com/products/Accessories_EnergySource.php",
+   "full": [
+    "The Flexible Energy Source 270 is a 270Wh battery that provides power to compatible Fiilex lights. It can output power via D-Tap or V-Mount connections. Using individual batteries requires an additional cable accessory. Batteries can provide 48V power through the Juice Box Flexible Energy Station. See compatibility table for more information. Battery charger is available separately.",
+    "Additional features include an LED charge indicator and 5V / 2A power via USB."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Watt Hours",
+     "270Wh"
+    ],
+    [
+     "Specifications",
+     "Output Voltage",
+     "26V"
+    ],
+    [
+     "Specifications",
+     "Power Connections",
+     "D-Tap, V-Mount, USB"
+    ],
+    [
+     "Specifications",
+     "Dimensions",
+     "17cm x 10cm x 6.3cm"
+    ],
+    [
+     "Specifications",
+     "Weight",
+     "2.9lbs / 1.3kg"
+    ]
+   ],
+   "tables": [
+    {
+     "t": "Model numbers",
+     "h": [
+      "Model No"
+     ],
+     "r": [
+      [
+       "FLXFES-270"
+      ],
+      [
+       "FLXPSU-DCJ2C-DTAPBRL"
+      ],
+      [
+       "FLXPSU-DCJ96S-DTAPBRL"
+      ],
+      [
+       "FLXG6CLR-PSU-DCJ2C-DTAPXLR3"
+      ],
+      [
+       "FLXFES-CHRG-2DTAP"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fx-k40-truss-clamp",
+   "name": "K40 Truss Clamp",
+   "type": "Rigging",
+   "fits": [
+    "fx-k40-color"
+   ],
+   "src": "guide",
+   "sku": "FLXK40CLR-CLP",
+   "desc": "The Fiilex K40 Truss Clamp is a low-profile mounting solution offering secure, tool-free installation for truss systems.",
+   "img": "https://fiilex.com/images/product/accessories/FLXK40CLR-CLP/FLXK40CLR-CLP-img01.jpg",
+   "url": "https://fiilex.com/products/Accessories_FLXK40CLR-CLP.php",
+   "full": [
+    "The Fiilex K40 Truss Clamp is a low-profile mounting solution offering secure, tool-free installation for truss systems. Its flush design provides a clean appearance while maintaining strong grip strength and durability."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Dimensions",
+     "12.4\" x 1.4\" x 4.4\" /"
+    ],
+    [
+     "Specifications",
+     "31.5 x 3.4 x 11.2 cm",
+     "Weight"
+    ],
+    [
+     "Specifications",
+     "1.3 lb / 0.6 Kg",
+     "-->"
+    ]
+   ]
+  },
+  {
+   "id": "fx-p3-fresnel-lens-15-45deg",
+   "name": "P3 Fresnel Lens 15-45deg",
+   "type": "Fresnel",
+   "fits": [
+    "fx-p3-color"
+   ],
+   "src": "guide",
+   "sku": "FLXP3CLR-FRNL1545",
+   "desc": "The P3 Fresnel Lens 15-45deg accessory has a spot-flood range of 15 to 45 degrees.",
+   "img": "https://fiilex.com/images/product/accessories/FLXP3CLR-FRNLZOOM/FLXP3CLR-FRNLZOOM_img01.jpg",
+   "url": "https://fiilex.com/products/Accessories_FLXP3CLR-FRNL1545.php",
+   "full": [
+    "The P3 Fresnel Lens 15-45deg accessory has a spot-flood range of 15 to 45 degrees. The beam can be further shaped and cleanly cut using the FLXQ5CLR-BD8 barndoors (sold separately)."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Diameter",
+     "5\""
+    ],
+    [
+     "Specifications",
+     "Weight",
+     "0.92 lbs / 0.42 kg"
+    ]
+   ],
+   "feat": [
+    [
+     "",
+     "Easy to attach"
+    ],
+    [
+     "",
+     "Beam angle range of 15° - 45°"
+    ]
+   ]
+  },
+  {
+   "id": "fx-250w-track-psu-q5-color",
+   "name": "250W Track PSU (Q5 COLOR)",
+   "type": "Power",
+   "fits": [
+    "fx-q5-color"
+   ],
+   "src": "guide",
+   "disc": true,
+   "desc": "This external power supply is compatible with Q5 fixtures and connects to a TEX track.",
+   "img": "https://fiilex.com/images/product/accessories/TrackPSU/FLXPSU250TEX_img01.jpg",
+   "url": "https://fiilex.com/products/Accessories_FLXPSU250TEX.php",
+   "full": [
+    "This external power supply is compatible with Q5 fixtures and connects to a TEX track. With this accessory, a Q5 fixture is easily converted into a track light."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Material",
+     "Aluminum Alloy"
+    ],
+    [
+     "Specifications",
+     "Weight",
+     "2.0lb (~1.0kg)"
+    ],
+    [
+     "Specifications",
+     "Size",
+     "6.5\" x 3.7\" x 3.4\" / 16.5cm x 9.5cm x 8.7cm"
+    ],
+    [
+     "Specifications",
+     "Watts",
+     "250W / 48V"
+    ]
+   ]
+  },
+  {
+   "id": "fx-g3-d6-case",
+   "name": "G3 D6 Case",
+   "type": "Case",
+   "fits": [
+    "fx-g3-color"
+   ],
+   "src": "guide",
+   "sku": "FLXG3CLR-D6-CASE",
+   "desc": "as well as various accessories.",
+   "img": "https://fiilex.com/images/product/accessories/FLXG3CLR-D6-CASE/FLXG3CLR-D6-CASE_img01.jpg",
+   "url": "https://fiilex.com/products/Accessories_G3D6Case.php",
+   "full": [
+    "as well as various accessories. The foam can accommodate a Leko Gobo Holder, Leko Iris, and Leko Gobo for each G3. Additional accessories can be stored in the front or central compartment."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Dimensions",
+     "31\" x 27\" x 29\" /"
+    ],
+    [
+     "Specifications",
+     "79cm x 29cm x 73cm",
+     "Case Weight"
+    ],
+    [
+     "Specifications",
+     "74lbs / 34kg",
+     "Separator"
+    ],
+    [
+     "Specifications",
+     "Compatible with",
+     "G3 COLOR"
+    ]
+   ]
+  },
+  {
+   "id": "fx-leko-lens-tube-10deg",
+   "name": "Leko Lens Tube 10deg",
+   "type": "Projection",
+   "fits": [
+    "fx-g3-color",
+    "fx-g6-color"
+   ],
+   "src": "guide",
+   "sku": "FLXG3CLR-LEKO10",
+   "desc": "The G-series 10-degree lens tube is lightweight and uses precise, optimized glass optics for the sharpest cuts without color fringing.",
+   "img": "https://fiilex.com/images/product/accessories/FLXG3CLR-LEKO/FLXG3CLR-LEKO10_img01.jpg",
+   "url": "https://fiilex.com/products/Accessories_GSeries-LEKO10.php",
+   "full": [
+    "The G-series 10-degree lens tube is lightweight and uses precise, optimized glass optics for the sharpest cuts without color fringing.",
+    "For 10-degree lens barrel there is a yoke available as an optional accessory.",
+    "High-quality glass optics provide accurate, distortion-free light shaping for professional use.",
+    "Lightweight yet rugged design ensures reliability for both studio and location shoots."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Minimum Focus Distance",
+     "13.1' / 400cm"
+    ],
+    [
+     "Specifications",
+     "Size",
+     "OD 6.2\" x L 9.3\" / OD 15.7cm x L 23.7cm"
+    ],
+    [
+     "Specifications",
+     "Weight",
+     "3.75lbs / 1.7kg"
+    ]
+   ],
+   "feat": [
+    [
+     "",
+     "High-quality glass optics provide accurate, distortion-free light shaping for professional use."
+    ],
+    [
+     "",
+     "Lightweight yet rugged design ensures reliability for both studio and location shoots."
+    ]
+   ],
+   "tables": [
+    {
+     "t": "Model numbers",
+     "h": [
+      "Model No"
+     ],
+     "r": [
+      [
+       "FLXG3CLR-LEKO10"
+      ],
+      [
+       "FLXG6CLR-LEKO10"
+      ],
+      [
+       "FLXP3L-LEKO10-BK"
+      ],
+      [
+       "FLXP3L-LEKO10-WH"
+      ],
+      [
+       "FLXP5L-LEKO10-BK"
+      ],
+      [
+       "FLXP5L-LEKO10-WH"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fx-leko-lens-tube-19deg",
+   "name": "Leko Lens Tube 19deg",
+   "type": "Projection",
+   "fits": [
+    "fx-g3-color",
+    "fx-g6-color"
+   ],
+   "src": "guide",
+   "sku": "FLXG3CLR-LEKO19",
+   "desc": "The G-series 19-degree lens tube is lightweight and uses precise, optimized glass optics for the sharpest cuts without color fringing.",
+   "img": "https://fiilex.com/images/product/accessories/FLXG3CLR-LEKO/FLXG3CLR-LEKO19_img01.jpg",
+   "url": "https://fiilex.com/products/Accessories_GSeries-LEKO19.php",
+   "full": [
+    "The G-series 19-degree lens tube is lightweight and uses precise, optimized glass optics for the sharpest cuts without color fringing.",
+    "High-quality glass optics provide accurate, distortion-free light shaping for professional use.",
+    "Lightweight yet rugged design ensures reliability for both studio and location shoots."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Minimum Focus Distance",
+     "4.27' / 130cm"
+    ],
+    [
+     "Specifications",
+     "Size",
+     "4.72\" x 6.73\" / 12cm x 17.1cm"
+    ],
+    [
+     "Specifications",
+     "Weight",
+     "1.45lbs / 0.66kg"
+    ]
+   ],
+   "feat": [
+    [
+     "",
+     "High-quality glass optics provide accurate, distortion-free light shaping for professional use."
+    ],
+    [
+     "",
+     "Lightweight yet rugged design ensures reliability for both studio and location shoots."
+    ]
+   ],
+   "tables": [
+    {
+     "t": "Model numbers",
+     "h": [
+      "Model No"
+     ],
+     "r": [
+      [
+       "FLXG3CLR-LEKO19"
+      ],
+      [
+       "FLXG6CLR-LEKO19"
+      ],
+      [
+       "FLXP3L-LEKO19-BK"
+      ],
+      [
+       "FLXP3L-LEKO19-WH"
+      ],
+      [
+       "FLXP5L-LEKO19-BK"
+      ],
+      [
+       "FLXP5L-LEKO19-WH"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fx-leko-lens-tube-26deg",
+   "name": "Leko Lens Tube 26deg",
+   "type": "Projection",
+   "fits": [
+    "fx-g3-color",
+    "fx-g6-color"
+   ],
+   "src": "guide",
+   "sku": "FLXG3CLR-LEKO26",
+   "desc": "The G-series 26-degree lens tube is lightweight and uses precise, optimized glass optics for the sharpest cuts without color fringing.",
+   "img": "https://fiilex.com/images/product/accessories/FLXG3CLR-LEKO/FLXG3CLR-LEKO26_img01.jpg",
+   "url": "https://fiilex.com/products/Accessories_GSeries-LEKO26.php",
+   "full": [
+    "The G-series 26-degree lens tube is lightweight and uses precise, optimized glass optics for the sharpest cuts without color fringing.",
+    "High-quality glass optics provide accurate, distortion-free light shaping for professional use.",
+    "Lightweight yet rugged design ensures reliability for both studio and location shoots."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Minimum Focus Distance",
+     "4.92' / 150cm"
+    ],
+    [
+     "Specifications",
+     "Size",
+     "4.72\" x 5.94\" / 12cm x 15.1cm"
+    ],
+    [
+     "Specifications",
+     "Weight",
+     "1.53lbs / 0.69kg"
+    ]
+   ],
+   "feat": [
+    [
+     "",
+     "High-quality glass optics provide accurate, distortion-free light shaping for professional use."
+    ],
+    [
+     "",
+     "Lightweight yet rugged design ensures reliability for both studio and location shoots."
+    ]
+   ],
+   "tables": [
+    {
+     "t": "Model numbers",
+     "h": [
+      "Model No"
+     ],
+     "r": [
+      [
+       "FLXG3CLR-LEKO26"
+      ],
+      [
+       "FLXG6CLR-LEKO26"
+      ],
+      [
+       "FLXP3L-LEKO26-BK"
+      ],
+      [
+       "FLXP3L-LEKO26-WH"
+      ],
+      [
+       "FLXP5L-LEKO26-BK"
+      ],
+      [
+       "FLXP5L-LEKO26-WH"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fx-leko-lens-tube-36deg",
+   "name": "Leko Lens Tube 36deg",
+   "type": "Projection",
+   "fits": [
+    "fx-g3-color",
+    "fx-g6-color"
+   ],
+   "src": "guide",
+   "sku": "FLXG3CLR-LEKO36",
+   "desc": "The G-series 36-degree lens tube is lightweight and uses precise, optimized glass optics for the sharpest cuts without color fringing.",
+   "img": "https://fiilex.com/images/product/accessories/FLXG3CLR-LEKO/FLXG3CLR-LEKO36_img01.jpg",
+   "url": "https://fiilex.com/products/Accessories_GSeries-LEKO36.php",
+   "full": [
+    "The G-series 36-degree lens tube is lightweight and uses precise, optimized glass optics for the sharpest cuts without color fringing.",
+    "High-quality glass optics provide accurate, distortion-free light shaping for professional use.",
+    "Lightweight yet rugged design ensures reliability for both studio and location shoots."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Minimum Focus Distance",
+     "0.98' / 30cm"
+    ],
+    [
+     "Specifications",
+     "Size",
+     "4.72\" x 6.73\" / 12cm x 17.1cm"
+    ],
+    [
+     "Specifications",
+     "Weight",
+     "1.6lbs / 0.73kg"
+    ]
+   ],
+   "feat": [
+    [
+     "",
+     "High-quality glass optics provide accurate, distortion-free light shaping for professional use."
+    ],
+    [
+     "",
+     "Lightweight yet rugged design ensures reliability for both studio and location shoots."
+    ]
+   ],
+   "tables": [
+    {
+     "t": "Model numbers",
+     "h": [
+      "Model No"
+     ],
+     "r": [
+      [
+       "FLXG3CLR-LEKO36"
+      ],
+      [
+       "FLXG6CLR-LEKO36"
+      ],
+      [
+       "FLXP3L-LEKO36-BK"
+      ],
+      [
+       "FLXP3L-LEKO36-WH"
+      ],
+      [
+       "FLXP5L-LEKO36-BK"
+      ],
+      [
+       "FLXP5L-LEKO36-WH"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fx-leko-lens-tube-50deg",
+   "name": "Leko Lens Tube 50deg",
+   "type": "Projection",
+   "fits": [
+    "fx-g3-color",
+    "fx-g6-color"
+   ],
+   "src": "guide",
+   "sku": "FLXG3CLR-LEKO50",
+   "desc": "The G-series 50-degree lens tube is lightweight and uses precise, optimized glass optics for the sharpest cuts without color fringing.",
+   "img": "https://fiilex.com/images/product/accessories/FLXG3CLR-LEKO/FLXG3CLR-LEKO50_img01.jpg",
+   "url": "https://fiilex.com/products/Accessories_GSeries-LEKO50.php",
+   "full": [
+    "The G-series 50-degree lens tube is lightweight and uses precise, optimized glass optics for the sharpest cuts without color fringing.",
+    "High-quality glass optics provide accurate, distortion-free light shaping for professional use.",
+    "Lightweight yet rugged design ensures reliability for both studio and location shoots."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Minimum Focus Distance",
+     "0.39' / 12cm"
+    ],
+    [
+     "Specifications",
+     "Size",
+     "4.72\" x 5.94\" / 12cm x 15.1cm"
+    ],
+    [
+     "Specifications",
+     "Weight",
+     "1.53lbs / 0.69kg"
+    ]
+   ],
+   "feat": [
+    [
+     "",
+     "High-quality glass optics provide accurate, distortion-free light shaping for professional use."
+    ],
+    [
+     "",
+     "Lightweight yet rugged design ensures reliability for both studio and location shoots."
+    ]
+   ],
+   "tables": [
+    {
+     "t": "Model numbers",
+     "h": [
+      "Model No"
+     ],
+     "r": [
+      [
+       "FLXG3CLR-LEKO50"
+      ],
+      [
+       "FLXG6CLR-LEKO50"
+      ],
+      [
+       "FLXP3L-LEKO50-BK"
+      ],
+      [
+       "FLXP3L-LEKO50-WH"
+      ],
+      [
+       "FLXP5L-LEKO50-BK"
+      ],
+      [
+       "FLXP5L-LEKO50-WH"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fx-12-degree-fresnel-lens",
+   "name": "12 Degree Fresnel Lens",
+   "type": "Fresnel",
+   "fits": [
+    "fx-k10-color",
+    "fx-k40-color",
+    "fx-motok40",
+    "fx-motok10",
+    "fx-kb4-color"
+   ],
+   "src": "guide",
+   "sku": "FLXKB4CLR-FRNL12",
+   "desc": "12 Degree Fresnel Lens.",
+   "img": "https://fiilex.com/images/product/accessories/FLX-FRNL12/FLX-FRNL12_img02.jpg",
+   "url": "https://fiilex.com/products/Accessories_K-Series-Fresnel-Lens-12.php",
+   "tables": [
+    {
+     "t": "Model numbers",
+     "h": [
+      "Model No"
+     ],
+     "r": [
+      [
+       "FLXKB4CLR-FRNL12"
+      ],
+      [
+       "FLXK10CLR-FRNL12"
+      ],
+      [
+       "FLXK40CLR-FRNL12"
+      ],
+      [
+       "FLXMOTOK40-FRNL12"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fx-18-degree-fresnel-lens",
+   "name": "18 Degree Fresnel Lens",
+   "type": "Fresnel",
+   "fits": [
+    "fx-k10-color",
+    "fx-k40-color",
+    "fx-motok40",
+    "fx-motok10",
+    "fx-kb4-color"
+   ],
+   "src": "guide",
+   "sku": "FLXKB4CLR-FRNL18",
+   "desc": "18 Degree Fresnel Lens.",
+   "img": "https://fiilex.com/images/product/accessories/FLX-FRNL18/FLX-FRNL18_img02.jpg",
+   "url": "https://fiilex.com/products/Accessories_K-Series-Fresnel-Lens-18.php",
+   "tables": [
+    {
+     "t": "Model numbers",
+     "h": [
+      "Model No"
+     ],
+     "r": [
+      [
+       "FLXKB4CLR-FRNL18"
+      ],
+      [
+       "FLXK10CLR-FRNL18"
+      ],
+      [
+       "FLXK40CLR-FRNL18"
+      ],
+      [
+       "FLXMOTOK40-FRNL18"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fx-30-degree-fresnel-lens",
+   "name": "30 Degree Fresnel Lens",
+   "type": "Fresnel",
+   "fits": [
+    "fx-k10-color",
+    "fx-k40-color",
+    "fx-motok40",
+    "fx-motok10",
+    "fx-kb4-color"
+   ],
+   "src": "guide",
+   "sku": "FLXKB4CLR-FRNL30",
+   "desc": "30 Degree Fresnel Lens.",
+   "img": "https://fiilex.com/images/product/accessories/FLX-FRNL30/FLX-FRNL30_img02.jpg",
+   "url": "https://fiilex.com/products/Accessories_K-Series-Fresnel-Lens-30.php",
+   "tables": [
+    {
+     "t": "Model numbers",
+     "h": [
+      "Model No"
+     ],
+     "r": [
+      [
+       "FLXKB4CLR-FRNL30"
+      ],
+      [
+       "FLXK10CLR-FRNL30"
+      ],
+      [
+       "FLXK40CLR-FRNL30"
+      ],
+      [
+       "FLXMOTOK40-FRNL30"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fx-50-degree-fresnel-lens",
+   "name": "50 Degree Fresnel Lens",
+   "type": "Fresnel",
+   "fits": [
+    "fx-k10-color",
+    "fx-k40-color",
+    "fx-motok40",
+    "fx-motok10",
+    "fx-kb4-color"
+   ],
+   "src": "guide",
+   "sku": "FLXKB4CLR-FRNL50",
+   "desc": "50 Degree Fresnel Lens.",
+   "img": "https://fiilex.com/images/product/accessories/FLX-FRNL50/FLX-FRNL50_img02.jpg",
+   "url": "https://fiilex.com/products/Accessories_K-Series-Fresnel-Lens-50.php",
+   "tables": [
+    {
+     "t": "Model numbers",
+     "h": [
+      "Model No"
+     ],
+     "r": [
+      [
+       "FLXKB4CLR-FRNL50"
+      ],
+      [
+       "FLXK10CLR-FRNL50"
+      ],
+      [
+       "FLXK40CLR-FRNL50"
+      ],
+      [
+       "FLXMOTOK40-FRNL50"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fx-k10-heavy-diffusion",
+   "name": "K10 Heavy Diffusion",
+   "type": "Diffusion",
+   "fits": [
+    "fx-k10-color",
+    "fx-motok10"
+   ],
+   "src": "guide",
+   "sku": "FLXK10CLR-HEAVYDIFF",
+   "desc": "The Heavy Diffusion is an essential accessory for maximizing the flexibility of the K10 unit.",
+   "img": "https://fiilex.com/images/product/accessories/FLXK10CLR-LIGHTDIFF/FLXK10CLR-LIGHTDIFF_img01.jpg",
+   "url": "https://fiilex.com/products/Accessories_K10-HEAVYDIFF.php",
+   "full": [
+    "The Heavy Diffusion is an essential accessory for maximizing the flexibility of the K10 unit. This custom-designed diffusion easily slides onto the front of the lamp to soften the light output."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Size",
+     "13.4\" x 13.4\" x 1.26\" / 34.1cm x 34.1cm x 3.2cm"
+    ],
+    [
+     "Specifications",
+     "Weight",
+     "1.7lbs / 0.77kg"
+    ]
+   ]
+  },
+  {
+   "id": "fx-k10-honeycomb",
+   "name": "K10 Honeycomb",
+   "type": "Grid",
+   "fits": [
+    "fx-k10-color",
+    "fx-motok10"
+   ],
+   "src": "guide",
+   "sku": "FLXK10CLR-HONEYCOMB",
+   "desc": "The Honeycomb is an essential accessory for maximizing the flexibility of the K10 unit.",
+   "img": "https://fiilex.com/images/product/accessories/FLXK10CLR-HONEYCOMB/FLXK10CLR-HONEYCOMB_img01.jpg",
+   "url": "https://fiilex.com/products/Accessories_K10-HONEYCOMB.php",
+   "full": [
+    "The Honeycomb is an essential accessory for maximizing the flexibility of the K10 unit. This custom-designed honeycomb easily slides onto the front of the lamp, cutting out high angle light and reducing the beam angle to 10 degrees for more precise light spill control."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Size",
+     "13.4\" x 13.4\" x 2.18\" / 34.1cm x 34.1cm x 5.5cm"
+    ],
+    [
+     "Specifications",
+     "Weight",
+     "1.96lbs / 0.89kg"
+    ]
+   ]
+  },
+  {
+   "id": "fx-k10-d2-case",
+   "name": "K10 D2 Case",
+   "type": "Case",
+   "fits": [
+    "fx-k10-color"
+   ],
+   "src": "guide",
+   "sku": "FLXK10CLR-D2-CASE",
+   "desc": "The K10 D2 Case has a laser-cut foam interior designed to hold two K10 COLOR lights with lens attached as well as various accessories.",
+   "img": "https://fiilex.com/images/product/accessories/FLXK10CLR-D2-CASE/FLXK10CLR-D2-CASE_img01.jpg",
+   "url": "https://fiilex.com/products/Accessories_K10D2Case.php",
+   "full": [
+    "The K10 D2 Case has a laser-cut foam interior designed to hold two K10 COLOR lights with lens attached as well as various accessories."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Dimensions",
+     "31.1\" x 27.2\" x 34.8\" /"
+    ],
+    [
+     "Specifications",
+     "79cm x 69cm x 88.5cm",
+     "Kit Weight"
+    ],
+    [
+     "Specifications",
+     "96.3lbs / 43.7kg",
+     "Separator"
+    ],
+    [
+     "Specifications",
+     "Compatible with",
+     "K10 COLOR"
+    ]
+   ]
+  },
+  {
+   "id": "fx-k10-flush-truss-clamp-2-per-fixture",
+   "name": "K10 Flush Truss Clamp (2 per fixture)",
+   "type": "Rigging",
+   "fits": [
+    "fx-k10-color"
+   ],
+   "src": "guide",
+   "sku": "FLXK10CLR-FLUSHCLP-2PACK",
+   "desc": "The Fiilex K10 Flush Truss Clamp is a low-profile mounting solution offering secure, tool-free installation for truss systems.",
+   "img": "https://fiilex.com/images/product/accessories/FLXK10CLR-FLUSHCLP/FLXK10CLR-FLUSHCLP_img01.jpg",
+   "url": "https://fiilex.com/products/Accessories_K10FlushMount.php",
+   "full": [
+    "The Fiilex K10 Flush Truss Clamp is a low-profile mounting solution offering secure, tool-free installation for truss systems. Its flush design provides a clean appearance while maintaining strong grip strength and durability."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Dimensions (Single)",
+     "12.4\" x 1.4\" x 4.4\" /"
+    ],
+    [
+     "Specifications",
+     "31.5 x 3.4 x 11.2 cm",
+     "Weight (Single)"
+    ],
+    [
+     "Specifications",
+     "1.3 lb / 0.6 Kg",
+     "Separator"
+    ],
+    [
+     "Specifications",
+     "Items Included",
+     "K10 Flush Truss Clamp (2 per fixture)"
+    ],
+    [
+     "Specifications",
+     "Compatible with",
+     "K10 COLOR"
+    ]
+   ]
+  },
+  {
+   "id": "fx-k10-motoyoke",
+   "name": "K10 Motoyoke",
+   "type": "Rigging",
+   "fits": [
+    "fx-k10-color",
+    "fx-motok10"
+   ],
+   "src": "guide",
+   "sku": "FLXK10CLR-MOTOYOKE",
+   "desc": "The K10 Moto Yoke is a versatile accessory designed to enhance the flexibility of the K10 unit.",
+   "img": "https://fiilex.com/images/product/accessories/K10MOTOYOKE/K10MOTOYOKE_img01.jpg",
+   "url": "https://fiilex.com/products/Accessories_K10Motoyoke.php",
+   "full": [
+    "The K10 Moto Yoke is a versatile accessory designed to enhance the flexibility of the K10 unit. This motorized yoke provides smooth 540° pan / 300° tilt with 16-bit control, allowing precise fixture positioning without manual adjustment. With quiet operation and seamless DMX integration, it offers reliable control for studios, stages, and installations."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Dimensions",
+     "24.5\" x 20.6\" x 9.6\" /"
+    ],
+    [
+     "Specifications",
+     "62.3 x 52.3 x 24.4 cm",
+     "Weight"
+    ],
+    [
+     "Specifications",
+     "27.6lb / 12.5 Kg",
+     "Separator"
+    ],
+    [
+     "Specifications",
+     "Items Included",
+     "K10 Motoyoke"
+    ],
+    [
+     "Specifications",
+     "Compatible with",
+     "K10 COLOR"
+    ]
+   ]
+  },
+  {
+   "id": "fx-k10-snapbag",
+   "name": "K10 Snapbag",
+   "type": "Softbox",
+   "fits": [
+    "fx-k10-color",
+    "fx-motok10"
+   ],
+   "src": "guide",
+   "sku": "FLXK10CLR-SNAPBAG",
+   "desc": "A compact square softbox designed to diffuse light from K10 COLOR fixtures, delivering softer and more even illumination.",
+   "img": "https://fiilex.com/images/product/accessories/K10-SNAPBAG/K10-SNAPBAG_img01.jpg",
+   "url": "https://fiilex.com/products/Accessories_K10_Softbox.php",
+   "full": [
+    "A compact square softbox designed to diffuse light from K10 COLOR fixtures, delivering softer and more even illumination. A Soft Grid is also available for directional control.",
+    "An accessory for the K10 that narrows light spread while maintaining soft diffusion, ideal for precise lighting control with K10 COLOR."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Grid Depth",
+     "2” / 5.1cm"
+    ]
+   ],
+   "tables": [
+    {
+     "t": "Model numbers",
+     "h": [
+      "Model No"
+     ],
+     "r": [
+      [
+       "FLXK10CLR-SNAPBAG"
+      ],
+      [
+       "FLXQ10CLR-SPRG1"
+      ],
+      [
+       "FLXK10CLR-SNAPBAG-GRID"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fx-k40-heavy-diffusion",
+   "name": "K40 Heavy Diffusion",
+   "type": "Diffusion",
+   "fits": [
+    "fx-k40-color",
+    "fx-motok40"
+   ],
+   "src": "guide",
+   "sku": "FLXK40CLR-HEAVYDIFF",
+   "desc": "The Heavy Diffusion is an essential accessory for maximizing the flexibility of the K40 unit.",
+   "img": "https://fiilex.com/images/product/accessories/K40-HEAVYDIFF/FLXK40CLR-HEAVYDIFF_img01.jpg",
+   "url": "https://fiilex.com/products/Accessories_K40-HEAVYDIFF.php",
+   "full": [
+    "The Heavy Diffusion is an essential accessory for maximizing the flexibility of the K40 unit. This custom-designed diffusion easily slides onto the front of the lamp to soften the light output."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Beam Angle",
+     "90°"
+    ],
+    [
+     "Specifications",
+     "Size",
+     "24\" x 24\" x 1.26\" / 61cm x 61cm x 3.2cm"
+    ],
+    [
+     "Specifications",
+     "Weight",
+     "3.7lbs / 1.7kg"
+    ]
+   ],
+   "tables": [
+    {
+     "t": "Model numbers",
+     "h": [
+      "Model No"
+     ],
+     "r": [
+      [
+       "FLXK40CLR-HEAVYDIFF"
+      ],
+      [
+       "FLXMOTOK40-HEAVYDIFF"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fx-k40-honeycomb",
+   "name": "K40 Honeycomb",
+   "type": "Grid",
+   "fits": [
+    "fx-k40-color",
+    "fx-motok40"
+   ],
+   "src": "guide",
+   "sku": "FLXK40CLR-HONEYCOMB",
+   "desc": "The Honeycomb is an essential accessory for maximizing the flexibility of the K40 unit.",
+   "img": "https://fiilex.com/images/product/accessories/K40-HONEYCOMB/K40-HONEYCOMB_img01.jpg",
+   "url": "https://fiilex.com/products/Accessories_K40-HONEYCOMB.php",
+   "full": [
+    "The Honeycomb is an essential accessory for maximizing the flexibility of the K40 unit. This custom-designed honeycomb easily slides onto the front of the lamp, cutting out high angle light and reducing the beam angle to 10 degrees for more precise light spill control."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Size",
+     "24\" x 24\" x 2.8\" / 61cm x 61cm x 7.2cm"
+    ],
+    [
+     "Specifications",
+     "Weight",
+     "6.4lbs / 2.9kg"
+    ]
+   ],
+   "tables": [
+    {
+     "t": "Model numbers",
+     "h": [
+      "Model No"
+     ],
+     "r": [
+      [
+       "FLXK40CLR-HONEYCOMB"
+      ],
+      [
+       "FLXMOTOK40-HONEYCOMB"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fx-k40-light-diffusion",
+   "name": "K40 Light Diffusion",
+   "type": "Diffusion",
+   "fits": [
+    "fx-k40-color",
+    "fx-motok40"
+   ],
+   "src": "guide",
+   "sku": "FLXK40CLR-LIGHTDIFF",
+   "desc": "The Light Diffusion is an essential accessory for adding a touch of refinement to your K40 unit.",
+   "img": "https://fiilex.com/images/product/accessories/K40-LIGHTDIFF/K40-LIGHTDIFF_img01.jpg",
+   "url": "https://fiilex.com/products/Accessories_K40-LIGHTDIFF.php",
+   "full": [
+    "The Light Diffusion is an essential accessory for adding a touch of refinement to your K40 unit. This diffusion easily slides onto the front of the lamp, gently smoothing the light output while maintaining its natural punch and clarity."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Beam Angle",
+     "28°"
+    ],
+    [
+     "Specifications",
+     "Size",
+     "24\" x 24\" x 1.26\" / 61cm x 61cm x 3.2cm"
+    ],
+    [
+     "Specifications",
+     "Weight",
+     "3.7lbs / 1.7kg"
+    ]
+   ],
+   "tables": [
+    {
+     "t": "Model numbers",
+     "h": [
+      "Model No"
+     ],
+     "r": [
+      [
+       "FLXK40CLR-LIGHTDIFF"
+      ],
+      [
+       "FLXMOTOK40-LIGHTDIFF"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fx-k40-flush-truss-clamp-2-pack",
+   "name": "K40 Flush Truss Clamp (2-Pack)",
+   "type": "Rigging",
+   "fits": [
+    "fx-k40-color"
+   ],
+   "src": "guide",
+   "sku": "FLXK40CLR-FLUSHCLP-2PACK",
+   "desc": "The Fiilex K40 Flush Truss Clamp is a low-profile mounting solution offering secure, tool-free installation for truss systems.",
+   "img": "https://fiilex.com/images/product/accessories/FLXK40CLR-FLUSHCLP/FLXK40CLR-FLUSHCLP_img01.jpg",
+   "url": "https://fiilex.com/products/Accessories_K40FlushMount.php",
+   "full": [
+    "The Fiilex K40 Flush Truss Clamp is a low-profile mounting solution offering secure, tool-free installation for truss systems. Its flush design provides a clean appearance while maintaining strong grip strength and durability."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Dimensions (Single)",
+     "24\" x 3.7\" x 1.4\" /"
+    ],
+    [
+     "Specifications",
+     "61 x 9.5 x 3.6 cm",
+     "Weight (Single)"
+    ],
+    [
+     "Specifications",
+     "3.3 lb / 1.5 Kg",
+     "Quick Start Guide"
+    ]
+   ]
+  },
+  {
+   "id": "fx-k40-snapbag",
+   "name": "K40 Snapbag",
+   "type": "Softbox",
+   "fits": [
+    "fx-k40-color",
+    "fx-motok40"
+   ],
+   "src": "guide",
+   "sku": "FLXK40CLR-SNAPBAG",
+   "desc": "A square softbox that diffuses light from K40 COLOR and MOTOK40 fixtures for softer, more even illumination.",
+   "img": "https://fiilex.com/images/product/accessories/K40-SNAPBAG/K40-SNAPBAG_img01.jpg",
+   "url": "https://fiilex.com/products/Accessories_K40_Softbox.php",
+   "full": [
+    "A square softbox that diffuses light from K40 COLOR and MOTOK40 fixtures for softer, more even illumination. A Soft Grid is also available for added control.",
+    "Soft Grid that narrows beam spread while maintaining soft, diffused light. Designed for precise light control with K40 COLOR and MOTOK40 fixtures."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Grid Depth",
+     "2” / 5.1cm"
+    ]
+   ],
+   "tables": [
+    {
+     "t": "Model numbers",
+     "h": [
+      "Model No"
+     ],
+     "r": [
+      [
+       "FLXK40CLR-SNAPBAG"
+      ],
+      [
+       "FLXMOTOK40-SNAPBAG"
+      ],
+      [
+       "FLXQ10CLR-SPRG1"
+      ],
+      [
+       "FLXK40CLR-SNAPBAG-GRID"
+      ],
+      [
+       "FLXMOTOK40-SNAPBAG-GRID"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fx-p3-k4-case-4-lights",
+   "name": "P3 K4 Case (4 lights)",
+   "type": "Case",
+   "fits": [
+    "fx-p3-color"
+   ],
+   "src": "guide",
+   "sku": "FLXP3-K4-CASE",
+   "desc": "The P3 K4 Case has a laser-cut foam interior designed to hold four P3 COLOR lights as well as various accessories.",
+   "img": "https://fiilex.com/images/product/accessories/FLXP3-K4-CASE/FLXP3-K4-CASE_img01.jpg",
+   "url": "https://fiilex.com/products/Accessories_K4Case.php",
+   "full": [
+    "The P3 K4 Case has a laser-cut foam interior designed to hold four P3 COLOR lights as well as various accessories. The foam can accommodate a Dome Diffuser, 20° Fresnel, and Fresnel Snoot for each P3. Additional accessories can be stored in the central compartment, or the zippered pockets in the case’s lid.",
+    "Other features include wheels and a telescopic handle for easy portability, as well as padlock holes for secure travel."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Dimensions",
+     "24.0\" x 16.0\" x 10.1\" /"
+    ],
+    [
+     "Specifications",
+     "60.9cm x 40.6cm x 25.6cm",
+     "Kit Weight"
+    ],
+    [
+     "Specifications",
+     "16.2lbs / 7.3kg",
+     "Separator"
+    ],
+    [
+     "Specifications",
+     "P3 COLOR + Accessories »",
+     "FLXP3CLR"
+    ],
+    [
+     "Specifications",
+     "FLXP3CLR-DOME1S",
+     "FLXP3CLR-FRNL20"
+    ],
+    [
+     "Specifications",
+     "FLXP3CLR-SNOOTF20",
+     "FLXPSU-DCJ2C-DTAPBRL"
+    ],
+    [
+     "Specifications",
+     "FLXPSU-DCJ96S-DTAPBRL",
+     "FLXG6CLR-PSU-VMOUNT-BABY"
+    ],
+    [
+     "Specifications",
+     "FLXCNTL-TRRS2XLR5",
+     "FLXG3CLR-DCJ6-BRLBRL"
+    ]
+   ],
+   "tables": [
+    {
+     "t": "Model numbers",
+     "h": [
+      "Model No"
+     ],
+     "r": [
+      [
+       "FLXP3CLR-DOME1S"
+      ],
+      [
+       "FLXP3CLR-FRNL20"
+      ],
+      [
+       "FLXP3CLR-SNOOTF20"
+      ],
+      [
+       "FLXPSU-DCJ2C-DTAPBRL"
+      ],
+      [
+       "FLXPSU-DCJ96S-DTAPBRL"
+      ],
+      [
+       "FLXG6CLR-PSU-VMOUNT-BABY"
+      ],
+      [
+       "FLXCNTL-TRRS2XLR5"
+      ],
+      [
+       "FLXG3CLR-DCJ6-BRLBRL"
+      ],
+      [
+       "FLXP3CLR-SPRG1"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fx-locking-dmx-adapter-trrs-to-xlr5",
+   "name": "Locking DMX Adapter TRRS to XLR5",
+   "type": "Control",
+   "fits": [
+    "fx-g3-color",
+    "fx-q3-color"
+   ],
+   "src": "guide",
+   "sku": "FLXG3CLR-TRRS2XLR5",
+   "desc": "This DMX adapter attaches to the yoke of compatible Fiilex LED fixtures.",
+   "img": "https://fiilex.com/images/product/accessories/FLXG3CLR-TRRS2XLR5/FLXG3CLR-TRRS2XLR5_img01.jpg",
+   "url": "https://fiilex.com/products/Accessories_Locking_DMX_Adapter.php",
+   "full": [
+    "This DMX adapter attaches to the yoke of compatible Fiilex LED fixtures. The adapter splits into both male and female XLR5 connectors, allowing the fixture to be daisy-chained in a series of DMX controlled lights."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Fixture Connector",
+     "TRRS (DMX in & out)"
+    ],
+    [
+     "Specifications",
+     "DMX Breakout Connectors",
+     "XLR5 male & female"
+    ]
+   ],
+   "feat": [
+    [
+     "",
+     "Sends DMX in and out through single TRRS connection"
+    ],
+    [
+     "",
+     "Attaches securely via screws to fixture yoke"
+    ]
+   ],
+   "tables": [
+    {
+     "t": "Model numbers",
+     "h": [
+      "Model No"
+     ],
+     "r": [
+      [
+       "FLXG3CLR-TRRS2XLR5"
+      ],
+      [
+       "FLXQ3CLR-TRRS2XLR5"
+      ],
+      [
+       "FLXRPU-TRRS2XLR5"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fx-matrix-fresnel-lens-18deg",
+   "name": "Matrix Fresnel Lens 18deg",
+   "type": "Fresnel",
+   "fits": [
+    "fx-quad-color",
+    "fx-motoquad",
+    "fx-matrix-color"
+   ],
+   "src": "guide",
+   "sku": "FLXMXCLR-FRNL18",
+   "desc": "LED fixtures to focus light output for maximum forward punch.",
+   "img": "https://fiilex.com/images/product/accessories/FLXMX-FRNL18/FLXMX-FRNL18_img01.jpg",
+   "url": "https://fiilex.com/products/Accessories_Matrix_18degreeFresnel.php",
+   "full": [
+    "LED fixtures to focus light output for maximum forward punch. As the name implies, the Fresnel narrows light output to 18°, increasing the center intensity by 350%. (Quad fixtures require four Matrix 18° Fresnels.)"
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Size",
+     "9.4\" x 9.4\" x 2.3\" / 23.8cm x 23.8cm x 5.8cm"
+    ],
+    [
+     "Specifications",
+     "Beam Angle",
+     "18°"
+    ],
+    [
+     "Specifications",
+     "Weight",
+     "2.54lbs / 1.15Kg"
+    ],
+    [
+     "Specifications",
+     "Center Lux Increase",
+     "3.5x"
+    ],
+    [
+     "Specifications",
+     "Material",
+     "Acrylic"
+    ]
+   ],
+   "feat": [
+    [
+     "",
+     "Increase light intensity by 350%"
+    ],
+    [
+     "",
+     "Easy-to-attach durable design"
+    ]
+   ]
+  },
+  {
+   "id": "fx-matrix-color-barndoor-4-leaf",
+   "name": "Matrix COLOR Barndoor 4 Leaf",
+   "type": "Barn doors",
+   "fits": [
+    "fx-matrix-color"
+   ],
+   "src": "guide",
+   "sku": "FLXMXCLR-BD4",
+   "desc": "Matrix COLOR Barndoor 4 Leaf.",
+   "img": "https://fiilex.com/images/product/accessories/FLXMX-BD4/FLXMX-BD4_img01.jpg",
+   "url": "https://fiilex.com/products/Accessories_Matrix_Barndoor.php",
+   "specs": [
+    [
+     "Specifications",
+     "Size",
+     "11.3\" x 11.3\" x 6.9\" / 286mm x 286mm x 176mm"
+    ],
+    [
+     "Specifications",
+     "Weight",
+     "1.0lbs / 0.47kg"
+    ]
+   ],
+   "feat": [
+    [
+     "",
+     "Sturdy construction"
+    ],
+    [
+     "",
+     "Cuts and shapes Matrix output"
+    ]
+   ]
+  },
+  {
+   "id": "fx-matrix-fresnel-lens-30deg",
+   "name": "Matrix Fresnel Lens 30deg",
+   "type": "Fresnel",
+   "fits": [
+    "fx-quad-color",
+    "fx-motoquad",
+    "fx-matrix-color"
+   ],
+   "src": "guide",
+   "sku": "FLXMXCLR-FRNL30",
+   "desc": "The Matrix Fresnel Lens 30deg is a useful tool for getting the most out of the Fiilex Matrix multi-source light.",
+   "img": "https://fiilex.com/images/product/accessories/FLXMX-FRNL30/FLXMX-FRNL30_img01.jpg",
+   "url": "https://fiilex.com/products/Accessories_Matrix_Fresnel.php",
+   "full": [
+    "The Matrix Fresnel Lens 30deg is a useful tool for getting the most out of the Fiilex Matrix multi-source light. This specially-designed fresnel lens clips easily onto the front of the Matrix's LED arrays. By narrowing the beam angle of the light to 30°, the fresnel increases center lux by a factor of 2.5, significantly enhancing the intensity and throw of the Matrix fixture."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Size",
+     "7.4\" x 7.3\" / 19cm x 19cm"
+    ],
+    [
+     "Specifications",
+     "Beam Angle",
+     "30°"
+    ],
+    [
+     "Specifications",
+     "Weight",
+     "0.6lbs / 0.27kg"
+    ],
+    [
+     "Specifications",
+     "Center Lux Increase",
+     "2.5x"
+    ],
+    [
+     "Specifications",
+     "Material",
+     "Acrylic"
+    ]
+   ],
+   "feat": [
+    [
+     "",
+     "Increases light intensity by 2.5x"
+    ],
+    [
+     "",
+     "Unique multi-source design"
+    ],
+    [
+     "",
+     "Easy to attach"
+    ]
+   ]
+  },
+  {
+   "id": "fx-p3-octa-2",
+   "name": "P3 OCTA 2",
+   "type": "Softbox",
+   "fits": [
+    "fx-p3-color"
+   ],
+   "src": "guide",
+   "sku": "FLXP3CLR-OCTA2",
+   "desc": "The P3 OCTA 2 is an octagonal softbox designed to diffuse the output of the P3 COLOR LED Fresnel.",
+   "img": "https://fiilex.com/images/product/accessories/FLXP3-OCTA2/FLXP3-OCTA2_img01.jpg",
+   "url": "https://fiilex.com/products/Accessories_Octa2_Softbox.php",
+   "full": [
+    "The P3 OCTA 2 is an octagonal softbox designed to diffuse the output of the P3 COLOR LED Fresnel. The Octa 2 includes two different levels of diffusion as well as a convenient carrying bag. The softbox requires the 3” Speed Ring, which is sold separately. A Soft Grid accessory is also available.",
+    "The P3 OCTA 2 Soft Grid is designed to reduce the spread of the Octa 2 Softbox’s output while retaining the softening effect of its diffusion."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Softbox Width",
+     "21.7” / 55cm"
+    ]
+   ],
+   "feat": [
+    [
+     "",
+     "Premium fabric and rods for high durability"
+    ],
+    [
+     "",
+     "Two levels of diffusion: half and full stop"
+    ],
+    [
+     "",
+     "Convenient carrying bag"
+    ]
+   ],
+   "tables": [
+    {
+     "t": "Model numbers",
+     "h": [
+      "Model No"
+     ],
+     "r": [
+      [
+       "FLXP3CLR-OCTA2"
+      ],
+      [
+       "FLXP3CLR-SPRG1"
+      ],
+      [
+       "FLXP3CLR-OCTA2-GRID"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fx-q5-octa-3",
+   "name": "Q5 OCTA 3",
+   "type": "Softbox",
+   "fits": [
+    "fx-q5-color"
+   ],
+   "src": "guide",
+   "sku": "FLXQ5CLR-OCTA3",
+   "desc": "The Q5 OCTA 3 is an octagonal softbox designed to diffuse the output of the Q5 COLOR LED Fresnel.",
+   "img": "https://fiilex.com/images/product/accessories/FLXQ5-OCTA3/FLXQ5-OCTA3_img01.jpg",
+   "url": "https://fiilex.com/products/Accessories_Octa3_Softbox.php",
+   "full": [
+    "The Q5 OCTA 3 is an octagonal softbox designed to diffuse the output of the Q5 COLOR LED Fresnel. The Octa 3 includes two different levels of diffusion as well as a convenient carrying bag. The softbox requires the 5” Speed Ring, which is sold separately. A Soft Grid accessory is also available.",
+    "The Q5 OCTA 3 Soft Grid is designed to reduce the spread of the Octa 3 Softbox’s output while retaining the softening effect of its diffusion."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Softbox Width",
+     "33.5” / 85cm"
+    ]
+   ],
+   "feat": [
+    [
+     "",
+     "Premium fabric and rods for high durability"
+    ],
+    [
+     "",
+     "Two levels of diffusion: half and full stop"
+    ],
+    [
+     "",
+     "Convenient carrying bag"
+    ]
+   ],
+   "tables": [
+    {
+     "t": "Model numbers",
+     "h": [
+      "Model No"
+     ],
+     "r": [
+      [
+       "FLXQ5CLR-OCTA3"
+      ],
+      [
+       "FLXQ5CLR-SPRG1"
+      ],
+      [
+       "FLXQ5CLR-OCTA3-GRID"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fx-octa-4-softbox",
+   "name": "OCTA 4 Softbox",
+   "type": "Softbox",
+   "fits": [
+    "fx-q8-color",
+    "fx-matrix-color"
+   ],
+   "src": "guide",
+   "sku": "FLXQ8CLR-OCTA4",
+   "desc": "The OCTA 4 Softbox is an octagonal softbox designed to diffuse the output of the Fiilex fixtures.",
+   "img": "https://fiilex.com/images/product/accessories/FLXQ8-OCTA4/FLXQ8-OCTA4_img01.jpg",
+   "url": "https://fiilex.com/products/Accessories_Octa4_Softbox.php",
+   "full": [
+    "The OCTA 4 Softbox is an octagonal softbox designed to diffuse the output of the Fiilex fixtures. The OCTA 4 includes two different levels of diffusion as well as a convenient carrying bag. Compatible Speed Rings are sold separately. A Soft Grid accessory is also available.",
+    "The OCTA 4 Soft Grid is designed to reduce the spread of the OCTA 4 Softbox’s output while retaining the softening effect of its diffusion."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Softbox Width",
+     "42.5” / 108cm"
+    ]
+   ],
+   "feat": [
+    [
+     "",
+     "Premium fabric and rods for high durability"
+    ],
+    [
+     "",
+     "Two levels of diffusion: half and full stop"
+    ],
+    [
+     "",
+     "Convenient carrying bag"
+    ]
+   ],
+   "tables": [
+    {
+     "t": "Model numbers",
+     "h": [
+      "Model No"
+     ],
+     "r": [
+      [
+       "FLXQ8CLR-OCTA4"
+      ],
+      [
+       "FLXQ8CLR-SPRG1"
+      ],
+      [
+       "FLXQ9CLR-SPRG1"
+      ],
+      [
+       "FLXMXCLR-SPRG1"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fx-q10-octa-5",
+   "name": "Q10 OCTA 5",
+   "type": "Softbox",
+   "fits": [
+    "fx-q10-color"
+   ],
+   "src": "guide",
+   "sku": "FLXQ10CLR-OCTA5",
+   "desc": "The Q10 OCTA 5 is an octagonal softbox designed to diffuse the output of the Q10 COLOR-LR LED fixtures.",
+   "img": "https://fiilex.com/images/product/accessories/FLXQ10-OCTA5/FLXQ10-OCTA5_img01.jpg",
+   "url": "https://fiilex.com/products/Accessories_Octa5_Softbox.php",
+   "full": [
+    "The Q10 OCTA 5 is an octagonal softbox designed to diffuse the output of the Q10 COLOR-LR LED fixtures. The Octa 5 includes two different levels of diffusion as well as a convenient carrying bag. The softbox requires the 10” Speed Ring, which is sold separately. A Soft Grid accessory is also available.",
+    "The Q10 OCTA 5 Soft Grid is designed to reduce the spread of the Octa 5 Softbox’s output while retaining the softening effect of its diffusion."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Softbox Width",
+     "55.1\" / 140cm"
+    ]
+   ],
+   "feat": [
+    [
+     "",
+     "Premium fabric and rods for high durability"
+    ],
+    [
+     "",
+     "Two levels of diffusion: half and full stop"
+    ],
+    [
+     "",
+     "Convenient carrying bag"
+    ]
+   ],
+   "tables": [
+    {
+     "t": "Model numbers",
+     "h": [
+      "Model No"
+     ],
+     "r": [
+      [
+       "FLXQ10CLR-OCTA5"
+      ],
+      [
+       "FLXQ10CLR-SPRG1"
+      ],
+      [
+       "FLXQ10CLR-OCTA5-GRID"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fx-p3-dome-diffuser-1-stop",
+   "name": "P3 Dome Diffuser 1-Stop",
+   "type": "Diffusion",
+   "fits": [
+    "fx-p3-color",
+    "fx-p180s"
+   ],
+   "src": "guide",
+   "sku": "FLXP3CLR-DOME1S",
+   "desc": "This diffuser attaches easily via magnets to spread and soften the output of compatible lights.",
+   "img": "https://fiilex.com/images/product/accessories/FLXP3-DOME1S/FLXP3-DOME1S_img01.jpg",
+   "url": "https://fiilex.com/products/Accessories_P3DomeDiffuser.php",
+   "full": [
+    "This diffuser attaches easily via magnets to spread and soften the output of compatible lights. Brightness is reduced by approximately one stop."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Diameter",
+     "3\""
+    ],
+    [
+     "Specifications",
+     "Brightness Reduction",
+     "one stop"
+    ]
+   ],
+   "feat": [
+    [
+     "",
+     "Easy to attach via magnetic mounts"
+    ],
+    [
+     "",
+     "Creates wider, softer beam of light"
+    ]
+   ]
+  },
+  {
+   "id": "fx-p3-fresnel-lens-20deg",
+   "name": "P3 Fresnel Lens 20deg",
+   "type": "Fresnel",
+   "fits": [
+    "fx-p3-color"
+   ],
+   "src": "guide",
+   "sku": "FLXP3CLR-FRNL20-BK",
+   "desc": "The P3 Fresnel Lens 20deg snaps magnetically to compatible Fiilex lights.",
+   "img": "https://fiilex.com/images/product/accessories/FLXP3-FRNL20/FLXP3-FRNL20_img01.jpg",
+   "url": "https://fiilex.com/products/Accessories_P3FresnelLens20deg.php",
+   "full": [
+    "The P3 Fresnel Lens 20deg snaps magnetically to compatible Fiilex lights. It narrows the beam angle down to 20°, increasing intensity by over 3x."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Diameter",
+     "3\""
+    ]
+   ],
+   "feat": [
+    [
+     "",
+     "Easy to attach via magnets"
+    ],
+    [
+     "",
+     "Triples light intensity"
+    ]
+   ],
+   "tables": [
+    {
+     "t": "Model numbers",
+     "h": [
+      "Model No"
+     ],
+     "r": [
+      [
+       "FLXP3CLR-FRNL20-BK"
+      ],
+      [
+       "FLXP3CLR-FRNL20-WH"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fx-p3-fresnel-lens-20deg-snoot",
+   "name": "P3 Fresnel Lens 20deg Snoot",
+   "type": "Grid",
+   "fits": [
+    "fx-p3-color"
+   ],
+   "src": "guide",
+   "sku": "FLXP3CLR-SNOOTF20-BK",
+   "for": [
+    "fx-p3-fresnel-lens-20deg"
+   ],
+   "desc": "The P3 Fresnel Lens 20deg Snoot attaches to the P3 COLOR's 20° Fresnel to limit light spill.",
+   "img": "https://fiilex.com/images/product/accessories/FLXP3-SNOOTF20/FLXP3-SNOOTF20_img01.jpg",
+   "url": "https://fiilex.com/products/Accessories_P3FresnelSnoot.php",
+   "full": [
+    "The P3 Fresnel Lens 20deg Snoot attaches to the P3 COLOR's 20° Fresnel to limit light spill."
+   ],
+   "tables": [
+    {
+     "t": "Model numbers",
+     "h": [
+      "Model No"
+     ],
+     "r": [
+      [
+       "FLXP3CLR-SNOOTF20-BK"
+      ],
+      [
+       "FLXP3CLR-SNOOTF20-GR"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fx-185w-v-mount-psu",
+   "name": "185W V-Mount PSU",
+   "type": "Power",
+   "fits": [
+    "fx-g6-color",
+    "fx-q5-color",
+    "fx-q6-color"
+   ],
+   "src": "guide",
+   "sku": "FLXG6CLR-PSU-185V",
+   "desc": "185W V-Mount PSU.",
+   "img": "https://fiilex.com/images/product/accessories/FLXPSU/FLXPSU-185V_img01.jpg",
+   "url": "https://fiilex.com/products/Accessories_PSU185W.php",
+   "specs": [
+    [
+     "Specifications",
+     "AC Input plug",
+     "US plug (Edison type) / EU plug (C type) /"
+    ],
+    [
+     "Specifications",
+     "UK plug (G type) / AU plug (I type)",
+     "DC Output"
+    ],
+    [
+     "Specifications",
+     "XLR-3 Female CONN",
+     "AC Input Cord Length"
+    ],
+    [
+     "Specifications",
+     "2 ft / 60cm",
+     "Input Voltage"
+    ],
+    [
+     "Specifications",
+     "48V ⎓ 3.9A MAX",
+     "Dimensions"
+    ],
+    [
+     "Specifications",
+     "3.3lbs / 1.5kg",
+     "Separator"
+    ],
+    [
+     "Specifications",
+     "Items Included",
+     "(1) 185W V-Mount PSU"
+    ],
+    [
+     "Specifications",
+     "Compatible with",
+     "G6 COLOR"
+    ],
+    [
+     "Specifications",
+     "Q6 COLOR",
+     "Q5 COLOR"
+    ]
+   ],
+   "tables": [
+    {
+     "t": "Model numbers",
+     "h": [
+      "Model No"
+     ],
+     "r": [
+      [
+       "FLXG6CLR-PSU-185V"
+      ],
+      [
+       "FLXQ6CLR-PSU-185V"
+      ],
+      [
+       "FLXPSU-185V"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fx-90w-v-mount-psu",
+   "name": "90W V-Mount PSU",
+   "type": "Power",
+   "fits": [
+    "fx-g3-color",
+    "fx-q3-color",
+    "fx-p3-color"
+   ],
+   "src": "guide",
+   "sku": "FLXG3CLR-PSU-90V",
+   "desc": "90W V-Mount PSU.",
+   "img": "https://fiilex.com/images/product/accessories/FLXPSU/FLXPSU-90V_img01.jpg",
+   "url": "https://fiilex.com/products/Accessories_PSU90W.php",
+   "specs": [
+    [
+     "Specifications",
+     "AC Input plug",
+     "US plug (B type) / EU plug (E type) /"
+    ],
+    [
+     "Specifications",
+     "UK plug (G type) / AU plug (D type)",
+     "DC Output"
+    ],
+    [
+     "Specifications",
+     "2.5 mm Barrel Plug (2.5x5.5)",
+     "AC Input Cord Length"
+    ],
+    [
+     "Specifications",
+     "6 ft / 180cm",
+     "DC Output Cord Length"
+    ],
+    [
+     "Specifications",
+     "1 ft / 35cm",
+     "Input Voltage"
+    ],
+    [
+     "Specifications",
+     "100-240V ~1.5A 50-60Hz",
+     "Output Voltage"
+    ],
+    [
+     "Specifications",
+     "19V ⎓ 4.74A MAX",
+     "Dimensions"
+    ],
+    [
+     "Specifications",
+     "1.1 lbs / 0.5kg",
+     "Separator"
+    ],
+    [
+     "Specifications",
+     "Items Included",
+     "(1) 90W V-Mount PSU"
+    ],
+    [
+     "Specifications",
+     "Compatible with",
+     "G3 COLOR"
+    ],
+    [
+     "Specifications",
+     "Q3 COLOR",
+     "P3 COLOR"
+    ]
+   ],
+   "tables": [
+    {
+     "t": "Model numbers",
+     "h": [
+      "Model No"
+     ],
+     "r": [
+      [
+       "FLXG3CLR-PSU-90V"
+      ],
+      [
+       "FLXQ3CLR-PSU-90V"
+      ],
+      [
+       "FLXPSU-90V"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fx-recessed-trim-4-opening-narrow-lens",
+   "name": "Recessed Trim, 4\" opening — Narrow lens",
+   "type": "Rigging",
+   "fits": [
+    "fx-q3-color",
+    "fx-p3-color"
+   ],
+   "src": "guide",
+   "sku": "FLXQ3CLR-REC4NARROW",
+   "desc": "The Recessed Lens accessory enables the easy installation of the fixture as a recessed ceiling fixture.",
+   "img": "https://fiilex.com/images/product/accessories/FLXQ3CLR-REC4NARROW/FLXQ3CLR-REC4NARROW_img01.jpg",
+   "url": "https://fiilex.com/products/Accessories_RecessedLens_Narrow.php",
+   "full": [
+    "The Recessed Lens accessory enables the easy installation of the fixture as a recessed ceiling fixture. Clamps hold the recessed trim in place and support the weight of the mounted fixture. The accessory is designed for use on thin plywood, down to 1/5\", with included blocks to add the necessary tension. The Narrow version of the Recessed Lens focuses the fixture’s output into a concentrated beam. A",
+    "(1) Recessed Trim Accessory, 4″ Opening, Narrow (manufactured after 09/2025)"
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Recommended Cut Diameter",
+     "4 1/4\" - 4 5/8\""
+    ],
+    [
+     "Specifications",
+     "Board Thickness",
+     "1/5\" - 1/2\""
+    ]
+   ],
+   "tables": [
+    {
+     "t": "Model numbers",
+     "h": [
+      "Model No"
+     ],
+     "r": [
+      [
+       "FLXQ3CLR-REC4NARROW"
+      ],
+      [
+       "FLXP3CLR-REC4NARROW"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fx-recessed-trim-4-opening-wide-diffuser",
+   "name": "Recessed Trim, 4\" opening — Wide diffuser",
+   "type": "Diffusion",
+   "fits": [
+    "fx-q3-color",
+    "fx-p3-color"
+   ],
+   "src": "guide",
+   "sku": "FLXQ3CLR-REC4WIDE",
+   "desc": "The Recessed Lens accessory enables the easy installation of the fixture as a recessed ceiling fixture.",
+   "img": "https://fiilex.com/images/product/accessories/FLXQ3CLR-REC4WIDE/FLXQ3CLR-REC4WIDE_img01.jpg",
+   "url": "https://fiilex.com/products/Accessories_RecessedLens_Wide.php",
+   "full": [
+    "The Recessed Lens accessory enables the easy installation of the fixture as a recessed ceiling fixture. Clamps hold the recessed trim in place and support the weight of the mounted fixture. The accessory is designed for use on thin plywood, down to 1/5\", with included blocks to add the necessary tension. The Wide version of the Recessed Lens uses a diffuser to spread and soften the fixture’s output. A",
+    "(1) Recessed Trim Accessory, 4″ Opening, Wide (manufactured after 09/2025)"
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Recommended Cut Diameter",
+     "4 1/4\" - 4 5/8\""
+    ],
+    [
+     "Specifications",
+     "Board Thickness",
+     "1/5\" - 1/2\""
+    ]
+   ],
+   "tables": [
+    {
+     "t": "Model numbers",
+     "h": [
+      "Model No"
+     ],
+     "r": [
+      [
+       "FLXQ3CLR-REC4WIDE"
+      ],
+      [
+       "FLXP3CLR-REC4WIDE"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fx-surface-mount-trim-accessory-3-opening",
+   "name": "Surface Mount Trim Accessory, 3\" Opening",
+   "type": "Rigging",
+   "fits": [
+    "fx-q3-color",
+    "fx-p3-color"
+   ],
+   "src": "guide",
+   "sku": "FLXQ3CLR-SURFMNT3",
+   "desc": "The surface mount accessory lets you quickly and safely mount the fixture in any orientation on a flat surface.",
+   "img": "https://fiilex.com/images/product/accessories/FLXP3CLR-SURFMNT3/FLXP3CLR-SURFMNT3_img01.jpg",
+   "url": "https://fiilex.com/products/Accessories_SURFMNT3.php",
+   "full": [
+    "The surface mount accessory lets you quickly and safely mount the fixture in any orientation on a flat surface. Screw the surface mount directly into plywood, sheet metal, etc... and attach the fixture the same way you would the barndoors. Available in two sizes:"
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Compatibility",
+     "P3 COLOR"
+    ],
+    [
+     "Specifications",
+     "-->",
+     "Inner Diameter:"
+    ],
+    [
+     "Specifications",
+     "3.0\" / 7.6 cm",
+     "Outer Diameter:"
+    ],
+    [
+     "Specifications",
+     "7.7\" / 19.5 cm",
+     "Thickness:"
+    ],
+    [
+     "Specifications",
+     "0.29\" / 0.75 cm",
+     "Material:"
+    ],
+    [
+     "Specifications",
+     "Stainless steel",
+     "Separator"
+    ],
+    [
+     "Specifications",
+     "Items Included",
+     "Surface Mount Trim Accessory, 3\" Opening"
+    ],
+    [
+     "Specifications",
+     "Compatible with",
+     "Q3 COLOR"
+    ]
+   ],
+   "feat": [
+    [
+     "",
+     "Use in any orientation"
+    ],
+    [
+     "",
+     "Slim, lightweight yet sturdy design"
+    ],
+    [
+     "",
+     "Use with variety of screw sizes"
+    ],
+    [
+     "",
+     "Stainless steel construction"
+    ]
+   ],
+   "tables": [
+    {
+     "t": "Model numbers",
+     "h": [
+      "Model No"
+     ],
+     "r": [
+      [
+       "FLXQ3CLR-SURFMNT3"
+      ],
+      [
+       "FLXP3CLR-SURFMNT3"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fx-surface-mount-trim-accessory-5-opening",
+   "name": "Surface Mount Trim Accessory, 5\" Opening",
+   "type": "Rigging",
+   "fits": [
+    "fx-q3-color",
+    "fx-p3-color"
+   ],
+   "src": "guide",
+   "sku": "FLXQ3CLR-SURFMNT5",
+   "desc": "The surface mount accessory lets you quickly and safely mount the fixture in any orientation on a flat surface.",
+   "img": "https://fiilex.com/images/product/accessories/FLXP3CLR-SURFMNT5/FLXP3CLR-SURFMNT5_img01.jpg",
+   "url": "https://fiilex.com/products/Accessories_SURFMNT5.php",
+   "full": [
+    "The surface mount accessory lets you quickly and safely mount the fixture in any orientation on a flat surface. Screw the surface mount directly into plywood, sheet metal, etc... and attach the fixture the same way you would the barndoors. Available in two sizes:"
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Inner Diameter",
+     "5.0\" / 12.7 cm"
+    ],
+    [
+     "Specifications",
+     "Outer Diameter",
+     "5.8\" / 14.9 cm"
+    ],
+    [
+     "Specifications",
+     "Thickness",
+     "0.39\" / 0.99 cm"
+    ],
+    [
+     "Specifications",
+     "Material",
+     "Stainless steel"
+    ]
+   ],
+   "feat": [
+    [
+     "",
+     "Use in any orientation"
+    ],
+    [
+     "",
+     "Slim, lightweight yet sturdy design"
+    ],
+    [
+     "",
+     "Use with variety of screw sizes"
+    ],
+    [
+     "",
+     "Stainless steel construction"
+    ]
+   ],
+   "tables": [
+    {
+     "t": "Model numbers",
+     "h": [
+      "Model No"
+     ],
+     "r": [
+      [
+       "FLXQ3CLR-SURFMNT5"
+      ],
+      [
+       "FLXP3CLR-SURFMNT5"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fx-p3-12-x-16-softbox",
+   "name": "P3 12\" x 16\" Softbox",
+   "type": "Softbox",
+   "fits": [
+    "fx-p3-color"
+   ],
+   "src": "guide",
+   "sku": "FLXP3CLR-SB1",
+   "desc": "P3 12\" x 16\" Softbox.",
+   "img": "https://fiilex.com/images/product/accessories/FLXP3-SB1/FLXP3-SB1_img01.jpg",
+   "url": "https://fiilex.com/products/Accessories_Softbox_Kit_ExtraSmall.php",
+   "specs": [
+    [
+     "Specifications",
+     "Size",
+     "12\" X 16\" / 31cm X 41cm"
+    ],
+    [
+     "Specifications",
+     "Accepts Grids",
+     "Yes"
+    ],
+    [
+     "Specifications",
+     "Interior Color",
+     "Silver"
+    ],
+    [
+     "Specifications",
+     "Inside Baffle material",
+     "Polyester Yarn"
+    ]
+   ],
+   "feat": [
+    [
+     "",
+     "Silver Reflective Interior; Black Fabric Exterior"
+    ],
+    [
+     "",
+     "Inner and Outer Baffles"
+    ],
+    [
+     "",
+     "Easy to Attach"
+    ],
+    [
+     "",
+     "Travel Bag"
+    ]
+   ]
+  },
+  {
+   "id": "fx-matrix-speed-ring",
+   "name": "Matrix Speed Ring",
+   "type": "Rigging",
+   "fits": [
+    "fx-matrix-color"
+   ],
+   "src": "guide",
+   "sku": "FLXMXCLR-SPRG1",
+   "desc": "The Matrix Speed Ring allows for various softboxes from industry-leading brands to be attached to the Fiilex Matrix series fixtures.",
+   "img": "https://fiilex.com/images/product/accessories/FLXMX-SPRG1/FLXMX-SPRG1_img01.jpg",
+   "url": "https://fiilex.com/products/Accessories_Speed_Ring_Matrix.php",
+   "full": [
+    "The Matrix Speed Ring allows for various softboxes from industry-leading brands to be attached to the Fiilex Matrix series fixtures. This durable, sleekly designed speed ring fits securely into the Matrix’s barn door brackets, and allows for full rotational control of whatever light modifier is attached.",
+    "(Note: Fiilex’s Matrix Softbox can attach directly to the Matrix fixture without the speed ring, but it gains the ability to be freely rotated when used with the speed ring.)"
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Materials",
+     "Aluminum"
+    ],
+    [
+     "Specifications",
+     "Outer Diameter",
+     "11.81\"/ 300mm"
+    ],
+    [
+     "Specifications",
+     "Inner Diameter",
+     "7.24\"SQ / 184mm SQ"
+    ],
+    [
+     "Specifications",
+     "Thickness",
+     "1.05\"/ 26.7mm"
+    ],
+    [
+     "Specifications",
+     "Weight",
+     "1.98lbs / 0.9kg"
+    ],
+    [
+     "Specifications",
+     "Color",
+     "Black"
+    ]
+   ],
+   "feat": [
+    [
+     "",
+     "Standard 8-Pole Configuration"
+    ],
+    [
+     "",
+     "360 Degree Rotation"
+    ],
+    [
+     "",
+     "Lightweight"
+    ]
+   ]
+  },
+  {
+   "id": "fx-q5-speed-ring",
+   "name": "Q5 Speed Ring",
+   "type": "Rigging",
+   "fits": [
+    "fx-q5-color"
+   ],
+   "src": "guide",
+   "sku": "FLXQ5CLR-SPRG1",
+   "desc": "This lightweight and durable speed ring enables the use of softboxes with compatible Fiilex fixtures.",
+   "img": "https://fiilex.com/images/product/accessories/FLXQ5-SPRG1/FLXQ5-SPRG1_img01.jpg",
+   "url": "https://fiilex.com/products/Accessories_Speed_Ring_Q.php",
+   "full": [
+    "This lightweight and durable speed ring enables the use of softboxes with compatible Fiilex fixtures. See our"
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Materials",
+     "Aluminum"
+    ],
+    [
+     "Specifications",
+     "Function",
+     "Provides Mounting Solution for Most 8-Pole Softboxes/ Octaboxes."
+    ]
+   ],
+   "feat": [
+    [
+     "",
+     "Standard 8-Pole Configuration"
+    ],
+    [
+     "",
+     "360 Degree Rotation"
+    ],
+    [
+     "",
+     "Lightweight"
+    ]
+   ]
+  },
+  {
+   "id": "fx-q10-speed-ring",
+   "name": "Q10 Speed Ring",
+   "type": "Rigging",
+   "fits": [
+    "fx-q10-color"
+   ],
+   "src": "guide",
+   "sku": "FLXQ10CLR-SPRG1",
+   "desc": "The Q10 Speed Ring works with compatible Fiilex lights to allow the mounting of various industry standard softboxes.",
+   "img": "https://fiilex.com/images/product/accessories/FLXQ10-SPRG1/FLXQ10-SPRG1_img01.jpg",
+   "url": "https://fiilex.com/products/Accessories_Speed_Ring_Q10.php",
+   "full": [
+    "The Q10 Speed Ring works with compatible Fiilex lights to allow the mounting of various industry standard softboxes."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Materials",
+     "Aluminum"
+    ],
+    [
+     "Specifications",
+     "Outer Diameter",
+     "11.81\"/ 30.0cm"
+    ],
+    [
+     "Specifications",
+     "Inner Diameter",
+     "9.45\"/ 24.0cm"
+    ],
+    [
+     "Specifications",
+     "Thickness",
+     "1.09\"/ 2.76cm"
+    ],
+    [
+     "Specifications",
+     "Weight",
+     "1.35lbs / 0.61kg"
+    ],
+    [
+     "Specifications",
+     "Color",
+     "Black"
+    ]
+   ],
+   "feat": [
+    [
+     "",
+     "Sturdy construction"
+    ],
+    [
+     "",
+     "8 pole configuration"
+    ],
+    [
+     "",
+     "Lightweight"
+    ],
+    [
+     "",
+     "Wide compatibility"
+    ]
+   ]
+  },
+  {
+   "id": "fx-q6-speed-ring",
+   "name": "Q6 Speed Ring",
+   "type": "Rigging",
+   "fits": [
+    "fx-q6-color"
+   ],
+   "src": "guide",
+   "sku": "FLXQ6CLR-SPRG1",
+   "desc": "This lightweight and durable speed ring enables the use of softboxes with compatible Fiilex fixtures.",
+   "img": "https://fiilex.com/images/product/accessories/FLXQ6CLR-SPRG1/FLXQ6-SPRG1_img01.jpg",
+   "url": "https://fiilex.com/products/Accessories_Speed_Ring_Q6.php",
+   "full": [
+    "This lightweight and durable speed ring enables the use of softboxes with compatible Fiilex fixtures."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Materials",
+     "Aluminum"
+    ],
+    [
+     "Specifications",
+     "Function",
+     "Provides Mounting Solution for Most 8-Pole Softboxes/ Octaboxes."
+    ]
+   ],
+   "feat": [
+    [
+     "",
+     "Standard 8-Pole Configuration"
+    ],
+    [
+     "",
+     "360 Degree Rotation"
+    ],
+    [
+     "",
+     "Lightweight"
+    ]
+   ]
+  },
+  {
+   "id": "fx-q8-speed-ring",
+   "name": "Q8 Speed Ring",
+   "type": "Rigging",
+   "fits": [
+    "fx-q8-color"
+   ],
+   "src": "guide",
+   "sku": "FLXQ8CLR-SPRG1",
+   "desc": "The Q8 Speed Ring works with compatible Fiilex lights to allow the mounting of various industry standard softboxes.",
+   "img": "https://fiilex.com/images/product/accessories/FLXQ8-SPRG1/FLXQ8-SPRG1_img01.jpg",
+   "url": "https://fiilex.com/products/Accessories_Speed_Ring_Q8.php",
+   "full": [
+    "The Q8 Speed Ring works with compatible Fiilex lights to allow the mounting of various industry standard softboxes."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Materials",
+     "Aluminum"
+    ],
+    [
+     "Specifications",
+     "Outer Diameter",
+     "11.81\"/ 30.0cm"
+    ],
+    [
+     "Specifications",
+     "Inner Diameter",
+     "7.32\"/ 18.6cm"
+    ],
+    [
+     "Specifications",
+     "Thickness",
+     "1.09\"/ 2.76cm"
+    ],
+    [
+     "Specifications",
+     "Weight",
+     "1.96lbs / 0.89kg"
+    ],
+    [
+     "Specifications",
+     "Color",
+     "Black"
+    ]
+   ],
+   "feat": [
+    [
+     "",
+     "Sturdy construction"
+    ],
+    [
+     "",
+     "8 pole configuration"
+    ],
+    [
+     "",
+     "Lightweight"
+    ],
+    [
+     "",
+     "Wide compatibility"
+    ]
+   ]
+  },
+  {
+   "id": "fx-v-mount-with-5-8-baby-pin-receiver",
+   "name": "V-Mount with 5/8\" Baby Pin Receiver",
+   "type": "Power",
+   "fits": [
+    "fx-g6-color",
+    "fx-q5-color",
+    "fx-q6-color",
+    "fx-q8-color",
+    "fx-matrix-color",
+    "fx-p3-color"
+   ],
+   "src": "guide",
+   "sku": "FLXG6CLR-PSU-VMOUNT-BABY",
+   "desc": "The V-Mount with 5/8\" Baby Pin Receiver allows Fiilex users to remotely mount batteries and v-mount power supplies from Fiilex lights.",
+   "img": "https://fiilex.com/images/product/accessories/FLXPSU-VMOUNT/FLXPSU-VMOUNT-BABY_img01.jpg",
+   "url": "https://fiilex.com/products/Accessories_V_Mount_with_BabyPin.php",
+   "full": [
+    "The V-Mount with 5/8\" Baby Pin Receiver allows Fiilex users to remotely mount batteries and v-mount power supplies from Fiilex lights. The mount attaches to standard baby pins, and features a two-stage v-mount lock to ensure the secure mounting of power sources in any orientation."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Dimensions",
+     "2.9\" x 2.5\" x 2\" / 7.3 cm x 6.4 cm x 5.1 cm"
+    ],
+    [
+     "Specifications",
+     "Weight",
+     "0.46lbs / 0.21 kg"
+    ]
+   ],
+   "tables": [
+    {
+     "t": "Model numbers",
+     "h": [
+      "Model No"
+     ],
+     "r": [
+      [
+       "FLXG6CLR-PSU-VMOUNT-BABY"
+      ],
+      [
+       "FLXPSU-VMOUNT-BABY"
+      ],
+      [
+       "FLXQ6CLR-PSU-VMOUNT-BABY"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fx-leko-gel-holder",
+   "name": "Leko Gel Holder",
+   "type": "Projection",
+   "fits": [
+    "fx-g3-color",
+    "fx-g6-color"
+   ],
+   "src": "guide",
+   "sku": "FLXG3CLR-GELHOLDER",
+   "desc": "The Leko Gel Holder is a metal frame for securing color media to the Fiilex Ellipsoidal Attachment, offering precise color control and creative lighting effects.",
+   "img": "https://fiilex.com/images/product/accessories/FLXG3CLR-GELHOLDER/FLXG3CLR-GELHOLDER_img01.jpg",
+   "url": "https://fiilex.com/products/Accessories_lekogelholder.php",
+   "full": [
+    "The Leko Gel Holder is a metal frame for securing color media to the Fiilex Ellipsoidal Attachment, offering precise color control and creative lighting effects. It's lightweight and durable and perfect for film, photography, and live production. Its lightweight and simple design makes it a must-have for lighting professionals."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Inner Diameter",
+     "3.4” / 8.7cm"
+    ],
+    [
+     "Specifications",
+     "Size",
+     "4\" x 4\" / 10.2cm x 10.2cm"
+    ],
+    [
+     "Specifications",
+     "Material",
+     "Stainless Steel / Plastic"
+    ]
+   ],
+   "feat": [
+    [
+     "",
+     "It fits into the fixture's slot and holds the gobo securely in place"
+    ],
+    [
+     "",
+     "The holder ensures accurate positioning and focus of the pattern"
+    ]
+   ],
+   "tables": [
+    {
+     "t": "Model numbers",
+     "h": [
+      "Model No"
+     ],
+     "r": [
+      [
+       "FLXG3CLR-GELHOLDER"
+      ],
+      [
+       "FLXG6CLR-GELHOLDER"
+      ],
+      [
+       "FLXP3L-GELHOLDER-BK"
+      ],
+      [
+       "FLXP3L-GELHOLDER-WH"
+      ],
+      [
+       "FLXP5L-GELHOLDER-BK"
+      ],
+      [
+       "FLXP5L-GELHOLDER-WH"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fx-leko-gobo-holder",
+   "name": "Leko Gobo Holder",
+   "type": "Projection",
+   "fits": [
+    "fx-g3-color",
+    "fx-g6-color"
+   ],
+   "src": "guide",
+   "sku": "FLXG3CLR-GOBOHOLDER",
+   "desc": "Upgrade your lighting setup with the Leko Gobo Holder, a durable and versatile accessory that can hold a range of gobos.",
+   "img": "https://fiilex.com/images/product/accessories/FLXG3CLR-GOBOHOLDER/FLXG3CLR-GOBOHOLDER_img01.jpg",
+   "url": "https://fiilex.com/products/Accessories_lekogoboholder.php",
+   "full": [
+    "Upgrade your lighting setup with the Leko Gobo Holder, a durable and versatile accessory that can hold a range of gobos. This holder fits easily into the gobo slot of Fiilex fixture securing your gobo in place and allowing you to create captivating visual effects. With its lightweight and easy-to-use design, the Leko Gobo Holder is a must-have for any lighting professional looking to elevate their performances. Experience the flexibility and reliability of this essential accessory."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Inner Diameter",
+     "2.3” / 6.0cm"
+    ],
+    [
+     "Specifications",
+     "Size",
+     "5.7\" x 3.5\" / 14.6cm x 9.0cm"
+    ],
+    [
+     "Specifications",
+     "Material",
+     "Stainless Steel / Plastic"
+    ]
+   ],
+   "feat": [
+    [
+     "",
+     "It fits into the fixture's slot and holds the gobo securely in place"
+    ],
+    [
+     "",
+     "The holder ensures accurate positioning and focus of the pattern"
+    ]
+   ],
+   "tables": [
+    {
+     "t": "Model numbers",
+     "h": [
+      "Model No"
+     ],
+     "r": [
+      [
+       "FLXG3CLR-GOBOHOLDER"
+      ],
+      [
+       "FLXG6CLR-GOBOHOLDER"
+      ],
+      [
+       "FLXP3L-GOBOHOLDER-BK"
+      ],
+      [
+       "FLXP3L-GOBOHOLDER-WH"
+      ],
+      [
+       "FLXP5L-GOBOHOLDER-BK"
+      ],
+      [
+       "FLXP5L-GOBOHOLDER-WH"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fx-leko-gobo-set-of-4",
+   "name": "Leko Gobo Set of 4",
+   "type": "Projection",
+   "fits": [
+    "fx-g3-color",
+    "fx-g6-color"
+   ],
+   "src": "guide",
+   "sku": "FLXG3CLR-GOBOSET",
+   "desc": "Enhance your lighting setup with the Leko Gobo Set of 4, perfect for creating captivating visual effects on stage or in a studio.",
+   "img": "https://fiilex.com/images/product/accessories/FLXG3CLR-GOBOSET/FLXG3CLR-GOBOSET_img05.jpg",
+   "url": "https://fiilex.com/products/Accessories_lekogoboset.php",
+   "full": [
+    "Enhance your lighting setup with the Leko Gobo Set of 4, perfect for creating captivating visual effects on stage or in a studio. This set includes four durable stainless steel gobos, each with a unique design. Compatible with Fiilex Leko lights, these gobos can be easily inserted into the lighting fixtures to project stunning visuals onto walls, floors, and other surfaces. The Leko Gobo Set of 4 is an essential tool for adding creativity and flexibility to your lighting effects.",
+    "Includes four high-quality stainless steel gobos for creating a range of lighting effects"
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Max Project Image Size",
+     "1.9\" / 4.8cm"
+    ],
+    [
+     "Specifications",
+     "Size",
+     "2.6\" / 6.6cm"
+    ],
+    [
+     "Specifications",
+     "Material",
+     "Stainless Steel"
+    ]
+   ],
+   "feat": [
+    [
+     "",
+     "Includes four high-quality stainless steel gobos for creating a range of lighting effects"
+    ],
+    [
+     "",
+     "Easy storage and transport"
+    ]
+   ],
+   "tables": [
+    {
+     "t": "Model numbers",
+     "h": [
+      "Model No"
+     ],
+     "r": [
+      [
+       "FLXG3CLR-GOBOSET"
+      ],
+      [
+       "FLXG6CLR-GOBOSET"
+      ],
+      [
+       "FLXP3L-GOBOSET"
+      ],
+      [
+       "FLXP5L-GOBOSET"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fx-leko-iris",
+   "name": "Leko Iris",
+   "type": "Projection",
+   "fits": [
+    "fx-g3-color",
+    "fx-g6-color"
+   ],
+   "src": "guide",
+   "sku": "FLXG3CLR-IRIS",
+   "desc": "Control and shape your light beam with precision using the Leko Iris.",
+   "img": "https://fiilex.com/images/product/accessories/FLXG3CLR-IRIS/FLXG3CLR-IRIS_img01.jpg",
+   "url": "https://fiilex.com/products/Accessories_lekoiris.php",
+   "full": [
+    "Control and shape your light beam with precision using the Leko Iris. Made of high-quality metal, the Leko Iris accessory easily fits onto your Fiilex fixture allowing you to control the shape and intensity of your light beam with ease."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Fully Open Diameter",
+     "2.4\" / 6.0cm"
+    ],
+    [
+     "Specifications",
+     "Nearly Closed DIameter",
+     "0.3\" / 0.8cm"
+    ],
+    [
+     "Specifications",
+     "Size",
+     "4.5\" x 3.5\" /11.5cm x 9.0cm"
+    ],
+    [
+     "Specifications",
+     "Material",
+     "Stainless Steel / Plastic / Iron"
+    ]
+   ],
+   "feat": [
+    [
+     "",
+     "Enables precise control of light output by adjusting the aperture size"
+    ],
+    [
+     "",
+     "Twist locking lever to lock your setting in place"
+    ],
+    [
+     "",
+     "Durable, reliable, and built to the highest standards"
+    ]
+   ],
+   "tables": [
+    {
+     "t": "Model numbers",
+     "h": [
+      "Model No"
+     ],
+     "r": [
+      [
+       "FLXG3CLR-IRIS"
+      ],
+      [
+       "FLXG6CLR-IRIS"
+      ],
+      [
+       "FLXP3L-IRIS"
+      ],
+      [
+       "FLXP5L-IRIS"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fx-p3-speed-ring",
+   "name": "P3 Speed Ring",
+   "type": "Rigging",
+   "fits": [
+    "fx-p3-color"
+   ],
+   "src": "guide",
+   "sku": "FLXP3CLR-SPRG1",
+   "desc": "This Speed Ring makes it possible to mount 4 and 8-pole softboxes on Fiilex P-Series lights.",
+   "img": "https://fiilex.com/images/product/accessories/FLXP3-SPRG1/FLXP3-SPRG1_img01.jpg",
+   "url": "https://fiilex.com/products/Accessories_speed_ring_p.php",
+   "full": [
+    "This Speed Ring makes it possible to mount 4 and 8-pole softboxes on Fiilex P-Series lights. It rotates 360° to maximize maneuverability in tight spaces. Its slim design and compact form-factor make it an easy addition to any P-Series or softbox kit."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Material",
+     "Aluminum Alloy"
+    ],
+    [
+     "Specifications",
+     "Compatibility",
+     "P3 COLOR"
+    ],
+    [
+     "Specifications",
+     "Weight",
+     "0.4lbs / 0.19kg"
+    ]
+   ],
+   "feat": [
+    [
+     "",
+     "Rotates 360 degrees"
+    ],
+    [
+     "",
+     "Slim design"
+    ],
+    [
+     "",
+     "8 flex rod holes for standard softboxes"
+    ],
+    [
+     "",
+     "Easy to attach"
+    ]
+   ]
+  }
+ ]
+}

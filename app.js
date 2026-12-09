@@ -1253,7 +1253,7 @@ function renderAcc(view, { id }) {
   const specGroups = {};
   (sp?.specs || []).forEach(([g, k, v]) => { (specGroups[g || 'Specifications'] = specGroups[g || 'Specifications'] || []).push([k, v]); });
   const nl = (v) => esc(v).replace(/\n/g, '<br>');
-  const src = { wizard: `${esc(a.brand)}'s compatibility wizard`, name: 'the product name', manual: 'our own list' }[a.src];
+  const src = { wizard: `${esc(a.brand)}'s compatibility wizard`, name: 'the product name', manual: 'our own list', guide: `${esc(a.brand)}'s accessory guide and catalog` }[a.src];
   view.innerHTML = `
     ${backBtn()}
     <div class="hero">

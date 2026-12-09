@@ -1,0 +1,934 @@
+{
+ "brand": "LiteGear",
+ "scraped": "2026-12-09",
+ "sources": [
+  [
+   "LiteGear accessories on kinoflo.com",
+   "https://kinoflo.com/"
+  ]
+ ],
+ "items": [
+  {
+   "id": "lg-lm-skirt",
+   "name": "LiteMat PolySkirt",
+   "type": "Barn doors",
+   "fits": [
+    "lg-lm-spectrum-1",
+    "lg-lm-plus-1",
+    "lg-lm-spectrum-2",
+    "lg-lm-plus-2",
+    "lg-lm-spectrum-2l",
+    "lg-lm-plus-2l",
+    "lg-lm-spectrum-3",
+    "lg-lm-plus-3",
+    "lg-lm-spectrum-4",
+    "lg-lm-plus-4",
+    "lg-lm-spectrum-8",
+    "lg-lm-plus-8"
+   ],
+   "src": "guide",
+   "desc": "Coroplast skirt that cuts spill beyond the 120° field and holds every other LiteMat accessory.",
+   "img": "https://kinoflo.com/wp-content/uploads/2026/08/LMA-TWO-SKIRT-4.jpg",
+   "url": "https://kinoflo.com/product/litemat-4-polyskirt/",
+   "full": [
+    "A multi-wall polypropylene (coroplast) skirt that limits light leaving the fixture beyond the 120° primary field. It assembles with shock-cord and mounts to the LiteMat head with Velcro, and it is the accessory holder: every other LiteMat accessory (diffusers, louvers, grids) attaches to it."
+   ],
+   "specs": [
+    [
+     "LiteMat 4 PolySkirt",
+     "Weight",
+     "1.22 lb"
+    ],
+    [
+     "LiteMat 4 PolySkirt",
+     "Packed size",
+     "42 × 4 × 2 in"
+    ]
+   ],
+   "tables": [
+    {
+     "t": "Sizes",
+     "h": [
+      "Size",
+      "Kino Flo product"
+     ],
+     "r": [
+      [
+       "1",
+       "LiteMat 1 PolySkirt"
+      ],
+      [
+       "2",
+       "LiteMat 2 PolySkirt"
+      ],
+      [
+       "2L",
+       "LiteMat 2L PolySkirt"
+      ],
+      [
+       "3",
+       "LiteMat 3 PolySkirt"
+      ],
+      [
+       "4",
+       "LiteMat 4 PolySkirt"
+      ],
+      [
+       "8",
+       "LiteMat 8 PolySkirt"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lg-lm-diff",
+   "name": "LiteMat Diffusers (Quarter / Half / Full)",
+   "type": "Diffusion",
+   "fits": [
+    "lg-lm-spectrum-1",
+    "lg-lm-plus-1",
+    "lg-lm-spectrum-2",
+    "lg-lm-plus-2",
+    "lg-lm-spectrum-2l",
+    "lg-lm-plus-2l",
+    "lg-lm-spectrum-3",
+    "lg-lm-plus-3",
+    "lg-lm-spectrum-4",
+    "lg-lm-plus-4",
+    "lg-lm-spectrum-8",
+    "lg-lm-plus-8"
+   ],
+   "src": "guide",
+   "desc": "Sized-to-fit grid-cloth diffusers that Velcro to the PolySkirt. On LiteMat Spectrum the published loss is about ¼–½ stop (Quarter), ½–⅔ stop (Half) and 1–1¼ stops (Full), depending on size.",
+   "img": "https://kinoflo.com/wp-content/uploads/2026/08/LMA-FOUR-DIFF-Q-2.jpg",
+   "url": "https://kinoflo.com/product/litemat-4-diffuser-full/",
+   "full": [
+    "Woven grid-cloth diffusers with hook Velcro stitched around the border that mates with the loop on the PolySkirt. Three densities: Full, Half and Quarter grid-cloth; each is sold singly or as a 3-piece set.",
+    "Diffusers need the PolySkirt fitted to the LiteMat."
+   ],
+   "specs": [
+    [
+     "LiteMat 4 Full Diffuser",
+     "Weight",
+     "0.23 lb"
+    ]
+   ],
+   "tables": [
+    {
+     "t": "Sizes and densities",
+     "h": [
+      "LiteMat",
+      "Diffusers"
+     ],
+     "r": [
+      [
+       "1",
+       "Full · Half · Quarter · 3-pc set"
+      ],
+      [
+       "2",
+       "Full · Half · Quarter"
+      ],
+      [
+       "2L",
+       "Full · Half · Quarter"
+      ],
+      [
+       "3",
+       "Full · Half · Quarter"
+      ],
+      [
+       "4",
+       "Full · Half · Quarter"
+      ],
+      [
+       "8",
+       "Full · Half · Quarter · 3-pc set"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lg-lm-louver",
+   "name": "LiteMat Parasquare Louver",
+   "type": "Grid",
+   "fits": [
+    "lg-lm-spectrum-1",
+    "lg-lm-plus-1",
+    "lg-lm-spectrum-2",
+    "lg-lm-plus-2",
+    "lg-lm-spectrum-2l",
+    "lg-lm-plus-2l",
+    "lg-lm-spectrum-3",
+    "lg-lm-plus-3",
+    "lg-lm-spectrum-4",
+    "lg-lm-plus-4"
+   ],
+   "src": "guide",
+   "desc": "Aluminized parabolic-cell louver for refined edges and an even field; mounts to the PolySkirt.",
+   "img": "https://kinoflo.com/wp-content/uploads/2026/08/LMA-TWO-LC-GRID-2.jpg",
+   "url": "https://kinoflo.com/product/litemat-4-parasquare-louver/",
+   "full": [
+    "An aluminized molded plastic sheet with parabolic elements in each square cell, giving refined edges and an even field. Velcro One-Wrap strips on the edges mount it to the required PolySkirt.",
+    "Made for LiteMat 1, 2, 2L, 3 and 4 (no LiteMat 8 size is listed)."
+   ],
+   "specs": [
+    [
+     "LiteMat 4 Parasquare Louver",
+     "Weight",
+     "3.4 lb"
+    ],
+    [
+     "LiteMat 4 Parasquare Louver",
+     "Size",
+     "41 × 22 × 1 in"
+    ]
+   ],
+   "tables": [
+    {
+     "t": "Sizes",
+     "h": [
+      "Size",
+      "Kino Flo product"
+     ],
+     "r": [
+      [
+       "1",
+       "LiteMat 1 Parasquare Louver"
+      ],
+      [
+       "2",
+       "LiteMat 2 Parasquare Louver"
+      ],
+      [
+       "2L",
+       "LiteMat 2L Parasquare Louver"
+      ],
+      [
+       "3",
+       "LiteMat 3 Parasquare Louver"
+      ],
+      [
+       "4",
+       "LiteMat 4 Parasquare Louver"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lg-lm-polygrid",
+   "name": "LiteMat Polygrid (30° / 60° / 90°)",
+   "type": "Grid",
+   "fits": [
+    "lg-lm-spectrum-2",
+    "lg-lm-plus-2",
+    "lg-lm-spectrum-2l",
+    "lg-lm-plus-2l",
+    "lg-lm-spectrum-4",
+    "lg-lm-plus-4"
+   ],
+   "src": "guide",
+   "desc": "Rigid plastic grid that mounts to the PolySkirt; 60° and 90° for LiteMat 2, 2L and 4, plus 30° for 2L and 4.",
+   "img": "https://kinoflo.com/wp-content/uploads/2026/08/Screen-Shot-2018-08-26-at-7.24.03-AM.png",
+   "url": "https://kinoflo.com/product/litemat-4-polygrid-60-degree/",
+   "tables": [
+    {
+     "t": "Sizes and angles",
+     "h": [
+      "LiteMat",
+      "Polygrid"
+     ],
+     "r": [
+      [
+       "2",
+       "60° · 90°"
+      ],
+      [
+       "2L",
+       "30° · 60° · 90°"
+      ],
+      [
+       "4",
+       "30° · 60° · 90°"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lg-lm-snapgrid40",
+   "name": "LiteMat Snapgrid 40°",
+   "type": "Grid",
+   "fits": [
+    "lg-lm-spectrum-1",
+    "lg-lm-plus-1",
+    "lg-lm-spectrum-2",
+    "lg-lm-plus-2",
+    "lg-lm-spectrum-2l",
+    "lg-lm-plus-2l",
+    "lg-lm-spectrum-3",
+    "lg-lm-plus-3",
+    "lg-lm-spectrum-4",
+    "lg-lm-plus-4",
+    "lg-lm-spectrum-8",
+    "lg-lm-plus-8"
+   ],
+   "src": "guide",
+   "desc": "DoPchoice SNAPGRID 40° fabric egg-crate with storage bag, sized per LiteMat; attaches to the PolySkirt.",
+   "img": "https://kinoflo.com/wp-content/uploads/2026/08/LMA-FOUR-LC-SNAPGRID40.jpg",
+   "url": "https://kinoflo.com/product/litemat-4-snapgrid-40-degree/",
+   "full": [
+    "TRP/DoPchoice SNAPGRID® fabric egg-crate that mounts on the front of a PolySkirt with diffusion to control spread. It uses self-tightening internal SNAPFRAMES, so it practically snaps out of its pouch ready to attach with hook-and-loop."
+   ],
+   "specs": [
+    [
+     "LiteMat 4 Snapgrid 40",
+     "Weight",
+     "1 lb"
+    ]
+   ],
+   "tables": [
+    {
+     "t": "Sizes",
+     "h": [
+      "Size",
+      "Kino Flo product"
+     ],
+     "r": [
+      [
+       "1",
+       "LiteMat 1 Snapgrid 40 w/ Storage Bag"
+      ],
+      [
+       "2",
+       "LiteMat 2 Snapgrid 40 w/ Storage Bag"
+      ],
+      [
+       "2L",
+       "LiteMat 2L Snapgrid 40 w/ Storage Bag"
+      ],
+      [
+       "3",
+       "LiteMat 3 Snapgrid 40 w/ Storage Bag"
+      ],
+      [
+       "4",
+       "LiteMat 4 Snapgrid 40 w/ Storage Bag"
+      ],
+      [
+       "8",
+       "LiteMat 8 Snapgrid 40 w/ Storage Bag"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lg-lm-kitbag",
+   "name": "LiteMat KitBag",
+   "type": "Case",
+   "fits": [
+    "lg-lm-spectrum-1",
+    "lg-lm-plus-1",
+    "lg-lm-spectrum-2",
+    "lg-lm-plus-2",
+    "lg-lm-spectrum-2l",
+    "lg-lm-plus-2l",
+    "lg-lm-spectrum-3",
+    "lg-lm-plus-3",
+    "lg-lm-spectrum-4",
+    "lg-lm-plus-4",
+    "lg-lm-spectrum-8",
+    "lg-lm-plus-8"
+   ],
+   "src": "guide",
+   "desc": "Padded bag sized per LiteMat that holds the mat plus PolySkirt, louver, diffusers, LiteDimmer, power supply, mount and cables.",
+   "url": "https://kinoflo.com/product/litemat-4-kitbag/",
+   "full": [
+    "The KitBag holds the LiteMat fixture as well as the accessories including the PolySkirt, Parasquare Louver, Diffusers, LiteDimmer, power supply, Center Mount and cables. It is designed to protect gear from everyday damage due to environmental conditions."
+   ],
+   "specs": [
+    [
+     "LiteMat 4 KitBag",
+     "Weight",
+     "10 lb"
+    ],
+    [
+     "LiteMat 4 KitBag",
+     "Size",
+     "54 × 8 × 28 in"
+    ],
+    [
+     "LiteMat 8 KitBag",
+     "Weight",
+     "12 lb"
+    ],
+    [
+     "LiteMat 8 KitBag",
+     "Size",
+     "45 × 49 × 9 in"
+    ]
+   ],
+   "tables": [
+    {
+     "t": "Sizes",
+     "h": [
+      "Size",
+      "Kino Flo product"
+     ],
+     "r": [
+      [
+       "1",
+       "LiteMat 1 KitBag"
+      ],
+      [
+       "2",
+       "LiteMat 2 KitBag"
+      ],
+      [
+       "2L",
+       "LiteMat 2L KitBag"
+      ],
+      [
+       "3",
+       "LiteMat 3 KitBag"
+      ],
+      [
+       "4",
+       "LiteMat 4 KitBag"
+      ],
+      [
+       "8",
+       "LiteMat 8 KitBag"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lg-litemount",
+   "name": "LiteMount (center mount)",
+   "type": "Rigging",
+   "fits": [
+    "lg-lm-spectrum-1",
+    "lg-lm-plus-1",
+    "lg-lm-spectrum-2",
+    "lg-lm-plus-2",
+    "lg-lm-spectrum-2l",
+    "lg-lm-plus-2l",
+    "lg-lm-spectrum-3",
+    "lg-lm-plus-3",
+    "lg-lm-spectrum-4",
+    "lg-lm-plus-4"
+   ],
+   "src": "guide",
+   "desc": "RAM-style ball-and-socket center mount for LiteMats.",
+   "url": "https://kinoflo.com/product/led-litemat-accessory-center-mount/",
+   "full": [
+    "The LiteMount is based on the RAM® ball-and-socket mounting system, a durable and reliable mounting system with many ancillary accessories."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Weight",
+     "1.14 lb"
+    ],
+    [
+     "Specifications",
+     "Size",
+     "8 × 5 × 3 in"
+    ]
+   ]
+  },
+  {
+   "id": "lg-litemount-xl",
+   "name": "LiteMount, Extra Large",
+   "type": "Rigging",
+   "fits": [
+    "lg-lm-spectrum-8",
+    "lg-lm-plus-8"
+   ],
+   "src": "guide",
+   "desc": "Larger ball-and-socket center mount engineered for the LiteMat 8.",
+   "url": "https://kinoflo.com/product/led-litemat-accessory-center-mount-2/",
+   "full": [
+    "Engineered for the LiteMat 8, LiteMount XL is based on a ball-and-socket mounting system, a well-established, reliable and functional mounting system."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Weight",
+     "2.18 lb"
+    ],
+    [
+     "Specifications",
+     "Size",
+     "14 × 4 × 5 in"
+    ]
+   ]
+  },
+  {
+   "id": "lg-lm2-lantern",
+   "name": "LiteMat 2 Chimera Lantern Kit",
+   "type": "Lantern",
+   "fits": [
+    "lg-lm-spectrum-2",
+    "lg-lm-plus-2"
+   ],
+   "src": "guide",
+   "desc": "Chimera pancake lantern built around a LiteMat 2.",
+   "img": "https://kinoflo.com/wp-content/uploads/2026/08/LiteMat2-Chimera-Panel-Lantern-1.jpg",
+   "url": "https://kinoflo.com/product/litemat-2-chimera-lantern-kit/"
+  },
+  {
+   "id": "lg-litebox",
+   "name": "LiteTile LiteBox frame (2×4 / 2×8 / 4×4 / 4×8)",
+   "type": "Softbox",
+   "fits": [
+    "lg-lt-spectrum-4",
+    "lg-lt-plus-4",
+    "lg-lt-spectrum-8",
+    "lg-lt-plus-8"
+   ],
+   "src": "guide",
+   "desc": "Lightweight rigid frame for LiteTiles with diffusion at 1 in or 6 in from the tile; Full, Half Grid and Quarter Grid diffusion.",
+   "img": "https://kinoflo.com/wp-content/uploads/2026/08/4x8-6.jpg",
+   "url": "https://kinoflo.com/product/litebox-4x8-frame-system-6-inch-depth/",
+   "full": [
+    "LiteBox is a frame system built for LiteTile+ Plus and LiteTile Spectrum: tubes, corners and tees form a box around one or more tiles, with diffusion and solid sides attached to the frame."
+   ],
+   "tables": [
+    {
+     "t": "Frame sizes (6 in depth)",
+     "h": [
+      "LiteBox",
+      "Holds"
+     ],
+     "r": [
+      [
+       "2×4",
+       "one LiteTile 4"
+      ],
+      [
+       "2×8",
+       "one LiteTile 8 or two LiteTile 4"
+      ],
+      [
+       "4×4",
+       "two LiteTile 4"
+      ],
+      [
+       "4×8",
+       "two LiteTile 8 or four LiteTile 4"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lg-litebox-diff",
+   "name": "LiteBox Diffusion Set w/ Bag (3 pc)",
+   "type": "Diffusion",
+   "fits": [
+    "lg-lt-spectrum-4",
+    "lg-lt-plus-4",
+    "lg-lt-spectrum-8",
+    "lg-lt-plus-8"
+   ],
+   "src": "guide",
+   "desc": "Full, Half Grid and Quarter Grid diffusion for a LiteBox frame, with bag; one set per LiteBox size.",
+   "url": "https://kinoflo.com/product/diffuser-set-for-litebox-2x4-3-pc-w-bag-2/",
+   "full": [
+    "Woven grid-cloth diffusers with hook Velcro stitched around the border that mates with the loop on the LiteBox frame. Three densities: Full, Half and Quarter grid-cloth; each is sold singly or as a 3-piece set."
+   ],
+   "tables": [
+    {
+     "t": "Sizes",
+     "h": [
+      "LiteBox",
+      "Kino Flo product"
+     ],
+     "r": [
+      [
+       "2×4",
+       "LiteTile LiteBox 2×4 Diffusion Set w/Bag"
+      ],
+      [
+       "2×8",
+       "LiteTile LiteBox 2×8 Diffusion Set w/Bag"
+      ],
+      [
+       "4×4",
+       "LiteTile LiteBox 4×4 Diffusion Set w/Bag"
+      ],
+      [
+       "4×8",
+       "LiteTile LiteBox 4×8 Diffusion Set w/Bag"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lg-litebox-snapgrid",
+   "name": "LiteTile LiteBox Snapgrid",
+   "type": "Grid",
+   "fits": [
+    "lg-lt-spectrum-4",
+    "lg-lt-plus-4",
+    "lg-lt-spectrum-8",
+    "lg-lt-plus-8"
+   ],
+   "src": "guide",
+   "desc": "Collapsible 40° fabric egg-crate for 2×4, 2×8 and 4×8 LiteBoxes.",
+   "img": "https://kinoflo.com/wp-content/uploads/2026/08/snapgrid-litebox.png",
+   "url": "https://kinoflo.com/product/led-litebox-4x8-accessory-snapgrid/",
+   "tables": [
+    {
+     "t": "Sizes",
+     "h": [
+      "LiteBox",
+      "Kino Flo product"
+     ],
+     "r": [
+      [
+       "2×4",
+       "LiteTile LiteBox 2×4 Snapgrid"
+      ],
+      [
+       "2×8",
+       "LiteTile LiteBox 2×8 Snapgrid"
+      ],
+      [
+       "4×8",
+       "LiteTile LiteBox 4×8 Snapgrid"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lg-litebox-sides",
+   "name": "LiteBox Side Panels (4-pc set)",
+   "type": "Barn doors",
+   "fits": [
+    "lg-lt-spectrum-4",
+    "lg-lt-plus-4",
+    "lg-lt-spectrum-8",
+    "lg-lt-plus-8"
+   ],
+   "src": "guide",
+   "desc": "Solid side panels that close in the sides of a LiteBox frame to cut spill.",
+   "url": "https://kinoflo.com/product/litebox-side-panels-2x4/",
+   "tables": [
+    {
+     "t": "Sizes",
+     "h": [
+      "LiteBox",
+      "Kino Flo product"
+     ],
+     "r": [
+      [
+       "2×4",
+       "LiteBox Side Panels – 2×4"
+      ],
+      [
+       "2×8",
+       "LiteBox Side Panels – 2×8"
+      ],
+      [
+       "4×4",
+       "LiteBox Side Panels – 4×4"
+      ],
+      [
+       "4×8",
+       "LiteBox Side Panels – 4×8"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lg-litebox-grip",
+   "name": "LiteBox Grip Head Mount",
+   "type": "Rigging",
+   "fits": [
+    "lg-lt-spectrum-4",
+    "lg-lt-plus-4",
+    "lg-lt-spectrum-8",
+    "lg-lt-plus-8"
+   ],
+   "src": "guide",
+   "desc": "Mounts a LiteBox frame to a grip head; includes two knobs.",
+   "img": "https://kinoflo.com/wp-content/uploads/2026/08/griphead-acc.png",
+   "url": "https://kinoflo.com/product/litetile-litebox-grip-head-mount/"
+  },
+  {
+   "id": "lg-litebox-babypin",
+   "name": "LiteBox Baby Pin Attachment",
+   "type": "Rigging",
+   "fits": [
+    "lg-lt-spectrum-4",
+    "lg-lt-plus-4",
+    "lg-lt-spectrum-8",
+    "lg-lt-plus-8"
+   ],
+   "src": "guide",
+   "desc": "Baby-pin attachment for a LiteBox frame; includes two knobs.",
+   "url": "https://kinoflo.com/product/litebox-baby-pin-adapter/"
+  },
+  {
+   "id": "lg-aur-diff",
+   "name": "Auroris Diffusion & Skirt",
+   "type": "Diffusion",
+   "fits": [
+    "lg-auroris-x",
+    "lg-auroris-v"
+   ],
+   "src": "guide",
+   "desc": "Quarter, Half or Full diffusion with a black skirt; Full costs about ½ stop on Auroris X (published data).",
+   "img": "https://kinoflo.com/wp-content/uploads/2026/08/Auroris-Skirt-Diffusion-5.jpg",
+   "url": "https://kinoflo.com/product/auroris-x-diffusion-skirt/"
+  },
+  {
+   "id": "lg-aur-snapgrid",
+   "name": "Auroris Snapgrid 60°",
+   "type": "Grid",
+   "fits": [
+    "lg-auroris-x",
+    "lg-auroris-v"
+   ],
+   "src": "guide",
+   "desc": "Fabric 60° egg-crate sized for Auroris X or Auroris V.",
+   "img": "https://kinoflo.com/wp-content/uploads/2026/08/au2.001210-auroris-x-grid-2.png",
+   "url": "https://kinoflo.com/product/auroris-x-snapgrid-60-degree/",
+   "tables": [
+    {
+     "t": "Sizes",
+     "h": [
+      "Fixture",
+      "Kino Flo product"
+     ],
+     "r": [
+      [
+       "Auroris X",
+       "Auroris X Snapgrid, 60 Degree"
+      ],
+      [
+       "Auroris V (1.5 × 3 m)",
+       "Auroris V Snapgrid, 60 Degree"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lg-aur-truss",
+   "name": "Auroris Truss Kit",
+   "type": "Rigging",
+   "fits": [
+    "lg-auroris-x",
+    "lg-auroris-v"
+   ],
+   "src": "guide",
+   "desc": "Ladder-truss frame with corners and eyebolts for flying Auroris.",
+   "img": "https://kinoflo.com/wp-content/uploads/2026/08/Auroris-Skirt-Diffusion-6.jpg",
+   "url": "https://kinoflo.com/product/auroris-x-truss-kit/",
+   "tables": [
+    {
+     "t": "Parts sold separately",
+     "h": [
+      "Part",
+      "Role"
+     ],
+     "r": [
+      [
+       "Auroris X Ladder Truss",
+       "Truss section"
+      ],
+      [
+       "Auroris Truss Corner",
+       "Corner"
+      ],
+      [
+       "Auroris Die Connector Truss Corners",
+       "Corner set"
+      ],
+      [
+       "Auroris Truss Eyebolt",
+       "Rigging point"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lg-aur-ladder-truss",
+   "name": "Auroris X Ladder Truss",
+   "type": "Rigging",
+   "fits": [
+    "lg-auroris-x"
+   ],
+   "src": "guide",
+   "desc": "Ladder-truss section for building the Auroris X frame.",
+   "url": "https://kinoflo.com/product/auroris-x-ladder-truss/",
+   "for": [
+    "lg-aur-truss"
+   ]
+  },
+  {
+   "id": "lg-aur-truss-corner",
+   "name": "Auroris Truss Corner",
+   "type": "Rigging",
+   "for": [
+    "lg-aur-truss"
+   ],
+   "desc": "Corner piece for the Auroris truss frame.",
+   "img": "https://kinoflo.com/wp-content/uploads/litegear/auroris/2022/07/Auroris-accessories-Truss-Corner-03.jpg",
+   "url": "https://kinoflo.com/product/auroris-truss-corner/"
+  },
+  {
+   "id": "lg-aur-die-corners",
+   "name": "Auroris Die Connector Truss Corners",
+   "type": "Rigging",
+   "for": [
+    "lg-aur-truss"
+   ],
+   "desc": "Die-connector corner set for the Auroris truss frame.",
+   "img": "https://kinoflo.com/wp-content/uploads/2026/08/Screen-Shot-2022-10-24-at-12.21.55-PM-1024x837.png",
+   "url": "https://kinoflo.com/product/auroris-die-connector-truss-corners/"
+  },
+  {
+   "id": "lg-aur-eyebolt",
+   "name": "Auroris Truss Eyebolt",
+   "type": "Rigging",
+   "for": [
+    "lg-aur-truss"
+   ],
+   "desc": "Eyebolt rigging point for the Auroris truss frame.",
+   "img": "https://kinoflo.com/wp-content/uploads/2026/08/39RH79_AS01.jpeg",
+   "url": "https://kinoflo.com/product/auroris-truss-eyebolt/"
+  },
+  {
+   "id": "lg-aur-road-case",
+   "name": "Auroris Road Case",
+   "type": "Case",
+   "fits": [
+    "lg-auroris-x"
+   ],
+   "src": "guide",
+   "desc": "Road case system for transporting Auroris X.",
+   "img": "https://kinoflo.com/wp-content/uploads/2026/08/Auroris-Travel-Case-1.jpg",
+   "url": "https://kinoflo.com/product/auroris-x-road-case-system/"
+  },
+  {
+   "id": "lg-aur-storage-bag",
+   "name": "Auroris X Storage Bag",
+   "type": "Case",
+   "fits": [
+    "lg-auroris-x"
+   ],
+   "src": "guide",
+   "desc": "Soft storage bag for Auroris X.",
+   "url": "https://kinoflo.com/product/auroris-x-storage-bag/"
+  },
+  {
+   "id": "lg-aur-tarp",
+   "name": "Auroris Ground Setup Tarp, 3 × 3 m (12 × 12 ft)",
+   "type": "Rigging",
+   "fits": [
+    "lg-auroris-x",
+    "lg-auroris-v"
+   ],
+   "src": "guide",
+   "desc": "Ground tarp to lay Auroris out on while assembling and rigging it.",
+   "url": "https://kinoflo.com/product/auroris-ground-setup-tarp-12-x-12-ft/"
+  },
+  {
+   "id": "lg-ld-spectrum",
+   "name": "LiteDimmer Spectrum AC/DC 200 / 400",
+   "type": "Power",
+   "fits": [
+    "lg-lm-spectrum-1",
+    "lg-lm-spectrum-2",
+    "lg-lm-spectrum-2l",
+    "lg-lm-spectrum-3",
+    "lg-lm-spectrum-4",
+    "lg-lm-spectrum-8",
+    "lg-lt-spectrum-4",
+    "lg-lt-spectrum-8"
+   ],
+   "src": "guide",
+   "desc": "Dimmer/driver for Spectrum fixtures: AC or DC in, DMX/RDM, CRMX, Art-Net, sACN. 200W (3.1 kg) or 400W (3.2 kg).",
+   "url": "https://kinoflo.com/product/litedimmer-spectrum-ac-dc-400/",
+   "tables": [
+    {
+     "t": "Models",
+     "h": [
+      "Model",
+      "Output",
+      "Weight"
+     ],
+     "r": [
+      [
+       "LiteDimmer Spectrum AC/DC 200",
+       "200 W",
+       "3.1 kg"
+      ],
+      [
+       "LiteDimmer Spectrum AC/DC 400",
+       "400 W",
+       "3.2 kg"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lg-ld-ac600",
+   "name": "LiteDimmer Spectrum AC600",
+   "type": "Power",
+   "fits": [
+    "lg-lm-spectrum-8",
+    "lg-lt-spectrum-8",
+    "lg-lt-spectrum-4"
+   ],
+   "src": "guide",
+   "desc": "Higher-output AC LiteDimmer for the largest Spectrum fixtures.",
+   "url": "https://kinoflo.com/product/litedimmer-spectrum-ac600/"
+  },
+  {
+   "id": "lg-ld-mount-plate",
+   "name": "LiteMat LiteDimmer Mounting Plate",
+   "type": "Rigging",
+   "for": [
+    "lg-ld-spectrum"
+   ],
+   "desc": "Plate for mounting a LiteDimmer.",
+   "url": "https://kinoflo.com/product/litemat-litedimmer-mounting-plate/"
+  },
+  {
+   "id": "lg-ld-stand-mount",
+   "name": "LiteDimmer Stand Mount",
+   "type": "Rigging",
+   "for": [
+    "lg-ld-spectrum"
+   ],
+   "desc": "Mounts a LiteDimmer to a stand.",
+   "url": "https://kinoflo.com/product/litedimmer-stand-mount/"
+  },
+  {
+   "id": "lg-ld-truss-mount",
+   "name": "LiteDimmer Truss Mount",
+   "type": "Rigging",
+   "for": [
+    "lg-ld-spectrum"
+   ],
+   "desc": "Hangs a LiteDimmer from truss or pipe.",
+   "url": "https://kinoflo.com/product/litedimmer-truss-mount/"
+  }
+ ]
+}

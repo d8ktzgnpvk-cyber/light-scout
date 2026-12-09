@@ -1,0 +1,4722 @@
+{
+ "brand": "NANLUX",
+ "scraped": "2026-12-09",
+ "sources": [
+  [
+   "Nanlux parts catalog (https://www.nanlux.com/parts)",
+   "https://www.nanlux.com/parts"
+  ],
+  [
+   "serv.nanlink.com accessory API",
+   "https://serv.nanlink.com/"
+  ]
+ ],
+ "items": [
+  {
+   "id": "nl-as-ba-fe",
+   "name": "Bowens to FE Mount Adapter",
+   "type": "Rigging",
+   "sku": "AS-BA-FE",
+   "desc": "Compatible with FE and FM mount fixtures, it allows Bowens mount accessories to be installed on the fixtures.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1793936350360-101976-173252501225018-%E4%B8%BB%E5%9B%BE.png",
+   "url": "https://www.nanlux.com/parts-as-ba-fe",
+   "full": [
+    "This adapter allows Bowens mount accessories to be installed on FE and FM mount fixtures, offering more lighting options.",
+    "With 180° tilt adjustment and an adjustable handle, it allows the lighting angle to be easily adjusted and secured."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Compatible Product",
+     "FE mount and FM mount fixtures"
+    ],
+    [
+     "Specifications",
+     "Product Size",
+     "205.6×121.2×33.7mm/8.09×4.77×1.33\""
+    ],
+    [
+     "Specifications",
+     "Product Weight",
+     "0.19kg/0.42lb"
+    ],
+    [
+     "Specifications",
+     "Includes",
+     "Bowens to FE Mount Adapter × 1"
+    ]
+   ],
+   "feat": [
+    [
+     "Compatibility (maker)",
+     "Compatible Product: FE mount and FM mount fixtures"
+    ]
+   ],
+   "mount": "FE",
+   "fits": [
+    "nl-evoke-150c"
+   ],
+   "src": "name"
+  },
+  {
+   "id": "nl-md-db-fe10",
+   "name": "FE Mount Diffusion Ball 10cm",
+   "type": "Dome",
+   "mount": "FE",
+   "fits": [
+    "nl-evoke-150c"
+   ],
+   "src": "name",
+   "sku": "MD-DB-FE10",
+   "desc": "Designed with an FE mount, it is compatible with fixtures equipped with an FE or FM mount, including the Evoke 150C.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1793936510167-414826-173252501225015-%E4%B8%BB%E5%9B%BE.png",
+   "url": "https://www.nanlux.com/parts-md-db-fe10",
+   "full": [
+    "Designed with an FE mount, it is compatible with fixtures equipped with an FE or FM mount, including the Evoke 150C.",
+    "Compact and lightweight, it is easy to install and quickly softens light while expanding light coverage, providing a versatile soft lighting solution for different shooting scenarios.",
+    "The diffusion ball diffuses the fixture's focused beam into a wide light source with hemispherical coverage, softening harsh shadows and delivering soft, even illumination.",
+    "With a diameter of approximately 10cm and a weight of just 0.03kg, it is easy to carry and set up."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Beam Angle",
+     "110°"
+    ],
+    [
+     "Specifications",
+     "Compatible Product",
+     "FE mount and FM mount fixtures"
+    ],
+    [
+     "Specifications",
+     "Product Size",
+     "φ96×92.2mm/φ3.78×3.63\""
+    ],
+    [
+     "Specifications",
+     "Product Weight",
+     "0.03kg/0.07lb"
+    ],
+    [
+     "Specifications",
+     "Includes",
+     "FE Mount Diffusion Ball 10cm × 1"
+    ]
+   ],
+   "feat": [
+    [
+     "Compatibility (maker)",
+     "Compatible Product: FE mount and FM mount fixtures"
+    ]
+   ]
+  },
+  {
+   "id": "nl-md-msd-ev5c",
+   "name": "Magnetic Silicone Diffuser for Evoke 5C",
+   "type": "Diffusion",
+   "fits": [
+    "nl-evoke-5c"
+   ],
+   "src": "name",
+   "sku": "MD-MSD-EV5C",
+   "desc": "Designed for the Evoke 5C, the magnetic silicone diffuser quickly softens the light.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1793754445730-248222-173251790224958-%E4%B8%BB%E5%9B%BE.png",
+   "url": "https://www.nanlux.com/parts-md-msd-ev5c",
+   "full": [
+    "Designed for the Evoke 5C, the magnetic silicone diffuser quickly softens the light. It is made of foldable silicone for easy storage.",
+    "The magnetic silicone diffuser effectively diffuses light and softens shadow edges for smoother, more natural transitions. Its magnetic mounting design allows for quick installation and detachment. Made of soft silicone, it can be folded for compact storage, saving space and making it easy to carry and store."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Product Size",
+     "φ93.25×90.9mm/φ3.67×3.58\""
+    ],
+    [
+     "Specifications",
+     "Product Weight",
+     "60g/0.13lb"
+    ],
+    [
+     "Specifications",
+     "Includes",
+     "Magnetic Silicone Diffuser for Evoke 5C × 1"
+    ]
+   ]
+  },
+  {
+   "id": "nl-ev5c-modifier-kit",
+   "name": "Evoke 5C Optical Modifier Kit",
+   "type": "Part",
+   "fits": [
+    "nl-evoke-5c"
+   ],
+   "src": "name",
+   "sku": "AS-OM-EV5C-KIT",
+   "desc": "Designed for the Evoke 5C, the kit includes three of the most popular and commonly used modifiers for this fixture: a Fresnel lens, a spot beam lens, and a projection attachment for precise light control and shaping.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1794195645253-546842-17325179022498525075-%E8%8B%B1%E6%96%87%E4%B8%BB%E5%9B%BE.png",
+   "url": "https://www.nanlux.com/parts-as-om-ev5c-kit",
+   "full": [
+    "Designed for the Evoke 5C, the kit includes three of the most popular and commonly used modifiers for this fixture: a Fresnel lens, a spot beam lens, and a projection attachment for precise light control and shaping.",
+    "The three modifiers are compact, lightweight, and easy to store and carry. They attach magnetically to the front of the fixture, while the projection attachment also features a screw for secure attachment. The projection attachment allows pattern projection and beam shaping using the included shutters. The Fresnel lens supports spot and flood adjustments for flexible beam angle control. The spot beam lens can narrow the beam for a more concentrated lighting effect. The modifiers can be selected according to different lighting needs. A carrying bag is included for convenient storage and transport."
+   ]
+  },
+  {
+   "id": "nl-as-usbc-ev5c",
+   "name": "Magnetic USB-C Module for Evoke 5C",
+   "type": "Part",
+   "fits": [
+    "nl-evoke-5c"
+   ],
+   "src": "name",
+   "sku": "AS-USBC-EV5C",
+   "desc": "Designed for the Evoke 5C, the magnetic USB-C module features magnetic mounting and two USB-C ports for connecting an external power source and a DMX adapter cable.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1794898372849-825816-17325179022494325096-%E4%B8%BB%E5%9B%BE.png",
+   "url": "https://www.nanlux.com/parts-as-usbc-ev5c",
+   "full": [
+    "Designed for the Evoke 5C, the magnetic USB-C module features magnetic mounting and two USB-C ports for connecting an external power source and a DMX adapter cable.",
+    "The Magnetic USB-C Module features a convenient magnetic mounting design for quick attachment to the back of the Evoke 5C. It connects to a power source via the USB-C port to power the light. It can also be connected to a DMX adapter cable for wired DMX control, making it easy to control multiple lights on set."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Product Size",
+     "43.6×52.4×18.2mm/1.72×2.06×0.72\""
+    ],
+    [
+     "Specifications",
+     "Product Weight",
+     "33g/0.07lb"
+    ],
+    [
+     "Specifications",
+     "Includes",
+     "Magnetic USB-C Module for Evoke 5C × 1, User Manual × 1"
+    ]
+   ]
+  },
+  {
+   "id": "nl-as-msa-b22-ev5c",
+   "name": "AS-MSA-B22-EV5C",
+   "type": "Part",
+   "fits": [
+    "nl-evoke-5c"
+   ],
+   "src": "name",
+   "sku": "AS-MSA-B22-EV5C",
+   "desc": "This adapter allows the Evoke 5C to be used with an B22 socket, expanding the fixture’s mounting and power options.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1792752441672-992497-173251790224753-%E4%B8%BB%E5%9B%BE.png",
+   "url": "https://www.nanlux.com/parts-as-msa-b22-ev5c",
+   "full": [
+    "This adapter allows the Evoke 5C to be used with an B22 socket, expanding the fixture’s mounting and power options.",
+    "The adapter features a magnetic mounting design for quick and secure attachment to the Evoke 5C*.",
+    "Once attached, the fixture can be screwed into an B22 socket and powered by the power outlet.",
+    "*The adapter can still be attached when a CRMX module is attached to the fixture."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Compatible with",
+     "Evoke 5C"
+    ],
+    [
+     "Specifications",
+     "Product Size",
+     "52.29×43.6×41.36mm/2.06×1.72×1.63\""
+    ],
+    [
+     "Specifications",
+     "Product Weight",
+     "0.05kg/0.11lb"
+    ],
+    [
+     "Specifications",
+     "Includes",
+     "Evoke 5C Magnetic B22 Socket Adapter × 1"
+    ]
+   ],
+   "feat": [
+    [
+     "Compatibility (maker)",
+     "Compatible with: Evoke 5C"
+    ]
+   ]
+  },
+  {
+   "id": "nl-as-acm-1-4",
+   "name": "Action Camera Mount Adapter with 1/4\"-20 Thread",
+   "type": "Rigging",
+   "fits": [
+    "nl-evoke-5c"
+   ],
+   "src": "name",
+   "sku": "AS-ACM-1/4",
+   "desc": "Action camera mount adapter with 1/4\"-20 thread is compatible with Evoke 5C, providing more flexible mounting options and expanded application possibilities.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1787020754751-443566-173251790223149-%E4%B8%BB%E5%9B%BE.png",
+   "url": "https://www.nanlux.com/parts-as-acm-1-4",
+   "full": [
+    "Action camera mount adapter with 1/4\"-20 thread is compatible with Evoke 5C, providing more flexible mounting options and expanded application possibilities.",
+    "Compact and portable, the adapter supports 180° tilt adjustment and 360° rotation with secure locking. The top features a 1/4\"-20 screw, making it compatible with small fixtures such as the Evoke 5C that have a 1/4\"-20 mount. The bottom features a standard two-prong adapter, allowing installation on action camera mounting accessories with a three-prong base, enabling the Evoke 5C to be used in a wider range of shooting scenarios."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Product Size",
+     "Φ24x36.5mm/Φ0.94×1.44\""
+    ],
+    [
+     "Specifications",
+     "Product Weight",
+     "16g/0.04lb"
+    ]
+   ],
+   "feat": [
+    [
+     "Compatibility (maker)",
+     "Compact and portable, the adapter supports 180° tilt adjustment and 360° rotation with secure locking. The top features a 1/4\"-20 screw, making it compatible with small fixtures such as the Evoke 5C that have a 1/4\"-20 mount. The bottom features a standard two-prong adapter, allowing installation on action camera mounting accessories with a three-prong base, enabling the Evoke 5C to be used in a wider range of shooting scenarios."
+    ]
+   ]
+  },
+  {
+   "id": "nl-cb-dmx-usbc-1-3-iii",
+   "name": "USB-C to DMX Adapter Cable",
+   "type": "Cable",
+   "fits": [
+    "nl-evoke-5c"
+   ],
+   "src": "name",
+   "sku": "CB-DMX-USBC-1/3 III",
+   "desc": "The CB-DMX-USBC-1/3 III is designed for the Evoke 5C and other light fixtures with DXM functionality and a USB-C port, such as the PavoTube II 6XR, PavoTube T8-7X, and PavoBulb 10C.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1781753040024-703739-1732520368-%E4%B8%BB%E5%9B%BE.png",
+   "url": "https://www.nanlux.com/parts-cb-dmx-usbc-1-3-iii",
+   "full": [
+    "The CB-DMX-USBC-1/3 III is designed for the Evoke 5C and other light fixtures with DXM functionality and a USB-C port, such as the PavoTube II 6XR, PavoTube T8-7X, and PavoBulb 10C.",
+    "It features a 3-in-1 cable design, with a USB-C male connector on one end and a USB-C female connector along with standard 5-pin XLR male & female connectors on the other end.",
+    "The USB-C male connector is used to connect to the light fixture, while the USB-C female connector allows for power input. The 5-pin XLR male & female connectors enable connection to a console or daisy-chaining with other light fixtures, ensuring the connected fixture can receive DMX/RDM signals while maintaining power supply."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Compatible with",
+     "Evoke 5C, PavoTube II 6XR, PavoTube T8-7X, and PavoBulb 10C"
+    ],
+    [
+     "Specifications",
+     "Product Size",
+     "Total length 240mm/9.45\""
+    ],
+    [
+     "Specifications",
+     "Product Weight",
+     "0.08kg/0.18lb"
+    ],
+    [
+     "Specifications",
+     "Includes",
+     "USB-C to DMX Adapter Cable x 1"
+    ]
+   ],
+   "feat": [
+    [
+     "Compatibility (maker)",
+     "Compatible with: Evoke 5C, PavoTube II 6XR, PavoTube T8-7X, and PavoBulb 10C"
+    ]
+   ]
+  },
+  {
+   "id": "nl-bt-bps-evm",
+   "name": "Evoke 600C V-Mount Battery Power Station",
+   "type": "Power",
+   "fits": [
+    "nl-evoke-600c"
+   ],
+   "src": "name",
+   "sku": "BT-BPS-EVM",
+   "desc": "Designed for the Evoke 600C, this power station supports both V-mount battery and AC power options, enhancing flexibility and stability in use.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1781661432551-479645-173252027220323-%E8%8B%B1%E6%96%87%E4%B8%BB%E5%9B%BE.png",
+   "url": "https://www.nanlux.com/parts-bt-bps-evm",
+   "full": [
+    "Designed for the Evoke 600C, this power station supports both V-mount battery and AC power options, enhancing flexibility and stability in use.",
+    "This power station is compatible with 14.8V, 26V, and 28V V-mount batteries. When powered by two 26V/28V batteries, it can deliver up to 78% of maximum output. The power station also supports AC power input, enabling full-power output of the fixture and meeting the power needs of various shooting environments. The power station features a magnetic base with electronic contancts for easy attachment of the wired controller, and enables communication between the fixture and the wired controller via the electronic contacts, allowing the wired controller to control the Evoke 600C without an extension cable. With an IP65 rating, the power station ensures reliable performance in rain, dust, and other challenging outdoor environments."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Product Size",
+     "Evoke 600C V-Mount Battery Power Station: 156.8×101.6×189.3mm/6.17×4×7.45\""
+    ],
+    [
+     "Specifications",
+     "Product Weight",
+     "Evoke 600C V-Mount Battery Power Station: 1.75kg/3.86lb"
+    ],
+    [
+     "Specifications",
+     "DC Connection Cable 8m",
+     "1.46kg/3.22lb"
+    ]
+   ],
+   "feat": [
+    [
+     "Compatibility (maker)",
+     "This power station is compatible with 14.8V, 26V, and 28V V-mount batteries. When powered by two 26V/28V batteries, it can deliver up to 78% of maximum output. The power station also supports AC power input, enabling full-power output of the fixture and meeting the power needs of various shooting environments. The power station features a magnetic base with electronic contancts for easy attachment of the wired controller, and enables communication between the fixture and the wired controller via the electronic contacts, allowing the wired controller to control the Evoke 600C without an extensi"
+    ]
+   ]
+  },
+  {
+   "id": "nl-bd-nlm-ii",
+   "name": "NL Mount Barndoors",
+   "type": "Barn doors",
+   "fits": [
+    "nl-evoke-900c",
+    "nl-evoke-1200",
+    "nl-evoke-1200b",
+    "nl-evoke-2400b",
+    "nl-evoke-5000b"
+   ],
+   "src": "name",
+   "sku": "BD-NLM II",
+   "desc": "Designed for NL mount fixtures, it can block the fixture’s light spread and direct the light precisely where needed.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1779707153203-399555-173251948619489-%E8%8B%B1%E6%96%87%E4%B8%BB%E5%9B%BE.png",
+   "url": "https://www.nanlux.com/parts-bd-nlm-ii",
+   "full": [
+    "Designed for NL mount fixtures, it can block the fixture’s light spread and direct the light precisely where needed.",
+    "This barndoor consists of four adjustable leaves, paired with hinges of moderate resistance, allowing precise control of the light spread as needed.",
+    "The leaf surfaces are coated with a matte finish, effectively reducing light spill caused by reflections and producing sharper light edges.",
+    "Once installed on the fixture, the leaf directions can be adjusted simply by rotating the barndoor along the mount, without the need for disassembly."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Compatible with",
+     "Evoke 900C/1200/1200B/2400B/5000B"
+    ],
+    [
+     "Specifications",
+     "Product Size",
+     "453.3×341×50mm/17.85×13.43×1.97\""
+    ],
+    [
+     "Specifications",
+     "Product Weight",
+     "2.3kg/5.07lb"
+    ],
+    [
+     "Specifications",
+     "Includes",
+     "NL Mount Barndoors × 1"
+    ]
+   ],
+   "feat": [
+    [
+     "Compatibility (maker)",
+     "Compatible with: Evoke 900C/1200/1200B/2400B/5000B"
+    ]
+   ]
+  },
+  {
+   "id": "nl-bd-be",
+   "name": "BE Mount Barndoors",
+   "type": "Barn doors",
+   "mount": "Bowens",
+   "fits": [
+    "nl-evoke-600c"
+   ],
+   "src": "name",
+   "sku": "BD-BE",
+   "desc": "Designed for BE mount fixtures, it is also compatible with most Bowens mount fixtures.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1779691056113-465552-173251948619510-%E8%8B%B1%E6%96%87%E4%B8%BB%E5%9B%BE.png",
+   "url": "https://www.nanlux.com/parts-bd-be",
+   "full": [
+    "Designed for BE mount fixtures, it is also compatible with most Bowens mount fixtures. It can block the fixture’s light spread and direct the light precisely where needed.",
+    "This barndoor consists of four adjustable leaves, paired with hinges of moderate resistance, allowing precise control of the light spread as needed.",
+    "The leaf surfaces are coated with a matte finish, effectively reducing light spill caused by reflections and producing sharper light edges.",
+    "Once installed on the fixture, the leaf directions can be adjusted simply by rotating the barndoor along the mount, without the need for disassembly."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Compatible with",
+     "BE Mount Fixture: Evoke 600C"
+    ],
+    [
+     "Specifications",
+     "Bowens Mount Fixture",
+     "FC-720B/720C,"
+    ],
+    [
+     "Specifications",
+     "Product Size",
+     "348.7×247×57mm/13.72×9.72×2.24\""
+    ],
+    [
+     "Specifications",
+     "Product Weight",
+     "1.52kg/3.35lb"
+    ],
+    [
+     "Specifications",
+     "Includes",
+     "BE Mount Barndoors × 1"
+    ]
+   ],
+   "feat": [
+    [
+     "Compatibility (maker)",
+     "Compatible with: BE Mount Fixture: Evoke 600C"
+    ]
+   ]
+  },
+  {
+   "id": "nl-bd-fe",
+   "name": "FE Mount Barndoors",
+   "type": "Barn doors",
+   "mount": "FE",
+   "fits": [
+    "nl-evoke-150c"
+   ],
+   "src": "name",
+   "sku": "BD-FE",
+   "desc": "Designed for FE mount fixtures, it is also compatible with FM mount fixtures.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1779677966914-598018-173251948619531-%E8%8B%B1%E6%96%87%E4%B8%BB%E5%9B%BE.png",
+   "url": "https://www.nanlux.com/parts-be-fe",
+   "full": [
+    "Designed for FE mount fixtures, it is also compatible with FM mount fixtures. It can block the fixture’s light spread and direct the light precisely where needed.",
+    "This barndoor consists of four adjustable leaves, paired with hinges of moderate resistance, allowing precise control of the light spread as needed.",
+    "The leaf surfaces are coated with a matte finish, effectively reducing light spill caused by reflections and producing sharper light edges.",
+    "Once installed on the fixture, the leaf directions can be adjusted simply by rotating the barndoor along the mount, without the need for disassembly."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Compatible with",
+     "FE Mount Fixture: Evoke 150C"
+    ],
+    [
+     "Specifications",
+     "FM Mount Fixture",
+     "FS-60B, FC-60B/120B/120C,"
+    ],
+    [
+     "Specifications",
+     "Product Size",
+     "237×167×40mm/9.33×6.57×1.57\""
+    ],
+    [
+     "Specifications",
+     "Product Weight",
+     "0.8kg/1.76lb"
+    ],
+    [
+     "Specifications",
+     "Includes",
+     "FE Mount Barndoors × 1"
+    ]
+   ],
+   "feat": [
+    [
+     "Compatibility (maker)",
+     "Compatible with: FE Mount Fixture: Evoke 150C"
+    ]
+   ]
+  },
+  {
+   "id": "nl-yk-dh-evl",
+   "name": "Evoke 5000B Dual-Head Yoke",
+   "type": "Rigging",
+   "fits": [
+    "nl-evoke-5000b"
+   ],
+   "src": "name",
+   "sku": "YK-DH-EVL",
+   "desc": "Evoke 5000B Dual-Head Yoke.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1779677390139-180931-173251956719624-%E4%B8%BB%E5%9B%BE.png",
+   "url": "https://www.nanlux.com/parts-yk-dh-evl",
+   "full": [
+    "Designed for the Evoke 5000B, this dual-head yoke allows two fixtures with their included reflectors to be installed simultaneously while enabling synchronized angle adjustment, meeting the needs of dual-light setups on set.",
+    "The dual-head yoke for Evoke 5000B allows 360° tilt adjustment, allowing two fixtures to be tilted simultaneously.",
+    "The locking mechanism on both sides features a disc brake design to securely lock the tilt angle. Angle indicators are also designed for convenient alignment in multi-light setups.",
+    "The overall structure is reinforced to support the combined weight of the two fixtures, ensuring stable and reliable performance for long-term use."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Compatible with",
+     "Evoke 5000B"
+    ],
+    [
+     "Specifications",
+     "Product Size",
+     "769×1003×117mm/30.28×39.49×4.61\""
+    ],
+    [
+     "Specifications",
+     "Product Weight",
+     "7.9kg/17.42lb"
+    ],
+    [
+     "Specifications",
+     "Load Capacity",
+     "450kg/992.08lb"
+    ],
+    [
+     "Specifications",
+     "Includes",
+     "Dual-Head Yoke for Evoke 5000B × 1"
+    ]
+   ],
+   "feat": [
+    [
+     "Compatibility (maker)",
+     "Compatible with: Evoke 5000B"
+    ]
+   ]
+  },
+  {
+   "id": "nl-cb-ac-dt-evs",
+   "name": "Evoke 150C AC Neutrik & D-Tap Dual-Power Supply Cable",
+   "type": "Power",
+   "fits": [
+    "nl-evoke-150c"
+   ],
+   "src": "name",
+   "sku": "CB-AC/DT-EVS",
+   "desc": "Designed for Evoke 150C, this cable is used to power the Evoke 150C.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1779706882953-211055-1732519695-%E4%B8%BB%E5%9B%BE.png",
+   "url": "https://www.nanlux.com/parts-cb-ac-dt-evs",
+   "full": [
+    "Designed for Evoke 150C, this cable is used to power the Evoke 150C.",
+    "This cable allows the Evoke 150C to be powered via an AC power outlet using the AC Neutrik power supply cable, or via a battery using the D-Tap power supply cable. If both cables are connected, the fixture will automatically prioritize AC power."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Compatible with",
+     "Evoke 150C"
+    ],
+    [
+     "Specifications",
+     "Product Size",
+     "Total length 250mm/9.84\""
+    ],
+    [
+     "Specifications",
+     "Product Weight",
+     "0.24kg/0.53lb"
+    ],
+    [
+     "Specifications",
+     "Includes",
+     "Evoke 150C AC Neutrik & D-Tap Dual-Power Supply Cable × 1"
+    ]
+   ],
+   "feat": [
+    [
+     "Compatibility (maker)",
+     "Compatible with: Evoke 150C"
+    ]
+   ]
+  },
+  {
+   "id": "nl-fl-mt25",
+   "name": "Motorized Fresnel Lens 16°-48°",
+   "type": "Fresnel",
+   "fits": [
+    "nl-matrix-2500b",
+    "nl-matrix-2500c"
+   ],
+   "src": "name",
+   "sku": "FL-MT25",
+   "desc": "Designed for Matrix 2500B and Matrix 2500C, this Fresnel lens supports seamless 16°–48° adjustment via motorized or manual control.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1779102230924-034722-17325191861921319360-%E4%B8%BB%E5%9B%BE.png",
+   "url": "https://www.nanlux.com/parts-fl-mt25",
+   "full": [
+    "Designed for Matrix 2500B and Matrix 2500C, this Fresnel lens supports seamless 16°–48° adjustment via motorized or manual control.",
+    "The Fresnel lens features an integrated design that synchronizes the zoom adjustment of all four fixtures, ensuring consistent beam angles across all outputs.",
+    "Once installed on the fixtures, the Fresnel lens is powered through electronic contacts and supports motorized control via on-board control, Nanlink App, DMX, CRMX, Ethernet, and wired controller, enabling seamless integration into professional film and television control systems.",
+    "Additionally, it features an IP66 rating, ensuring reliable operation with the fixtures in challenging environments."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Compatible with",
+     "Matrix 2500B/2500C"
+    ],
+    [
+     "Specifications",
+     "Beam Angle",
+     "16°-48°"
+    ],
+    [
+     "Specifications",
+     "IP Rating",
+     "IP66"
+    ],
+    [
+     "Specifications",
+     "Product Size",
+     "400×400×185mm/15.75×15.75×7.28\""
+    ],
+    [
+     "Specifications",
+     "Product Weight",
+     "4.6kg/10.14lb"
+    ],
+    [
+     "Specifications",
+     "Includes",
+     "FL-MT25 × 1, User Manual × 1"
+    ]
+   ],
+   "feat": [
+    [
+     "Compatibility (maker)",
+     "Compatible with: Matrix 2500B/2500C"
+    ]
+   ]
+  },
+  {
+   "id": "nl-fr-mt25-4",
+   "name": "Matrix 2500 Four-light Frame",
+   "type": "Rigging",
+   "mount": "Bowens",
+   "fits": [
+    "nl-matrix-2500b",
+    "nl-matrix-2500c"
+   ],
+   "src": "name",
+   "sku": "FR-MT25-4",
+   "desc": "Designed for Matrix 2500B and Matrix 2500C, this frame allows quick installation of four fixtures and their modifiers, supporting four-light configurations.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1779077870999-084638-173251918619240-%E4%B8%BB%E5%9B%BE.png",
+   "url": "https://www.nanlux.com/parts-fr-mt25-4",
+   "full": [
+    "Designed for Matrix 2500B and Matrix 2500C, this frame allows quick installation of four fixtures and their modifiers, supporting four-light configurations. It can also be mounted onto truss systems to expand into larger-scale light arrays.",
+    "The frame features a multi-point locking structure that allows for quick fixture installation and detachment while preventing the fixture from falling if a single locking point is accidentally released, enhancing safety in overhead rigging setups.",
+    "The included 4-Way power distribution cable allows all four fixtures to be connected to a single power outlet, optimizing cable management.",
+    "Additionally, the included EXT port cable allows the fixtures within the frame to be connected together, enabling synchronized control between the lights."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Compatible with",
+     "Matrix 2500B/2500C"
+    ],
+    [
+     "Specifications",
+     "Product Size",
+     "Matrix 2500 Four-light Frame: 892×892×409mm/35.12×35.12×16.1\""
+    ],
+    [
+     "Specifications",
+     "Matrix 2500 Four-light Frame Yoke",
+     "1140×850×166mm/44.88×33.46×6.54\""
+    ],
+    [
+     "Specifications",
+     "EXT Port Cable",
+     "0.6m/23.62\""
+    ],
+    [
+     "Specifications",
+     "Product Weight",
+     "Matrix 2500 Four-light Frame: 22.38kg/49.34lb"
+    ],
+    [
+     "Specifications",
+     "Matrix 2500 Four-light Frame Yoke",
+     "7.09kg/15.63lb"
+    ],
+    [
+     "Specifications",
+     "EXT Port Cable",
+     "35g/0.08lb"
+    ],
+    [
+     "Specifications",
+     "Load Capacity",
+     "500kg/1102.31lb"
+    ],
+    [
+     "Specifications",
+     "Includes",
+     "100V-125V countries/regions:"
+    ]
+   ],
+   "feat": [
+    [
+     "Compatibility (maker)",
+     "Compatible with: Matrix 2500B/2500C"
+    ]
+   ]
+  },
+  {
+   "id": "nl-yk-dh-mt25",
+   "name": "Matrix 2500 Dual-Head Yoke",
+   "type": "Rigging",
+   "fits": [
+    "nl-matrix-2500b",
+    "nl-matrix-2500c"
+   ],
+   "src": "name",
+   "sku": "YK-DH-MT25",
+   "desc": "Designed for Matrix 2500B and Matrix 2500C, this yoke allows two fixtures and their modifiers to be installed simultaneously, while enabling synchronized tilt adjustment of two fixtures for dual-light setups on set.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1779077189955-047943-1732519186-%E4%B8%BB%E5%9B%BE.png",
+   "url": "https://www.nanlux.com/parts-yk-dh-mt25",
+   "full": [
+    "Designed for Matrix 2500B and Matrix 2500C, this yoke allows two fixtures and their modifiers to be installed simultaneously, while enabling synchronized tilt adjustment of two fixtures for dual-light setups on set.",
+    "Dual-Head Yoke for Matrix 2500 supports 360° tilt adjustment, allowing two fixtures to be tilted simultaneously.",
+    "The locking mechanism features a disc brake design to securely lock the tilt angle. Angle markings are also designed for convenient alignment of multiple fixtures.",
+    "The overall structure is reinforced to support the combined weight of the two fixtures, ensuring stable and reliable performance for long-term use.",
+    "The included EXT port cable connects two fixtures for synchronized control."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Compatible with",
+     "Matrix 2500B/2500C"
+    ],
+    [
+     "Specifications",
+     "Product Size",
+     "Dual-Head Yoke for Matrix 2500: 750×916×167mm/29.53×36.06×6.57\""
+    ],
+    [
+     "Specifications",
+     "EXT Port Cable",
+     "0.6m/23.62\""
+    ],
+    [
+     "Specifications",
+     "Product Weight",
+     "Dual-Head Yoke for Matrix 2500: 6.6kg/14.55lb"
+    ],
+    [
+     "Specifications",
+     "EXT Port Cable",
+     "35g/0.08lb"
+    ],
+    [
+     "Specifications",
+     "Load Capacity",
+     "200kg/440.92lb"
+    ],
+    [
+     "Specifications",
+     "Includes",
+     "Dual-Head Yoke for Matrix 2500 × 1"
+    ]
+   ],
+   "feat": [
+    [
+     "Compatibility (maker)",
+     "Compatible with: Matrix 2500B/2500C"
+    ]
+   ]
+  },
+  {
+   "id": "nl-ev5c-projection",
+   "name": "Evoke 5C Projection Attachment 15°-35°",
+   "type": "Projection",
+   "fits": [
+    "nl-evoke-5c"
+   ],
+   "src": "name",
+   "sku": "PJ-EV5C-15-35",
+   "desc": "Designed specifically for the Evoke 5C, this projection attachment is compact and lightweight, allowing beam angle adjustments from 15° to 35°.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1776162489883-105385-173251790218016-%E4%B8%BB%E5%9B%BE.png",
+   "url": "https://www.nanlux.com/parts-pj-ev5c-15-35",
+   "full": [
+    "Designed specifically for the Evoke 5C, this projection attachment is compact and lightweight, allowing beam angle adjustments from 15° to 35°. It offers multiple light control options, including focusing, framing, and pattern projection, making it easy to create creative lighting effects.",
+    "This projection attachment features a magnetic design with screw-assisted reinforcement for quick and secure attachment to the Evoke 5C. Equipped with a high-efficiency optical system, it effectively controls chromatic aberration and optical distortion, increasing the fixture’s illuminance by up to 1.7 times while delivering high-quality projection results.",
+    "Its built-in zoom mechanism supports stepless zoom from 15° to 35°, and the focus adjustment allows quick control over beam size and edge sharpness. With the included framing shutters and gobos, it can also achieve precise framing and clear projections."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Beam Angle",
+     "15°-35°"
+    ],
+    [
+     "Specifications",
+     "Compatible with",
+     "Evoke 5C"
+    ],
+    [
+     "Specifications",
+     "Product Size",
+     "171.3×93.6×93.6mm/6.74×3.69×3.69\""
+    ],
+    [
+     "Specifications",
+     "Product Weight",
+     "0.15kg/0.331lb"
+    ],
+    [
+     "Specifications",
+     "Includes",
+     "Evoke 5C Projection Attachment 15°-35° × 1"
+    ]
+   ],
+   "feat": [
+    [
+     "Compatibility (maker)",
+     "Compatible with: Evoke 5C"
+    ]
+   ]
+  },
+  {
+   "id": "nl-md-sbl-ev5c",
+   "name": "Evoke 5C Magnetic Spot Beam Lens",
+   "type": "Reflector",
+   "fits": [
+    "nl-evoke-5c"
+   ],
+   "src": "name",
+   "sku": "MD-SBL-EV5C",
+   "desc": "Designed specifically for the Evoke 5C, this magnetic spot lens is compact and lightweight, and can be quickly attached to the fixture to narrow the beam and increase illuminance.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1776162447723-914587-173251790218001-%E4%B8%BB%E5%9B%BE.png",
+   "url": "https://www.nanlux.com/parts-md-sbl-ev5c",
+   "full": [
+    "Designed specifically for the Evoke 5C, this magnetic spot lens is compact and lightweight, and can be quickly attached to the fixture to narrow the beam and increase illuminance.",
+    "The spot beam lens features a magnetic mounting design for quick attachment to the Evoke 5C.",
+    "The spot beam lens narrows the beam angle to 8°, increasing the illuminance of the Evoke 5C to 10,770 lux@0.5m (5600K), by 5.3 times compared to the light only."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Beam Angle",
+     "8°"
+    ],
+    [
+     "Specifications",
+     "Compatible with",
+     "Evoke 5C"
+    ],
+    [
+     "Specifications",
+     "Product Size",
+     "φ55.96×74.9mm/φ2.2×2.95\""
+    ],
+    [
+     "Specifications",
+     "Product Weight",
+     "75g/0.165lb"
+    ],
+    [
+     "Specifications",
+     "Includes",
+     "Evoke 5C Magnetic Spot Beam Lens × 1"
+    ]
+   ],
+   "feat": [
+    [
+     "Compatibility (maker)",
+     "Compatible with: Evoke 5C"
+    ]
+   ]
+  },
+  {
+   "id": "nl-ws-mcr-ev5c",
+   "name": "Evoke 5C Magnetic CRMX Module",
+   "type": "Control",
+   "fits": [
+    "nl-evoke-5c"
+   ],
+   "src": "name",
+   "sku": "WS-MCR-EV5C",
+   "desc": "Designed specifically for the Evoke 5C, this magnetic CRMX module can be quickly attached to the fixture to achieve flexible and stable wireless DMX group control.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1782454713959-253567-173251790218031-%E4%B8%BB%E5%9B%BE-1.png",
+   "url": "https://www.nanlux.com/parts-ws-mcr-ev5c",
+   "full": [
+    "Designed specifically for the Evoke 5C, this magnetic CRMX module can be quickly attached to the fixture to achieve flexible and stable wireless DMX group control.",
+    "Designed for magnetic attachment, the magnetic CRMX module quickly attaches to the fixture when its latches align with the slots at the bottom, allowing it to receive CRMX signal and achieve flexible and stable wireless DMX group control. Rated IP66, it also ensures reliable performance in severe weather."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Compatible with",
+     "Evoke 5C"
+    ],
+    [
+     "Specifications",
+     "Product Size",
+     "52.29×43.6×20.31mm/2.06×1.72×0.8\""
+    ],
+    [
+     "Specifications",
+     "Product Weight",
+     "0.05kg/0.11lb"
+    ],
+    [
+     "Specifications",
+     "Includes",
+     "Evoke 5C Magnetic CRMX Module × 1"
+    ]
+   ],
+   "feat": [
+    [
+     "Compatibility (maker)",
+     "Compatible with: Evoke 5C"
+    ]
+   ]
+  },
+  {
+   "id": "nl-as-msa-e27-ev5c",
+   "name": "Evoke 5C Magnetic E27 Socket Adapter",
+   "type": "Rigging",
+   "fits": [
+    "nl-evoke-5c"
+   ],
+   "src": "name",
+   "sku": "AS-MSA-E27-EV5C",
+   "desc": "This adapter allows the Evoke 5C to be used with an E27 socket, expanding the fixture’s mounting and power options.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1776162319219-333981-173251790217968-%E4%B8%BB%E5%9B%BE.png",
+   "url": "https://www.nanlux.com/parts-as-msa-e27-ev5c",
+   "full": [
+    "This adapter allows the Evoke 5C to be used with an E27 socket, expanding the fixture’s mounting and power options.",
+    "The adapter features a magnetic mounting design for quick and secure attachment to the Evoke 5C*.",
+    "Once attached, the fixture can be screwed into an E27 socket and powered by the power outlet.",
+    "*The adapter can still be attached when a CRMX module is attached to the fixture."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Compatible with",
+     "Evoke 5C"
+    ],
+    [
+     "Specifications",
+     "Product Size",
+     "52.29×43.6×41.36mm/2.06×1.72×1.63\""
+    ],
+    [
+     "Specifications",
+     "Product Weight",
+     "0.05kg/0.11lb"
+    ],
+    [
+     "Specifications",
+     "Includes",
+     "Evoke 5C Magnetic E27 Socket Adapter × 1"
+    ]
+   ],
+   "feat": [
+    [
+     "Compatibility (maker)",
+     "Compatible with: Evoke 5C"
+    ]
+   ]
+  },
+  {
+   "id": "nl-fl-5",
+   "name": "Evoke 5C Magnetic Fresnel Lens",
+   "type": "Fresnel",
+   "fits": [
+    "nl-evoke-5c"
+   ],
+   "src": "name",
+   "sku": "FL-5",
+   "desc": "Designed specifically for the Evoke 5C, this magnetic fresnel lens is compact and lightweight, allowing quick beam angle adjustments from 25° to 35°.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1776162400345-324792-173251790217983-%E4%B8%BB%E5%9B%BE.png",
+   "url": "https://www.nanlux.com/parts-fl-5",
+   "full": [
+    "Designed specifically for the Evoke 5C, this magnetic fresnel lens is compact and lightweight, allowing quick beam angle adjustments from 25° to 35°.",
+    "The FL-5 features a zoom ring. Simply rotate the zoom ring to adjust the beam angle from 25° to 35°. The lens attaches magnetically to the front of the fixture for easy operation.",
+    "The magnetic fresnel lens increases the illuminance of the Evoke 5C to 13,830 lux@0.3m (5600K) under a 25° beam angle, by 2.3 times compared to the light only."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Beam Angle",
+     "25°- 35°"
+    ],
+    [
+     "Specifications",
+     "Compatible with",
+     "Evoke 5C"
+    ],
+    [
+     "Specifications",
+     "Product Size",
+     "φ48.15×31.9mm/φ1.9×1.26\""
+    ],
+    [
+     "Specifications",
+     "Product Weight",
+     "0.03kg/0.066lb"
+    ],
+    [
+     "Specifications",
+     "Includes",
+     "Evoke 5C Magnetic Fresnel Lens × 1"
+    ]
+   ],
+   "feat": [
+    [
+     "Compatibility (maker)",
+     "Compatible with: Evoke 5C"
+    ]
+   ]
+  },
+  {
+   "id": "nl-bt-bg-ev5c",
+   "name": "Evoke 5C Magnetic Battery Grip",
+   "type": "Power",
+   "fits": [
+    "nl-evoke-5c"
+   ],
+   "src": "name",
+   "sku": "BT-BG-EV5C",
+   "desc": "Designed specifically for the Evoke 5C, the magnetic battery grip attaches to the fixture to provide power, enabling longer handheld shooting.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1776333986767-834373-17325179021805518466-%E4%B8%BB%E5%9B%BE.png",
+   "url": "https://www.nanlux.com/parts-bt-bg-ev5c",
+   "full": [
+    "Designed specifically for the Evoke 5C, the magnetic battery grip attaches to the fixture to provide power, enabling longer handheld shooting.",
+    "The battery grip features a magnetic design that allows it to attach to the Evoke 5C* and provide power through the electronic contacts. When paired with the fixture, it resembles a flashlight, making it suitable as an on-camera prop light.",
+    "The battery grip supports multiple charging methods, including a compatible charger, power bank, and the Evoke 5C 8KIT case (optional).",
+    "Additionally, it has an IP66 rating, ensuring reliable performance in severe weather.",
+    "*The magnetic battery grip can still be attached when a CRMX module is attached to the fixture."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Compatible with",
+     "Evoke 5C"
+    ],
+    [
+     "Specifications",
+     "Product Size",
+     "114×52.3×43.6mm/4.49×2.06×1.72\""
+    ],
+    [
+     "Specifications",
+     "Product Weight",
+     "0.18kg/0.397lb"
+    ],
+    [
+     "Specifications",
+     "IP Rating",
+     "IP66"
+    ],
+    [
+     "Specifications",
+     "Battery Capacity",
+     "7.2V/3100mAh"
+    ],
+    [
+     "Specifications",
+     "Battery charging voltage/current",
+     "8.4V/3.2A"
+    ],
+    [
+     "Specifications",
+     "Battery Run Time",
+     "About 4 hours 42 mins (100% brightness)"
+    ],
+    [
+     "Specifications",
+     "Includes",
+     "Evoke 5C Magnetic Battery Grip × 1"
+    ]
+   ],
+   "feat": [
+    [
+     "Compatibility (maker)",
+     "The battery grip supports multiple charging methods, including a compatible charger, power bank, and the Evoke 5C 8KIT case (optional). Compatible with: Evoke 5C"
+    ]
+   ]
+  },
+  {
+   "id": "nl-as-md-ev5c-kit",
+   "name": "Evoke 5C Lighting Modifier Kit",
+   "type": "Part",
+   "fits": [
+    "nl-evoke-5c"
+   ],
+   "src": "name",
+   "sku": "AS-MD-EV5C-KIT",
+   "desc": "Designed specifically for the Evoke 5C, this kit includes a magnetic snoot, a magnetic barndoor, and a magnetic soft dome, allowing for precise light control and instantly softening the light.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1776333685722-281024-17325179021807018457-Evoke+5C_%E9%85%8D%E6%90%AD%E5%A5%97%E8%A3%85%EF%BC%88%E5%B9%B3%E9%93%BA%E5%9B%BE%EF%BC%89%E8%8B%B1%E6%96%87.png",
+   "url": "https://www.nanlux.com/parts-as-md-ev5c-kit",
+   "full": [
+    "Designed specifically for the Evoke 5C, this kit includes a magnetic snoot, a magnetic barndoor, and a magnetic soft dome, allowing for precise light control and instantly softening the light.",
+    "The three lighting accessories in this kit are compact and lightweight, making them easy to store and carry. The magnetic snoot can also be collapsed for more convenient storage. All three accessories feature a magnetic design and attach easily to the front of the fixture.",
+    "The magnetic snoot narrows the beam, the magnetic barndoor provides precise control of the light spread, and the magnetic soft dome simulates the lighting effect of a bulb while delivering smooth and soft illumination. The three accessories can be used as needed."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Evoke 5C Magnetic Snoot Size",
+     "44×44×73.6mm/1.73×1.73×2.9\""
+    ],
+    [
+     "Specifications",
+     "Weight",
+     "14g/0.031lb"
+    ],
+    [
+     "Specifications",
+     "Evoke 5C Magnetic Barndoor Size",
+     "58×60×24mm/2.28×2.36×0.95\""
+    ],
+    [
+     "Specifications",
+     "Weight",
+     "27g/0.06lb"
+    ],
+    [
+     "Specifications",
+     "Evoke 5C Magnetic Soft Dome Size",
+     "44×44×31mm/1.73×1.73×1.22\""
+    ],
+    [
+     "Specifications",
+     "Weight",
+     "11g/0.024lb"
+    ],
+    [
+     "Specifications",
+     "Compatible with",
+     "Evoke 5C"
+    ]
+   ],
+   "feat": [
+    [
+     "Compatibility (maker)",
+     "Compatible with: Evoke 5C"
+    ]
+   ]
+  },
+  {
+   "id": "nl-ev5c-soft-dome",
+   "name": "Evoke 5C Magnetic Soft Dome",
+   "type": "Dome",
+   "fits": [
+    "nl-evoke-5c"
+   ],
+   "src": "name",
+   "sku": "AS-MSD-EV5C",
+   "desc": "Designed specifically for the Evoke 5C, this magnetic soft dome can quickly soften the light.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1776216107365-242842-173251790218139-%E6%9F%94%E5%85%89%E7%90%83.png",
+   "url": "https://www.nanlux.com/parts-as-msd-ev5c",
+   "full": [
+    "Designed specifically for the Evoke 5C, this magnetic soft dome can quickly soften the light.",
+    "Compact and lightweight for easy portability, this soft dome attaches magnetically to the front of the fixture. With the soft dome, the fixture instantly delivers soft and even light while providing a wide beam angle that simulates the lighting effect of a bulb."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Product Size",
+     "44×44×31mm/1.73×1.73×1.22\""
+    ],
+    [
+     "Specifications",
+     "Product Weight",
+     "11g/0.024lb"
+    ],
+    [
+     "Specifications",
+     "Compatible with",
+     "Evoke 5C"
+    ]
+   ],
+   "feat": [
+    [
+     "Compatibility (maker)",
+     "Compatible with: Evoke 5C"
+    ]
+   ]
+  },
+  {
+   "id": "nl-bd-ev5c",
+   "name": "Evoke 5C Magnetic Barndoor",
+   "type": "Barn doors",
+   "fits": [
+    "nl-evoke-5c"
+   ],
+   "src": "name",
+   "sku": "BD-EV5C",
+   "desc": "Designed specifically for the Evoke 5C, this magnetic barndoor provides precise light control.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1776331965393-099100-173251790218112-%E6%8C%A1%E5%85%89%E6%9D%BF%E4%B8%BB%E5%9B%BE.png",
+   "url": "https://www.nanlux.com/parts-bd-ev5c",
+   "full": [
+    "Designed specifically for the Evoke 5C, this magnetic barndoor provides precise light control.",
+    "This barndoor is compact and lightweight, making it easy to carry. It attaches magnetically to the front of the fixture. All four leaves can be adjusted independently, allowing flexible control of the light spread for precise light control."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Product Size",
+     "58×60×24mm/2.28×2.36×0.94\""
+    ],
+    [
+     "Specifications",
+     "Product Weight",
+     "27g/0.06lb"
+    ],
+    [
+     "Specifications",
+     "Compatible with",
+     "Evoke 5C"
+    ]
+   ],
+   "feat": [
+    [
+     "Compatibility (maker)",
+     "Compatible with: Evoke 5C"
+    ]
+   ]
+  },
+  {
+   "id": "nl-as-ms-ev5c",
+   "name": "Evoke 5C Magnetic Snoot",
+   "type": "Grid",
+   "fits": [
+    "nl-evoke-5c"
+   ],
+   "src": "name",
+   "sku": "AS-MS-EV5C",
+   "desc": "Designed specifically for the Evoke 5C, this magnetic snoot can narrow the beam angle.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1776216010527-352835-173251790218130-%E6%9D%9F%E5%85%89%E7%AD%92%E4%B8%BB%E5%9B%BE.png",
+   "url": "https://www.nanlux.com/parts-as-ms-ev5c",
+   "full": [
+    "Designed specifically for the Evoke 5C, this magnetic snoot can narrow the beam angle.",
+    "This snoot features a collapsible design, making it compact, lightweight, and easy to carry. It attaches magnetically to the front of the fixture. With this snoot, the beam angle is effectively narrowed for precise light control."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Product Size",
+     "44×44×73.6mm/1.73×1.73×2.9\""
+    ],
+    [
+     "Specifications",
+     "Product Weight",
+     "14g/0.031lb"
+    ],
+    [
+     "Specifications",
+     "Compatible with",
+     "Evoke 5C"
+    ]
+   ],
+   "feat": [
+    [
+     "Compatibility (maker)",
+     "Compatible with: Evoke 5C"
+    ]
+   ]
+  },
+  {
+   "id": "nl-as-md-ev5c",
+   "name": "Evoke 5C Magnetic Diffuser",
+   "type": "Diffusion",
+   "fits": [
+    "nl-evoke-5c"
+   ],
+   "src": "name",
+   "sku": "AS-MD-EV5C",
+   "desc": "Designed specifically for the Evoke 5C, this magnetic diffuser can quickly diffuse light.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1776162239196-728532-173251790217950-%E4%B8%BB%E5%9B%BE.png",
+   "url": "https://www.nanlux.com/parts-as-md-ev5c",
+   "full": [
+    "Designed specifically for the Evoke 5C, this magnetic diffuser can quickly diffuse light.",
+    "Designed for magnetic attachment, it quickly attaches to the front of the fixture. With the diffuser, the fixture instantly delivers soft and even illumination."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Product Size",
+     "44×44×11mm/1.73×1.73×0.43\""
+    ],
+    [
+     "Specifications",
+     "Product Weight",
+     "8g/0.018lb"
+    ],
+    [
+     "Specifications",
+     "Compatible with",
+     "Evoke 5C"
+    ]
+   ],
+   "feat": [
+    [
+     "Compatibility (maker)",
+     "Compatible with: Evoke 5C"
+    ]
+   ]
+  },
+  {
+   "id": "nl-as-mts-ev5c",
+   "name": "Evoke 5C Magnetic Thermal Shield",
+   "type": "Rigging",
+   "fits": [
+    "nl-evoke-5c"
+   ],
+   "src": "name",
+   "sku": "AS-MTS-EV5C",
+   "desc": "Designed specifically for the Evoke 5C, this magnetic thermal shield can be easily installed and offers thermal protection for users.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1776218708792-662242-173251790217947-%E4%B8%BB%E5%9B%BE.png",
+   "url": "https://www.nanlux.com/parts-as-mts-ev5c",
+   "full": [
+    "Designed specifically for the Evoke 5C, this magnetic thermal shield can be easily installed and offers thermal protection for users.",
+    "Designed for magnetic attachment, it simply slides downward onto the fixture and automatically attaches for easy installation. The vent design provides both heat dissipation and effective protection during handheld use."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Product Size",
+     "48×48×31mm/1.89×1.89×1.22\""
+    ],
+    [
+     "Specifications",
+     "Product Weight",
+     "9g/0.02lb"
+    ],
+    [
+     "Specifications",
+     "Compatible with",
+     "Evoke 5C"
+    ]
+   ],
+   "feat": [
+    [
+     "Compatibility (maker)",
+     "Compatible with: Evoke 5C"
+    ]
+   ]
+  },
+  {
+   "id": "nl-yk-ev5c",
+   "name": "Evoke 5C Magnetic Yoke",
+   "type": "Rigging",
+   "fits": [
+    "nl-evoke-5c"
+   ],
+   "src": "name",
+   "sku": "YK-EV5C",
+   "desc": "Designed specifically for the Evoke 5C, this magnetic yoke allows flexible adjustment at multiple angles.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1776161898592-529231-173251790217929-%E4%B8%BB%E5%9B%BE.png",
+   "url": "https://www.nanlux.com/parts-yk-ev5c",
+   "full": [
+    "Designed specifically for the Evoke 5C, this magnetic yoke allows flexible adjustment at multiple angles.",
+    "The yoke features a magnetic base design, allowing it to automatically attach to the bottom of the Evoke 5C when close to it. If the fixture is equipped with a magnetic CRMX module, the yoke can also attach directly beneath the module for flexible installation.",
+    "The base of the magnetic yoke features a built-in magnet and a 1/4\"-20 thread, allowing it to attach securely to metal surfaces or connect to handles, tripods, light stands, or ball heads, supporting various lighting setups. The yoke allows rotation, and once the fixture is mounted, it allows tilt adjustment to freely direct the light, meeting different fill light angle needs."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Product Size",
+     "66.95×68.88×42.2mm/2.64×2.71×1.66\""
+    ],
+    [
+     "Specifications",
+     "Product Weight",
+     "0.06kg/0.132lb"
+    ],
+    [
+     "Specifications",
+     "ta",
+     "-20℃-45℃"
+    ],
+    [
+     "Specifications",
+     "Compatible with",
+     "Evoke 5C"
+    ],
+    [
+     "Specifications",
+     "Includes",
+     "Evoke 5C Magnetic Yoke × 1, User Manual × 1"
+    ]
+   ],
+   "feat": [
+    [
+     "Compatibility (maker)",
+     "Compatible with: Evoke 5C"
+    ]
+   ]
+  },
+  {
+   "id": "nl-as-uh-ev5c",
+   "name": "Evoke 5C Underwater Housing",
+   "type": "Rigging",
+   "fits": [
+    "nl-evoke-5c"
+   ],
+   "src": "name",
+   "sku": "AS-UH-EV5C",
+   "desc": "With the Evoke 5C installed inside, the underwater housing provides reliable underwater protection.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1776303058161-214771-173251790217905-%E4%B8%BB%E5%9B%BE.png",
+   "url": "https://www.nanlux.com/parts-as-uh-ev5c",
+   "full": [
+    "With the Evoke 5C installed inside, the underwater housing provides reliable underwater protection.",
+    "The body of the underwater housing is made of PC material, and the underwater housing can be secured with the lock catch. When secured, the underwater housing is rated IP68, providing complete protection against dust and resistance to water jets from all directions or prolonged exposure to heavy rain. With the Evoke 5C installed inside, the underwater housing allows the fixture to run for 2 hours and 40 minutes at 1% brightness in water up to 30 meters. The underwater housing also features a control area that allows direct access to the fixture buttons, making it easy to adjust lighting effects during underwater use."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Product Size",
+     "68.3×59.9×60.5mm/2.69×2.36×2.38\""
+    ],
+    [
+     "Specifications",
+     "Product Weight",
+     "0.06kg/0.132lb"
+    ],
+    [
+     "Specifications",
+     "IP Rating",
+     "IP68"
+    ],
+    [
+     "Specifications",
+     "ta",
+     "-20℃ - 45℃"
+    ],
+    [
+     "Specifications",
+     "Compatible with",
+     "Evoke 5C"
+    ],
+    [
+     "Specifications",
+     "Includes",
+     "Evoke 5C Underwater Housing × 1, User Manual × 1"
+    ]
+   ],
+   "feat": [
+    [
+     "Compatibility (maker)",
+     "Compatible with: Evoke 5C"
+    ]
+   ]
+  },
+  {
+   "id": "nl-lt-nlm-180",
+   "name": "Lantern Softbox 180cm with NL Mount",
+   "type": "Lantern",
+   "sku": "LT-NLM-180",
+   "desc": "Lantern Softbox 180cm with NL Mount.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1773108730615-953928-1732517452-%E4%B8%BB%E5%9B%BE.png",
+   "url": "https://www.nanlux.com/parts-lt-nlm-180",
+   "full": [
+    "Designed specifically for NL mount fixtures, the lantern softbox 180cm with NL mount provides broad and soft light with smooth transitions, making it ideal for a wide range of professional shoots, including film, video, and photography.",
+    "With an approximate 180cm diameter, the softbox delivers soft, even light with broad coverage, making it ideal for large-area illumination and creating ambient lighting.",
+    "Featuring a quick-release design, it is easy to set up. Made from durable materials, it improves lighting setup efficiency even under frequent installation and detachment.",
+    "The included skirt can be attached to the side of the lantern softbox to partially block the light, allowing more precise light control."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Compatible Product",
+     "NL mount fixtures (Evoke 900C/1200/1200B/2400B/5000B)"
+    ],
+    [
+     "Specifications",
+     "Product Size",
+     "Softbox (unfolded): Φ1750×1150mm/Φ68.9×45.3\""
+    ],
+    [
+     "Specifications",
+     "Carrying Bag",
+     "Φ270×2330mm/Φ10.63×91.73\""
+    ],
+    [
+     "Specifications",
+     "Product Weight",
+     "Softbox: 5.9kg/13.01lb"
+    ],
+    [
+     "Specifications",
+     "Carrying Bag",
+     "1.5kg/3.31lb"
+    ],
+    [
+     "Specifications",
+     "Includes",
+     "Lantern Softbox 180cm with NL Mount × 1"
+    ]
+   ],
+   "feat": [
+    [
+     "Compatibility (maker)",
+     "Compatible Product: NL mount fixtures (Evoke 900C/1200/1200B/2400B/5000B)"
+    ]
+   ],
+   "mount": "NL"
+  },
+  {
+   "id": "nl-yk-e-evl",
+   "name": "Motorized Yoke-L",
+   "type": "Rigging",
+   "sku": "YK-E-EVL",
+   "desc": "Motorized Yoke-L.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1770781070444-328069-1732517116-YK-E-EVL_%E7%94%B5%E5%8A%A8U%E5%9E%8B%E6%9E%B6-L_%E4%B8%BB%E5%9B%BE_%E8%8B%B1%E6%96%87.png",
+   "url": "https://www.nanlux.com/parts-yk-e-evl",
+   "fits": [
+    "nl-evoke-2400b",
+    "nl-evoke-5000b"
+   ],
+   "src": "name"
+  },
+  {
+   "id": "nl-as-nla-be",
+   "name": "NL to BE Mount Adapter",
+   "type": "Rigging",
+   "avoid": [
+    "nt-fc-300b",
+    "nt-fc-500b",
+    "nt-fc-500c"
+   ],
+   "sku": "AS-NLA-BE",
+   "desc": "With this adapter, BE and Bowens mount fixtures can be paired with select NL mount accessories.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1769153378333-423186-1732516819-%E4%B8%BB%E5%9B%BE.png",
+   "url": "https://www.nanlux.com/parts-as-nla-be",
+   "full": [
+    "With this adapter, BE and Bowens mount fixtures can be paired with select NL mount accessories.",
+    "This adapter is constructed from metal, ensuring durability and reliable performance. It is easy to install and detach, providing a secure connection that can support select large NL mount accessories. The adapter features electronic contacts. When used with BE mount fixtures and NL mount accessories equipped with electronic contacts, it enables the fixtures to automatically recognize the attached accessories and supply power to those that are motorized."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Compatible Product",
+     "BE and Bowens mount fixtures (Not compatible with FC-300B/500B/500C)"
+    ],
+    [
+     "Specifications",
+     "Product Size",
+     "224.5×φ185.1×59.6mm/8.84×φ7.29×2.35\""
+    ],
+    [
+     "Specifications",
+     "Product Weight",
+     "0.44kg/0.97lb"
+    ],
+    [
+     "Specifications",
+     "Includes",
+     "NL to BE Mount Adapter × 1, User Manual × 1"
+    ]
+   ],
+   "feat": [
+    [
+     "Compatibility (maker)",
+     "Compatible Product: BE and Bowens mount fixtures (Not compatible with FC-300B/500B/500C)"
+    ]
+   ],
+   "mount": "NL"
+  },
+  {
+   "id": "nl-rf-nl-l-15",
+   "name": "NL Mount Reflector 15° for Evoke 2400B/5000B",
+   "type": "Reflector",
+   "mount": "NL-L",
+   "sku": "RF-NL-L-15",
+   "desc": "The RF-NL-L-15 is a 15° reflector with an NL mount featuring electronic contacts, compatible with the Evoke 2400B and Evoke 5000B.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1761787416715-649955-1732515508-%E4%B8%BB%E5%9B%BE.png",
+   "url": "https://www.nanlux.com/parts-rf-nl-l-15",
+   "full": [
+    "The RF-NL-L-15 is a 15° reflector with an NL mount featuring electronic contacts, compatible with the Evoke 2400B and Evoke 5000B.",
+    "This reflector narrows the beam angle to 15° when paired with the Evoke 5000B and increases its illuminance to 118,700 lux@5m (5600K), by 15.4 times compared to the light only. Once recognized through the electronic contacts, it also assists the fixture in adjusting parameters accordingly, effectively reducing color shift.",
+    "The body is made of aluminum alloy and features an IP66 rating, ensuring durability and reliable performance in challenging conditions such as rain, snow, and dust, making it ideal for professional productions."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Beam Angle",
+     "15°"
+    ],
+    [
+     "Specifications",
+     "Compatible Product",
+     "Evoke 2400B/5000B"
+    ],
+    [
+     "Specifications",
+     "Product Size",
+     "Reflector: Φ573.6×Φ166×442.5mm/Φ22.58×Φ6.54×17.42\""
+    ],
+    [
+     "Specifications",
+     "Carrying Bag",
+     "Φ600×450mm/Φ23.62×17.72\""
+    ],
+    [
+     "Specifications",
+     "Product Weight",
+     "Reflector: 3.12kg/6.88lb"
+    ],
+    [
+     "Specifications",
+     "Carrying Bag",
+     "3.05kg/6.72lb"
+    ],
+    [
+     "Specifications",
+     "IP Rating",
+     "IP66"
+    ],
+    [
+     "Specifications",
+     "Includes",
+     "NL Mount Reflector 15° for Evoke 2400B/5000B × 1"
+    ]
+   ],
+   "feat": [
+    [
+     "Compatibility (maker)",
+     "Compatible Product: Evoke 2400B/5000B"
+    ]
+   ]
+  },
+  {
+   "id": "nl-fl-22e",
+   "name": "Motorized Fresnel Lens 15°-50°",
+   "type": "Fresnel",
+   "mount": "Bowens",
+   "maxW": 800,
+   "fits": [
+    "nl-evoke-600c"
+   ],
+   "src": "name",
+   "avoid": [
+    "nt-fc-300b",
+    "nt-fc-500b",
+    "nt-fc-500c"
+   ],
+   "sku": "FL-22E",
+   "desc": "Designed with a BE mount (Bowens mount with electronic contacts), FL-22E is compatible with BE mount fixtures such as the Evoke 600C and some of Bowens mount fixtures.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1776657860521-806965-1732518526-%E4%B8%BB%E5%9B%BE.png",
+   "url": "https://www.nanlux.com/parts-fl-22e",
+   "full": [
+    "Designed with a BE mount (Bowens mount with electronic contacts), FL-22E is compatible with BE mount fixtures such as the Evoke 600C and some of Bowens mount fixtures.",
+    "When paired with BE mount fixtures (such as the Evoke 600C), users can adjust the zoom from 15° to 50° through various motorized methods, ensuring convenient and efficient operation.",
+    "The FL-22E features a 22cm lens with a 15°-50° zoom range. When used with the Evoke 600C, it increases its illuminance to 22,110 lux@3m (5600K) under a 15° beam angle, by 8 times compared to the light only. While delivering high brightness, it provides a focused and soft lighting area with natural beam edge transitions, meeting the needs of diverse shooting scenarios.",
+    "The FL-22E supports multiple motorized control methods. The zoom range of the FL-22E can be adjusted using the buttons on the product, controlled on the fixture, via wired control (wired controller, DMX, Ethernet), or through wireless control (Nanlink App 2.0, LumenRadio CRMX).",
+    "When the FL-22E is attached to Bowens mount fixtures, the motor box must be pushed to switch the lens to manual mode."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Compatible Product",
+     "BE mount fixtures, Bowens mount fixtures"
+    ],
+    [
+     "Specifications",
+     "Beam Angle",
+     "15°-50°"
+    ],
+    [
+     "Specifications",
+     "IP Rating",
+     "IP66"
+    ],
+    [
+     "Specifications",
+     "FL-22E",
+     "311×296×265mm/12.24×11.65×10.43\""
+    ],
+    [
+     "Specifications",
+     "Barndoor",
+     "329×266×29mm/12.95×10.47×1.14\""
+    ],
+    [
+     "Specifications",
+     "Carrying Bag",
+     "390×375×285mm/15.35×14.76×11.22\""
+    ],
+    [
+     "Specifications",
+     "FL-22E",
+     "3.94kg/8.69lb"
+    ],
+    [
+     "Specifications",
+     "Barndoor",
+     "1kg/2.2lb"
+    ],
+    [
+     "Specifications",
+     "Carrying Bag",
+     "2.62kg/5.78lb"
+    ]
+   ],
+   "feat": [
+    [
+     "Compatibility (maker)",
+     "Compatible Product: BE mount fixtures, Bowens mount fixtures (The product is designed for fixtures with a maximum rated power of 800W and is currently not compatible with the FC-300B/500B/500C.)"
+    ]
+   ]
+  },
+  {
+   "id": "nl-fl-12e",
+   "name": "Motorized Fresnel Lens 15°-35°",
+   "type": "Fresnel",
+   "mount": "FM",
+   "sku": "FL-12E",
+   "desc": "Designed with an FE mount, the FL-12E Motorized Fresnel Lens is compatible with Nanlux's FE mount and FM mount fixtures.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1767608046687-194728-173251652716530-%E4%B8%BB%E5%9B%BE.png",
+   "url": "https://www.nanlux.com/parts-fl-12e",
+   "full": [
+    "Designed with an FE mount, the FL-12E Motorized Fresnel Lens is compatible with Nanlux's FE mount and FM mount fixtures. It features a 15°–35° zoom range.",
+    "When paired with an FE mount fixture, the zoom can be adjusted via various motorized control methods, allowing for convenient and efficient light shaping.",
+    "The FL-12E supports both motorized and manual control, allowing the beam angle to be adjusted between 15° and 35°.",
+    "When mounted on an FE mount fixture, it supports motorized control: it can be operated directly using the buttons on the lens or the fixture’s control panel, or controlled through the fixture using various methods (including wired controllers, apps, DMX, CRMX, or Ethernet).",
+    "Featuring an excellent optical design, it delivers high brightness while providing a focused and soft lighting area with natural beam edge transitions.",
+    "The FL-12E features an IP66 rating, allowing it to operate normally in rain, snow, and dusty environments without the need for additional protection."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Compatible Product",
+     "FE mount fixtures, FM mount fixtures"
+    ],
+    [
+     "Specifications",
+     "Beam Angle",
+     "15°-35°"
+    ],
+    [
+     "Specifications",
+     "IP Rating",
+     "IP66"
+    ],
+    [
+     "Specifications",
+     "Certification",
+     "CE, UKCA, RoHS"
+    ],
+    [
+     "Specifications",
+     "Product Size",
+     "FL-12E: 151×178×184mm/5.94×7.01×7.24\""
+    ],
+    [
+     "Specifications",
+     "Barndoor",
+     "192×174×34mm/7.56×6.85×1.34\""
+    ],
+    [
+     "Specifications",
+     "Carrying Bag",
+     "195×195×300mm/7.68×7.68×11.81\""
+    ],
+    [
+     "Specifications",
+     "Product Weight",
+     "FL-12E: 1.01kg/2.23lb"
+    ],
+    [
+     "Specifications",
+     "Barndoor",
+     "0.39kg/0.86lb"
+    ],
+    [
+     "Specifications",
+     "Carrying Bag",
+     "0.19kg/0.42lb"
+    ],
+    [
+     "Specifications",
+     "Includes",
+     "FL-12E × 1"
+    ]
+   ],
+   "feat": [
+    [
+     "Compatibility (maker)",
+     "Compatible Product: FE mount fixtures, FM mount fixtures"
+    ]
+   ],
+   "fits": [
+    "nl-evoke-150c"
+   ],
+   "src": "name"
+  },
+  {
+   "id": "nl-fl-12",
+   "name": "Fresnel Lens",
+   "type": "Fresnel",
+   "mount": "FM",
+   "sku": "FL-12",
+   "desc": "Designed with an FM mount, the FL-12 Fresnel Lens is compatible with Nanlux's FM mount and FE mount fixtures.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1767607953922-093233-1732516491-%E4%B8%BB%E5%9B%BE1.png",
+   "url": "https://www.nanlux.com/parts-fl-12",
+   "full": [
+    "Designed with an FM mount, the FL-12 Fresnel Lens is compatible with Nanlux's FM mount and FE mount fixtures. It features a 15°–30° zoom range.",
+    "The FL-12 features a 15°–30° zoom range and the beam angle can be quickly adjusted by rotating the zoom ring.",
+    "Featuring an excellent optical design, it delivers high brightness while providing a focused and soft lighting area with natural beam edge transitions.",
+    "The FL-12 features an IP66 rating, allowing it to operate normally in rain, snow, and dusty environments without the need for additional protection."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Compatible Product",
+     "FM mount fixtures, FE mount fixtures"
+    ],
+    [
+     "Specifications",
+     "Beam Angle",
+     "15°-30°"
+    ],
+    [
+     "Specifications",
+     "IP Rating",
+     "IP66"
+    ],
+    [
+     "Specifications",
+     "Product Size",
+     "FL-12: 154×64mm/6.06×2.52\""
+    ],
+    [
+     "Specifications",
+     "Barndoor",
+     "193×192×27mm/7.6×7.56×1.06\""
+    ],
+    [
+     "Specifications",
+     "Carrying Bag",
+     "195×195×180mm/7.68×7.68×7.09\""
+    ],
+    [
+     "Specifications",
+     "Product Weight",
+     "FL-12: 0.38kg/0.84lb"
+    ],
+    [
+     "Specifications",
+     "Barndoor",
+     "0.35kg/0.77lb"
+    ],
+    [
+     "Specifications",
+     "Carrying Bag",
+     "0.15kg/0.33lb"
+    ],
+    [
+     "Specifications",
+     "Includes",
+     "FL-12 × 1"
+    ]
+   ],
+   "feat": [
+    [
+     "Compatibility (maker)",
+     "Compatible Product: FM mount fixtures, FE mount fixtures"
+    ]
+   ],
+   "fits": [
+    "nl-evoke-150c"
+   ],
+   "src": "name"
+  },
+  {
+   "id": "nl-sb-05-nl",
+   "name": "SB-05-NL",
+   "type": "Softbox",
+   "sku": "SB-05-NL",
+   "img": "https://cdn-aliyun.nanlux.com/release/1765161659545-832659-1732516156-SB-05-NL_NL%E5%8D%A1%E5%8F%A3%E5%85%AB%E8%A7%92%E6%9F%94%E5%85%89%E7%AE%B1_%E4%B8%BB%E5%9B%BE500%C3%97500px.png",
+   "url": "https://www.nanlux.com/parts-sb-05-nl",
+   "fits": [
+    "nl-evoke-900c",
+    "nl-evoke-1200",
+    "nl-evoke-1200b"
+   ],
+   "src": "name",
+   "mount": "NL"
+  },
+  {
+   "id": "nl-pb-fe30-be55",
+   "name": "FE30/BE55 Parallel Beam Reflector",
+   "type": "Reflector",
+   "sku": "RF-FE-PB/RF-BE-PB",
+   "desc": "FE30/BE55 Parallel Beam Reflector.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1763545221201-678528-173251567915685-%E4%B8%BB%E5%9B%BE_%E8%8B%B1%E6%96%87.png",
+   "url": "https://www.nanlux.com/parts-fe30be55",
+   "fits": [
+    "nl-evoke-150c",
+    "nl-evoke-600c"
+   ],
+   "src": "name"
+  },
+  {
+   "id": "nl-rf-be-45",
+   "name": "BE Mount Reflector 45°",
+   "type": "Reflector",
+   "mount": "Bowens",
+   "fits": [
+    "nl-evoke-600c"
+   ],
+   "src": "name",
+   "sku": "RF-BE-45",
+   "desc": "Designed with a BE mount (Bowens mount with electronic contacts), it is compatible with BE mount fixtures such as the Evoke 600C, and can assist the fixture in adjusting lighting parameters.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1758599094126-666946-1732515031-%E4%B8%BB%E5%9B%BE.png",
+   "url": "https://www.nanlux.com/parts-rf-be-45",
+   "full": [
+    "Designed with a BE mount (Bowens mount with electronic contacts), it is compatible with BE mount fixtures such as the Evoke 600C, and can assist the fixture in adjusting lighting parameters.",
+    "The reflector has a 45° beam angle, allowing it to concentrate light for higher illuminance. When used with the Evoke 600C, the illuminance at 1 meter reaches up to 83,900 lux (5600K), approximately 3.4 times compared to the bare light.",
+    "The front end features a gel slot and latch for quick installation and removal of gels (gel clip needs to be prepared separately). The mount has electronic contacts that can be recognized by BE mount fixtures to automatically adjust parameters, ensuring accurate and stable lighting performance."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Beam Angle",
+     "45°"
+    ],
+    [
+     "Specifications",
+     "Compatible Product",
+     "BE mount fixtures"
+    ],
+    [
+     "Specifications",
+     "Product Size",
+     "Reflector: 206×φ131.8×192.7mm/8.11×φ5.19×7.59\""
+    ],
+    [
+     "Specifications",
+     "Carrying Bag",
+     "Φ215×290mm/Φ8.46×11.42\""
+    ],
+    [
+     "Specifications",
+     "Product Weight",
+     "Reflector: 0.84kg/1.85lb"
+    ],
+    [
+     "Specifications",
+     "Carrying Bag",
+     "0.2kg/0.44lb"
+    ],
+    [
+     "Specifications",
+     "Includes",
+     "BE Mount Reflector 45° × 1"
+    ]
+   ],
+   "feat": [
+    [
+     "Compatibility (maker)",
+     "Compatible Product: BE mount fixtures"
+    ]
+   ]
+  },
+  {
+   "id": "nl-rf-be-25",
+   "name": "BE Mount Reflector 25°",
+   "type": "Reflector",
+   "mount": "Bowens",
+   "fits": [
+    "nl-evoke-600c"
+   ],
+   "src": "name",
+   "sku": "RF-BE-25",
+   "desc": "Designed with a BE mount (Bowens mount with electronic contacts), it is compatible with BE mount and Bowens mount light fixtures, and is included in the standard kit of the Evoke 600C.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1764302781747-516872-1732515997-%E4%B8%BB%E5%9B%BE_%E4%B8%AD%E6%96%87.png",
+   "url": "https://www.nanlux.com/parts-rf-be-25",
+   "full": [
+    "Designed with a BE mount (Bowens mount with electronic contacts), it is compatible with BE mount and Bowens mount light fixtures, and is included in the standard kit of the Evoke 600C.",
+    "The reflector has a 25° beam angle, allowing it to concentrate light for higher illuminance. When used with the Evoke 600C, the illuminance at 1 meter reaches over 300,000 lux (5600K).",
+    "The front end features a gel frame slot and lock catch for quick installation and removal of gels (gel clip needs to be prepared separately). The mount has electronic contacts that can be recognized by BE mount fixtures to automatically adjust parameters, ensuring accurate and stable lighting performance."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Beam Angle",
+     "25°"
+    ],
+    [
+     "Specifications",
+     "Compatible with",
+     "BE mount and Bowens mount light fixtures"
+    ],
+    [
+     "Specifications",
+     "Product Size",
+     "Reflector: 273×Φ131.8×372.5mm/10.75×Φ5.19×14.67\""
+    ],
+    [
+     "Specifications",
+     "Carrying Bag",
+     "Φ280×470mm/Φ11.02×18.5\""
+    ],
+    [
+     "Specifications",
+     "Product Weight",
+     "Reflector: 1.69kg/3.73lb"
+    ],
+    [
+     "Specifications",
+     "Carrying Bag",
+     "0.39kg/0.86lb"
+    ],
+    [
+     "Specifications",
+     "Includes",
+     "BE Mount Reflector 25° × 1, Carrying Bag × 1"
+    ]
+   ],
+   "feat": [
+    [
+     "Compatibility (maker)",
+     "Compatible with: BE mount and Bowens mount light fixtures"
+    ]
+   ]
+  },
+  {
+   "id": "nl-rf-fe-45",
+   "name": "FE Mount Reflector 45°",
+   "type": "Reflector",
+   "mount": "FE",
+   "fits": [
+    "nl-evoke-150c"
+   ],
+   "src": "name",
+   "sku": "RF-FE-45",
+   "desc": "Designed with an FE mount (FM mount with electronic contacts), it is compatible with FE mount fixtures and FM mount fixtures, and is included in the standard kit of the Evoke 150C.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1764302425193-145839-1732515970-%E4%B8%BB%E5%9B%BE.png",
+   "url": "https://www.nanlux.com/parts-rf-fe-45",
+   "full": [
+    "Designed with an FE mount (FM mount with electronic contacts), it is compatible with FE mount fixtures and FM mount fixtures, and is included in the standard kit of the Evoke 150C.",
+    "The reflector has a 45° beam angle, allowing it to concentrate light for higher illuminance. When used with the Evoke 150C, the illuminance at 1 meter reaches up to 22,230 lux (5600K), approximately 1.8 times compared to the light only.",
+    "The front end features a gel frame slot and lock catch for quick installation and removal of gels (gel clip needs to be prepared separately). The mount has electronic contacts that can be recognized by FE mount fixtures to automatically adjust parameters, ensuring accurate and stable light quality."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Beam Angle",
+     "45°"
+    ],
+    [
+     "Specifications",
+     "Compatible with",
+     "FE mount and FM mount light fixtures"
+    ],
+    [
+     "Specifications",
+     "Product Size",
+     "Φ131.8×206×195.5mm/Φ5.19×8.11×7.70\""
+    ],
+    [
+     "Specifications",
+     "Product Weight",
+     "0.34kg/0.75lb"
+    ]
+   ],
+   "feat": [
+    [
+     "Compatibility (maker)",
+     "Compatible with: FE mount and FM mount light fixtures"
+    ]
+   ]
+  },
+  {
+   "id": "nl-rf-fe-25",
+   "name": "FE Mount Reflector 25°",
+   "type": "Reflector",
+   "mount": "FE",
+   "fits": [
+    "nl-evoke-150c"
+   ],
+   "src": "name",
+   "sku": "RF-FE-25",
+   "desc": "Designed with an FE mount (FM mount with electronic contacts), it is compatible with FE mount fixtures and FM mount fixtures such as the Evoke 150C.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1758244392627-592415-1732514923-%E4%B8%BB%E5%9B%BE.png",
+   "url": "https://www.nanlux.com/parts-rf-fe-25",
+   "full": [
+    "Designed with an FE mount (FM mount with electronic contacts), it is compatible with FE mount fixtures and FM mount fixtures such as the Evoke 150C. When used with FE mount fixtures, it can also assist the fixture in adjusting parameters.",
+    "The reflector has a 25° beam angle, allowing light to be focused onto a specific area. With a high-reflective coating and optimized optical design, it effectively improves light efficiency. When used with the Evoke 150C, the illuminance at 1 meter reaches up to 83,500 lux (5600K), approximately 6.9 times compared to the light only.",
+    "The front end features a gel slot and latch for quick installation and removal of gels (gel clip needs to be prepared separately). The mount has electronic contacts that can be recognized by FE mount fixtures to automatically adjust parameters, ensuring accurate and stable light quality."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Beam Angle",
+     "25°"
+    ],
+    [
+     "Specifications",
+     "Compatible Product",
+     "FE mount fixtures: Evoke 150C"
+    ],
+    [
+     "Specifications",
+     "FM mount fixtures",
+     "Forza 60 II/60B II/60C/60CR/150/150B"
+    ],
+    [
+     "Specifications",
+     "Product Size",
+     "Reflector: 206.44×Φ106.3×270.5mm/8.13×Φ4.19×10.65\""
+    ],
+    [
+     "Specifications",
+     "Carrying Bag",
+     "Φ220×350mm/Φ8.66×13.78\""
+    ],
+    [
+     "Specifications",
+     "Product Weight",
+     "Reflector: 0.79kg/1.74lb"
+    ],
+    [
+     "Specifications",
+     "Carrying Bag",
+     "0.23kg/0.507lb"
+    ],
+    [
+     "Specifications",
+     "Includes",
+     "FE Mount Reflector 25° × 1"
+    ]
+   ],
+   "feat": [
+    [
+     "Compatibility (maker)",
+     "Compatible Product: FE mount fixtures: Evoke 150C"
+    ]
+   ]
+  },
+  {
+   "id": "nl-md-db-be20",
+   "name": "BE Mount Diffusion Ball 20cm",
+   "type": "Dome",
+   "mount": "Bowens",
+   "fits": [
+    "nl-evoke-600c"
+   ],
+   "src": "name",
+   "avoid": [
+    "nt-fc-300b",
+    "nt-fc-500b",
+    "nt-fc-500c",
+    "nt-fc-720b",
+    "nt-fc-720c",
+    "nt-fc-1200b",
+    "nt-fc-1200c"
+   ],
+   "sku": "MD-DB-BE20",
+   "desc": "Designed with a BE mount (Bowens mount with electronic contacts), this diffusion ball is compatible with Bowens mount fixtures and BE mount fixtures such as the Evoke 600C.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1760427513226-561518-173251498015130-%E4%B8%BB%E5%9B%BE-%E8%8B%B1.png",
+   "url": "https://www.nanlux.com/parts-md-db-be20",
+   "full": [
+    "Designed with a BE mount (Bowens mount with electronic contacts), this diffusion ball is compatible with Bowens mount fixtures and BE mount fixtures such as the Evoke 600C.",
+    "It is compact and lightweight, easy to install, and can quickly supplement ambient light in various shooting scenarios, creating a soft atmosphere.",
+    "The diffusion ball can diffuse the point light from the fixture into a wide soft light covering a hemispherical angle, reducing shadow hardness and providing a soft, even illumination.",
+    "It weighs only 0.23 kg, allowing for easy transport and setup. Featuring an IP66 rating, it can handle challenging environments and intensive use on set, making it ideal for shoots that require flexible lighting."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Beam Angle",
+     "180°"
+    ],
+    [
+     "Specifications",
+     "Compatible Product",
+     "BE mount fixtures, Bowens mount fixtures (this product is currently not compatible with the FC series lights)"
+    ],
+    [
+     "Specifications",
+     "Product Size",
+     "Φ200×233mm/Φ7.87×9.17\""
+    ],
+    [
+     "Specifications",
+     "Product Weight",
+     "0.23kg/0.507lb"
+    ],
+    [
+     "Specifications",
+     "IP Rating",
+     "IP66"
+    ],
+    [
+     "Specifications",
+     "Includes",
+     "BE Mount Diffusion Ball 20cm × 1"
+    ]
+   ],
+   "feat": [
+    [
+     "Compatibility (maker)",
+     "Compatible Product: BE mount fixtures, Bowens mount fixtures (this product is currently not compatible with the FC series lights)"
+    ]
+   ]
+  },
+  {
+   "id": "nl-md-db-fe15",
+   "name": "FE Mount Diffusion Ball 15cm",
+   "type": "Dome",
+   "mount": "FE",
+   "fits": [
+    "nl-evoke-150c"
+   ],
+   "src": "name",
+   "sku": "MD-DB-FE15",
+   "desc": "Designed with an FE mount (FM mount with electronic contacts), this diffusion ball is compatible with FM mount fixtures and FE mount fixtures such as the Evoke 150C.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1760427169351-180697-173251500715108-%E4%B8%BB%E5%9B%BE-%E8%8B%B1.png",
+   "url": "https://www.nanlux.com/parts-md-db-fe15",
+   "full": [
+    "Designed with an FE mount (FM mount with electronic contacts), this diffusion ball is compatible with FM mount fixtures and FE mount fixtures such as the Evoke 150C.",
+    "It is compact and lightweight, easy to install, and can quickly supplement ambient light in various shooting scenarios, creating a soft atmosphere.",
+    "The diffusion ball can diffuse the point light from the fixture into a wide soft light covering a hemispherical angle, reducing shadow hardness and providing a soft, even illumination.",
+    "It weighs only 0.13 kg, allowing for easy transport and setup. Featuring an IP66 rating, it can handle challenging environments and intensive use on set, making it ideal for shoots that require flexible lighting."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Beam Angle",
+     "180°"
+    ],
+    [
+     "Specifications",
+     "Compatible Product",
+     "FE mount fixtures, FM mount fixtures"
+    ],
+    [
+     "Specifications",
+     "Product Size",
+     "φ150.5×160.3mm/φ5.93×6.31\""
+    ],
+    [
+     "Specifications",
+     "Product Weight",
+     "0.13kg/0.29lb"
+    ],
+    [
+     "Specifications",
+     "IP Rating",
+     "IP66"
+    ],
+    [
+     "Specifications",
+     "Includes",
+     "FE Mount Diffusion Ball 15cm × 1"
+    ]
+   ],
+   "feat": [
+    [
+     "Compatibility (maker)",
+     "Compatible Product: FE mount fixtures, FM mount fixtures"
+    ]
+   ]
+  },
+  {
+   "id": "nl-as-ext-lan",
+   "name": "LAN Extension Adapter",
+   "type": "Control",
+   "fits": [
+    "nl-evoke-150c",
+    "nl-evoke-600c"
+   ],
+   "src": "name",
+   "sku": "AS-EXT-LAN",
+   "desc": "It converts the fixture’s EXT port into a LAN port.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1757495392584-037909-173251425714800-%E4%B8%BB%E5%9B%BE.png",
+   "url": "https://www.nanlux.com/parts-as-ext-lan",
+   "full": [
+    "It converts the fixture’s EXT port into a LAN port. It is compatible with fixtures like the Evoke 150C and 600C, which are equipped with an EXT port and support Ethernet control protocols such as Art-Net and sACN.",
+    "After connecting the LAN extension adapter to the fixture’s EXT port, it expands to provide two standard LAN ports (LAN 1 and LAN 2), enabling wired network connectivity for the fixture.",
+    "There is a magnetic module on the rear of the adapter, allowing it to attach to the fixture’s magnetic base for easy storage and transport with light, while also preventing direct cable strain on the EXT port to help extend its lifespan.",
+    "Additionally, the adapter has an IP66 rating, ensuring reliable performance in challenging environments."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Applicable Product",
+     "Evoke 150C/600C/5000B"
+    ],
+    [
+     "Specifications",
+     "Product Size",
+     "108.5×43×50.6mm/4.27×1.69×1.99\""
+    ],
+    [
+     "Specifications",
+     "Product Weight",
+     "0.29kg/0.639lb"
+    ],
+    [
+     "Specifications",
+     "IP Rating",
+     "IP66"
+    ],
+    [
+     "Specifications",
+     "Certification",
+     "CE, UKCA, RoHS"
+    ],
+    [
+     "Specifications",
+     "Includes",
+     "LAN Extension Adapter × 1"
+    ]
+   ]
+  },
+  {
+   "id": "nl-as-ext-dmx",
+   "name": "DMX Extension Adapter",
+   "type": "Control",
+   "fits": [
+    "nl-evoke-150c"
+   ],
+   "src": "name",
+   "sku": "AS-EXT-DMX",
+   "desc": "It converts the fixture’s EXT port into a DMX port.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1757495090678-680157-173251423614773-%E4%B8%BB%E5%9B%BE.png",
+   "url": "https://www.nanlux.com/parts-as-ext-dmx",
+   "full": [
+    "It converts the fixture’s EXT port into a DMX port. It is compatible with fixtures like the Evoke 150C, which are equipped with an EXT port and support the DMX control protocol.",
+    "After connecting the DMX extension adapter to the fixture’s EXT port, it expands to provide two 5-pin XLR connectors for DMX IN and DMX OUT, enabling wired DMX connectivity for the fixture.",
+    "There is a magnetic module on the rear of the adapter, allowing it to attach to the fixture’s magnetic base for easy storage and transport with light, while also preventing direct cable strain on the EXT port to help extend its lifespan.",
+    "Additionally, the adapter has an IP66 rating, ensuring reliable performance in challenging environments."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Applicable Product",
+     "Evoke 150C/600C/5000B"
+    ],
+    [
+     "Specifications",
+     "Product Size",
+     "108.5×43×54.4mm/4.27×1.69×2.14\""
+    ],
+    [
+     "Specifications",
+     "Product Weight",
+     "0.27kg/0.595lb"
+    ],
+    [
+     "Specifications",
+     "IP Rating",
+     "IP66"
+    ],
+    [
+     "Specifications",
+     "Certification",
+     "CE, UKCA, RoHS"
+    ],
+    [
+     "Specifications",
+     "Includes",
+     "DMX Extension Adapter × 1"
+    ]
+   ]
+  },
+  {
+   "id": "nl-yk-ev1200-db",
+   "name": "Evoke 900C/1200/1200B Yoke with Disc Brake",
+   "type": "Rigging",
+   "fits": [
+    "nl-evoke-900c",
+    "nl-evoke-1200",
+    "nl-evoke-1200b"
+   ],
+   "src": "name",
+   "sku": "YK-EV1200-DB",
+   "desc": "Specifically designed for the Evoke 900C/1200/1200B, this yoke can serve as a replacement for the original yoke, enhancing handling and stability when using heavy accessories.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1752138652366-675153-1732513111-%E4%B8%BB%E5%9B%BE.png",
+   "url": "https://www.nanlux.com/parts-yk-ev1200-db",
+   "full": [
+    "Specifically designed for the Evoke 900C/1200/1200B, this yoke can serve as a replacement for the original yoke, enhancing handling and stability when using heavy accessories.",
+    "The 15° offset design allows for a wider downward angle when using large accessories.",
+    "The disc brake design provides more grip strength that secures the accessory firmly with single-sided locking. Even with accessories such as the NL Mount Projection Attachment 15-30° (PJ-NLM-15-30) and the NL70 Parallel Beam Reflector (RF-NL-PB), it remains stable and prevents slipping.",
+    "The single-sided locking mechanism also allows users to adjust the tilt angle with one hand while locking with the other hand, greatly improving lighting setup efficiency."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Compatible with",
+     "Evoke 900C/1200/1200B"
+    ],
+    [
+     "Specifications",
+     "Product Size",
+     "400.5×485.37×150.13mm/15.77×19.11×5.91\""
+    ],
+    [
+     "Specifications",
+     "Product Weight",
+     "2.79kg/6.15lb"
+    ],
+    [
+     "Specifications",
+     "Includes",
+     "Evoke 900C/1200/1200B Yoke with Disc Brake × 1, User Manual × 1"
+    ]
+   ],
+   "feat": [
+    [
+     "Compatibility (maker)",
+     "Compatible with: Evoke 900C/1200/1200B"
+    ]
+   ]
+  },
+  {
+   "id": "nl-rf-nl-l-45-60-kit",
+   "name": "NL Mount 45° & 60° Reflector Kit for Evoke 2400B/5000B",
+   "type": "Reflector",
+   "mount": "NL-L",
+   "sku": "RF-NL-L-45/60-KIT",
+   "desc": "Designed for the Evoke 2400B and Evoke 5000B, the RF-NL-L-45/60-KIT includes both 45° and 60° reflectors, offering optional beam angles to meet different lighting demands.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1751700985370-774921-1732513069-%E4%B8%BB%E5%9B%BE.png",
+   "url": "https://www.nanlux.com/parts-rf-nl-l-45-60-kit",
+   "full": [
+    "Designed for the Evoke 2400B and Evoke 5000B, the RF-NL-L-45/60-KIT includes both 45° and 60° reflectors, offering optional beam angles to meet different lighting demands.",
+    "Constructed of high-reflectivity materials and an efficient optical design, the reflectors ensure uniformity of the beam while significantly boosting output. When paired with the Evoke 5000B, the 45° reflector increases illuminance by 3.7 times, and the 60° reflector by 2.2 times compared to the light only.",
+    "Featuring Nanlux’s proprietary NL mount, the reflectors can install quickly and securely. Built-in electronic contacts allow the fixture to automatically detect the reflector’s beam angle and adjust parameters accordingly, ensuring accurate and stable light output."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Beam Angle",
+     "45°, 60°"
+    ],
+    [
+     "Specifications",
+     "Compatible with",
+     "Evoke 2400B, Evoke 5000B"
+    ],
+    [
+     "Specifications",
+     "Product Size",
+     "45° Reflector: φ360×φ173×375.4mm/φ14.17×φ6.81×14.78\""
+    ],
+    [
+     "Specifications",
+     "60° Reflector",
+     "φ330×φ115×230.4mm/φ12.99×φ4.53×9.07\""
+    ],
+    [
+     "Specifications",
+     "Carrying Bag",
+     "φ420×405mm/φ16.54×15.94\""
+    ],
+    [
+     "Specifications",
+     "Product Weight",
+     "45° Reflector: 2.12kg/4.67lb"
+    ],
+    [
+     "Specifications",
+     "60° Reflector",
+     "1.274kg/2.81lb"
+    ],
+    [
+     "Specifications",
+     "Carrying Bag",
+     "2.98kg/6.57lb"
+    ],
+    [
+     "Specifications",
+     "Includes",
+     "NL Mount Reflector 45° for Evoke 2400B/5000B × 1, NL Mount Reflector 60° for Evoke 2400B/5000B × 1, Carrying Bag × 1"
+    ]
+   ],
+   "feat": [
+    [
+     "Compatibility (maker)",
+     "Compatible with: Evoke 2400B, Evoke 5000B"
+    ]
+   ]
+  },
+  {
+   "id": "nl-rf-nl-l-30-60-kit",
+   "name": "NL Mount 30° & 60° Reflector Kit for Evoke 2400B/5000B",
+   "type": "Reflector",
+   "mount": "NL-L",
+   "sku": "RF-NL-L-30/60-KIT",
+   "desc": "Designed for the Evoke 2400B and Evoke 5000B, the RF-NL-L-30/60-KIT includes both 30° and 60° reflectors, offering optional beam angles to meet different lighting demands.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1747196235716-232857-1732512637-%E4%B8%BB%E5%9B%BE.png",
+   "url": "https://www.nanlux.com/parts-rf-nl-l-30-60-kit",
+   "full": [
+    "Designed for the Evoke 2400B and Evoke 5000B, the RF-NL-L-30/60-KIT includes both 30° and 60° reflectors, offering optional beam angles to meet different lighting demands.",
+    "Constructed of high-reflectivity materials and an efficient optical design, the reflectors ensure uniformity of the beam while significantly boosting output. When paired with the Evoke 2400B, the 30° reflector increases illuminance by 11.7 times, and the 60° reflector by 2.7 times compared to the light only.",
+    "Featuring Nanlux’s proprietary NL mount, the reflectors can be installed quickly and securely. Built-in electronic contacts allow the fixture to automatically detect the reflector’s beam angle and adjust parameters accordingly, ensuring accurate and stable light output."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Beam Angle",
+     "30°, 60°"
+    ],
+    [
+     "Specifications",
+     "Compatible with",
+     "Evoke 2400B, Evoke 5000B"
+    ],
+    [
+     "Specifications",
+     "Product Size",
+     "30° Reflector: φ346×φ107.5×465.4mm/φ13.62×φ4.23×18.32\""
+    ],
+    [
+     "Specifications",
+     "60° Reflector",
+     "φ330×φ115×230.4mm/φ12.99×φ4.53×9.07\""
+    ],
+    [
+     "Specifications",
+     "Carrying Bag",
+     "φ400×515mm/φ15.75×20.28\""
+    ],
+    [
+     "Specifications",
+     "Product Weight",
+     "30° Reflector: 2.05kg/4.52lb"
+    ],
+    [
+     "Specifications",
+     "60° Reflector",
+     "1.274kg/2.81lb"
+    ],
+    [
+     "Specifications",
+     "Carrying Bag",
+     "2.54kg/5.6lb"
+    ],
+    [
+     "Specifications",
+     "Includes",
+     "NL Mount Reflector 30° for Evoke 2400B/5000B × 1, NL Mount Reflector 60° for Evoke 2400B/5000B × 1, Carrying Bag × 1"
+    ]
+   ],
+   "feat": [
+    [
+     "Compatibility (maker)",
+     "Compatible with: Evoke 2400B, Evoke 5000B"
+    ]
+   ]
+  },
+  {
+   "id": "nl-rf-nl-l-60",
+   "name": "NL Mount Reflector 60° for Evoke 2400B/5000B",
+   "type": "Reflector",
+   "mount": "NL-L",
+   "sku": "RF-NL-L-60",
+   "desc": "The RF-NL-L-60 is a 60° reflector with an NL mount and electronic contacts, designed for the Evoke 5000B and Evoke 2400B.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1753079824380-012877-1732513378-%E4%B8%BB%E5%9B%BE.png",
+   "url": "https://www.nanlux.com/parts-rf-nl-l-60",
+   "full": [
+    "The RF-NL-L-60 is a 60° reflector with an NL mount and electronic contacts, designed for the Evoke 5000B and Evoke 2400B.",
+    "Constructed of high-reflectivity materials and an efficient optical design, the reflector ensures uniformity of the beam while significantly boosting output. It increases illuminance by 2.2 times when paired with the Evoke 5000B and by 2.7 times when paired with the Evoke 2400B, compared to the light only."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Beam Angle",
+     "60°"
+    ],
+    [
+     "Specifications",
+     "Compatible with",
+     "Evoke 2400B, Evoke 5000B"
+    ],
+    [
+     "Specifications",
+     "Product Size",
+     "Reflector: φ330×φ115×230.4mm/φ12.99×φ4.53×9.07\""
+    ],
+    [
+     "Specifications",
+     "Carrying Bag",
+     "φ400×265mm/φ15.75×10.43\""
+    ],
+    [
+     "Specifications",
+     "Product Weight",
+     "Reflector: 1.274kg/2.81lb"
+    ],
+    [
+     "Specifications",
+     "Carrying Bag",
+     "1.7kg/3.75lb"
+    ],
+    [
+     "Specifications",
+     "Includes",
+     "NL Mount Reflector 60° for Evoke 2400B/5000B × 1, Carrying Bag × 1"
+    ]
+   ],
+   "feat": [
+    [
+     "Compatibility (maker)",
+     "Compatible with: Evoke 2400B, Evoke 5000B"
+    ]
+   ]
+  },
+  {
+   "id": "nl-rf-nl-l-45",
+   "name": "NL Mount Reflector 45° for Evoke 2400B/5000B",
+   "type": "Reflector",
+   "mount": "NL-L",
+   "sku": "RF-NL-L-45",
+   "desc": "The RF-NL-L-45 is a 45° reflector with an NL mount and electronic contacts, designed for the Evoke 5000B and Evoke 2400B.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1747190366067-537142-1732512616-%E4%B8%BB%E5%9B%BE.png",
+   "url": "https://www.nanlux.com/parts-rf-nl-l-45",
+   "full": [
+    "The RF-NL-L-45 is a 45° reflector with an NL mount and electronic contacts, designed for the Evoke 5000B and Evoke 2400B.",
+    "Constructed of high-reflectivity materials and an efficient optical design, this reflector narrows the beam angle to 45° when paired with the Evoke 2400B and increases its illuminance by 4 times compared to the light only, while maintaining an excellent uniformity of the light beam and precise lighting.",
+    "Its corrosion-resistant aluminum alloy body ensures durability and reliable performance in challenging conditions such as rain, making it ideal for professional productions."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Beam Angle",
+     "45°"
+    ],
+    [
+     "Specifications",
+     "Compatible with",
+     "Evoke 2400B, Evoke 5000B"
+    ],
+    [
+     "Specifications",
+     "Product Size",
+     "Reflector: φ360×φ173×375.4mm/φ14.17×φ6.81×14.78\""
+    ],
+    [
+     "Specifications",
+     "Carrying Bag",
+     "φ420×405mm/φ16.54×15.94\""
+    ],
+    [
+     "Specifications",
+     "Product Weight",
+     "Reflector: 2.12kg/4.67lb"
+    ],
+    [
+     "Specifications",
+     "Carrying Bag",
+     "2.76kg/6.08lb"
+    ],
+    [
+     "Specifications",
+     "Includes",
+     "NL Mount Reflector 45° for Evoke 2400B/5000B × 1, Carrying Bag × 1"
+    ]
+   ],
+   "feat": [
+    [
+     "Compatibility (maker)",
+     "Compatible with: Evoke 2400B, Evoke 5000B"
+    ]
+   ]
+  },
+  {
+   "id": "nl-rf-nl-l-30",
+   "name": "NL Mount Reflector 30° for Evoke 2400B/5000B",
+   "type": "Reflector",
+   "mount": "NL-L",
+   "sku": "RF-NL-L-30",
+   "desc": "The RF-NL-L-30 is a 30° reflector with an NL mount and electronic contacts, designed for the Evoke 5000B and Evoke 2400B.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1746675068188-246572-1732512565-%E4%B8%BB%E5%9B%BE%E6%A8%A1%E6%9D%BF.png",
+   "url": "https://www.nanlux.com/parts-rf-nl-l-30",
+   "full": [
+    "The RF-NL-L-30 is a 30° reflector with an NL mount and electronic contacts, designed for the Evoke 5000B and Evoke 2400B.",
+    "Constructed of high-reflectivity materials and an efficient optical design, this reflector narrows the beam angle to 30° when paired with the Evoke 5000B and increases its illuminance by 9 times compared to the light only, while maintaining excellent uniformity of the light beam and precise lighting.",
+    "Its corrosion-resistant aluminum alloy body ensures durability and reliable performance in challenging conditions such as rain, making it ideal for professional productions."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Beam Angle",
+     "30°"
+    ],
+    [
+     "Specifications",
+     "Compatible with",
+     "Evoke 2400B, Evoke 5000B"
+    ],
+    [
+     "Specifications",
+     "Product Size",
+     "Reflector: φ346×φ107.5×465.4mm/φ13.62×φ4.23×18.32\""
+    ],
+    [
+     "Specifications",
+     "Carrying Bag",
+     "φ400×515mm/φ15.75×20.28\""
+    ],
+    [
+     "Specifications",
+     "Product Weight",
+     "Reflector: 2.05kg/4.52lb"
+    ],
+    [
+     "Specifications",
+     "Carrying Bag",
+     "2.54kg/5.6lb"
+    ]
+   ],
+   "feat": [
+    [
+     "Compatibility (maker)",
+     "Compatible with: Evoke 2400B, Evoke 5000B"
+    ]
+   ]
+  },
+  {
+   "id": "nl-as-sk-ev2400",
+   "name": "Skid for Evoke 2400B",
+   "type": "Rigging",
+   "fits": [
+    "nl-evoke-2400b"
+   ],
+   "src": "name",
+   "sku": "AS-SK-EV2400",
+   "desc": "Designed for the Evoke 2400B, the AS-SK-EV2400 provides effective protection for the lamp head while facilitating setup and transport.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1745223179150-154452-173251224412466-%E4%B8%BB%E5%9B%BE.png",
+   "url": "https://www.nanlux.com/parts-as-sk-ev2400",
+   "full": [
+    "Designed for the Evoke 2400B, the AS-SK-EV2400 provides effective protection for the lamp head while facilitating setup and transport.",
+    "Once installed on the Evoke 2400B, the skid elevates the lamp head off the ground to prevent direct contact and reduce wear on the bottom.",
+    "The yoke remains fully functional with the skid on, allowing tilt angle adjustments without removing the skid.",
+    "The front and back edges provide a grip when setting up or tilting the fixture. Wrapped with edge protectors, they help cushion accidental bumps and enhance safety on set.",
+    "Four feet on the bottom can embed into the top of the fixture, allowing for the stacking of multiple fixtures and improving transport efficiency."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Compatible with",
+     "Evoke 2400B"
+    ],
+    [
+     "Specifications",
+     "Product Size",
+     "320x319.9x111.04mm/12.60x12.59x4.37\""
+    ],
+    [
+     "Specifications",
+     "Product Weight",
+     "1.45kg/3.20lb"
+    ],
+    [
+     "Specifications",
+     "Includes",
+     "Skid for Evoke 2400B x 1, Ratchet Wrench x 1, User Manual x 1"
+    ]
+   ],
+   "feat": [
+    [
+     "Compatibility (maker)",
+     "Compatible with: Evoke 2400B"
+    ]
+   ]
+  },
+  {
+   "id": "nl-wc-ext",
+   "name": "Wired Controller",
+   "type": "Control",
+   "fits": [
+    "nl-evoke-5000b"
+   ],
+   "src": "name",
+   "sku": "WC-EXT",
+   "desc": "The Wired Controller WC-EXT is compatible with Evoke series equipped with the extension port (e.g., Evoke 5000B).",
+   "img": "https://cdn-aliyun.nanlux.com/release/1743665919292-300857-1732512214-%E4%B8%BB%E5%9B%BE.png",
+   "url": "https://www.nanlux.com/parts-wc-ext",
+   "full": [
+    "The Wired Controller WC-EXT is compatible with Evoke series equipped with the extension port (e.g., Evoke 5000B). It provides stable wired control, making it easy to control fixtures mounted at higher positions.",
+    "The WC-EXT is designed with a 3.2-inch display screen, three buttons, and three knobs. The interface replicates the control layout of the Evoke 5000B, so users can quickly adapt when switching between on-board control and wired controllers.",
+    "It comes with an 8m connection cable. An lP66-rated housing ensures it can still operate even in severe weather. There is a magnetic module on the rear of the controller, allowing it to adhere to metal surfaces or attach to a magnetic base that can be installed on the fixture for convenience."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Compatible with",
+     "Evoke 5000B"
+    ],
+    [
+     "Specifications",
+     "Product Size",
+     "Wired Controller. 149.9x121.7x41mm/5.90x4.79x1.61\""
+    ],
+    [
+     "Specifications",
+     "AS-MB-1 Magnetic Base",
+     "29x43.7x17.3mm/1.14x1.72x0.68"
+    ],
+    [
+     "Specifications",
+     "Carrying Bag",
+     "200x140x160mm/7.87x5.51x6.3\""
+    ],
+    [
+     "Specifications",
+     "Product Weight",
+     "Wired Controller: 0.49kg/1.09lb"
+    ],
+    [
+     "Specifications",
+     "AS-MB-1 MMagnetic Base",
+     "0.03kg/0.066lb"
+    ],
+    [
+     "Specifications",
+     "Carrying Bag",
+     "0.25kg/0.54lb"
+    ],
+    [
+     "Specifications",
+     "IP Rating",
+     "lP66"
+    ],
+    [
+     "Specifications",
+     "Certifications",
+     "CE, RoHS, UKCA, IP66"
+    ],
+    [
+     "Specifications",
+     "Includes",
+     "Wired Controller x 1, Connection Cable 8m x 1, AS-MB-1 Magnetic Base x 1, User Manual x 1, Carrying Bag x 1"
+    ]
+   ],
+   "feat": [
+    [
+     "Compatibility (maker)",
+     "Compatible with: Evoke 5000B"
+    ]
+   ]
+  },
+  {
+   "id": "nl-fl-45e",
+   "name": "Motorized Fresnel Lens 16°-50°",
+   "type": "Fresnel",
+   "mount": "NL-L",
+   "sku": "FL-45E",
+   "desc": "The Motorized Fresnel Lens FL-45E is compatible with NL mount light fixtures equipped with electronic contacts (e.g.Evoke 5000B).",
+   "img": "https://cdn-aliyun.nanlux.com/release/1740821803887-875045-1732512115-%E4%B8%BB%E5%9B%BE.png",
+   "url": "https://www.nanlux.com/parts-fl-45e",
+   "full": [
+    "The Motorized Fresnel Lens FL-45E is compatible with NL mount light fixtures equipped with electronic contacts (e.g.Evoke 5000B). it features a 16°-50° zoom range, controllable through multiple methods, and offers lP66 protection.",
+    "The FL-45E features a 45cm lens with a 16°-50° zoom range. At 16°, it gives the Evoke 5000B an illuminance of 79,500 lux (@5m, 5600K), providing a smaller lighting area and a less hard appearance.",
+    "The zoom range of the FL-45E can be adjusted using the buttons on the Fresnel lens itself, controlled on the fixture, via wired control (wired controller, DMX Ethernet), or through wireless control (Nanlink App 2.0, LumenRadio CRMX). The built-in fans provide operational stability and reliability in high temperature environments."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Compatible with",
+     "Evoke 5000B"
+    ],
+    [
+     "Specifications",
+     "Beam Angle",
+     "16°-50°"
+    ],
+    [
+     "Specifications",
+     "Product Size",
+     "FL-45E: 563x578x342mm/22.17x22.76x13.46"
+    ],
+    [
+     "Specifications",
+     "Barndoor",
+     "693x553x43mm/27.28x21.77x1.69"
+    ],
+    [
+     "Specifications",
+     "Trolley Case",
+     "775x690x540mm/30.51x27.17x21.26'"
+    ],
+    [
+     "Specifications",
+     "Product Weight",
+     "FL-45E: 13.75kg/30.311b"
+    ],
+    [
+     "Specifications",
+     "Barndoor",
+     "3.04kg/6.70lb"
+    ],
+    [
+     "Specifications",
+     "Trolley Case",
+     "16kg/35.27lb"
+    ],
+    [
+     "Specifications",
+     "IP Rating",
+     "IP66"
+    ],
+    [
+     "Specifications",
+     "Certifications",
+     "CE, UKCA, ROHS, IP66"
+    ],
+    [
+     "Specifications",
+     "Includes",
+     "FL-45E x 1, Barndoor x 1, Trolley Case x 1, User Manual x 1"
+    ]
+   ],
+   "feat": [
+    [
+     "Compatibility (maker)",
+     "Compatible with: Evoke 5000B"
+    ]
+   ]
+  },
+  {
+   "id": "nl-rf-nl-pb",
+   "name": "NL70 Parallel Beam Reflector",
+   "type": "Reflector",
+   "sku": "RF-NL-PB",
+   "desc": "NL70 Parallel Beam Reflector.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1726141092431-040169-17325105281053710579-%E8%8B%B1.png",
+   "url": "https://www.nanlux.com/parts-rf-nl-pb",
+   "fits": [
+    "nl-evoke-900c",
+    "nl-evoke-1200",
+    "nl-evoke-1200b"
+   ],
+   "src": "name",
+   "mount": "NL"
+  },
+  {
+   "id": "nl-pj-nlm-15-30",
+   "name": "NL Mount Projection Attachment 15-30°",
+   "type": "Projection",
+   "sku": "PJ-NLM-15-30",
+   "desc": "NL Mount Projection Attachment 15-30°.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1722299838002-091322-1732596349643-PJ-NLM-15-30%E4%B8%BB%E5%9B%BE.png",
+   "url": "https://www.nanlux.com/parts-pj-nlm-15-30",
+   "fits": [
+    "nl-evoke-900c",
+    "nl-evoke-1200",
+    "nl-evoke-1200b",
+    "nl-evoke-2400b",
+    "nl-evoke-5000b"
+   ],
+   "src": "name",
+   "mount": "NL"
+  },
+  {
+   "id": "nl-as-pja-ev",
+   "name": "Projection Adapter for Evoke Fixtures",
+   "type": "Projection",
+   "mount": "NL",
+   "sku": "AS-PJA-EV",
+   "desc": "This projection adapter is designed for Evoke series NL mount light fixtures, enabling them to be compatible with ETC barrels and lenses.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1729504244777-903591-1732511098-%E4%B8%BB%E5%9B%BE.png",
+   "url": "https://www.nanlux.com/parts-as-pja-ev",
+   "full": [
+    "This projection adapter is designed for Evoke series NL mount light fixtures, enabling them to be compatible with ETC barrels and lenses.",
+    "It is made of aluminum alloy, combined with external heat sink fins at the holder, effectively improving heat dissipation. Equipped with two adjustable handles for security, it ensures locking even when a heavy projection attachment is mounted. A 15° offset design of the yoke allows for a larger downward angle on a light stand while maintaining stability. Loosening the fastening knob at the bottom allows rotation of the projection attachment to adjust the beam angle. The yoke on the projection adapter is equipped with an eyebolt for connecting a safety cable (not included) to the eyebolt on the projection attachment or light fixture for additional security."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Product Size",
+     "447×148.67×524.17mm/17.6×5.9×20.6\""
+    ],
+    [
+     "Specifications",
+     "Product Weight",
+     "4.724kg/10.41lb"
+    ],
+    [
+     "Specifications",
+     "Material",
+     "aluminum alloy, stainless steel, optical glass, ABS"
+    ],
+    [
+     "Specifications",
+     "Compatible with",
+     "Evoke series NL mount light fixtures"
+    ]
+   ],
+   "feat": [
+    [
+     "Compatibility (maker)",
+     "Compatible with: Evoke series NL mount light fixtures"
+    ]
+   ]
+  },
+  {
+   "id": "nl-cb-ev2400-1m",
+   "name": "Evoke 2400B DC Connection Cable 1M",
+   "type": "Cable",
+   "fits": [
+    "nl-evoke-2400b"
+   ],
+   "src": "name",
+   "sku": "CB-EV2400-1M",
+   "desc": "Designed to connect the Evoke 2400B fixture body to its power supply, this shorter cable simplifies wiring, making setup more concise.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1727598552536-309171-1732511065-%E4%B8%BB%E5%9B%BE.png",
+   "url": "https://www.nanlux.com/parts-cb-ev2400-1m",
+   "full": [
+    "Designed to connect the Evoke 2400B fixture body to its power supply, this shorter cable simplifies wiring, making setup more concise.",
+    "The symmetrical design on both ends allows for easy connection without identifying the direction. Each end features an aviation self-locking connector for secure and convenient use.",
+    "When the fixture body and power supply are installed on a multi-light frame, this 1-meter DC cable is easy to organize and secure, makeing setup more effictient and easier."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Product size",
+     "cable length 1m/3.28ft"
+    ],
+    [
+     "Specifications",
+     "Product weight",
+     "0.53kg/1.17lb"
+    ],
+    [
+     "Specifications",
+     "Product material",
+     "Silicone, PTFE"
+    ],
+    [
+     "Specifications",
+     "Compatible with",
+     "Evoke 2400B"
+    ],
+    [
+     "Specifications",
+     "Includes",
+     "Evoke 2400B DC Connection Cable 1M x 1"
+    ]
+   ],
+   "feat": [
+    [
+     "Compatibility (maker)",
+     "Compatible with: Evoke 2400B"
+    ]
+   ]
+  },
+  {
+   "id": "nl-pj-nlm-ai",
+   "name": "Adjustable Iris Diaphragm for PJ-NLM-15-30",
+   "type": "Projection",
+   "sku": "PJ-NLM-AI",
+   "desc": "Adjustable Iris Diaphragm for PJ-NLM-15-30.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1722226221431-223678-173259613-%E4%B8%BB%E5%9B%BE.png",
+   "url": "https://www.nanlux.com/parts-pj-nlm-ai",
+   "full": [
+    "Adjustable Iris Diaphragm for PJ-NLM-15-30",
+    "———",
+    "This adjustable iris diaphragm is designed for the NL mount Projection Attachment 15-30°, to control the lighting spread and adjust the beam size.",
+    "The adjustable iris diaphragm is built with durable materials and 18 blades, creating a beautifully rounded beam shape. Users can slide the built-in rod to adjust the beam size and tighten it to lock in place."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Product Size",
+     "177×149.7×8.5mm/6.97×5.89×0.33\""
+    ],
+    [
+     "Specifications",
+     "Product Weight",
+     "0.15kg/0.33lb"
+    ],
+    [
+     "Specifications",
+     "Material",
+     "aluminum, steel"
+    ],
+    [
+     "Specifications",
+     "Compatible with",
+     "NL Mount Projection Attachment 15-30°"
+    ],
+    [
+     "Specifications",
+     "Includes",
+     "Adjustable Iris Diaphragm × 1"
+    ]
+   ],
+   "feat": [
+    [
+     "Compatibility (maker)",
+     "Compatible with: NL Mount Projection Attachment 15-30°"
+    ]
+   ],
+   "for": [
+    "nl-pj-nlm-15-30"
+   ]
+  },
+  {
+   "id": "nl-as-gb-a-set2",
+   "name": "NL Mount Projection Attachment Gobo Set 2",
+   "type": "Projection",
+   "sku": "AS-GB-A-SET2",
+   "desc": "NL Mount Projection Attachment Gobo Set 2.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1721812200517-479889-173259550-%E4%B8%BB%E5%9B%BE.png",
+   "url": "https://www.nanlux.com/parts-as-gb-a-set2",
+   "full": [
+    "NL Mount Projection Attachment Gobo Set 2",
+    "———",
+    "This set includes 10 pieces of A size gobo, which can be inserted into the NL mount projection attachment 15-30° gobo holder.",
+    "Each gobo is designed with a different pattern (also different from the SET 1).",
+    "Each gobo can be inserted into the gobo holder, and the gobo holder can be installed onto the NL mount projection attachment 15-30°, providing creative lighting and adding visual depth.",
+    "Each gobo is made of high-temperature resistant, high-strength 304 stainless steel, ensuring safe use on set.",
+    "*Prolonged use may cause gobo discoloration due to high temperatures."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Product Size",
+     "Gobo: Φ100×0.4mm/3.9×0.02\""
+    ],
+    [
+     "Specifications",
+     "Bag",
+     "115×120mm/4.5×4.7\""
+    ],
+    [
+     "Specifications",
+     "Product Weight",
+     "Gobo(per pc): 0.02kg/0.04lb"
+    ],
+    [
+     "Specifications",
+     "Bag",
+     "0.01kg/0.02lb"
+    ],
+    [
+     "Specifications",
+     "Material",
+     "304 stainless steel"
+    ],
+    [
+     "Specifications",
+     "Compatible with",
+     "NL Mount Projection Attachment 15-30°"
+    ],
+    [
+     "Specifications",
+     "Includes",
+     "Gobo A Size × 10"
+    ]
+   ],
+   "feat": [
+    [
+     "Compatibility (maker)",
+     "Compatible with: NL Mount Projection Attachment 15-30°"
+    ]
+   ],
+   "for": [
+    "nl-pj-nlm-15-30"
+   ]
+  },
+  {
+   "id": "nl-as-gb-a-set1",
+   "name": "NL Mount Projection Attachment Gobo Set 1",
+   "type": "Projection",
+   "sku": "AS-GB-A-SET1",
+   "desc": "NL Mount Projection Attachment Gobo Set 1.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1721811787931-930307-173259511-%E4%B8%BB%E5%9B%BE.png",
+   "url": "https://www.nanlux.com/parts-as-gb-a-set1",
+   "full": [
+    "NL Mount Projection Attachment Gobo Set 1",
+    "———",
+    "This set includes 10 pieces of A size gobo, which can be inserted into the NL mount projection attachment 15-30° gobo holder.",
+    "Each gobo is designed with a different pattern (also different from the SET 2).",
+    "Each gobo can be inserted into the gobo holder, and the gobo holder can be installed onto the NL mount projection attachment 15-30°, providing creative lighting and adding visual depth.",
+    "Each gobo is made of high-temperature resistant, high-strength 304 stainless steel, ensuring safe use on set.",
+    "*Prolonged use may cause gobo discoloration due to high temperatures."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Product Size",
+     "Gobo: Φ100×0.4mm/3.9×0.02\""
+    ],
+    [
+     "Specifications",
+     "Bag",
+     "115×120mm/4.5×4.7\""
+    ],
+    [
+     "Specifications",
+     "Product Weight",
+     "Gobo (per pc): 0.02kg/0.04lb"
+    ],
+    [
+     "Specifications",
+     "Bag",
+     "0.01kg/0.02lb"
+    ],
+    [
+     "Specifications",
+     "Material",
+     "304 stainless steel"
+    ],
+    [
+     "Specifications",
+     "Compatible with",
+     "NL Mount Projection Attachment 15-30°"
+    ],
+    [
+     "Specifications",
+     "Includes",
+     "Gobo A Size × 10"
+    ]
+   ],
+   "feat": [
+    [
+     "Compatibility (maker)",
+     "Compatible with: NL Mount Projection Attachment 15-30°"
+    ]
+   ],
+   "for": [
+    "nl-pj-nlm-15-30"
+   ]
+  },
+  {
+   "id": "nl-bd-nlm",
+   "name": "Barndoor for Evoke with NL Mount",
+   "type": "Barn doors",
+   "mount": "NL",
+   "sku": "BD-NLM",
+   "desc": "Barndoor for Evoke with NL Mount.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1721789084945-739245-1732594669496-%E4%B8%BB%E5%9B%BE.png",
+   "url": "https://www.nanlux.com/parts-bd-nlm",
+   "full": [
+    "Barndoor for Evoke with NL Mount",
+    "———",
+    "This barndoor is designed for Evoke series NL mount light fixtures to control the lighting spread, meeting the needs of accurate light control in different scenarios and creating ideal lighting.",
+    "Engineered with an NL mount, it can be securely attached to the light fixture. With built-in electronic contacts, it can be recognized by the Evoke 2400B.",
+    "By adjusting the angle of the four leaves, users can control the spread of the light beam, preventing unwanted light spill. The surfaces of the leaves are specially treated to significantly reduce light reflection and effectively control light diffusion.",
+    "The barndoor also features excellent characteristics, including corrosion resistance, wear resistance, and high-temperature resistance, making it suitable for both indoor and outdoor environments. The safety cable allows it to be securely fastened to the light fixture’s eyebolt."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Product Size",
+     "339×275×52mm/13.35×10.83×2.05\""
+    ],
+    [
+     "Specifications",
+     "Product Weight",
+     "1.626kg/3.58lb"
+    ],
+    [
+     "Specifications",
+     "Material",
+     "aluminum, iron"
+    ],
+    [
+     "Specifications",
+     "Compatible with",
+     "Evoke 900C/1200/1200B/2400B"
+    ],
+    [
+     "Specifications",
+     "Includes",
+     "Barndoor for Evoke with NL Mount × 1"
+    ]
+   ],
+   "feat": [
+    [
+     "Compatibility (maker)",
+     "Compatible with: Evoke 900C/1200/1200B/2400B"
+    ]
+   ]
+  },
+  {
+   "id": "nl-as-cp-ev2400",
+   "name": "DC Extension Cable Coupler for Evoke 2400B",
+   "type": "Cable",
+   "fits": [
+    "nl-evoke-2400b"
+   ],
+   "src": "name",
+   "sku": "AS-CP-EV2400",
+   "desc": "DC Extension Cable Coupler for Evoke 2400B.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1720506952051-862238-1732592629373-%E4%B8%BB%E5%9B%BE.png",
+   "url": "https://www.nanlux.com/parts-as-cp-ev2400",
+   "full": [
+    "DC Extension Cable Coupler for Evoke 2400B",
+    "———",
+    "Designed to couple the DC connection cables of Evoke 2400B for extension.",
+    "Used to couple two DC connection cables to extend the power supply distance.",
+    "The symmetrical design at both ends of the coupler eliminates the need to distinguish the direction of cable plug connection.",
+    "The coupler features an aviation connector compatible with a self-locking aviation plug, enabling quick and stable connection.",
+    "It boasts an excellent protection rating (IP65), making it suitable for use in rain, snow, and dusty environments, ensuring electrical safety on set.",
+    "It is equipped with waterproof covers to effectively prevent external moisture from entering in case of improper storage."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Product size",
+     "113.4×39.4×43.2mm/4.46×1.55×1.70\""
+    ],
+    [
+     "Specifications",
+     "Product weight",
+     "0.32kg/0.71lb"
+    ],
+    [
+     "Specifications",
+     "Product material",
+     "aluminum alloy, silicone, stainless steel"
+    ],
+    [
+     "Specifications",
+     "IP rating",
+     "IP65"
+    ],
+    [
+     "Specifications",
+     "Compatible with",
+     "DC connection cables of Evoke 2400B"
+    ],
+    [
+     "Specifications",
+     "Includes",
+     "AS-CP-EV2400 DC Extension Cable Coupler for Evoke 2400B ×1, User Manual ×1"
+    ]
+   ],
+   "feat": [
+    [
+     "Compatibility (maker)",
+     "The coupler features an aviation connector compatible with a self-locking aviation plug, enabling quick and stable connection. Compatible with: DC connection cables of Evoke 2400B"
+    ]
+   ]
+  },
+  {
+   "id": "nl-as-cp-ev1200",
+   "name": "DC Extension Cable Coupler for Evoke 1200/1200B/900C",
+   "type": "Cable",
+   "fits": [
+    "nl-evoke-900c",
+    "nl-evoke-1200",
+    "nl-evoke-1200b"
+   ],
+   "src": "name",
+   "sku": "AS-CP-EV1200",
+   "desc": "DC Extension Cable Coupler for Evoke 1200/1200B/900C.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1720150519535-364162-173259241-%E4%B8%BB%E5%9B%BE.png",
+   "url": "https://www.nanlux.com/parts-as-cp-ev1200",
+   "full": [
+    "DC Extension Cable Coupler for Evoke 1200/1200B/900C",
+    "———",
+    "Designed to couple the DC connection cables of Evoke 1200/1200B/900C for extension.",
+    "Used to couple two DC connection cables to extend the power supply distance.",
+    "The symmetrical design at both ends of the coupler eliminates the need to distinguish the direction of cable plug connection.",
+    "The coupler features an aviation connector compatible with a self-locking aviation plug, enabling quick and stable connection.",
+    "It boasts an excellent protection rating (IP65), making it suitable for use in rain, snow, and dusty environments, ensuring electrical safety on set.",
+    "It is equipped with waterproof covers to effectively prevent external moisture from entering in case of improper storage."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Product size",
+     "113.3×33×35.7mm/4.46×1.30×1.41\""
+    ],
+    [
+     "Specifications",
+     "Product weight",
+     "0.19kg/0.42lb"
+    ],
+    [
+     "Specifications",
+     "Product material",
+     "aluminum alloy, silicone, stainless steel"
+    ],
+    [
+     "Specifications",
+     "IP rating",
+     "IP65"
+    ],
+    [
+     "Specifications",
+     "Compatible with",
+     "DC connection cables of Evoke 1200/1200B/900C"
+    ],
+    [
+     "Specifications",
+     "Includes",
+     "AS-CP-EV1200 DC Extension Cable Coupler for Evoke 1200/1200B/900C ×1, User Manual ×1"
+    ]
+   ],
+   "feat": [
+    [
+     "Compatibility (maker)",
+     "The coupler features an aviation connector compatible with a self-locking aviation plug, enabling quick and stable connection. Compatible with: DC connection cables of Evoke 1200/1200B/900C"
+    ]
+   ]
+  },
+  {
+   "id": "nl-as-cga-ev2400",
+   "name": "Center of Gravity Adjuster for Evoke 2400B",
+   "type": "Rigging",
+   "fits": [
+    "nl-evoke-2400b"
+   ],
+   "src": "name",
+   "sku": "AS-CGA-EV2400",
+   "desc": "Center of Gravity Adjuster for Evoke 2400B.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1720499755666-059087-173259337-%E4%B8%BB%E5%9B%BE.png",
+   "url": "https://www.nanlux.com/parts-as-cga-ev2400",
+   "full": [
+    "Center of Gravity Adjuster for Evoke 2400B",
+    "———",
+    "Designed to adjust the center of gravity for Evoke 2400B, ensuring its excellent balance even after the installation different kinds of accessories.",
+    "Made of high-quality metal alloy material, this adjuster is sturdy with a strong load-bearing capacity. It provides stable support to maintain overall balance when heavy attachments, such as the FL-35E Fresnel lens, are mounted on the light fixture. This enables the entire equipment to be set up more securely, enhancing safety on set."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Center of Gravity Adjuster (left)",
+     "157×78.05×20.7mm/6.18×3.07×0.81\""
+    ],
+    [
+     "Specifications",
+     "Center of Gravity Adjuster (right)",
+     "157×78.05×20.7mm/6.18×3.07×0.81\""
+    ],
+    [
+     "Specifications",
+     "Center of Gravity Adjuster (left)",
+     "0.312kg/0.69lb"
+    ],
+    [
+     "Specifications",
+     "Center of Gravity Adjuster (right)",
+     "0.318kg/0.70lb"
+    ],
+    [
+     "Specifications",
+     "Product material",
+     "zinc alloy, aluminum alloy, stainless steel"
+    ]
+   ]
+  },
+  {
+   "id": "nl-cb-ev2400-12m",
+   "name": "Evoke 2400B DC Connection Cable 12M",
+   "type": "Cable",
+   "fits": [
+    "nl-evoke-2400b"
+   ],
+   "src": "name",
+   "sku": "CB-EV2400-12M",
+   "desc": "Evoke 2400B DC Connection Cable 12M.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1720838049789-826089-173259415-%E4%B8%BB%E5%9B%BE.png",
+   "url": "https://www.nanlux.com/parts-cb-ev2400-12m",
+   "full": [
+    "Evoke 2400B DC Connection Cable 12M",
+    "———",
+    "Designed to connect the Evoke 2400B fixture body and power supply.",
+    "The outer jacket is made of silicone material, making it resistant to pulling, bending, and aging. The inner core consists of Teflon wires, which are heat-resistant with excellent insulation properties, ensuring the safe use.",
+    "The thickened wires are capable of carrying the high current required by the Evoke 2400B, ensuring stable and reliable power supply. With a length of up to 12 meters, the cable provides greater flexibility for light installation and positioning, making it ideal for large or complex shooting environments that require flexible wiring."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Product size",
+     "cable length 12m/39.37ft"
+    ],
+    [
+     "Specifications",
+     "Product weight",
+     "5.71kg/12.59lb"
+    ],
+    [
+     "Specifications",
+     "Product material",
+     "silicone, PTFE"
+    ],
+    [
+     "Specifications",
+     "Compatible with",
+     "Evoke 2400B"
+    ],
+    [
+     "Specifications",
+     "Includes",
+     "Evoke 2400B DC Connection Cable 12M ×1"
+    ]
+   ],
+   "feat": [
+    [
+     "Compatibility (maker)",
+     "Compatible with: Evoke 2400B"
+    ]
+   ]
+  },
+  {
+   "id": "nl-fl-35e",
+   "name": "Motorized Fresnel Lens 15°-46°",
+   "type": "Fresnel",
+   "sku": "FL-35E",
+   "desc": "Motorized Fresnel Lens 15°-46°.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1726138099004-449955-1732578377972-%E4%B8%BB%E5%9B%BE.png",
+   "url": "https://www.nanlux.com/parts-fl-35e",
+   "fits": [
+    "nl-evoke-900c",
+    "nl-evoke-1200",
+    "nl-evoke-1200b"
+   ],
+   "src": "name",
+   "mount": "NL"
+  },
+  {
+   "id": "nl-fl-28",
+   "name": "Fresnel Lens",
+   "type": "Fresnel",
+   "mount": "NL",
+   "fits": [
+    "nl-evoke-900c",
+    "nl-evoke-1200",
+    "nl-evoke-1200b"
+   ],
+   "src": "name",
+   "sku": "FL-28",
+   "desc": "The new NANLUX FL-28 is a lighter, more compact NL mount Fresnel lens for Evoke series LED spotlights.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1705574783848-630901-173257732-1.png",
+   "url": "https://www.nanlux.com/parts-fl-28",
+   "full": [
+    "The new NANLUX FL-28 is a lighter, more compact NL mount Fresnel lens for Evoke series LED spotlights. Designed in conjunction with leading gaffers and DPs it offers a high-performance Fresnel solution that is easier to transport and rig. It will be particularly appreciated by smaller crews needing lighter-weight solutions and gaffers working out of trucks where space is at a premium.",
+    "Lighten the load and brighten the scene with the new, smaller lens",
+    "The new NANLUX FL-28 is a lighter, more compact NL mount Fresnel lens for Evoke series LED spotlights. Designed in conjunction with leading gaffers and DPs it offers a high-performance Fresnel solution that is easier to transport and rig. It will be particularly appreciated by smaller crews needing lighter-weight solutions and gaffers working out of trucks where space is at a premium. The NANLUX FL-28 weighs only 3.86kg/8.5 lbs (excluding barn doors) and is 60% smaller than the existing FL-35YK Fresnel. When used with the Evoke 1200B LED spotlight, it can output a massive 50,330 lux @3m (5600K, 17° beam angle). With the Evoke 900C, the FL-28 creates an output of 38,580 lux @3m (5600K, 17° beam angle).",
+    "The FL-28 uses the innovative NANLUX NL mount system which is encoded so that the Evoke fixture it attaches to ‘knows’ exactly how to behave and sets the light accordingly. Primarily designed for the Evoke 1200, Evoke 1200B and Evoke 900C, the FL-28 will also work on the most recent Evoke 2400B spotlight, but due to its higher power the FL-28 will safely restrict the output by about 50% when attached, resulting in a reading of 25,610 lux @3m (5600K, 17° beam angle). NANLUX will soon launch another new Fresnel lens specifically for the Evoke 2400B that makes full use of its higher output.",
+    "The NANLUX FL-28 beam angle can be adjusted from 17° to 43°, perfect for a wide range of applications. The existing NANLUX FL-35YK Fresnel also remains available for users who require a larger degree of beam angle adjustment, offering a glass lens and tighter 11° spot and wider 45° flood range. When both are set at 30° beam angle the output achieved by either Fresnel lens is similar: the Evoke 900C with FL-35YK outputs 15,460 lux@3m (5600K, 30° beam angle), Evoke 900C with FL-28 outputs 14,990 lux@3m (5600K, 30° beam angle).",
+    "About the Evoke 1200B and Evoke 900C",
+    "The NANLUX Evoke 1200B bi-color LED spotlight offers impeccable light quality with a luminance level at 5600K comparable to that of a 1.8kW PAR or 2.5kW HMI Fresnel. With a variable CCT range of 2,700K to 6,500K, its advanced bi-color light mixing technologies ensure continuity and accuracy in any CCT change, making CTO/CTB gels a thing of the past. It also offers illumination for flicker free Ultra-High-Speed shooting.",
+    "The NANLUX Evoke 900C is a high power spotlight equipped with RGBLAC color mixing system that offers full color tunability. The fixture adopts the advanced RGBLAC six color mixing system -- adding Lime, Amber and Cyan to the primary RGB colors, achieving high accuracy with CRI/TLCI both rated at 96. It allows for more color options and rendering of natural sunlight for the whole time of day, whilst still offering excellent light quality. The Evoke 900C also features G/M±200 tunability for accurate matching with other light sources."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Lens",
+     "3.86kg / 8.51\""
+    ],
+    [
+     "Specifications",
+     "Barndoor",
+     "1.83kg / 4.03\""
+    ]
+   ]
+  },
+  {
+   "id": "nl-wc-lm6p-c1",
+   "name": "6 Pin Wired Controller",
+   "type": "Control",
+   "sku": "WC-LM6P-C1",
+   "desc": "6 Pin Wired Controller for Dyno & Evoke Series.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1704856427061-225237-173257606-1.png",
+   "url": "https://www.nanlux.com/parts-wc-lm6p-c1",
+   "full": [
+    "6 Pin Wired Controller for Dyno & Evoke Series",
+    "———",
+    "Introducing the Nanlux 6 Pin Wired Controller - the ultimate control solution for Evoke and Dyno series lighting fixtures, meticulously engineered by the Nanlux team. This wired controller replicates the physical controls of the fixtures to allow easy remote operation up to 8m from the lamp head. With its 3.2 inch display and intuitive control interface users gain seamless control over high-output Nanlux lighting fixtures on set, ensuring a professional and efficient workflow.",
+    "Precision Control:",
+    "The 6 pin wired controller boasts three strategically placed knobs and three buttons, providing users with a comprehensive range of control options. The left knob effortlessly adjusts brightness with 0.1% precision, while the right knob handles green/magenta values. Quick switches between zero and current states are achieved with a simple short press. The middle knob is dedicated to CCT adjustment, allowing users to dial in precise values or toggle among commonly used values with ease.",
+    "Intuitive Interface:",
+    "Featuring a clear 3.2-inch display screen, the controller ensures a straightforward and intuitive control experience identical to on-board controls. The user-friendly interface simplifies the adjustment process, making it accessible for both novice and experienced users.",
+    "Robust Connectivity:",
+    "Equipped with an 8M connection cable, the controller ensures flexible positioning on set. The cable features a 6 pin self-latching aviation connector on both ends, along with an additional USB connector. This innovative design combines the advantages of high-quality and safe information transmission, as well as a stable power supply, allowing users to tackle common on-set challenges such as rigging lighting fixtures at elevated heights.",
+    "*The Evoke 2400B supports both information transmission and power supply through the self-latching aviation connector alone, other lighting fixtures require the connection of both the self-latching aviation connector and the USB connector for power supply.",
+    "Package Contents:",
+    "6 Pin Wired Controller × 1"
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "Wired Controller",
+     "142.5 × 120.5 × 40mm/5.61 × 4.74 × 1.57\""
+    ],
+    [
+     "Specifications",
+     "Carrying Bag",
+     "205 × 150 × 180mm/8.07 × 5.91 × 7.09\""
+    ],
+    [
+     "Specifications",
+     "Wired Controller",
+     "0.29kg/0.64lb"
+    ],
+    [
+     "Specifications",
+     "Connection Cable 8M",
+     "0.478kg/1.05lb"
+    ],
+    [
+     "Specifications",
+     "Carrying Bag",
+     "0.245kg/0.54lb"
+    ]
+   ],
+   "fits": [
+    "nl-evoke-900c",
+    "nl-evoke-1200",
+    "nl-evoke-1200b",
+    "nl-evoke-2400b"
+   ],
+   "src": "name"
+  },
+  {
+   "id": "nl-dyno-650-octa",
+   "name": "Dyno 650C Octagonal Softbox",
+   "type": "Softbox",
+   "fits": [
+    "nl-dyno-650c"
+   ],
+   "src": "name",
+   "sku": "SB-DN650C-O",
+   "desc": "Dyno 650C Octagonal Softbox.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1701778787276-829777-17325343454487-Dyno-650C%E5%85%AB%E8%A7%92%E6%9F%94%E5%85%89%E7%AE%B1.png",
+   "url": "https://www.nanlux.com/parts-sb-dn650c-o",
+   "full": [
+    "Dyno 650C Octagonal Softbox",
+    "———",
+    "The Dyno Octa Softbox creates a beautifully soft illumination.",
+    "Designed to fit the Dyno Series, the soft modifier produces a smooth, even quality of light. The included eggcrate allows you to narrow the beam angle and control spill/flare.",
+    "Main Features",
+    "Silver interior to maximize output",
+    "Sturdy construction",
+    "Easy set-up",
+    "Creates soft even light",
+    "Includes",
+    "Octagonal Softbox Frame×1,",
+    "Octagonal Softbox×1"
+   ]
+  },
+  {
+   "id": "nl-dyno-1200-octa",
+   "name": "Dyno 1200C Octagonal Softbox",
+   "type": "Softbox",
+   "fits": [
+    "nl-dyno-1200c"
+   ],
+   "src": "name",
+   "sku": "SB-DN1200C-O",
+   "desc": "Dyno 1200C Octagonal Softbox.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1701780127560-605979-1732534611831189-%E5%B0%81%E9%9D%A2.png",
+   "url": "https://www.nanlux.com/parts-sb-dn1200c-o",
+   "full": [
+    "Dyno 1200C Octagonal Softbox",
+    "———",
+    "The Dyno Octa Softbox creates a beautifully soft illumination.",
+    "Designed to fit the Dyno Series, the soft modifer produces a smooth, even quality of light. The included eggcrate allows you to narrow the beam angle and control spill/flare.",
+    "Main Features",
+    "Silver interior to maximize output",
+    "Sturdy construction",
+    "Easy set-up",
+    "Creates soft even light",
+    "Kit includes: inner diffuser, soft diffuser and eggcrate",
+    "Includes",
+    "Octagonal Softbox Frame×1"
+   ]
+  },
+  {
+   "id": "nl-sb-dn650c-rt-ec",
+   "name": "Dyno 650C Rectangular Softbox",
+   "type": "Softbox",
+   "fits": [
+    "nl-dyno-650c"
+   ],
+   "src": "name",
+   "sku": "SB-DN650C-RT+EC",
+   "desc": "Dyno 650C Rectangular Softbox.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1702025026725-209004-1732534912221225-%E5%B0%81%E9%9D%A2i.png",
+   "url": "https://www.nanlux.com/parts-sb-dn650c-rt-ec",
+   "full": [
+    "Dyno 650C Rectangular Softbox",
+    "———",
+    "The Dyno Rectangular Softbox expands the luminous area of the Dyno fixtures, creating a beautifully soft illumination. Designed to fit the Dyno Series, the soft modifer produces a smooth, even quality of light. The included eggcrate allows you to narrow the beam angle and control spill/flare to light specific areas of your subject.",
+    "Main Features",
+    "Silver interior to maximize output",
+    "Sturdy construction",
+    "Easy set-up",
+    "Creates soft even light",
+    "Kit includes: inner diffuser, soft diffuser and eggcrate",
+    "Includes",
+    "Rectangular Softbox×1",
+    "Interior Lite Diffuser×1"
+   ]
+  },
+  {
+   "id": "nl-sb-dn1200c-rt-140-100",
+   "name": "Dyno 1200C Rectangular Softbox",
+   "type": "Softbox",
+   "fits": [
+    "nl-dyno-1200c"
+   ],
+   "src": "name",
+   "sku": "SB-DN1200C-RT-140X100",
+   "desc": "Dyno 1200C Rectangular Softbox.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1701825497259-683126-1732535212521255-Dyno-1200C%E5%9B%9B%E8%A7%92%E6%9F%94%E5%85%89%E7%AE%B1%E5%B0%81%E9%9D%A2.png",
+   "url": "https://www.nanlux.com/parts-sb-dn1200c-rt-140-100",
+   "full": [
+    "Dyno 1200C Rectangular Softbox",
+    "———",
+    "The Dyno Rectangular Softbox expands the luminous area of the Dyno fixtures, creating a beautifully soft illumination. Designed to fit the Dyno Series, the soft modifer produces a smooth, even quality of light. The included eggcrate allows you to narrow the beam angle and control spill/flare to light specific areas of your subject.",
+    "Main Features",
+    "Silver interior to maximize output",
+    "Sturdy construction",
+    "Easy set-up",
+    "Creates soft even light",
+    "Kit includes: inner diffuser, soft diffuser and eggcrate",
+    "Includes",
+    "Rectangular Softbox×1",
+    "Interior Lite Diffuser×1"
+   ]
+  },
+  {
+   "id": "nl-dyno-eggcrate",
+   "name": "Dyno 650C/1200C Eggcrate",
+   "type": "Grid",
+   "fits": [
+    "nl-dyno-650c",
+    "nl-dyno-1200c"
+   ],
+   "src": "name",
+   "sku": "EC-DN650C/1200C",
+   "desc": "Dyno Eggcrate.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1701828082733-385649-1732535512851288-%E5%B8%83%E8%9B%8B%E6%A0%BC1.png",
+   "url": "https://www.nanlux.com/parts-ec-dn650c-1200c",
+   "full": [
+    "Dyno Eggcrate",
+    "———",
+    "The Eggcrate extends the light shaping capabilities of the Dyno Series.",
+    "Perfect for controlling spill/flare and narrowing the beam of light.",
+    "Quick and simple to set up, the innovative frame-free design allows easy for folding and storage.",
+    "Main Features",
+    "Beam Angle: 65°",
+    "Eliminates spill and flare",
+    "Carry case included",
+    "Includes",
+    "Eggcrate x 1 Carrying Bag x 1"
+   ]
+  },
+  {
+   "id": "nl-dyno-barndoor",
+   "name": "Dyno 650C/1200C Barndoor",
+   "type": "Barn doors",
+   "fits": [
+    "nl-dyno-650c",
+    "nl-dyno-1200c"
+   ],
+   "src": "name",
+   "sku": "BD-DN650C/1200C",
+   "desc": "Dyno Barndoor.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1701843631055-876814-1732535813091312-%E5%B0%81%E9%9D%A2.png",
+   "url": "https://www.nanlux.com/parts-bd-dn650c-1200c",
+   "full": [
+    "Dyno Barndoor",
+    "———",
+    "The Dyno 4-leaf barndoor has been designed specifically to work with the Dyno 650C/1200C LED softlight. Sturdy and lightweight, the barndoors allow a more precise light cut off, to control spill and create a narrower, more focussed beam angle without altering the quality of the softlight.",
+    "Main Features",
+    "4-leaf barndoor set",
+    "Extendable side doors",
+    "Safety bond",
+    "Fasteners",
+    "Includes",
+    "4-leaf barndoor set x 1"
+   ]
+  },
+  {
+   "id": "nl-cc-ft-650c-1200c",
+   "name": "Dyno 650C/1200C Flight Case",
+   "type": "Case",
+   "fits": [
+    "nl-dyno-650c",
+    "nl-dyno-1200c"
+   ],
+   "src": "name",
+   "sku": "CC-FT-650C/1200C",
+   "desc": "Dyno Flight Case.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1701844152824-886067-1732536114681474-%E8%88%AA%E7%A9%BA%E7%AE%B1%E5%B0%81%E9%9D%A2.png",
+   "url": "https://www.nanlux.com/parts-cc-ft-650c-1200c",
+   "full": [
+    "Dyno Flight Case",
+    "———",
+    "The flight case for Dyno series is a sturdy case made for safe, secure transportation and storage.",
+    "Main Features",
+    "Robust construction",
+    "Custom fit",
+    "Maximum protection",
+    "Padded interior",
+    "Interior compartments",
+    "Wheeled",
+    "Includes",
+    "Flight Case x 1"
+   ]
+  },
+  {
+   "id": "nl-ec-tk140b-280b",
+   "name": "TK Eggcrate",
+   "type": "Grid",
+   "sku": "EC-TK140B/280B",
+   "desc": "TK Eggcrate.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1702028561888-122922-1732536415191522-%E5%B8%83%E8%9B%8B%E6%A0%BC%E5%B0%81%E9%9D%A2.png",
+   "url": "https://www.nanlux.com/parts-ec-tk140b-280b",
+   "full": [
+    "TK Eggcrate",
+    "———",
+    "Our Eggcrate extends the light shaping capabilities of the TK Series. Perfect for controlling spill/flare and narrowing the beam of light. Quick and simple to set up, the innovative frame-free design allows easy for folding and storage.",
+    "Main Features",
+    "Beam Angle: 65°",
+    "Eliminates spill and flare",
+    "Carry case included",
+    "Includes",
+    "Eggcrate x 1",
+    "Carrying Bag x 1"
+   ],
+   "fits": [
+    "nl-tk-140b",
+    "nl-tk-280b"
+   ],
+   "src": "name"
+  },
+  {
+   "id": "nl-tk-honeycomb",
+   "name": "TK Honeycomb Grid",
+   "type": "Grid",
+   "sku": "HC-TK140B/120/280B/450",
+   "desc": "TK Honeycomb Grid.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1701844718887-988391-1732536715431546-%E8%9C%82%E5%B7%A2%E6%A0%BC%E6%A0%85%E5%B0%81%E9%9D%A2.png",
+   "url": "https://www.nanlux.com/parts-hc-tk140b-120-280b-450",
+   "full": [
+    "TK Honeycomb Grid",
+    "———",
+    "Dedicated to the TK series LED softlight, this Honeycomb Grid adds directionality to the light output and helps to control light spill, also helps to reduce multiple shadows that traditional square louvers would create.",
+    "Main Features",
+    "Eliminates spill and flare",
+    "Carry case included",
+    "Includes",
+    "Honeycomb Grid x1"
+   ],
+   "fits": [
+    "nl-tk-140b",
+    "nl-tk-200",
+    "nl-tk-280b",
+    "nl-tk-450"
+   ],
+   "src": "name"
+  },
+  {
+   "id": "nl-sb-nlm-150-pr",
+   "name": "Parobolic Softbox 150cm with NL Mount",
+   "type": "Softbox",
+   "mount": "NL",
+   "sku": "SB-NLM-150-PR",
+   "desc": "Parobolic Softbox 150cm with NL Mount.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1701845839945-320262-17325328334331-NL%E5%8D%A1%E5%8F%A3150cm%E6%B7%B1%E5%8F%A3%E6%9F%94%E5%85%89%E7%AE%B1.png",
+   "url": "https://www.nanlux.com/parts-sb-nlm-150-pr",
+   "full": [
+    "Parobolic Softbox 150cm with NL Mount",
+    "———",
+    "Designed to fit the Evoke Series, the parabolic soft box produces an even and soft quality of light. The included egg crate allows you to narrow the beam spread and control spill, and the removable diffusers give the user a beautiful, soft quality of light.",
+    "Main Features",
+    "• Silver interior to maximise output.",
+    "• Sturdy construction",
+    "• Easy set-up",
+    "• Creates soft even light",
+    "Includes",
+    "Parabolic Softbox with NL Mount x 1",
+    "Lite Diffuser x 1",
+    "Standard Diffuser x 1"
+   ]
+  },
+  {
+   "id": "nl-sb-nlm-150-o",
+   "name": "Octagonal Softbox 150cm with NL Mount",
+   "type": "Softbox",
+   "mount": "NL",
+   "sku": "SB-NLM-150-O",
+   "desc": "Octagonal Softbox 150cm with NL Mount.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1701854457017-621072-1732537015821585-%E5%B0%81%E9%9D%A2.png",
+   "url": "https://www.nanlux.com/parts-sb-nlm-150-o",
+   "full": [
+    "Octagonal Softbox 150cm with NL Mount",
+    "———",
+    "Designed to fit the Evoke Series, the octagonal soft box produces a smooth, even quality of light. The included egg crate allows you to narrow the beam angle and control spill/flare, and the removable diffusers give the users quality-of-light options, which creates a beautiful, soft illumination.",
+    "Main Features",
+    "• Silver interior to maximise output.",
+    "• Sturdy construction",
+    "• Easy set-up",
+    "• Creates soft even light",
+    "Includes",
+    "Octagonal Softbox with NL Mount x 1",
+    "Lite Diffuser x 1",
+    "Standard Diffuser x 1"
+   ]
+  },
+  {
+   "id": "nl-sb-nlm-100-s",
+   "name": "Square Softbox 100cm with NL Mount",
+   "type": "Softbox",
+   "mount": "NL",
+   "sku": "SB-NLM-100-S",
+   "desc": "Square Softbox 100cm with NL Mount.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1701854937958-978066-1732537316061609-%E5%B0%81%E9%9D%A2.png",
+   "url": "https://www.nanlux.com/parts-sb-nlm-100-s",
+   "full": [
+    "Square Softbox 100cm with NL Mount",
+    "———",
+    "Designed to fit the Evoke Series, the square softbox expands the luminous area of the Evoke fixtures, creating a smooth, even quality of light. The included eggcrate allows for a more narrow beam angle while the removable diffusers give the users quality-of-light options, which creates a beautifully soft illumination.",
+    "Main Features",
+    "• Silver interior to maximize output.",
+    "• Sturdy construction",
+    "• Easy set-up",
+    "• Creates soft even light",
+    "Includes",
+    "Square Softbox 100cm with NL Mount x1",
+    "Lite Diffuser x 1",
+    "Standard Diffuser x 1"
+   ]
+  },
+  {
+   "id": "nl-sb-nlm-120-pr",
+   "name": "Parobolic Softbox 120cm with NL Mount",
+   "type": "Softbox",
+   "mount": "NL",
+   "sku": "SB-NLM-120-PR",
+   "desc": "Parobolic Softbox 120cm with NL Mount.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1702017662612-094241-1732541519391942-NL%E5%8D%A1%E5%8F%A3120CM%E6%B7%B1%E5%8F%A3%E6%9F%94%E5%85%89%E7%AE%B1.png",
+   "url": "https://www.nanlux.com/parts-sb-nlm-120-pr",
+   "full": [
+    "Parobolic Softbox 120cm with NL Mount",
+    "———",
+    "Designed to fit the Evoke Series, the parabolic soft box produces an even and soft quality of light. The included eggcrate allows you to narrow the beam spread and control spill, and the removable diffusers give the user a beautiful, soft quality of light.",
+    "Main Features",
+    "• Silver interior to maximize output.",
+    "• Sturdy construction",
+    "• Easy set-up",
+    "• Creates soft even light",
+    "Includes",
+    "inner diffuser x1 soft diffuser x1 eggcrate x1 carrying bag x1"
+   ]
+  },
+  {
+   "id": "nl-lt-nlm-120",
+   "name": "Lantern Softbox 120cm with NL Mount",
+   "type": "Lantern",
+   "mount": "NL",
+   "sku": "LT-NLM-120",
+   "desc": "Lantern Softbox 120cm with NL Mount.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1701932528492-174104-1732537616301633-%E5%B0%81%E9%9D%A2i.png",
+   "url": "https://www.nanlux.com/parts-lt-nlm-120",
+   "full": [
+    "Lantern Softbox 120cm with NL Mount",
+    "———",
+    "Designed to fit the Evoke Series, the Lantern Soft box expands the luminous area of the Evoke fixtures, creating a smooth, even quality of light in all directions. The included blackout fabric is used to control the spread of light, offering a beautiful soft illumination great for using as a space light and other applications.",
+    "Main Features",
+    "• Silver interior to maximize output.",
+    "• Sturdy construction",
+    "• Easy set-up",
+    "• Creates soft even light",
+    "Includes",
+    "Lantern Softbox 120cm with NL Mount x 1",
+    "Blackout Fabric x 2",
+    "Carrying Bag x 1"
+   ]
+  },
+  {
+   "id": "nl-cc-ev1200-fl-ft",
+   "name": "Flight Case for Evoke 1200 and FL-35",
+   "type": "Case",
+   "fits": [
+    "nl-evoke-1200"
+   ],
+   "src": "name",
+   "sku": "CC-EV1200-FL-FT",
+   "desc": "Flight Case for Evoke 1200 and FL-35.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1701933091907-367537-1732537916541657-%E5%B0%81%E9%9D%A2.png",
+   "url": "https://www.nanlux.com/parts-cc-ev1200-fl-ft",
+   "full": [
+    "Flight Case for Evoke 1200 and FL-35",
+    "———",
+    "The flight case for Evoke 1200 with FL-35 Fresnel lens is a sturdy case made for safe, secure transportation and storage.",
+    "Main Features",
+    "• Robust construction",
+    "• Custom fit",
+    "• Maximum protection",
+    "• Padded interior",
+    "• Interior compartments",
+    "• Included wheels for transport"
+   ]
+  },
+  {
+   "id": "nl-cc-ev1200-ft",
+   "name": "Flight Case for Evoke 900C/1200/1200B",
+   "type": "Case",
+   "fits": [
+    "nl-evoke-900c",
+    "nl-evoke-1200",
+    "nl-evoke-1200b"
+   ],
+   "src": "name",
+   "sku": "CC-EV1200-FT",
+   "desc": "Flight Case for Evoke 900C/1200/1200B.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1701945794189-638080-1732538216781681-Evoke-1200%E5%8D%95%E7%81%AF%E8%88%AA%E7%A9%BA%E7%AE%B1.png",
+   "url": "https://www.nanlux.com/parts-cc-ev1200-ft",
+   "full": [
+    "Flight Case for Evoke 900C/1200/1200B",
+    "———",
+    "The flight case for Evoke 900C/1200/1200B is a sturdy case made for safe, secure transportation and storage.",
+    "Main Features",
+    "• Robust construction",
+    "• Custom fit",
+    "• Maximum protection",
+    "• Padded interior",
+    "• Interior compartments",
+    "• Included wheels for transport"
+   ]
+  },
+  {
+   "id": "nl-cb-ev1200-10m-12m",
+   "name": "Evoke 1200 10M/12M Connector Cable",
+   "type": "Cable",
+   "fits": [
+    "nl-evoke-900c",
+    "nl-evoke-1200",
+    "nl-evoke-1200b"
+   ],
+   "src": "name",
+   "sku": "CB-EV1200-10M/12M",
+   "desc": "Evoke 1200 10M/12M Connector Cable.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1701946436969-004733-1732538517021705-Evoke_1200_10%E7%B1%B3%2B12%E7%B1%B3%E8%BF%9E%E6%8E%A5%E7%BA%BF1.png",
+   "url": "https://www.nanlux.com/parts-cb-ev1200-10mcb-ev1200-10m-12m",
+   "full": [
+    "Evoke 1200 10M/12M Connector Cable",
+    "———",
+    "The 32.8' (10M) / 39.4' (12M) - long connector cable from Nanlux is a replacement for the connector cable supplied with Evoke 1200."
+   ]
+  },
+  {
+   "id": "nl-cb-dn650c-10m",
+   "name": "Dyno 650C 10M Connector Cable",
+   "type": "Cable",
+   "fits": [
+    "nl-dyno-650c"
+   ],
+   "src": "name",
+   "sku": "CB-DN650C-10M",
+   "desc": "Dyno 650C 10M Connector Cable.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1701946671298-825723-1732538817231726-Dyno_650C_10%E7%B1%B3%E8%BF%9E%E6%8E%A5%E7%BA%BF.png",
+   "url": "https://www.nanlux.com/parts-cb-dn650c-10m",
+   "full": [
+    "Dyno 650C 10M Connector Cable",
+    "———",
+    "Dyno 650C 10M connector cable allows for configurations where the fixture head and power supply are connected up to 15M apart."
+   ]
+  },
+  {
+   "id": "nl-cb-dn1200c-10m",
+   "name": "Dyno 1200C 10M Connector Cable",
+   "type": "Cable",
+   "fits": [
+    "nl-dyno-1200c"
+   ],
+   "src": "name",
+   "sku": "CB-DN1200C-10M",
+   "desc": "Dyno 1200C 10M Connector Cable.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1701947535009-439899-1732539117411744-Dyno_1200C_10%E7%B1%B3%E8%BF%9E%E6%8E%A5%E7%BA%BF.png",
+   "url": "https://www.nanlux.com/parts-cb-dn1200c-10m",
+   "full": [
+    "Dyno 1200C 10M Connector Cable",
+    "———",
+    "Dyno 1200C 10M connector cable allows for configurations where the fixture head and power supply are connected up to 15M apart."
+   ]
+  },
+  {
+   "id": "nl-df-dn650c-itsf",
+   "name": "Diffusion Intensifier for Dyno 650C",
+   "type": "Diffusion",
+   "fits": [
+    "nl-dyno-650c"
+   ],
+   "src": "name",
+   "sku": "DF-DN650C-ITSF",
+   "desc": "Diffusion Intensifier for Dyno 650C.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1701948368908-726791-1732539417621765-Dyno_650C%E4%B8%93%E7%94%A8%E5%A2%9E%E4%BA%AE%E6%9F%94%E5%85%89%E6%9D%BF.png",
+   "url": "https://www.nanlux.com/parts-df-dn650c-itsf",
+   "full": [
+    "Diffusion Intensifier for Dyno 650C",
+    "———",
+    "This diffusion intensifier for Dyno 650C increases light output by up to 20% while maintaining a soft, even beam of light. The increase in output is achieved by capturing some of the light going off to the side and refocusing it in a more forward direction. Light output in the center is thereby intensified and yet the quality of the light is retained."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "1m",
+     "21040 lux / 1955 fc"
+    ],
+    [
+     "Specifications",
+     "2m",
+     "5760 lux / 535 fc"
+    ],
+    [
+     "Specifications",
+     "3m",
+     "2660 lux / 247 fc"
+    ],
+    [
+     "Specifications",
+     "4m",
+     "1587 lux / 147 fc"
+    ],
+    [
+     "Specifications",
+     "5m",
+     "1093 lux / 102 fc"
+    ],
+    [
+     "Specifications",
+     "1m",
+     "23160 lux / 2152 fc"
+    ],
+    [
+     "Specifications",
+     "2m",
+     "6311 lux / 586 fc"
+    ],
+    [
+     "Specifications",
+     "3m",
+     "2915 lux / 271 fc"
+    ],
+    [
+     "Specifications",
+     "4m",
+     "1735 lux / 161 fc"
+    ],
+    [
+     "Specifications",
+     "5m",
+     "1195 lux / 111 fc"
+    ]
+   ]
+  },
+  {
+   "id": "nl-df-dn1200c-itsf",
+   "name": "Diffusion Intensifier for Dyno 1200C",
+   "type": "Diffusion",
+   "fits": [
+    "nl-dyno-1200c"
+   ],
+   "src": "name",
+   "sku": "DF-DN1200C-ITSF",
+   "desc": "Diffusion Intensifier for Dyno 1200C.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1701953064517-567033-1732539717831786-Dyno_1200C%E4%B8%93%E7%94%A8%E5%A2%9E%E4%BA%AE%E6%9F%94%E5%85%89%E6%9D%BF1.png",
+   "url": "https://www.nanlux.com/parts-df-dn1200c-itsf",
+   "full": [
+    "Diffusion Intensifier for Dyno 1200C",
+    "———",
+    "This diffusion intensifier for Dyno 1200C increases light output by up to 20% while maintaining a soft, even beam of light. The increase in output is achieved by capturing some of the light going off to the side and refocusing it in a more forward direction. Light output in the center is thereby intensified and yet the quality of the light is retained."
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "1m",
+     "40150 lux / 3730 fc"
+    ],
+    [
+     "Specifications",
+     "2m",
+     "11630 lux / 1080 fc"
+    ],
+    [
+     "Specifications",
+     "3m",
+     "5485 lux / 510 fc"
+    ],
+    [
+     "Specifications",
+     "4m",
+     "3311 lux / 308 fc"
+    ],
+    [
+     "Specifications",
+     "5m",
+     "2282 lux / 212 fc"
+    ],
+    [
+     "Specifications",
+     "1m",
+     "45610 lux / 4237 fc"
+    ],
+    [
+     "Specifications",
+     "2m",
+     "13040 lux / 1211 fc"
+    ],
+    [
+     "Specifications",
+     "3m",
+     "6161 lux / 572 fc"
+    ],
+    [
+     "Specifications",
+     "4m",
+     "3740 lux / 347 fc"
+    ],
+    [
+     "Specifications",
+     "5m",
+     "2576 lux / 239 fc"
+    ]
+   ]
+  },
+  {
+   "id": "nl-as-sch-dh",
+   "name": "Dyno Super Clamp with hook",
+   "type": "Rigging",
+   "sku": "AS-SCH-DH",
+   "desc": "Dyno Super Clamp with hook.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1701953382753-573262-1732540018041807-Dyno%E6%8C%82%E6%9D%BF%E5%A4%A7%E5%8A%9B%E5%A4%B9.png",
+   "url": "https://www.nanlux.com/parts-as-sch-dh",
+   "full": [
+    "Dyno Super Clamp with hook",
+    "———",
+    "For hanging the power supply of DYNO on the light stand. The super clamp can be securely mounted on any tube or pipe from 0.5\" to 2.1\". The ratchet handle allows you to disengage it and tighten it down from any angle."
+   ],
+   "fits": [
+    "nl-dyno-650c",
+    "nl-dyno-1200c"
+   ],
+   "src": "name"
+  },
+  {
+   "id": "nl-cb-dn650c-ac-5m",
+   "name": "Dyno 650C 5M AC Connector Cable",
+   "type": "Cable",
+   "fits": [
+    "nl-dyno-650c"
+   ],
+   "src": "name",
+   "sku": "CB-DN650C-AC-5M",
+   "desc": "Dyno 650C 5M AC Connector Cable.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1701953659141-881515-1732540318281831-Dyno_650C_5%E7%B1%B3AC%E5%88%86%E7%BA%BFi.png",
+   "url": "https://www.nanlux.com/parts-cb-dn650c-ac-5m",
+   "full": [
+    "Dyno 650C 5M AC Connector Cable",
+    "———",
+    "Dyno 650C 5M AC Connection Cable allows for configurations where the fixture head and power supply are connected up to 15M apart."
+   ]
+  },
+  {
+   "id": "nl-yk-cm--bhg",
+   "name": "Central Mount with Ball Head and Gooseneck",
+   "type": "Rigging",
+   "sku": "YK-CM-BHG",
+   "desc": "Central Mount with Ball Head and Gooseneck.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1702028325498-383087-17325284828512854-1.png",
+   "url": "https://www.nanlux.com/parts-yk-cm--bhg",
+   "full": [
+    "Central Mount with Ball Head and Gooseneck",
+    "———",
+    "The Central Mount with Ball Head and Gooseneck for TK-140B & TK-280B from Nanlux can be mounted in the center at the back of the fixture, to a stand, or to any similar support with an industry-standard 5/8\" receiver or junior pin 3/8\" receiver. The ball head and gooseneck provide placement options not available with a standard yoke.",
+    "Main Features",
+    "Mounts in the Center of Fixture",
+    "Gooseneck Offers More Placement Options",
+    "5/8\" Receiver & junior pin 3/8\" receiver",
+    "* Note: Only available for TK-140B & TK-280B."
+   ],
+   "fits": [
+    "nl-tk-140b",
+    "nl-tk-200",
+    "nl-tk-280b",
+    "nl-tk-450"
+   ],
+   "src": "name"
+  },
+  {
+   "id": "nl-rf-nlm-26-45-60",
+   "name": "NL Mount Reflector 26°/45°/60°",
+   "type": "Reflector",
+   "mount": "NL",
+   "sku": "RF-NLM-26/45/60",
+   "desc": "NL Mount Reflector 26°/45°/60°.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1701954158680-470495-1732540618461849-NL%E5%8D%A1%E5%8F%A3%E5%8F%8D%E5%85%89%E7%BD%A9.png",
+   "url": "https://www.nanlux.com/parts-rf-nlm-26-45-60",
+   "full": [
+    "NL Mount Reflector 26°/45°/60°",
+    "———",
+    "These new, specially designed reflectors with the NL mount for the Evoke 900C/1200/1200B, produce a high light output, directional beam of light in different beam angles including 26°, 45° and 60°. They are engineered to enable high light outputs at long distances or widen the coverage of the beam to produce a very broad swath of light all according to the choice of the reflector angle. For example, at 3 meters, with the 26° reflector the output of the Evoke will be 58,050 lux, 18,460 lux with the 45° reflector, and 12,460 lux with the 60°reflector. This extends the versatility of the Evoke to meet even more demands of lighting professionals.",
+    "*Compatible with fixtures with NL Mount.",
+    "(Could not work with Evoke 2400B.)",
+    "Includes",
+    "NL Mount Reflector 26°/60°x1 Carrying bag x1",
+    "(NL Mount Reflector 45°：included with Evoke 1200/1200B/900C)"
+   ],
+   "feat": [
+    [
+     "Compatibility (maker)",
+     "Compatible Product or Mount"
+    ]
+   ]
+  },
+  {
+   "id": "nl-dyno-spacelight",
+   "name": "Dyno 650C/1200C Space light Softbox",
+   "type": "Lantern",
+   "fits": [
+    "nl-dyno-650c",
+    "nl-dyno-1200c"
+   ],
+   "src": "name",
+   "sku": "SB-SL-DN650C/DN1200C",
+   "desc": "Dyno 650C/1200C Space light Softbox.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1702016389839-420785-1732540918791882-Dyno%E5%A4%AA%E7%A9%BA%E7%81%AF%E6%9F%94%E5%85%89%E7%AE%B1.png",
+   "url": "https://www.nanlux.com/parts-sb-sl-dn650c-dn1200c",
+   "full": [
+    "Dyno 650C/1200C Space light Softbox",
+    "———",
+    "Includes",
+    "Dyno 650C/1200C Space Light Softbox x1",
+    "Blackout fabric x2",
+    "Carrying bag x1"
+   ]
+  },
+  {
+   "id": "nl-cc-st-ev1200-b",
+   "name": "Trolley Case for Evoke 900C/1200/1200B",
+   "type": "Case",
+   "fits": [
+    "nl-evoke-900c",
+    "nl-evoke-1200",
+    "nl-evoke-1200b"
+   ],
+   "src": "name",
+   "sku": "CC-ST-EV1200-B",
+   "desc": "Trolley Case for Evoke 900C/1200/1200B.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1702017099031-309486-1732541219031906-Evoke-1200_1200B%E6%8B%89%E6%9D%86%E5%B8%83%E7%AE%B1.png",
+   "url": "https://www.nanlux.com/parts-cc-st-ev1200-b",
+   "full": [
+    "Trolley Case for Evoke 900C/1200/1200B",
+    "———",
+    "The Trolley Case for Evoke 1200/1200B includes organizer pockets, ensuring that the Evoke 1200/1200B is always well protected. Featuring wheels and a telescoping handle, this case will make you easily to transport the Evoke 1200/1200B to any film set. It also has enough space to hold the included accessories with Evoke 1200/1200B.",
+    "Includes",
+    "Trolley Case×1"
+   ]
+  },
+  {
+   "id": "nl-as-fc-dn650c",
+   "name": "Dyno 650C Fixture Cover",
+   "type": "Case",
+   "fits": [
+    "nl-dyno-650c"
+   ],
+   "src": "name",
+   "sku": "AS-FC-DN650C",
+   "desc": "Dyno 650C Fixture Cover.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1702018075918-485756-1732541819631966-Dyno-650C-%E9%81%AE%E9%9B%A8%E7%BD%A9.png",
+   "url": "https://www.nanlux.com/parts-as-fc-dn650c",
+   "full": [
+    "Dyno 650C Fixture Cover",
+    "———",
+    "The removable Fixture Cover for Nanlux Dyno 650C protects the fixture from rain or snow while providing sufficient space for heat dissipation during operation. Made with waterproof oxford fabric and transparent PVC fabric, the Fixture Cover protects the Dynos during outdoor applications and wet weather conditions. It is easily attached and does not restrict the Dyno's ability to rotate or tilt in any direction.",
+    "Main Features",
+    "• Allows for the use of Dyno 650C facing angles between +90° to -90°",
+    "• Removable cover for flexible use and foldable for storage",
+    "• IPX5 Rating"
+   ]
+  },
+  {
+   "id": "nl-as-fc-dn1200c",
+   "name": "Dyno 1200C Fixture Cover",
+   "type": "Case",
+   "fits": [
+    "nl-dyno-1200c"
+   ],
+   "src": "name",
+   "sku": "AS-FC-DN1200C",
+   "desc": "Dyno 1200C Fixture Cover.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1702018367331-502813-1732542119871990-Dyno-1200C-%E9%81%AE%E9%9B%A8%E7%BD%A9.png",
+   "url": "https://www.nanlux.com/parts-as-fc-dn1200c",
+   "full": [
+    "Dyno 1200C Fixture Cover",
+    "———",
+    "The removable Fixture Cover for Nanlux Dyno 1200C protects the fixture from rain or snow while providing sufficient space for heat dissipation during operation. Made with waterproof oxford fabric and transparent PVC fabric, the Fixture Cover protects the Dynos during outdoor applications and wet weather conditions. It is easily attached and does not restrict the Dyno's ability to rotate or tilt in any direction.",
+    "Main Features",
+    "• Allows for the use of Dyno 1200C facing angles between +90° to -90°",
+    "• Removable cover for flexible use and foldable for storage",
+    "• IPX5 Rating"
+   ]
+  },
+  {
+   "id": "nl-cc-tk140b-200-2-ft",
+   "name": "Flight Case for Dual TK140B/200",
+   "type": "Case",
+   "fits": [
+    "nl-tk-140b",
+    "nl-tk-200"
+   ],
+   "src": "name",
+   "sku": "CC-TK140B/200-2-FT",
+   "desc": "Flight Case for Dual TK140B/200.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1702018644756-334016-1732542420112014-TK140B%2B200-2%E7%81%AF%E5%A5%97%E8%A3%85%E8%88%AA%E7%A9%BA%E7%AE%B1.png",
+   "url": "https://www.nanlux.com/parts-cc-tk140b-200-2-ft",
+   "full": [
+    "Flight Case for Dual TK140B/200",
+    "———",
+    "The flight case for dual TK-140B/200 is a sturdy case made for safe, secure transportation and storage.",
+    "Main Features",
+    "• Robust construction",
+    "• Custom fit",
+    "• Maximum protection",
+    "• Padded interior",
+    "• Interior compartments",
+    "• Included wheels for transport"
+   ]
+  },
+  {
+   "id": "nl-cc-tk280b-450-2-ft",
+   "name": "Flight Case for Dual TK280B/450",
+   "type": "Case",
+   "fits": [
+    "nl-tk-280b",
+    "nl-tk-450"
+   ],
+   "src": "name",
+   "sku": "CC-TK280B/450-2-FT",
+   "desc": "Flight Case for Dual TK280B/450.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1702020240721-921837-1732542720352038-TK280B%2B450-2%E7%81%AF%E5%A5%97%E8%A3%85%E8%88%AA%E7%A9%BA%E7%AE%B1.png",
+   "url": "https://www.nanlux.com/parts-cc-tk280b-450-2-ft",
+   "full": [
+    "Flight Case for Dual TK280B/450",
+    "———",
+    "The flight case for dual TK-280B/450 is a sturdy case made for safe, secure transportation and storage.",
+    "Main Features",
+    "• Robust construction",
+    "• Custom fit",
+    "• Maximum protection",
+    "• Padded interior",
+    "• Interior compartments",
+    "• Included wheels for transport"
+   ]
+  },
+  {
+   "id": "nl-fl-35yk",
+   "name": "Fresnel Lens",
+   "type": "Fresnel",
+   "mount": "NL",
+   "fits": [
+    "nl-evoke-900c",
+    "nl-evoke-1200",
+    "nl-evoke-1200b"
+   ],
+   "src": "name",
+   "sku": "FL-35YK",
+   "desc": "FL-35YK Fresnel Lens.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1702020804336-263434-1732543020592062-FL-35YK-%E8%B0%83%E7%84%A6%E9%95%9C%E5%A4%B4.png",
+   "url": "https://www.nanlux.com/parts-fl-35yk",
+   "full": [
+    "FL-35YK Fresnel Lens",
+    "———",
+    "The specially designed fresnel with NL Mount, is compatible with the Evoke 900C/1200/1200B. With a new center-mounted yoke offers a more balanced orientation plus a non-rosette locking hinge allowing for a smooth tilt movement. Illuminance level boosted to 49940lux@3m 5600K when attached with the Fresnel focusable from 11°-45°, providing an excellent Hollywood-level hard light solution."
+   ]
+  },
+  {
+   "id": "nl-yk-ev1200-po",
+   "name": "Pole-Operated Yoke/Pole Operated Fresnel Lens",
+   "type": "Fresnel",
+   "fits": [
+    "nl-evoke-1200",
+    "nl-evoke-1200b"
+   ],
+   "src": "name",
+   "sku": "YK-EV1200-PO/FL-35-PO",
+   "desc": "Pole-Operated Yoke/Pole Operated Fresnel Lens.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1702021514345-598204-1732543320862089-YK-EV1200-PO-%E6%9D%86%E6%8E%A7%E6%94%AF%E6%9E%B6.png",
+   "url": "https://www.nanlux.com/parts-yk-ev1200-po-fl-35-po",
+   "full": [
+    "Pole-Operated Yoke/Pole Operated Fresnel Lens",
+    "———",
+    "Custom designed for the Evoke 1200/1200B, including 3 drive knobs for focusing and pan/tilt adjustment. When connected with a separately purchased pole, adjustments can be made on the ground when the lights are rigged up high."
+   ]
+  },
+  {
+   "id": "nl-cc-ev-1200-fl-yk-ft",
+   "name": "Flight Case for Evoke 1200/1200B with FL-35YK Fresnel Lens",
+   "type": "Case",
+   "fits": [
+    "nl-evoke-1200",
+    "nl-evoke-1200b"
+   ],
+   "src": "name",
+   "sku": "CC-EV1200-FL-YK-FT",
+   "desc": "Flight Case for Evoke 1200/1200B with FL-35YK Fresnel Lens.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1702021987061-156967-1732543621192122-Evoke-1200B-%E8%88%AA%E7%A9%BA%E7%AE%B1%E5%B8%A6%E9%95%9C%E5%A4%B4.png",
+   "url": "https://www.nanlux.com/parts-cc-ev-1200-fl-yk-ft",
+   "full": [
+    "Flight Case for Evoke 1200/1200B with FL-35YK Fresnel Lens",
+    "———",
+    "An efficiently sized case made of aluminum alloy die-casting, that is durable and impact-resistant. Providing space for one Evoke 1200 series fixture head, FL-35YK fresnel, power supply, power cable, yoke and 45º reflector. Including 4 omni-directional wheels and two side handles for movement and pickup. Plus recessed wheel wells on the top case for stacking multiple cases for storage or transport."
+   ]
+  },
+  {
+   "id": "nl-fr-jp-2",
+   "name": "Two-light Frame with Junior Pin",
+   "type": "Rigging",
+   "sku": "FR-JP-2",
+   "desc": "Two-light Frame with Junior Pin.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1702022610819-922344-1732543921492152-FR-JP-2%E4%B8%A4%E7%81%AF%E6%94%AF%E6%9E%B6.png",
+   "url": "https://www.nanlux.com/parts-fr-jp-2",
+   "full": [
+    "Two-light Frame with Junior Pin",
+    "———",
+    "The two-light frame allows for using two Evoke 900C, Evoke 1200 or Evoke 1200B in a single frame. Built out of high-intensity aluminum alloy and stainless steel, it offers a stable structure, high load capacity and vibration resistance. Supports 360° panning with an adjusting handle."
+   ],
+   "fits": [
+    "nl-evoke-900c",
+    "nl-evoke-1200",
+    "nl-evoke-1200b"
+   ],
+   "src": "name"
+  },
+  {
+   "id": "nl-fr-jp-4",
+   "name": "Four-light Frame with Junior Pin",
+   "type": "Rigging",
+   "sku": "FR-JP-4",
+   "desc": "Four-light Frame with Junior Pin.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1702023110296-268459-1732544221762179-FR-JP-4%E5%9B%9B%E7%81%AF%E6%A1%86%E6%9E%B6.png",
+   "url": "https://www.nanlux.com/parts-fr-jp-4",
+   "full": [
+    "Four-light Frame with Junior Pin",
+    "———",
+    "The four-light frame allows for using four Evoke 900C, Evoke 1200, or Evoke 1200B in a single frame. Built out of high-intensity aluminum alloy and stainless steel, it offers a stable structure, high load capacity, and vibration resistance. Supports 360° panning with an adjusting handle."
+   ],
+   "fits": [
+    "nl-evoke-900c",
+    "nl-evoke-1200",
+    "nl-evoke-1200b"
+   ],
+   "src": "name"
+  },
+  {
+   "id": "nl-as-pja-nlm",
+   "name": "NL Mount Projection Adapter",
+   "type": "Projection",
+   "mount": "NL",
+   "sku": "AS-PJA-NLM",
+   "desc": "NL Mount Projection Adapter.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1702023631174-156838-1732544522062209-AS-PJA-NLM_NL%E5%8D%A1%E5%8F%A3%E6%88%90%E5%83%8F%E9%95%9C%E5%A4%B4%E8%BD%AC%E6%8E%A5%E7%8E%AF.png",
+   "url": "https://www.nanlux.com/parts-as-pja-nlm",
+   "full": [
+    "NL Mount Projection Adapter",
+    "———",
+    "Designed and developed exclusively for Nanguang fixtures with NL mount, converting NL mount to third-party mount to make fixtures compatible with third-party projector mount. High Efficacy, Quality Optics Optimized optical system that can avoid light loss and increase luminous efficacy. Aspheric lens with optical coating can efficiently improve light transmittance, accuracy in CCT value as well as homogeneity in the beam. High Load Capacity, High Degree Stability Made of high strength aluminum alloy and can be easily clipped into place by rotating, while an extra locking screw provides enhanced stability. Support the weight of third-party projector mount with much ease. Sturdy combination even when pointed at large angle of depression. It also comes with a ring for attaching safety rope."
+   ],
+   "fits": [
+    "nl-evoke-900c",
+    "nl-evoke-1200",
+    "nl-evoke-1200b",
+    "nl-evoke-2400b",
+    "nl-evoke-5000b"
+   ],
+   "src": "name"
+  },
+  {
+   "id": "nl-as-fc-tk200-140b-450-280b",
+   "name": "TK-200/140B/450/280B Fixture Cover",
+   "type": "Case",
+   "fits": [
+    "nl-tk-140b",
+    "nl-tk-200",
+    "nl-tk-280b",
+    "nl-tk-450"
+   ],
+   "src": "name",
+   "sku": "AS-FC-TK200/140B/450/280B",
+   "desc": "TK-200/140B/450/280B Fixture Cover.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1702024451877-696418-1732544822362239-TK%E9%81%AE%E9%9B%A8%E7%BD%A9.png",
+   "url": "https://www.nanlux.com/parts-as-fc-tk200-140b-450-280b",
+   "full": [
+    "TK-200/140B/450/280B Fixture Cover",
+    "———",
+    "The removable Fixture Cover for NANLUX TK-200/140B/450/280B protects the TKs from rain or snow while providing sufficient space for heat dissipation during operation. Made with waterproof oxford fabric and transparent PVC fabric, the Fixture Cover protects the TKs during outdoor applications and wet weather conditions. It is easily attached and does not restrict the TK's ability to rotate or tilt in any direction.",
+    "Includes",
+    "Fixture Cover×1",
+    "Carrying Bag×1"
+   ]
+  },
+  {
+   "id": "nl-cc-ev2400-st-ps",
+   "name": "Trolley Case for Evoke 2400B Power Supply & 45°Reflector",
+   "type": "Case",
+   "fits": [
+    "nl-evoke-2400b"
+   ],
+   "src": "name",
+   "sku": "CC-EV2400-ST-PS",
+   "desc": "Trolley Case for Evoke 2400B Power Supply & 45°Reflector.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1723019583771-137963-1732510093-%E4%B8%BB%E5%9B%BE.png",
+   "url": "https://www.nanlux.com/parts-cc-ev2400-st-ps",
+   "full": [
+    "Trolley Case for Evoke 2400B Power Supply & 45°Reflector",
+    "———"
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "CC-EV2400-ST-PS Trolley Case",
+     "578×410×523mm/22.76×16.14×20.59”"
+    ],
+    [
+     "Specifications",
+     "CC-EV2400-ST-PS Trolley Case",
+     "10.6kg/23.37lb"
+    ]
+   ]
+  },
+  {
+   "id": "nl-cc-ev2400-st-fo",
+   "name": "Trolley Case for Evoke 2400B Light Fixture",
+   "type": "Case",
+   "fits": [
+    "nl-evoke-2400b"
+   ],
+   "src": "name",
+   "sku": "CC-EV2400-ST-FO",
+   "desc": "Trolley Case for Evoke 2400B Light Fixture.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1723019098207-642190-1732510072-%E4%B8%BB%E5%9B%BE.png",
+   "url": "https://www.nanlux.com/parts-cc-ev2400-st-fo",
+   "full": [
+    "Trolley Case for Evoke 2400B Light Fixture",
+    "———"
+   ],
+   "specs": [
+    [
+     "Specifications",
+     "CC-EV2400-ST-FO Trolley Case",
+     "640×483×463mm/25.20×19.02×18.23\""
+    ],
+    [
+     "Specifications",
+     "CC-EV2400-ST-FO Trolley Case",
+     "9.76kg/21.52lb"
+    ]
+   ]
+  },
+  {
+   "id": "nl-cc-s-fl35yk",
+   "name": "Trolley Case for FL-35YK",
+   "type": "Case",
+   "sku": "CC-S-FL35YK",
+   "desc": "FL-35YK Trolley Case.",
+   "img": "https://cdn-aliyun.nanlux.com/release/1702024761624-298975-1732545122692272-FL-35YK%E9%95%9C%E5%A4%B4%E6%8B%89%E6%9D%86%E5%B8%83%E7%AE%B1.png",
+   "url": "https://www.nanlux.com/parts-cc-s-fl35yk",
+   "full": [
+    "FL-35YK Trolley Case",
+    "———",
+    "Built for FL-35YK Fresnel Lens, the CC-S-FL35YK trolley case allows you to safely store and transport the FL-35YK Fresnel lens. Its high-density foam lining protects the Fresnel lens against bumps and impacts. The top and side grab handles make it easy to pick up and carry. The case also built-in wheels with a side tow handle to let you roll the case.",
+    "Includes",
+    "Trolley Case×1"
+   ],
+   "fits": [
+    "nl-evoke-900c",
+    "nl-evoke-1200",
+    "nl-evoke-1200b"
+   ],
+   "src": "name"
+  }
+ ]
+}
