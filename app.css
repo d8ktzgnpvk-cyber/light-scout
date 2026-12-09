@@ -1151,3 +1151,25 @@ html, body, button, a, input, select, label { touch-action: manipulation; } /* p
 .profbox input::placeholder { color: var(--faint); }
 .shck.off { opacity: .55; cursor: default; }
 .dsave { margin-top: 12px; }
+/* Safari/Chrome autofill: keep the app's dark field instead of the yellow fill */
+input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:focus, textarea:-webkit-autofill, select:-webkit-autofill {
+  -webkit-text-fill-color: var(--text); caret-color: var(--text);
+  -webkit-box-shadow: 0 0 0 1000px var(--panel) inset; box-shadow: 0 0 0 1000px var(--panel) inset;
+  transition: background-color 9999s ease-out 0s;
+}
+input:autofill { background: none; }
+.profbox input { -webkit-appearance: none; appearance: none; border-radius: 0; }
+/* Phones, list view: bigger photo and text so the card's info fills the row */
+@media (max-width: 619px) {
+  .grid.list .card-img { width: clamp(110px, 31vw, 136px); padding: 8px; }
+  .grid.list .card-body { padding: 10px 12px 8px; gap: 5px; }
+  .grid.list .card .brand { font-size: 12.5px; padding-right: 30px; }
+  .grid.list .card .model { font-size: 18px; }
+  .grid.list .card .tags .tag, .grid.list .card .tag { font-size: 13px; }
+  .grid.list .card .ctype { font-size: 12.5px; }
+  .grid.list .card .tierrow .tier { font-size: 13px; }
+  .grid.list .card .tierrow .bars i { width: 5px; height: 12px; }
+  .grid.list .card .tierrow .tag.out { font-size: 10.5px; }
+  .grid.list .card .specs { font-size: 14px; }
+  .grid.list .card .out { font-size: 14px; }
+}
