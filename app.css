@@ -1036,3 +1036,20 @@ textarea.jnotes:focus, textarea.jnotes.has { height: 72px; overflow: auto; resiz
 .acc .favbtn svg { width: 18px; height: 18px; }
 /* Package button on its own: don't stretch across the whole column */
 .actions .bigpk:only-child { flex: 0 1 320px; }
+/* Phones (2-column grid): a card with its accessory list open takes the full row — photo left,
+   info right, then the buttons and the list across the whole width. */
+@media (max-width: 619px) {
+  .grid:not(.list) .card:has(.accpanel.open) { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; }
+  .grid:not(.list) .card:has(.accpanel.open) .card-img { width: 42%; flex: none; }
+  .grid:not(.list) .card:has(.accpanel.open) .card-body { flex: 1; min-width: 0; padding: 10px 44px 10px 10px; }
+  .grid:not(.list) .card:has(.accpanel.open) .favrow { position: static; width: 0; height: auto; }
+  .grid:not(.list) .card:has(.accpanel.open) .favbtn { top: 6px; right: 6px; bottom: auto; }
+  .grid:not(.list) .card:has(.accpanel.open) .card-actions,
+  .grid:not(.list) .card:has(.accpanel.open) .accpanel { flex-basis: 100%; }
+  .acclist { max-height: 60vh; }
+  .accline { padding: 8px 10px; gap: 10px; }
+  .accline img { width: 40px; height: 40px; }
+  .accnm b { overflow-wrap: break-word; }
+}
+/* Larger phone text: keep "Package" clear of its + in half-width cards */
+@media (max-width: 619px) { .card-actions .pkadd .pkl { padding-right: 2em; letter-spacing: -.01em; } }

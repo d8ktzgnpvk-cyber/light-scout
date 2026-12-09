@@ -2410,6 +2410,22 @@ function renderShared(view, { data }) {
   if (m) m.onclick = () => openPkgPicker({ title: 'Add these lights to…', onPick: (t) => { mergeInto(t, Object.assign([...p.items], { acc: p.acc })); location.hash = `#/package/${t.id}`; } });
 }
 
+/* Phones: all text a little bigger. Scales every px font size in the loaded stylesheets (originals kept in
+   a --fs0 custom property), so styles added later are covered without a separate mobile list. */
+const MOBILE_TEXT = 1.1;
+(function mobileText() {
+  const mq = matchMedia('(max-width: 700px)');
+  const walk = (rules, k) => { for (const r of rules) {
+    if (r.cssRules && !r.style) { walk(r.cssRules, k); continue; }
+    const st = r.style; if (!st) continue;
+    let base = parseFloat(st.getPropertyValue('--fs0'));
+    if (!base) { if (!/px$/.test(st.fontSize)) continue; base = parseFloat(st.fontSize); st.setProperty('--fs0', base); }
+    st.fontSize = `${+(base * k).toFixed(2)}px`;
+  } };
+  const apply = () => { const k = mq.matches ? MOBILE_TEXT : 1; for (const sh of document.styleSheets) { let rules; try { rules = sh.cssRules; } catch { continue; } if (rules) walk(rules, k); } };
+  apply(); window.addEventListener('load', apply); mq.addEventListener('change', apply);
+})();
+
 /* ---------- global events ---------- */
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-act]'); if (!b) return;
@@ -2422,6 +2438,8 @@ document.addEventListener('click', (e) => {
     }
   } else if (act === 'acctog') {
     e.preventDefault(); if (ACCOPEN.has(id)) ACCOPEN.delete(id); else ACCOPEN.add(id); refreshAccPanel(id);
+    // On phones an open card moves to its own full-width row: keep its toggle on screen.
+    if (ACCOPEN.has(id) && matchMedia('(max-width: 619px)').matches) { const t = document.querySelector(`.card[data-id="${id}"] .acctoggle`); if (t) t.scrollIntoView({ block: 'nearest' }); }
   } else if (act === 'lnote') {
     e.preventDefault(); editLightNote(id);
   } else if (act === 'accinc' || act === 'accdec') {
