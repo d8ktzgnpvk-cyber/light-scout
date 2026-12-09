@@ -600,6 +600,11 @@ function accListHtml(l, accs, it) {
 }
 // Keep each open card's full-width list row (phones) right after it, and drop the ones no longer open.
 // The grid packs densely, so the card beside it in the same row stays put.
+// Run fn (which redraws part of el) and put every accessory list inside el back at the scroll position it had.
+function keepAccScroll(el, fn) {
+  const k = [...el.querySelectorAll('.acclist')].map((x) => x.scrollTop); fn();
+  if (k.length) el.querySelectorAll('.acclist').forEach((x, i) => { if (k[i] != null) x.scrollTop = k[i]; });
+}
 function syncAccDrops() {
   document.querySelectorAll('.grid .card').forEach((c) => {
     const id = c.dataset.id, l = byId[id], nx = c.nextElementSibling, cur = nx?.classList.contains('accdrop') ? nx : null;
@@ -608,15 +613,25 @@ function syncAccDrops() {
     const a = activePkg(), it = a ? a.items.find((x) => x.id === id) : null;
     const g = c.parentElement, right = c.offsetLeft > g.offsetLeft + g.clientWidth / 2;
     const h = accListHtml(l, accs, it);
-    if (cur) { if (cur.innerHTML !== h) cur.innerHTML = h; cur.classList.toggle('right', right); return; }
+    if (cur) { if (cur.innerHTML !== h) keepAccScroll(cur, () => { cur.innerHTML = h; }); cur.classList.toggle('right', right); return; }
     const d = document.createElement('div'); d.className = `accdrop${right ? ' right' : ''}`; d.dataset.accfor = id; d.innerHTML = h;
     c.after(d);
   });
   document.querySelectorAll('.accdrop').forEach((d) => { if (!d.previousElementSibling?.matches(`.card[data-id="${d.dataset.accfor}"]`)) d.remove(); });
 }
+// Redraws a light's accessory list in place: the list keeps its own scroll position and the page doesn't jump,
+// so tapping + on an accessory leaves the user exactly where they were.
 function refreshAccPanel(id) {
+  const sel = `.accpanel[data-accfor="${id}"], .accdrop[data-accfor="${id}"]`;
+  const lists = () => [...document.querySelectorAll(`.accpanel[data-accfor="${id}"] .acclist, .accdrop[data-accfor="${id}"] .acclist`)];
+  const keep = lists().map((el) => el.scrollTop);
+  const anchor = () => document.querySelector(`.accdrop[data-accfor="${id}"]`) || document.querySelector(sel);
+  const a0 = anchor()?.getBoundingClientRect().top, y0 = window.scrollY;
   document.querySelectorAll(`.accpanel[data-accfor="${id}"]`).forEach((el) => { el.outerHTML = accPanelHtml(byId[id]); });
   syncAccDrops();
+  lists().forEach((el, i) => { if (keep[i] != null) el.scrollTop = keep[i]; });
+  const a1 = anchor()?.getBoundingClientRect().top;
+  if (a0 != null && a1 != null) window.scrollTo(0, y0 + (a1 - a0) + (window.scrollY - y0));
 }
 ACC_DROP_MQ.addEventListener('change', () => { document.querySelectorAll('.card .accpanel').forEach((el) => { el.outerHTML = accPanelHtml(byId[el.dataset.accfor]); }); syncAccDrops(); });
 async function editLightNote(id) {
@@ -731,7 +746,7 @@ function syncChrome() {
     const pc = c.querySelector('.pkcell');
     if (pc) { const h = pkCellHtml(c.dataset.id); if (pc.outerHTML.replace(/\s+/g, ' ') !== h.replace(/\s+/g, ' ')) pc.outerHTML = h; }
     const ap = c.querySelector('.accpanel');
-    if (ap) { const h = accPanelHtml(byId[c.dataset.id]); if (ap.outerHTML.replace(/\s+/g, ' ') !== h.replace(/\s+/g, ' ')) ap.outerHTML = h; }
+    if (ap) { const h = accPanelHtml(byId[c.dataset.id]); if (ap.outerHTML.replace(/\s+/g, ' ') !== h.replace(/\s+/g, ' ')) keepAccScroll(c, () => { ap.outerHTML = h; }); }
   });
   syncAccDrops();
 }
@@ -1622,7 +1637,7 @@ function pkgItemHtml(it, idx, editable) {
       ${l.battery ? `<div class="row2"><span class="seg"><button data-pact="ac" class="${it.batt ? '' : 'on'}">AC</button><button data-pact="batt" class="${it.batt ? 'on' : ''}">Battery</button></span></div>` : ''}
     </div>
     ${chosen.length ? `<div class="chosen">${accRowsHtml(it, true)}</div>` : ''}
-    ${accs.length ? `<details><summary>+ Add accessories</summary><div class="accsel">
+    ${accs.length ? `<details><summary>+ Accessories</summary><div class="accsel">
       ${accSections(l, accs).map((g) => `<div class="accsec">${esc(g.title)}</div>${g.list.map((a) => `<div class="accopt" data-aid="${a.id}"><a class="acclink" href="#/acc/${a.id}"><img loading="lazy" src="${esc(imgOf(a.id))}" alt=""><span class="accnm">${esc(a.name)}<span class="ty">${esc(a.type)}</span></span></a>${accStepHtml(a, accCount(it, a.id))}</div>`).join('')}`).join('')}
       <div class="accclose"><button type="button" class="xbtn" data-accclose aria-label="Close accessory list">×</button></div>
     </div></details>` : ''}
