@@ -7,6 +7,8 @@
 */
 (() => {
   const W = 612, H = 792, M = 40; // US Letter, points
+  // Source band colours: [background, left bar, text]
+  const GROUP_COLORS = { LED: ['e3f4e9', '2f9a58', '1d6b3b'], HMI: ['e2eff8', '2d8ac0', '1c5f87'], Tungsten: ['f8ebdd', 'b8651f', '8a4a14'], Accessories: ['fff3d6', 'f0a020', '7a4a00'], Other: ['eeeff2', '8a8d95', '45474d'] };
 
   // Helvetica / Helvetica-Bold advance widths for ASCII 32–126 (per 1000 em).
   const HV = [278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584];
@@ -73,7 +75,7 @@
   const n = (v) => +v.toFixed(2);
 
   async function build(doc) {
-    const photos = await Promise.all(doc.items.map((it) => (it.heading || it.loose || doc.noPhotos ? null : photoJpeg(it.img))));
+    const photos = await Promise.all(doc.items.map((it) => (it.heading || it.group || it.loose || doc.noPhotos ? null : photoJpeg(it.img))));
     const pages = []; let ops, y, annots;
     const newPage = () => { ops = []; annots = []; pages.push({ ops, annots }); y = H - M; };
     const text = (str, x, yy, size, { bold = false, color = '1b1c1f' } = {}) =>
@@ -131,7 +133,7 @@
     // Items
     const img = doc.noPhotos ? 0 : 58, tx = doc.noPhotos ? M : M + img + 14, tw = W - M - tx;
     const xobjs = [];
-    if (!doc.items[0]?.heading) { text('FIXTURES', M, y, 9, { bold: true, color: '6b6e76' }); y -= 10; }
+    if (!doc.items[0]?.heading && !doc.items[0]?.group) { text('FIXTURES', M, y, 9, { bold: true, color: '6b6e76' }); y -= 10; }
     doc.items.forEach((it, i) => {
       if (it.heading) { // section heading (e.g. one package within a project)
         const hl = wrap(it.heading, 14, true, W - 2 * M), nl = (it.lines || []).flatMap((m) => wrap(m, 9.5, false, W - 2 * M));
@@ -140,6 +142,16 @@
         hl.forEach((l) => { text(l, M, y - 4, 14, { bold: true, color: 'b87400' }); y -= 17; });
         nl.forEach((l) => { text(l, M, y - 4, 9.5, { color: '5c5f66' }); y -= 12.5; });
         y -= 8; return;
+      }
+      if (it.group) { // source band (LED / HMI / Tungsten / Accessories), tinted like the package list
+        const c = GROUP_COLORS[it.group] || GROUP_COLORS.Other, bh = 22;
+        ensure(bh + 80);
+        if (i && !doc.items[i - 1].heading) y -= 6;
+        rect(M, y - bh, W - 2 * M, bh, c[0]);
+        ops.push(`${rgb(c[1])} rg ${n(M)} ${n(y - bh)} 3.5 ${bh} re f`);
+        text(it.group.toUpperCase(), M + 12, y - 15, 9.5, { bold: true, color: c[2] });
+        if (it.count) text(it.count, W - M - 10 - it.count.length * 5.4, y - 15, 9.5, { bold: true, color: c[2] });
+        y -= bh; return;
       }
       const titleL = wrap(it.title, 12.5, true, tw);
       const metaL = (it.meta || []).flatMap((m) => wrap(m, 9.5, false, tw));

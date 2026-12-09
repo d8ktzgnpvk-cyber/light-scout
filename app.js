@@ -1599,7 +1599,6 @@ function groupedItemsHtml(items, editable) {
   return `<div class="ptable"><div class="pth"><span>Unit</span><span>Qty</span></div>${srcGroups(items).map(([lab, g]) => `<section class="srcgrp"><h3 class="srchd"><span class="tag ${CHIPCLS.source[lab] || ''}">${esc(lab)}</span></h3>
     ${g.map(([it, i]) => pkgItemHtml(it, i, editable)).join('')}</section>`).join('')}</div>`;
 }
-const itemsByType = (items) => srcGroups(items).flatMap(([, g]) => g.map(([it]) => it));
 
 function pkgItemHtml(it, idx, editable) {
   const l = byId[it.id];
@@ -2110,11 +2109,14 @@ function renderVdiff(view, { id, a, b }) {
   const sum = (g, f) => g.reduce((n, d) => n + f(d), 0);
   const ta = sum(D, qa), tb = sum(D, qb);
   view.onclick = null;
+  // Save shows above and below the table while there are unsaved changes.
+  const saveBtn = isDirty(P) ? `<div class="dsave"><button class="btn savebtn" data-dsave>Save v${nextVerN(P)}</button></div>` : '';
   view.innerHTML = `
     ${backBtn()}
     <h1 class="vpk">Compare versions</h1>
     <div class="muted" style="margin-bottom:6px">${esc(fullTitle(P))}</div>
     <div class="vpick"><select id="va" aria-label="From">${opts(a)}</select><button class="btn small ghost" id="vswap" aria-label="Swap">⇄</button><select id="vb" aria-label="To">${opts(b)}</select></div>
+    ${saveBtn}
     ${changed.length || notesChanged || looseDiff ? '' : '<div class="dsum"><span>No differences</span></div>'}
     <div class="dtable${EDIT ? ' edit' : ''}">
       <div class="dth"><span>Unit</span><span>${A.n === 'now' ? (isDirty(P) ? 'Unsaved' : 'Current') : esc(name(A))}</span><span>Change</span><span>${B.n === 'now' ? (isDirty(P) ? 'Unsaved' : 'Current') : esc(name(B))}</span></div>
@@ -2124,7 +2126,7 @@ function renderVdiff(view, { id, a, b }) {
         ${looseIds.map((aid) => accRow(aid, la.get(aid) || 0, lb.get(aid) || 0, '', true)).join('')}` : ''}
       <div class="dtg dtot"><span>Total units</span><span class="dq">${ta}</span><span class="dq dd">${delta(tb - ta)}</span><span class="dq dnewq">${tb}</span></div>
     </div>
-    ${isDirty(P) ? `<div class="addrow dsave"><button class="btn savebtn" id="dsave">Save v${nextVerN(P)}</button></div>` : ''}
+    ${saveBtn}
     ${notesChanged ? `<div class="drow chg notes"><span><span class="tag">Notes changed</span>${A.notes ? `<span class="meta">Before: ${esc(A.notes)}</span>` : ''}<span class="meta chg">${B.notes ? `Now: ${esc(B.notes)}` : 'Notes removed'}</span></span></div>` : ''}`;
   const go = () => replaceHash(`#/package/${id}/compare/${$('#va').value}/${$('#vb').value}`);
   $('#va').onchange = go; $('#vb').onchange = go;
@@ -2151,13 +2153,12 @@ function renderVdiff(view, { id, a, b }) {
     window.scrollTo(0, y);
   };
   $('#vswap').onclick = () => replaceHash(`#/package/${id}/compare/${b}/${a}`);
-  const ds = $('#dsave');
-  if (ds) ds.onclick = async () => {
+  view.querySelectorAll('[data-dsave]').forEach((ds) => { ds.onclick = async () => {
     const label = await askText({ title: `Save v${nextVerN(P)}`, value: '', placeholder: 'Add optional note', ok: 'Save' });
     if (label === null) return;
     const v = saveVersion(P, label); toast(`Saved version ${v.n}`);
     replaceHash(`#/package/${id}/compare/${a}/${v.n}`);
-  };
+  }; });
 }
 
 /* ---------- account + sync ---------- */
@@ -2369,7 +2370,8 @@ function pkgPdfDoc(p, n) {
     subtitle: `${n ? `Version ${n} · ` : ''}Prepared ${date}`,
     stats: [],
     alerts: [],
-    items: itemsByType(p.items).map((it) => {
+    // Same groups as the package list: LED, HMI, Tungsten, then accessories not on a light.
+    items: srcGroups(p.items).flatMap(([lab, g]) => { const u = g.reduce((s, [it]) => s + it.qty, 0); return [{ group: lab, count: `${u} unit${u === 1 ? '' : 's'}` }, ...g.map(([it]) => {
       const l = byId[it.id];
       const acc = accList(it);
       const power = it.batt && l.battery ? 'on battery' : `${fmtW(drawW(l))} · ${ampsOf(l).toFixed(1)} A each`;
@@ -2380,7 +2382,7 @@ function pkgPdfDoc(p, n) {
         acc,
         lines: it.note ? [`Note: ${it.note}`] : [],
       };
-    }).concat(looseList(p).length ? [{ loose: true, title: 'Accessories', meta: ['Not assigned to a light'], acc: looseList(p), lines: [] }] : []),
+    })]; }).concat(looseList(p).length ? [{ group: 'Accessories' }, { loose: true, title: 'Not assigned to a light', meta: [], acc: looseList(p), lines: [] }] : []),
     details: projDetails(projById(projOf(p))),
     notes: p.notes,
     link: shareUrl(p, n),
