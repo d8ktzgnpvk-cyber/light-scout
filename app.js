@@ -427,6 +427,20 @@ function createProject(name = '') {
   const j = { id: newProjId(), name, notes: '', created: now, updated: now };
   PKGS.projects.push(j); setLastProj(j.id); savePkgs(); return j;
 }
+// Archived projects (finished jobs) leave the main list for the collapsed Archive section.
+// The flag lives in `info`, which already syncs to the cloud.
+const isArchived = (j) => !!j?.info?.archived;
+function setArchived(j, on) {
+  j.info = { ...(j.info || {}) }; if (on) j.info.archived = Date.now(); else delete j.info.archived;
+  j.updated = Date.now(); savePkgs();
+}
+// A copy of a project and all its packages (fresh version history), as a current project.
+function dupProject(J) {
+  const c = createProject(`${projTitle(J)} (copy)`);
+  pkgsIn(J.id).forEach((p) => createPkg(p.name, p, c.id));
+  c.notes = J.notes || ''; c.info = clone(J.info || {}); delete c.info.archived; savePkgs();
+  return c;
+}
 function deleteProject(j, withPkgs) {
   pkgsIn(j.id).forEach((p) => { if (withPkgs) deletePkg(p); else { p.project = ''; p.updated = Date.now(); } });
   PKGS.projects.splice(PKGS.projects.indexOf(j), 1);
@@ -471,15 +485,14 @@ function loadVersion(p, n) {
 }
 // Unsaved edits: save them as a new version, throw them away, or stay. Resolves true to go on.
 async function askUnsaved(p) {
-  const bv = baseVer(p), n = nextVerN(p);
+  const n = nextVerN(p);
   const opts = [{ k: 'save', icon: '✓', label: `Save as v${n}`, sub: 'Keep these changes as a new version' }];
-  if (bv) opts.push({ k: 'discard', icon: '↺', label: 'Discard changes', sub: `Go back to v${bv.n} as it was saved`, danger: true });
-  else opts.push({ k: 'leave', icon: '→', label: 'Not now', sub: 'The list stays here as an unsaved draft' });
+  // No "discard" here: undoing changes is the Revert button's job, never a one-tap choice on the way out.
+  opts.push({ k: 'leave', icon: '→', label: 'Not now', sub: 'The changes stay here, unsaved' });
   opts.push({ k: 'stay', icon: '‹', label: 'Keep editing' });
   const k = await chooseSheet('You have unsaved changes', opts);
   if (!k || k === 'stay') return false;
   if (k === 'save') { const v = saveVersion(p); toast(`Saved version ${v.n}`); }
-  if (k === 'discard') { loadVersion(p, bv.n); toast(`Back to v${bv.n}`); }
   return true;
 }
 function logShare(p, how) {
@@ -601,7 +614,7 @@ function openPkgPicker({ title, has = () => 0, onPick, cur = '' }) {
   el.className = 'sheetwrap';
   const list = PKGS.list;
   // Packages grouped by project (most recently active first), unfiled ones last.
-  const groups = [...projectsByRecent().map((j) => [projTitle(j), pkgsIn(j.id)]), ['No project', pkgsIn('')]].filter((g) => g[1].length);
+  const groups = [...projectsByRecent().filter((j) => !isArchived(j) || j.id === projOf(pkgById(cur) || {})).map((j) => [projTitle(j), pkgsIn(j.id)]), ['No project', pkgsIn('')]].filter((g) => g[1].length);
   el.innerHTML = `<div class="sheet pkpick" role="dialog" aria-label="${esc(title)}">
     <div class="sheethead"><b>${esc(title)}</b><button class="xbtn" data-s="close" aria-label="Close">×</button></div>
     <form class="pknew pknew2"><select class="pkpsel" id="pknewproj" aria-label="Project">${projOptions(lastProj())}</select>
@@ -742,6 +755,11 @@ const chooseActivePkg = () => openPkgPicker({
   title: 'Add lights to…', cur: activePkg()?.id,
   onPick: (p) => { setActivePkg(p); toast(`Adding lights to ${fullTitle(p)}`); },
 });
+// Jump to another package (it becomes the one lights are added to).
+const switchPkg = () => openPkgPicker({
+  title: 'Go to package', cur: activePkg()?.id,
+  onPick: (p) => { setActivePkg(p); location.hash = `#/package/${p.id}`; },
+});
 
 function syncChrome() {
   $('#cmpBadge').textContent = CMP.length || '';
@@ -751,7 +769,7 @@ function syncChrome() {
   chip.classList.toggle('none', !ap);
   // Bottom tab that jumps straight to the package being worked on.
   const ct = $('#curPkgTab');
-  if (ct) { ct.href = ap ? `#/package/${ap.id}` : '#/package'; ct.title = ap ? fullTitle(ap) : 'Choose a package'; $('#curPkgLab').textContent = ap ? pkgTitle(ap) : 'Package'; }
+  if (ct) { ct.href = ap ? `#/package/${ap.id}` : '#/package'; ct.title = ap ? `Packages · ${fullTitle(ap)}` : 'Choose a package'; $('#curPkgLab').textContent = 'Packages'; }
   $('#units').textContent = imp() ? 'ft · lb' : 'm · kg';
   const at = $('#accTab'); if (at) at.href = AX.cur || '#/accessories';
   const tray = $('#tray');
@@ -766,7 +784,7 @@ function syncChrome() {
   // Light page and accessory page steppers follow the active package too.
   document.querySelectorAll('.bigpk[data-pkl]').forEach((el) => { const h = pkCellHtml(el.dataset.pkl, 'Add to package'); if (el.innerHTML.replace(/\s+/g, ' ') !== h.replace(/\s+/g, ' ')) el.innerHTML = h; });
   document.querySelectorAll('.tstep[data-acc]').forEach((el) => { const h = tileStepHtml(el.dataset.acc, el.dataset.lid, el.dataset.pid); if (el.outerHTML.replace(/\s+/g, ' ') !== h.replace(/\s+/g, ' ')) el.outerHTML = h; });
-  const lo = $('#ploose'); if (lo) { const P = pkgById(lo.dataset.pid); if (P) { const h = looseHtml(P, true); if (lo.innerHTML !== h) lo.innerHTML = h; } }
+  const lo = $('#ploose'); if (lo) { const P = pkgById(lo.dataset.pid); if (P) { const h = looseHtml(P, true); if (lo.dataset.h !== h) { lo.innerHTML = h; lo.dataset.h = h; paintLooseDiff(P); } } }
   document.querySelectorAll('.bigpk[data-pka]').forEach((el) => { const h = accPkHtml(accById[el.dataset.pka]); if (el.innerHTML.replace(/\s+/g, ' ') !== h.replace(/\s+/g, ' ')) el.innerHTML = h; });
   document.querySelectorAll('.card').forEach((c) => {
     const on = CMP.includes(c.dataset.id);
@@ -791,6 +809,7 @@ function currentRoute(hash = location.hash) {
   if (a === 'compare' && b === 'photometrics') return { name: 'cphoto' };
   if (a === 'compare') return { name: 'compare' };
   if (a === 'account') return { name: 'account' };
+  if (a === 'home') return { name: 'home' };
   if (a === 'project' && b && projById(b)) return { name: 'project', id: b };
   if (a === 'package' && b && pkgById(b)) {
     if (parts[2] === 'v' && pkgById(b).versions.some((v) => v.n === +parts[3])) return { name: 'version', id: b, n: +parts[3] };
@@ -854,7 +873,7 @@ const backBtn = () => `<button class="back" data-act="back">‹ ${esc(routeLabel
 // The active package is the green tab's home page: show where it lives instead of a Back that seems to leave the tab.
 function crumbsHtml(p) {
   const j = projOf(p) ? projById(projOf(p)) : null;
-  return `<nav class="crumbs" aria-label="Location"><a href="#/package">Projects</a>${j ? `<span>›</span><a href="#/project/${j.id}">${esc(projTitle(j))}</a>` : ''}<span>›</span><b aria-current="page">${esc(pkgTitle(p))}</b></nav>`;
+  return `<nav class="crumbs" aria-label="Location"><a href="#/package">Projects</a>${j ? `<span>›</span><a href="#/project/${j.id}">${esc(projTitle(j))}</a>` : ''}</nav>`;
 }
 // Path at the top of a project: Projects › Project name.
 const projCrumbsHtml = (J) => `<nav class="crumbs" aria-label="Location"><a href="#/package">Projects</a><span>›</span><b aria-current="page">${esc(projTitle(J))}</b></nav>`;
@@ -865,14 +884,46 @@ function render() {
   const view = $('#view');
   if (lastRouteKey) scrollMem[lastRouteKey] = window.scrollY;
   view.onclick = null; view.onchange = null; document.body.classList.remove('has-axtray', 'axsheet-open'); if (window.AX) AX.sheet = null;
-  ({ accs: renderAccs, catalog: renderCatalog, detail: renderDetail, acc: renderAcc, photo: renderPhoto, compare: renderCompare, cphoto: renderCphoto, package: renderPackages, pkgedit: renderPackage, shared: renderShared, account: renderAccount, project: renderProject, version: renderVersion, vdiff: renderVdiff })[r.name](view, r);
+  // Signed out: everything except a shared package link shows the sign-in screen.
+  const gated = needsLogin() && r.name !== 'shared';
+  document.body.classList.toggle('gated', gated);
+  if (gated) { renderAccount(view, r, true); syncChrome(); window.scrollTo(0, 0); lastRouteKey = key; return; }
+  ({ home: renderHome, accs: renderAccs, catalog: renderCatalog, detail: renderDetail, acc: renderAcc, photo: renderPhoto, compare: renderCompare, cphoto: renderCphoto, package: renderPackages, pkgedit: renderPackage, shared: renderShared, account: renderAccount, project: renderProject, version: renderVersion, vdiff: renderVdiff })[r.name](view, r);
   // The current-package tab lights up only for the package being added to; other packages sit under Projects.
   const inCur = ['pkgedit', 'version', 'vdiff'].includes(r.name) && r.id === activePkg()?.id;
-  const tabOf = inCur ? 'pkgedit' : ({ accs: 'accs', catalog: 'lights', detail: 'lights', acc: 'lights', photo: 'lights', compare: 'compare', cphoto: 'compare', package: 'package', pkgedit: 'package', shared: 'package', account: '', project: 'package', version: 'package', vdiff: 'package' })[r.name];
+  const tabOf = inCur ? 'pkgedit' : ({ accs: 'accs', catalog: 'lights', detail: 'lights', acc: 'lights', photo: 'lights', compare: 'compare', cphoto: 'compare', package: 'package', pkgedit: 'package', shared: 'package', account: '', home: '', project: 'package', version: 'package', vdiff: 'package' })[r.name];
   document.querySelectorAll('.tabbar a').forEach((a) => a.classList.toggle('on', a.dataset.tab === tabOf));
   syncChrome();
   window.scrollTo(0, scrollMem[key] || 0);
   lastRouteKey = key;
+}
+
+/* ---------- home ---------- */
+// The landing page: the workflow as nested boxes — a project holds packages, a package holds lights,
+// a light carries accessories. Each level's header is a big tap target into that part of the app.
+const HOME_ICO = {
+  proj: '<path d="M4 8h16v12H4zM9 8V5h6v3M4 12h16"/>',
+  pkg: '<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7"/>',
+  light: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V17h5v-1.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z"/>',
+  acc: '<path d="M7 10 16.5 3.5v17L7 14zM6.5 12H3"/><rect x="16.5" y="3.5" width="4" height="17" rx="1" fill="currentColor" fill-opacity=".35"/><path d="M11.75 17.5 10 21M11.75 17.5 13.5 21"/>',
+};
+// Home: the four main steps as a staircase — each box steps in under the one that holds it.
+const HOME_STEPS = [
+  { k: 'proj', t: 'Projects', d: 'The job', ex: 'a commercial, a series' },
+  { k: 'pkg', t: 'Packages', d: 'An order per unit or location', ex: 'Main unit, 2nd unit, Stage' },
+  { k: 'light', t: 'Lights', d: 'Fixtures in the order', ex: 'SkyPanel, ARRI M90, Aputure XT52' },
+  { k: 'acc', t: 'Accessories', d: 'What goes on each light', ex: 'softboxes, grids, rings' },
+];
+function renderHome(view) {
+  const P = activePkg();
+  const href = { proj: '#/package', pkg: P ? `#/package/${P.id}` : '#/package', light: '#/', acc: '#/accessories' };
+  const ico = (k) => `<span class="hmico"><svg viewBox="0 0 24 24" aria-hidden="true">${HOME_ICO[k]}</svg></span>`;
+  const box = (s) => `<a class="hbox h-${s.k}" href="${href[s.k]}">${ico(s.k)}<span class="htx"><b>${s.t}</b><small>${s.d}</small><em>${s.ex}</em></span><i aria-hidden="true">›</i></a>`;
+  view.innerHTML = `<div class="home hs-c">
+    <h1 class="htitle">LIGHT SCOUT</h1>
+    <p class="hsub">Put your lighting in order.</p>
+    <div class="hflow">${HOME_STEPS.map(box).join('')}</div>
+  </div>`;
 }
 
 /* ---------- catalog ---------- */
@@ -1764,7 +1815,7 @@ function pkgItemHtml(it, idx, editable, pid = '') {
     </div>
     ${chosen.length ? `<div class="chosen">${accRowsHtml(it, true)}</div>` : ''}
     ${probs.length ? `<div class="accwarn">${probs.map((x) => `<div>⚠ ${esc(x)}</div>`).join('')}<button type="button" class="linkbtn" data-pact="addparts">Add the missing rings / adapters</button></div>` : ''}
-    <button type="button" class="btn small ghost axadd" data-act="accgo" data-id="${l.id}" data-pid="${pid}">+ Accessories</button>
+    <button type="button" class="btn small ghost axadd" data-act="accgo" data-id="${l.id}" data-pid="${pid}">+ accessories</button>
     ${noteHtml}
   </div>`;
 }
@@ -1857,16 +1908,24 @@ async function deleteProjectFlow(J) {
 const projLastSent = (j) => Math.max(0, ...pkgsIn(j.id).flatMap((p) => p.shares.map((x) => x.at)));
 const PROJ_LIST_AT = 4; // with this many projects, the page switches to a compact tappable list
 
+const ARCH_ICO = '<svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11h14V8M10 12h4"/></svg>';
+const UNARCH_ICO = '<svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11h14V8M12 17v-5M9.5 14.5 12 12l2.5 2.5"/></svg>';
 function renderPackages(view) {
-  const projs = projectsSorted(), loose = pkgsIn('');
+  const all = projectsSorted(), projs = all.filter((j) => !isArchived(j)), arch = all.filter(isArchived), loose = pkgsIn('');
   const compact = projs.length >= PROJ_LIST_AT;
-  const trash = (id) => `<button type="button" class="trashbtn" data-jdel="${id}" aria-label="Delete project">${TRASH_ICO}</button>`;
+  const trash = (id) => `<button type="button" class="trashbtn" data-jdel="${id}" aria-label="Delete project" title="Delete project">${TRASH_ICO}</button>`;
+  const archBtn = (id) => `<button type="button" class="trashbtn archbtn" data-jarch="${id}" aria-label="Archive project" title="Archive project">${ARCH_ICO}</button>`;
+  // Archive rows: open, unarchive, duplicate (copy goes to the top of current projects), delete.
+  const archRow = (j) => { const n = pkgsIn(j.id).length;
+    return `<div class="projrow arow"><a class="prtxt" href="#/project/${j.id}"><b>${esc(projTitle(j))}</b><small>${n} package${n === 1 ? '' : 's'} · archived ${shortDate(j.info.archived)}</small></a>
+      <button type="button" class="trashbtn archbtn" data-junarch="${j.id}" aria-label="Move back to projects" title="Move back to projects">${UNARCH_ICO}</button>
+      <button type="button" class="trashbtn archbtn" data-jdup="${j.id}" aria-label="Duplicate into projects" title="Duplicate into projects">${DUP_ICO}</button>${trash(j.id)}</div>`; };
   const projHtml = (j) => {
     const ps = pkgsIn(j.id);
     return `<section class="projsec">
       <div class="projhd"><div class="projname"><a class="projlink" href="#/project/${j.id}"><b>${esc(projTitle(j))}</b><i class="projgo" aria-hidden="true">›</i></a>
         <span class="projmeta"><button class="addpk" data-jadd="${j.id}">+ Package</button><a href="#/project/${j.id}"><small>${ps.length} package${ps.length === 1 ? '' : 's'} · edited ${shortDate(projActivity(j))}</small></a></span></div>
-        ${trash(j.id)}</div>
+        <span class="projbtns">${archBtn(j.id)}${trash(j.id)}</span></div>
       ${ps.length ? `<div class="pkcards">${ps.map(pkCardHtml).join('')}</div>` : '<p class="hint" style="margin:0 2px">No packages yet — add Main unit, 2nd unit, a stage or a location.</p>'}
     </section>`;
   };
@@ -1874,14 +1933,15 @@ function renderPackages(view) {
     const n = pkgsIn(j.id).length, sent = projLastSent(j);
     return `<a class="projrow" href="#/project/${j.id}"><span class="prtxt"><b>${esc(projTitle(j))}</b>
       <small>${n} package${n === 1 ? '' : 's'} · edited ${shortDate(projActivity(j))} · ${sent ? `sent ${shortDate(sent)}` : 'not sent'}</small></span>
-      ${trash(j.id)}<i class="projgo" aria-hidden="true">›</i></a>`;
+      ${archBtn(j.id)}${trash(j.id)}<i class="projgo" aria-hidden="true">›</i></a>`;
   };
   view.innerHTML = `
     <div class="pkhead"><h1>Projects</h1><div class="pkheadbtns">${PKGS.projects.length > 1 ? `<select id="jsort" class="jsort" aria-label="Sort projects">${Object.entries(PROJ_SORTS).map(([k, lab]) => `<option value="${k}"${projSortKey() === k ? ' selected' : ''}>${lab}</option>`).join('')}</select>` : ''}<button class="btn small ghost" id="jnew">+ Project</button></div></div>
-    ${projs.length || loose.length ? `${compact ? `<div class="projlist">${projs.map(projRow).join('')}</div>` : projs.map(projHtml).join('')}
+    ${projs.length || loose.length || arch.length ? `${compact ? `<div class="projlist">${projs.map(projRow).join('')}</div>` : projs.map(projHtml).join('')}
       ${loose.length ? `<section class="projsec"><div class="projhd"><div class="projname"><b class="noproj">No project</b>
         <span class="projmeta"><button class="addpk" data-jadd="">+ Package</button><small>${loose.length} package${loose.length === 1 ? '' : 's'}</small></span></div></div>
-        <div class="pkcards">${loose.map(pkCardHtml).join('')}</div></section>` : ''}`
+        <div class="pkcards">${loose.map(pkCardHtml).join('')}</div></section>` : ''}
+      ${arch.length ? `<details class="jarch"><summary><span class="jarchl">Archive</span><span class="faint">${arch.length} project${arch.length === 1 ? '' : 's'}</span></summary><div class="projlist">${arch.map(archRow).join('')}</div></details>` : ''}`
     : `<div class="empty">No packages yet.<br>Start a project (e.g. a commercial), then add<br>a package for each unit, stage or location.<br><br><button class="btn" id="jnew2">+ New project</button><br><br><a class="linkbtn" href="#/">or browse lights first</a></div>`}`;
   const newProj = async () => {
     const name = await askText({ title: 'New project', placeholder: 'e.g. Taco Bell commercial', ok: 'Create' });
@@ -1899,6 +1959,12 @@ function renderPackages(view) {
   const cards = view.onclick;
   view.onclick = async (e) => {
     const a = e.target.closest('[data-jadd]'); if (a) { e.preventDefault(); newPkgIn(a.dataset.jadd); return; }
+    const ar = e.target.closest('[data-jarch]');
+    if (ar) { e.preventDefault(); const J = projById(ar.dataset.jarch); setArchived(J, true); toast(`Archived ${projTitle(J)}`); renderPackages(view); return; }
+    const ua = e.target.closest('[data-junarch]');
+    if (ua) { e.preventDefault(); const J = projById(ua.dataset.junarch); setArchived(J, false); toast(`${projTitle(J)} is back in projects`); renderPackages(view); return; }
+    const du = e.target.closest('[data-jdup]');
+    if (du) { e.preventDefault(); const c = dupProject(projById(du.dataset.jdup)); toast(`Duplicated as ${projTitle(c)}`); renderPackages(view); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
     const d = e.target.closest('[data-jdel]');
     if (d) { e.preventDefault(); const J = projById(d.dataset.jdel); if (J && await deleteProjectFlow(J)) renderPackages(view); return; }
     cards(e);
@@ -1982,12 +2048,7 @@ function renderProject(view, { id }) {
     const p = createPkg(name, null, id); location.hash = `#/package/${p.id}`;
   };
   $('#jdel').onclick = async () => { if (await deleteProjectFlow(J)) replaceHash('#/package'); };
-  $('#jdup').onclick = () => {
-    const c = createProject(`${projTitle(J)} (copy)`);
-    ps.forEach((p) => createPkg(p.name, p, c.id));
-    c.notes = J.notes || ''; c.info = clone(J.info || {}); savePkgs();
-    toast('Duplicated — now viewing the copy'); location.hash = `#/project/${c.id}`;
-  };
+  $('#jdup').onclick = () => { const c = dupProject(J); toast('Duplicated — now viewing the copy'); location.hash = `#/project/${c.id}`; };
   const sh = $('#jshare'); if (sh) sh.onclick = () => openProjShareSheet(J);
   wirePkCards(view, () => renderProject(view, { id }));
 }
@@ -2071,13 +2132,83 @@ function wireStrip(root, P, rerender) {
   };
 }
 
+// Unsaved edits on the package screen, against the version the list was loaded from: the stepper of
+// anything changed gets a green (more / new) or red (fewer) outline, and a small tag under the name says
+// by how much. Painted onto the rendered rows after each change; saving a version clears it.
+const xTag = (up, txt) => `<span class="xtag ${up ? 'dg' : 'dr'}">${esc(txt)}</span>`;
+const xDelta = (d, had) => (had ? `${d > 0 ? '+' : '−'}${Math.abs(d)}` : 'New');
+// Packages emptied with "Clear list": no "removed" list for them until the next save / revert.
+// Kept per device (package id → the version it was cleared from), so a reload doesn't bring the list back.
+const CLR = load('ls.cleared', {});
+const CLEARED = {
+  has: (id) => { const p = pkgById(id); return !!p && CLR[id] === baseVer(p)?.n; },
+  add: (id) => { CLR[id] = baseVer(pkgById(id))?.n; save('ls.cleared', CLR); },
+  delete: (id) => { delete CLR[id]; save('ls.cleared', CLR); },
+};
+function paintPkgDiff(PKG) {
+  if (PKG.id in CLR && (!CLEARED.has(PKG.id) || !isDirty(PKG))) CLEARED.delete(PKG.id);
+  const box = $('#pitems'); if (!box) return;
+  box.querySelectorAll('.xmark').forEach((x) => x.remove());
+  box.querySelectorAll('.xup, .xdown, .xchg').forEach((x) => x.classList.remove('xup', 'xdown', 'xchg'));
+  paintLooseDiff(PKG);
+  const bv = baseVer(PKG); if (!bv) return;
+  const base = new Map(bv.items.filter((it) => byId[it.id]).map((it) => [it.id, it]));
+  box.querySelectorAll('.pitem[data-idx]').forEach((row) => {
+    const it = PKG.items[+row.dataset.idx], a = it && base.get(it.id); if (!it) return;
+    const tags = [], st = row.querySelector('.nmrow > .stepper');
+    const dq = it.qty - (a?.qty || 0);
+    if (dq) { st?.classList.add(dq > 0 ? 'xup' : 'xdown'); tags.push(xTag(dq > 0, xDelta(dq, a))); }
+    if (a && !!a.batt !== !!it.batt) tags.push(xTag(true, it.batt ? 'Now on battery' : 'Now on AC'));
+    if (a && (a.note || '') !== (it.note || '')) row.querySelector(':scope > .pnote')?.classList.add('xchg');
+    if (tags.length) row.querySelector('.meta')?.insertAdjacentHTML('afterend', `<div class="xmark xline">${tags.join('')}</div>`);
+    // Accessories on this light: same outline + tag; ones taken off stay listed, struck through in red.
+    const was = a ? accTally(a) : new Map(), now = accTally(it);
+    row.querySelectorAll('.accrow').forEach((ar) => {
+      const aid = ar.querySelector('[data-acc]')?.dataset.acc; if (!aid) return;
+      const d = (now.get(aid) || 0) - (was.get(aid) || 0); if (!d) return;
+      ar.querySelector('.stepper')?.classList.add(d > 0 ? 'xup' : 'xdown');
+      ar.querySelector('.accnm')?.insertAdjacentHTML('beforeend', `<span class="xmark xline">${xTag(d > 0, xDelta(d, was.get(aid)))}</span>`);
+    });
+    const gone = [...was].filter(([aid]) => !now.has(aid) && accById[aid]);
+    if (gone.length) { const c = row.querySelector('.chosen');
+      (c || row.querySelector('.axadd'))?.insertAdjacentHTML(c ? 'beforeend' : 'beforebegin',
+        `<div class="xmark xgone">${gone.map(([aid, n]) => `<div><s>${n > 1 ? `${n}× ` : ''}${esc(accBrandName(accById[aid]))}</s> ${xTag(false, 'Removed')}</div>`).join('')}</div>`); }
+  });
+  // Lights taken off since the saved version, with a way to put them back.
+  const cur = new Set(PKG.items.map((it) => it.id)), gone = CLEARED.has(PKG.id) ? [] : [...base.values()].filter((a) => !cur.has(a.id));
+  if (gone.length) box.insertAdjacentHTML('beforeend', `<div class="xmark xremoved"><h3>Removed since v${bv.n}</h3>${gone.map((a) => { const l = byId[a.id];
+    return `<div class="xrow"><img src="${esc(imgOf(l.id))}" alt=""><span><s>${a.qty}× ${esc(l.model)}</s><small>${esc(l.brand)}${(a.acc || []).length ? ` · with ${a.acc.length} accessor${a.acc.length === 1 ? 'y' : 'ies'}` : ''}</small></span><button type="button" class="btn small ghost" data-xres="${a.id}">Put back</button></div>`; }).join('')}</div>`);
+}
+// The package's own accessories (not on a light), same marks.
+function paintLooseDiff(PKG) {
+  const lo = $('#ploose'); if (!lo) return;
+  lo.querySelectorAll('.xmark').forEach((x) => x.remove());
+  lo.querySelectorAll('.xup, .xdown').forEach((x) => x.classList.remove('xup', 'xdown'));
+  const bv = baseVer(PKG); if (!bv) return;
+  const was = accTally({ acc: bv.acc || [] }), now = accTally({ acc: PKG.acc || [] });
+  lo.querySelectorAll('.accopt').forEach((o) => {
+    const aid = o.querySelector('.tstep[data-acc]')?.dataset.acc; if (!aid) return;
+    const d = (now.get(aid) || 0) - (was.get(aid) || 0); if (!d) return;
+    o.querySelector('.pkstep')?.classList.add(d > 0 ? 'xup' : 'xdown');
+    o.querySelector('.accnm')?.insertAdjacentHTML('beforeend', `<span class="xmark xline">${xTag(d > 0, xDelta(d, was.get(aid)))}</span>`);
+  });
+  const gone = CLEARED.has(PKG.id) ? [] : [...was].filter(([aid]) => !now.has(aid) && accById[aid]);
+  const sel = lo.querySelector('.accsel');
+  if (gone.length) {
+    const html = `<div class="xmark xgone">${gone.map(([aid, n]) => `<div><s>${n > 1 ? `${n}× ` : ''}${esc(accBrandName(accById[aid]))}</s> ${xTag(false, 'Removed')}</div>`).join('')}</div>`;
+    if (sel) sel.insertAdjacentHTML('beforeend', html);
+    else lo.insertAdjacentHTML('beforeend', `<div class="ptable xmark"><section class="srcgrp loosegrp"><h3 class="srchd"><span class="tag accsrc">Accessories</span><small>Not assigned to a light</small></h3><div class="pitem loose">${html}</div></section></div>`);
+  }
+}
 function renderPackage(view, { id }) {
   const PKG = pkgById(id);
   const savePkg = () => touchPkg(PKG);
   view.onclick = null; VFAN = false;
   view.innerHTML = `
     ${crumbsHtml(PKG)}
-    <input class="pkgname" id="pname" placeholder="Package name (e.g. Main unit, 2nd unit, Stage 5)" value="${esc(PKG.name)}">
+    <div class="pkghero"><span class="pkglab">Package</span>
+      <div class="pkgnamerow"><input class="pkgname big" id="pname" aria-label="Package name" placeholder="Package name (e.g. Main unit, 2nd unit, Stage 5)" value="${esc(PKG.name)}">
+      <button type="button" class="btn small ghost pkswbtn" data-act="pkswitch" aria-label="Switch package" title="Switch package">Switch ▾</button></div></div>
     <div id="pvers">${versionsHtml(PKG)}</div>
     ${PKG.items.length ? '' : `<div class="empty">This package is empty.<br>Tap <b>Add to this package</b>, then <b>+ Package</b> on any light.</div>`}
     <div id="pitems">${groupedItemsHtml(PKG.items, true, PKG.id)}</div>
@@ -2090,15 +2221,21 @@ function renderPackage(view, { id }) {
 
   const refreshTotals = () => { const t = $('#ptotals'); if (t) t.innerHTML = PKG.items.length ? totalsHtml(PKG) : ''; };
   // Typing doesn't redraw the page, but the "Current / edited since" chip should follow along.
-  const refreshVers = () => { const v = $('#pvers'); if (v) { v.innerHTML = versionsHtml(PKG); $('#vsave2w').innerHTML = isDirty(PKG) ? `<button class="btn savebtn" data-vsave>Save v${nextVerN(PKG)}</button>` : ''; wireVers(); } };
-  $('#pname').oninput = (e) => { PKG.name = e.target.value; savePkg(); const c = view.querySelector('.crumbs b'); if (c) c.textContent = pkgTitle(PKG); };
+  const refreshVers = () => { const v = $('#pvers'); if (v) { v.innerHTML = versionsHtml(PKG); $('#vsave2w').innerHTML = isDirty(PKG) ? `<button class="btn savebtn" data-vsave>Save v${nextVerN(PKG)}</button>` : ''; wireVers(); } paintPkgDiff(PKG); };
+  $('#pname').oninput = (e) => { PKG.name = e.target.value; savePkg(); };
   const notes = $('#pnotes'); if (notes) notes.oninput = (e) => { PKG.notes = e.target.value; savePkg(); refreshVers(); };
   $('#paddto').onclick = () => { setActivePkg(PKG); toast(`Adding lights to ${fullTitle(PKG)}`); LEAVE_OK = true; location.hash = '#/'; };
 
   $('#pitems').onclick = (e) => {
+    const rb = e.target.closest('[data-xres]');
+    if (rb) { const a = baseVer(PKG)?.items.find((x) => x.id === rb.dataset.xres); if (a) { PKG.items.push(clone(a)); tick(); savePkg(); renderPackage(view, { id }); toast(`Put back ${byId[a.id].model}`); } return; }
     const b = e.target.closest('[data-pact]'); if (!b) return;
     const idx = +b.closest('.pitem').dataset.idx; const it = PKG.items[idx];
     const act = b.dataset.pact;
+    // Keep the tapped button under the finger: the redraw can add the "unsaved" bar or change marks above it.
+    const sel = `.pitem[data-idx="${idx}"] [data-pact="${act}"]${b.dataset.acc ? `[data-acc="${b.dataset.acc}"]` : ''}`;
+    const y0 = b.getBoundingClientRect().top;
+    const hold = () => { const n = view.querySelector(sel) || view.querySelector(`.pitem[data-idx="${idx}"]`); if (n) { const d = n.getBoundingClientRect().top - y0; if (Math.abs(d) > 0.5) window.scrollBy(0, d); } };
     if (/^(inc|dec|rm|accinc|accdec|accrm)$/.test(act)) tick();
     if (act === 'inc') it.qty++;
     else if (act === 'dec') { if (it.qty > 1) it.qty--; else { PKG.items.splice(idx, 1); } }
@@ -2117,16 +2254,24 @@ function renderPackage(view, { id }) {
       let c = pi.querySelector('.chosen');
       if (has) { if (!c) { c = document.createElement('div'); c.className = 'chosen'; pi.insertBefore(c, pi.querySelector(':scope > details') || pi.querySelector(':scope > .pnote')); } c.innerHTML = accRowsHtml(it, true); }
       else if (c) c.remove();
+      paintPkgDiff(PKG); hold();
       return;
     }
     else return;
-    savePkg(); renderPackage(view, { id });
+    savePkg(); renderPackage(view, { id }); hold();
   };
+  // Same for the package's own accessories (their steppers are handled by the shared tile code).
+  $('#ploose').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-act="tinc"], [data-act="tdec"]'); if (!b) return;
+    const aid = b.closest('.tstep')?.dataset.acc, act = b.dataset.act, y0 = b.getBoundingClientRect().top;
+    requestAnimationFrame(() => { const n = view.querySelector(`#ploose .tstep[data-acc="${aid}"] [data-act="${act}"]`); if (n) { const d = n.getBoundingClientRect().top - y0; if (Math.abs(d) > 0.5) window.scrollBy(0, d); } });
+  }, true);
   $('#pitems').oninput = (e) => {
     const t = e.target; if (t.dataset.pact !== 'note') return;
     PKG.items[+t.closest('.pitem').dataset.idx].note = t.value; savePkg(); refreshVers();
   };
   refreshTotals();
+  paintPkgDiff(PKG);
 
   async function saveVer(e) {
     if (!isDirty(PKG)) { toast(`No changes since v${baseVer(PKG).n}`); return; }
@@ -2139,7 +2284,7 @@ function renderPackage(view, { id }) {
   async function clearList() {
     const n = pkgFixtures(PKG), saved = PKG.versions.length;
     if (!await askConfirm({ title: `Clear ${pkgTitle(PKG)}?`, body: `Removes ${n === 1 ? 'the 1 fixture and its' : `all ${n} fixtures and their`} accessories from the list. ${saved ? 'Saved versions stay, so you can load one back.' : "There's no saved version, so this can't be undone."}`, ok: 'Clear list', danger: true })) return;
-    PKG.items = []; PKG.acc = [];
+    PKG.items = []; PKG.acc = []; CLEARED.add(PKG.id);
     savePkg(); renderPackage(view, { id }); toast(`Cleared ${pkgTitle(PKG)}`);
   }
   // Throw away the unsaved edits and go back to the version they started from.
@@ -2409,7 +2554,9 @@ const contactCk = () => hasContact()
   ? `<label class="shck"><input type="checkbox" id="shcontact" checked><span><b>Include my contact details</b><small>${esc(contactRows().map(([, v]) => v).join(' · '))}</small></span></label>`
   : `<label class="shck off"><input type="checkbox" disabled><span><b>Include my contact details</b><small>Add them on the Account page first</small></span></label>`;
 
-function renderAccount(view) {
+// The app needs an account (when accounts are switched on). Shared package links stay open to anyone.
+const needsLogin = () => !!(window.Cloud && Cloud.enabled && !Cloud.user());
+function renderAccount(view, r, gate = false) {
   const u = window.Cloud && Cloud.user();
   if (!window.Cloud || !Cloud.enabled) {
     view.innerHTML = `<div class="modalhead"><h1 class="acct-h">Account</h1><button type="button" class="xbtn" data-act="back" aria-label="Close">×</button></div>
@@ -2451,8 +2598,11 @@ function renderAccount(view) {
     return;
   }
   const local = PKGS.list.length;
-  view.innerHTML = `<div class="modalhead"><h1 class="acct-h">Sign in</h1><button type="button" class="xbtn" data-act="back" aria-label="Close">×</button></div>
-    <p class="muted acct-p">Back up your packages and use them on all your devices. Optional — Light Scout works without an account.${local ? ` The ${local} package${local === 1 ? '' : 's'} on this device will be added to your account.` : ''}</p>
+  view.innerHTML = `${gate ? `<div class="gatehead"><span class="gatedot" aria-hidden="true"></span><h1 class="htitle">LIGHT SCOUT</h1><p class="hsub">Put your lighting in order.</p></div>
+    <h2 class="gate-h">Sign in to get started</h2>
+    <p class="muted acct-p">Your projects and packages are saved to your account and on all your devices.${local ? ` The ${local} package${local === 1 ? '' : 's'} on this device will be added to your account.` : ''}</p>`
+    : `<div class="modalhead"><h1 class="acct-h">Sign in</h1><button type="button" class="xbtn" data-act="back" aria-label="Close">×</button></div>
+    <p class="muted acct-p">Back up your packages and use them on all your devices.${local ? ` The ${local} package${local === 1 ? '' : 's'} on this device will be added to your account.` : ''}</p>`}
     ${Cloud.google ? `<button class="btn ghost acct-g" id="agoogle"><svg viewBox="0 0 24 24" aria-hidden="true" class="gic"><path fill="#4285F4" d="M23 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.2a5.3 5.3 0 0 1-2.3 3.5v2.9h3.7c2.2-2 3.4-5 3.4-8.5z"/><path fill="#34A853" d="M12 23.5c3.1 0 5.7-1 7.6-2.8l-3.7-2.9c-1 .7-2.4 1.1-3.9 1.1-3 0-5.5-2-6.4-4.7H1.8v3A11.5 11.5 0 0 0 12 23.5z"/><path fill="#FBBC05" d="M5.6 14.2a6.9 6.9 0 0 1 0-4.4v-3H1.8a11.5 11.5 0 0 0 0 10.4z"/><path fill="#EA4335" d="M12 5.1c1.7 0 3.2.6 4.4 1.7l3.3-3.3A11.5 11.5 0 0 0 1.8 6.8l3.8 3C6.5 7.1 9 5.1 12 5.1z"/></svg>Continue with Google</button>
       <div class="acct-or"><span>or use your email</span></div>` : ''}
     ${AUTH.step === 'email' ? `<form id="aemail" class="acctform">
@@ -2466,9 +2616,9 @@ function renderAccount(view) {
         <div class="acct-links"><button type="button" class="linkbtn" id="aresend">Send a new code</button><button type="button" class="linkbtn" id="aback">Use a different email</button></div>
       </form>`}
     ${AUTH.msg ? `<p class="acct-msg">${esc(AUTH.msg)}</p>` : ''}
-    ${profileHtml()}`;
-  wireProfile(view);
-  const redraw = () => renderAccount(view);
+    ${gate ? '' : profileHtml()}`;
+  if (!gate) wireProfile(view);
+  const redraw = () => renderAccount(view, r, gate);
   const send = async () => {
     AUTH.busy = true; AUTH.msg = ''; redraw();
     try { await Cloud.sendCode(AUTH.email); AUTH.step = 'code'; }
@@ -2484,7 +2634,7 @@ function renderAccount(view) {
       e.preventDefault();
       const code = $('#acodein').value.replace(/\D/g, '');
       AUTH.busy = true; AUTH.msg = ''; redraw();
-      try { await Cloud.verifyCode(AUTH.email, code); AUTH.step = 'email'; AUTH.msg = ''; AUTH.busy = false; toast('Signed in'); syncNow(); location.hash = '#/package'; return; }
+      try { await Cloud.verifyCode(AUTH.email, code); AUTH.step = 'email'; AUTH.msg = ''; AUTH.busy = false; toast('Signed in'); syncNow(); if (location.hash === '#/home') render(); else location.hash = '#/home'; return; }
       catch (e2) { AUTH.msg = /expired|invalid/i.test(e2.message) ? 'That code is wrong or has expired. Check the latest email or send a new code.' : e2.message; }
       AUTH.busy = false; render();
     };
@@ -3058,6 +3208,7 @@ document.addEventListener('click', (e) => {
       const inc = CMP.includes(id);
       b.textContent = b.closest('.match') ? `${inc ? '✓' : '+'} Compare` : inc ? '✓ In compare' : 'Add to compare';
     }
+  } else if (act === 'pkswitch') { e.preventDefault(); switchPkg();
   } else if (act === 'accgo') {
     e.preventDefault(); openAccTab(id, b.dataset.pid || '');
   } else if (act === 'lnote') {
@@ -3095,7 +3246,7 @@ document.querySelector('.tabbar').addEventListener('click', (e) => {
   const a = e.target.closest('a'); if (!a || e.defaultPrevented) return;
   if (normHash(a.getAttribute('href')) === normHash(location.hash)) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
 });
-// Package tab: tap opens the active package; long-press (or tap with none chosen) opens the quick package picker.
+// Packages tab: tap opens the active package; tap again there (or long-press) to pick another one.
 {
   const tab = $('#curPkgTab');
   let timer = 0, longFired = false, sx = 0, sy = 0;
@@ -3109,7 +3260,9 @@ document.querySelector('.tabbar').addEventListener('click', (e) => {
   tab.addEventListener('contextmenu', (e) => e.preventDefault());
   tab.onclick = (e) => {
     if (longFired) { e.preventDefault(); longFired = false; return; }
-    if (!activePkg()) { e.preventDefault(); chooseActivePkg(); }
+    if (!activePkg()) { e.preventDefault(); chooseActivePkg(); return; }
+    // Already looking at a package: a second tap opens the list of packages to jump to.
+    if (['pkgedit', 'version', 'vdiff'].includes(currentRoute().name)) { e.preventDefault(); e.stopPropagation(); switchPkg(); }
   };
 }
 $('#units').onclick = () => { SET.units = imp() ? 'met' : 'imp'; save('ls.set', SET); const y = window.scrollY; render(); window.scrollTo(0, y); };
@@ -3136,12 +3289,13 @@ window.addEventListener('hashchange', async () => {
   if (window.Cloud && Cloud.enabled) {
     const r = await Cloud.finishRedirect(); // back from Google sign-in
     // Just signed in: land on Projects (the Account page stays one tap away on the account icon).
-    if (r === 'signed-in') { history.replaceState(null, '', `${location.pathname}#/package`); toast('Signed in'); }
+    if (r === 'signed-in') { history.replaceState(null, '', `${location.pathname}#/home`); toast('Signed in'); }
     else if (r) AUTH.msg = r;
     Cloud.onChange(syncUi);
     window.addEventListener('online', () => syncSoon(200));
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') syncSoon(200); });
   }
+  if (!location.hash || location.hash === '#') history.replaceState(null, '', `${location.pathname}#/home`); // opening the app lands on the home screen
   LAST_HASH = location.hash; render(); syncUi(); syncSoon(300);
 })();
 
