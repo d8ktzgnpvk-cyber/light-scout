@@ -781,8 +781,10 @@ const backBtn = () => `<button class="back" data-act="back">‹ ${esc(routeLabel
 // The active package is the green tab's home page: show where it lives instead of a Back that seems to leave the tab.
 function crumbsHtml(p) {
   const j = projOf(p) ? projById(projOf(p)) : null;
-  return `<nav class="crumbs" aria-label="Location"><a href="#/package">Projects</a>${j ? `<span>›</span><a href="#/project/${j.id}">${esc(projTitle(j))}</a>` : ''}</nav>`;
+  return `<nav class="crumbs" aria-label="Location"><a href="#/package">Projects</a>${j ? `<span>›</span><a href="#/project/${j.id}">${esc(projTitle(j))}</a>` : ''}<span>›</span><b aria-current="page">${esc(pkgTitle(p))}</b></nav>`;
 }
+// Path at the top of a project: Projects › Project name.
+const projCrumbsHtml = (J) => `<nav class="crumbs" aria-label="Location"><a href="#/package">Projects</a><span>›</span><b aria-current="page">${esc(projTitle(J))}</b></nav>`;
 function render() {
   const r = currentRoute();
   const key = location.hash;
@@ -1622,7 +1624,7 @@ function pkCardHtml(p) {
       <span class="pkthumbs">${p.items.length ? p.items.slice(0, 4).map((it) => `<img loading="lazy" src="${esc(imgOf(it.id))}" alt="">`).join('') : '<i>empty</i>'}</span>
       <span class="pkinfo"><b class="rename" data-ren="pkg" data-id="${p.id}" title="Rename"><span>${esc(pkgTitle(p))}</span></b><small>${pkgFixtures(p)} fixture${pkgFixtures(p) === 1 ? '' : 's'}${T.acW ? ` · ${fmtW(T.acW)}` : ''}</small><small class="pkver">${esc(verLine)}</small><small class="faint">Edited ${shortDate(p.updated)}</small></span>
     </a>
-    <div class="pkacts"><button type="button" data-pk="dup">Duplicate</button><button type="button" data-pk="move">Move To</button><button type="button" data-pk="del" class="danger">Delete</button></div>
+    <div class="pkacts"><button type="button" data-pk="dup" aria-label="Duplicate" title="Duplicate">${DUP_ICO}</button><button type="button" data-pk="move" aria-label="Move to another project" title="Move to another project">${MOVE_ICO}</button><button type="button" data-pk="del" class="danger" aria-label="Delete" title="Delete">${TRASH_ICO}</button></div>
   </div>`;
 }
 // Duplicate / Delete buttons on package cards (Packages and project screens).
@@ -1659,11 +1661,13 @@ async function movePkg(p) {
 
 // Share / Duplicate / Delete buttons for a package (prefix 'p') or project ('j').
 const SHARE_ICO = '<svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M12 3v12M7 8l5-5 5 5M5 13v7h14v-7"/></svg>';
+const DUP_ICO = '<svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>';
+const MOVE_ICO = '<svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M10 13h6M13 10l3 3-3 3"/></svg>';
 const TRASH_ICO = '<svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>';
 const actRow = (k, canShare) => `<div class="actrow">
-    ${canShare ? `<button class="btn" id="${k}share">${SHARE_ICO}Share</button>` : ''}
-    <button class="btn ghost" id="${k}dup">Duplicate</button>
-    <button class="btn ghost delbtn" id="${k}del">${TRASH_ICO}Delete</button></div>`;
+    ${canShare ? `<button class="btn" id="${k}share" aria-label="Share" title="Share">${SHARE_ICO}</button>` : ''}
+    <button class="btn ghost" id="${k}dup" aria-label="Duplicate" title="Duplicate">${DUP_ICO}</button>
+    <button class="btn ghost delbtn" id="${k}del" aria-label="Delete" title="Delete">${TRASH_ICO}</button></div>`;
 // Ask how to delete a project (keep or delete its packages) and do it. Resolves true when deleted.
 async function deleteProjectFlow(J) {
   const n = pkgsIn(J.id).length;
@@ -1729,9 +1733,9 @@ function projInfoHtml(J) {
   const f = J.info || {};
   const inp = (k, label, type = 'text', ph = '') => `<label class="jf"><span>${label}</span><input data-jf="${k}" type="${type}" value="${esc(f[k] || '')}" placeholder="${esc(ph)}"${type === 'text' ? ' autocomplete="off"' : ''}></label>`;
   // Folded out of the way once filled in; the summary line shows the essentials.
-  const filled = projDetails(J).length > 0;
-  return `<details class="jinfo"${filled ? '' : ' open'}>
-    <summary><h2>Production details</h2><span class="jsum">${esc(projSummary(J))}</span></summary>
+  // Always starts folded; the summary line shows the essentials.
+  return `<details class="jinfo">
+    <summary><h2>Production details</h2><span class="jsum">${esc(projSummary(J) || 'Company, PO, shoot dates, pickup, notes')}</span></summary>
     <div class="jgrid">
       ${inp('company', 'Production company', 'text', 'Company name')}
       ${inp('po', 'Purchase order #')}
@@ -1743,6 +1747,7 @@ function projInfoHtml(J) {
       <label><input type="radio" name="jmode" value="delivery"${f.mode === 'delivery' ? ' checked' : ''}><span>Delivery</span></label>
     </div>
     <div id="jlog">${projLogHtml(f)}</div>
+    <label class="jf wide jnotesf"><span>Project notes</span><textarea class="pnote jnotes${J.notes ? ' has' : ''}" id="jnotes" rows="2" placeholder="Anything else about this project (optional)">${esc(J.notes || '')}</textarea></label>
   </details>`;
 }
 function projSummary(J) {
@@ -1777,16 +1782,14 @@ function wireProjInfo(J, touch) {
 function renderProject(view, { id }) {
   const J = projById(id), ps = pkgsIn(id);
   view.innerHTML = `
-    ${backBtn()}
-    <div class="projtag">Project</div>
+    ${projCrumbsHtml(J)}
     <input class="pkgname" id="jname" placeholder="Project name (e.g. Taco Bell commercial)" value="${esc(J.name)}">
     ${projInfoHtml(J)}
-    <textarea class="pnote jnotes${J.notes ? ' has' : ''}" id="jnotes" rows="1" placeholder="Project notes (optional)">${esc(J.notes || '')}</textarea>
-    <div class="pkhead sub"><h2>Packages</h2><button class="btn small" id="jpadd">+ Package</button></div>
+    <div class="pkhead sub jpkhead"><h2>Packages</h2><button class="addplus" id="jpadd" aria-label="New package" title="New package">+</button></div>
     ${ps.length ? `<div class="pkcards">${ps.map(pkCardHtml).join('')}</div>` : '<div class="empty" style="padding:24px 16px">No packages in this project yet.<br>Add one for each unit, stage or location.</div>'}
     ${actRow('j', ps.some((p) => p.items.length))}`;
   const touch = () => { J.updated = Date.now(); savePkgs(); };
-  $('#jname').oninput = (e) => { J.name = e.target.value; touch(); };
+  $('#jname').oninput = (e) => { J.name = e.target.value; touch(); const c = view.querySelector('.crumbs b'); if (c) c.textContent = projTitle(J); };
   $('#jnotes').oninput = (e) => { J.notes = e.target.value; touch(); };
   wireProjInfo(J, touch);
   setLastProj(id);
@@ -1890,7 +1893,7 @@ function renderPackage(view, { id }) {
   const savePkg = () => touchPkg(PKG);
   view.onclick = null; VFAN = false;
   view.innerHTML = `
-    ${activePkg() === PKG ? crumbsHtml(PKG) : backBtn()}
+    ${crumbsHtml(PKG)}
     <input class="pkgname" id="pname" placeholder="Package name (e.g. Main unit, 2nd unit, Stage 5)" value="${esc(PKG.name)}">
     <div id="pvers">${versionsHtml(PKG)}</div>
     ${PKG.items.length ? '' : `<div class="empty">This package is empty.<br>Tap <b>Add to this package</b>, then <b>+ Package</b> on any light.</div>`}
@@ -1906,7 +1909,7 @@ function renderPackage(view, { id }) {
   const refreshTotals = () => { const t = $('#ptotals'); if (t) t.innerHTML = PKG.items.length ? totalsHtml(PKG) : ''; };
   // Typing doesn't redraw the page, but the "Current / edited since" chip should follow along.
   const refreshVers = () => { const v = $('#pvers'); if (v) { v.innerHTML = versionsHtml(PKG); $('#psent').innerHTML = sentHtml(PKG); $('#vsave2w').innerHTML = isDirty(PKG) ? `<button class="btn savebtn" data-vsave>Save v${nextVerN(PKG)}</button>` : ''; wireVers(); } };
-  $('#pname').oninput = (e) => { PKG.name = e.target.value; savePkg(); };
+  $('#pname').oninput = (e) => { PKG.name = e.target.value; savePkg(); const c = view.querySelector('.crumbs b'); if (c) c.textContent = pkgTitle(PKG); };
   const notes = $('#pnotes'); if (notes) notes.oninput = (e) => { PKG.notes = e.target.value; savePkg(); refreshVers(); };
   $('#paddto').onclick = () => { setActivePkg(PKG); toast(`Adding lights to ${fullTitle(PKG)}`); LEAVE_OK = true; location.hash = '#/'; };
 
