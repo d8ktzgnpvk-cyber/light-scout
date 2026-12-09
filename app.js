@@ -1906,13 +1906,15 @@ async function deleteProjectFlow(J) {
   deleteProject(J, k === 'all'); toast('Project deleted'); return true;
 }
 const projLastSent = (j) => Math.max(0, ...pkgsIn(j.id).flatMap((p) => p.shares.map((x) => x.at)));
-const PROJ_LIST_AT = 4; // with this many projects, the page switches to a compact tappable list
 
 const ARCH_ICO = '<svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11h14V8M10 12h4"/></svg>';
 const UNARCH_ICO = '<svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11h14V8M12 17v-5M9.5 14.5 12 12l2.5 2.5"/></svg>';
 function renderPackages(view) {
   const all = projectsSorted(), projs = all.filter((j) => !isArchived(j)), arch = all.filter(isArchived), loose = pkgsIn('');
-  const compact = projs.length >= PROJ_LIST_AT;
+  // Projects start folded; the arrow opens one to show its packages. Opened ones stay open for the rest
+  // of the day on this device, then everything starts folded again.
+  const today = new Date().toDateString(), po = load('ls.projOpen2', {});
+  const OPEN = new Set(po.day === today ? po.ids || [] : []);
   const trash = (id) => `<button type="button" class="trashbtn" data-jdel="${id}" aria-label="Delete project" title="Delete project">${TRASH_ICO}</button>`;
   const archBtn = (id) => `<button type="button" class="trashbtn archbtn" data-jarch="${id}" aria-label="Archive project" title="Archive project">${ARCH_ICO}</button>`;
   // Archive rows: open, unarchive, duplicate (copy goes to the top of current projects), delete.
@@ -1920,24 +1922,19 @@ function renderPackages(view) {
     return `<div class="projrow arow"><a class="prtxt" href="#/project/${j.id}"><b>${esc(projTitle(j))}</b><small>${n} package${n === 1 ? '' : 's'} · archived ${shortDate(j.info.archived)}</small></a>
       <button type="button" class="trashbtn archbtn" data-junarch="${j.id}" aria-label="Move back to projects" title="Move back to projects">${UNARCH_ICO}</button>
       <button type="button" class="trashbtn archbtn" data-jdup="${j.id}" aria-label="Duplicate into projects" title="Duplicate into projects">${DUP_ICO}</button>${trash(j.id)}</div>`; };
-  const projHtml = (j) => {
-    const ps = pkgsIn(j.id);
-    return `<section class="projsec">
-      <div class="projhd"><div class="projname"><a class="projlink" href="#/project/${j.id}"><b>${esc(projTitle(j))}</b><i class="projgo" aria-hidden="true">›</i></a>
-        <span class="projmeta"><button class="addpk" data-jadd="${j.id}">+ Package</button><a href="#/project/${j.id}"><small>${ps.length} package${ps.length === 1 ? '' : 's'} · edited ${shortDate(projActivity(j))}</small></a></span></div>
-        <span class="projbtns">${archBtn(j.id)}${trash(j.id)}</span></div>
-      ${ps.length ? `<div class="pkcards">${ps.map(pkCardHtml).join('')}</div>` : '<p class="hint" style="margin:0 2px">No packages yet — add Main unit, 2nd unit, a stage or a location.</p>'}
-    </section>`;
-  };
   const projRow = (j) => {
-    const n = pkgsIn(j.id).length, sent = projLastSent(j);
-    return `<a class="projrow" href="#/project/${j.id}"><span class="prtxt"><b>${esc(projTitle(j))}</b>
-      <small>${n} package${n === 1 ? '' : 's'} · edited ${shortDate(projActivity(j))} · ${sent ? `sent ${shortDate(sent)}` : 'not sent'}</small></span>
-      ${archBtn(j.id)}${trash(j.id)}<i class="projgo" aria-hidden="true">›</i></a>`;
+    const ps = pkgsIn(j.id), n = ps.length, sent = projLastSent(j), open = OPEN.has(j.id);
+    return `<div class="projitem${open ? ' open' : ''}"><div class="projrow">
+      <button type="button" class="projtog" data-jtog="${j.id}" aria-expanded="${open}" aria-label="${open ? 'Hide' : 'Show'} packages in ${esc(projTitle(j))}"><i aria-hidden="true">▸</i></button>
+      <a class="prtxt" href="#/project/${j.id}"><b>${esc(projTitle(j))}</b>
+      <small>${n} package${n === 1 ? '' : 's'} · edited ${shortDate(projActivity(j))} · ${sent ? `sent ${shortDate(sent)}` : 'not sent'}</small></a>
+      ${archBtn(j.id)}${trash(j.id)}<a class="projgo" href="#/project/${j.id}" aria-label="Open ${esc(projTitle(j))}">›</a></div>
+      ${open ? `<div class="projbody">${ps.length ? `<div class="pkcards">${ps.map(pkCardHtml).join('')}</div>` : '<p class="hint" style="margin:0 2px">No packages yet.</p>'}
+        <button class="addpk" data-jadd="${j.id}">+ Package</button></div>` : ''}</div>`;
   };
   view.innerHTML = `
     <div class="pkhead"><h1>Projects</h1><div class="pkheadbtns">${PKGS.projects.length > 1 ? `<select id="jsort" class="jsort" aria-label="Sort projects">${Object.entries(PROJ_SORTS).map(([k, lab]) => `<option value="${k}"${projSortKey() === k ? ' selected' : ''}>${lab}</option>`).join('')}</select>` : ''}<button class="btn small ghost" id="jnew">+ Project</button></div></div>
-    ${projs.length || loose.length || arch.length ? `${compact ? `<div class="projlist">${projs.map(projRow).join('')}</div>` : projs.map(projHtml).join('')}
+    ${projs.length || loose.length || arch.length ? `<div class="projlist">${projs.map(projRow).join('')}</div>
       ${loose.length ? `<section class="projsec"><div class="projhd"><div class="projname"><b class="noproj">No project</b>
         <span class="projmeta"><button class="addpk" data-jadd="">+ Package</button><small>${loose.length} package${loose.length === 1 ? '' : 's'}</small></span></div></div>
         <div class="pkcards">${loose.map(pkCardHtml).join('')}</div></section>` : ''}
@@ -1959,6 +1956,8 @@ function renderPackages(view) {
   const cards = view.onclick;
   view.onclick = async (e) => {
     const a = e.target.closest('[data-jadd]'); if (a) { e.preventDefault(); newPkgIn(a.dataset.jadd); return; }
+    const tg = e.target.closest('[data-jtog]');
+    if (tg) { e.preventDefault(); const id = tg.dataset.jtog; OPEN.has(id) ? OPEN.delete(id) : OPEN.add(id); save('ls.projOpen2', { day: today, ids: [...OPEN] }); const y = window.scrollY; renderPackages(view); window.scrollTo(0, y); return; }
     const ar = e.target.closest('[data-jarch]');
     if (ar) { e.preventDefault(); const J = projById(ar.dataset.jarch); setArchived(J, true); toast(`Archived ${projTitle(J)}`); renderPackages(view); return; }
     const ua = e.target.closest('[data-junarch]');
