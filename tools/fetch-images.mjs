@@ -11,13 +11,13 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const force = process.argv.includes('--force');
 const WIDTH = 900;
 
-function loadData(file) {
+function loadData(...files) { // later files may extend what earlier ones set (modifiers.js appends to ACCESSORIES)
   const ctx = { window: {} };
-  vm.runInNewContext(fs.readFileSync(path.join(root, 'data', file), 'utf8'), ctx);
+  files.forEach((file) => vm.runInNewContext(fs.readFileSync(path.join(root, 'data', file), 'utf8'), ctx));
   return ctx.window;
 }
 const { LIGHTS } = loadData('lights.js');
-const { ACCESSORIES } = loadData('accessories.js');
+const { ACCESSORIES } = loadData('accessories.js', 'modifiers.js');
 const arriMap = JSON.parse(fs.readFileSync(path.join(root, 'tools', 'arri-images.json'), 'utf8'));
 
 function resolveUrl(src) {

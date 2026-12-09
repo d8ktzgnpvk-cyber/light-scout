@@ -51,7 +51,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 12px 14px 24px; outline: none
 /* Bottom tabs */
 .tabbar {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
-  display: grid; grid-template-columns: repeat(4, 1fr);
+  display: grid; grid-template-columns: repeat(5, 1fr);
   height: calc(var(--tab-h) + var(--safe-b)); padding-bottom: var(--safe-b);
   background: rgba(22, 23, 26, .94); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
   border-top: 1px solid var(--line);
@@ -908,18 +908,9 @@ textarea.jnotes:focus, textarea.jnotes.has { height: 72px; overflow: auto; resiz
 .accpanel { border-top: 1px solid var(--line); }
 .acctoggle { width: 100%; display: flex; align-items: center; justify-content: center; gap: 5px; background: none; border: 0; padding: 8px 10px; font-size: 13px; color: var(--dim); cursor: pointer; text-align: center; }
 .acctoggle .faint { font-size: 12px; }
+/* Orange chevron right after the word. */
+.acctoggle i { font-style: normal; color: var(--accent); font-size: 17px; line-height: 1; }
 .acctoggle .accin { margin-left: 4px; font-size: 11px; font-weight: 700; color: var(--good); background: rgba(70, 200, 120, .1); border-radius: 99px; padding: 2px 8px; }
-/* Orange chevron right after the word; flips when open. */
-.acctoggle i { font-style: normal; color: var(--accent); display: inline-flex; transition: transform .2s; }
-.acctoggle i svg { display: block; }
-.accpanel.open .acctoggle i { transform: rotate(180deg); }
-.accpanel.open .acctoggle { color: var(--text); }
-.acclist { max-height: 320px; overflow-y: auto; border-top: 1px solid var(--line); }
-/* Section headings in the accessory list (made for / compatible / mount-only); stick while scrolling. */
-.accsec { position: sticky; top: 0; z-index: 1; padding: 5px 10px; font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); background: var(--panel2); border-bottom: 1px solid var(--line); }
-.accline { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-bottom: 1px solid var(--line); }
-.accline:last-child { border-bottom: 0; }
-.accline img { width: 34px; height: 34px; object-fit: contain; flex: none; background: var(--panel2); border-radius: 6px; }
 .accnm { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .accnm b { font-size: 12.5px; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
 .accnm small { font-size: 11px; color: var(--faint); }
@@ -929,13 +920,6 @@ textarea.jnotes:focus, textarea.jnotes.has { height: 72px; overflow: auto; resiz
 .accstep b { text-align: center; font-size: 14px; color: var(--good); }
 .accstep.add { grid-template-columns: 30px; justify-self: end; margin-left: 56px; border-color: var(--line); }
 .accstep.add button { color: var(--accent); }
-/* Narrow cards (5-across grid): the name gets the full width, the + / − n + control sits under it on the right. */
-.acclist { container-type: inline-size; }
-@container (max-width: 300px) {
-  .accline { flex-wrap: wrap; row-gap: 4px; }
-  .accline .acclink { flex-basis: 100%; }
-  .accline .accstep, .accline .accstep.add { margin-left: auto; }
-}
 .grid.list .card { flex-wrap: wrap; }
 .grid.list .accpanel { flex-basis: 100%; }
 .accpanel.none .acctoggle { color: var(--dim); cursor: pointer; font-size: 13px; }
@@ -1043,16 +1027,6 @@ textarea.jnotes:focus, textarea.jnotes.has { height: 72px; overflow: auto; resiz
 .acc .favbtn svg { width: 18px; height: 18px; }
 /* Package button on its own: don't stretch across the whole column */
 .actions .bigpk:only-child { flex: 0 1 320px; }
-/* Phones (2-column grid): the card stays in its column; its accessory list opens in a full-width row
-   right under it (dense packing keeps the neighbouring card beside it). */
-@media (max-width: 619px) {
-  .grid:not(.list) { grid-auto-flow: row dense; }
-  .grid:not(.list) .card:has(.accpanel.open) { border-color: var(--accent); }
-  .acclist { max-height: 60vh; }
-  .accline { padding: 8px 10px; gap: 10px; }
-  .accline img { width: 40px; height: 40px; }
-  .accnm b { overflow-wrap: break-word; }
-}
 /* Larger phone text: keep "Package" clear of its + in half-width cards */
 @media (max-width: 619px) { .card-actions .pkadd .pkl { padding-right: 2em; letter-spacing: -.01em; } }
 /* Accessories on a light in a package: one highlighted row each, with its own − n + */
@@ -1069,11 +1043,6 @@ textarea.jnotes:focus, textarea.jnotes.has { height: 72px; overflow: auto; resiz
 /* Note under the accessories (full card width) when the light has some */
 .pitem > .pnote { grid-column: 1 / -1; margin-top: 0; }
 
-.accdrop { grid-column: 1 / -1; position: relative; margin-top: -2px; background: var(--panel); border: 1px solid var(--accent); border-radius: var(--radius); overflow: hidden; }
-.accdrop .acclist { border-top: 0; }
-/* small notch pointing up at the card it belongs to */
-.accdrop::before { content: ''; position: absolute; top: 0; left: 25%; width: 0; height: 0; border: 7px solid transparent; border-top-color: var(--accent); transform: translateX(-50%); z-index: 2; }
-.accdrop.right::before { left: 75%; }
 .btn.ghost.clearbtn { color: var(--warn); }
 /* Package list as one table, in the style of the compare sheet */
 .ptable { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--panel); margin-bottom: 12px; }
@@ -1215,3 +1184,148 @@ input:autofill { background: none; }
 .pkey .kbar { position: relative; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, .06); }
 .pkey .kbar span { position: absolute; left: 0; top: 0; bottom: 0; width: 60%; border-radius: 4px; background: var(--accent); opacity: .85; }
 .pkey .kbar i { position: absolute; left: 35%; top: 50%; width: 2px; height: 14px; margin-top: -7px; background: var(--text); opacity: .7; }
+
+/* ---------- Accessories tab ---------- */
+body.has-axtray { padding-bottom: calc(var(--tab-h) + var(--safe-b) + 84px); }
+.axhero { display: flex; gap: 14px; align-items: center; margin: 2px 0 10px; }
+.axhi { flex: none; width: 108px; aspect-ratio: 1; background: radial-gradient(circle at 50% 40%, #30343b, #1a1c20 72%); border: 1px solid var(--line); border-radius: 14px; display: flex; align-items: center; justify-content: center; padding: 8px; }
+.axhi img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.axht { min-width: 0; flex: 1; }
+.axht .brand { color: var(--dim); text-transform: uppercase; letter-spacing: .08em; font-size: 12px; }
+.axht h1 { font-size: 22px; margin: 1px 0 3px; }
+.axmeta { color: var(--faint); font-size: 12.5px; line-height: 1.35; }
+.axbtns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.axhero.none .hint { margin: 2px 0 0; font-size: 13px; }
+.axdest { font-size: 13px; color: var(--dim); margin: 0 2px 10px; }
+.axdest b { color: var(--good); font-weight: 650; }
+.axsearch { margin-bottom: 8px; }
+.axrow { display: flex; align-items: center; gap: 8px; min-width: 0; max-width: 100%; margin-bottom: 4px; }
+.axrow.sub { padding-left: 76px; position: relative; }
+.axrow.sub::before { content: ''; position: absolute; left: 60px; top: 2px; width: 9px; height: 13px; border-left: 1.5px solid var(--line); border-bottom: 1.5px solid var(--line); border-bottom-left-radius: 4px; }
+.axlab { flex: none; width: 44px; font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); }
+.axchips { flex: 1; min-width: 0; display: flex; flex-wrap: nowrap; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 2px 0 4px; overscroll-behavior-x: contain;
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
+.axrow.sub .chip { font-size: 12px; padding: 4px 10px; }
+.axchips::-webkit-scrollbar { display: none; }
+.axchips .chip { flex: none; }
+.axheat { display: flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--dim); margin: 2px 2px 4px; }
+.axheat input { accent-color: var(--accent); width: 16px; height: 16px; }
+.axcount { font-size: 12px; color: var(--faint); margin: 8px 2px 0; }
+.axsec { margin-top: 12px; }
+.axsec h3 { font-size: 11px; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); margin: 0 2px 6px; }
+.axsec.addons h3 { color: var(--accent); }
+.axgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 8px; }
+.axt { display: grid; grid-template-columns: 64px 1fr auto; gap: 10px; align-items: center; padding: 8px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+.axt.on { border-color: rgba(70, 200, 120, .55); box-shadow: 0 0 0 1px rgba(70, 200, 120, .25) inset; }
+.axi { width: 64px; height: 64px; background: var(--panel2); border-radius: 9px; display: flex; align-items: center; justify-content: center; padding: 4px; }
+.axi img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.axb { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.axb small { font-size: 11px; color: var(--faint); }
+.axn { font-size: 14px; font-weight: 650; line-height: 1.25; color: var(--text); overflow-wrap: anywhere; }
+.axsizes { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; }
+.axsizes button { min-width: 34px; padding: 3px 8px; font-size: 12px; font-weight: 650; border-radius: 7px; background: var(--panel2); border: 1px solid var(--line); color: var(--dim); }
+.axsizes button.on { border-color: var(--accent); color: var(--accent); }
+.axsizes button.got::after { content: ' ✓'; color: var(--good); }
+.axtags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; }
+.axtag { font-size: 10.5px; font-weight: 650; padding: 2px 6px; border-radius: 5px; background: var(--panel2); color: var(--dim); border: 1px solid var(--line); }
+.axtag.need { color: var(--accent); border-color: rgba(255, 180, 60, .35); }
+.axtag.hot { color: var(--warn); border-color: rgba(255, 138, 92, .4); }
+.axtag.verify { color: #ffd27a; border-style: dashed; }
+.axtag.incl { color: #b9d6ff; }
+.axtag.have { color: var(--good); border-color: rgba(70, 200, 120, .35); }
+.axq .accstep.add { margin-left: 0; }
+.axq .accstep.add button:disabled { color: var(--faint); opacity: .5; }
+.axmore { width: 100%; margin-top: 12px; }
+.axtray { position: fixed; left: 8px; right: 8px; bottom: calc(var(--tab-h) + var(--safe-b) + 8px); z-index: 35; max-width: 760px; margin: 0 auto;
+  background: rgba(30, 32, 36, .97); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 10px 30px rgba(0, 0, 0, .5); overflow: hidden; }
+.axbar { display: flex; align-items: center; gap: 8px; padding: 8px; }
+.axsum { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; background: none; border: 0; color: var(--text); text-align: left; padding: 0; }
+.axsum .thumbs { display: flex; gap: 4px; flex: none; }
+.axsum .thumbs img { width: 36px; height: 36px; object-fit: contain; background: #2c3036; border-radius: 7px; padding: 2px; }
+.axsum b { display: block; font-size: 14px; }
+.axsum small { display: block; font-size: 11.5px; color: var(--faint); }
+.axcar { font-style: normal; color: var(--accent); margin-left: auto; padding: 0 4px; }
+.axlines { max-height: 45vh; overflow-y: auto; padding: 8px 8px 0; border-bottom: 1px solid var(--line); }
+.axline { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.axline img { width: 38px; height: 38px; object-fit: contain; background: var(--panel2); border-radius: 7px; flex: none; }
+.axln { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; font-size: 13.5px; }
+.axln small { color: var(--accent); font-size: 12px; }
+.axln select { max-width: 100%; font-size: 13px; padding: 4px 6px; border-radius: 7px; background: var(--panel2); color: var(--accent); border: 1px solid rgba(255, 180, 60, .35); }
+.axwhere { font-size: 12px; color: var(--faint); padding: 8px 0; }
+.lpick .search { margin-bottom: 8px; }
+.lplist { max-height: 55vh; overflow-y: auto; display: grid; gap: 6px; }
+.lprow { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; background: var(--panel2); color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; }
+.lprow img { width: 40px; height: 40px; object-fit: contain; flex: none; }
+.lprow small { display: block; color: var(--faint); font-size: 11.5px; }
+.lprow b { font-size: 14.5px; }
+/* Light page: a strip of what fits and the way into the tab */
+.accsum .accstrip { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.accsum .accstrip img { width: 56px; height: 56px; object-fit: contain; background: var(--panel2); border-radius: 9px; padding: 4px; }
+.accsum .accinpkg { margin-top: 10px; }
+.accsum .accinpkg .k { font-size: 12px; color: var(--faint); margin-bottom: 6px; }
+.accsum .axgo { width: 100%; margin-top: 12px; }
+/* Package line: way into the tab, and what's missing */
+.pitem > .axadd { grid-column: 1 / -1; justify-self: start; }
+.pitem > .btn.ghost.axadd { background: none; border: 0; padding: 4px 0; color: var(--accent); font-weight: 650; }
+.pitem > .btn.ghost.axadd:hover { text-decoration: underline; }
+/* AC / Battery on a package line: a small switch, not a pair of buttons */
+.seg.mini, .pitem .row2 .seg.mini { display: inline-flex; width: auto; flex: none; border-radius: 7px; }
+.seg.mini button { padding: 2px 8px; font-size: 11px; line-height: 1.5; }
+.pitem .row2:has(.seg.mini) { margin-top: 4px; }
+/* Add-ons sheet: rises from the bottom right after a bag is picked */
+.axsheet-bg { position: fixed; inset: 0; z-index: 44; background: rgba(0, 0, 0, .55); animation: axfade .18s; }
+.axsheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; max-width: 760px; margin: 0 auto; max-height: 82vh; overflow-y: auto; overscroll-behavior: contain;
+  background: var(--bg, #111214); border: 1px solid var(--line); border-bottom: 0; border-radius: 18px 18px 0 0; padding: 14px 12px 0; animation: axrise .22s ease-out; }
+.axsheet-h { display: flex; gap: 12px; align-items: center; margin-bottom: 12px; }
+.axsheet-h img { width: 64px; height: 64px; object-fit: contain; background: var(--panel2); border-radius: 10px; padding: 4px; flex: none; }
+.axsheet-h small { display: block; color: rgb(70, 200, 120); font-weight: 700; font-size: 12px; }
+.axsheet-h b { display: block; font-size: 16px; }
+.axsheet-h span { display: block; color: var(--dim); font-size: 12.5px; margin-top: 2px; }
+.axsheet-f { position: sticky; bottom: 0; padding: 12px 0 calc(12px + var(--safe-b, 0px)); background: linear-gradient(transparent, var(--bg, #111214) 30%); }
+.axsheet-f .btn { width: 100%; padding: 13px; font-size: 15px; }
+body.axsheet-open .axtray { display: none; }
+body.axsheet-open { overflow: hidden; }
+.axtag.addon { cursor: pointer; color: var(--accent-ink); background: var(--accent); border-color: transparent; font-size: 11.5px; padding: 3px 8px; }
+@keyframes axrise { from { transform: translateY(40%); opacity: 0; } }
+@keyframes axfade { from { opacity: 0; } }
+.accwarn { grid-column: 1 / -1; font-size: 12.5px; color: var(--warn); background: rgba(255, 138, 92, .08); border: 1px solid rgba(255, 138, 92, .3); border-radius: 9px; padding: 6px 10px; }
+.accwarn .linkbtn { font-size: 13px; }
+@media (max-width: 619px) {
+  .axgrid { grid-template-columns: 1fr; }
+  .axhi { width: 84px; }
+  .axht h1 { font-size: 19px; }
+  .tabbar a { font-size: 10px; }
+}
+
+/* Save-version note: a dropdown under the Save button */
+.sheetwrap.pop { display: block; }
+.sheetwrap.pop.open { background: rgba(0, 0, 0, .25); }
+.sheetwrap.pop .sheet { position: fixed; max-width: none; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 12px 32px rgba(0, 0, 0, .5);
+  transform: translateY(-6px); opacity: 0; transition: transform .16s, opacity .16s; }
+.sheetwrap.pop.open .sheet { transform: none; opacity: 1; }
+
+.axcount { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.axcount .active { display: inline-flex; flex-wrap: wrap; gap: 4px 10px; }
+
+/* Light page: way into the Accessories tab, under the package stepper */
+.heroacc { display: block; margin-top: 10px; padding: 4px 0; font-size: 15px; font-weight: 650; color: var(--accent); background: none; border: 0; cursor: pointer; }
+.heroacc:hover { text-decoration: underline; }
+.accsum .axgo { margin-top: 0; }
+.accsum .accinpkg + .axgo { margin-top: 12px; }
+
+/* Accessories tab: the light's own package stepper, and what's on the light */
+.axbtns { align-items: center; }
+.axbtns .axpk { display: inline-flex; flex: 0 0 auto; width: 132px; }
+.axbtns .axpk .pkcell { width: 100%; min-width: 0; height: 36px; }
+.axpkl { font-size: 12px; color: var(--faint); }
+.axpicked h3 { color: rgb(70, 200, 120); }
+.axplist { display: grid; gap: 6px; }
+.axpick { display: grid; grid-template-columns: 48px 1fr auto; gap: 10px; align-items: center; padding: 6px 8px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+.axpick.new { border-color: rgba(70, 200, 120, .55); }
+.axpick img { width: 48px; height: 48px; object-fit: contain; background: var(--panel2); border-radius: 8px; padding: 3px; display: block; }
+.axpn { min-width: 0; }
+.axpn small { display: block; font-size: 11px; color: var(--faint); }
+.axpn b { display: block; font-size: 14px; line-height: 1.25; }
+.axptag { display: block; font-size: 11.5px; color: var(--dim); margin-top: 1px; }
+.axpick.new .axptag { color: rgb(70, 200, 120); }
+.accfit .accvia { color: var(--accent); font-weight: 600; }
