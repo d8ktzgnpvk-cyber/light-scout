@@ -185,12 +185,32 @@ const luxNeeded = () => (SET.need > 0 ? SET.need : luxFromExpo());
 const expoTxt = (sep = ', ') => (SET.need > 0 ? 'your typed-in target' : [`T${SET.t}`, `ISO ${SET.iso}`, `${SET.fps} fps`, `${SET.ang}°`].join(sep));
 const throwM = (lux3m) => 3 * Math.sqrt(lux3m / luxNeeded());
 
-function compatAccs(l) {
+// Accessory categories, in the order lists show them (see data/accessories.js).
+const ACC_CATS = ['Softboxes & lanterns', 'Optics', 'Rigging', 'Power & cables', 'Control', 'Cases', 'Modifier parts', 'Spare parts'];
+const accCat = (a) => a.cat || ({ Softbox: 'Softboxes & lanterns', Lantern: 'Softboxes & lanterns', Dome: 'Softboxes & lanterns', Rigging: 'Rigging', Power: 'Power & cables' }[a.type] || 'Optics');
+function compatAccs(l, withParts = false) {
   // An accessory fits if it names this light explicitly, or shares one of its mounts
-  // (and the light is within the accessory's power rating, if it has one).
-  return ACCS.filter((a) => (a.fits && a.fits.includes(l.id))
-    || (a.mount && l.mount.includes(a.mount) && !(a.maxW && l.powerW > a.maxW)));
+  // (and the light is within the accessory's power rating, if it has one) — unless the maker
+  // says not to use it with this light. Replacement parts (lamp heads, control boxes, knobs)
+  // only show when asked for. Made-for items first, then compatible, then mount-only; discontinued last in each.
+  const rank = (a) => accFit(a, l) * 1000 + (a.disc ? 100 : 0) + ACC_CATS.indexOf(accCat(a));
+  return ACCS.filter((a) => !(a.avoid && a.avoid.includes(l.id))
+    && (withParts || accCat(a) !== 'Spare parts')
+    && ((a.fits && a.fits.includes(l.id))
+      || (a.mount && l.mount.includes(a.mount) && !(a.maxW && l.powerW > a.maxW))))
+    .map((a, i) => [a, i]).sort((x, y) => rank(x[0]) - rank(y[0]) || x[1] - y[1]).map(([a]) => a);
 }
+// How an accessory fits a light: 0 made for it (the maker's "Designed For", or a hand/name match),
+// 1 the maker lists it as "Compatible With" (fits, but built for another light), 2 only shares a mount
+// (another brand's modifier, or one of the maker's own that its wizard doesn't list for this light).
+function accFit(a, l) {
+  if (a.designed?.includes(l.id)) return 0;
+  if (a.fits?.includes(l.id)) return a.src === 'wizard' ? 1 : 0;
+  // Our own same-brand lists match by mount on purpose (e.g. ARRI SkyPanel S60 accessories).
+  return a.brand === l.brand && !a.src ? 0 : 2;
+}
+// Small label under an accessory's name: type, plus "Designed for" / "Discontinued" where they apply.
+const accTag = (a, l) => [a.type, a.designed?.includes(l.id) && 'Designed for', a.disc && 'Discontinued'].filter(Boolean).join(' · ');
 
 /* Closest comparison: rank by light output first, then color-temp range overlap.
    Output = total light, not center-beam lux (which depends on lens/reflector): rated watts,
@@ -449,6 +469,10 @@ function deletePkg(p) {
 /* Accessories on a package line: it.acc lists accessory ids, repeated once per unit (["sb90", "sb90"] = 2 softboxes). */
 const accCount = (it, aid) => (it?.acc || []).filter((x) => x === aid).length;
 function accTally(it) { const m = new Map(); (it?.acc || []).forEach((a) => { if (accById[a]) m.set(a, (m.get(a) || 0) + 1); }); return m; }
+// Package-page accessory stepper (same green +/− as the light cards); a plain + until one is added.
+const accStepHtml = (a, n) => (n
+  ? `<span class="pkstep accstep"><button type="button" data-pact="accdec" data-acc="${a.id}" aria-label="One less ${esc(a.name)}">−</button><b class="num">${n}</b><button type="button" data-pact="accinc" data-acc="${a.id}" aria-label="One more ${esc(a.name)}">+</button></span>`
+  : `<span class="accstep add"><button type="button" data-pact="accinc" data-acc="${a.id}" aria-label="Add ${esc(a.name)}">+</button></span>`);
 const accList = (it) => [...accTally(it)].map(([a, n]) => `${n > 1 ? `${n}× ` : ''}${accById[a].name}`);
 function mergeInto(p, items) {
   items.forEach((it) => { const ex = p.items.find((x) => x.id === it.id); if (ex) { ex.qty += it.qty; ex.acc = [...(ex.acc || []), ...(it.acc || [])]; } else p.items.push(JSON.parse(JSON.stringify(it))); });
@@ -501,9 +525,9 @@ const pickPkgFor = (id) => {
   });
 };
 // Light card's package cell: "+ Package", or a green − qty + stepper once the light is in the active package.
-function pkCellHtml(id) {
+function pkCellHtml(id, label = 'Package') {
   const a = activePkg(), q = a ? (a.items.find((x) => x.id === id)?.qty || 0) : 0;
-  if (!q) return `<button type="button" class="pkcell pkadd" data-act="pkg" data-id="${id}" aria-label="Add to package"><span class="pkl">Package</span><i></i><span class="pkp">+</span></button>`;
+  if (!q) return `<button type="button" class="pkcell pkadd" data-act="pkg" data-id="${id}" aria-label="Add to package"><span class="pkl">${label}</span><i></i><span class="pkp">+</span></button>`;
   return `<span class="pkcell pkstep" title="${esc(`${q} in ${pkgTitle(a)}`)}">
     <button type="button" data-act="pkdec" data-id="${id}" aria-label="One less in ${esc(pkgTitle(a))}">−</button>
     <b class="num" aria-label="${q} in package">${q}</b>
@@ -518,9 +542,13 @@ function accPanelHtml(l) {
   if (!accs.length) return `<div class="accpanel none" data-accfor="${l.id}"><button type="button" class="acctoggle" data-act="lnote" data-id="${l.id}">${it?.note ? `<span class="lnote">Note: ${esc(it.note)}</span>` : 'Add note'}</button></div>`;
   const inPkg = accs.reduce((n, x) => n + accCount(it, x.id), 0);
   return `<div class="accpanel${open ? ' open' : ''}" data-accfor="${l.id}">
-    <button type="button" class="acctoggle" data-act="acctog" data-id="${l.id}" aria-expanded="${open}"><span>Accessories</span>${inPkg ? `<b class="accin">${inPkg} in package</b>` : ''}<i>▾</i></button>
-    ${open ? `<div class="acclist">${accs.map((x) => { const n = accCount(it, x.id); return `<div class="accline">
-      <img loading="lazy" src="${esc(imgOf(x.id))}" alt=""><span class="accnm"><b>${esc(x.name)}</b><small>${esc(x.type)}</small></span>
+    <button type="button" class="acctoggle" data-act="acctog" data-id="${l.id}" aria-expanded="${open}"><span>Accessories</span><i aria-hidden="true"><svg viewBox="0 0 12 12" width="13" height="13"><path d="M2 4.2l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i>${inPkg ? `<b class="accin">${inPkg} in package</b>` : ''}</button>
+    ${open ? `<div class="acclist">${accs.map((x, i) => { const n = accCount(it, x.id), k = accFit(x, l);
+      // Section heading where the fit changes: made for this light, listed as compatible, or mount-only.
+      const head = i === 0 || accFit(accs[i - 1], l) !== k
+        ? `<div class="accsec">${k === 0 ? `Made for ${esc(l.model)}` : k === 1 ? `Compatible · ${esc(l.brand)} lists it as fitting` : `Also fits · ${esc(x.mount)} mount`}</div>` : '';
+      return `${head}<div class="accline">
+      <a class="acclink" href="#/acc/${x.id}"><img loading="lazy" src="${esc(imgOf(x.id))}" alt=""><span class="accnm"><b>${esc(x.name)}</b><small>${esc([x.type, x.brand !== l.brand && x.brand, x.disc && 'Discontinued'].filter(Boolean).join(' · '))}</small></span></a>
       ${n ? `<span class="pkstep accstep"><button type="button" data-act="accdec" data-id="${l.id}" data-acc="${x.id}" aria-label="One less ${esc(x.name)}">−</button><b class="num">${n}</b><button type="button" data-act="accinc" data-id="${l.id}" data-acc="${x.id}" aria-label="One more ${esc(x.name)}">+</button></span>`
         : `<span class="accstep add"><button type="button" data-act="accinc" data-id="${l.id}" data-acc="${x.id}" aria-label="Add ${esc(x.name)}">+</button></span>`}</div>`; }).join('')}</div>` : ''}
   </div>`;
@@ -548,6 +576,65 @@ function stepAcc(id, aid, d) {
   }
   touchPkg(a); refreshAccPanel(id);
 }
+/* Accessory page stepper. An accessory always rides on a light in the package, so + puts it on:
+   the light it went on last time, else the only fitting light in the package, else one you pick
+   (lights in the package that it fits first, then lights it's made for, which get added too). */
+const accOn = (p, aid) => (p ? p.items.filter((it) => (it.acc || []).includes(aid)).map((it) => [it, accCount(it, aid)]) : []);
+const ACC_LAST = {}; // accessory id -> light id it was last added to
+function accPkHtml(a) {
+  const p = activePkg(), on = accOn(p, a.id), n = on.reduce((t, [, c]) => t + c, 0);
+  const where = on.length ? `<div class="pkwhere">${on.map(([it, c]) => `<a href="#/light/${it.id}">${esc(byId[it.id].model)}</a>${c > 1 ? ` ×${c}` : ''}`).join(' · ')}</div>` : '';
+  if (!n) return `<button type="button" class="pkcell pkadd" data-act="apkinc" data-acc="${a.id}" aria-label="Add ${esc(a.name)} to package"><span class="pkl">Add to package</span><i></i><span class="pkp">+</span></button>${where}`;
+  return `<span class="pkcell pkstep" title="${esc(`${n} in ${pkgTitle(p)}`)}">
+    <button type="button" data-act="apkdec" data-acc="${a.id}" aria-label="One less ${esc(a.name)}">−</button>
+    <b class="num" aria-label="${n} in package">${n}</b>
+    <button type="button" data-act="apkinc" data-acc="${a.id}" aria-label="One more ${esc(a.name)}">+</button></span>${where}`;
+}
+function accLightChoices(a) {
+  const p = activePkg(), inPkg = p.items.map((it) => byId[it.id]).filter(Boolean);
+  const fitsIn = inPkg.filter((l) => compatAccs(l, true).includes(a));
+  // Not in the package yet: lights it's made for, then ones the maker lists as compatible (mount-only matches left out).
+  const madeFor = LIGHTS.filter((l) => !fitsIn.includes(l) && compatAccs(l, true).includes(a) && accFit(a, l) < 2).sort((x, y) => accFit(a, x) - accFit(a, y));
+  // A part of another modifier (no light of its own) can ride on any light in the package.
+  return { fitsIn, madeFor, other: fitsIn.length || madeFor.length ? [] : inPkg };
+}
+function pickLightSheet(a, { fitsIn, madeFor, other }, onPick) {
+  const el = document.createElement('div');
+  el.className = 'sheetwrap';
+  const row = (l, sub) => `<button class="sopt" data-lid="${l.id}"><span class="sic"><img src="${esc(imgOf(l.id))}" alt=""></span><span><b>${esc(l.model)}</b><small>${esc(l.brand)}${sub ? ` · ${sub}` : ''}</small></span></button>`;
+  el.innerHTML = `<div class="sheet pkpick" role="dialog" aria-label="Add ${esc(a.name)} to which light?">
+    <div class="sheethead"><b>Add ${esc(a.name)} to which light?</b><button class="xbtn" data-s="close" aria-label="Close">×</button></div>
+    <div class="pklist">
+      ${fitsIn.length ? `<div class="pklabel">In ${esc(pkgTitle(activePkg()))}</div>${fitsIn.map((l) => row(l, accFit(a, l) === 0 ? 'made for' : accFit(a, l) === 1 ? 'compatible' : 'fits by mount')).join('')}` : ''}
+      ${other.length ? `<div class="pklabel">In ${esc(pkgTitle(activePkg()))}</div>${other.map((l) => row(l, '')).join('')}` : ''}
+      ${madeFor.length ? `<div class="pklabel">Other lights it fits — adds the light too</div>${madeFor.map((l) => row(l, accFit(a, l) === 0 ? 'made for' : 'compatible')).join('')}` : ''}
+    </div></div>`;
+  document.body.appendChild(el);
+  requestAnimationFrame(() => el.classList.add('open'));
+  const close = () => { el.classList.remove('open'); setTimeout(() => el.remove(), 200); };
+  el.onclick = (e) => {
+    if (e.target === el || e.target.closest('[data-s="close"]')) return close();
+    const b = e.target.closest('[data-lid]'); if (!b) return;
+    close(); onPick(b.dataset.lid);
+  };
+}
+function stepAccPage(aid, d) {
+  const p = activePkg(); if (!p) { chooseActivePkg(); return; }
+  const a = accById[aid];
+  if (d < 0) {
+    const on = accOn(p, aid); if (!on.length) return;
+    const [it] = on.find(([x]) => x.id === ACC_LAST[aid]) || on[on.length - 1];
+    stepAcc(it.id, aid, -1); toastIf(it, aid); return;
+  }
+  const last = ACC_LAST[aid], ch = accLightChoices(a);
+  const put = (lid) => { ACC_LAST[aid] = lid; stepAcc(lid, aid, 1); };
+  if (last && p.items.some((it) => it.id === last)) return put(last);
+  const opts = [...ch.fitsIn, ...ch.other];
+  if (opts.length === 1 && !ch.madeFor.length) return put(opts[0].id);
+  if (!opts.length && !ch.madeFor.length) { toast(`Add a light to ${pkgTitle(p)} first`); return; }
+  pickLightSheet(a, ch, put);
+}
+const toastIf = (it, aid) => { if (!accCount(it, aid)) toast(`Removed ${accById[aid].name} from ${byId[it.id].model}`); };
 function stepPkg(id, d) {
   const a = activePkg(); if (!a) return;
   const i = a.items.findIndex((x) => x.id === id); if (i < 0) return;
@@ -579,6 +666,9 @@ function syncChrome() {
       <button class="xbtn" data-act="cmp-clear" aria-label="Clear compare">×</button>
       <a class="btn" href="#/compare">Compare ${CMP.length}</a>`;
   }
+  // Light page and accessory page steppers follow the active package too.
+  document.querySelectorAll('.bigpk[data-pkl]').forEach((el) => { const h = pkCellHtml(el.dataset.pkl, 'Add to package'); if (el.innerHTML.replace(/\s+/g, ' ') !== h.replace(/\s+/g, ' ')) el.innerHTML = h; });
+  document.querySelectorAll('.bigpk[data-pka]').forEach((el) => { const h = accPkHtml(accById[el.dataset.pka]); if (el.innerHTML.replace(/\s+/g, ' ') !== h.replace(/\s+/g, ' ')) el.innerHTML = h; });
   document.querySelectorAll('.card').forEach((c) => {
     const on = CMP.includes(c.dataset.id);
     c.classList.toggle('sel', on);
@@ -597,6 +687,7 @@ function currentRoute(hash = location.hash) {
   const [a, b] = parts;
   if (a === 'light' && byId[b] && parts[2] === 'photometrics') return { name: 'photo', id: b };
   if (a === 'light' && byId[b]) return { name: 'detail', id: b };
+  if (a === 'acc' && accById[b]) return { name: 'acc', id: b };
   if (a === 'compare') return { name: 'compare' };
   if (a === 'account') return { name: 'account' };
   if (a === 'project' && b && projById(b)) return { name: 'project', id: b };
@@ -631,7 +722,7 @@ function trackHistory() {
   try { sessionStorage.setItem('ls.hist', JSON.stringify(HIST)); } catch { /* private mode */ }
 }
 function routeLabel(r) {
-  return { catalog: 'Lights', detail: r.id && byId[r.id] ? byId[r.id].model : 'Light', photo: 'Photometrics', compare: 'Compare', package: 'Projects', pkgedit: r.id && pkgById(r.id) ? pkgTitle(pkgById(r.id)) : 'Package', shared: 'Shared package', account: 'Account',
+  return { catalog: 'Lights', detail: r.id && byId[r.id] ? byId[r.id].model : 'Light', acc: r.id && accById[r.id] ? accById[r.id].name : 'Accessory', photo: 'Photometrics', compare: 'Compare', package: 'Projects', pkgedit: r.id && pkgById(r.id) ? pkgTitle(pkgById(r.id)) : 'Package', shared: 'Shared package', account: 'Account',
     project: r.id && projById(r.id) ? projTitle(projById(r.id)) : 'Project', version: `Version ${r.n}`, vdiff: 'Compare versions' }[r.name];
 }
 const pkgParent = (p) => (p && projOf(p) ? `#/project/${projOf(p)}` : '#/package');
@@ -642,8 +733,9 @@ function cameFrom(same) {
 }
 function backTarget() {
   const r = currentRoute();
-  if (r.name === 'detail' || r.name === 'account') {
-    const same = r.name === 'detail' ? (x) => ['detail', 'photo'].includes(x.name) && x.id === r.id : (x) => x.name === 'account';
+  if (r.name === 'detail' || r.name === 'acc' || r.name === 'account') {
+    // Light and accessory pages go back to wherever they were opened from.
+    const same = r.name === 'detail' ? (x) => ['detail', 'photo'].includes(x.name) && x.id === r.id : (x) => x.name === r.name && x.id === r.id;
     return cameFrom(same) || { hash: r.name === 'account' ? '#/package' : '#/' };
   }
   const up = r.name === 'photo' ? `#/light/${r.id}`
@@ -668,10 +760,10 @@ function render() {
   trackHistory();
   const view = $('#view');
   if (lastRouteKey) scrollMem[lastRouteKey] = window.scrollY;
-  ({ catalog: renderCatalog, detail: renderDetail, photo: renderPhoto, compare: renderCompare, package: renderPackages, pkgedit: renderPackage, shared: renderShared, account: renderAccount, project: renderProject, version: renderVersion, vdiff: renderVdiff })[r.name](view, r);
+  ({ catalog: renderCatalog, detail: renderDetail, acc: renderAcc, photo: renderPhoto, compare: renderCompare, package: renderPackages, pkgedit: renderPackage, shared: renderShared, account: renderAccount, project: renderProject, version: renderVersion, vdiff: renderVdiff })[r.name](view, r);
   // The current-package tab lights up only for the package being added to; other packages sit under Projects.
   const inCur = ['pkgedit', 'version', 'vdiff'].includes(r.name) && r.id === activePkg()?.id;
-  const tabOf = inCur ? 'pkgedit' : ({ catalog: 'lights', detail: 'lights', photo: 'lights', compare: 'compare', package: 'package', pkgedit: 'package', shared: 'package', account: '', project: 'package', version: 'package', vdiff: 'package' })[r.name];
+  const tabOf = inCur ? 'pkgedit' : ({ catalog: 'lights', detail: 'lights', acc: 'lights', photo: 'lights', compare: 'compare', package: 'package', pkgedit: 'package', shared: 'package', account: '', project: 'package', version: 'package', vdiff: 'package' })[r.name];
   document.querySelectorAll('.tabbar a').forEach((a) => a.classList.toggle('on', a.dataset.tab === tabOf));
   syncChrome();
   window.scrollTo(0, scrollMem[key] || 0);
@@ -958,7 +1050,7 @@ function moreHtml(id) {
 function renderDetail(view, { id }) {
   const l = byId[id];
   const t = TIERS[l.tier];
-  const accs = compatAccs(l);
+  const accs = compatAccs(l, true);
   const ax = (f) => (isApprox(l, f) ? ' <span class="approx" title="Approximate">≈</span>' : '');
   const kv = [
     ['Source', `${l.source} · ${FORM[l.form]}`],
@@ -985,7 +1077,7 @@ function renderDetail(view, { id }) {
   }).join('');
 
   const groups = {};
-  accs.forEach((a) => { (groups[a.type] = groups[a.type] || []).push(a); });
+  ACC_CATS.forEach((c) => { const g = accs.filter((a) => accCat(a) === c); if (g.length) groups[c] = g; });
   // Closest matches of the same source first, then the other two sources (HMI → LED, Tungsten; Tungsten → LED, HMI; LED → HMI, Tungsten).
   const OTHER_SRC = { HMI: ['LED', 'Tungsten'], Tungsten: ['LED', 'HMI'], LED: ['HMI', 'Tungsten'] };
   const matchSets = [l.source, ...(OTHER_SRC[l.source] || [])].map((src) => ({ src, list: closestMatches(l, MAX_CMP - 1, src) })).filter((g) => g.list.length);
@@ -1011,7 +1103,7 @@ function renderDetail(view, { id }) {
         <div class="ltype">${esc(FORM[l.form])}</div>
         <div class="tierbox"><div class="tierhd">Brightness</div>${bars(l.tier, true)}<p><b style="color:var(--text)">${esc(t.eq)}.</b></p>${l.use ? `<p class="use">${esc(l.use)}</p>` : `<p>${esc(t.use)}</p>`}</div>
         <div class="actions">
-          <button class="btn" data-act="pkg" data-id="${l.id}">+ Add to package</button>
+          <div class="bigpk" data-pkl="${l.id}">${pkCellHtml(l.id, 'Add to package')}</div>
           <button class="btn ghost" data-act="cmp" data-id="${l.id}">${CMP.includes(l.id) ? '✓ In compare' : 'Add to compare'}</button>
         </div>
       </div>
@@ -1035,8 +1127,8 @@ function renderDetail(view, { id }) {
 
     <div class="section"><h2>Accessories & modifiers (${accs.length})</h2>
       ${accs.length ? Object.entries(groups).map(([type, list]) => `<div class="accgroup"><h3>${esc(type)}</h3><div class="accgrid">
-        ${list.map((a) => `<a class="acc" href="${esc(a.url)}" target="_blank" rel="noopener"><div class="ai"><img loading="lazy" src="${esc(imgOf(a.id))}" alt=""></div>
-          <div class="at"><b>${esc(a.name)}</b><span>${esc(a.desc)}</span></div></a>`).join('')}
+        ${list.map((a) => `<a class="acc" href="#/acc/${a.id}"><div class="ai"><img loading="lazy" src="${esc(imgOf(a.id))}" alt=""></div>
+          <div class="at"><b>${esc(a.name)}</b>${a.designed?.includes(l.id) || a.disc ? `<i class="acctag">${esc(accTag(a, l).replace(/^[^·]*· /, ''))}</i>` : ''}<span>${esc(a.desc)}</span></div></a>`).join('')}
       </div></div>`).join('') : '<div class="box"><div class="note">No dedicated modifiers in our list yet.</div></div>'}
     </div>
 
@@ -1094,6 +1186,90 @@ const saveDiff = () => save('ls.diff', DSTACK);
 DSTACK.length = 0; saveDiff();
 if (SET.need) { delete SET.need; if (SET.baseIso) SET.iso = SET.baseIso; save('ls.set', SET); }
 const fmtStop = (s) => (Math.round(s * 100) / 100).toString().replace(/^0\./, '.');
+
+/* Accessory page: photo, price, what it fits (by how well), its parts, and the maker's specs.
+   Works for any entry in data/accessories.js; specs, tables, features and manuals come from
+   data/acc-specs.js (loaded on first open) when we have them. */
+let accSpecsLoading = false;
+function accSpecs(id) {
+  if (window.ACCSPECS) return window.ACCSPECS[id] || {};
+  if (!accSpecsLoading) {
+    accSpecsLoading = true;
+    const s = document.createElement('script');
+    s.src = 'data/acc-specs.js';
+    s.onload = () => { const r = currentRoute(); if (r.name === 'acc') { const y = window.scrollY; render(); window.scrollTo(0, y); } };
+    s.onerror = () => { accSpecsLoading = false; };
+    document.head.appendChild(s);
+  }
+  return null;
+}
+function renderAcc(view, { id }) {
+  const a = accById[id], sp = accSpecs(id);
+  // Every light it works with, split the same way as the card dropdown, plus the ones the maker warns off.
+  const fitGroups = [[], [], []], avoid = (a.avoid || []).map((x) => byId[x]).filter(Boolean);
+  LIGHTS.forEach((l) => { if (compatAccs(l, true).includes(a)) fitGroups[accFit(a, l)].push(l); });
+  const lightRow = (l) => `<a class="accfit" href="#/light/${l.id}"><img loading="lazy" src="${esc(imgOf(l.id))}" alt=""><span><small>${esc(l.brand)}</small><b>${esc(l.model)}</b></span></a>`;
+  const fitSec = (title, note, list) => (list.length ? `<div class="accgroup"><h3>${title} <span class="faint">(${list.length})</span></h3>${note ? `<p class="note accnote">${note}</p>` : ''}<div class="accfits">${list.map(lightRow).join('')}</div></div>` : '');
+  const tile = (x) => `<a class="acc" href="#/acc/${x.id}"><div class="ai"><img loading="lazy" src="${esc(imgOf(x.id))}" alt=""></div><div class="at"><b>${esc(x.name)}</b><span>${esc(x.type)}</span></div></a>`;
+  const parents = (a.for || []).map((x) => accById[x]).filter(Boolean);
+  const parts = ACCS.filter((x) => x.for?.includes(a.id));
+  const facts = [
+    ['Brand', esc(a.brand)],
+    ['Type', esc(a.type) + (a.cat ? ` · ${esc(a.cat)}` : '')],
+    a.mount ? ['Mount', esc(a.mount) + (a.maxW ? ` · lights up to ${fmtW(a.maxW)}` : '')] : null,
+    a.price ? ['List price', `$${a.price.toLocaleString()} <span class="faint">USD</span>`] : null,
+    a.sku ? ['SKU', esc(a.sku)] : null,
+    a.disc ? ['Status', 'Discontinued by the maker'] : null,
+  ].filter(Boolean);
+  const specGroups = {};
+  (sp?.specs || []).forEach(([g, k, v]) => { (specGroups[g || 'Specifications'] = specGroups[g || 'Specifications'] || []).push([k, v]); });
+  const nl = (v) => esc(v).replace(/\n/g, '<br>');
+  const src = { wizard: `${esc(a.brand)}'s compatibility wizard`, name: 'the product name', manual: 'our own list' }[a.src];
+  view.innerHTML = `
+    ${backBtn()}
+    <div class="hero">
+      <div class="hero-img"><img src="${esc(imgOf(a.id))}" alt="${esc(a.name)}"></div>
+      <div>
+        <div class="brand">${esc(a.brand)} · ${esc(a.cat || a.type)}</div>
+        <h1>${esc(a.name)}</h1>
+        ${a.desc ? `<div class="sub">${esc(a.desc)}</div>` : ''}
+        <div class="acctags">${[a.type, a.mount && `${a.mount} mount`, a.disc && 'Discontinued'].filter(Boolean).map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+        ${a.price ? `<div class="accprice">$${a.price.toLocaleString()}<span> list</span></div>` : ''}
+        <div class="actions">
+          <div class="bigpk" data-pka="${a.id}">${accPkHtml(a)}</div>
+          ${a.url ? `<a class="btn ghost" href="${esc(a.url)}" target="_blank" rel="noopener">Manufacturer page ↗</a>` : ''}
+        </div>
+      </div>
+    </div>
+
+    ${sp?.full?.length ? `<div class="section"><h2>About</h2><div class="box"><div class="accabout">${sp.full.map((p) => `<p>${esc(p)}</p>`).join('')}</div></div></div>` : ''}
+
+    <div class="section"><h2>Works with</h2>
+      ${fitGroups.some((g) => g.length) || avoid.length ? `
+        ${fitSec('Made for', '', fitGroups[0])}
+        ${fitSec('Compatible', `${esc(a.brand)} lists it as fitting these, though it was built for another light.`, fitGroups[1])}
+        ${fitSec(`Also fits by ${esc(a.mount || '')} mount`, 'Same mount, not on the maker\'s list — check weight and heat.', fitGroups[2])}
+        ${fitSec('Don\'t use with', `${esc(a.brand)} says not to use it with these.`, avoid)}
+        ${src ? `<p class="note accnote">Matches from ${src}.</p>` : ''}`
+        : `<div class="box"><div class="note">${parents.length ? `Fits the ${parents.map((x) => esc(x.name)).join(', ')} — see below.` : 'Not matched to a light in our list.'}</div></div>`}
+    </div>
+
+    ${parents.length ? `<div class="section"><h2>Part of</h2><div class="accgrid">${parents.map(tile).join('')}</div></div>` : ''}
+    ${parts.length ? `<div class="section"><h2>Parts & add-ons (${parts.length})</h2><div class="accgrid">${parts.map(tile).join('')}</div></div>` : ''}
+
+    <div class="section"><h2>Specs</h2><div class="box"><div class="kv">
+      ${facts.map(([k, v]) => `<div class="k">${k}</div><div>${v}</div>`).join('')}
+      ${Object.entries(specGroups).map(([g, rows]) => `<div class="kvh">${esc(g)}</div>${rows.map(([k, v]) => `<div class="k">${esc(k || g)}</div><div>${nl(v)}</div>`).join('')}`).join('')}
+    </div>${sp === null ? '<div class="note">Loading specs…</div>' : !Object.keys(specGroups).length ? `<div class="note">${esc(a.brand)} doesn't publish a spec table for this item.</div>` : ''}</div></div>
+
+    ${(sp?.tables || []).map((t) => `<div class="section"><h2>${esc(t.t || 'Data')}</h2><div class="box accscroll"><table class="ptable acctable">
+      <thead><tr>${t.h.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead>
+      <tbody>${t.r.map((row) => `<tr>${row.map((c) => `<td>${nl(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`).join('')}
+
+    ${sp?.feat?.length ? `<div class="section"><h2>Features</h2><div class="box"><div class="accabout">${sp.feat.map(([h, b]) => `<p>${h ? `<b>${esc(h)}</b><br>` : ''}${esc(b)}</p>`).join('')}</div></div></div>` : ''}
+
+    ${sp?.docs?.length ? `<div class="section"><h2>Manuals & documents</h2><div class="box">${sp.docs.map(([t, u]) => `<a class="accdoc" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join('')}</div></div>` : ''}`;
+}
 
 function renderPhoto(view, { id }) {
   const l = byId[id];
@@ -1379,8 +1555,7 @@ function pkgItemHtml(it, idx, editable) {
     </div>
     ${chosen.length ? `<div class="chosen">+ ${chosen.map(esc).join(', ')}</div>` : ''}
     ${accs.length ? `<details><summary>${chosen.length ? 'Change' : 'Add'} modifiers & accessories</summary><div class="accsel">
-      ${accs.map((a) => `<label class="accopt"><input type="checkbox" data-pact="acc" value="${a.id}"${(it.acc || []).includes(a.id) ? ' checked' : ''}>
-        <img loading="lazy" src="${esc(imgOf(a.id))}" alt=""><span>${esc(a.name)}<span class="ty">${esc(a.type)}</span></span></label>`).join('')}
+      ${accs.map((a) => `<div class="accopt" data-aid="${a.id}"><a class="acclink" href="#/acc/${a.id}"><img loading="lazy" src="${esc(imgOf(a.id))}" alt=""><span class="accnm">${esc(a.name)}<span class="ty">${esc(a.type)}</span></span></a>${accStepHtml(a, accCount(it, a.id))}</div>`).join('')}
     </div></details>` : ''}
   </div>`;
 }
@@ -1710,19 +1885,21 @@ function renderPackage(view, { id }) {
     else if (act === 'rm') PKG.items.splice(idx, 1);
     else if (act === 'ac') it.batt = false;
     else if (act === 'batt') it.batt = true;
+    else if (act === 'accinc' || act === 'accdec') {
+      // Update in place so the open accessory list stays open.
+      const aid = b.dataset.acc, pi = b.closest('.pitem');
+      if (act === 'accinc') it.acc = [...(it.acc || []), aid];
+      else { const i = (it.acc || []).lastIndexOf(aid); if (i >= 0) it.acc.splice(i, 1); }
+      savePkg(); refreshVers();
+      b.closest('.accstep').outerHTML = accStepHtml(accById[aid], accCount(it, aid));
+      const chosen = accList(it);
+      let c = pi.querySelector('.chosen');
+      if (chosen.length) { if (!c) { c = document.createElement('div'); c.className = 'chosen'; pi.insertBefore(c, pi.querySelector('details')); } c.textContent = '+ ' + chosen.join(', '); }
+      else if (c) c.remove();
+      return;
+    }
     else return;
     savePkg(); renderPackage(view, { id });
-  };
-  $('#pitems').onchange = (e) => {
-    const t = e.target; if (t.dataset.pact !== 'acc') return;
-    const pi = t.closest('.pitem'); const it = PKG.items[+pi.dataset.idx];
-    // Ticking adds one; unticking removes all of that accessory. Counts set on the light cards are kept.
-    if (t.checked) { if (!accCount(it, t.value)) it.acc = [...(it.acc || []), t.value]; } else it.acc = (it.acc || []).filter((x) => x !== t.value);
-    savePkg(); refreshVers();
-    const chosen = accList(it);
-    let c = pi.querySelector('.chosen');
-    if (chosen.length) { if (!c) { c = document.createElement('div'); c.className = 'chosen'; pi.insertBefore(c, pi.querySelector('details')); } c.textContent = '+ ' + chosen.join(', '); }
-    else if (c) c.remove();
   };
   $('#pitems').oninput = (e) => {
     const t = e.target; if (t.dataset.pact !== 'note') return;
@@ -2244,6 +2421,8 @@ document.addEventListener('click', (e) => {
     if (F.fav.length && currentRoute().name === 'catalog') { const y = window.scrollY; render(); window.scrollTo(0, y); }
     else document.querySelectorAll(`.favbtn[data-id="${id}"]`).forEach((b) => { b.outerHTML = favBtn(id); });
     toast(FAVS.has(id) ? `♥ ${byId[id].model} added to favorites` : `Removed ${byId[id].model} from favorites`);
+  } else if (act === 'apkinc' || act === 'apkdec') {
+    e.preventDefault(); stepAccPage(b.dataset.acc, act === 'apkinc' ? 1 : -1);
   } else if (act === 'pkg') {
     e.preventDefault(); pickPkgFor(id);
   } else if (act === 'pkinc' || act === 'pkdec') {
@@ -2289,7 +2468,7 @@ window.addEventListener('hashchange', async () => {
   const prev = LAST_HASH, to = location.hash;
   if (to === prev) return; // our own undo of a blocked move
   const from = currentRoute(prev), P = from.name === 'pkgedit' ? pkgById(from.id) : null, dest = currentRoute(to);
-  const free = LEAVE_OK || !P || !isDirty(P) || ['detail', 'photo'].includes(dest.name) || (dest.name === 'vdiff' && dest.id === P.id);
+  const free = LEAVE_OK || !P || !isDirty(P) || ['detail', 'photo', 'acc'].includes(dest.name) || (dest.name === 'vdiff' && dest.id === P.id);
   LEAVE_OK = false;
   if (!free) {
     // Undo the move. The entry we're on now (new, or an older one reached with the phone's back) shows the package again.

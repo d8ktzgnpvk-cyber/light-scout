@@ -1,0 +1,4776 @@
+{
+"source": "aputure.com Accessory Compatibility Wizard + all-products collection",
+"scraped": "2026-12-08",
+"legend": {
+"f": "light id -> d designedFor, c compatibleWith, n doNotUse",
+"r": "wizard links to other products",
+"i": "~ = https://cdn.shopify.com/s/files/1/1343/1935/"
+},
+"products": {
+"d-tap-to-5-5mm-dc-barrel-power-cable": {
+"t": "Locking D-Tap to 5.5mm DC Barrel Power Cable",
+"ty": "Parts",
+"d": "D-Tap power cable for STORM 80c",
+"i": "~files/STORM_80c_3_Light_Kit.png?v=1772766473",
+"p": 10,
+"sku": "AS0706013Y",
+"at": "Cables",
+"f": {
+"ap-storm-80c": "d",
+"ap-infinibar-pb12": "c"
+}
+},
+"locking-5-5mm-dc-to-5-5mm-dc-barrel-extension-cable": {
+"t": "Locking 5.5mm DC to 5.5mm DC Barrel Extension Cable (3m)",
+"ty": "Accessories",
+"d": "Extension power cable for the STORM 80c and the INFINIBAR Series",
+"i": "~files/3mLocking5.5mmDCto5.5mmDCBarrelExtensionCable_3.png?v=1721815717",
+"p": 25,
+"sku": "APE0300AX1",
+"at": "Cables",
+"f": {
+"ap-storm-80c": "d",
+"ap-infinibar-pb12": "d"
+}
+},
+"spotlight-mini-36-lens-kit": {
+"t": "Spotlight Mini 36° Lens Kit",
+"ty": "Light Modifier",
+"d": "Spotlight Mini with 36° Lens",
+"i": "~files/Spotlight_Mini_36_-1.png?v=1752826918",
+"p": 349,
+"sku": "AA0706012F",
+"at": "Spotlights",
+"f": {
+"ap-storm-80c": "d"
+}
+},
+"spotlight-mini-36-lens": {
+"t": "Spotlight Mini 36° Lens Only",
+"ty": "Light Modifier",
+"d": "36° lens for Spotlight Mini",
+"i": "~files/STORM_80C_Spotlight_Mini_36__Lens_Clean_x1000_11.png?v=1752828339",
+"p": 125,
+"sku": "AA0706012H",
+"at": "Spotlights",
+"f": {
+"ap-storm-80c": "d"
+}
+},
+"lantern-30": {
+"t": "Lantern 30",
+"ty": "Light Modifier",
+"d": "Small omni-directional softbox designed for the STORM 80c",
+"i": "~files/Lantern30-7.png?v=1731911685",
+"p": 59,
+"sku": "AA07060022",
+"at": "Softboxes and Lanterns",
+"f": {
+"ap-storm-80c": "d"
+}
+},
+"baby-pin-to-anti-rotating-3-8in-screw-adapter": {
+"t": "Baby Pin to Anti-Rotating 3/8in Screw Adapter",
+"ty": "Accessories",
+"d": "3/8in to standard baby pin mounting adapter for STORM 80c",
+"i": "~files/AputureBabyPinAdaptertoAnti-rotate3_8inScrew.png?v=1731911875",
+"p": 29,
+"sku": "AS0706012T",
+"at": "Mounting Hardware",
+"f": {
+"ap-storm-80c": "d"
+}
+},
+"aputure-super-clamp": {
+"t": "Aputure Super Clamp",
+"ty": "STORM",
+"d": "Super clamp with 3/8in anti-rotating pin thread for STORM 80c",
+"i": "~files/Aputure_STORM_80c_Three-Light_Set_Clean_x1000_22.png?v=1743409487",
+"p": 22,
+"sku": "AS0706012Q",
+"at": "Mounting Hardware",
+"f": {
+"ap-storm-80c": "d",
+"ap-mc-pro": "c"
+}
+},
+"cf4-fresnel": {
+"t": "CF4 Fresnel",
+"ty": "Light Modifier",
+"d": "Compact fresnel with Mini ProLock Mount, designed for the STORM 80c",
+"i": "~files/d6e8971cdd28251864a0d9791e18fffb.png?v=1732784698",
+"p": 92,
+"sku": "AP0F056A35",
+"at": "Fresnel Lenses",
+"f": {
+"ap-storm-80c": "d"
+}
+},
+"aputure-universal-magic-arm": {
+"t": "Aputure Universal Magic Arm",
+"ty": "STORM",
+"d": "Magic arm with dual ball joint for STORM 80c",
+"i": "~files/Aputure_STORM_80c_Three-Light_Set_Clean_x1000_26.png?v=1743409519",
+"p": 24,
+"sku": "AS0706012R",
+"at": "Mounting Hardware",
+"f": {
+"ap-storm-80c": "d"
+}
+},
+"sidus-one": {
+"t": "Sidus One",
+"ty": "Sidus",
+"d": "Single universe CRMX transceiver with built-in battery",
+"i": "~files/SidusOne.png?v=1711439075",
+"p": 351,
+"sku": "APR0316A31",
+"f": {
+"ap-storm-80c": "c",
+"ap-storm-400x": "c",
+"ap-storm-700x": "c",
+"ap-storm-1000c": "c",
+"ap-storm-1200x": "c",
+"ap-storm-cs32": "c",
+"ap-storm-xt52": "c",
+"ap-electro-storm-cs15": "c",
+"ap-electro-storm-xt26": "c",
+"ap-ls-300x": "c",
+"ap-ls-600x-pro": "c",
+"ap-ls-600d-pro": "c",
+"ap-ls-600c-pro-ii": "c",
+"ap-ls-1200d-pro": "c",
+"ap-nova-ii-1x1": "c",
+"ap-nova-ii-2x1": "c",
+"ap-nova-9-2x1": "c",
+"ap-mc-pro": "c",
+"ap-mt-pro": "c",
+"ap-infinibar-pb12": "c",
+"ap-infinimat-2x4": "c",
+"ap-infinimat-4x4": "c"
+}
+},
+"storm-80c-bowens-mount-adapter": {
+"t": "STORM 80c Bowens Mount Adapter",
+"ty": "Light Modifier",
+"d": "Mini ProLock to full size Bowens Mount adapter for the STORM 80c",
+"i": "~files/Barn_Door_Adapter_5.png?v=1731912810",
+"p": 20,
+"sku": "AP0T013A3B",
+"at": "Mounting Hardware",
+"f": {
+"ap-storm-80c": "d"
+}
+},
+"storm-80c-handheld-bracket": {
+"t": "STORM 80c Handheld Bracket",
+"ty": "Accessories",
+"d": "Hand grip and battery mount for the STORM 80c",
+"i": "~files/80c_Bracket_5.png?v=1731911753",
+"p": 79,
+"sku": "AP0M062A39",
+"at": "Mounting Hardware",
+"f": {
+"ap-storm-80c": "d"
+}
+},
+"spotlight-iris-m-size": {
+"t": "Spotlight Iris (M Size)",
+"ty": "Light Modifier",
+"d": "18-blade iris insert for Spotlight Mini",
+"i": "~files/STORM_80C_Spotlight_lris_M_Size_Clean_x1000_13.png?v=1752739953",
+"p": 45,
+"sku": "AA0706012U",
+"at": "Spotlights",
+"f": {
+"ap-storm-80c": "d"
+}
+},
+"light-box-30x120": {
+"t": "Light Box 30x120",
+"ty": "Discontinued",
+"d": "30cm by 120cm rectangular Bowens Mount softbox",
+"i": "~files/10_LIGHTBOX30120.png?v=1699343672",
+"p": 58,
+"sku": "APA0223A30",
+"at": "Softboxes and Lanterns",
+"f": {
+"ap-storm-80c": "c",
+"ap-storm-400x": "c",
+"ap-storm-700x": "c",
+"ap-storm-1000c": "c",
+"ap-storm-1200x": "c",
+"ap-ls-300x": "c",
+"ap-ls-600x-pro": "c",
+"ap-ls-600d-pro": "c",
+"ap-ls-600c-pro-ii": "c",
+"ap-ls-1200d-pro": "c"
+}
+},
+"quick-dome-40": {
+"t": "Quick Dome 40",
+"ty": "Light Modifier",
+"d": "40cm circular Mini ProLock mount quick release softbox",
+"i": "~files/QuickDome40-4.png?v=1762311002",
+"p": 84,
+"sku": "AA07060384",
+"at": "Softboxes and Lanterns",
+"f": {
+"ap-storm-80c": "d"
+}
+},
+"spotlight-mini-19-lens": {
+"t": "Spotlight Mini 19° Lens Only",
+"ty": "Light Modifier",
+"d": "19° lens for Spotlight Mini",
+"i": "~files/19_-6.png?v=1752828332",
+"p": 135,
+"sku": "AA0706012G",
+"at": "Spotlights",
+"f": {
+"ap-storm-80c": "d"
+}
+},
+"light-dome-40": {
+"t": "Light Dome 40",
+"ty": "Discontinued",
+"d": "Compact softbox designed for the STORM 80c",
+"i": "~files/Light_Dome_40-8.png?v=1755051267",
+"p": 99,
+"sku": "AA07060021",
+"at": "Softboxes and Lanterns",
+"f": {
+"ap-storm-80c": "d"
+}
+},
+"sidus-one-dmx-2-way-splitter-cable": {
+"t": "Sidus One DMX 2-Way Splitter Cable",
+"ty": "Accessories",
+"d": "5-pin DMX to 3-pin push-pull adapter for the Sidus One and STORM 80c",
+"i": "~files/2_23fd9c82-2813-4ebe-85d7-098941871beb.png?v=1730111802",
+"p": 40,
+"sku": "APR0316A34",
+"at": "Cables",
+"f": {
+"ap-storm-80c": "d"
+}
+},
+"reflector-for-storm-80c": {
+"t": "Reflector for STORM 80c",
+"ty": "Parts",
+"d": "",
+"i": "~files/ReflectorforSTORM80c.png?v=1744107355",
+"p": 30,
+"sku": "AS0706011Q",
+"at": "Reflectors",
+"f": {
+"ap-storm-80c": "d"
+}
+},
+"sidus-four": {
+"t": "Sidus Four",
+"ty": "Sidus",
+"d": "Four universe CRMX transmitter and DMX node with built-in wireless router",
+"i": "~files/Aputure_Sidus_Four_Clean_x1000_8_1.png?v=1781544521",
+"p": 1992,
+"sku": "APR0317A31",
+"f": {
+"ap-storm-80c": "c",
+"ap-storm-400x": "c",
+"ap-storm-700x": "c",
+"ap-storm-1000c": "c",
+"ap-storm-1200x": "c",
+"ap-storm-cs32": "c",
+"ap-electro-storm-cs15": "c",
+"ap-electro-storm-xt26": "c",
+"ap-ls-600x-pro": "c",
+"ap-ls-600d-pro": "c",
+"ap-ls-600c-pro-ii": "c",
+"ap-ls-1200d-pro": "c",
+"ap-nova-ii-1x1": "c",
+"ap-nova-ii-2x1": "c",
+"ap-nova-9-2x1": "c",
+"ap-mc-pro": "c",
+"ap-mt-pro": "c",
+"ap-infinibar-pb12": "c",
+"ap-infinimat-2x4": "c",
+"ap-infinimat-4x4": "c"
+}
+},
+"storm-80c-3-light-kit-empty-hard-case": {
+"t": "STORM 80c 3-Light Kit Empty Hard Case",
+"ty": "Parts",
+"d": "Rolling hard case for 3 STORM 80cs and accessories",
+"i": "~files/80c_3-light_case.png?v=1743499925",
+"p": 199,
+"sku": "AA0706032N",
+"at": "Cases",
+"f": {
+"ap-storm-80c": "d"
+}
+},
+"spotlight-mini-19-lens-kit": {
+"t": "Spotlight Mini 19° Lens Kit",
+"ty": "Light Modifier",
+"d": "Spotlight Mini with 19° Lens",
+"i": "~files/Spotlight_Mini_19_-1.png?v=1752826885",
+"p": 349,
+"sku": "AA0706012E",
+"at": "Spotlights",
+"f": {
+"ap-storm-80c": "d"
+}
+},
+"v-mount-bracket-for-power-bank": {
+"t": "V-Mount Bracket for Power Bank",
+"ty": "Accessories",
+"d": "V-Mount power bank mounting plate for STORM 80c",
+"i": "~files/AputureV-MountBracketforPowerBank-06.png?v=1755615464",
+"p": 22,
+"sku": "AS0706012S",
+"at": "Mounting Hardware",
+"f": {
+"ap-storm-80c": "d"
+}
+},
+"spotlight-mount-ii-36-lens-kit": {
+"t": "Spotlight Mount II 36° Lens Kit",
+"ty": "Light Modifier",
+"d": "Ellipsoidal projection lens modifier for ProLock and Bowens mount lights up to 800W",
+"i": "~files/SpotlightMountII36_LensKit_10.png?v=1773311659",
+"p": 629,
+"sku": "AP0706019T",
+"at": "Spotlights",
+"f": {
+"ap-storm-400x": "d",
+"ap-storm-700x": "d",
+"ap-ls-300x": "c",
+"ap-ls-600x-pro": "c"
+}
+},
+"light-dome-mini-iii": {
+"t": "Light Dome Mini III",
+"ty": "Discontinued",
+"d": "2-foot compact circular Bowens Mount quick-folding softbox",
+"i": "~files/LightDomeMiniIII_4491a015-10fd-4781-8703-648863856372.png?v=1709888153",
+"p": 109,
+"sku": "APS0005A3T",
+"at": "Softboxes and Lanterns",
+"f": {
+"ap-storm-400x": "c",
+"ap-ls-60x": "c",
+"ap-ls-600x-pro": "c",
+"ap-ls-600d-pro": "c",
+"ap-ls-600c-pro-ii": "c"
+}
+},
+"spotlight-max-36-lens-set": {
+"t": "Spotlight Max 36° Lens Kit",
+"ty": "Light Modifier",
+"d": "Spotlight Max with 36° lens",
+"i": "~files/SPM_600c36_45.png?v=1702537689",
+"p": 1181,
+"sku": "APXF043A31",
+"at": "Spotlights",
+"f": {
+"ap-storm-400x": "c",
+"ap-storm-700x": "c",
+"ap-storm-1000c": "c",
+"ap-storm-1200x": "c",
+"ap-electro-storm-cs15": "c",
+"ap-electro-storm-xt26": "c",
+"ap-ls-300x": "c",
+"ap-ls-600x-pro": "c",
+"ap-ls-600d-pro": "c",
+"ap-ls-600c-pro-ii": "c",
+"ap-ls-1200d-pro": "c"
+}
+},
+"storm-1000c-1200x-reflector-kit": {
+"t": "STORM 1000c/1200x Reflector Kit",
+"ty": "Light Modifier",
+"d": "Narrow and medium reflector kit for the STORM 1000c and 1200x",
+"i": "~files/Storm1200x_-1.png?v=1725531549",
+"p": 210,
+"sku": "AA00060000",
+"at": "Reflectors",
+"f": {
+"ap-storm-400x": "c",
+"ap-storm-700x": "c",
+"ap-storm-1000c": "d",
+"ap-storm-1200x": "d"
+}
+},
+"spotlight-max-50-lens-set": {
+"t": "Spotlight Max 50° Lens Kit",
+"ty": "Light Modifier",
+"d": "Spotlight Max with 50° lens",
+"i": "~files/SPM_600c50_45.png?v=1702537586",
+"p": 1181,
+"sku": "APXF043A32",
+"at": "Spotlights",
+"f": {
+"ap-storm-400x": "c",
+"ap-storm-700x": "c",
+"ap-storm-1000c": "c",
+"ap-storm-1200x": "c",
+"ap-electro-storm-cs15": "c",
+"ap-electro-storm-xt26": "c",
+"ap-ls-300x": "c",
+"ap-ls-600x-pro": "c",
+"ap-ls-600d-pro": "c",
+"ap-ls-600c-pro-ii": "c",
+"ap-ls-1200d-pro": "c"
+}
+},
+"light-box-60x90": {
+"t": "Light Box 60x90",
+"ty": "Discontinued",
+"d": "60cm by 90cm rectangular Bowens Mount softbox",
+"i": "~files/9_LightBox6090.png?v=1699343636",
+"p": 56,
+"sku": "APA0222A30",
+"at": "Softboxes and Lanterns",
+"f": {
+"ap-storm-400x": "c",
+"ap-storm-700x": "c",
+"ap-storm-1000c": "c",
+"ap-storm-1200x": "c",
+"ap-ls-300x": "c",
+"ap-ls-600x-pro": "c",
+"ap-ls-600d-pro": "c",
+"ap-ls-600c-pro-ii": "c",
+"ap-ls-1200d-pro": "c"
+}
+},
+"quick-dome-60": {
+"t": "Quick Dome 60",
+"ty": "Light Modifier",
+"d": "60cm circular Bowens mount quick release softbox",
+"i": "~files/QuickDome60-2.png?v=1762311048",
+"p": 109,
+"sku": "AA07060383",
+"at": "Softboxes and Lanterns",
+"f": {
+"ap-storm-400x": "d",
+"ap-storm-700x": "d",
+"ap-storm-1000c": "c",
+"ap-storm-1200x": "c",
+"ap-ls-600x-pro": "c",
+"ap-ls-600d-pro": "c",
+"ap-ls-1200d-pro": "c"
+}
+},
+"light-dome-150": {
+"t": "Light Dome 150",
+"ty": "Light Modifier",
+"d": "5-foot circular Bowens Mount softbox",
+"i": "~files/Light_Dome_150_e2f4b21d-41ef-4b60-9c96-227dc92a73eb.png?v=1758598319",
+"p": 228,
+"sku": "APA0227A30",
+"at": "Softboxes and Lanterns",
+"f": {
+"ap-storm-400x": "c",
+"ap-storm-700x": "c",
+"ap-storm-1000c": "c",
+"ap-storm-1200x": "c",
+"ap-electro-storm-cs15": "c",
+"ap-electro-storm-xt26": "c",
+"ap-ls-600x-pro": "c",
+"ap-ls-600d-pro": "c",
+"ap-ls-600c-pro-ii": "c",
+"ap-ls-1200d-pro": "c"
+}
+},
+"spotlight-mount-ii-26-lens-kit": {
+"t": "Spotlight Mount II 26° Lens Kit",
+"ty": "Light Modifier",
+"d": "Ellipsoidal projection lens modifier for ProLock and Bowens mount lights up to 800W",
+"i": "~files/SpotlightMountII26_LensKit_1.png?v=1773311142",
+"p": 629,
+"sku": "AP0706019S",
+"at": "Spotlights",
+"f": {
+"ap-storm-400x": "d",
+"ap-storm-700x": "d",
+"ap-ls-300x": "c",
+"ap-ls-600x-pro": "c"
+}
+},
+"spotlight-max-19-lens-set": {
+"t": "Spotlight Max 19° Lens Kit",
+"ty": "Light Modifier",
+"d": "Spotlight Max with 19° lens",
+"i": "~files/SPM_600c19_45.png?v=1702537720",
+"p": 1181,
+"sku": "APXF043A30",
+"at": "Spotlights",
+"f": {
+"ap-storm-400x": "c",
+"ap-storm-700x": "c",
+"ap-storm-1000c": "c",
+"ap-storm-1200x": "c",
+"ap-electro-storm-cs15": "c",
+"ap-electro-storm-xt26": "c",
+"ap-ls-300x": "c",
+"ap-ls-600x-pro": "c",
+"ap-ls-600d-pro": "c",
+"ap-ls-600c-pro-ii": "c",
+"ap-ls-1200d-pro": "c"
+}
+},
+"spotlight-mount-26-lens-kit": {
+"t": "Spotlight Mount 26° Lens Kit",
+"ty": "Discontinued",
+"d": "Spotlight Mount with 26° lens",
+"i": "~files/SportlightMount-26.png?v=1764057301",
+"p": 424,
+"sku": "APJ0118A32",
+"at": "Spotlights",
+"f": {
+"ap-storm-400x": "d",
+"ap-ls-300x": "c",
+"ap-ls-600x-pro": "c",
+"ap-ls-600d-pro": "c",
+"ap-ls-600c-pro-ii": "c"
+}
+},
+"aputure-quick-release-clamp": {
+"t": "Aputure Quick Release Clamp",
+"ty": "Accessories",
+"d": "Quick release clamp for Aputure Light Storm, Nova, and STORM control boxes",
+"i": "~products/QuickReleaseClamp.png?v=1650010671",
+"p": 68,
+"sku": "AS0706007N",
+"at": "Mounting Hardware",
+"f": {
+"ap-storm-400x": "c",
+"ap-storm-700x": "c",
+"ap-storm-1000c": "c",
+"ap-storm-1200x": "c",
+"ap-storm-xt52": "c"
+}
+},
+"light-dome-iii": {
+"t": "Light Dome III",
+"ty": "Discontinued",
+"d": "3-foot circular Bowens Mount quick-folding softbox",
+"i": "~files/LightDomeIII-4_43e6573e-535d-462d-8dd4-432789c68d4f.png?v=1709888043",
+"p": 186,
+"sku": "APS0005A3E",
+"at": "Softboxes and Lanterns",
+"f": {
+"ap-storm-400x": "c",
+"ap-storm-700x": "c",
+"ap-storm-1000c": "c",
+"ap-storm-1200x": "c",
+"ap-ls-300x": "c",
+"ap-ls-600x-pro": "c",
+"ap-ls-600d-pro": "c",
+"ap-ls-600c-pro-ii": "c"
+}
+},
+"cf7-fresnel-and-barn-doors-kit": {
+"t": "CF7 Fresnel and Barn Doors Kit",
+"ty": "Light Modifier",
+"d": "7in Bowens mount fresnel with barn doors for STORM 400x",
+"i": "~files/CF7_Barndoors.png?v=1753064364",
+"p": 199,
+"sku": "AP0F055A3A",
+"at": "Fresnel Lenses",
+"f": {
+"ap-storm-400x": "d"
+}
+},
+"storm-1000c-1200x-15-reflector": {
+"t": "STORM 1000c/1200x 15° Reflector",
+"ty": "Parts",
+"d": "",
+"i": "~files/STORM_1200x_15_Reflector_1.png?v=1744877379",
+"p": 60,
+"sku": "AS0706003M",
+"at": "Reflectors",
+"f": {
+"ap-storm-400x": "c",
+"ap-storm-700x": "c",
+"ap-storm-1000c": "d",
+"ap-storm-1200x": "d"
+}
+},
+"quick-dome-90": {
+"t": "Quick Dome 90",
+"ty": "Light Modifier",
+"d": "90cm circular Bowens mount quick release softbox",
+"i": "~files/QuickDome90-2.png?v=1762311090",
+"p": 186,
+"sku": "AA07060382",
+"at": "Softboxes and Lanterns",
+"f": {
+"ap-storm-400x": "d",
+"ap-storm-700x": "d",
+"ap-storm-1000c": "c",
+"ap-storm-1200x": "c",
+"ap-electro-storm-cs15": "c",
+"ap-electro-storm-xt26": "c",
+"ap-ls-600x-pro": "c",
+"ap-ls-600d-pro": "c",
+"ap-ls-600c-pro-ii": "c",
+"ap-ls-1200d-pro": "c"
+}
+},
+"cf12-fresnel": {
+"t": "CF12 Fresnel",
+"ty": "Light Modifier",
+"d": "Compact fresnel with Bowens Mount, designed for the STORM 1000c and 1200x",
+"i": "~files/Storm1000c_CF12Fresnel-8_1.png?v=1731380737",
+"p": 639,
+"sku": "AP20334A30",
+"at": "Fresnel Lenses",
+"f": {
+"ap-storm-400x": "c",
+"ap-storm-700x": "c",
+"ap-storm-1000c": "d",
+"ap-storm-1200x": "d",
+"ap-ls-600c-pro-ii": "c",
+"ap-ls-1200d-pro": "c"
+}
+},
+"light-octadome-120": {
+"t": "Light OctaDome 120",
+"ty": "Discontinued",
+"d": "4-foot octagonal Bowens Mount softbox",
+"i": "~files/4_LightDome120.png?v=1699343359",
+"p": 109,
+"sku": "APA0226A30",
+"at": "Softboxes and Lanterns",
+"f": {
+"ap-storm-400x": "c",
+"ap-storm-700x": "c",
+"ap-storm-1000c": "c",
+"ap-storm-1200x": "c",
+"ap-ls-600x-pro": "c",
+"ap-ls-600d-pro": "c",
+"ap-ls-600c-pro-ii": "c",
+"ap-ls-1200d-pro": "c"
+}
+},
+"cf10-fresnel-and-barn-doors-kit": {
+"t": "CF10 Fresnel and Barn Doors Kit",
+"ty": "Light Modifier",
+"d": "10in Bowens Mount fresnel with barn doors for STORM 700x",
+"i": "~files/CF10Fresnel_BarnDoor_6_f73a549a-0721-419f-8343-cd6055c06a95.png?v=1760949668",
+"p": 499,
+"sku": "AA0706039T",
+"at": "Fresnel Lenses",
+"f": {
+"ap-storm-400x": "c",
+"ap-storm-700x": "d",
+"ap-ls-600x-pro": "c",
+"ap-ls-600c-pro-ii": "c"
+}
+},
+"light-box-45x45": {
+"t": "Light Box 45x45",
+"ty": "Discontinued",
+"d": "45cm by 45cm square Bowens Mount softbox",
+"i": "~files/LightBox4545-5.png?v=1699494754",
+"p": 50,
+"sku": "APS0313A30",
+"at": "Softboxes and Lanterns",
+"f": {
+"ap-storm-400x": "c",
+"ap-ls-60x": "c"
+}
+},
+"fresnel-2x": {
+"t": "Fresnel 2x",
+"ty": "Discontinued",
+"d": "5.5-inch Bowens Mount fresnel lens for Light Storm 300 series",
+"i": "~files/Fresnel2x_916936fe-09b1-43b3-b7d5-c8fbf43ccfc0.png?v=1705385975",
+"p": 101,
+"sku": "APE0120A3A",
+"at": "Fresnel Lenses",
+"f": {
+"ap-storm-400x": "c",
+"ap-ls-300x": "c"
+}
+},
+"storm-1000c-1200x-45-reflector": {
+"t": "STORM 1000c/1200x 45° Reflector",
+"ty": "Parts",
+"d": "",
+"i": "~files/STORM_1200x_45_Reflector_4.png?v=1744877211",
+"p": 100,
+"sku": "AS0706003K",
+"at": "Reflectors",
+"f": {
+"ap-storm-400x": "c",
+"ap-storm-700x": "c",
+"ap-storm-1000c": "d",
+"ap-storm-1200x": "d"
+}
+},
+"lantern-90": {
+"t": "Lantern 90",
+"ty": "Light Modifier",
+"d": "3-foot diameter omnidirectional Bowens Mount softbox",
+"i": "~files/6_Lantern90.png?v=1701664047",
+"p": 118,
+"sku": "APA0220A30",
+"at": "Softboxes and Lanterns",
+"f": {
+"ap-storm-400x": "c",
+"ap-storm-700x": "c",
+"ap-storm-1000c": "c",
+"ap-storm-1200x": "c",
+"ap-electro-storm-cs15": "c",
+"ap-electro-storm-xt26": "c",
+"ap-ls-300x": "c",
+"ap-ls-600x-pro": "c",
+"ap-ls-600d-pro": "c",
+"ap-ls-600c-pro-ii": "c",
+"ap-ls-1200d-pro": "c"
+}
+},
+"spotlight-mount-ii-50-lens-kit": {
+"t": "Spotlight Mount II 50° Lens Kit",
+"ty": "Light Modifier",
+"d": "Ellipsoidal projection lens modifier for ProLock and Bowens mount lights up to 800W",
+"i": "~files/SpotlightMountII50_LensKit_7.png?v=1773311544",
+"p": 629,
+"sku": "AP0706025L",
+"at": "Spotlights",
+"f": {
+"ap-storm-400x": "d",
+"ap-storm-700x": "d",
+"ap-ls-300x": "c",
+"ap-ls-600x-pro": "c"
+}
+},
+"spotlight-mount-ii-19-lens-kit": {
+"t": "Spotlight Mount II 19° Lens Kit",
+"ty": "Light Modifier",
+"d": "Ellipsoidal projection lens modifier for ProLock and Bowens mount lights up to 800W",
+"i": "~files/SpotlightMountII19_LensKit_1.png?v=1773311135",
+"p": 629,
+"sku": "AP0706019R",
+"at": "Spotlights",
+"f": {
+"ap-storm-400x": "d",
+"ap-storm-700x": "d",
+"ap-ls-300x": "c",
+"ap-ls-600x-pro": "c"
+}
+},
+"storm-1000c-1200x-30-reflector": {
+"t": "STORM 1000c/1200x 30° Reflector",
+"ty": "Parts",
+"d": "",
+"i": "~files/STORM_1200x_30_Reflector-1.png?v=1744877128",
+"p": 60,
+"sku": "AS0706003L",
+"at": "Reflectors",
+"f": {
+"ap-storm-400x": "c",
+"ap-storm-700x": "c",
+"ap-storm-1000c": "d",
+"ap-storm-1200x": "d"
+}
+},
+"light-dome-se": {
+"t": "Light Dome SE",
+"ty": "Discontinued",
+"d": "3-foot circular Bowens Mount softbox",
+"i": "~files/8_LightDoemSE.png?v=1699343560",
+"p": 79,
+"sku": "APA0218A30",
+"at": "Softboxes and Lanterns",
+"f": {
+"ap-storm-400x": "c",
+"ap-storm-700x": "c",
+"ap-storm-1000c": "c",
+"ap-storm-1200x": "c",
+"ap-ls-300x": "c",
+"ap-ls-600x-pro": "c",
+"ap-ls-600d-pro": "c",
+"ap-ls-600c-pro-ii": "c",
+"ap-ls-1200d-pro": "c"
+}
+},
+"space-light-90": {
+"t": "Space Light 90",
+"ty": "Light Modifier",
+"d": "90cm omnidirectional softbox for NOVA II, NOVA 9° and Bowens mount fixtures",
+"i": "~files/Aputure_Space_Light_90_Clean_x1000-1.png?v=1759893078",
+"p": 180,
+"sku": "AA04060447",
+"at": "Softboxes and Lanterns",
+"f": {
+"ap-storm-400x": "c",
+"ap-storm-700x": "c",
+"ap-storm-1000c": "c",
+"ap-storm-1200x": "c",
+"ap-electro-storm-cs15": "c",
+"ap-electro-storm-xt26": "c",
+"ap-ls-300x": "c",
+"ap-ls-600x-pro": "c",
+"ap-ls-600d-pro": "c",
+"ap-ls-600c-pro-ii": "c",
+"ap-ls-1200d-pro": "c",
+"ap-nova-ii-1x1": "d",
+"ap-nova-ii-2x1": "d",
+"ap-nova-9-2x1": "c"
+}
+},
+"storm-400x-5-pin-long-head-cable-7-5m": {
+"t": "STORM 400x 5-Pin Long Head Cable (7.5m)",
+"ty": "Accessories",
+"d": "7.5m head cable for the STORM 400x",
+"i": "~files/Aputure_STORM_400x_5pin_Extension_cable_7.5__Clean_x1000_2.png?v=1753067777",
+"p": 129,
+"sku": "AA0706032P",
+"at": "Cables",
+"f": {
+"ap-storm-400x": "d"
+}
+},
+"lantern": {
+"t": "Aputure Lantern (26 inches)",
+"ty": "Light Modifier",
+"d": "26-inch diameter omnidirectional Bowens Mount softbox",
+"i": "~files/9_Lantern.png?v=1699343514",
+"p": 75,
+"sku": "APJ0155A3E",
+"at": "Softboxes and Lanterns",
+"f": {
+"ap-storm-400x": "c",
+"ap-storm-700x": "c",
+"ap-storm-1000c": "n",
+"ap-storm-1200x": "n",
+"ap-electro-storm-cs15": "n",
+"ap-electro-storm-xt26": "n",
+"ap-ls-300x": "c",
+"ap-ls-600x-pro": "c",
+"ap-ls-600d-pro": "c",
+"ap-ls-600c-pro-ii": "c"
+}
+},
+"storm-700x-skid": {
+"t": "STORM 700x Skid",
+"ty": "Accessories",
+"d": "Skid attachment for STORM 700x",
+"i": "~files/STORM700xSkid_3_0bc4e3fe-6da7-4872-9677-9a4c74b9d107.png?v=1786352432",
+"p": 69,
+"sku": "AA07060180",
+"at": "Mounting Hardware",
+"f": {
+"ap-storm-700x": "d"
+}
+},
+"storm-700x-8-pin-cable-15m": {
+"t": "STORM 700x 8-Pin Cable (15m)",
+"ty": "Accessories",
+"d": "15m head cable for STORM 700x",
+"i": "~files/STORM700xExtendedHeadCable_15m_-1.png?v=1760949308",
+"p": 259,
+"sku": "AA0706039U",
+"at": "Cables",
+"f": {
+"ap-storm-700x": "d"
+}
+},
+"bm6825-25-reflector": {
+"t": "BM6825 25º Reflector",
+"ty": "Parts",
+"d": "25º hyper-reflector designed for the STORM 700x",
+"i": "~files/25_1.png?v=1760953439",
+"p": 60,
+"sku": "AA0706039V",
+"at": "Reflectors",
+"f": {
+"ap-storm-700x": "d"
+}
+},
+"neutrik-nac3fx-w-to-type-b-15a-ac-power-cable-6mus": {
+"t": "Neutrik® NAC3FX-W to Type-B 15A AC Power Cable-6m(US)",
+"ty": "Parts",
+"d": "",
+"i": "~files/Neutrik_NAC3FX-W_to_Type-B_AC_Power_Cable_6m.png?v=1744881657",
+"p": 45,
+"sku": "AS0700003P",
+"f": {
+"ap-storm-1000c": "c",
+"ap-storm-1200x": "c",
+"ap-nova-ii-1x1": "c",
+"ap-nova-ii-2x1": "c",
+"ap-nova-9-2x1": "c"
+}
+},
+"neutrik-power-cable-for-ls-1200d-pro-6m": {
+"t": "Neutrik Power Cable for LS 1200d Pro (6m)",
+"ty": "Parts",
+"d": "6 meter 14 gauge Neutrik PowerCON to NEMA 5-15P AC power cable for Light Storm 1200d Pro, STORM 1200x and 1000c lights",
+"i": "~files/NeutrikPowerCONCable_US_6m_793e9fc6-3362-45ff-8a01-a98d1788f2e1.png?v=1712546958",
+"p": 69,
+"sku": "APB0249A31",
+"at": "Cables",
+"f": {
+"ap-storm-1000c": "c",
+"ap-storm-1200x": "c",
+"ap-ls-1200d-pro": "d"
+}
+},
+"storm-1000c-1200x-barn-doors-adapter": {
+"t": "STORM 1000c/1200x Barn Doors Adapter",
+"ty": "Light Modifier",
+"d": "Mount CF12 Barn Doors directly to STORM 1000c and 1200x",
+"i": "~files/Storm_1000c_-1.png?v=1732032929",
+"p": 40,
+"sku": "AA0706003F",
+"at": "Barn Doors",
+"f": {
+"ap-storm-1000c": "d",
+"ap-storm-1200x": "d"
+}
+},
+"ls-1200d-four-light-bracket": {
+"t": "LS 1200d Four-Light Bracket",
+"ty": "Accessories",
+"d": "Four-light array bracket for Light Storm 1200d Pro or STORM 1200x",
+"i": "~files/LS1200dFour-LightBracket_6.png?v=1699607974",
+"p": 1200,
+"sku": "APB0249A35",
+"at": "Mounting Hardware",
+"f": {
+"ap-storm-1000c": "c",
+"ap-storm-1200x": "d",
+"ap-ls-1200d-pro": "d"
+}
+},
+"storm-1000c-1200x-skid": {
+"t": "STORM 1000c/1200x Skid",
+"ty": "Accessories",
+"d": "Skid base for STORM 1000c and 1200x",
+"i": "~files/Lamp_Head_Wide_bracket-5.png?v=1731660040",
+"p": 89,
+"sku": "AA0706003G",
+"at": "Mounting Hardware",
+"f": {
+"ap-storm-1000c": "d",
+"ap-storm-1200x": "d"
+}
+},
+"f10-barn-doors": {
+"t": "F10 Barn Doors",
+"ty": "Light Modifier",
+"d": "Barn doors for F10 Fresnel",
+"i": "~files/F10BarnDoors_5.png?v=1699342682",
+"p": 118,
+"sku": "APA0191A30",
+"at": "Barn Doors",
+"f": {
+"ap-storm-1200x": "c",
+"ap-ls-600x-pro": "c",
+"ap-ls-600d-pro": "c",
+"ap-ls-600c-pro-ii": "c",
+"ap-ls-1200d-pro": "c"
+}
+},
+"storm-cs32-skid": {
+"t": "STORM CS32 Skid",
+"ty": "Accessories",
+"d": "Skid attachment for STORM CS32",
+"i": "~files/Skid-3.2.png?v=1786347157",
+"p": 129,
+"sku": "AS0706053L",
+"at": "Mounting Hardware",
+"f": {
+"ap-storm-cs32": "d"
+}
+},
+"motorized-cf16-fresnel": {
+"t": "Motorized CF16 Fresnel",
+"ty": "Light Modifier",
+"d": "16in motorized Aputure Mount fresnel for STORM XT52",
+"i": "~files/CF16Fresnel_Barndoos_7.png?v=1756365771",
+"p": 2690,
+"sku": "AA07060370",
+"at": "Fresnel Lenses",
+"f": {
+"ap-storm-cs32": "d",
+"ap-storm-xt52": "d"
+}
+},
+"storm-cs32-air-deflector": {
+"t": "STORM CS32 Air Deflector",
+"ty": "Accessories",
+"d": "Accessory panel for redirecting exhaust air behind the CS32",
+"i": "~files/AirDeflector-2.png?v=1786342662",
+"p": 65,
+"sku": "AS0706058P",
+"at": "Softboxes and Lanterns",
+"f": {
+"ap-storm-cs32": "d"
+}
+},
+"plk28-10-pin-male-to-female-lamp-head-cable-15m": {
+"t": "PLK28 10-Pin Male to Female Lamp Head Cable (15m)",
+"ty": "Accessories",
+"d": "15m head cable for STORM CS32",
+"i": "~files/Aputure_PLK28_10-pin_Male_to_Female_Lamp_Head_Cable-15m_Clean_x1000_5.png?v=1786342365",
+"p": 750,
+"sku": "AS0706053K",
+"at": "Cables",
+"f": {
+"ap-storm-cs32": "d"
+}
+},
+"storm-parallel-beam-70": {
+"t": "STORM Parallel Beam 70",
+"ty": "Light Modifier",
+"d": "70cm Aputure Mount parallel beam modifier",
+"i": "~files/35dda35ed2b58dec9d54d5f537d9c8db_b4c4a6fa-8cc1-483a-934b-bec470b22f13.png?v=1753088789",
+"p": 2250,
+"sku": "AA0706034T",
+"at": "Reflectors",
+"f": {
+"ap-storm-cs32": "d",
+"ap-storm-xt52": "d",
+"ap-electro-storm-cs15": "c",
+"ap-electro-storm-xt26": "c"
+}
+},
+"aputure-mount-lantern-180": {
+"t": "Aputure Mount Lantern 180",
+"ty": "Light Modifier",
+"d": "180cm omnidirectional Aputure Mount softbox",
+"i": "~files/Lantern180-3-2.png?v=1786347073",
+"p": 599,
+"sku": "AA0706034R",
+"at": "Softboxes and Lanterns",
+"f": {
+"ap-storm-cs32": "d"
+}
+},
+"storm-xt52-reflector-kit": {
+"t": "STORM XT52 Reflector Kit",
+"ty": "Light Modifier",
+"d": "Narrow and wide reflector kit for the STORM XT52",
+"i": "~files/Aputure_STORM_XT52_Reflector_Kit_Clean_x1000_1_cb4833af-2aea-4e0b-8826-d435507d544a.png?v=1743409745",
+"p": 690,
+"sku": "AA0706015G",
+"at": "Reflectors",
+"f": {
+"ap-storm-cs32": "c",
+"ap-storm-xt52": "d"
+}
+},
+"aputure-mount-light-dome-150": {
+"t": "Aputure Mount Light Dome 150",
+"ty": "Light Modifier",
+"d": "150cm circular Aputure Mount softbox",
+"i": "~files/A-Mount_Light_Dome_150-02.png?v=1750902981",
+"p": 299,
+"sku": "AA0706015H",
+"at": "Softboxes and Lanterns",
+"f": {
+"ap-storm-cs32": "d",
+"ap-storm-xt52": "d",
+"ap-electro-storm-cs15": "c",
+"ap-electro-storm-xt26": "c"
+}
+},
+"aputure-mount-lantern-120": {
+"t": "Aputure Mount Lantern 120",
+"ty": "Light Modifier",
+"d": "120cm omnidirectional Aputure Mount softbox",
+"i": "~files/A-MountLantern120.png?v=1750814479",
+"p": 259,
+"sku": "AA0706015J",
+"at": "Softboxes and Lanterns",
+"f": {
+"ap-storm-cs32": "d",
+"ap-storm-xt52": "d",
+"ap-electro-storm-cs15": "c",
+"ap-electro-storm-xt26": "c"
+}
+},
+"aputure-lp-28-t455-to-bare-leads-power-input-ac-cable-1-m": {
+"t": "Aputure LP-28-T455 to Bare Leads Power Input AC Cable (1 m)",
+"ty": "Parts",
+"d": "",
+"i": "~files/AputureLP-28-T455toBareLeadsPowerInputACCable_1m_NoPlug.png?v=1767925805",
+"p": 150,
+"sku": "AS0706034X",
+"at": "Cables",
+"f": {
+"ap-storm-xt52": "d",
+"ap-electro-storm-xt26": "n"
+}
+},
+"flight-case-for-xt52-control-box": {
+"t": "Flight Case for XT52 Control Box",
+"ty": "Parts",
+"d": "",
+"i": "~files/FlightCaseforXT52ControlBox.png?v=1770347980",
+"p": 600,
+"sku": "AS010E0375",
+"at": "Cases",
+"f": {
+"ap-storm-xt52": "d"
+}
+},
+"medium-angle-reflector-for-xt52": {
+"t": "Medium-angle Reflector for XT52",
+"ty": "Parts",
+"d": "",
+"i": "~files/Medium-angleReflectorforXT52-5.png?v=1761030771",
+"p": 299,
+"sku": "AS07060351",
+"at": "Reflectors",
+"f": {
+"ap-storm-xt52": "d",
+"ap-electro-storm-cs15": "n",
+"ap-electro-storm-xt26": "n"
+}
+},
+"storm-xt52-skid": {
+"t": "STORM XT52 Skid",
+"ty": "Accessories",
+"d": "Skid attachment for STORM XT52",
+"i": "~files/STORM_XT52_Skid_2c34c738-6332-4c43-8e05-4fd4e91f4904.png?v=1786352657",
+"p": 150,
+"sku": "AA0706028V",
+"at": "Mounting Hardware",
+"f": {
+"ap-storm-xt52": "d"
+}
+},
+"storm-series-aputure-mount-protection-cover": {
+"t": "STORM Series Aputure Mount Protection Cover",
+"ty": "Parts",
+"d": "",
+"i": "~files/MountProtectionCoverforXT52.png?v=1770104965",
+"p": 60,
+"sku": "AS0706034Y",
+"f": {
+"ap-storm-xt52": "d",
+"ap-electro-storm-cs15": "n",
+"ap-electro-storm-xt26": "n"
+}
+},
+"removable-yoke-for-xt52": {
+"t": "Removable Yoke for XT52",
+"ty": "Parts",
+"d": "",
+"i": "~files/RemovableYokeforXT52_3.png?v=1768384116",
+"p": 220,
+"sku": "AS07060352",
+"f": {
+"ap-storm-xt52": "d"
+}
+},
+"y50x-2011-male-to-female-extendable-head-cable-for-storm-xt52": {
+"t": "Y50X-2011 Male to Female Extendable Head Cable for STORM XT52",
+"ty": "Accessories",
+"d": "Head cable for STORM XT52 available in 7.5m and 15m lengths",
+"i": "~files/Aputure_Y50X-2011_Male_to_Female_Extendable_Head_Cable-7.5m.png?v=1756117539",
+"p": 450,
+"sku": "AA0706015K",
+"at": "Cables",
+"f": {
+"ap-storm-xt52": "d"
+}
+},
+"storm-xt52-lamp-head": {
+"t": "STORM XT52 Lamp Head",
+"ty": "Parts",
+"d": "",
+"i": "~files/XT52lamphead.png?v=1770082245",
+"p": 7800,
+"sku": "AS0706034V",
+"f": {
+"ap-storm-xt52": "d"
+}
+},
+"electro-storm-cs15-20a-ac-power-cable-bare-ends-6m": {
+"t": "Electro Storm CS15 20A AC Power Cable (Bare Ends) (6m)",
+"ty": "Parts",
+"d": "20 amp bare ends AC power cable for Electro Storm CS15",
+"i": "~files/Electro_Storm_CS15_20A_AC_Power_Cable_Bare_Ends_6m_3.png?v=1744900274",
+"p": 59,
+"sku": "APN0307A93",
+"f": {
+"ap-electro-storm-cs15": "d",
+"ap-infinimat-4x4": "c"
+}
+},
+"narrow-angle-reflector-for-cs15-xt26": {
+"t": "Narrow-angle Reflector for CS15/XT26",
+"ty": "Light Modifier",
+"d": "Narrow reflector for Electro Storms",
+"i": "~files/CS15_Narrow.png?v=1703727650",
+"p": 192,
+"sku": "APP3738A93",
+"at": "Reflectors",
+"f": {
+"ap-electro-storm-cs15": "d",
+"ap-electro-storm-xt26": "d"
+}
+},
+"electro-storm-cs15-20a-ac-power-cable-6m": {
+"t": "Electro Storm CS15 20A AC Power Cable (6m)",
+"ty": "Parts",
+"d": "20 amp AC power cable for the Electro Storm CS15",
+"i": "~files/AputureLP-24toNEMA20APowerInputACCable-6m_US.png?v=1724137066",
+"p": 59,
+"sku": "APP0307A97",
+"at": "Cables",
+"f": {
+"ap-electro-storm-cs15": "d",
+"ap-infinimat-4x4": "c"
+}
+},
+"motorized-f14-fresnel": {
+"t": "Motorized F14 Fresnel",
+"ty": "Light Modifier",
+"d": "Motorized 14-inch Aputure Mount fresnel lens for Electro Storms",
+"i": "~files/Pre-Order_DepositforMotorizedF14Fresnel-2.png?v=1709634969",
+"p": 1338,
+"sku": "APP3738A92",
+"at": "Fresnel Lenses",
+"f": {
+"ap-electro-storm-cs15": "d",
+"ap-electro-storm-xt26": "d"
+}
+},
+"motorized-yoke-for-cs15-xt26": {
+"t": "Motorized Yoke for CS15/XT26",
+"ty": "Accessories",
+"d": "Motorized yoke for Electro Storms",
+"i": "~files/MotorizedYokeforCS15XT26-4.png?v=1702874023",
+"p": 936,
+"sku": "APP3738A91",
+"at": "Mounting Hardware",
+"f": {
+"ap-electro-storm-cs15": "d",
+"ap-electro-storm-xt26": "d"
+}
+},
+"head-cable-for-cs15-xt26": {
+"t": "Head Cable for CS15/XT26",
+"ty": "Parts",
+"d": "",
+"i": "~files/1_76a73565-ac30-4770-ac39-b7f09d0b85c5.png?v=1728989634",
+"p": 245,
+"sku": "APP3738A90",
+"f": {
+"ap-electro-storm-cs15": "d",
+"ap-electro-storm-xt26": "d"
+}
+},
+"aputure-lp-24-to-type-b-15a-power-input-ac-cable-6m": {
+"t": "Aputure LP-24 to Type-B 15A Power Input AC Cable (6m)",
+"ty": "Parts",
+"d": "15 amp LP-24 to Type-B AC power input cable for INFINIMAT 20x20, INFINIMAT 8x8, INFINIMAT 4x4, and Electro Storm CS15",
+"i": "~files/Aputure_LP-24_to_Type-B_15A_Power_Input_AC_Cable_-6m_US.png?v=1722841729",
+"p": 59,
+"sku": "APP0307A9C",
+"at": "Cables",
+"f": {
+"ap-electro-storm-cs15": "d",
+"ap-infinimat-4x4": "d"
+}
+},
+"control-box-dolly-for-cs15-xt26": {
+"t": "Control Box Dolly for CS15/XT26",
+"ty": "Parts",
+"d": "",
+"i": "~files/Control_Box_Dolly_for_CS15XT26.png?v=1744877003",
+"p": 250,
+"sku": "APP3738A9E",
+"f": {
+"ap-electro-storm-cs15": "d",
+"ap-electro-storm-xt26": "d",
+"ap-infinimat-4x4": "c"
+}
+},
+"flight-case-for-cs15-xt26": {
+"t": "Flight Case for CS15 & XT26",
+"ty": "Discontinued",
+"d": "Protective rolling flight case for Electro Storm lights",
+"i": "~files/CS15XT26Aircases-3.png?v=1716282975",
+"p": 946,
+"sku": "APP3738A9C",
+"at": "Cases",
+"f": {
+"ap-electro-storm-cs15": "d",
+"ap-electro-storm-xt26": "d"
+}
+},
+"cf16-barn-doors-adapter": {
+"t": "CF16 Barn Doors Adapter",
+"ty": "Accessories",
+"d": "Adapter for mounting CF16 Barn Doors directly on Aputure Mount fixtures",
+"i": "~files/Adapter_1.png?v=1756440329",
+"p": 150,
+"sku": "AA0706028Y",
+"at": "Barn Doors",
+"f": {
+"ap-electro-storm-cs15": "c",
+"ap-electro-storm-xt26": "c"
+}
+},
+"medium-angle-reflector-for-cs15-xt26": {
+"t": "Medium-angle Reflector for CS15/XT26",
+"ty": "Light Modifier",
+"d": "Medium reflector for Electro Storms",
+"i": "~files/XT26_Medium-transparent.png?v=1703729503",
+"p": 153,
+"sku": "APP3738A94",
+"at": "Reflectors",
+"f": {
+"ap-electro-storm-cs15": "d",
+"ap-electro-storm-xt26": "d"
+}
+},
+"wide-angle-reflector-for-cs15-xt26": {
+"t": "Wide-angle Reflector for CS15/XT26",
+"ty": "Light Modifier",
+"d": "Wide reflector for Electro Storms",
+"i": "~files/CS15_Wide-1.png?v=1703727800",
+"p": 125,
+"sku": "APP3738A95",
+"at": "Reflectors",
+"f": {
+"ap-electro-storm-cs15": "d",
+"ap-electro-storm-xt26": "d"
+}
+},
+"reflector-kit-for-cs15-xt26": {
+"t": "Reflector Kit for CS15/XT26",
+"ty": "Light Modifier",
+"d": "Reflector kit for Electro Storm lights",
+"i": "~files/CS15_XT26_Reflector_Kit.png?v=1726801304",
+"p": 439,
+"sku": "APP3738A99",
+"at": "Reflectors",
+"f": {
+"ap-electro-storm-cs15": "d",
+"ap-electro-storm-xt26": "d"
+}
+},
+"aputure-lp-28-to-bates-40a-power-input-ac-cable-6m": {
+"t": "Aputure LP-28 to Bates 40A Power Input AC Cable (6m)",
+"ty": "Parts",
+"d": "40 amp LP-28 to Bates AC power input cable for Electro Storm XT26",
+"i": "~files/Aputure_LP-28_to_Bates_40A_Power_Input_AC_Cable_6m.png?v=1744877485",
+"p": 79,
+"sku": "APP0308A95",
+"at": "Cables",
+"f": {
+"ap-electro-storm-xt26": "d"
+}
+},
+"electro-storm-xt26-15a-ac-power-cable-us": {
+"t": "Electro Storm XT26 15A AC Power Cable (US)",
+"ty": "Parts",
+"d": "15 amp AC power cable for the Electro Storm XT26",
+"i": "~files/Aputure_LP-28_to_Type-B_15A_Power_Input_AC_Cable_-6m_US.png?v=1722841729",
+"p": 59,
+"sku": "APP0308A99",
+"at": "Cables",
+"f": {
+"ap-electro-storm-xt26": "d"
+}
+},
+"electro-storm-xt26-40a-ac-power-cable-bare-ends": {
+"t": "Electro Storm XT26 40A AC Power Cable (Bare Ends)",
+"ty": "Parts",
+"d": "40 amp bare ends AC power cable for the Electro Storm XT26",
+"i": "~files/Aputure_LP-28_to_Bare_ends_40A_Power_Input_AC_Cable_6m_No_plug.png?v=1724136700",
+"p": 70,
+"sku": "APN0308A93",
+"at": "Cables",
+"f": {
+"ap-electro-storm-xt26": "c"
+}
+},
+"spotlight-mini-zoom": {
+"t": "Spotlight Mini Zoom",
+"ty": "Discontinued",
+"d": "Compact projection lens modifier for Light Storm 60 series",
+"i": "~files/AputureSpotlightMiniZoom-1.png?v=1697782369",
+"p": 424,
+"sku": "APA0168A30",
+"at": "Spotlights",
+"f": {
+"ap-ls-60x": "c"
+}
+},
+"ls-60-softbox": {
+"t": "LS 60 Softbox",
+"ty": "Discontinued",
+"d": "35cm square softbox for Light Storm 60 series",
+"i": "~products/5_3f2ecf5e-3bf8-4f90-b9e9-a0ae431187b6.png?v=1686889097",
+"p": 59,
+"sku": "APA0205A30",
+"at": "Softboxes and Lanterns",
+"f": {
+"ap-ls-60x": "c"
+}
+},
+"aputure-5-pin-male-to-female-xlr-head-cable-3m": {
+"t": "Aputure 5-Pin Male-to-Female XLR Head Cable",
+"ty": "Parts",
+"d": "5-pin XLR male to 5-pin XLR female head cable for Light Storm 300 and Nova series lights",
+"i": "~files/Aputure5PinMaletoMaleXLRforLSC300d.png?v=1705561640",
+"p": 19,
+"sku": "APP0159A30",
+"at": "Cables",
+"f": {
+"ap-ls-300x": "c"
+}
+},
+"aputure-barndoors": {
+"t": "Aputure Barn Doors",
+"ty": "Discontinued",
+"d": "Barn doors for Fresnel 2x",
+"i": "~files/BarnDoor_45.png?v=1699342373",
+"p": 50,
+"sku": "APR0117D6N",
+"at": "Barn Doors",
+"f": {
+"ap-ls-300x": "c"
+}
+},
+"bowens-mount-standard-reflector": {
+"t": "Bowens Mount Standard Reflector",
+"ty": "Parts",
+"d": "Standard Bowens Mount reflector for Light Storm series",
+"i": "~files/BowensMountStandardReflector-5.png?v=1711686047",
+"p": 29,
+"sku": "APP0047A30",
+"at": "Reflectors",
+"f": {
+"ap-ls-300x": "c",
+"ap-ls-600x-pro": "c",
+"ap-ls-600d-pro": "c"
+}
+},
+"aputure-2-bay-battery-power-station": {
+"t": "Aputure 2-Bay Battery Power Station",
+"ty": "Accessories",
+"d": "Dual-bay battery power station with regulated 48V DC output",
+"i": "~products/b58ce7b99582c961375527c3c6b27ebb_b91458e8-8834-4774-9e5e-01c6c9c8b142.png?v=1650011002",
+"p": 179,
+"sku": "APE0170A3B",
+"at": "Power Solutions",
+"f": {
+"ap-ls-300x": "c",
+"ap-ls-600x-pro": "c",
+"ap-ls-600d-pro": "c",
+"ap-ls-600c-pro-ii": "c",
+"ap-ls-1200d-pro": "c"
+}
+},
+"aputure-neutrik-powercon-cable-6m-us": {
+"t": "Aputure Neutrik PowerCon Cable 6m (US)",
+"ty": "Parts",
+"d": "6 meter 16 gauge Neutrik PowerCON to NEMA 5-15P AC power cable for Light Storm 300 and 600 series and Nova lights",
+"i": "~files/NeutrikPowerCONCable_US_6m.png?v=1705400803",
+"p": 59,
+"sku": "APP0129A30",
+"at": "Cables",
+"f": {
+"ap-ls-300x": "c",
+"ap-ls-600x-pro": "c",
+"ap-ls-600d-pro": "c",
+"ap-ls-600c-pro-ii": "c",
+"ap-infinimat-2x4": "c",
+"ap-infinimat-4x4": "c"
+}
+},
+"spotlight-mount-36-lens-kit": {
+"t": "Spotlight Mount 36° Lens Kit",
+"ty": "Discontinued",
+"d": "Spotlight Mount with 36° lens",
+"i": "~files/SportlightMount-36_640728a2-bc46-4cd4-9411-7da6f4ccb62e.png?v=1764057296",
+"p": 424,
+"sku": "APJ0118A33",
+"at": "Spotlights",
+"f": {
+"ap-ls-300x": "c",
+"ap-ls-600x-pro": "c",
+"ap-ls-600d-pro": "c",
+"ap-ls-600c-pro-ii": "c"
+}
+},
+"spotlight-mount-19-lens-kit": {
+"t": "Spotlight Mount 19° Lens Kit",
+"ty": "Discontinued",
+"d": "Spotlight Mount with 19° lens",
+"i": "~files/SpotlightMount-19.png?v=1764057304",
+"p": 212,
+"sku": "APJ0118A31",
+"at": "Spotlights",
+"f": {
+"ap-ls-300x": "c",
+"ap-ls-600x-pro": "c",
+"ap-ls-600d-pro": "c",
+"ap-ls-600c-pro-ii": "c"
+}
+},
+"space-light": {
+"t": "Space Light",
+"ty": "Light Modifier",
+"d": "Cylindrical overhead space light",
+"i": "~products/5_2_5661a1fc-050a-4263-a5c1-444076c286c4.png?v=1650331572",
+"p": 42,
+"sku": "APB047DD6J",
+"at": "Softboxes and Lanterns",
+"f": {
+"ap-ls-300x": "c",
+"ap-ls-600x-pro": "c",
+"ap-ls-600d-pro": "c",
+"ap-ls-600c-pro-ii": "c"
+}
+},
+"7-pin-weatherproof-head-cable-7-5m": {
+"t": "7-Pin Weatherproof Head Cable (7.5m)",
+"ty": "Parts",
+"d": "7-Pin Weatherproof Head Cable (7.5m) for LS 1200d Pro and LS 600c Pro",
+"i": "~files/7-PinWeatherproofHeadCable_7.5m__-3.png?v=1705378570",
+"p": 96,
+"sku": "APB0249A32",
+"at": "Cables",
+"f": {
+"ap-ls-600x-pro": "n",
+"ap-ls-600d-pro": "n",
+"ap-ls-600c-pro-ii": "c",
+"ap-ls-1200d-pro": "c"
+}
+},
+"ls-600-series-5-pin-weatherproof-head-cable": {
+"t": "LS 600 Series 5-Pin Weatherproof Head Cable",
+"ty": "Parts",
+"d": "Weatherproof 5-pin head cable for Light Storm 600 d and x series",
+"i": "~products/LS600Series5-PinWeatherproofHeadCable_7.5m.png?v=1650011154",
+"p": 59,
+"sku": "APP0126A31",
+"at": "Cables",
+"f": {
+"ap-ls-600x-pro": "c",
+"ap-ls-600d-pro": "c",
+"ap-ls-600c-pro-ii": "n"
+}
+},
+"f10-fresnel": {
+"t": "F10 Fresnel",
+"ty": "Light Modifier",
+"d": "10-inch Bowens Mount fresnel lens for Light Storm 600 and 1200 series",
+"i": "~files/F10Fresnel_a4d1744b-50a0-4c82-9027-fe8bbad93669.png?v=1705385810",
+"p": 186,
+"sku": "APA0172A30",
+"at": "Fresnel Lenses",
+"f": {
+"ap-ls-600x-pro": "c",
+"ap-ls-600d-pro": "c",
+"ap-ls-600c-pro-ii": "c",
+"ap-ls-1200d-pro": "c"
+}
+},
+"bowens-mount-hyper-reflector-narrow": {
+"t": "Bowens Mount Hyper Reflector (Narrow）",
+"ty": "Parts",
+"d": "",
+"i": "~files/Narrow1.png?v=1728988499",
+"p": 92,
+"sku": "AS0006004S",
+"at": "Reflectors",
+"f": {
+"ap-ls-1200d-pro": "c"
+}
+},
+"ls-1200d-pro-reflector-kit": {
+"t": "LS 1200d Pro Reflector Kit",
+"ty": "Light Modifier",
+"d": "3-reflector kit for Light Storm 1200d Pro",
+"i": "~files/LS1200dPro-4_82b2f1be-1981-42eb-9dfe-c50dd704b594.png?v=1700214799",
+"p": 179,
+"sku": "APB0249A33",
+"at": "Reflectors",
+"f": {
+"ap-ls-1200d-pro": "d"
+}
+},
+"nova-1x1-dome-diffuser-heavy-frost": {
+"t": "NOVA 1x1 Dome Diffuser (Heavy Frost)",
+"ty": "Light Modifier",
+"d": "Low profile omnidirectional dome modifier for NOVA II 1x1",
+"i": "~files/7_NOVA1x1DomeDiffuser_LightFrost__-2_f5027ec6-72fe-4dd3-850f-d218f0b654b7.png?v=1769561462",
+"p": 149,
+"sku": "AA04060448",
+"at": "Softboxes and Lanterns",
+"f": {
+"ap-nova-ii-1x1": "d"
+}
+},
+"nova-1x1-fabric-control-grid": {
+"t": "NOVA 1x1 Fabric Control Grid",
+"ty": "Light Modifier",
+"d": "Control grid modifier for NOVA II 1x1",
+"i": "~files/1_NOVA1x1FabricControlGrid-3.png?v=1769504902",
+"p": 35,
+"sku": "AA04060449",
+"at": "Control Grids",
+"f": {
+"ap-nova-ii-1x1": "d"
+}
+},
+"dual-quick-release-to-truss-clamp-adapter": {
+"t": "Dual Quick Release to Truss Clamp Adapter",
+"ty": "Nova II",
+"d": "Low profile truss mount for NOVA II 2x1, NOVA II 1x1, and NOVA 9° 2x1",
+"i": "~files/NOVA_II_Dual_Quick_Release_to_Truss_Clamp_Adapter-1.png?v=1766049055",
+"p": 99,
+"sku": "AA0406044C",
+"at": "Mounting Hardware",
+"f": {
+"ap-nova-ii-1x1": "d",
+"ap-nova-ii-2x1": "d",
+"ap-nova-9-2x1": "d"
+}
+},
+"nova-1x1-dome-diffuser-light-frost": {
+"t": "NOVA 1x1 Dome Diffuser (Light Frost)",
+"ty": "Light Modifier",
+"d": "Low profile omnidirectional dome modifier for NOVA II 1x1",
+"i": "~files/7_NOVA1x1DomeDiffuser_LightFrost__-2.png?v=1769508042",
+"p": 149,
+"sku": "AA04060473",
+"at": "Softboxes and Lanterns",
+"f": {
+"ap-nova-ii-1x1": "d"
+}
+},
+"rcac3f-x-ac-power-cable-6m-20a-max": {
+"t": "RCAC3F-X AC Power Cable (6m) (20A Max)",
+"ty": "Accessories",
+"d": "6 meter power cable for NOVA II and NOVA 9°",
+"i": "~files/6_20A_AC.png?v=1769419516",
+"p": 89,
+"sku": "AA04060495",
+"at": "Cables",
+"f": {
+"ap-nova-ii-1x1": "c",
+"ap-nova-ii-2x1": "c",
+"ap-nova-9-2x1": "d"
+}
+},
+"nova-1x1-softbox": {
+"t": "NOVA 1x1 Softbox",
+"ty": "Light Modifier",
+"d": "Fast deploy softbox for NOVA II 1x1",
+"i": "~files/4_NOVA1x1Softbox-5.png?v=1769505091",
+"p": 135,
+"sku": "AA0406031X",
+"at": "Softboxes and Lanterns",
+"f": {
+"ap-nova-ii-1x1": "d"
+}
+},
+"nova-2x1-3-light-yoke": {
+"t": "NOVA 2x1 3-Light Yoke",
+"ty": "Nova II",
+"d": "Rigid bracket for connecting three NOVA II 2x1 fixtures",
+"i": "~files/Aputure_NOVA_3-Light_Bracket_Clean_x1000_1.png?v=1785483894",
+"p": 990,
+"sku": "AA04060424",
+"at": "Mounting Hardware",
+"f": {
+"ap-nova-ii-2x1": "d",
+"ap-nova-9-2x1": "d"
+}
+},
+"nova-2x1-fabric-control-grid": {
+"t": "NOVA 2x1 Fabric Control Grid",
+"ty": "Light Modifier",
+"d": "Control grid modifier for NOVA II 2x1 and NOVA 9° 2x1",
+"i": "~files/NOVAII2x1FabricControlGrid.png?v=1757576508",
+"p": 65,
+"sku": "AA04060423",
+"at": "Control Grids",
+"f": {
+"ap-nova-ii-2x1": "d",
+"ap-nova-9-2x1": "c"
+}
+},
+"nova-2x1-rolling-hard-case": {
+"t": "NOVA 2x1 Rolling Hard Case",
+"ty": "Nova II",
+"d": "Protective rolling case for NOVA II 2x1 and NOVA 9° 2x1",
+"i": "~files/NOVA_II_2X1_Case-2.png?v=1761213477",
+"p": 329,
+"sku": "AA04060322",
+"at": "Cases",
+"f": {
+"ap-nova-ii-2x1": "d",
+"ap-nova-9-2x1": "d"
+}
+},
+"nova-2x1-barn-doors": {
+"t": "NOVA 2x1 Barn Doors",
+"ty": "Light Modifier",
+"d": "Barn doors for NOVA II 2x1 and NOVA 9° 2x1",
+"i": "~files/NOVAII2x1Barndoors.png?v=1757576420",
+"p": 180,
+"sku": "AA04060321",
+"at": "Barn Doors",
+"f": {
+"ap-nova-ii-2x1": "d",
+"ap-nova-9-2x1": "c"
+}
+},
+"nova-2x1-dome-diffuser-heavy-frost": {
+"t": "NOVA 2x1 Dome Diffuser (Heavy Frost)",
+"ty": "Light Modifier",
+"d": "Low profile omnidirectional dome modifier for NOVA II 2x1 and NOVA 9° 2x1",
+"i": "~files/NOVAII2x1DomeDiffuser.png?v=1757576044",
+"p": 199,
+"sku": "AA04060422",
+"at": "Softboxes and Lanterns",
+"f": {
+"ap-nova-ii-2x1": "d",
+"ap-nova-9-2x1": "c"
+}
+},
+"nova-2x1-softbox": {
+"t": "NOVA 2x1 Softbox",
+"ty": "Light Modifier",
+"d": "Fast deploy softbox for NOVA II 2x1 and NOVA 9° 2x1",
+"i": "~files/NOVAII2x1Softbox-3.png?v=1757605818",
+"p": 180,
+"sku": "AA0406031Y",
+"at": "Softboxes and Lanterns",
+"f": {
+"ap-nova-ii-2x1": "d",
+"ap-nova-9-2x1": "c"
+}
+},
+"nova-2x1-3-light-yoke-kit": {
+"t": "NOVA 2x1 3-Light Yoke Kit",
+"ty": "Nova II",
+"d": "Bracket and accessories to mount three NOVA 2x1 panels in an array",
+"i": "~files/NOVA_9_2x1_3-Light_Kit.png?v=1769500199",
+"p": 1069,
+"sku": "AG0406049C",
+"at": "Mounting Hardware",
+"f": {
+"ap-nova-ii-2x1": "c",
+"ap-nova-9-2x1": "c"
+}
+},
+"nova-2x1-dome-diffuser-light-frost": {
+"t": "NOVA 2x1 Dome Diffuser (Light Frost)",
+"ty": "Light Modifier",
+"d": "Low profile omnidirectional dome modifier for NOVA II 2x1 and NOVA 9° 2x1",
+"i": "~files/Aputure_NOVA_II_2x1_Dome_Diffuser_Clean_x1000_3.png?v=1765354573",
+"p": 199,
+"sku": "AA04050471",
+"at": "Softboxes and Lanterns",
+"f": {
+"ap-nova-9-2x1": "c"
+}
+},
+"mc-pro-bubble-diffuser": {
+"t": "MC Pro Bubble Diffuser",
+"ty": "Light Modifier",
+"d": "Bubble diffuser for MC Pro",
+"i": "~files/MCPro_1.png?v=1687256097",
+"p": 29,
+"sku": "APA0229A31",
+"at": "Softboxes and Lanterns",
+"f": {
+"ap-mc-pro": "d"
+}
+},
+"mc-pro-8-light-charging-case": {
+"t": "MC Pro 8-Light Charging Case",
+"ty": "Parts",
+"d": "Charging case for 8 MC Pros",
+"i": "~files/MCPro8LightkIT.png?v=1700208911",
+"p": 335,
+"sku": "APA0229A33",
+"at": "Power Solutions",
+"f": {
+"ap-mc-pro": "d"
+}
+},
+"metal-grid-for-mc-pro": {
+"t": "Metal Grid for MC Pro",
+"ty": "Parts",
+"d": "Metal 30º light control grid for MC Pro",
+"i": "~files/MCPROAccessories.png?v=1692957741",
+"p": 19,
+"sku": "APA0229A32",
+"f": {
+"ap-mc-pro": "d"
+}
+},
+"infinibar-1-4-20in-collapsible-tripod-base": {
+"t": "INFINIBAR 1/4-20in Collapsible Tripod Base",
+"ty": "Accessories",
+"d": "Folding tripod stand for INFINIBARs with 1/4-20in screw",
+"i": "~files/infinibarTripod-7_72f8e9b7-7a93-42fe-b23e-909ab38970f8.png?v=1717496594",
+"p": 29,
+"sku": "APT0300AXH",
+"at": "Mounting Hardware",
+"f": {
+"ap-mc-pro": "c",
+"ap-mt-pro": "c",
+"ap-infinibar-pb12": "d"
+}
+},
+"mc-pro-dome-diffuser": {
+"t": "MC Pro Dome Diffuser",
+"ty": "Parts",
+"d": "",
+"i": "~files/MCProDomeDiffuser.png?v=1772162768",
+"p": 10,
+"sku": "AS0206047B",
+"f": {
+"ap-mc-pro": "d"
+}
+},
+"1-4-screw-adapter-adsorption-parts": {
+"t": "1/4 Screw Adapter Absorption Parts",
+"ty": "Accessories",
+"d": "Magnetic plate with 1/4-20 inch screw for MT Pro",
+"i": "~products/5_24933ed6-288b-4fba-8119-eea7290c9bde.png?v=1672990426",
+"p": 25,
+"sku": "APA0202PJ3",
+"at": "Mounting Hardware",
+"f": {
+"ap-mc-pro": "c",
+"ap-mt-pro": "c",
+"ap-infinibar-pb12": "c"
+}
+},
+"flat-diffuser-for-mc-pro": {
+"t": "Flat Diffuser for MC Pro",
+"ty": "Parts",
+"d": "",
+"i": "~files/FlatDiffuserforMCPro-1.png?v=1771740977",
+"p": 7,
+"sku": "AS0206047A",
+"f": {
+"ap-mc-pro": "d"
+}
+},
+"1-4-coldshoe-ball-heads-for-mc-pro": {
+"t": "1/4\" Coldshoe Ball Heads for MC Pro",
+"ty": "Parts",
+"d": "",
+"i": "~files/PowerAdapterforLS60Series_0cc32256-077e-4bd8-98cc-b0b099c799d4.png?v=1745225239",
+"p": 10,
+"sku": "AS02060278",
+"f": {
+"ap-mc-pro": "d",
+"ap-mt-pro": "c"
+}
+},
+"aputure-active-usb-c-to-dmx-adapter": {
+"t": "Aputure Active USB-C to 5-Pin DMX In & Out Adapter",
+"ty": "Accessories",
+"d": "USB-C to 5-pin DMX adapter for Aputure lights",
+"i": "~products/2_7662f9ef-f4f2-476a-8c72-607dac6825b5.png?v=1672395381",
+"p": 35,
+"sku": "APT0011A31",
+"at": "Cables",
+"f": {
+"ap-mc-pro": "d",
+"ap-mt-pro": "d",
+"ap-infinibar-pb12": "c"
+}
+},
+"waterproof-pouch-for-the-mt-pro": {
+"t": "Waterproof Pouch For the MT Pro",
+"ty": "Accessories",
+"d": "Waterproof pouch for MT Pro",
+"i": "~products/2_75a61578-bb45-4e26-93bd-a19f05a9e64a.png?v=1672990467",
+"p": 16,
+"sku": "APA0202PJ1",
+"f": {
+"ap-mt-pro": "d"
+}
+},
+"baby-pin-adapter-to-back-clamp-for-mt-pro": {
+"t": "Baby Pin Adapter to Back Clamp For MT Pro",
+"ty": "Accessories",
+"d": "Baby pin mounting adapter for MT Pro",
+"i": "~products/4_eb0504e2-e8ff-4d91-bcd2-d9cf76697600.png?v=1677483720",
+"p": 25,
+"sku": "APA0202PJ2",
+"at": "Mounting Hardware",
+"f": {
+"ap-mt-pro": "d"
+}
+},
+"infinibar-connectors-6-way-flat-connector": {
+"t": "INFINIBAR Connectors 6-Way Flat Connector",
+"ty": "Accessories",
+"d": "6-way flat active connector for INFINIBARs",
+"i": "~files/6-WayFlat_6539097f-a2e6-4713-85ac-9ec24dc28676.png?v=1699952339",
+"p": 79,
+"sku": "APD0300A37",
+"at": "Mounting Hardware",
+"f": {
+"ap-infinibar-pb12": "d"
+}
+},
+"infinibar-48w-24v-power-adapter-kit": {
+"t": "INFINIBAR 48W (24V) Power Adapter Kit",
+"ty": "Accessories",
+"d": "48W AC power adapter kit for INFINIBARs",
+"i": "~files/INFINIBAR168W_24V_PowerAdapter_ecfa40ee-18fa-446a-b34e-a8484e94c732.png?v=1690385771",
+"p": 59,
+"sku": "APD0300A3A",
+"at": "Power Solutions",
+"f": {
+"ap-infinibar-pb12": "d"
+}
+},
+"infinibar-6-way-flat-connector-passive": {
+"t": "INFINIBAR 6-Way Flat Connector (Passive)",
+"ty": "Accessories",
+"d": "6-way flat passive connector for INFINIBARs",
+"i": "~files/infinibarConnectors-19.png?v=1717482425",
+"p": 55,
+"sku": "APC0300AXS",
+"at": "Mounting Hardware",
+"f": {
+"ap-infinibar-pb12": "d"
+}
+},
+"infinibar-connectors-hexagon-flat-connector": {
+"t": "INFINIBAR Connectors Hexagon Flat Connector",
+"ty": "Accessories",
+"d": "Set of active hexagon flat connectors for INFINIBARs",
+"i": "~files/HexagonFlat_1c57f6de-a356-41ea-a710-e53d46314c0a.png?v=1699952223",
+"p": 139,
+"sku": "APD0300A33",
+"at": "Mounting Hardware",
+"f": {
+"ap-infinibar-pb12": "d"
+}
+},
+"infinibar-connectors-square-3d-connector": {
+"t": "INFINIBAR Connectors Square 3D Connector",
+"ty": "Accessories",
+"d": "Set of active square 3D connectors for INFINIBARs",
+"i": "~files/Square3D_1e09ba45-ad76-4a4d-b514-274b08e48522.png?v=1699952300",
+"p": 99,
+"sku": "APD0300A39",
+"at": "Mounting Hardware",
+"f": {
+"ap-infinibar-pb12": "d"
+}
+},
+"infinibar-softbox-for-pb12": {
+"t": "INFINIBAR Softbox for PB12",
+"ty": "Discontinued",
+"d": "Softbox for INFINIBAR PB12",
+"i": "~products/PB12_c97aa212-9025-4045-810b-6e0378039e28.png?v=1679482346",
+"p": 109,
+"sku": "APL0300A31",
+"at": "Softboxes and Lanterns",
+"f": {
+"ap-infinibar-pb12": "d"
+}
+},
+"infinibar-connectors-triangle-3d-connector": {
+"t": "INFINIBAR Connectors Triangle 3D Connector",
+"ty": "Accessories",
+"d": "Set of active triangle 3D connectors for INFINIBARs",
+"i": "~files/Triangle3D_fdcd2923-4ed2-468f-bbf9-3cf4ade392e5.png?v=1699952320",
+"p": 89,
+"sku": "APD0300A32",
+"at": "Mounting Hardware",
+"f": {
+"ap-infinibar-pb12": "d"
+}
+},
+"infinibar-250w-24v-power-adapter-kit": {
+"t": "INFINIBAR 250W (24V) Power Adapter Kit",
+"ty": "Accessories",
+"d": "250W AC power adapter kit for INFINIBARs",
+"i": "~files/1_61339207-53cf-4f9e-9d47-11a9f7a71d21.png?v=1690385911",
+"p": 129,
+"sku": "APD0300A3C",
+"at": "Power Solutions",
+"f": {
+"ap-infinibar-pb12": "d"
+}
+},
+"infinibar-straight-connector-passive": {
+"t": "INFINIBAR Straight Connector (Passive)",
+"ty": "Accessories",
+"d": "Passive straight connector for INFINIBARs",
+"i": "~files/infinibarConnectors-47.png?v=1717483650",
+"p": 26,
+"sku": "APC0300AXP",
+"at": "Mounting Hardware",
+"f": {
+"ap-infinibar-pb12": "d"
+}
+},
+"infinibar-tilting-mounting-bracket": {
+"t": "INFINIBAR Tilting Mounting Bracket",
+"ty": "Parts",
+"d": "Set of two tilting screw-in mounting brackets for INFINIBARs",
+"i": "~files/infinibarConnectors-09_e1e096b1-eee6-46fa-a899-ad90daa2d618.png?v=1717497005",
+"p": 40,
+"sku": "APT0300AXK",
+"at": "Mounting Hardware",
+"f": {
+"ap-infinibar-pb12": "d"
+}
+},
+"infinibar-4-way-flat-connector-passive": {
+"t": "INFINIBAR 4-Way Flat Connector (Passive)",
+"ty": "Accessories",
+"d": "4-way flat connector for INFINIBARs",
+"i": "~files/infinibarConnectors-26.png?v=1717483654",
+"p": 55,
+"sku": "APC0300AXR",
+"at": "Mounting Hardware",
+"f": {
+"ap-infinibar-pb12": "d"
+}
+},
+"infinibar-connectors-hexagon-3d-connector": {
+"t": "INFINIBAR Connectors Hexagon 3D Connector",
+"ty": "Accessories",
+"d": "Set of active hexagon 3D connectors for INFINIBARs",
+"i": "~files/Hexagon3D_ca7fb13d-dd18-4fe1-b10c-022220d4b030.png?v=1699952278",
+"p": 139,
+"sku": "APD0300A34",
+"at": "Mounting Hardware",
+"f": {
+"ap-infinibar-pb12": "d"
+}
+},
+"infinibar-connectors-4-way-flat-connector": {
+"t": "INFINIBAR Connectors 4-Way Flat Connector",
+"ty": "Accessories",
+"d": "4-way flat active connector for INFINIBARs",
+"i": "~files/4-WayFlat_cbd73efb-1159-4f3e-8b89-d6b5c847a0e3.png?v=1699952357",
+"p": 79,
+"sku": "APD0300A36",
+"at": "Mounting Hardware",
+"f": {
+"ap-infinibar-pb12": "d"
+}
+},
+"infinibar-168w-24v-power-adapter-kit": {
+"t": "INFINIBAR 168W (24V) Power Adapter Kit",
+"ty": "Accessories",
+"d": "168W AC power adapter kit for INFINIBARs",
+"i": "~files/INFINIBAR250W_24V_PowerAdapter.png?v=1690385767",
+"p": 99,
+"sku": "APD0300A3B",
+"at": "Power Solutions",
+"f": {
+"ap-infinibar-pb12": "d"
+}
+},
+"infinibar-8-way-dc-power-splitter": {
+"t": "INFINIBAR 8-Way DC Power Splitter",
+"ty": "Accessories",
+"d": "8-way 5.5mm DC barrel power splitter for INFINIBARs",
+"i": "~files/INFINIBAR8-WayDCPowerSplitter_3.png?v=1717496087",
+"p": 25,
+"sku": "APW0300AX2",
+"at": "Cables",
+"f": {
+"ap-infinibar-pb12": "d"
+}
+},
+"infinibar-330w-24v-power-adapter-kit": {
+"t": "INFINIBAR 330W (24V) Power Adapter Kit",
+"ty": "Accessories",
+"d": "330W AC power adapter kit for INFINIBARs",
+"i": "~files/INFINIBAR330W_24V_PowerAdapter-1.png?v=1717464338",
+"p": 219,
+"sku": "AP40300AX6",
+"at": "Power Solutions",
+"f": {
+"ap-infinibar-pb12": "d"
+}
+},
+"infinibar-connectors-straight-connector": {
+"t": "INFINIBAR Connectors Straight Connector",
+"ty": "Parts",
+"d": "Active straight connector for INFINIBARs",
+"i": "~files/Straight_4449e636-62d4-4fd4-b108-a634185c55ca.png?v=1699953090",
+"p": 29,
+"sku": "APD0300A3E",
+"at": "Mounting Hardware",
+"f": {
+"ap-infinibar-pb12": "d"
+}
+},
+"infinibar-45-light-control-grid-for-pb12": {
+"t": "INFINIBAR 45° Light Control Grid for PB12",
+"ty": "Light Modifier",
+"d": "45° light control grid for INFINIBAR PB12",
+"i": "~products/PB12_43ca7d81-938f-460c-8631-2e00a4cb97d9.png?v=1679625365",
+"p": 99,
+"sku": "APL0300A32",
+"at": "Control Grids",
+"f": {
+"ap-infinibar-pb12": "d"
+}
+},
+"infinibar-connectors-triangle-flat-connector": {
+"t": "INFINIBAR Connectors Triangle Flat Connector",
+"ty": "Accessories",
+"d": "Set of active triangle flat connectors for INFINIBARs",
+"i": "~files/60_2_a0149973-df82-4f2f-9073-58af275770da.png?v=1699589943",
+"p": 89,
+"sku": "APD0300A31",
+"at": "Mounting Hardware",
+"f": {
+"ap-infinibar-pb12": "d"
+}
+},
+"infinibar-connectors-square-flat-connector": {
+"t": "INFINIBAR Connectors Square Flat Connector",
+"ty": "Accessories",
+"d": "Set of active square flat connectors for INFINIBARs",
+"i": "~files/SquareFlat_d928a4b7-3107-409e-a5b0-ec0af7a45732.png?v=1699952247",
+"p": 109,
+"sku": "APD0300A38",
+"at": "Mounting Hardware",
+"f": {
+"ap-infinibar-pb12": "d"
+}
+},
+"infinibar-3-way-flat-connector-passive": {
+"t": "INFINIBAR 3-Way Flat Connector (Passive)",
+"ty": "Accessories",
+"d": "Passive 3-way flat connector for INFINIBARs",
+"i": "~files/infinibarConnectors-28.png?v=1717483646",
+"p": 55,
+"sku": "APC0300AXT",
+"at": "Mounting Hardware",
+"f": {
+"ap-infinibar-pb12": "d"
+}
+},
+"infinibar-clamp": {
+"t": "INFINIBAR Clamp",
+"ty": "Accessories",
+"d": "Baby pin mounting adapter for INFINIBARs",
+"i": "~files/Clamp-2.png?v=1717750906",
+"p": 29,
+"sku": "APD0300A3D",
+"at": "Mounting Hardware",
+"f": {
+"ap-infinibar-pb12": "d"
+}
+},
+"infinibar-330w-24v-power-adapter-kit-and-extension-cables": {
+"t": "INFINIBAR 330W (24V) Power Adapter Kit and Extension Cables",
+"ty": "Accessories",
+"d": "330W AC power adapter kit for INFINIBARs with DC extension cables",
+"i": "~files/INFINIBAR330WPowerAdapterKitandExtensionCables.png?v=1717499556",
+"p": 250,
+"sku": "AP40300AXB",
+"at": "Power Solutions",
+"f": {
+"ap-infinibar-pb12": "d"
+}
+},
+"infinibar-connectors-3-way-flat-connector": {
+"t": "INFINIBAR Connectors 3-Way Flat Connector",
+"ty": "Accessories",
+"d": "3-way flat active connector for INFINIBARs",
+"i": "~files/3-WayFlat_56b399ef-c958-4def-a7a3-6a8ba2002848.png?v=1699952375",
+"p": 79,
+"sku": "APD0300A35",
+"at": "Mounting Hardware",
+"f": {
+"ap-infinibar-pb12": "d"
+}
+},
+"infinibar-battery-power-station": {
+"t": "INFINIBAR Battery Power Station",
+"ty": "Parts",
+"d": "V-mount 24V battery station for INFINIBARs",
+"i": "~files/BatterPowerStation-06.png?v=1717475117",
+"p": 135,
+"sku": "APB0300AXA",
+"at": "Power Solutions",
+"f": {
+"ap-infinibar-pb12": "d"
+}
+},
+"infinibar-pb12-4-light-rolling-hard-case": {
+"t": "INFINIBAR PB12 4-Light Rolling Hard Case",
+"ty": "Parts",
+"d": "Rolling hard case for 4 INFINIBAR PB12s and accessories",
+"i": "~files/PB12-4LightKit-01_782068c2-5d0d-475b-931e-9e5fbea4fed1.png?v=1717481329",
+"p": 145,
+"sku": "APL0300AXB",
+"at": "Cases",
+"f": {
+"ap-infinibar-pb12": "d"
+}
+},
+"infinibar-connectors-multi-light-shaping-kit": {
+"t": "INFINIBAR Connectors Multi-Light Shaping Kit",
+"ty": "Accessories",
+"d": "Kit of active shaping connectors for INFINIBARs",
+"i": "~files/Aputure_INFINIBAR_Multi-Light_Shaping_Kit_0004_x1000_c65965c9-bf15-4295-a6e5-e4270a6c5b67.png?v=1699933774",
+"p": 1390,
+"sku": "APD0300A30",
+"at": "Mounting Hardware",
+"f": {
+"ap-infinibar-pb12": "d"
+}
+},
+"aputure-infinimat-rigid-softbox-2x4": {
+"t": "Aputure INFINIMAT Rigid Softbox 2x4",
+"ty": "INFINIMAT",
+"d": "Rigid frame with interchangeable diffusion for INFINIMAT 2x4",
+"i": "~files/AputureINFINIMATRigidSoftbox2x4-2.png?v=1762271746",
+"p": 120,
+"sku": "AA05060218",
+"at": "Softboxes and Lanterns",
+"f": {
+"ap-infinimat-2x4": "d"
+}
+},
+"aputure-infinimat-15m-head-cable-1600w": {
+"t": "Aputure INFINIMAT 15m Head Cable (1600W)",
+"ty": "Parts",
+"d": "",
+"i": "~files/AputureINFINIMAT15mHeadCable_1600W.png?v=1744711486",
+"p": 690,
+"sku": "APX0039AR3",
+"at": "Cables",
+"f": {
+"ap-infinimat-2x4": "n",
+"ap-infinimat-4x4": "n"
+}
+},
+"aputure-infinimat-15m-head-cable-400w": {
+"t": "Aputure INFINIMAT 15m Head Cable (400W)",
+"ty": "Parts",
+"d": "",
+"i": "~files/INFINIMAT15mHeadCable_400W_-2.png?v=1773124396",
+"p": 270,
+"sku": "APX0039AR1",
+"at": "Cables",
+"f": {
+"ap-infinimat-2x4": "d",
+"ap-infinimat-4x4": "n"
+}
+},
+"aputure-infinimat-7-5m-head-cable-1600w": {
+"t": "Aputure INFINIMAT 7.5m Head Cable (1600W)",
+"ty": "Parts",
+"d": "",
+"i": "~files/AputureINFINIMAT7.5mHeadCable_1600W_-2.png?v=1744279614",
+"p": 460,
+"sku": "APX0039AR2",
+"at": "Cables",
+"f": {
+"ap-infinimat-2x4": "n",
+"ap-infinimat-4x4": "d"
+}
+},
+"aputure-infinimat-7-5m-head-cable-400w": {
+"t": "Aputure INFINIMAT 7.5m Head Cable (400W)",
+"ty": "Parts",
+"d": "",
+"i": "~files/AputureINFINIMAT7.5mHeadCable_400W.png?v=1744711687",
+"p": 210,
+"sku": "APX0039AR0",
+"at": "Cables",
+"f": {
+"ap-infinimat-2x4": "d",
+"ap-infinimat-4x4": "n"
+}
+},
+"aputure-infinimat-led-clear-softbox-pack-2x4": {
+"t": "Aputure INFINIMAT LED & Clear Softbox Pack 2x4",
+"ty": "INFINIMAT",
+"d": "2x4ft tunable color mat light with clear inflatable airbag (no control box)",
+"i": "~files/Aputure_INFINIMAT_LED_Clear_Softbox_Pack_Clean_x1000_25.png?v=1762272996",
+"p": 1080,
+"sku": "AP0506020M",
+"f": {
+"ap-infinimat-2x4": "d"
+}
+},
+"aputure-infinimat-control-box-400w": {
+"t": "Aputure INFINIMAT Control Box 400w",
+"ty": "",
+"d": "400W control and power box for INFINIMAT",
+"i": "~files/INFINIMAT_400W_2.png?v=1764727417",
+"p": 800,
+"at": "Power Solutions",
+"ns": 1,
+"f": {
+"ap-infinimat-2x4": "c"
+}
+},
+"aputure-infinimat-control-box-1600w-pack": {
+"t": "Aputure INFINIMAT Control Box 1600w Pack",
+"ty": "INFINIMAT",
+"d": "1,600W control and power box for INFINIMAT",
+"i": "~files/INFINIMAT_1600W_4.png?v=1762254797",
+"p": 2690,
+"sku": "APC0039AR8",
+"f": {
+"ap-infinimat-4x4": "c"
+}
+},
+"aputure-infinimat-led-clear-softbox-pack-4x4": {
+"t": "Aputure INFINIMAT LED & Clear Softbox Pack 4x4",
+"ty": "INFINIMAT",
+"d": "4x4ft tunable color mat light with clear inflatable airbag (no control box)",
+"i": "~files/Aputure_INFINIMAT_LED_Clear_Softbox_Pack_Clean_x1000_41.png?v=1762273000",
+"p": 2560,
+"sku": "AP0506020N",
+"f": {
+"ap-infinimat-4x4": "d"
+}
+},
+"aputure-infinimat-rigid-softbox-4x4": {
+"t": "Aputure INFINIMAT Rigid Softbox 4x4",
+"ty": "INFINIMAT",
+"d": "Rigid frame with interchangeable diffusion for INFINIMAT 4x4",
+"i": "~files/Aputure_INFINIMAT_Rigid_Softbox_4x4_4a11c581-c58e-4961-b16e-2a216e695d8f.png?v=1762271742",
+"p": 149,
+"sku": "AA05060219",
+"at": "Softboxes and Lanterns",
+"f": {
+"ap-infinimat-4x4": "d"
+}
+},
+"nova-p600c-control-box-1": {
+"t": "Nova P600c Control Box",
+"ty": "Parts",
+"d": "",
+"i": "~files/7_9cd60783-1a1e-4933-a782-400c89ca06ea.png?v=1794973911",
+"p": 230,
+"sku": "AS0406005P"
+},
+"aputure-lightning-clamp-to-ultra-clamp-adapter-kit": {
+"t": "Aputure Lightning Clamp to Ultra Clamp Adapter Kit",
+"ty": "Accessories",
+"d": "Adapter kit for mounting Aputure control boxes and battery power stations to stands and trusses",
+"i": "~files/clamp_02caafb6-0841-4e4c-85a8-472d6e1b3206.png?v=1794552091",
+"p": 125,
+"sku": "AS0706053H"
+},
+"nova-1x1-foldable-space-light": {
+"t": "NOVA 1x1 Foldable Space Light",
+"ty": "Light Modifier",
+"d": "63cm diameter cylindrical omnidirectional soft light modifier",
+"i": "~files/Aputure_NOVA_1x1_Foldable_Space_Light_Clean_x1000_7_0c5dc5a7-1e33-443b-a7df-a9ed0e9429fa.png?v=1794899536",
+"p": 129,
+"sku": "AA04060597"
+},
+"nova-1x1-pole-operated-yoke-with-junior-pin": {
+"t": "NOVA 1x1 Pole Operated Yoke With Junior Pin",
+"ty": "Accessories",
+"d": "Rigging accessory for mounting NOVA II 1x1 fixtures to studio lighting grids",
+"i": "~files/Aputure_NOVA_II_1x1_Clean_x1000_10.png?v=1794543001",
+"p": 419,
+"sku": "AA0406059B"
+},
+"nova-2x1-foldable-space-light": {
+"t": "NOVA 2x1 Foldable Space Light",
+"ty": "Light Modifier",
+"d": "85cm diameter cylindrical omnidirectional soft light modifier",
+"i": "~files/Aputure_NOVA_2x1_Foldable_Space_Light_Clean_x1000_12_d452c75e-22b2-4eb3-9787-7813b659a520.png?v=1794899537",
+"p": 149,
+"sku": "AA04060596"
+},
+"nova-2x1-pole-operated-yoke-with-junior-pin": {
+"t": "NOVA 2x1 Pole Operated Yoke With Junior Pin",
+"ty": "Accessories",
+"d": "Rigging accessory for mounting NOVA II 2x1 and NOVA 9° 2x1 fixtures to studio lighting grids",
+"i": "~files/Aputure_NOVA_II_2x1_Clean_x1000_21.png?v=1794542699",
+"p": 499,
+"sku": "AA0406059C"
+},
+"spotlight-mini-gel-holder": {
+"t": "Spotlight Mini Gel Holder",
+"ty": "Parts",
+"d": "",
+"i": "~files/SpotlightMountII36_LensKit_9_1.png?v=1786701331",
+"p": 20,
+"sku": "AS0706045H"
+},
+"gobo-m-size-x-10-for-spotlight-mini": {
+"t": "Gobo (M-Size) x 10 for Spotlight Mini",
+"ty": "Parts",
+"d": "",
+"i": "~files/Spotlight_Mini_19_-4_ec29fc79-cd82-485e-89a9-224dfced228c.png?v=1792747064",
+"p": 40,
+"sku": "AS0706045F"
+},
+"infinimat-inflatable-clear-softbox-w-diffusion-1x4": {
+"t": "INFINIMAT Inflatable Clear Softbox w/ Diffusion 1x4",
+"ty": "Parts",
+"d": "",
+"i": "~files/Aputure_INFINIMAT_LED_Clear_Softbox_Pack_Clean_x1000_14_c16632f6-13fe-46a4-b33b-f3a1c9dcbdf3.png?v=1788143310",
+"p": 269,
+"sku": "AA0506020W"
+},
+"bm6835-35-reflector-for-storm-700x": {
+"t": "BM6835 35° Reflector for STORM 700x",
+"ty": "Parts",
+"d": "BM6835 35° Reflector for STORM 700x",
+"i": "~files/2025.10.10700x1490.png?v=1786703907",
+"p": 60,
+"sku": "AS07060456"
+},
+"handbag-for-quick-dome-40": {
+"t": "Handbag for Quick Dome 40",
+"ty": "Parts",
+"d": "",
+"i": "~files/QuickDome40-1_a0e0df86-fc9c-498e-8243-b86072e53a3a.png?v=1790749211",
+"p": 18,
+"sku": "AS0706054M"
+},
+"storm-xt52-narrow-angle-reflector-2": {
+"t": "STORM XT52 Narrow-angle Reflector",
+"ty": "Parts",
+"d": "",
+"i": "~files/STORMXT52ReflectorKit-Narrow-1_4138a38f-529e-4507-8453-e1aff069e40d.png?v=1786612513",
+"p": 390,
+"sku": "AA0706015F"
+},
+"storm-xt52-narrow-angle-reflector-1": {
+"t": "STORM XT52 Narrow-angle Reflector",
+"ty": "Parts",
+"d": "",
+"i": "~files/STORMXT52ReflectorKit-Narrow-1_74cbec83-a7b7-4718-b718-008f266cf8cf.png?v=1786010965",
+"p": 250,
+"sku": null
+},
+"trolley-case-for-cf16-fresnel": {
+"t": "Trolley Case for CF16 Fresnel",
+"ty": "Parts",
+"d": "",
+"i": "~files/CF16Fresnel_Barndoos_11_7a3f2d33-48b3-405a-a2db-7069e9367f43.png?v=1784614960",
+"p": 290,
+"sku": "AS0706039Q"
+},
+"storm-xt52-control-box": {
+"t": "STORM XT52 Control Box",
+"ty": "Parts",
+"d": "",
+"i": "~files/Aputure_STORM_XT52_x1000_Clean_50_6729b273-233b-48ad-b449-8c54032ae218.png?v=1773886803",
+"p": 3290,
+"sku": "AS0706034U"
+},
+"spotlight-mount-ii-lens-soft-case": {
+"t": "Spotlight Mount II Lens Soft Case",
+"ty": "Parts",
+"d": "",
+"i": "~files/SpotlightMountII19_Lens_1_a8695743-0e12-4b82-90cd-9b7af25319e3.png?v=1790059059",
+"p": 69,
+"sku": "AS0706045U"
+},
+"spotlight-mount-ii-hard-case": {
+"t": "Spotlight Mount II Hard Case",
+"ty": "Parts",
+"d": "",
+"i": "~files/SpotlightMountII50_LensKit_1_d05ed4dc-ba61-48f4-8221-596373ff55bb.png?v=1786613932",
+"p": 110,
+"sku": "AS0706045Y"
+},
+"spotlight-mount-ii-body": {
+"t": "Spotlight Mount II Body",
+"ty": "Parts",
+"d": "",
+"i": "~files/SpotlightMountII36_LensKit_1_45a5469b-0af3-4ed6-aa26-986b337af1f0.png?v=1786700418",
+"p": 329,
+"sku": "AS0706045V"
+},
+"spotlight-mount-ii-gel-holder": {
+"t": "Spotlight Mount II Gel Holder",
+"ty": "Parts",
+"d": "",
+"i": "~files/SpotlightMountII36_LensKit_9_1.png?v=1786701331",
+"p": 13,
+"sku": "AS0706045X"
+},
+"spotlight-mount-ii-50-lens-only": {
+"t": "Spotlight Mount II 50° Lens (Only)",
+"ty": "Parts",
+"d": "",
+"i": "~files/SpotlightMountII50_Lens_2_12ae97c0-2222-4525-b16e-ad247e7917be.png?v=1786698170",
+"p": 199,
+"sku": "AS0706045T"
+},
+"spotlight-mount-ii-19-lens-only": {
+"t": "Spotlight Mount II 19° Lens (Only)",
+"ty": "Parts",
+"d": "",
+"i": "~files/SpotlightMountII19_Lens_3_73edc06d-521d-4ee6-9179-e15c022eb641.png?v=1786698299",
+"p": 199,
+"sku": "AS0706045S"
+},
+"spotlight-mount-ii-26-lens-only": {
+"t": "Spotlight Mount II 26° Lens (Only)",
+"ty": "Parts",
+"d": "",
+"i": "~files/SpotlightMountII26_Lens_3_28965a0f-c047-4de3-87f7-d4f36b0f7cea.png?v=1786698358",
+"p": 199,
+"sku": "AS0706045R"
+},
+"spotlight-mount-ii-36-lens-only": {
+"t": "Spotlight Mount II 36° Lens (Only)",
+"ty": "Parts",
+"d": "",
+"i": "~files/SpotlightMountII36_Lens_2_582c924f-9f49-4dd3-ae7f-85949c259660.png?v=1786698443",
+"p": 199,
+"sku": "AS0706045Q"
+},
+"gobo-holder-b-size": {
+"t": "Gobo Holder (B-Size)",
+"ty": "Parts",
+"d": "",
+"i": "~files/SpotlightMountII36_LensKit_9_1a5a7154-9509-43df-9f8f-efee4cfc6b7e.png?v=1786698646",
+"p": 13,
+"sku": "AS0706045W"
+},
+"storm-400x-hyper-reflectorspot": {
+"t": "STORM 400x Hyper Reflector(Spot)",
+"ty": "Parts",
+"d": "",
+"i": "~files/Aputure_STORM_400x_Clean_x1000_4.png?v=1786435126",
+"p": 39,
+"sku": "AA0706032Q"
+},
+"5-pin-male-to-female-cable-3m-12a": {
+"t": "5 Pin Male to Female Cable-3m-12A",
+"ty": "Parts",
+"d": "",
+"i": "~files/Aputure_STORM_400x_Clean_x1000_43.png?v=1787630453",
+"p": 80,
+"sku": "AS07060390"
+},
+"storm-400x-control-box": {
+"t": "STORM 400x Control Box",
+"ty": "Parts",
+"d": "",
+"i": "~files/STORM400xControlBox_6badace2-79f6-4054-aa24-a6ea4092130f.png?v=1786003280",
+"p": 440,
+"sku": "AS0706038X"
+},
+"cf7-fresnel-only": {
+"t": "CF7 Fresnel Only",
+"ty": "Parts",
+"d": "",
+"i": "",
+"p": 129,
+"sku": "AS0706044H"
+},
+"carrying-bag-for-cf7-fresnel-and-barn-doors-kit": {
+"t": "Carrying Bag for CF7 Fresnel and Barn Doors Kit",
+"ty": "Parts",
+"d": "",
+"i": "",
+"p": 50,
+"sku": "AS0706044G"
+},
+"storm-400x-lamp-head": {
+"t": "STORM 400x Lamp Head",
+"ty": "Parts",
+"d": "",
+"i": "~files/Aputure_STORM_400x_Clean_x1000_42.png?v=1773736170",
+"p": 549,
+"sku": "AS0706038W"
+},
+"rean-rcac3f-x-to-type-b-us-ac-power-cable-7-5a-6m": {
+"t": "REAN RCAC3F-X to Type-B (US) AC Power Cable-7.5A/6M",
+"ty": "Parts",
+"d": "",
+"i": "~files/Aputure_STORM_400x_Clean_x1000_47.png?v=1787630385",
+"p": 59,
+"sku": "AS0700038Q"
+},
+"cf7-barn-doors": {
+"t": "CF7 Barn Doors",
+"ty": "Parts",
+"d": "",
+"i": "~files/CF7-1_ea22b275-c2d7-4749-abb3-d6c77a06798c.png?v=1795594784",
+"p": 80,
+"sku": "AS07060420"
+},
+"cf10-barn-doors": {
+"t": "CF10 Barn Doors",
+"ty": "Parts",
+"d": "",
+"i": "~files/CF10Fresnel_BarnDoor_1_5e057ad8-54e8-428c-aadc-d01d00d05502.png?v=1792746822",
+"p": 99,
+"sku": "AS07060459"
+},
+"cf10-fresnel-and-barn-doors-soft-case": {
+"t": "CF10 Fresnel and Barn Doors Soft Case",
+"ty": "Parts",
+"d": "",
+"i": "~files/CF_10_Fresnel_1_b5503f56-1688-42e0-a73e-34adc379cfd1.png?v=1784686055",
+"p": 69,
+"sku": "AS0706045A"
+},
+"storm-700x-8-pin-head-cable5m": {
+"t": "STORM 700x 8-pin Head Cable(5m)",
+"ty": "Parts",
+"d": "",
+"i": "~files/STORM700x_6_ad2d5e01-cfd3-40a8-bd34-aa819eda74bb.png?v=1787629822",
+"p": 159,
+"sku": "AS0706045B"
+},
+"spotlight-mount-ii-3-lens-hard-case": {
+"t": "Spotlight Mount II 3-Lens Hard Case",
+"ty": "Accessories",
+"d": "Protective case for Spotlight Mount II lenses",
+"i": "~files/SpotlightMountII3-LensHardCase_1.png?v=1773311216",
+"p": 110,
+"sku": "AA0706025N",
+"at": "Cases",
+"r": [
+"spotlight-mount-ii-26-lens-kit",
+"spotlight-mount-ii-36-lens",
+"spotlight-mount-ii-50-lens-kit",
+"spotlight-mount-ii-26-lens",
+"spotlight-mount-ii-50-lens",
+"spotlight-mount-ii-19-lens-kit",
+"spotlight-mount-ii-36-lens-kit",
+"spotlight-mount-ii-19-lens"
+]
+},
+"gobo-b-size-x-10": {
+"t": "Gobo (B-Size) x 10",
+"ty": "Light Modifier",
+"d": "Gobo pack for Spotlight Mount II",
+"i": "~files/Aputure_Gobo_B-Sizc_x10_Clean_x1000_21.png?v=1792134200",
+"p": 69,
+"sku": "AS07060521",
+"at": "Spotlights",
+"r": [
+"spotlight-mount-ii-36-lens-kit",
+"spotlight-mount-ii-26-lens-kit",
+"spotlight-mount-ii-19-lens-kit",
+"spotlight-mount-ii-50-lens-kit"
+]
+},
+"spotlight-mount-ii-50-lens": {
+"t": "Spotlight Mount II 50° Lens",
+"ty": "Light Modifier",
+"d": "Wide beam lens accessory for Spotlight Mount II",
+"i": "~files/SpotlightMountII50_Lens_2.png?v=1773311423",
+"p": 299,
+"sku": "AA0706025K",
+"at": "Spotlights",
+"r": [
+"spotlight-mount-ii-19-lens-kit",
+"spotlight-mount-ii-36-lens-kit",
+"spotlight-mount-ii-50-lens-kit",
+"spotlight-mount-ii-3-lens-hard-case",
+"spotlight-mount-ii-26-lens-kit"
+]
+},
+"spotlight-mount-ii-36-lens": {
+"t": "Spotlight Mount II 36° Lens",
+"ty": "Light Modifier",
+"d": "Medium projection lens for Spotlight Mount II",
+"i": "~files/SpotlightMountII36_Lens_2.png?v=1773311424",
+"p": 299,
+"sku": "AP0706019W",
+"at": "Spotlights",
+"r": [
+"spotlight-mount-ii-26-lens-kit",
+"spotlight-mount-ii-3-lens-hard-case",
+"spotlight-mount-ii-19-lens-kit",
+"spotlight-mount-ii-50-lens-kit",
+"spotlight-mount-ii-36-lens-kit"
+]
+},
+"spotlight-mount-ii-26-lens": {
+"t": "Spotlight Mount II 26° Lens",
+"ty": "Light Modifier",
+"d": "Tight-medium projection lens for Spotlight Mount II",
+"i": "~files/SpotlightMountII26_Lens_3.png?v=1773311424",
+"p": 299,
+"sku": "AP0706019V",
+"at": "Spotlights",
+"r": [
+"spotlight-mount-ii-26-lens-kit",
+"spotlight-mount-ii-3-lens-hard-case",
+"spotlight-mount-ii-50-lens-kit",
+"spotlight-mount-ii-19-lens-kit",
+"spotlight-mount-ii-36-lens-kit"
+]
+},
+"spotlight-mount-ii-19-lens": {
+"t": "Spotlight Mount II 19° Lens",
+"ty": "Light Modifier",
+"d": "Tight projection lens for Spotlight Mount II",
+"i": "~files/SpotlightMountII19_Lens_3.png?v=1773311544",
+"p": 299,
+"sku": "AP0706019U",
+"at": "Spotlights",
+"r": [
+"spotlight-mount-ii-50-lens-kit",
+"spotlight-mount-ii-19-lens-kit",
+"spotlight-mount-ii-36-lens-kit",
+"spotlight-mount-ii-3-lens-hard-case",
+"spotlight-mount-ii-26-lens-kit"
+]
+},
+"storm-xt52-wide-angle-reflector": {
+"t": "STORM XT52 Wide-angle Reflector",
+"ty": "Parts",
+"d": "",
+"i": "~files/STORMXT52ReflectorKit-Wide_f1e8829e-c3dc-4bfb-9699-0de63cb794dd.png?v=1786010787",
+"p": 250,
+"sku": "AA0706015E"
+},
+"storm-700x-rolling-soft-case": {
+"t": "STORM 700x Rolling Soft Case",
+"ty": "Parts",
+"d": "",
+"i": "~files/Aputure_STORM_700xcase_509391ea-37c5-4f29-9a1d-da116a1d50e3.png?v=1784714116",
+"p": 159,
+"sku": "AS07060457"
+},
+"storm-700x-control-box": {
+"t": "STORM 700x Control Box",
+"ty": "Parts",
+"d": "",
+"i": "~files/Aputure_STORM_700xcontrolbox_ce14a1ba-7a6c-45e0-a48c-4b6f0ff4794e.png?v=1784715133",
+"p": 680,
+"sku": "AS07060455"
+},
+"storm-700x-lamp-head": {
+"t": "STORM 700x Lamp Head",
+"ty": "Parts",
+"d": "",
+"i": "~files/Aputure_STORM_700x_lamphead.png?v=1784715918",
+"p": 850,
+"sku": "AS07060454"
+},
+"rean-rcac3f-x-to-type-busac-power-cable-15a-6m": {
+"t": "REAN RCAC3F-X to Type-B(US)AC Power Cable-15A/6M",
+"ty": "Parts",
+"d": "",
+"i": "~files/Aputure_STORM_700x_Clean_x1000_136.png?v=1787630309",
+"p": 59,
+"sku": "AS07000480"
+},
+"cs15-xt26-2-way-dc-power-splitter": {
+"t": "CS15/XT26 2-Way DC Power Splitter",
+"ty": "Parts",
+"d": "",
+"i": "~files/CS15_XT262-WayDCPowerSplitter-2.png?v=1773718438",
+"p": 179,
+"sku": "APP3738A9K"
+},
+"retaining-ring-assembly-for-spotlight-mount": {
+"t": "Retaining Ring Assembly for Spotlight Mount",
+"ty": "Parts",
+"d": "",
+"i": "~files/RetainingRingAssemblyforspotlightMount.png?v=1771741044",
+"p": 19,
+"sku": "AS0006047C"
+},
+"metal-adhesive-mounting-pads-for-mc-pro": {
+"t": "Metal Adhesive Mounting Pads for MC Pro",
+"ty": "Parts",
+"d": "",
+"i": "~files/MetalAdhesiveMountingPadsforMCPro.png?v=1771741094",
+"p": 8,
+"sku": "AS02060479"
+},
+"adjustment-knob-for-mc-pro": {
+"t": "Adjustment Knob for MC Pro",
+"ty": "Parts",
+"d": "",
+"i": "~files/AdjustmentKnobforMCPro-1.png?v=1771741130",
+"p": 3,
+"sku": "AS02060478"
+},
+"aputure-infinimat-inflatable-clear-softbox-w-diffusion-2x4": {
+"t": "Aputure INFINIMAT Inflatable Clear Softbox w/ Diffusion 2x4",
+"ty": "Parts",
+"d": "",
+"i": "~files/AputureINFINIMATInflatableClearSoftboxwDiffusion2x4_-1.png?v=1773023189",
+"p": 335,
+"sku": "AA0506020X"
+},
+"aputure-infinimat-inflatable-clear-softbox-w-diffusion-4x4": {
+"t": "Aputure INFINIMAT Inflatable Clear Softbox w/ Diffusion 4x4",
+"ty": "Parts",
+"d": "",
+"i": "~files/AputureINFINIMATInflatableClearSoftboxwDiffusion4x4-1.png?v=1773023449",
+"p": 440,
+"sku": "AA0506020Y"
+},
+"nova-1x1-rolling-hard-case": {
+"t": "NOVA 1x1 Rolling Hard Case",
+"ty": "Nova II",
+"d": "Protective rolling case for NOVA II 1x1",
+"i": "~files/2_NOVA1x1RollingHardCase.png?v=1769504935",
+"p": 239,
+"sku": "AA04060323"
+},
+"nova-1x1-barn-doors": {
+"t": "NOVA 1x1 Barn Doors",
+"ty": "Light Modifier",
+"d": "Barn doors for NOVA II 1x1",
+"i": "~files/3_NOVA1x1BarnDoors.png?v=1769504962",
+"p": 155,
+"sku": "AA04060320"
+},
+"aputure-infinimat-control-box-400w-pack": {
+"t": "Aputure INFINIMAT Control Box 400w Pack",
+"ty": "INFINIMAT",
+"d": "400W control and power box for INFINIMAT",
+"i": "~files/INFINIMAT_400W_2_382491aa-12cd-489a-ab82-5f01bf07bbf8.png?v=1764727204",
+"p": 950,
+"sku": "APC0039AR2",
+"r": [
+"aputure-infinimat-15m-head-cable-1600w",
+"aputure-infinimat-15m-head-cable-400w",
+"sidus-four",
+"aputure-infinimat-7-5m-head-cable-400w",
+"aputure-infinimat-7-5m-head-cable-1600w",
+"sidus-one"
+]
+},
+"storm-400x-carrying-bag": {
+"t": "STORM 400x Carrying Bag",
+"ty": "Parts",
+"d": "",
+"i": "~files/STORM_400x_Carrying_Bag_Clean_2.png?v=1763368398",
+"p": 99,
+"sku": "AS07060393"
+},
+"35-reflector-for-storm-400x": {
+"t": "35° Reflector for STORM 400x",
+"ty": "Parts",
+"d": "35° Reflector for STORM 400x",
+"i": "~files/35_ReflectorforSTORM_400x_Clean_1.png?v=1763366517",
+"p": 39,
+"sku": "AS07060391"
+},
+"aputure-infinimat-rigid-softbox-1x4": {
+"t": "Aputure INFINIMAT Rigid Softbox 1x4",
+"ty": "INFINIMAT",
+"d": "Rigid frame with interchangeable diffusion for INFINIMAT 1x4",
+"i": "~files/AputureINFINIMATRigidSoftbox1x4.png?v=1762271752",
+"p": 99,
+"sku": "AA05060217",
+"at": "Softboxes and Lanterns",
+"r": [
+"aputure-infinimat-1x4-with-clear-softbox"
+]
+},
+"aputure-infinimat-rigid-softbox-1x2": {
+"t": "Aputure INFINIMAT Rigid Softbox 1x2",
+"ty": "INFINIMAT",
+"d": "Rigid frame with interchangeable diffusion for INFINIMAT 1x2",
+"i": "~files/AputureINFINIMATRigidSoftbox1x2-1_a5dcb130-a0b4-4346-87b6-2a23f4802b5e.png?v=1762271732",
+"p": 80,
+"sku": "AA05060216",
+"at": "Softboxes and Lanterns",
+"r": [
+"aputure-infinimat-1x2-with-clear-softbox"
+]
+},
+"aputure-infinimat-led-clear-softbox-pack-8x8": {
+"t": "Aputure INFINIMAT LED & Clear Softbox Pack 8x8",
+"ty": "INFINIMAT",
+"d": "8x8ft tunable color mat light with clear inflatable airbag (no control box)",
+"i": "~files/Aputure_INFINIMAT_LED_Clear_Softbox_Pack_8x8_Clean_x1000_3.png?v=1762249933",
+"p": 13200,
+"sku": "AP0500020R",
+"r": [
+"aputure-infinimat-15m-head-cable-1600w",
+"aputure-infinimat-7-5m-head-cable-1600w",
+"aputure-infinimat-8x8-with-clear-softbox",
+"aputure-infinimat-control-box-1600w-pack"
+]
+},
+"aputure-infinimat-led-clear-softbox-pack-1x4": {
+"t": "Aputure INFINIMAT LED & Clear Softbox Pack 1x4",
+"ty": "INFINIMAT",
+"d": "1x4ft tunable color mat light with clear inflatable airbag (no control box)",
+"i": "~files/Aputure_INFINIMAT_LED_Clear_Softbox_Pack_Clean_x1000_33.png?v=1762272985",
+"p": 880,
+"sku": "AP0506020L",
+"r": [
+"aputure-infinimat-1x4-with-clear-softbox",
+"aputure-infinimat-control-box-400w",
+"aputure-infinimat-7-5m-head-cable-400w",
+"aputure-infinimat-15m-head-cable-400w"
+]
+},
+"aputure-infinimat-led-clear-softbox-pack-1x2": {
+"t": "Aputure INFINIMAT LED & Clear Softbox Pack 1x2",
+"ty": "INFINIMAT",
+"d": "1x2ft tunable color mat light with clear inflatable airbag (no control box)",
+"i": "~files/Aputure_INFINIMAT_LED_Clear_Softbox_Pack_Clean_x1000_4.png?v=1762272991",
+"p": 680,
+"sku": "AP0506020K",
+"r": [
+"aputure-infinimat-control-box-400w",
+"aputure-infinimat-1x2-with-clear-softbox",
+"aputure-infinimat-15m-head-cable-400w",
+"aputure-infinimat-7-5m-head-cable-400w"
+]
+},
+"flight-case-for-xt52-lamp-head": {
+"t": "Flight Case for XT52 Lamp Head",
+"ty": "Parts",
+"d": "",
+"i": "~files/FlightCaseforXT52LampHead.png?v=1770348080",
+"p": 450,
+"sku": "AS01060376"
+},
+"storm-80c-power-adapter-holder": {
+"t": "Storm 80c Power Adapter Holder",
+"ty": "Parts",
+"d": "",
+"i": "~files/Storm80cPowerAdapterHolder_4.png?v=1761288897",
+"p": 16,
+"sku": "AS0706041W"
+},
+"cf16-fresnel-manual-focus-cover": {
+"t": "CF16 Fresnel Manual Focus Cover",
+"ty": "Accessories",
+"d": "Cover for CF16 Fresnel motor cutout",
+"i": "~files/CF16_Fresnel_Manual_Focus_Cover-5.png?v=1757402513",
+"p": 70,
+"sku": "AA0706041V",
+"at": "Fresnel Lenses",
+"r": [
+"motorized-cf16-fresnel"
+]
+},
+"rolling-case-for-infinimat-softbox-pack-4x4": {
+"t": "Rolling Case for INFINIMAT & Softbox Pack 4'×4'",
+"ty": "Parts",
+"d": "",
+"i": "~files/INFINIMAT4x4-06.png?v=1754290427",
+"p": 200,
+"sku": "AS0506035U"
+},
+"ratcheting-disk-brake-handle-for-300-series": {
+"t": "Ratcheting Disk Brake Handle for 300 Series",
+"ty": "Parts",
+"d": "",
+"i": "~files/300_2.png?v=1754287832",
+"p": 15,
+"sku": "AS0006005D"
+},
+"rolling-carrying-case-for-ls-600d-ls-600d-pro-ls-600x-pro-ls-600c-pro": {
+"t": "Rolling Carrying Case For LS 600d/LS 600d Pro/LS 600x Pro/ LS 600c Pro",
+"ty": "Parts",
+"d": "",
+"i": "~files/RollingCarryingCaseforLs600d_600dxcPro_7f310ecd-fd00-4a83-b989-5b52612186af.png?v=1744715942",
+"p": 146,
+"sku": "AS0006028G"
+},
+"ratcheting-disk-brake-handle-for-ls-600-series": {
+"t": "Ratcheting Disk Brake Handle for LS 600 Series",
+"ty": "Parts",
+"d": "",
+"i": "~files/RatchetingDiskBrakeHandlefor600Series.png?v=1747645940",
+"p": 16,
+"sku": "AS00060050"
+},
+"bowens-mount-adapter-for-light-dome-se": {
+"t": "Bowens Mount Adapter for Light Dome SE",
+"ty": "Parts",
+"d": "",
+"i": "~files/BowensMountAdapterforLightDomeSE_1.png?v=1745998142",
+"p": 35,
+"sku": "MS00060241"
+},
+"power-adaper-for-mc-4-light-wireless-charging-case": {
+"t": "Power Adapter For MC 4-light Wireless Charging Case",
+"ty": "Parts",
+"d": "",
+"i": "~files/PowerAdaperForMC4-lightWirelessChargingCase.png?v=1745998114",
+"p": 70,
+"sku": "MS0206027G"
+},
+"carrying-bag-for-light-dome-iii": {
+"t": "Carrying Bag For Light Dome III",
+"ty": "Parts",
+"d": "",
+"i": "~files/CarryingBagForLightDomeIII.png?v=1745224686",
+"p": 16,
+"sku": "AS0806027W"
+},
+"tilt-knob-for-ls-60-series": {
+"t": "Tilt Knob for LS 60 Series",
+"ty": "Parts",
+"d": "",
+"i": "~files/TiltKnobforLS60Series_2.png?v=1745486552",
+"p": 4,
+"sku": "AS00060291"
+},
+"ratcheting-disk-brake-handle-for-spotlight-mount": {
+"t": "Ratcheting Disk Brake Handle  for Spotlight Mount",
+"ty": "Parts",
+"d": "",
+"i": "~files/RatchetingDiskBrakeHandleforSpotlightMount_2.png?v=1745489028",
+"p": 15,
+"sku": "AS0806027R"
+},
+"coldshoe-ball-head-for-mc": {
+"t": "Coldshoe Ball Head for MC",
+"ty": "Parts",
+"d": "",
+"i": "~files/ColdshoeBallheadforMC.png?v=1745225384",
+"p": 12,
+"sku": "AS0206028L"
+},
+"locking-focus-knob-for-spotlight-mount": {
+"t": "Locking Focus Knob for Spotlight Mount",
+"ty": "Parts",
+"d": "",
+"i": "~files/LockingFocusKnobforSpotlightMount_2.png?v=1745319435",
+"p": 4,
+"sku": "AS0806027Q"
+},
+"case-for-spotlight-mount": {
+"t": "Case for Spotlight Mount",
+"ty": "Parts",
+"d": "",
+"i": "~files/Case_for_Spotlight_Mount-2.png?v=1745327514",
+"p": 69,
+"sku": "AS0806027P"
+},
+"gel-frame-for-spotlight-mount": {
+"t": "Gel Frame for Spotlight Mount",
+"ty": "Parts",
+"d": "",
+"i": "~files/GelFrameforSpotlightMount.png?v=1745225177",
+"p": 10,
+"sku": "AS0806027N"
+},
+"gobo-holder-for-spotlight-mount": {
+"t": "Gobo Holder for Spotlight Mount",
+"ty": "Parts",
+"d": "",
+"i": "~files/GoboHolderforSpotlightMount.png?v=1745225154",
+"p": 12,
+"sku": "AS0806027M"
+},
+"lantern-90-carrying-bag": {
+"t": "Lantern 90 Carrying Bag",
+"ty": "Parts",
+"d": "",
+"i": "~files/Lantern90CarryingBag.png?v=1745226660",
+"p": 19,
+"sku": "AS0806026V"
+},
+"lantern-90-fabric-barn-doors": {
+"t": "Lantern 90 Fabric Barn Doors",
+"ty": "Parts",
+"d": "",
+"i": "~files/Lantern90FabricBarnDoors_2.png?v=1745310484",
+"p": 25,
+"sku": "AS0806026U"
+},
+"lantern-90-diffusion": {
+"t": "Lantern 90 Diffusion",
+"ty": "Parts",
+"d": "",
+"i": "~files/Lantern_90_Diffusion_1.png?v=1745319626",
+"p": 30,
+"sku": "AS0806026T"
+},
+"aputure-lantern-26-inches-carrying-bag": {
+"t": "Aputure Lantern (26 inches) Carrying Bag",
+"ty": "Parts",
+"d": "",
+"i": "~files/AputureLanternCarryingBag.png?v=1745226635",
+"p": 15,
+"sku": "AS0806026S"
+},
+"aputure-lantern-26-inches-diffusion": {
+"t": "Aputure Lantern (26 inches) Diffusion",
+"ty": "Parts",
+"d": "",
+"i": "~files/lantern-4.png?v=1745319660",
+"p": 19,
+"sku": "AS0806026R"
+},
+"light-box-45x45-fabric-light-control-grid": {
+"t": "Light Box 45x45 Fabric Light Control Grid",
+"ty": "Parts",
+"d": "",
+"i": "~files/PowerAdapterforLS60Series_404ff922-b9f7-49d3-b4e3-674f6ef3a1e4.png?v=1745399919",
+"p": 10,
+"sku": "AS0806031W"
+},
+"light-box-45x45-front-fabric-diffusion-2-5-stop": {
+"t": "Light Box 45x45 Front Fabric Diffusion (2.5 Stop)",
+"ty": "Parts",
+"d": "",
+"i": "~files/amaranLightBox4545_1.png?v=1745399530",
+"p": 20,
+"sku": "AS0806031V"
+},
+"light-box-45x45-front-fabric-diffusion-1-5-stop": {
+"t": "Light Box 45x45 Front Fabric Diffusion (1.5 Stop)",
+"ty": "Parts",
+"d": "",
+"i": "~files/amaranLightBox4545_1.png?v=1745399530",
+"p": 10,
+"sku": "AS0806031U"
+},
+"light-box-6090-fabric-light-control-grid": {
+"t": "Light Box 6090 Fabric Light Control Grid",
+"ty": "Parts",
+"d": "",
+"i": "~files/amaranLightBox6090_5.png?v=1745310778",
+"p": 20,
+"sku": "AS0806031T"
+},
+"light-box-6090-front-fabric-diffusion-2-5-stop": {
+"t": "Light Box 6090 Front Fabric Diffusion (2.5 Stop)",
+"ty": "Parts",
+"d": "",
+"i": "~files/amaranLightBox6090_10.png?v=1745319706",
+"p": 5,
+"sku": "AS0806031S"
+},
+"light-box-6090-front-fabric-diffusion-1-5-stop": {
+"t": "Light Box 6090 Front Fabric Diffusion (1.5 Stop)",
+"ty": "Parts",
+"d": "",
+"i": "~files/amaranLightBox6090_10.png?v=1745319706",
+"p": 5,
+"sku": "AS0806031R"
+},
+"light-box-6090-inside-fabric-diffusion": {
+"t": "Light Box 6090 Inside Fabric Diffusion",
+"ty": "Parts",
+"d": "",
+"i": "~files/LightBox6090InsideFabricDiffusion_1.png?v=1745324610",
+"p": 3,
+"sku": "AS0806031Q"
+},
+"light-box-30120-fabric-light-control-grid": {
+"t": "Light Box 30120 Fabric Light Control Grid",
+"ty": "Parts",
+"d": "",
+"i": "~files/LightBox30x120-4.png?v=1745310866",
+"p": 20,
+"sku": "AS0806031P"
+},
+"light-box-30120-front-fabric-diffusion-2-5-stop": {
+"t": "Light Box 30120 Front Fabric Diffusion (2.5 Stop)",
+"ty": "Parts",
+"d": "",
+"i": "~files/L_ightBox30120-1.png?v=1745319809",
+"p": 5,
+"sku": "AS0806031N"
+},
+"light-box-30120-front-fabric-diffusion-1-5-stop": {
+"t": "Light Box 30120 Front Fabric Diffusion (1.5 Stop)",
+"ty": "Parts",
+"d": "",
+"i": "~files/L_ightBox30120-1.png?v=1745319809",
+"p": 5,
+"sku": "AS0806031M"
+},
+"light-box-30120-inside-fabric-diffusion": {
+"t": "Light Box 30120 Inside Fabric Diffusion",
+"ty": "Parts",
+"d": "",
+"i": "~files/LightBox30120InsideFabricDiffusion-2.png?v=1745322807",
+"p": 3,
+"sku": "AS0806031L"
+},
+"carrying-bag-for-light-dome-150": {
+"t": "Carrying Bag For Light Dome 150",
+"ty": "Parts",
+"d": "",
+"i": "~files/CarryingBagForLightDome150.png?v=1745224955",
+"p": 25,
+"sku": "AS0806027L"
+},
+"front-fabric-diffusion-2-5-stop-for-light-dome-150": {
+"t": "Front Fabric Diffusion (2.5 Stop) For Light Dome 150",
+"ty": "Parts",
+"d": "",
+"i": "~files/LightDome150-1_a8751c27-c5ae-442e-998f-0b01a31d29d9.png?v=1745325052",
+"p": 15,
+"sku": "AS0806027K"
+},
+"front-fabric-diffusion-1-5-stop-for-light-dome-150": {
+"t": "Front Fabric Diffusion (1.5 Stop) For Light Dome 150",
+"ty": "Parts",
+"d": "",
+"i": "~files/LightDome150-1_a8751c27-c5ae-442e-998f-0b01a31d29d9.png?v=1745325052",
+"p": 15,
+"sku": "AS0806027J"
+},
+"fabric-light-control-grid-for-light-dome-150": {
+"t": "Fabric Light Control Grid For Light Dome 150",
+"ty": "Parts",
+"d": "",
+"i": "~files/1_6dcda4dd-d925-4ff9-9d60-e9f711731273.png?v=1745310962",
+"p": 50,
+"sku": "AS0806027H"
+},
+"inner-baffle-diffusion-for-light-dome-mini-se": {
+"t": "Inner Baffle Diffusion For Light Dome mini SE",
+"ty": "Parts",
+"d": "",
+"i": "~files/amaranLightDomeMiniSE-2_2.png?v=1745324022",
+"p": 4,
+"sku": "AS0806028B"
+},
+"1-5-stop-diffusion-cloth-for-light-dome-mini-se": {
+"t": "1.5 Stop Diffusion Cloth For Light Dome mini SE",
+"ty": "Parts",
+"d": "",
+"i": "~files/AputureamaranLightDomeMiniSE-1_7bd0c49d-0e08-408f-a9aa-e6985170f73a.png?v=1745323870",
+"p": 5,
+"sku": "AS0806028A"
+},
+"outside-diffuser-2-2-5-stop-for-light-dome-se": {
+"t": "Outside Diffuser 2 (2.5 Stop) For Light Dome SE",
+"ty": "Parts",
+"d": "",
+"i": "~files/LightDomese-09.png?v=1745320034",
+"p": 6,
+"sku": "AS0806028P"
+},
+"outside-diffuser-1-1-5-stop-for-light-dome-se": {
+"t": "Outside Diffuser 1 (1.5 Stop) For Light Dome SE",
+"ty": "Parts",
+"d": "",
+"i": "~files/LightDomese-09.png?v=1745320034",
+"p": 6,
+"sku": "AS0806028N"
+},
+"light-dome-se-grid": {
+"t": "Light Dome SE Grid",
+"ty": "Parts",
+"d": "",
+"i": "~files/LightDomese-4.png?v=1745311006",
+"p": 29,
+"sku": "AS0806028M"
+},
+"light-dome-ii-mini-ii-gel-holder": {
+"t": "Light Dome II / Mini II Gel Holder",
+"ty": "Parts",
+"d": "",
+"i": "~files/LightDomeIIMiniIIGelHolder_1.png?v=1745224896",
+"p": 20,
+"sku": "AS08060289"
+},
+"light-dome-mini-ii-inside-diffuser": {
+"t": "Light Dome Mini II Inside Diffuser",
+"ty": "Parts",
+"d": "",
+"i": "~files/BaffleDiffusion_d8570001-ea87-47c8-af56-e37e887ee24c.png?v=1745325658",
+"p": 5,
+"sku": "AS08060288"
+},
+"light-dome-mini-ii-outside-diffuser-1": {
+"t": "Light Dome Mini II Outside Diffuser",
+"ty": "Parts",
+"d": "",
+"i": "~files/LightDomeMiniIIOutsideDiffuser_1.png?v=1745321327",
+"p": 8,
+"sku": "AS08060287"
+},
+"light-dome-mini-ii-grid": {
+"t": "Light Dome Mini II Grid",
+"ty": "Parts",
+"d": "",
+"i": "~files/LightDomeMiniIIGrid_1.png?v=1745226449",
+"p": 25,
+"sku": "AS08060286"
+},
+"light-dome-mini-iii-grid": {
+"t": "Light Dome Mini III Grid",
+"ty": "Parts",
+"d": "",
+"i": "~files/LightDomeMiniIIIGrid-2.png?v=1745311085",
+"p": 25,
+"sku": "AS08060285"
+},
+"gold-and-silver-flakes-for-light-dome-mini-iii": {
+"t": "Gold and Silver Flakes For Light Dome Mini III",
+"ty": "Parts",
+"d": "",
+"i": "~files/Gold_And_Silver_Flakes_For_Light_Dome_Mini_III-2.png?v=1745326456",
+"p": 5,
+"sku": "AS08060284"
+},
+"baffle-diffusion-for-light-dome-mini-iii": {
+"t": "Baffle Diffusion For Light Dome Mini III",
+"ty": "Parts",
+"d": "",
+"i": "~files/Light_Dome_Mini_III.png?v=1745382989",
+"p": 8,
+"sku": "AS08060283"
+},
+"light-dome-ii-bag": {
+"t": "Light Dome II Bag",
+"ty": "Parts",
+"d": "",
+"i": "~files/LightDomeIIBag.png?v=1745224788",
+"p": 15,
+"sku": "AS08060282"
+},
+"inside-diffuser-for-light-dome-ii": {
+"t": "Inside Diffuser For Light Dome II",
+"ty": "Parts",
+"d": "",
+"i": "~files/InsideDiffuserForLightDomeII-2.png?v=1745323326",
+"p": 3,
+"sku": "AS08060281"
+},
+"outside-diffuser-2-2-5-stop-for-light-dome-ii": {
+"t": "Outside Diffuser 2 (2.5 Stop) For Light Dome II",
+"ty": "Parts",
+"d": "",
+"i": "~files/OutsideDiffuser1_1.5Stop_ForLightDomeII_3.png?v=1745320131",
+"p": 8,
+"sku": "AS08060280"
+},
+"outside-diffuser-1-1-5-stop-for-light-dome-ii": {
+"t": "Outside Diffuser 1 (1.5 Stop) For Light Dome II",
+"ty": "Parts",
+"d": "",
+"i": "~files/OutsideDiffuser1_1.5Stop_ForLightDomeII_3.png?v=1745320131",
+"p": 7,
+"sku": "AS0806027Y"
+},
+"grid-for-light-dome-ii": {
+"t": "Grid For Light Dome II",
+"ty": "Parts",
+"d": "",
+"i": "~files/LightDomeIIGrid_5.png?v=1745320172",
+"p": 30,
+"sku": "AS0806027X"
+},
+"grid-for-light-dome-iii": {
+"t": "Grid For Light Dome III",
+"ty": "Parts",
+"d": "",
+"i": "~files/1_223af253-da9c-496d-8e0d-952f8d800b16.png?v=1745321709",
+"p": 30,
+"sku": "AS0806027V"
+},
+"baffle-diffusion-2-stop-for-light-dome-iii": {
+"t": "Baffle Diffusion (2 Stop) For Light Dome III",
+"ty": "Parts",
+"d": "",
+"i": "~files/amaranLightdomeIII-1.png?v=1745322702",
+"p": 8,
+"sku": "AS0806027U"
+},
+"baffle-diffusion-1-stop-for-light-dome-iii": {
+"t": "Baffle Diffusion (1 Stop) For Light Dome III",
+"ty": "Parts",
+"d": "",
+"i": "~files/amaranLightdomeIII-1.png?v=1745322702",
+"p": 7,
+"sku": "AS0806027T"
+},
+"d-tap-to-dc-cable-for-ls-60-series": {
+"t": "D-tap to DC Cable for LS 60 Series",
+"ty": "Parts",
+"d": "",
+"i": "~files/4mACpowerCable_US_2.png?v=1745224470",
+"p": 19,
+"sku": "AS0006023J"
+},
+"barn-doors-for-ls-60-series": {
+"t": "Barn Doors for LS 60 Series",
+"ty": "Parts",
+"d": "",
+"i": "~files/BarnDoorsforLS60Series.png?v=1745224441",
+"p": 30,
+"sku": "AS0006023H"
+},
+"bowens-mount-adapter-for-ls-60-series": {
+"t": "Bowens Mount Adapter for LS 60 Series",
+"ty": "Parts",
+"d": "",
+"i": "~files/BowensMountAdapterforLS60Series.png?v=1745224415",
+"p": 15,
+"sku": "AS0006023G"
+},
+"power-adapter-for-ls-60-series": {
+"t": "Power Adapter for LS 60 Series",
+"ty": "Parts",
+"d": "",
+"i": "~files/PowerAdapterforLS60Series.png?v=1745224384",
+"p": 60,
+"sku": "AS0006023F"
+},
+"aputure-infinimat-air-pump-max": {
+"t": "Aputure INFINIMAT Air Pump Max",
+"ty": "Parts",
+"d": "",
+"i": "~files/AputureINFINIMATAirPumpMax_AU_-1.png?v=1760691432",
+"p": 325,
+"sku": "APQ0039AR3"
+},
+"aputure-infinimat-air-pump-mini": {
+"t": "Aputure INFINIMAT Air Pump Mini",
+"ty": "Parts",
+"d": "",
+"i": "~files/AputureINFINIMATAirPumpMini.png?v=1744710948",
+"p": 135,
+"sku": "APQ0039AR0"
+},
+"aputure-k-mount-style-mounting-clamp": {
+"t": "Aputure K-Mount Style Mounting Clamp",
+"ty": "Parts",
+"d": "",
+"i": "~files/INFINIMAT_400W_13.png?v=1769133073",
+"p": 99,
+"sku": "APK0039AR2"
+},
+"aputure-k-mount-arm-w-straight-5-8-pin": {
+"t": "Aputure K-Mount Arm w/ Straight 5/8\" Pin",
+"ty": "Parts",
+"d": "",
+"i": "~files/AputureK-MountArmw_Straight5_8_Pin-1.png?v=1744711101",
+"p": 115,
+"sku": "APB0039AR9"
+},
+"neutrik-nac3fx-w-to-cee-ac-power-cable-6m-cee-10a": {
+"t": "Neutrik® NAC3FX-W to CEE AC Power Cable-6m (CEE 10A)",
+"ty": "Parts",
+"d": "",
+"i": "~files/Neutrik_NAC3FX-WtoCEEACPowerCable-6m_CEE10A_-2.png?v=1744711395",
+"p": 45,
+"sku": "AS0709003U"
+},
+"aputure-infinimat-cushion-20x20": {
+"t": "Aputure INFINIMAT Cushion 20'x20'",
+"ty": "Parts",
+"d": "",
+"i": "~files/AputureINFINIMATCushion20_x20_b61ed16c-4e47-4244-975f-7163238b070a.png?v=1744711440",
+"p": 399,
+"sku": "APQ0039AR9"
+},
+"aputure-infinimat-control-grid-1x2": {
+"t": "Aputure INFINIMAT Control Grid 1x2",
+"ty": "Parts",
+"d": "",
+"i": "~files/AputureINFINIMATControlGrid1x2.png?v=1744711462",
+"p": 65,
+"sku": "APG0039AR0"
+},
+"aputure-infinimat-control-grid-1x4": {
+"t": "Aputure INFINIMAT Control Grid 1x4",
+"ty": "Parts",
+"d": "",
+"i": "~files/AputureINFINIMATControlGrid1x4-1.png?v=1744711509",
+"p": 99,
+"sku": "APG0039AR1"
+},
+"aputure-infinimat-control-grid-2x4": {
+"t": "Aputure INFINIMAT Control Grid 2'x4'",
+"ty": "Parts",
+"d": "",
+"i": "~files/AputureINFINIMATControlGrid2x4-1.png?v=1744972050",
+"p": 135,
+"sku": "APG0039AR5"
+},
+"aputure-infinimat-control-grid-4x4": {
+"t": "Aputure INFINIMAT Control Grid 4'x4'",
+"ty": "Parts",
+"d": "",
+"i": "~files/AputureINFINIMATControlGrid4x4-1.png?v=1744711597",
+"p": 215,
+"sku": "APG0039AR9"
+},
+"aputure-infinimat-control-grid-20x20": {
+"t": "Aputure INFINIMAT Control Grid 20'x20'",
+"ty": "Parts",
+"d": "",
+"i": "~files/AputureINFINIMATControlGrid20x20.png?v=1744711621",
+"p": 1059,
+"sku": "APG0039ARE"
+},
+"aputure-infinimat-control-skirt-1x2": {
+"t": "Aputure INFINIMAT Control Skirt 1'x2'",
+"ty": "Parts",
+"d": "",
+"i": "~files/AputureINFINIMATControlSkirt1x2.png?v=1744711649",
+"p": 60,
+"sku": "APW0039AR0"
+},
+"aputure-infinimat-patch-kit": {
+"t": "Aputure INFINIMAT Patch Kit",
+"ty": "Parts",
+"d": "",
+"i": "~files/AputureINFINIMATPatchKit.png?v=1744711928",
+"p": 4,
+"sku": "APQ0039AR6"
+},
+"flight-case-for-infinimat-softbox-pack-8x8": {
+"t": "Flight Case for INFINIMAT & Softbox Pack 8'x8'",
+"ty": "Parts",
+"d": "",
+"i": "~files/INFINIMAT_Flight_Case_8x8_33_x1000_c6fbf68b-5c68-491c-b027-c75b394edb37.png?v=1769995804",
+"p": 550,
+"sku": "AS0506014X"
+},
+"rolling-case-for-control-box-1600w-pack": {
+"t": "Rolling Case for Control Box 1600w Pack",
+"ty": "Parts",
+"d": "",
+"i": "~files/RollingCaseforControlBox1600wPack.png?v=1744711980",
+"p": 165,
+"sku": "AS0506014Y"
+},
+"carrying-case-for-control-grid-8x8": {
+"t": "Carrying Case for Control Grid 8'x8'",
+"ty": "Parts",
+"d": "",
+"i": "~files/CarryingCaseforControlGrid8x8.png?v=1744712003",
+"p": 45,
+"sku": "AS0506014W"
+},
+"rolling-carrying-case-for-ls-1200d-pro": {
+"t": "Rolling Carrying Case for LS 1200d Pro",
+"ty": "Discontinued",
+"d": "",
+"i": "~files/1200d_2.png?v=1751534095",
+"p": 194,
+"sku": "APB0249A36"
+},
+"aputure-infinimat-control-skirt-20x20": {
+"t": "Aputure INFINIMAT Control Skirt 20'x20'",
+"ty": "Parts",
+"d": "",
+"i": "~files/AputureINFINIMATControlSkirt20_x20_2e938f43-13df-4a46-9fba-7cb700583cbe.png?v=1744712704",
+"p": 645,
+"sku": "APW0039ARE"
+},
+"aputure-infinimat-control-skirt-8x8": {
+"t": "Aputure INFINIMAT Control Skirt 8'x8'",
+"ty": "Parts",
+"d": "",
+"i": "~files/AputureINFINIMATControlSkirt8_x8_dc9dd0a1-b2d2-44e7-b1ab-1d9515bdf6c8.png?v=1744712747",
+"p": 289,
+"sku": "APW0039ARB"
+},
+"aputure-infinimat-control-skirt-4x4": {
+"t": "Aputure INFINIMAT Control Skirt 4'x4'",
+"ty": "Parts",
+"d": "",
+"i": "~files/AputureINFINIMATControlSkirt4_x4_b7b1fa07-4cd9-488d-8363-52cc49887db9.png?v=1744712902",
+"p": 105,
+"sku": "APW0039AR9"
+},
+"aputure-infinimat-control-skirt-2x4": {
+"t": "Aputure INFINIMAT Control Skirt 2'x4'",
+"ty": "Parts",
+"d": "",
+"i": "~files/AputureINFINIMATControlSkirt2_x4_4bef46f0-0b9e-4dbb-b1c8-9af7cf8a468e.png?v=1744713084",
+"p": 79,
+"sku": "APW0039AR5"
+},
+"aputure-infinimat-control-skirt-1x4": {
+"t": "Aputure INFINIMAT Control Skirt 1'x4'",
+"ty": "Parts",
+"d": "",
+"i": "~files/AputureINFINIMATControlSkirt1_x4_042c2b3f-6985-4402-be2d-d6ff8a129540.png?v=1744713229",
+"p": 65,
+"sku": "APW0039AR1"
+},
+"aputure-infinimat-cushion-4x4": {
+"t": "Aputure INFINIMAT Cushion 4'x4'",
+"ty": "Parts",
+"d": "",
+"i": "~files/AputureINFINIMATCushion4_x4_f694e4f6-354b-44a3-a99a-fcb823dd97ea.png?v=1744713250",
+"p": 22,
+"sku": "APQ0039AR7"
+},
+"aputure-infinimat-cushion-8x8": {
+"t": "Aputure INFINIMAT Cushion 8'x8'",
+"ty": "Parts",
+"d": "",
+"i": "~files/AputureINFINIMATCushion8_x8_5c2172a1-485e-445e-b56d-7d4cda5cad46.png?v=1744713275",
+"p": 79,
+"sku": "APQ0039AR8"
+},
+"aputure-infinimat-carbon-fiber-mounting-bracket-4x4": {
+"t": "Aputure INFINIMAT Carbon Fiber Mounting Bracket 4'x4'",
+"ty": "Parts",
+"d": "",
+"i": "~files/AputureINFINIMATCarbonFiberMountingBracket4x4.png?v=1744269187",
+"p": 360,
+"sku": "AS0506014A"
+},
+"aputure-infinimat-carbon-fiber-mounting-bracket-2x4": {
+"t": "Aputure INFINIMAT Carbon Fiber Mounting Bracket 2'x4'",
+"ty": "Parts",
+"d": "",
+"i": "~files/AputureINFINIMATCarbonFiberMountingBracket2x4.png?v=1744268986",
+"p": 290,
+"sku": "AS05060149"
+},
+"aputure-infinimat-carbon-fiber-mounting-bracket-1x4": {
+"t": "Aputure INFINIMAT Carbon Fiber Mounting Bracket 1'×4'",
+"ty": "Parts",
+"d": "",
+"i": "~files/AputureINFINIMATCarbonFiberMountingBracket1x4.png?v=1744268956",
+"p": 290,
+"sku": "AS05060148"
+},
+"aputure-infinimat-carbon-fiber-mounting-bracket-1x2": {
+"t": "Aputure INFINIMAT Carbon Fiber Mounting Bracket 1'×2'",
+"ty": "Parts",
+"d": "",
+"i": "~files/AputureINFINIMATCarbonFiberMountingBracket1x2.png?v=1744268919",
+"p": 250,
+"sku": "AS05060147"
+},
+"aputure-infinimat-coding-cable": {
+"t": "Aputure INFINIMAT Coding Cable",
+"ty": "Parts",
+"d": "",
+"i": "~files/AputureINFINIMATCodingCable.png?v=1744268873",
+"p": 95,
+"sku": "AS0506011B"
+},
+"fasten-screw-for-cs15-xt26-yoke": {
+"t": "Fasten Screw For CS15/XT26 Yoke",
+"ty": "Parts",
+"d": "",
+"i": "~files/FastenScrewForCS15_XT26Yoke.png?v=1744268798",
+"p": 8,
+"sku": "APS3738A9G"
+},
+"aputure-infinimat-only-1x2": {
+"t": "Aputure INFINIMAT Only 1x2",
+"ty": "Parts",
+"d": "",
+"i": "~files/AputureINFINIMATOnly1x2.png?v=1744268824",
+"p": 450,
+"sku": "AS05060033"
+},
+"locking-handle-for-storm-80c": {
+"t": "Locking Handle for Storm 80c",
+"ty": "Parts",
+"d": "Locking handle for storm 80c",
+"i": "~files/11_c6f0e55a-6323-431d-b461-67aa283e8661.png?v=1794996080",
+"p": 15,
+"sku": "AS07060121"
+},
+"protection-cover-for-storm-80c": {
+"t": "Protection Cover for Storm 80c",
+"ty": "Parts",
+"d": "Protection cover for storm 80c",
+"i": "~files/ProtectionCoverforStorm80c.png?v=1744268700",
+"p": 8,
+"sku": "AS0706011P"
+},
+"aputure-k-mount-w-tvmp-spigot-curved-arm": {
+"t": "Aputure K-Mount w/ TVMP Spigot Curved Arm",
+"ty": "Parts",
+"d": "K-Mount w/ TVMP spigot curved arm",
+"i": "~files/AputureK-Mountw_TVMPSpigotCurvedArm.png?v=1744268604",
+"p": 115,
+"sku": "APB0039ARB"
+},
+"aputure-x-chimera-lightbank-for-ls1-with-grid": {
+"t": "Aputure X Chimera Lightbank for LS1 with Grid",
+"ty": "Discontinued",
+"d": "",
+"i": "~files/ACLIGHTBANKLS1wGrid_9.png?v=1741934725",
+"p": 50,
+"sku": "APR0132D6Y"
+},
+"ez-box-ii": {
+"t": "EZ Box+ II",
+"ty": "Discontinued",
+"d": "",
+"i": "~files/EZBox_II_12.png?v=1741934821",
+"p": 65,
+"sku": "APU0115D6F"
+},
+"ratcheting-disk-brake-handle-for-1200": {
+"t": "Ratcheting Disk Brake Handle for 1200",
+"ty": "Parts",
+"d": "",
+"i": "~files/RatchetingDiskBrakeHandlefor1200.png?v=1744106820",
+"p": 50,
+"sku": "AS0706003W"
+},
+"handbag-for-storm-80c": {
+"t": "Handbag for STORM 80c",
+"ty": "Parts",
+"d": "",
+"i": "~files/HandbagforSTORM80c-2.png?v=1744107159",
+"p": 39,
+"sku": "AS0706011T"
+},
+"aputure-4m-ac-power-cable-with-locking-buckle": {
+"t": "Aputure 4m AC Power Cable with Locking Buckle",
+"ty": "Parts",
+"d": "",
+"i": "~files/Aputure4mACPowerCablewithLockingBuckle.png?v=1744107194",
+"p": 25,
+"sku": "AS0700011U"
+},
+"power-adapter-for-storm-80c": {
+"t": "Power Adapter for STORM 80c",
+"ty": "Parts",
+"d": "",
+"i": "~files/PowerAdapterforSTORM80c.png?v=1744107264",
+"p": 45,
+"sku": "AS0706011S"
+},
+"storm-80c-mini-lantern-diffuser": {
+"t": "STORM 80c Mini Lantern Diffuser",
+"ty": "Parts",
+"d": "",
+"i": "~files/STORM80cMiniLanternDiffuser.png?v=1744107323",
+"p": 15,
+"sku": "AS0706011R"
+},
+"storm-80c-lamp-head": {
+"t": "STORM 80c Lamp Head",
+"ty": "Parts",
+"d": "",
+"i": "~files/STORM80cLampHead-4.png?v=1744900099",
+"p": 480,
+"sku": "AS0706011N"
+},
+"hyper-reflector-spot": {
+"t": "Hyper Reflector (Spot)",
+"ty": "Parts",
+"d": "",
+"i": "~files/HyperReflector_Spot.png?v=1744107433",
+"p": 100,
+"sku": "AA0706012B"
+},
+"storm-1000c-control-box": {
+"t": "STORM 1000c Control Box",
+"ty": "Parts",
+"d": "",
+"i": "~files/STORM1000cControlBox.png?v=1744107477",
+"p": 1400,
+"sku": "AS0706011M"
+},
+"storm-1000c-lamp-head": {
+"t": "STORM 1000c Lamp Head",
+"ty": "Parts",
+"d": "",
+"i": "~files/STORM1000cLampHead-2.png?v=1744107585",
+"p": 2500,
+"sku": "AS0706011L"
+},
+"infinimat-control-grid-8x8": {
+"t": "INFINIMAT Control Grid 8x8",
+"ty": "INFINIMAT",
+"d": "Light control grid for INFINIMAT 8x8",
+"i": "~files/INFINIMATControlGrid8_x8_8698ee32-8a4c-4ef8-b936-a4e1b78526f8.png?v=1744713333",
+"p": 429,
+"sku": "APG0039ARB",
+"at": "Cases",
+"r": [
+"infinimat-20x20",
+"aputure-infinimat-8x8-with-clear-softbox"
+]
+},
+"infinimat-control-box-1600w-kit": {
+"t": "Aputure INFINIMAT Control Box 1600w Pack",
+"ty": "Parts",
+"d": "",
+"i": "~files/1600w_-1.png?v=1731644489",
+"p": 2400,
+"sku": "AS0506006P",
+"r": [
+"electro-storm-cs15-20a-ac-power-cable-bare-ends-6m"
+]
+},
+"sidus-four-antenna": {
+"t": "Sidus Four Antenna",
+"ty": "Parts",
+"d": "",
+"i": "~files/1_Sidus_Four_Antenna.png?v=1779934373",
+"p": 25,
+"sku": "APR0317A38"
+},
+"sidus-four-mounting-adapter": {
+"t": "Sidus Four Mounting adapter",
+"ty": "Parts",
+"d": "",
+"i": "~files/4825bd782ede4e2a68c1395d1d93b572_75805a3c-5d41-43fd-986b-9d798bb20d76.png?v=1731566854",
+"p": 29,
+"sku": "AS0606006A"
+},
+"cf4-barn-doors": {
+"t": "CF4 Barn Doors",
+"ty": "Light Modifier",
+"d": "8-Leaf barn doors for the CF4 Fresnel",
+"i": "~files/CF4_Fresnel_BarnDoor-3.png?v=1738831140",
+"p": 38,
+"sku": "AA07060068",
+"at": "Barn Doors",
+"r": [
+"cf4-fresnel"
+]
+},
+"cf12-barn-doors": {
+"t": "CF12 Barn Doors",
+"ty": "Light Modifier",
+"d": "8-Leaf barn doors for the CF12 Fresnel",
+"i": "~files/BarnDoor-2_74f44ef1-d133-405d-8f70-40af1c3b5245.png?v=1731918345",
+"p": 127,
+"sku": "AA0706003E",
+"at": "Barn Doors",
+"r": [
+"cf12-fresnel",
+"storm-1000c-1200x-barn-doors-adapter"
+]
+},
+"skid-for-cs15-xt26": {
+"t": "Skid for CS15/XT26",
+"ty": "Accessories",
+"d": "",
+"i": "~files/Skid.png?v=1729236248",
+"p": 149,
+"sku": "APP3738A9H"
+},
+"ls-600c-pro-ii-bowens-mount-hyper-reflector-45": {
+"t": "LS 600c Pro II Bowens Mount Hyper Reflector (45°)",
+"ty": "Parts",
+"d": "",
+"i": "~files/213123.png?v=1729045043",
+"p": 35,
+"sku": "AS00060054"
+},
+"ls-600c-pro-ii-lamp-head": {
+"t": "LS 600c Pro II Lamp Head",
+"ty": "Parts",
+"d": "",
+"i": "~files/LS_600c_Pro_II.png?v=1744970010",
+"p": 1233,
+"sku": "AP30332A26"
+},
+"ls-600c-pro-ll-control-box": {
+"t": "LS 600c Pro ll Control Box",
+"ty": "Parts",
+"d": "",
+"i": "~files/LS_600c_Pro_II_1.png?v=1744948184",
+"p": 1008,
+"sku": "AS00060052"
+},
+"ls-600c-pro-lamp-head": {
+"t": "LS 600c Pro Lamp Head",
+"ty": "Parts",
+"d": "",
+"i": "~files/LS600cPro_0012.png?v=1728956895",
+"p": 1233,
+"sku": "AS0006004W"
+},
+"ls-600c-pro-control-box": {
+"t": "LS 600c Pro Control Box",
+"ty": "Parts",
+"d": "",
+"i": "~files/LS600cPro_Control-Box_0001.png?v=1728956559",
+"p": 1008,
+"sku": "AS0006004V"
+},
+"ls-600d-pro-lamp-head": {
+"t": "LS 600d Pro Lamp Head",
+"ty": "Parts",
+"d": "",
+"i": "~files/LS_600d_Pro_Lamp_Head.png?v=1744877544",
+"p": 936,
+"sku": "AS00060058"
+},
+"nova-p300c-control-box": {
+"t": "Nova P300c Control Box",
+"ty": "Parts",
+"d": "",
+"i": "~files/Nova_P300c_Control_Box.png?v=1744948221",
+"p": 230,
+"sku": "AS0406005M"
+},
+"electro-storm-xt26-lamp-head": {
+"t": "Electro Storm XT26 Lamp Head",
+"ty": "Parts",
+"d": "",
+"i": "~files/XT26-6.png?v=1728990989",
+"p": 3955,
+"sku": "AS0106005K"
+},
+"electro-storm-xt26-control-box": {
+"t": "Electro Storm XT26 Control Box",
+"ty": "Parts",
+"d": "",
+"i": "~files/XT26-2.png?v=1744970111",
+"p": 3236,
+"sku": "AS0106005J"
+},
+"electronic-mount-protection-cover-for-cs15-xt26": {
+"t": "Electronic Mount Protection Cover for CS15/XT26",
+"ty": "Parts",
+"d": "",
+"i": "~files/XT26_.1204.png?v=1728990154",
+"p": 60,
+"sku": "APP3738A9G"
+},
+"barn-door-adapter-for-cs15-xt26": {
+"t": "Barn Door Adapter for CS15/XT26",
+"ty": "Parts",
+"d": "",
+"i": "~files/Barn_Door_Adapter_for_CS15XT26_1.png?v=1744877622",
+"p": 89,
+"sku": "APP3738A9F"
+},
+"removable-yoke-for-cs15-xt26": {
+"t": "Removable Yoke for CS15/XT26",
+"ty": "Parts",
+"d": "",
+"i": "~files/XT26_.1205.png?v=1728989722",
+"p": 229,
+"sku": "APP3738A9D"
+},
+"electro-storm-cs15-lamp-head": {
+"t": "Electro Storm CS15 Lamp Head",
+"ty": "Parts",
+"d": "",
+"i": "~files/CS15-6.png?v=1728989410",
+"p": 2831,
+"sku": "AS0106005G"
+},
+"electro-storm-cs15-control-box": {
+"t": "Electro Storm CS15 Control Box",
+"ty": "Parts",
+"d": "",
+"i": "~files/CS15_364ddc55-163b-4110-b1a6-a8bca23213b0.png?v=1728989334",
+"p": 1620,
+"sku": "AS0106005H"
+},
+"storm-1200x-reflector-kit-case": {
+"t": "STORM 1200x Reflector Kit Case",
+"ty": "Parts",
+"d": "",
+"i": "~files/STORM_1200x_Reflector_Kit_Case_4.png?v=1744877347",
+"p": 99,
+"sku": "AS07060044"
+},
+"storm-1000c-1200x-rolling-carrying-case": {
+"t": "STORM 1000c/1200x Rolling Carrying Case",
+"ty": "Parts",
+"d": "",
+"i": "~files/STORM_1000c1200x_Rolling_Carrying_Case_11.png?v=1744877892",
+"p": 220,
+"sku": "AS0706003V"
+},
+"8-pin-weatherproof-head-cable-7-5m": {
+"t": "8-Pin Weatherproof Head Cable (7.5m)",
+"ty": "Parts",
+"d": "",
+"i": "~files/8-Pin_Weatherproof_Head_Cable_7_1.png?v=1744876461",
+"p": 230,
+"sku": "AS0706003N"
+},
+"storm-1200x-control-box": {
+"t": "STORM 1200x Control Box",
+"ty": "Parts",
+"d": "",
+"i": "~files/18_573df3da-c481-44ae-8fc4-109811b79c43.png?v=1729064749",
+"p": 1300,
+"sku": "AS0706003J"
+},
+"storm-1200x-lamp-head": {
+"t": "STORM 1200x Lamp Head",
+"ty": "Parts",
+"d": "",
+"i": "~files/STORM_1200x_Lamp_Head_1.png?v=1744877257",
+"p": 1600,
+"sku": "AS0706003H"
+},
+"hyper-reflector-handbag": {
+"t": "Hyper Reflector Handbag",
+"ty": "Parts",
+"d": "",
+"i": "~files/Hyper_Reflector_Handbag_1.png?v=1744878703",
+"p": 87,
+"sku": "AS0006004R"
+},
+"ls-1200d-pro-lamp-head": {
+"t": "LS 1200d Pro Lamp Head",
+"ty": "Parts",
+"d": "",
+"i": "~files/P1011447.png?v=1728988283",
+"p": 1678,
+"sku": "AS0006004L"
+},
+"ls-1200d-pro-control-box": {
+"t": "LS 1200d Pro Control Box",
+"ty": "Parts",
+"d": "",
+"i": "~files/LS_1200d_Pro_Control_Box_1.png?v=1744878772",
+"p": 1373,
+"sku": "AS0006004K"
+},
+"ls-600x-pro-lamp-head": {
+"t": "LS 600x Pro Lamp Head",
+"ty": "Parts",
+"d": "",
+"i": "~files/1_f43efff8-b00d-4cf2-acf2-6327b9b28d6d.png?v=1728899115",
+"p": 985,
+"sku": "AS0006005A"
+},
+"ls-600x-pro-control-box": {
+"t": "LS 600x Pro Control Box",
+"ty": "Parts",
+"d": "",
+"i": "~files/8_317ed03e-4e6c-410e-bd45-0588aa9761ab.png?v=1744899234",
+"p": 806,
+"sku": "AS00060059"
+},
+"ls-600d-pro-control-box": {
+"t": "LS 600d Pro Control Box (V-mount)",
+"ty": "Parts",
+"d": "",
+"i": "~files/LS600dProControlBox_2.png?v=1744899178",
+"p": 765,
+"sku": "AS00060057"
+},
+"red-bowens-mount-protection-cover": {
+"t": "Red Bowens Mount Protection Cover",
+"ty": "Parts",
+"d": "",
+"i": "~files/Red_Bowens_Mount_Protection_Cover.png?v=1744899280",
+"p": 10,
+"sku": "AS0706003X"
+},
+"hyper-reflector-for-600-series": {
+"t": "Hyper Reflector for 600 Series",
+"ty": "Parts",
+"d": "",
+"i": "~files/Hyper_Reflector_for_600_Series_9.png?v=1744878907",
+"p": 29,
+"sku": "AS0006004X"
+},
+"rolling-carrying-case-for-ls-600c-pro-ii": {
+"t": "Rolling Carrying Case For LS 600c Pro II",
+"ty": "Parts",
+"d": "",
+"i": "~files/RollingCarryingCaseforLs600d_600dxcPro_7f310ecd-fd00-4a83-b989-5b52612186af.png?v=1744715942",
+"p": 146,
+"sku": "AS0006004Y"
+},
+"ls-600d-lamp-head": {
+"t": "LS 600d Lamp Head",
+"ty": "Parts",
+"d": "",
+"i": "~files/LS_600d_Lamp_Head_1.png?v=1744878970",
+"p": 540,
+"sku": "AS00060056"
+},
+"ls-600d-control-box-v-mount": {
+"t": "LS 600d Control Box (V-mount)",
+"ty": "Parts",
+"d": "",
+"i": "~files/LS_600d_Control_Box_V-mount_5_2611cfc7-4ebf-4991-b588-a41c2b2c9460.png?v=1744879314",
+"p": 441,
+"sku": "AS00060055"
+},
+"ls-300x-lamp-head": {
+"t": "LS 300x Lamp Head",
+"ty": "Parts",
+"d": "",
+"i": "~files/LS300xLampHead_1.png?v=1744879408",
+"p": 495,
+"sku": "AS0006005E"
+},
+"ls-300x-control-box": {
+"t": "LS 300x Control Box",
+"ty": "Parts",
+"d": "",
+"i": "~files/LS_300x_Control_Box_1.png?v=1744879438",
+"p": 405,
+"sku": "AS0006005F"
+},
+"carrying-case-for-ls-300-series": {
+"t": "Carrying Case for LS 300 Series",
+"ty": "Discontinued",
+"d": "",
+"i": "~files/Carrying_Case_for_LS_300_Series_1.png?v=1744879491",
+"p": 78,
+"sku": "AS0006013T"
+},
+"ls-300d-ii-control-box": {
+"t": "LS 300d II Control Box",
+"ty": "Parts",
+"d": "",
+"i": "~files/LS_C300d_II_Control_Box_3.png?v=1744879568",
+"p": 384,
+"sku": "AS0006005C"
+},
+"ls-300d-ii-lamp-head": {
+"t": "LS 300d II Lamp Head",
+"ty": "Parts",
+"d": "",
+"i": "~files/LS_C300d_II_Lamp_Head_1.png?v=1744879626",
+"p": 470,
+"sku": "AS0006005B"
+},
+"infinibar-pb12-carrying-case": {
+"t": "INFINIBAR PB12 Carrying Case",
+"ty": "Parts",
+"d": "",
+"i": "~files/Aputure_INFINIBARPB12_Clean_0001.png?v=1728649154",
+"p": 40,
+"sku": "AS05060064"
+},
+"infinibar-pb12-lamp-head": {
+"t": "INFINIBAR PB12 Lamp Head",
+"ty": "Parts",
+"d": "",
+"i": "~files/INFINIBARPB12-1_573c7b92-cd27-4a35-89f9-a52242695f85.png?v=1728649091",
+"p": 300,
+"sku": "AS05060063"
+},
+"infinibar-pb6-carrying-case": {
+"t": "INFINIBAR PB6 Carrying Case",
+"ty": "Parts",
+"d": "",
+"i": "~files/Aputure_INFINIBARPB6_Clean_0001.png?v=1728649000",
+"p": 30,
+"sku": "AS0506005Y"
+},
+"infinibar-magnet-s": {
+"t": "INFINIBAR Magnet (S)",
+"ty": "Parts",
+"d": "",
+"i": "~files/INFINIBAR_Magnet_S.png?v=1744879717",
+"p": 50,
+"sku": "AS05060062"
+},
+"infinibar-magnet-n": {
+"t": "INFINIBAR Magnet (N)",
+"ty": "Parts",
+"d": "",
+"i": "~files/Magnet_N_for_INFINIBAR_1.png?v=1744948025",
+"p": 50,
+"sku": "AS05060061"
+},
+"infinibar-pb6-lamp-head": {
+"t": "INFINIBAR PB6 Lamp Head",
+"ty": "Parts",
+"d": "",
+"i": "~files/Aputure_INFINIBARPB6_Clean_0002.png?v=1728648873",
+"p": 280,
+"sku": "AS05060060"
+},
+"infinibar-pb3-carrying-case": {
+"t": "INFINIBAR PB3 Carrying Case",
+"ty": "Parts",
+"d": "",
+"i": "~files/INFINIBAR_PB3_Carrying_Case-2.png?v=1744876096",
+"p": 24,
+"sku": "AS0506005W"
+},
+"infinibar-48w-power-adapter": {
+"t": "INFINIBAR 48W Power Adapter",
+"ty": "Parts",
+"d": "48W AC power adapter for INFINIBARs (AC power cable not included)",
+"i": "~files/Aputure_INFINIBARPB3_Clean_0037.png?v=1728648778",
+"p": 59,
+"sku": "AS0506005V"
+},
+"infinibar-1-5m-ac-power-cable-us": {
+"t": "1.5m AC Power Cable (US)",
+"ty": "Parts",
+"d": "",
+"i": "~files/Aputure_INFINIBARPB3_Clean_0032.png?v=1728648731",
+"p": 10,
+"sku": "AS0506005Q"
+},
+"infinibar-pb3-lamp-head": {
+"t": "INFINIBAR PB3 Lamp Head",
+"ty": "Parts",
+"d": "",
+"i": "~files/INFINIBARPB3_-3_8c5a20f7-5801-4ecb-823f-76e7e2632273.png?v=1744970238",
+"p": 180,
+"sku": "AS0506005X"
+},
+"nova-p600c-lamp-head": {
+"t": "Nova P600c Lamp Head",
+"ty": "Parts",
+"d": "",
+"i": "~files/NOVAP600c-4_48e6cada-c44d-45a1-9f3c-9a9c6397695e.png?v=1699441391",
+"p": 2899,
+"sku": "AS0406005N"
+},
+"t-handle-baby-pin-mounting-screw": {
+"t": "T-Handle / Baby Pin Mounting Screw",
+"ty": "Parts",
+"d": "A replacement M6 wing screw for Aputure and amaran yokes with baby receivers",
+"i": "~files/T-handle_Screw.png?v=1794996845",
+"p": 10,
+"sku": "AS00060051"
+},
+"nova-p300c-lamp-head": {
+"t": "Nova P300c Lamp Head",
+"ty": "Parts",
+"d": "",
+"i": "~files/NOVAP300c-2_a6e735fd-9c2a-4000-aa85-f2a87dbfef3c.png?v=1728895825",
+"p": 1550,
+"sku": "AS0406005L"
+},
+"nova-p600c-control-box": {
+"t": "Nova P600c Control Box",
+"ty": "Parts",
+"d": "Control box for Nova P600c",
+"i": "~files/NOVAP600c_38c20c75-d39f-4b8e-a269-c72642f6e21a.png?v=1724144621",
+"p": 280,
+"sku": "APC0179A80"
+},
+"sidus-one-antenna": {
+"t": "Sidus One Antenna",
+"ty": "Parts",
+"d": "",
+"i": "~files/SidusOneAntenna.png?v=1744107642",
+"p": 22,
+"sku": "APR0316A36"
+},
+"sidus-one-power-cable": {
+"t": "Sidus One Power Cable (0.8m)",
+"ty": "Parts",
+"d": "",
+"i": "~files/1_2675e55e-3e93-49c0-a623-1bd21d826c2c.png?v=1744165797",
+"p": 9,
+"sku": "APR0316A35"
+},
+"5-pin-xlr-male-to-5-pin-xlr-male-adapter": {
+"t": "5-Pin XLR Male to 5-Pin XLR Male Adapter",
+"ty": "Parts",
+"d": "5-pin XLR adapter for Sidus Four",
+"i": "~files/5-PinXLRMaleto5-PinXLRMaleAdapter.png?v=1757035996",
+"p": 15,
+"sku": "APR0317A35"
+},
+"sidus-four-18w-9v-power-adapter": {
+"t": "Sidus Four 18W (9V) Power Adapter",
+"ty": "Parts",
+"d": "",
+"i": "~files/Sidus_Four.png?v=1744768914",
+"p": 35,
+"sku": "APR0317A37"
+},
+"3-8in-screw-to-lighting-clamp-plate-adapter": {
+"t": "3/8 in Screw to Lighting Clamp Plate Adapter",
+"ty": "Parts",
+"d": "Lightning clamp adapter with 3/8-16 inch screw for INFINIBAR Battery Power Station",
+"i": "~files/INFINIBAR_Plate.png?v=1717482474",
+"p": 25,
+"sku": "APB0300AXF",
+"at": "Mounting Hardware",
+"r": [
+"aputure-quick-release-clamp"
+]
+},
+"infinibar-pb6-4-light-rolling-hard-case": {
+"t": "INFINIBAR PB6 4-Light Rolling Hard Case",
+"ty": "Parts",
+"d": "Rolling hard case for 4 INFINIBAR PB6s and accessories",
+"i": "~files/PB6-4LightKit-01.png?v=1717481299",
+"p": 135,
+"sku": "APL0300AXP",
+"at": "Cases",
+"r": [
+"infinibar-pb6-4-light-kit",
+"infinibar-pb6-8-light-kit",
+"infinibar-pb6"
+]
+},
+"bowens-mount-hyper-reflector-for-ls-300x-300d-ii": {
+"t": "Bowens Mount Hyper Reflector for LS 300x/300d II",
+"ty": "Parts",
+"d": "Bowens Mount hyper reflector for Light Storm 300 series",
+"i": "~files/BowensMountHyperReflector-5.png?v=1711686343",
+"p": 29,
+"sku": "APP0129A34"
+},
+"5-pin-male-to-male-xlr-head-cable-1-8m": {
+"t": "5-Pin Male to Male XLR Head Cable (1.8m) for LS 120d II",
+"ty": "Discontinued",
+"d": "For LS C120dII",
+"i": "~files/5-PinMaletoMaleXLRHeadCable_1.8m.png?v=1705573153",
+"p": 29,
+"sku": "APP0119A34"
+},
+"spotlight-max-10-piece-gobo-kit": {
+"t": "Spotlight Max 10-Piece Gobo Kit",
+"ty": "Accessories",
+"d": "10-piece A-size gobo kit for Spotlight Max",
+"i": "~files/AputureSpotlightMax10-PieceGoboKit.png?v=1702552505",
+"p": 72,
+"sku": "APXF043A38"
+},
+"spotlight-max-iris": {
+"t": "Spotlight Max Iris",
+"ty": "Light Modifier",
+"d": "24-blade iris insert for Spotlight Max",
+"i": "~files/Spotlight_Max_Iris-1.png?v=1703727071",
+"p": 135,
+"sku": "APXF043A36",
+"at": "Spotlights",
+"r": [
+"spotlight-max-19-lens-set",
+"spotlight-max-36-lens-set",
+"spotlight-max-50-lens-set"
+]
+},
+"spotlight-max-50-lens-only": {
+"t": "Spotlight Max 50° Lens Only",
+"ty": "Light Modifier",
+"d": "50° lens for Spotlight Max",
+"i": "~files/SpotlightMax50_Lens_fcee0e6c-759c-4ac2-b50e-9d78072a5f4f.png?v=1703560739",
+"p": 586,
+"sku": "APXF043A35",
+"at": "Spotlights",
+"r": [
+"spotlight-max-36-lens-set",
+"spotlight-max-50-lens-set",
+"spotlight-max-19-lens-set"
+]
+},
+"spotlight-max-36-lens-only": {
+"t": "Spotlight Max 36° Lens Only",
+"ty": "Light Modifier",
+"d": "36° lens for Spotlight Max",
+"i": "~files/SpotlightMax36_Lens_453dde85-3af7-435d-8792-13fa57175887.png?v=1703560774",
+"p": 586,
+"sku": "APXF043A34",
+"at": "Spotlights",
+"r": [
+"spotlight-max-36-lens-set",
+"spotlight-max-19-lens-set",
+"spotlight-max-50-lens-set"
+]
+},
+"spotlight-max-19-lens-only": {
+"t": "Spotlight Max 19° Lens Only",
+"ty": "Light Modifier",
+"d": "19° lens for Spotlight Max",
+"i": "~files/SpotlightMax19_Lens_683d872a-d5d8-4ee8-a60c-300ff259311c.png?v=1703560787",
+"p": 586,
+"sku": "APXF043A33",
+"at": "Spotlights",
+"r": [
+"spotlight-max-36-lens-set",
+"spotlight-max-19-lens-set",
+"spotlight-max-50-lens-set"
+]
+},
+"mc-12-light-wireless-charging-case": {
+"t": "MC 12-Light Wireless Charging Case",
+"ty": "Parts",
+"d": "Protective wireless charging case for 12 Aputure MCs",
+"i": "~files/MC12-LightProductionKit-2.png?v=1710239377",
+"p": 424,
+"sku": "APA0147A11",
+"at": "Cases",
+"r": [
+"mc",
+"mc-12-light-production-kit"
+]
+},
+"spotlight-mount-lens-36-only": {
+"t": "Spotlight Mount 36° Lens Only",
+"ty": "Light Modifier",
+"d": "36° lens for Spotlight Mount",
+"i": "~files/spotlightlens_1_36370e04-f3d1-4e8b-a922-776b98cc06df.png?v=1699441745",
+"p": 220,
+"sku": "APJ0118A3C",
+"at": "Spotlights",
+"r": [
+"spotlight-mount-36-lens-kit",
+"spotlight-mount-19-lens-kit",
+"spotlight-mount-26-lens-kit"
+]
+},
+"spotlight-mount-lens-26-only": {
+"t": "Spotlight Mount 26° Lens Only",
+"ty": "Light Modifier",
+"d": "26° lens for Spotlight Mount",
+"i": "~files/spotlightlens_2_af22d2a7-7607-4940-ba9c-6e6389f21e13.png?v=1699945726",
+"p": 220,
+"sku": "APJ0118A3B",
+"at": "Spotlights",
+"r": [
+"spotlight-mount-36-lens-kit",
+"spotlight-mount-26-lens-kit",
+"spotlight-mount-19-lens-kit"
+]
+},
+"spotlight-mount-lens-19-only": {
+"t": "Spotlight Mount 19° Lens Only",
+"ty": "Light Modifier",
+"d": "19° lens for Spotlight Mount",
+"i": "~files/spotlightlens_3_77f9cbdc-504e-4920-a98e-909b730465a7.png?v=1699441618",
+"p": 220,
+"sku": "APJ0118A3A",
+"at": "Spotlights",
+"r": [
+"spotlight-mount-36-lens-kit",
+"spotlight-mount-26-lens-kit",
+"spotlight-mount-19-lens-kit"
+]
+},
+"infinibar-softbox-for-pb6": {
+"t": "INFINIBAR Softbox for PB6",
+"ty": "Light Modifier",
+"d": "Softbox for INFINIBAR PB6",
+"i": "~products/PB6_ca8b4c79-cbd7-4ae1-a132-8007d6ff5d8d.png?v=1679482381",
+"p": 89,
+"sku": "APM0300A31",
+"at": "Softboxes and Lanterns",
+"r": [
+"infinibar-pb6-8-light-kit",
+"infinibar-pb6-4-light-kit",
+"infinibar-pb6"
+]
+},
+"infinibar-softbox-for-pb3": {
+"t": "INFINIBAR Softbox for PB3",
+"ty": "Light Modifier",
+"d": "Softbox for INFINIBAR PB3",
+"i": "~products/PB3.png?v=1679482364",
+"p": 69,
+"sku": "APS0300A31",
+"at": "Softboxes and Lanterns",
+"r": [
+"infinibar-pb3"
+]
+},
+"infinibar-45-light-control-grid-for-pb6": {
+"t": "INFINIBAR 45° Light Control Grid for PB6",
+"ty": "Light Modifier",
+"d": "45° light control grid for INFINIBAR PB6",
+"i": "~products/PB6_5e5fc20d-ab7c-4ecb-9c73-2448d1a600ec.png?v=1679625351",
+"p": 79,
+"sku": "APM0300A32",
+"at": "Control Grids",
+"r": [
+"infinibar-pb6",
+"infinibar-pb6-4-light-kit",
+"infinibar-pb6-8-light-kit"
+]
+},
+"infinibar-45-light-control-grid-for-pb3": {
+"t": "INFINIBAR 45° Light Control Grid for PB3",
+"ty": "Light Modifier",
+"d": "45° light control grid for INFINIBAR PB3",
+"i": "~products/PB3_2.0.png?v=1679625668",
+"p": 59,
+"sku": "APS0300A32",
+"at": "Control Grids",
+"r": [
+"infinibar-pb3"
+]
+},
+"infinibar-4-way-power-splitter-cable": {
+"t": "INFINIBAR 4-Way Power Splitter Cable",
+"ty": "Accessories",
+"d": "4-way 5.5mm DC barrel power splitter for INFINIBARs",
+"i": "~files/Aputure4-WayPowerSplitterCable-6.png?v=1703844503",
+"p": 29,
+"sku": "APX0300AX0",
+"at": "Cables",
+"r": [
+"infinibar-330w-24v-power-adapter-kit-and-extension-cables",
+"infinibar-330w-24v-power-adapter-kit"
+]
+},
+"3pin-male-to-4pin-male-xlr-head-cable": {
+"t": "3-Pin Male to 4-Pin Male XLR Head Cable",
+"ty": "Parts",
+"d": "3-pin male to 4-pin male XLR head cable for 2-Bay battery power station",
+"i": "~products/16723644661278_2.png?v=1672392202",
+"p": 19,
+"sku": "APF0170A3B"
+},
+"nova-p600c-barn-doors": {
+"t": "Nova P600c Barn Doors",
+"ty": "Discontinued",
+"d": "Barn doors for Nova P600c",
+"i": "~products/9_8105ad92-88fb-4e22-9aab-45ebb5d9942f.png?v=1653616448",
+"p": 159,
+"sku": "APB0179A30",
+"at": "Barn Doors",
+"r": [
+"nova-p600c",
+"nova-p600c-kit"
+]
+},
+"nova-p600c-rain-shield": {
+"t": "Nova P600c Rain Shield",
+"ty": "Light Modifier",
+"d": "Rain shield for Nova P600c",
+"i": "~products/4_5196ed96-8914-4ea6-831c-50ecd48b6e65.png?v=1653615731",
+"p": 119,
+"sku": "APW0179A30",
+"r": [
+"nova-p600c",
+"nova-p600c-kit"
+]
+},
+"nova-p600c-45-metal-grid": {
+"t": "Nova P600c 45° Metal Grid",
+"ty": "Discontinued",
+"d": "45º metal light control grid for Nova P600c",
+"i": "~products/6_433d9007-3bd5-4050-b89a-d5f013288fdf.png?v=1653618822",
+"p": 55,
+"sku": "APG4179A31",
+"r": [
+"nova-p600c",
+"nova-p600c-kit"
+]
+},
+"nova-p600c-space-light": {
+"t": "Nova P600c Space Light",
+"ty": "Light Modifier",
+"d": "Space light for Nova P600c",
+"i": "~products/5_00a5b007-9f1f-497a-81ed-431de4475f55.png?v=1653614976",
+"p": 159,
+"sku": "APS1179A30",
+"at": "Softboxes and Lanterns",
+"r": [
+"nova-p600c-kit",
+"nova-p600c"
+]
+},
+"nova-p600c-pole-operated-yoke": {
+"t": "Nova P600c Pole Operated Yoke",
+"ty": "Accessories",
+"d": "Pole operated yoke for Nova P600c",
+"i": "~products/15_2269e63b-cc4a-40d8-9140-44314a5ca2eb.png?v=1653618078",
+"p": 279,
+"sku": "APM1179A30",
+"at": "Mounting Hardware",
+"r": [
+"nova-p600c",
+"nova-p600c-kit"
+]
+},
+"nova-p600c-dual-head-yoke": {
+"t": "Nova P600c Dual Head Yoke",
+"ty": "Accessories",
+"d": "Dual head yoke for Nova P600c",
+"i": "~products/NOVAP600CDualHeadYokeNOVAP600CDualHeadYokeNOVAP600CDualHeadYoke_51c6d873-c410-42ff-8471-994e14145357.png?v=1653614711",
+"p": 279,
+"sku": "APM5179A30",
+"at": "Mounting Hardware",
+"r": [
+"nova-p600c",
+"nova-p600c-kit"
+]
+},
+"nova-p600c-case": {
+"t": "Nova P600c Case",
+"ty": "Discontinued",
+"d": "Hard rolling case for Nova P600c",
+"i": "~products/03eb19cf917c52688d5aabd5a50865af.png?v=1653614353",
+"p": 295,
+"sku": "APC0179A30",
+"r": [
+"nova-p600c-kit",
+"nova-p600c"
+]
+},
+"nova-p600c-softbox": {
+"t": "Nova P600c Softbox",
+"ty": "Discontinued",
+"d": "Softbox for Nova P600c",
+"i": "~products/NOVAP600c_P_607ed021-8c74-4343-aa2b-fe9d2a945bb0.png?v=1653613818",
+"p": 119,
+"sku": "APS3179A30",
+"r": [
+"nova-p600c-kit",
+"nova-p600c"
+]
+},
+"mc-silicone-rubber-diffuser": {
+"t": "MC Silicone Rubber Diffuser",
+"ty": "Accessories",
+"d": "Silicone rubber diffuser for MC",
+"i": "~products/MC-Silicone-Rubber-Diffuser-Cases_-Parts-_-Misc-1650004770.png?v=1650004771",
+"p": 8,
+"sku": "APP0142A30",
+"at": "Softboxes and Lanterns",
+"r": [
+"mc-4-light-travel-kit",
+"mc-12-light-production-kit",
+"mc"
+]
+},
+"mc-single-accessory-pack": {
+"t": "MC Single Accessory Pack",
+"ty": "Accessories",
+"d": "Accessory pack for single MC",
+"i": "~products/MC-Single-Accessory-Pack-Cases_-Parts-_-Misc-1650004754.png?v=1650004755",
+"p": 18,
+"sku": "APB0152A31",
+"r": [
+"mc",
+"mc-12-light-production-kit",
+"mc-4-light-travel-kit"
+]
+},
+"mc-8-light-accessory-kit": {
+"t": "MC 8-Light Accessory Kit",
+"ty": "Accessories",
+"d": "Accessory kit for 8 MCs",
+"i": "~products/MC-8-Light-Accessory-Kit-Cases_-Parts-_-Misc-1650004744.png?v=1650004744",
+"p": 119,
+"sku": "APB0147A30",
+"at": "Mounting Hardware",
+"r": [
+"mc",
+"mc-4-light-travel-kit",
+"mc-12-light-production-kit"
+]
+},
+"accent-b7c-8-light-kit-case": {
+"t": "Accent B7c 8-Light Kit Case",
+"ty": "Parts",
+"d": "8-light protective charging case for Accent B7c bulb lights",
+"i": "~products/Accent-B7c-8-Light-Kit-Case-Cases_-Parts-_-Misc-1650004668.png?v=1656906457",
+"p": 299,
+"sku": "APC0213A3B",
+"at": "Power Solutions",
+"r": [
+"accent-b7c"
+]
+},
+"mc-4-light-wireless-charging-case": {
+"t": "MC 4-Light Wireless Charging Case",
+"ty": "Parts",
+"d": "Protective wireless charging case for 4 Aputure MCs",
+"i": "~files/MC4-LightTravelKit-3.png?v=1710239258",
+"p": 135,
+"sku": "APA0152A11",
+"at": "Cases",
+"r": [
+"mc",
+"mc-12-light-production-kit",
+"mc-4-light-travel-kit"
+]
+},
+"nova-p300c-barn-doors": {
+"t": "Nova P300c Barn Doors",
+"ty": "Light Modifier",
+"d": "Barn doors for Nova P300c",
+"i": "~files/NovaP300cBarnDoors.png?v=1700120705",
+"p": 135,
+"sku": "APA0219A30",
+"at": "Barn Doors",
+"r": [
+"nova-p300c-kit",
+"nova-p300c"
+]
+},
+"spotlight-iris-b-size": {
+"t": "Spotlight Iris (B-Size)",
+"ty": "Light Modifier",
+"d": "18 blade B-size iris for Spotlight Mount and Spotlight Mount II",
+"i": "~products/18-LeafIris.png?v=1650010863",
+"p": 99,
+"sku": "APJ0118A3D",
+"at": "Spotlights",
+"r": [
+"spotlight-mount-ii-36-lens-kit",
+"spotlight-mount-26-lens-kit",
+"spotlight-mount-36-lens-kit",
+"spotlight-mount-ii-26-lens-kit",
+"spotlight-mount-ii-19-lens-kit",
+"spotlight-mount-19-lens-kit",
+"spotlight-mount-ii-50-lens-kit"
+]
+},
+"10-gobo-kit": {
+"t": "10-Gobo Kit",
+"ty": "Discontinued",
+"d": "Kit of 10 B-size gobos for Spotlight Mount",
+"i": "~products/b58ce7b99582c961375527c3c6b27ebb_1d19326a-659c-4ea6-aa39-3ae735ac0732.png?v=1650010829",
+"p": 59,
+"sku": "APB0118A30"
+},
+"sidus-link-bridge": {
+"t": "Sidus Link Bridge",
+"ty": "Discontinued",
+"d": "2.4G Sidus Mesh Bluetooth intermediary transciever",
+"i": "~products/b58ce7b99582c961375527c3c6b27ebb_37fcdd94-856a-467f-97e1-fe1740f80bf8.png?v=1650010773",
+"p": 89,
+"sku": "APA0043A30"
+},
+"protection-cover": {
+"t": "Protection Cover",
+"ty": "Parts",
+"d": "Bowens Mount plastic protection cover",
+"i": "~files/LS300_-3.png?v=1711598135",
+"p": 5,
+"sku": "APP0119A35"
+},
+"nova-p300c-case": {
+"t": "Nova P300c Case",
+"ty": "Discontinued",
+"d": "Rolling hard case for Nova P300c",
+"i": "~products/b58ce7b99582c961375527c3c6b27ebb_9e1ee3ce-25a8-4818-9283-374eaf725291.png?v=1650010664",
+"p": 200,
+"sku": "APE0107A3B",
+"r": [
+"nova-p300c",
+"nova-p300c-kit"
+]
+},
+"nova-p300c-softbox": {
+"t": "Nova P300c Softbox",
+"ty": "Discontinued",
+"d": "Softbox for Nova P300c",
+"i": "~files/NOVAP300cSoftbox_294a2812-8f98-466e-8465-5a173ee687b3.png?v=1700120680",
+"p": 119,
+"sku": "APD0157A3C",
+"at": "Softboxes and Lanterns",
+"r": [
+"nova-p300c",
+"nova-p300c-kit"
+]
+}
+}
+}

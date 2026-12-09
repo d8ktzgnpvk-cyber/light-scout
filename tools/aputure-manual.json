@@ -1,0 +1,497 @@
+[
+ {
+  "id": "ap-light-dome-150",
+  "brand": "Aputure",
+  "name": "Light Dome 150",
+  "type": "Softbox",
+  "mount": "Bowens",
+  "desc": "5 ft circular Bowens-mount softbox.",
+  "img": "https://cdn.shopify.com/s/files/1/1343/1935/files/Light_Dome_150_e2f4b21d-41ef-4b60-9c96-227dc92a73eb.png?v=1758598319",
+  "url": "https://www.aputure.com/en-US/products/light-dome-150"
+ },
+ {
+  "id": "ap-lantern",
+  "brand": "Aputure",
+  "name": "Lantern (26 in)",
+  "type": "Lantern",
+  "mount": "Bowens",
+  "desc": "26 in omnidirectional Bowens-mount lantern.",
+  "img": "https://cdn.shopify.com/s/files/1/1343/1935/files/9_Lantern.png?v=1699343514",
+  "url": "https://www.aputure.com/en-US/products/lantern"
+ },
+ {
+  "id": "ap-lantern-90",
+  "brand": "Aputure",
+  "name": "Lantern 90",
+  "type": "Lantern",
+  "mount": "Bowens",
+  "desc": "3 ft omnidirectional Bowens-mount lantern.",
+  "img": "https://cdn.shopify.com/s/files/1/1343/1935/files/6_Lantern90.png?v=1701664047",
+  "url": "https://www.aputure.com/en-US/products/lantern-90"
+ },
+ {
+  "id": "ap-space-light",
+  "brand": "Aputure",
+  "name": "Space Light",
+  "type": "Lantern",
+  "mount": "Bowens",
+  "desc": "Cylinder softbox (space light) for Bowens-mount lights.",
+  "img": "https://cdn.shopify.com/s/files/1/1343/1935/products/5_2_5661a1fc-050a-4263-a5c1-444076c286c4.png?v=1650331572",
+  "url": "https://www.aputure.com/en-US/products/space-light"
+ },
+ {
+  "id": "ap-space-light-90",
+  "brand": "Aputure",
+  "name": "Space Light 90",
+  "type": "Lantern",
+  "mount": "Bowens",
+  "fits": [
+   "ap-nova-ii-1x1",
+   "ap-nova-ii-2x1",
+   "ap-nova-9-2x1"
+  ],
+  "desc": "90 cm omnidirectional softbox for NOVA II, NOVA 9° and Bowens-mount fixtures.",
+  "img": "https://cdn.shopify.com/s/files/1/1343/1935/files/Aputure_Space_Light_90_Clean_x1000-1.png?v=1759893078",
+  "url": "https://www.aputure.com/en-US/products/space-light-90"
+ },
+ {
+  "id": "ap-quick-dome-60",
+  "brand": "Aputure",
+  "name": "Quick Dome 60",
+  "type": "Softbox",
+  "mount": "Bowens",
+  "desc": "60 cm quick-release circular softbox.",
+  "img": "https://cdn.shopify.com/s/files/1/1343/1935/files/QuickDome60-2.png?v=1762311048",
+  "url": "https://www.aputure.com/en-US/products/quick-dome-60"
+ },
+ {
+  "id": "ap-quick-dome-90",
+  "brand": "Aputure",
+  "name": "Quick Dome 90",
+  "type": "Softbox",
+  "mount": "Bowens",
+  "desc": "90 cm quick-release circular softbox.",
+  "img": "https://cdn.shopify.com/s/files/1/1343/1935/files/QuickDome90-2.png?v=1762311090",
+  "url": "https://www.aputure.com/en-US/products/quick-dome-90"
+ },
+ {
+  "id": "ap-f10-fresnel",
+  "brand": "Aputure",
+  "name": "F10 Fresnel",
+  "type": "Fresnel",
+  "fits": [
+   "ap-ls-600x-pro",
+   "ap-ls-600d-pro",
+   "ap-ls-600c-pro-ii",
+   "ap-ls-1200d-pro"
+  ],
+  "desc": "10 in Bowens-mount Fresnel for the LS 600 and 1200 series.",
+  "img": "https://cdn.shopify.com/s/files/1/1343/1935/files/F10Fresnel_a4d1744b-50a0-4c82-9027-fe8bbad93669.png?v=1705385810",
+  "url": "https://www.aputure.com/en-US/products/f10-fresnel"
+ },
+ {
+  "id": "ap-f10-barn-doors",
+  "brand": "Aputure",
+  "name": "F10 Barn Doors",
+  "type": "Barn doors",
+  "fits": [
+   "ap-ls-600x-pro",
+   "ap-ls-600d-pro",
+   "ap-ls-600c-pro-ii",
+   "ap-ls-1200d-pro"
+  ],
+  "desc": "Barn doors for the F10 Fresnel.",
+  "img": "https://cdn.shopify.com/s/files/1/1343/1935/files/F10BarnDoors_5.png?v=1699342682",
+  "url": "https://www.aputure.com/en-US/products/f10-barn-doors"
+ },
+ {
+  "id": "ap-cf4-fresnel",
+  "brand": "Aputure",
+  "name": "CF4 Fresnel",
+  "type": "Fresnel",
+  "fits": [
+   "ap-storm-80c"
+  ],
+  "desc": "Compact Mini ProLock Fresnel for the STORM 80c.",
+  "img": "https://cdn.shopify.com/s/files/1/1343/1935/files/d6e8971cdd28251864a0d9791e18fffb.png?v=1732784698",
+  "url": "https://www.aputure.com/en-US/products/cf4-fresnel"
+ },
+ {
+  "id": "ap-cf7-kit",
+  "brand": "Aputure",
+  "name": "CF7 Fresnel & Barn Doors Kit",
+  "type": "Fresnel",
+  "fits": [
+   "ap-storm-400x"
+  ],
+  "desc": "7 in Bowens-mount Fresnel with barn doors for the STORM 400x (15°–40°).",
+  "img": "https://cdn.shopify.com/s/files/1/1343/1935/files/CF7_Barndoors.png?v=1753064364",
+  "url": "https://www.aputure.com/en-US/products/cf7-fresnel-and-barn-doors-kit"
+ },
+ {
+  "id": "ap-cf10-kit",
+  "brand": "Aputure",
+  "name": "CF10 Fresnel & Barn Doors Kit",
+  "type": "Fresnel",
+  "fits": [
+   "ap-storm-700x"
+  ],
+  "desc": "10 in Bowens-mount Fresnel with barn doors for the STORM 700x (15°–40°).",
+  "img": "https://cdn.shopify.com/s/files/1/1343/1935/files/CF10Fresnel_BarnDoor_6_f73a549a-0721-419f-8343-cd6055c06a95.png?v=1760949668",
+  "url": "https://www.aputure.com/en-US/products/cf10-fresnel-and-barn-doors-kit"
+ },
+ {
+  "id": "ap-cf12-fresnel",
+  "brand": "Aputure",
+  "name": "CF12 Fresnel",
+  "type": "Fresnel",
+  "fits": [
+   "ap-storm-1000c",
+   "ap-storm-1200x"
+  ],
+  "desc": "Compact Bowens-mount Fresnel for the STORM 1000c and 1200x.",
+  "img": "https://cdn.shopify.com/s/files/1/1343/1935/files/Storm1000c_CF12Fresnel-8_1.png?v=1731380737",
+  "url": "https://www.aputure.com/en-US/products/cf12-fresnel"
+ },
+ {
+  "id": "ap-motorized-f14",
+  "brand": "Aputure",
+  "name": "Motorized F14 Fresnel",
+  "type": "Fresnel",
+  "fits": [
+   "ap-electro-storm-cs15",
+   "ap-electro-storm-xt26"
+  ],
+  "desc": "Motorized 14 in Aputure Mount Fresnel for the Electro Storms.",
+  "img": "https://cdn.shopify.com/s/files/1/1343/1935/files/Pre-Order_DepositforMotorizedF14Fresnel-2.png?v=1709634969",
+  "url": "https://www.aputure.com/en-US/products/motorized-f14-fresnel"
+ },
+ {
+  "id": "ap-motorized-cf16",
+  "brand": "Aputure",
+  "name": "Motorized CF16 Fresnel",
+  "type": "Fresnel",
+  "fits": [
+   "ap-storm-xt52"
+  ],
+  "desc": "Motorized 16 in Aputure Mount Fresnel for the STORM XT52.",
+  "img": "https://cdn.shopify.com/s/files/1/1343/1935/files/CF16Fresnel_Barndoos_7.png?v=1756365771",
+  "url": "https://www.aputure.com/en-US/products/motorized-cf16-fresnel"
+ },
+ {
+  "id": "ap-spotlight-ii-19",
+  "brand": "Aputure",
+  "name": "Spotlight Mount II – 19° Lens Kit",
+  "type": "Projection",
+  "fits": [
+   "ap-ls-300x",
+   "ap-ls-600x-pro",
+   "ap-ls-600d-pro",
+   "ap-ls-600c-pro-ii",
+   "ap-storm-400x",
+   "ap-storm-700x"
+  ],
+  "desc": "Ellipsoidal projection lens (gobos, shutters) for ProLock and Bowens lights up to 800W.",
+  "img": "https://cdn.shopify.com/s/files/1/1343/1935/files/SpotlightMountII19_LensKit_1.png?v=1773311135",
+  "url": "https://www.aputure.com/en-US/products/spotlight-mount-ii-19-lens-kit"
+ },
+ {
+  "id": "ap-spotlight-ii-26",
+  "brand": "Aputure",
+  "name": "Spotlight Mount II – 26° Lens Kit",
+  "type": "Projection",
+  "fits": [
+   "ap-ls-300x",
+   "ap-ls-600x-pro",
+   "ap-ls-600d-pro",
+   "ap-ls-600c-pro-ii",
+   "ap-storm-400x",
+   "ap-storm-700x"
+  ],
+  "desc": "Ellipsoidal projection lens for ProLock and Bowens lights up to 800W.",
+  "img": "https://cdn.shopify.com/s/files/1/1343/1935/files/SpotlightMountII26_LensKit_1.png?v=1773311142",
+  "url": "https://www.aputure.com/en-US/products/spotlight-mount-ii-26-lens-kit"
+ },
+ {
+  "id": "ap-spotlight-ii-36",
+  "brand": "Aputure",
+  "name": "Spotlight Mount II – 36° Lens Kit",
+  "type": "Projection",
+  "fits": [
+   "ap-ls-300x",
+   "ap-ls-600x-pro",
+   "ap-ls-600d-pro",
+   "ap-ls-600c-pro-ii",
+   "ap-storm-400x",
+   "ap-storm-700x"
+  ],
+  "desc": "Ellipsoidal projection lens for ProLock and Bowens lights up to 800W.",
+  "img": "https://cdn.shopify.com/s/files/1/1343/1935/files/SpotlightMountII36_LensKit_10.png?v=1773311659",
+  "url": "https://www.aputure.com/en-US/products/spotlight-mount-ii-36-lens-kit"
+ },
+ {
+  "id": "ap-spotlight-ii-50",
+  "brand": "Aputure",
+  "name": "Spotlight Mount II – 50° Lens Kit",
+  "type": "Projection",
+  "fits": [
+   "ap-ls-300x",
+   "ap-ls-600x-pro",
+   "ap-ls-600d-pro",
+   "ap-ls-600c-pro-ii",
+   "ap-storm-400x",
+   "ap-storm-700x"
+  ],
+  "desc": "Ellipsoidal projection lens for ProLock and Bowens lights up to 800W.",
+  "img": "https://cdn.shopify.com/s/files/1/1343/1935/files/SpotlightMountII50_LensKit_7.png?v=1773311544",
+  "url": "https://www.aputure.com/en-US/products/spotlight-mount-ii-50-lens-kit"
+ },
+ {
+  "id": "ap-spotlight-mini-36",
+  "brand": "Aputure",
+  "name": "Spotlight Mini – 36° Lens Kit",
+  "type": "Projection",
+  "fits": [
+   "ap-ls-60x",
+   "ap-storm-80c"
+  ],
+  "desc": "Small projection lens for compact fixtures.",
+  "img": "https://cdn.shopify.com/s/files/1/1343/1935/files/Spotlight_Mini_36_-1.png?v=1752826918",
+  "url": "https://www.aputure.com/en-US/products/spotlight-mini-36-lens-kit"
+ },
+ {
+  "id": "ap-storm-1000c-1200x-reflectors",
+  "brand": "Aputure",
+  "name": "STORM 1000c/1200x Reflector Kit",
+  "type": "Reflector",
+  "fits": [
+   "ap-storm-1000c",
+   "ap-storm-1200x"
+  ],
+  "desc": "Narrow (15°) and medium (30°) reflectors.",
+  "img": "https://cdn.shopify.com/s/files/1/1343/1935/files/Storm1200x_-1.png?v=1725531549",
+  "url": "https://www.aputure.com/en-US/products/storm-1000c-1200x-reflector-kit"
+ },
+ {
+  "id": "ap-storm-1000c-1200x-bd-adapter",
+  "brand": "Aputure",
+  "name": "STORM 1000c/1200x Barn Doors Adapter",
+  "type": "Barn doors",
+  "fits": [
+   "ap-storm-1000c",
+   "ap-storm-1200x"
+  ],
+  "desc": "Mounts CF12 barn doors directly to the fixture.",
+  "img": "https://cdn.shopify.com/s/files/1/1343/1935/files/Storm_1000c_-1.png?v=1732032929",
+  "url": "https://www.aputure.com/en-US/products/storm-1000c-1200x-barn-doors-adapter"
+ },
+ {
+  "id": "ap-storm-1000c-1200x-skid",
+  "brand": "Aputure",
+  "name": "STORM 1000c/1200x Skid",
+  "type": "Rigging",
+  "fits": [
+   "ap-storm-1000c",
+   "ap-storm-1200x"
+  ],
+  "desc": "Low skid base for ground positions.",
+  "img": "https://cdn.shopify.com/s/files/1/1343/1935/files/Lamp_Head_Wide_bracket-5.png?v=1731660040",
+  "url": "https://www.aputure.com/en-US/products/storm-1000c-1200x-skid"
+ },
+ {
+  "id": "ap-storm-xt52-reflectors",
+  "brand": "Aputure",
+  "name": "STORM XT52 Reflector Kit",
+  "type": "Reflector",
+  "fits": [
+   "ap-storm-xt52",
+   "ap-storm-cs32"
+  ],
+  "desc": "Narrow and wide reflectors for the XT52 (CS32 accepts XT52 reflectors).",
+  "img": "https://cdn.shopify.com/s/files/1/1343/1935/files/Aputure_STORM_XT52_Reflector_Kit_Clean_x1000_1_cb4833af-2aea-4e0b-8826-d435507d544a.png?v=1743409745",
+  "url": "https://www.aputure.com/en-US/products/storm-xt52-reflector-kit"
+ },
+ {
+  "id": "ap-cs15-xt26-reflectors",
+  "brand": "Aputure",
+  "name": "Reflector Kit for CS15/XT26",
+  "type": "Reflector",
+  "fits": [
+   "ap-electro-storm-cs15",
+   "ap-electro-storm-xt26"
+  ],
+  "desc": "20°, 35° and 50° Aputure Mount reflectors.",
+  "img": "https://cdn.shopify.com/s/files/1/1343/1935/files/CS15_XT26_Reflector_Kit.png?v=1726801304",
+  "url": "https://www.aputure.com/en-US/products/reflector-kit-for-cs15-xt26"
+ },
+ {
+  "id": "ap-cs15-xt26-motor-yoke",
+  "brand": "Aputure",
+  "name": "Motorized Yoke for CS15/XT26",
+  "type": "Rigging",
+  "fits": [
+   "ap-electro-storm-cs15",
+   "ap-electro-storm-xt26"
+  ],
+  "desc": "Remote pan/tilt yoke for the Electro Storms.",
+  "img": "https://cdn.shopify.com/s/files/1/1343/1935/files/MotorizedYokeforCS15XT26-4.png?v=1702874023",
+  "url": "https://www.aputure.com/en-US/products/motorized-yoke-for-cs15-xt26"
+ },
+ {
+  "id": "ap-parallel-beam-70",
+  "brand": "Aputure",
+  "name": "STORM Parallel Beam 70",
+  "type": "Reflector",
+  "mount": "Aputure Mount",
+  "desc": "70 cm Aputure Mount parallel-beam reflector for long throws.",
+  "img": "https://cdn.shopify.com/s/files/1/1343/1935/files/35dda35ed2b58dec9d54d5f537d9c8db_b4c4a6fa-8cc1-483a-934b-bec470b22f13.png?v=1753088789",
+  "url": "https://www.aputure.com/en-US/products/storm-parallel-beam-70"
+ },
+ {
+  "id": "ap-amount-lantern-120",
+  "brand": "Aputure",
+  "name": "Aputure Mount Lantern 120",
+  "type": "Lantern",
+  "mount": "Aputure Mount",
+  "desc": "120 cm omnidirectional Aputure Mount lantern.",
+  "img": "https://cdn.shopify.com/s/files/1/1343/1935/files/A-MountLantern120.png?v=1750814479",
+  "url": "https://www.aputure.com/en-US/products/aputure-mount-lantern-120"
+ },
+ {
+  "id": "ap-storm-80c-bowens",
+  "brand": "Aputure",
+  "name": "STORM 80c Bowens Mount Adapter",
+  "type": "Rigging",
+  "fits": [
+   "ap-storm-80c"
+  ],
+  "desc": "Mini ProLock to full-size Bowens — opens up every Bowens softbox.",
+  "img": "https://cdn.shopify.com/s/files/1/1343/1935/files/Barn_Door_Adapter_5.png?v=1731912810",
+  "url": "https://www.aputure.com/en-US/products/storm-80c-bowens-mount-adapter"
+ },
+ {
+  "id": "ap-nova-2x1-softbox",
+  "brand": "Aputure",
+  "name": "NOVA 2x1 Softbox",
+  "type": "Softbox",
+  "fits": [
+   "ap-nova-ii-2x1",
+   "ap-nova-9-2x1"
+  ],
+  "desc": "Fast-deploy softbox.",
+  "img": "https://cdn.shopify.com/s/files/1/1343/1935/files/NOVAII2x1Softbox-3.png?v=1757605818",
+  "url": "https://www.aputure.com/en-US/products/nova-2x1-softbox"
+ },
+ {
+  "id": "ap-nova-2x1-barndoors",
+  "brand": "Aputure",
+  "name": "NOVA 2x1 Barn Doors",
+  "type": "Barn doors",
+  "fits": [
+   "ap-nova-ii-2x1",
+   "ap-nova-9-2x1"
+  ],
+  "desc": "Barn doors for the 2x1 NOVAs.",
+  "img": "https://cdn.shopify.com/s/files/1/1343/1935/files/NOVAII2x1Barndoors.png?v=1757576420",
+  "url": "https://www.aputure.com/en-US/products/nova-2x1-barn-doors"
+ },
+ {
+  "id": "ap-nova-2x1-grid",
+  "brand": "Aputure",
+  "name": "NOVA 2x1 Fabric Control Grid",
+  "type": "Grid",
+  "fits": [
+   "ap-nova-ii-2x1",
+   "ap-nova-9-2x1"
+  ],
+  "desc": "Fabric egg-crate for the 2x1 NOVAs.",
+  "img": "https://cdn.shopify.com/s/files/1/1343/1935/files/NOVAII2x1FabricControlGrid.png?v=1757576508",
+  "url": "https://www.aputure.com/en-US/products/nova-2x1-fabric-control-grid"
+ },
+ {
+  "id": "ap-nova-2x1-dome",
+  "brand": "Aputure",
+  "name": "NOVA 2x1 Dome Diffuser (Light Frost)",
+  "type": "Dome",
+  "fits": [
+   "ap-nova-ii-2x1",
+   "ap-nova-9-2x1"
+  ],
+  "desc": "Low-profile omnidirectional dome.",
+  "img": "https://cdn.shopify.com/s/files/1/1343/1935/files/Aputure_NOVA_II_2x1_Dome_Diffuser_Clean_x1000_3.png?v=1765354573",
+  "url": "https://www.aputure.com/en-US/products/nova-2x1-dome-diffuser-light-frost"
+ },
+ {
+  "id": "ap-nova-2x1-po-yoke",
+  "brand": "Aputure",
+  "name": "NOVA 2x1 Pole-Operated Yoke",
+  "type": "Rigging",
+  "fits": [
+   "ap-nova-ii-2x1",
+   "ap-nova-9-2x1"
+  ],
+  "desc": "P.O. yoke with junior pin for studio grids.",
+  "img": "https://cdn.shopify.com/s/files/1/1343/1935/files/Aputure_NOVA_II_2x1_Clean_x1000_21.png?v=1794542699",
+  "url": "https://www.aputure.com/en-US/products/nova-2x1-pole-operated-yoke-with-junior-pin"
+ },
+ {
+  "id": "ap-nova-1x1-softbox",
+  "brand": "Aputure",
+  "name": "NOVA 1x1 Softbox",
+  "type": "Softbox",
+  "fits": [
+   "ap-nova-ii-1x1"
+  ],
+  "desc": "Fast-deploy softbox.",
+  "img": "https://cdn.shopify.com/s/files/1/1343/1935/files/4_NOVA1x1Softbox-5.png?v=1769505091",
+  "url": "https://www.aputure.com/en-US/products/nova-1x1-softbox"
+ },
+ {
+  "id": "ap-nova-1x1-barndoors",
+  "brand": "Aputure",
+  "name": "NOVA 1x1 Barn Doors",
+  "type": "Barn doors",
+  "fits": [
+   "ap-nova-ii-1x1"
+  ],
+  "desc": "Barn doors for the NOVA II 1x1.",
+  "img": "https://cdn.shopify.com/s/files/1/1343/1935/files/3_NOVA1x1BarnDoors.png?v=1769504962",
+  "url": "https://www.aputure.com/en-US/products/nova-1x1-barn-doors"
+ },
+ {
+  "id": "ap-nova-1x1-grid",
+  "brand": "Aputure",
+  "name": "NOVA 1x1 Fabric Control Grid",
+  "type": "Grid",
+  "fits": [
+   "ap-nova-ii-1x1"
+  ],
+  "desc": "Fabric egg-crate for the NOVA II 1x1.",
+  "img": "https://cdn.shopify.com/s/files/1/1343/1935/files/1_NOVA1x1FabricControlGrid-3.png?v=1769504902",
+  "url": "https://www.aputure.com/en-US/products/nova-1x1-fabric-control-grid"
+ },
+ {
+  "id": "ap-infinibar-pb12-grid",
+  "brand": "Aputure",
+  "name": "INFINIBAR 45° Grid for PB12",
+  "type": "Grid",
+  "fits": [
+   "ap-infinibar-pb12"
+  ],
+  "desc": "45° light control grid.",
+  "img": "https://cdn.shopify.com/s/files/1/1343/1935/products/PB12_43ca7d81-938f-460c-8631-2e00a4cb97d9.png?v=1679625365",
+  "url": "https://www.aputure.com/en-US/products/infinibar-45-light-control-grid-for-pb12"
+ },
+ {
+  "id": "ap-mc-pro-grid",
+  "brand": "Aputure",
+  "name": "Metal Grid for MC Pro",
+  "type": "Grid",
+  "fits": [
+   "ap-mc-pro"
+  ],
+  "desc": "Magnetic 30° metal grid.",
+  "img": "https://cdn.shopify.com/s/files/1/1343/1935/files/MCPROAccessories.png?v=1692957741",
+  "url": "https://www.aputure.com/en-US/products/metal-grid-for-mc-pro"
+ }
+]
