@@ -53,14 +53,28 @@
 
   // Access tokens last about an hour; refresh shortly before they expire.
   // A network failure (offline on a scout) keeps the session; only a rejected refresh signs out.
+  // Another tab (or window) of the app may have renewed the session already: refresh tokens are single-use,
+  // so always start from the newest one saved on this device, and only sign out if that one is refused too.
+  const stored = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } };
+  const adoptNewer = () => { const s2 = stored(); if (s2 && sess && s2.refresh_token !== sess.refresh_token && s2.expires_at >= sess.expires_at) { sess = s2; return true; } return false; };
+  window.addEventListener('storage', (e) => { if (e.key !== KEY) return; const s2 = stored(); if (!!s2 !== !!sess || (s2 && sess && s2.refresh_token !== sess.refresh_token)) { sess = s2; emit(); } });
   let refreshing = null;
   async function token() {
     if (!sess) return null;
+    adoptNewer();
     if (Date.now() < sess.expires_at - 60000) return sess.access_token;
     if (!refreshing) {
-      refreshing = api('/auth/v1/token?grant_type=refresh_token', { method: 'POST', body: { refresh_token: sess.refresh_token } })
+      const used = sess.refresh_token;
+      refreshing = api('/auth/v1/token?grant_type=refresh_token', { method: 'POST', body: { refresh_token: used } })
         .then((d) => { setSess(fromTokens(d)); return sess.access_token; })
-        .catch((e) => { if (e.status === 400 || e.status === 401 || e.status === 403) setSess(null); throw e; })
+        .catch((e) => {
+          if (e.status === 400 || e.status === 401 || e.status === 403) {
+            const s2 = stored();
+            if (s2 && s2.refresh_token !== used) { sess = s2; emit(); return sess.access_token; } // renewed elsewhere meanwhile
+            setSess(null);
+          }
+          throw e;
+        })
         .finally(() => { refreshing = null; });
     }
     return refreshing;

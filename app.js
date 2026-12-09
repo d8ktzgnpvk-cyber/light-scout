@@ -11,6 +11,7 @@ const MAX_CMP = 6;
 // Accessories tab state (see the Accessories tab section): light, package, where to return, the draft of picks, filters.
 const AX = { lid: '', pid: '', ret: '', draft: [], q: '', fit: [], brand: [], grp: [], kind: [], heat: true, famSel: {}, limit: 60, open: false, cur: '#/accessories' };
 const CMP_SRC = {}; // detail page: which source's closest comparison is showing, per light
+let CMP_OPEN = false; // detail page: closest comparison unfolded (folded by default, for this visit)
 const CIRCUIT_A = 16; // usable continuous amps on a 20A, 120V circuit (80% rule)
 
 /* ---------- vocab ---------- */
@@ -1287,15 +1288,20 @@ function renderDetail(view, { id }) {
       <button type="button" class="btn axgo" data-act="accgo" data-id="${l.id}">Browse & add accessories ›</button>
     </div></div>
 
-    ${matchSets.length ? `<div class="section" id="cmpSec"><h2 class="cmph2">Closest
+    ${matchSets.length ? `<div class="section cmpfold${CMP_OPEN ? ' open' : ''}" id="cmpSec"><h2 class="cmph2"><button type="button" class="cmptog" aria-expanded="${CMP_OPEN}" aria-label="${CMP_OPEN ? 'Hide' : 'Show'} closest comparison"><i aria-hidden="true">▸</i></button>Closest
       <span class="cmpsw" role="tablist">${matchSets.map((g) => `<button type="button" role="tab" class="chip tc ${CHIPCLS.source[g.src]}${g.src === curSrc ? ' on' : ''}" data-src="${g.src}" aria-selected="${g.src === curSrc}">${g.src === 'Tungsten' ? 'TUNG' : g.src}</button>`).join('')}</span>
       comparison</h2>
+      <div class="cmpbody"${CMP_OPEN ? '' : ' hidden'}>
       ${matchSets.map((g) => `<div class="cmpset" data-src="${g.src}"${g.src === curSrc ? '' : ' hidden'}>
         <div class="box"><div class="match me">${cctBar(l)}<span class="faint">${esc(nameTxt(l))} · ${esc(FORM[l.form])} · ${fidelity(l) != null ? `${l.tlci != null ? 'TLCI' : 'CRI'} ${fidelity(l)}` : 'fidelity n/a'} · ${esc(cctStr(l))}</span></div>${g.list.map(matchRow).join('')}</div>
         <button class="btn" style="width:100%;margin-top:10px" data-act="cmp-set" data-ids="${[l.id, ...g.list.map((m) => m.l.id)].join(',')}">Compare ${esc(l.model)} with these ${g.list.length}</button>
       </div>`).join('')}
-    </div>` : ''}`;
+    </div></div>` : ''}`;
 
+  // Closest comparison starts folded; the arrow (or the heading, or picking a source) opens it.
+  const cs = view.querySelector('#cmpSec');
+  const setCmpOpen = (on) => { CMP_OPEN = on; cs.classList.toggle('open', on); cs.querySelector('.cmpbody').hidden = !on; const t = cs.querySelector('.cmptog'); t.setAttribute('aria-expanded', on); t.setAttribute('aria-label', `${on ? 'Hide' : 'Show'} closest comparison`); };
+  if (cs) cs.querySelector('.cmph2').addEventListener('click', (e) => { if (e.target.closest('[data-src]')) { setCmpOpen(true); return; } setCmpOpen(!CMP_OPEN); });
   const sw = view.querySelector('.cmpsw');
   if (sw) sw.addEventListener('click', (e) => {
     const b = e.target.closest('[data-src]'); if (!b) return;
@@ -3290,7 +3296,8 @@ window.addEventListener('hashchange', async () => {
     // Just signed in: land on Projects (the Account page stays one tap away on the account icon).
     if (r === 'signed-in') { history.replaceState(null, '', `${location.pathname}#/home`); toast('Signed in'); }
     else if (r) AUTH.msg = r;
-    Cloud.onChange(syncUi);
+    // Signed in or out (here or in another tab): update the account dot, and swap the sign-in screen in or out.
+    Cloud.onChange(() => { syncUi(); if (document.body.classList.contains('gated') !== (needsLogin() && currentRoute().name !== 'shared')) render(); });
     window.addEventListener('online', () => syncSoon(200));
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') syncSoon(200); });
   }

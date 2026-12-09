@@ -1442,3 +1442,23 @@ body.gated #view { max-width: 420px; margin: 0 auto; padding-top: 6vh; }
 .projrow a.projgo { text-decoration: none; padding: 0 4px; }
 .projbody { padding: 2px 12px 12px; display: grid; gap: 10px; }
 .projbody .addpk { justify-self: start; }
+
+/* Light page: closest comparison folds behind an arrow */
+.cmpfold .cmph2 { cursor: pointer; }
+.cmptog { background: none; border: 0; padding: 0 8px 0 0; color: var(--accent); cursor: pointer; vertical-align: middle; }
+.cmptog i { display: inline-block; font-style: normal; font-size: 20px; line-height: 1; transition: transform .15s; }
+.cmpfold.open .cmptog i { transform: rotate(90deg); }
+/* Package screen buttons on phones: the "adding lights here" button gets its own line */
+@media (max-width: 619px) {
+  .addrow { flex-wrap: wrap; }
+  .addrow .btn.addto { order: -1; flex: 1 1 100%; }
+  .addrow > .btn:not(.addto) { flex: 1 1 0; }
+  .addrow #vsave2w { display: contents; }
+  .addrow #vsave2w .btn { flex: 1 1 0; }
+}
+/* Phones: the version buttons (Clear list · Save · Revert · Compare) drop under the VERSIONS label and share the width */
+@media (max-width: 619px) {
+  .vhead { flex-wrap: wrap; row-gap: 8px; }
+  .vhead > :last-child { display: flex; flex: 1 1 100%; gap: 6px; }
+  .vhead > :last-child > .btn { flex: 1 1 0; min-width: 0; padding-left: 6px; padding-right: 6px; white-space: nowrap; }
+}
