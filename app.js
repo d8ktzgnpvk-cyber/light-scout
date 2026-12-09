@@ -758,6 +758,7 @@ function currentRoute(hash = location.hash) {
   if (a === 'light' && byId[b] && parts[2] === 'photometrics') return { name: 'photo', id: b };
   if (a === 'light' && byId[b]) return { name: 'detail', id: b };
   if (a === 'acc' && accById[b]) return { name: 'acc', id: b };
+  if (a === 'compare' && b === 'photometrics') return { name: 'cphoto' };
   if (a === 'compare') return { name: 'compare' };
   if (a === 'account') return { name: 'account' };
   if (a === 'project' && b && projById(b)) return { name: 'project', id: b };
@@ -795,7 +796,7 @@ function trackHistory() {
   try { sessionStorage.setItem('ls.hist', JSON.stringify(HIST)); } catch { /* private mode */ }
 }
 function routeLabel(r) {
-  return { catalog: 'Lights', detail: r.id && byId[r.id] ? byId[r.id].model : 'Light', acc: r.id && accById[r.id] ? accById[r.id].name : 'Accessory', photo: 'Photometrics', compare: 'Compare', package: 'Projects', pkgedit: r.id && pkgById(r.id) ? pkgTitle(pkgById(r.id)) : 'Package', shared: 'Shared package', account: 'Account',
+  return { catalog: 'Lights', detail: r.id && byId[r.id] ? byId[r.id].model : 'Light', acc: r.id && accById[r.id] ? accById[r.id].name : 'Accessory', photo: 'Photometrics', compare: 'Compare', cphoto: 'Compare photometrics', package: 'Projects', pkgedit: r.id && pkgById(r.id) ? pkgTitle(pkgById(r.id)) : 'Package', shared: 'Shared package', account: 'Account',
     project: r.id && projById(r.id) ? projTitle(projById(r.id)) : 'Project', version: `Version ${r.n}`, vdiff: 'Compare versions' }[r.name];
 }
 const pkgParent = (p) => (p && projOf(p) ? `#/project/${projOf(p)}` : '#/package');
@@ -812,6 +813,7 @@ function backTarget() {
     return cameFrom(same) || { hash: r.name === 'account' ? '#/package' : '#/' };
   }
   const up = r.name === 'photo' ? `#/light/${r.id}`
+    : r.name === 'cphoto' ? '#/compare'
     : r.name === 'vdiff' || r.name === 'version' ? `#/package/${r.id}`
     : r.name === 'pkgedit' ? pkgParent(pkgById(r.id))
     : r.name === 'project' ? '#/package' : '#/';
@@ -836,10 +838,10 @@ function render() {
   const view = $('#view');
   if (lastRouteKey) scrollMem[lastRouteKey] = window.scrollY;
   document.querySelectorAll('[data-accfor] .acclist').forEach((el) => { accScrollMem[el.closest('[data-accfor]').dataset.accfor] = el.scrollTop; });
-  ({ catalog: renderCatalog, detail: renderDetail, acc: renderAcc, photo: renderPhoto, compare: renderCompare, package: renderPackages, pkgedit: renderPackage, shared: renderShared, account: renderAccount, project: renderProject, version: renderVersion, vdiff: renderVdiff })[r.name](view, r);
+  ({ catalog: renderCatalog, detail: renderDetail, acc: renderAcc, photo: renderPhoto, compare: renderCompare, cphoto: renderCphoto, package: renderPackages, pkgedit: renderPackage, shared: renderShared, account: renderAccount, project: renderProject, version: renderVersion, vdiff: renderVdiff })[r.name](view, r);
   // The current-package tab lights up only for the package being added to; other packages sit under Projects.
   const inCur = ['pkgedit', 'version', 'vdiff'].includes(r.name) && r.id === activePkg()?.id;
-  const tabOf = inCur ? 'pkgedit' : ({ catalog: 'lights', detail: 'lights', acc: 'lights', photo: 'lights', compare: 'compare', package: 'package', pkgedit: 'package', shared: 'package', account: '', project: 'package', version: 'package', vdiff: 'package' })[r.name];
+  const tabOf = inCur ? 'pkgedit' : ({ catalog: 'lights', detail: 'lights', acc: 'lights', photo: 'lights', compare: 'compare', cphoto: 'compare', package: 'package', pkgedit: 'package', shared: 'package', account: '', project: 'package', version: 'package', vdiff: 'package' })[r.name];
   document.querySelectorAll('.tabbar a').forEach((a) => a.classList.toggle('on', a.dataset.tab === tabOf));
   syncChrome();
   document.querySelectorAll('[data-accfor] .acclist').forEach((el) => { const v = accScrollMem[el.closest('[data-accfor]').dataset.accfor]; if (v) el.scrollTop = v; });
@@ -1345,6 +1347,27 @@ function renderAcc(view, { id }) {
     ${sp?.docs?.length ? `<div class="section"><h2>Manuals & documents</h2><div class="box">${sp.docs.map(([t, u]) => `<a class="accdoc" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join('')}</div></div>` : ''}`;
 }
 
+function diffBoxHtml(dStops) {
+  return `<div class="section"><h2>Modifiers${dStops ? ` <span class="dtot num">−${fmtStop(dStops)} stops</span>` : ''}</h2><div class="box diffbox">
+      ${DSTACK.length ? `<div class="dstack">${DSTACK.map((k, i) => `<button type="button" class="dlayer" data-drm="${i}" aria-label="Remove ${esc(DIFF[k].n)}"><span>${esc(DIFF[k].n)}</span><span class="num faint">−${fmtStop(DIFF[k].s)}</span><b>×</b></button>`).join('')}<button type="button" class="dclear" data-act="dclear">Clear</button></div>`
+        : ''}
+      <button type="button" class="dtoggle" data-act="dtoggle">${PH.open ? 'Hide modifier list ▴' : 'Add diffusion / grid / silk ▾'}</button>
+      ${PH.open ? `<div class="dsort"><span class="faint">Sort</span><span class="seg"><button type="button" data-dsort="cat" class="${PH.sort === 'cat' ? 'on' : ''}">By category</button><button type="button" data-dsort="stops" class="${PH.sort === 'stops' ? 'on' : ''}">By strength</button></span></div>` : ''}
+      ${PH.open ? (PH.sort === 'stops' ? [['Lightest to heaviest', DIFF_GROUPS.flatMap(([, xs]) => xs).sort((a, b) => a[2] - b[2])]] : DIFF_GROUPS).map(([g, xs]) => `<div class="dgroup"><div class="dgh">${esc(g)}</div><div class="opts">${xs.map(([k, n, st]) => { const c = DSTACK.filter((x) => x === k).length; return c
+        ? `<span class="chip on dsel"><button type="button" class="dstep" data-ddec="${k}" aria-label="One less ${esc(n)}">−</button><span class="dname">${esc(n)} <span class="num faint">−${fmtStop(st)}</span>${c > 1 ? ` <b>×${c}</b>` : ''}</span><button type="button" class="dstep" data-dadd="${k}" aria-label="One more ${esc(n)}">+</button><button type="button" class="dstep dx" data-dx="${k}" aria-label="Remove ${esc(n)}">×</button></span>`
+        : `<button type="button" class="chip" data-dadd="${k}">${esc(n)} <span class="num faint">−${fmtStop(st)}</span></button>`; }).join('')}</div></div>`).join('') : ''}
+    </div></div>`;
+}
+function bindDiff(view, rerender) {
+  view.querySelectorAll('[data-dadd]').forEach((b) => { b.onclick = () => { DSTACK.push(b.dataset.dadd); saveDiff(); rerender(); }; });
+  view.querySelectorAll('[data-ddec]').forEach((b) => { b.onclick = () => { const i = DSTACK.lastIndexOf(b.dataset.ddec); if (i >= 0) DSTACK.splice(i, 1); saveDiff(); rerender(); }; });
+  view.querySelectorAll('[data-dx]').forEach((b) => { b.onclick = () => { for (let i = DSTACK.length - 1; i >= 0; i--) if (DSTACK[i] === b.dataset.dx) DSTACK.splice(i, 1); saveDiff(); rerender(); }; });
+  view.querySelectorAll('[data-drm]').forEach((b) => { b.onclick = () => { DSTACK.splice(+b.dataset.drm, 1); saveDiff(); rerender(); }; });
+  view.querySelectorAll('[data-dsort]').forEach((b) => { b.onclick = () => { PH.sort = b.dataset.dsort; localStorage.setItem('ls.dsort', PH.sort); rerender(); }; });
+  view.querySelector('[data-act="dtoggle"]').onclick = () => { PH.open = !PH.open; rerender(); };
+  const dc = view.querySelector('[data-act="dclear"]'); if (dc) dc.onclick = () => { DSTACK.length = 0; saveDiff(); rerender(); };
+}
+
 function renderPhoto(view, { id }) {
   const l = byId[id];
   if (!l.photo.length) { replaceHash(`#/light/${id}`); return; }
@@ -1392,15 +1415,7 @@ function renderPhoto(view, { id }) {
       <div class="opts cfgs">${l.photo.map((q, i) => `<button type="button" class="chip${i === ci ? ' on' : ''}" data-ci="${i}">${esc(q.c)}${q.std ? ' ★' : ''}</button>`).join('')}</div>
     </div>
 
-    <div class="section"><h2>Modifiers${dStops ? ` <span class="dtot num">−${fmtStop(dStops)} stops</span>` : ''}</h2><div class="box diffbox">
-      ${DSTACK.length ? `<div class="dstack">${DSTACK.map((k, i) => `<button type="button" class="dlayer" data-drm="${i}" aria-label="Remove ${esc(DIFF[k].n)}"><span>${esc(DIFF[k].n)}</span><span class="num faint">−${fmtStop(DIFF[k].s)}</span><b>×</b></button>`).join('')}<button type="button" class="dclear" data-act="dclear">Clear</button></div>`
-        : ''}
-      <button type="button" class="dtoggle" data-act="dtoggle">${PH.open ? 'Hide modifier list ▴' : 'Add diffusion / grid / silk ▾'}</button>
-      ${PH.open ? `<div class="dsort"><span class="faint">Sort</span><span class="seg"><button type="button" data-dsort="cat" class="${PH.sort === 'cat' ? 'on' : ''}">By category</button><button type="button" data-dsort="stops" class="${PH.sort === 'stops' ? 'on' : ''}">By strength</button></span></div>` : ''}
-      ${PH.open ? (PH.sort === 'stops' ? [['Lightest to heaviest', DIFF_GROUPS.flatMap(([, xs]) => xs).sort((a, b) => a[2] - b[2])]] : DIFF_GROUPS).map(([g, xs]) => `<div class="dgroup"><div class="dgh">${esc(g)}</div><div class="opts">${xs.map(([k, n, st]) => { const c = DSTACK.filter((x) => x === k).length; return c
-        ? `<span class="chip on dsel"><button type="button" class="dstep" data-ddec="${k}" aria-label="One less ${esc(n)}">−</button><span class="dname">${esc(n)} <span class="num faint">−${fmtStop(st)}</span>${c > 1 ? ` <b>×${c}</b>` : ''}</span><button type="button" class="dstep" data-dadd="${k}" aria-label="One more ${esc(n)}">+</button><button type="button" class="dstep dx" data-dx="${k}" aria-label="Remove ${esc(n)}">×</button></span>`
-        : `<button type="button" class="chip" data-dadd="${k}">${esc(n)} <span class="num faint">−${fmtStop(st)}</span></button>`; }).join('')}</div></div>`).join('') : ''}
-    </div></div>
+    ${diffBoxHtml(dStops)}
 
     <div class="section"><h2>Center of beam by distance${dStops ? ' <span class="dtot sm">with modifiers</span>' : ''}</h2><div class="box">
       <div class="throwline">Reaches <b class="num">${fmtLux(need)}</b> out to <b class="num">${fmtDist(thr)}</b> <span class="faint">(${expoTxt(' · ')})</span></div>
@@ -1418,13 +1433,7 @@ function renderPhoto(view, { id }) {
   const rerender = () => { const y = window.scrollY; renderPhoto(view, { id }); window.scrollTo(0, y); };
   bindExpo(view, rerender);
   view.querySelectorAll('[data-ci]').forEach((b) => { b.onclick = () => { PH.cfg[id] = +b.dataset.ci; rerender(); }; });
-  view.querySelectorAll('[data-dadd]').forEach((b) => { b.onclick = () => { DSTACK.push(b.dataset.dadd); saveDiff(); rerender(); }; });
-  view.querySelectorAll('[data-ddec]').forEach((b) => { b.onclick = () => { const i = DSTACK.lastIndexOf(b.dataset.ddec); if (i >= 0) DSTACK.splice(i, 1); saveDiff(); rerender(); }; });
-  view.querySelectorAll('[data-dx]').forEach((b) => { b.onclick = () => { for (let i = DSTACK.length - 1; i >= 0; i--) if (DSTACK[i] === b.dataset.dx) DSTACK.splice(i, 1); saveDiff(); rerender(); }; });
-  view.querySelectorAll('[data-drm]').forEach((b) => { b.onclick = () => { DSTACK.splice(+b.dataset.drm, 1); saveDiff(); rerender(); }; });
-  view.querySelectorAll('[data-dsort]').forEach((b) => { b.onclick = () => { PH.sort = b.dataset.dsort; localStorage.setItem('ls.dsort', PH.sort); rerender(); }; });
-  view.querySelector('[data-act="dtoggle"]').onclick = () => { PH.open = !PH.open; rerender(); };
-  const dc = view.querySelector('[data-act="dclear"]'); if (dc) dc.onclick = () => { DSTACK.length = 0; saveDiff(); rerender(); };
+  bindDiff(view, rerender);
 }
 
 /* ---------- compare ---------- */
@@ -1483,6 +1492,7 @@ function renderCompare(view) {
   view.innerHTML = `
     <div class="cmphead"><h1>Compare <span class="faint" style="font-size:15px">${cols.length}/${MAX_CMP}</span></h1>
       <span style="display:flex;gap:12px;align-items:center">
+        <a class="btn small ghost photobtn" href="#/compare/photometrics">${PHOTO_ICON}Full photometrics</a>
         <label class="toggle"><input type="checkbox" id="diff"${CMPSORT.diff ? ' checked' : ''}> Differences only</label>
         <button class="linkbtn" data-act="cmp-clear">Clear</button></span></div>
     <div class="cmpwrap"><table class="cmp">
@@ -1501,6 +1511,88 @@ function renderCompare(view) {
       renderCompare(view);
     };
   });
+}
+
+/* Full photometrics side by side: one column per compared light, each with its own configuration
+   (spot / flood / reflector…), sharing the exposure target and modifier stack. */
+function renderCphoto(view) {
+  const cols = CMP.map((id) => byId[id]).filter(Boolean);
+  if (!cols.length) { replaceHash('#/compare'); return; }
+  const dStops = DSTACK.reduce((a, k) => a + DIFF[k].s, 0), dk = 2 ** -dStops, need = luxNeeded();
+  const C = cols.map((l) => {
+    if (!l.photo.length) return { l };
+    const stdIdx = Math.max(0, l.photo.findIndex((p) => p.std));
+    const ci = Math.min(PH.cfg[l.id] ?? stdIdx, l.photo.length - 1), p = l.photo[ci];
+    const l3 = norm3(p) * dk;
+    return { l, ci, p, l3, thr: throwM(l3), ang: dStops ? null : beamAngle(p) };
+  });
+  const lit = C.filter((c) => c.p);
+  const dists = imp() ? DISTS_FT.map((f) => f / M_FT) : DISTS_M;
+  const far = lit.length ? Math.max(...lit.map((c) => c.thr)) : 0;
+  let rows = dists.filter((d) => d <= Math.max(far * 1.3, dists[5]));
+  if (rows.length < 6) rows = dists.slice(0, 6);
+  const maxLux = lit.length ? Math.max(...lit.map((c) => c.l3)) * (3 / rows[0]) ** 2 : 1;
+  const logPos = (x) => Math.max(0, Math.min(100, (Math.log(x) - Math.log(maxLux / 1000)) / (Math.log(maxLux) - Math.log(maxLux / 1000)) * 100));
+  const needPos = logPos(need);
+  const fmtD = (m) => (imp() ? `${Math.round(m * M_FT)} ft` : `${m} m`);
+  const fmtLen = (m) => (imp() ? `${(m * M_FT).toFixed(m * M_FT < 10 ? 1 : 0)} ft` : `${m.toFixed(m < 10 ? 1 : 0)} m`);
+  const none = '<span class="faint">No published photometrics</span>';
+  // Highlight the best value in a row when at least two lights have one and they differ.
+  const bestOf = (vals) => { const n = vals.filter((v) => v != null); return n.length >= 2 && new Set(n).size > 1 ? Math.max(...n) : null; };
+  const row = (label, vals, show, cls = '') => {
+    const b = bestOf(vals);
+    return `<tr class="${cls}"><th class="rl" scope="row">${label}</th>${C.map((c, i) => `<td class="${b != null && vals[i] === b ? 'best' : ''}">${show(c, i)}</td>`).join('')}</tr>`;
+  };
+
+  const cfgRow = `<tr class="cfgrow"><th class="rl" scope="row">Configuration</th>${C.map((c) => `<td>${c.p
+    ? `<div class="cfgs">${c.l.photo.map((q, i) => `<button type="button" class="chip${i === c.ci ? ' on' : ''}" data-cid="${c.l.id}" data-ci="${i}">${esc(q.c)}${q.std ? ' ★' : ''}</button>`).join('')}</div>`
+    : none}</td>`).join('')}</tr>`;
+  const ref = imp() ? 10 / M_FT : 3;
+  const head = [
+    row(`Output ${at3()}`, C.map((c) => (c.p ? c.l3 : null)), (c) => (c.p ? fmtLux(c.l3 * (3 / ref) ** 2) : '—')),
+    row(`${fmtLux(need)} at`, C.map((c) => (c.p ? c.thr : null)), (c) => (c.p ? `<b class="num">${fmtDist(c.thr)}</b>` : '—')),
+    row('Beam angle', C.map(() => null), (c) => (c.ang ? `${c.ang}°` : '—')),
+    row('Source data', C.map(() => null), (c) => (c.p ? `<span class="sm">${c.p.lux.toLocaleString()} lux @ ${c.p.d} m${c.p.src ? ` · ${esc(c.p.via || 'Published')}` : ''}</span>` : '—')),
+  ].join('');
+  const dist = rows.map((d) => {
+    const lx = C.map((c) => (c.p ? c.l3 * (3 / d) ** 2 : null));
+    const b = bestOf(lx);
+    return `<tr><th class="rl num" scope="row">${fmtD(d)}</th>${C.map((c, i) => {
+      if (!c.p) return '<td class="faint">—</td>';
+      const x = lx[i], ok = x >= need, st = Math.log2(x / need);
+      const dia = c.ang ? 2 * d * Math.tan((c.ang * Math.PI) / 360) : null;
+      return `<td class="pcell ${ok ? 'ok' : 'low'}${b != null && x === b ? ' top' : ''}">
+        <div class="pv"><span class="num">${fmtLux(x)}</span><span class="num sm">${ok ? (st >= 0.25 ? `+${st.toFixed(1)}` : '✓') : `−${(-st).toFixed(1)}`}</span></div>
+        <div class="pbar"><span style="width:${logPos(x).toFixed(1)}%"></span><i style="left:${needPos.toFixed(1)}%"></i></div>
+        ${dia ? `<div class="sm faint">Ø ${fmtLen(dia)}</div>` : ''}</td>`;
+    }).join('')}</tr>`;
+  }).join('');
+
+  view.innerHTML = `
+    <nav class="crumbs" aria-label="Location"><a href="#/compare">Compare</a><span>›</span><b aria-current="page">Photometrics</b></nav>
+    <div class="cmphead"><h1>${PHOTO_ICON.replace('class="ico"', 'class="ico h1ico"')}Compare photometrics</h1></div>
+    <div class="box" id="expoBox">${expoControls()}</div>
+    ${diffBoxHtml(dStops)}
+    <div class="section"><h2>Side by side${dStops ? ' <span class="dtot sm">with modifiers</span>' : ''}</h2>
+    <div class="cmpwrap"><table class="cmp cphoto">
+      <thead><tr><th class="rl">Tap a configuration to change it</th>
+        ${cols.map((l) => `<th class="colhead"><a href="#/light/${l.id}${l.photo.length ? '/photometrics' : ''}"><img src="${esc(imgOf(l.id))}" alt=""><span class="faint" style="font-size:11px;font-weight:400">${esc(l.brand)}</span>${esc(l.model)}${lenTag(l)}</a></th>`).join('')}</tr></thead>
+      <tbody>${cfgRow}${head}<tr class="sep"><th class="rl" scope="row">Center beam by distance</th>${C.map(() => '<td></td>').join('')}</tr>${dist}</tbody></table></div></div>
+    <ul class="pkey">
+      <li><span class="kok num">${fmtLux(need)}</span> <span><b class="kok">Green</b> = enough light — at least the ${fmtLux(need)} you need <span class="faint">(${expoTxt(' · ')})</span></span></li>
+      <li><span class="klow num">${fmtLux(need / 2)}</span> <span><b class="klow">Grey</b> = not enough light at that distance</span></li>
+      <li><span class="kstop num">+1.5 / −0.5</span> Stops above or below your target</li>
+      <li><span class="kbar"><span></span><i></i></span> Bar = light level; the white tick marks your target</li>
+      <li><span class="kok">▲</span> Brightest light at that distance</li>
+      <li><span class="kdim">Ø</span> Beam diameter, from the angle in the configuration name</li>
+      <li><span class="kstar">★</span> Manufacturer's standard configuration</li>
+      <li class="faint">Worked out by inverse-square law from each maker's published figure${dStops ? `, less ${fmtStop(dStops)} stops for the modifier stack` : ''}.</li>
+    </ul>`;
+
+  const rerender = () => { const y = window.scrollY, sx = view.querySelector('.cmpwrap')?.scrollLeft || 0; renderCphoto(view); window.scrollTo(0, y); const w = view.querySelector('.cmpwrap'); if (w) w.scrollLeft = sx; };
+  bindExpo(view, rerender);
+  bindDiff(view, rerender);
+  view.querySelectorAll('[data-cid]').forEach((b) => { b.onclick = () => { PH.cfg[b.dataset.cid] = +b.dataset.ci; rerender(); }; });
 }
 
 /* ---------- package ---------- */

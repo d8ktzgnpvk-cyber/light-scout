@@ -1182,3 +1182,36 @@ input:autofill { background: none; }
 }
 /* Project details: production contact block */
 .jinfo .jsubh { font-size: 12px; text-transform: uppercase; letter-spacing: .07em; color: var(--accent); margin: 16px 0 8px; }
+
+/* Compare photometrics */
+.cmphead h1 .h1ico { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; margin-right: 8px; vertical-align: -2px; }
+.cmphead .photobtn .ico { width: 15px; height: 15px; margin-right: 5px; }
+.cmp.cphoto td, .cmp.cphoto th.colhead { min-width: 150px; max-width: 210px; }
+@media (max-width: 480px) { .cmp.cphoto th.rl { min-width: 76px; max-width: 84px; font-size: 11px; } .cmp.cphoto td, .cmp.cphoto th.colhead { min-width: 132px; } }
+.cmp.cphoto .cfgs { gap: 4px; }
+.cmp.cphoto .cfgs .chip { font-size: 11.5px; padding: 4px 8px; border-radius: 10px; white-space: normal; text-align: left; }
+.cmp.cphoto tr.sep th, .cmp.cphoto tr.sep td { background: var(--bg); color: var(--faint); font-size: 11px; text-transform: uppercase; letter-spacing: .04em; padding-top: 12px; padding-bottom: 6px; }
+.cmp.cphoto td.pcell { vertical-align: middle; }
+.cmp.cphoto .pv { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.cmp.cphoto .pv .sm { display: inline; font-size: 11px; }
+.cmp.cphoto td.ok .pv span:first-child { color: var(--good, #5fd38a); font-weight: 650; }
+.cmp.cphoto td.low { color: var(--faint); }
+.cmp.cphoto td.top .pv span:first-child::before { content: "▲ "; font-size: 9px; vertical-align: 1px; color: var(--good, #5fd38a); }
+.cmp.cphoto .pbar { position: relative; height: 8px; margin: 5px 0 2px; border-radius: 4px; background: rgba(255, 255, 255, .06); }
+.cmp.cphoto .pbar span { display: block; height: 8px; border-radius: 4px; background: var(--accent); opacity: .85; }
+.cmp.cphoto td.low .pbar span { background: var(--faint); opacity: .5; }
+.cmp.cphoto .pbar i { position: absolute; top: 50%; width: 2px; height: 14px; margin-top: -7px; background: var(--text); opacity: .7; }
+.cmp .colhead a > span.faint { display: block; }
+.cmp.cphoto tbody th.rl { vertical-align: middle; }
+.cmp.cphoto tr.cfgrow th.rl { vertical-align: top; }
+.pkey { list-style: none; margin: 12px 2px 4px; padding: 0; display: grid; gap: 7px; font-size: 13px; color: var(--dim); }
+.pkey li { display: flex; align-items: center; gap: 10px; }
+.pkey li > span:first-child { flex: 0 0 92px; text-align: center; font-weight: 650; }
+.pkey .kok { color: var(--good, #5fd38a); }
+.pkey .klow { color: var(--faint); }
+.pkey .kstop { color: var(--faint); font-size: 12px; }
+.pkey .kdim { color: var(--faint); }
+.pkey .kstar { color: var(--accent); }
+.pkey .kbar { position: relative; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, .06); }
+.pkey .kbar span { position: absolute; left: 0; top: 0; bottom: 0; width: 60%; border-radius: 4px; background: var(--accent); opacity: .85; }
+.pkey .kbar i { position: absolute; left: 35%; top: 50%; width: 2px; height: 14px; margin-top: -7px; background: var(--text); opacity: .7; }
