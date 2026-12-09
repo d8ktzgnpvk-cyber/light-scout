@@ -217,11 +217,6 @@ function accSections(l, accs) {
   accs.forEach((a) => { const k = accFit(a, l); if (!out.length || out[out.length - 1].k !== k) out.push({ k, title: accSecTitle(k, l, a), list: [] }); out[out.length - 1].list.push(a); });
   return out;
 }
-// Accessories added to a light in a package, as highlighted chips (each opens its accessory page).
-const accChipsHtml = (it) => {
-  const t = [...accTally(it)]; if (!t.length) return '';
-  return `<div class="accchips">${t.map(([aid, n]) => `<a class="accchip" href="#/acc/${aid}"><img loading="lazy" src="${esc(imgOf(aid))}" alt=""><span>${esc(accById[aid].name)}</span>${n > 1 ? `<b>×${n}</b>` : ''}</a>`).join('')}</div>`;
-};
 const accTag = (a, l) => [a.type, a.designed?.includes(l.id) && 'Designed for', a.disc && 'Discontinued'].filter(Boolean).join(' · ');
 
 /* Closest comparison: rank by light output first, then color-temp range overlap.
@@ -486,6 +481,10 @@ function accTally(it) { const m = new Map(); (it?.acc || []).forEach((a) => { if
 const accStepHtml = (a, n) => (n
   ? `<span class="pkstep accstep"><button type="button" data-pact="accdec" data-acc="${a.id}" aria-label="One less ${esc(a.name)}">−</button><b class="num">${n}</b><button type="button" data-pact="accinc" data-acc="${a.id}" aria-label="One more ${esc(a.name)}">+</button></span>`
   : `<span class="accstep add"><button type="button" data-pact="accinc" data-acc="${a.id}" aria-label="Add ${esc(a.name)}">+</button></span>`);
+function accRowsHtml(it, editable) {
+  const t = [...accTally(it)]; if (!t.length) return '';
+  return `<div class="accrows">${t.map(([aid, n]) => { const a = accById[aid]; return `<div class="accrow"><a class="acclink" href="#/acc/${aid}"><img loading="lazy" src="${esc(imgOf(aid))}" alt=""><span class="accnm">${esc(a.name)}<span class="ty">${esc(a.type)}</span></span></a>${editable ? `<span class="stepper sm"><button data-pact="accdec" data-acc="${aid}" aria-label="One less ${esc(a.name)}">−</button><span>${n}</span><button data-pact="accinc" data-acc="${aid}" aria-label="One more ${esc(a.name)}">+</button></span><button class="xbtn" data-pact="accrm" data-acc="${aid}" aria-label="Remove ${esc(a.name)}">×</button>` : `<b class="accqty">×${n}</b>`}</div>`; }).join('')}</div>`;
+}
 const looseList = (p) => accList({ acc: p.acc || [] });
 const accList = (it) => [...accTally(it)].map(([a, n]) => `${n > 1 ? `${n}× ` : ''}${accById[a].name}`);
 function mergeInto(p, items) {
@@ -558,19 +557,43 @@ function accPanelHtml(l) {
   const inPkg = accs.reduce((n, x) => n + accCount(it, x.id), 0);
   return `<div class="accpanel${open ? ' open' : ''}" data-accfor="${l.id}">
     <button type="button" class="acctoggle" data-act="acctog" data-id="${l.id}" aria-expanded="${open}"><span>Accessories</span><i aria-hidden="true"><svg viewBox="0 0 12 12" width="13" height="13"><path d="M2 4.2l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i>${inPkg ? `<b class="accin">${inPkg} in package</b>` : ''}</button>
-    ${open ? `<div class="acclist">${accs.map((x, i) => { const n = accCount(it, x.id), k = accFit(x, l);
+    ${open && !accDropMode() ? accListHtml(l, accs, it) : ''}
+  </div>`;
+}
+// Phones (2-column grid): the open list goes in its own full-width row under the card instead of inside it.
+const ACC_DROP_MQ = matchMedia('(max-width: 619px)');
+const accDropMode = () => ACC_DROP_MQ.matches && F.view !== 'list';
+function accListHtml(l, accs, it) {
+  return `<div class="acclist">${accs.map((x, i) => { const n = accCount(it, x.id), k = accFit(x, l);
       // Section heading where the fit changes: made for this light, listed as compatible, or mount-only.
       const head = i === 0 || accFit(accs[i - 1], l) !== k
         ? `<div class="accsec">${esc(accSecTitle(k, l, x))}</div>` : '';
       return `${head}<div class="accline">
       <a class="acclink" href="#/acc/${x.id}"><img loading="lazy" src="${esc(imgOf(x.id))}" alt=""><span class="accnm"><b>${esc(x.name)}</b><small>${esc([x.type, x.brand !== l.brand && x.brand, x.disc && 'Discontinued'].filter(Boolean).join(' · '))}</small></span></a>
       ${n ? `<span class="pkstep accstep"><button type="button" data-act="accdec" data-id="${l.id}" data-acc="${x.id}" aria-label="One less ${esc(x.name)}">−</button><b class="num">${n}</b><button type="button" data-act="accinc" data-id="${l.id}" data-acc="${x.id}" aria-label="One more ${esc(x.name)}">+</button></span>`
-        : `<span class="accstep add"><button type="button" data-act="accinc" data-id="${l.id}" data-acc="${x.id}" aria-label="Add ${esc(x.name)}">+</button></span>`}</div>`; }).join('')}</div>` : ''}
-  </div>`;
+        : `<span class="accstep add"><button type="button" data-act="accinc" data-id="${l.id}" data-acc="${x.id}" aria-label="Add ${esc(x.name)}">+</button></span>`}</div>`; }).join('')}</div>`;
+}
+// Keep each open card's full-width list row (phones) right after it, and drop the ones no longer open.
+// The grid packs densely, so the card beside it in the same row stays put.
+function syncAccDrops() {
+  document.querySelectorAll('.grid .card').forEach((c) => {
+    const id = c.dataset.id, l = byId[id], nx = c.nextElementSibling, cur = nx?.classList.contains('accdrop') ? nx : null;
+    const accs = accDropMode() && ACCOPEN.has(id) && l ? compatAccs(l) : [];
+    if (!accs.length) { cur?.remove(); return; }
+    const a = activePkg(), it = a ? a.items.find((x) => x.id === id) : null;
+    const g = c.parentElement, right = c.offsetLeft > g.offsetLeft + g.clientWidth / 2;
+    const h = accListHtml(l, accs, it);
+    if (cur) { if (cur.innerHTML !== h) cur.innerHTML = h; cur.classList.toggle('right', right); return; }
+    const d = document.createElement('div'); d.className = `accdrop${right ? ' right' : ''}`; d.dataset.accfor = id; d.innerHTML = h;
+    c.after(d);
+  });
+  document.querySelectorAll('.accdrop').forEach((d) => { if (!d.previousElementSibling?.matches(`.card[data-id="${d.dataset.accfor}"]`)) d.remove(); });
 }
 function refreshAccPanel(id) {
   document.querySelectorAll(`.accpanel[data-accfor="${id}"]`).forEach((el) => { el.outerHTML = accPanelHtml(byId[id]); });
+  syncAccDrops();
 }
+ACC_DROP_MQ.addEventListener('change', () => { document.querySelectorAll('.card .accpanel').forEach((el) => { el.outerHTML = accPanelHtml(byId[el.dataset.accfor]); }); syncAccDrops(); });
 async function editLightNote(id) {
   const a = activePkg(); if (!a) { chooseActivePkg(); return; }
   let it = a.items.find((x) => x.id === id);
@@ -634,10 +657,10 @@ function accPkHtml(a) {
 // The package's Accessories section: chips (read-only) or rows with steppers (editable).
 function looseHtml(p, editable) {
   const t = [...accTally({ acc: p.acc || [] })]; if (!t.length) return '';
-  return `<section class="srcgrp loosegrp"><h3 class="srchd"><span class="tag accsrc">Accessories</span><small>${t.reduce((n, [, c]) => n + c, 0)}</small></h3>
+  return `<section class="srcgrp loosegrp"><h3 class="srchd"><span class="tag accsrc">Accessories</span></h3>
     ${editable ? `<div class="pitem loose"><div class="accsel">${t.map(([aid]) => `<div class="accopt"><a class="acclink" href="#/acc/${aid}"><img loading="lazy" src="${esc(imgOf(aid))}" alt=""><span class="accnm">${esc(accById[aid].name)}<span class="ty">${esc(accById[aid].type)}</span></span></a>${tileStepHtml(aid, '', p.id)}</div>`).join('')}</div>
       <p class="hint">Not assigned to a light. Add more from any accessory page.</p></div>`
-      : `<div class="pitem loose">${accChipsHtml({ acc: p.acc })}</div>`}</section>`;
+      : `<div class="pitem loose">${accRowsHtml({ acc: p.acc }, false)}</div>`}</section>`;
 }
 function stepPkg(id, d) {
   const a = activePkg(); if (!a) return;
@@ -685,6 +708,7 @@ function syncChrome() {
     const ap = c.querySelector('.accpanel');
     if (ap) { const h = accPanelHtml(byId[c.dataset.id]); if (ap.outerHTML.replace(/\s+/g, ' ') !== h.replace(/\s+/g, ' ')) ap.outerHTML = h; }
   });
+  syncAccDrops();
 }
 
 /* ---------- routing ---------- */
@@ -920,6 +944,7 @@ function renderCatalog(view) {
     const list = LIGHTS.filter(matches).sort(SORTS[F.sort][1]);
     $('#results').innerHTML = list.length ? list.map(card).join('')
       : `<div class="empty" style="grid-column:1/-1">No lights match.<br><button class="linkbtn" data-act="fclear">Clear filters</button></div>`;
+    syncAccDrops();
     $('#rcount').textContent = `${list.length} light${list.length === 1 ? '' : 's'}`;
     const n = activeFilterCount(); $('#fcount').textContent = n || ''; $('#fcount').hidden = !n;
     // Summary of every selection (brightness and source first), in accent color; tap one to remove it.
@@ -1531,7 +1556,7 @@ function srcGroups(items) {
   return gs.filter(([, g]) => g.length);
 }
 function groupedItemsHtml(items, editable) {
-  return srcGroups(items).map(([lab, g]) => `<section class="srcgrp"><h3 class="srchd"><span class="tag ${CHIPCLS.source[lab] || ''}">${esc(lab)}</span><small>${g.reduce((n, [it]) => n + it.qty, 0)}</small></h3>
+  return srcGroups(items).map(([lab, g]) => `<section class="srcgrp"><h3 class="srchd"><span class="tag ${CHIPCLS.source[lab] || ''}">${esc(lab)}</span></h3>
     ${g.map(([it, i]) => pkgItemHtml(it, i, editable)).join('')}</section>`).join('');
 }
 const itemsByType = (items) => srcGroups(items).flatMap(([, g]) => g.map(([it]) => it));
@@ -1541,10 +1566,11 @@ function pkgItemHtml(it, idx, editable) {
   const accs = compatAccs(l);
   const chosen = accList(it);
   const powerStr = it.batt && l.battery ? 'Battery' : `${fmtW(drawW(l))} · ${ampsOf(l).toFixed(1)} A each`;
+  const noteHtml = `<input class="pnote" data-pact="note" placeholder="Note (include accessory etc)" value="${esc(it.note || '')}">`;
   if (!editable) {
     return `<div class="pitem"><a class="pi" href="#/light/${l.id}"><img src="${esc(imgOf(l.id))}" alt=""></a><div>
       <div class="nm">${it.qty}× ${esc(l.model)}${lenTag(l)}</div><div class="meta">${esc(l.brand)} · ${powerStr}</div>
-      ${accChipsHtml(it)}
+      ${accRowsHtml(it, false)}
       ${it.note ? `<div class="meta">Note: ${esc(it.note)}</div>` : ''}</div></div>`;
   }
   return `<div class="pitem" data-idx="${idx}">
@@ -1555,10 +1581,10 @@ function pkgItemHtml(it, idx, editable) {
         <button class="xbtn" data-pact="rm" aria-label="Remove">×</button></div>
       <div class="meta">${esc(l.brand)} · ${esc(TIERS[l.tier].label)} · ${powerStr}</div>
       ${l.battery ? `<div class="row2"><span class="seg"><button data-pact="ac" class="${it.batt ? '' : 'on'}">AC</button><button data-pact="batt" class="${it.batt ? 'on' : ''}">Battery</button></span></div>` : ''}
-      <input class="pnote" data-pact="note" placeholder="Note (include accessory etc)" value="${esc(it.note || '')}">
+      ${chosen.length ? '' : noteHtml}
     </div>
-    ${chosen.length ? `<div class="chosen">${accChipsHtml(it)}</div>` : ''}
-    ${accs.length ? `<details><summary>${chosen.length ? 'Edit' : 'Add'} accessories</summary><div class="accsel">
+    ${chosen.length ? `<div class="chosen">${accRowsHtml(it, true)}</div>${noteHtml}` : ''}
+    ${accs.length ? `<details><summary>Add accessories</summary><div class="accsel">
       ${accSections(l, accs).map((g) => `<div class="accsec">${esc(g.title)}</div>${g.list.map((a) => `<div class="accopt" data-aid="${a.id}"><a class="acclink" href="#/acc/${a.id}"><img loading="lazy" src="${esc(imgOf(a.id))}" alt=""><span class="accnm">${esc(a.name)}<span class="ty">${esc(a.type)}</span></span></a>${accStepHtml(a, accCount(it, a.id))}</div>`).join('')}`).join('')}
     </div></details>` : ''}
   </div>`;
@@ -1890,17 +1916,21 @@ function renderPackage(view, { id }) {
     else if (act === 'rm') PKG.items.splice(idx, 1);
     else if (act === 'ac') it.batt = false;
     else if (act === 'batt') it.batt = true;
-    else if (act === 'accinc' || act === 'accdec') {
+    else if (act === 'accinc' || act === 'accdec' || act === 'accrm') {
       // Update in place so the open accessory list stays open.
       const aid = b.dataset.acc, pi = b.closest('.pitem');
       if (act === 'accinc') it.acc = [...(it.acc || []), aid];
+      else if (act === 'accrm') it.acc = (it.acc || []).filter((x) => x !== aid);
       else { const i = (it.acc || []).lastIndexOf(aid); if (i >= 0) it.acc.splice(i, 1); }
       savePkg(); refreshVers();
-      b.closest('.accstep').outerHTML = accStepHtml(accById[aid], accCount(it, aid));
-      const chosen = accList(it);
+      pi.querySelectorAll('.accsel .accstep').forEach((st) => { if (st.querySelector(`[data-acc="${aid}"]`)) st.outerHTML = accStepHtml(accById[aid], accCount(it, aid)); });
+      const has = accList(it).length;
       let c = pi.querySelector('.chosen');
-      if (chosen.length) { if (!c) { c = document.createElement('div'); c.className = 'chosen'; pi.insertBefore(c, pi.querySelector('details')); } c.textContent = '+ ' + chosen.join(', '); }
+      if (has) { if (!c) { c = document.createElement('div'); c.className = 'chosen'; pi.insertBefore(c, pi.querySelector('details')); } c.innerHTML = accRowsHtml(it, true); }
       else if (c) c.remove();
+      // The note follows: under the accessories when there are some, else back under the light's details.
+      const nt = pi.querySelector('.pnote');
+      if (nt) { if (has) c.after(nt); else pi.children[1].appendChild(nt); }
       return;
     }
     else return;
@@ -1914,7 +1944,7 @@ function renderPackage(view, { id }) {
 
   async function saveVer() {
     if (!isDirty(PKG)) { toast(`No changes since v${baseVer(PKG).n}`); return; }
-    const label = await askText({ title: `Save as version ${nextVerN(PKG)}`, value: '', placeholder: 'Note', ok: 'Save' });
+    const label = await askText({ title: `Save v${nextVerN(PKG)}`, value: '', placeholder: 'Add optional note', ok: 'Save' });
     if (label === null) return;
     const v = saveVersion(PKG, label); toast(`Saved version ${v.n}`); refreshVers();
   }
@@ -2439,7 +2469,7 @@ document.addEventListener('click', (e) => {
   } else if (act === 'acctog') {
     e.preventDefault(); if (ACCOPEN.has(id)) ACCOPEN.delete(id); else ACCOPEN.add(id); refreshAccPanel(id);
     // On phones an open card moves to its own full-width row: keep its toggle on screen.
-    if (ACCOPEN.has(id) && matchMedia('(max-width: 619px)').matches) { const t = document.querySelector(`.card[data-id="${id}"] .acctoggle`); if (t) t.scrollIntoView({ block: 'nearest' }); }
+    if (ACCOPEN.has(id) && accDropMode()) { const d = document.querySelector(`.accdrop[data-accfor="${id}"]`); if (d) d.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
   } else if (act === 'lnote') {
     e.preventDefault(); editLightNote(id);
   } else if (act === 'accinc' || act === 'accdec') {

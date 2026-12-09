@@ -1036,16 +1036,11 @@ textarea.jnotes:focus, textarea.jnotes.has { height: 72px; overflow: auto; resiz
 .acc .favbtn svg { width: 18px; height: 18px; }
 /* Package button on its own: don't stretch across the whole column */
 .actions .bigpk:only-child { flex: 0 1 320px; }
-/* Phones (2-column grid): a card with its accessory list open takes the full row — photo left,
-   info right, then the buttons and the list across the whole width. */
+/* Phones (2-column grid): the card stays in its column; its accessory list opens in a full-width row
+   right under it (dense packing keeps the neighbouring card beside it). */
 @media (max-width: 619px) {
-  .grid:not(.list) .card:has(.accpanel.open) { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; }
-  .grid:not(.list) .card:has(.accpanel.open) .card-img { width: 42%; flex: none; }
-  .grid:not(.list) .card:has(.accpanel.open) .card-body { flex: 1; min-width: 0; padding: 10px 44px 10px 10px; }
-  .grid:not(.list) .card:has(.accpanel.open) .favrow { position: static; width: 0; height: auto; }
-  .grid:not(.list) .card:has(.accpanel.open) .favbtn { top: 6px; right: 6px; bottom: auto; }
-  .grid:not(.list) .card:has(.accpanel.open) .card-actions,
-  .grid:not(.list) .card:has(.accpanel.open) .accpanel { flex-basis: 100%; }
+  .grid:not(.list) { grid-auto-flow: row dense; }
+  .grid:not(.list) .card:has(.accpanel.open) { border-color: var(--accent); }
   .acclist { max-height: 60vh; }
   .accline { padding: 8px 10px; gap: 10px; }
   .accline img { width: 40px; height: 40px; }
@@ -1053,3 +1048,22 @@ textarea.jnotes:focus, textarea.jnotes.has { height: 72px; overflow: auto; resiz
 }
 /* Larger phone text: keep "Package" clear of its + in half-width cards */
 @media (max-width: 619px) { .card-actions .pkadd .pkl { padding-right: 2em; letter-spacing: -.01em; } }
+/* Accessories on a light in a package: one highlighted row each, with its own − n + */
+.accrows { display: grid; gap: 6px; }
+.accrow { display: flex; align-items: center; gap: 6px; padding: 5px 0 5px 8px; border-radius: 10px; background: var(--panel2); border: 1px solid var(--line); border-left: 3px solid var(--accent); }
+.accrow .acclink { flex: 1; min-width: 0; }
+.accrow .stepper { flex: none; }
+.accrow .acclink { font-size: 14px; font-weight: 600; }
+.accrow img { width: 34px; height: 34px; object-fit: contain; background: #23262b; border-radius: 6px; flex: none; }
+.accrow .accnm .ty { color: var(--faint); font-size: 11px; font-weight: 400; display: block; }
+.accrow .accqty { color: var(--accent); font-size: 14px; flex: none; }
+.pitem .meta + .accrows { margin-top: 6px; }
+.accrow .xbtn { margin-right: -1px; }
+/* Note under the accessories (full card width) when the light has some */
+.pitem > .pnote { grid-column: 1 / -1; margin-top: 0; }
+
+.accdrop { grid-column: 1 / -1; position: relative; margin-top: -2px; background: var(--panel); border: 1px solid var(--accent); border-radius: var(--radius); overflow: hidden; }
+.accdrop .acclist { border-top: 0; }
+/* small notch pointing up at the card it belongs to */
+.accdrop::before { content: ''; position: absolute; top: 0; left: 25%; width: 0; height: 0; border: 7px solid transparent; border-top-color: var(--accent); transform: translateX(-50%); z-index: 2; }
+.accdrop.right::before { left: 75%; }
