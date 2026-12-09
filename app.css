@@ -1068,3 +1068,47 @@ textarea.jnotes:focus, textarea.jnotes.has { height: 72px; overflow: auto; resiz
 .accdrop::before { content: ''; position: absolute; top: 0; left: 25%; width: 0; height: 0; border: 7px solid transparent; border-top-color: var(--accent); transform: translateX(-50%); z-index: 2; }
 .accdrop.right::before { left: 75%; }
 .btn.ghost.clearbtn { color: var(--warn); }
+/* Package list as one table, in the style of the compare sheet */
+.ptable { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--panel); margin-bottom: 12px; }
+.pth { display: flex; justify-content: space-between; font-size: 11px; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); padding: 9px 12px; background: var(--panel2); }
+.pth span:last-child { width: 96px; text-align: center; margin-right: 30px; }
+.ptable .srcgrp, .ptable .srcgrp:first-child { margin: 0; }
+.ptable .srchd { margin: 0; padding: 8px 12px; background: var(--panel2); border-top: 1px solid var(--line); gap: 10px; }
+.ptable .srchd .tag { text-transform: none; letter-spacing: 0; font-size: 13px; }
+.ptable .srchd small { font-size: 12px; }
+.ptable .pitem { background: none; border: 0; border-radius: 0; border-top: 1px solid var(--line); padding: 10px 12px; grid-template-columns: 44px 1fr; gap: 4px 10px; }
+.ptable .pitem + .pitem { margin-top: 0; }
+.ptable .pitem .pi { width: 44px; height: 44px; padding: 2px; border-radius: 8px; }
+.ptable .pitem .meta { margin-top: 1px; }
+.ptable .pitem .row2 { margin-top: 6px; }
+.ptable .pitem .chosen, .ptable .pitem > .pnote, .ptable .pitem details { grid-column: 2 / -1; }
+.ptable .accrows { gap: 0; margin-top: 4px; }
+.ptable .accrow { background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 6px 0; }
+.ptable .accrow img { width: 30px; height: 30px; }
+.ptable .accrow .acclink { font-size: 13px; font-weight: 600; }
+.ptable .pitem > .pnote { background: none; border: 1px solid transparent; padding: 4px 0; margin: 0; font-size: 13px; color: var(--dim); border-radius: 6px; }
+.ptable .pitem > .pnote:hover { border-color: var(--line); padding: 4px 8px; }
+.ptable .pitem > .pnote:focus, .ptable .pitem > .pnote:not(:placeholder-shown) { background: var(--panel2); border-color: var(--line); padding: 5px 8px; color: var(--text); }
+.ptable .pitem details { border-top: 0; padding-top: 0; }
+.ptable .pitem summary { font-size: 13px; font-weight: 600; padding: 2px 0; }
+.ptable .pitem.loose { padding: 4px 12px 8px; }
+.ptable .pitem.loose .accopt { border-top: 1px solid var(--line); padding-top: 6px; }
+.ptable .pitem.loose .accopt:first-child { border-top: 0; }
+.dtr.dacc { padding: 5px 10px 5px 52px; }
+.dtr.dacc .dnm img { width: 26px; height: 26px; }
+.dtr.dacc .dnm b { font-size: 13px; font-weight: 600; }
+.dtr.dacc .dq { font-size: 14px; }
+@media (max-width: 619px) {
+  .ptable .pitem .chosen { grid-column: 1 / -1; padding-left: 22px; }
+  .dtr.dacc { padding-left: 30px; }
+}
+/* Source header rows: the source color fills the whole row (package list and compare sheet) */
+:is(.ptable .srchd, .dtg):has(.tag.led) { background: #123a24; border-left: 4px solid #2f9a58; }
+:is(.ptable .srchd, .dtg):has(.tag.hmi) { background: #0f3247; border-left: 4px solid #2d8ac0; }
+:is(.ptable .srchd, .dtg):has(.tag.tung) { background: #40230c; border-left: 4px solid #b8651f; }
+:is(.ptable .srchd, .dtg):has(.tag.accsrc) { background: #3a2c10; border-left: 4px solid var(--accent); }
+:is(.ptable .srchd, .dtg) .tag:is(.led, .hmi, .tung, .accsrc) { background: none; border-color: transparent; padding-left: 0; font-weight: 750; letter-spacing: .04em; }
+.dtg:has(.tag:is(.led, .hmi, .tung, .accsrc)) { padding-left: 6px; }
+.ptable .srchd:has(.tag) { padding-left: 8px; }
+.accclose { display: flex; justify-content: flex-end; padding: 2px 6px 0 0; }
+.accclose .xbtn { width: 32px; height: 32px; border: 1px solid var(--line); border-radius: 8px; font-size: 18px; }

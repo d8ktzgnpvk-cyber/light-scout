@@ -657,10 +657,9 @@ function accPkHtml(a) {
 // The package's Accessories section: chips (read-only) or rows with steppers (editable).
 function looseHtml(p, editable) {
   const t = [...accTally({ acc: p.acc || [] })]; if (!t.length) return '';
-  return `<section class="srcgrp loosegrp"><h3 class="srchd"><span class="tag accsrc">Accessories</span></h3>
-    ${editable ? `<div class="pitem loose"><div class="accsel">${t.map(([aid]) => `<div class="accopt"><a class="acclink" href="#/acc/${aid}"><img loading="lazy" src="${esc(imgOf(aid))}" alt=""><span class="accnm">${esc(accById[aid].name)}<span class="ty">${esc(accById[aid].type)}</span></span></a>${tileStepHtml(aid, '', p.id)}</div>`).join('')}</div>
-      <p class="hint">Not assigned to a light. Add more from any accessory page.</p></div>`
-      : `<div class="pitem loose">${accRowsHtml({ acc: p.acc }, false)}</div>`}</section>`;
+  return `<div class="ptable"><section class="srcgrp loosegrp"><h3 class="srchd"><span class="tag accsrc">Accessories</span><small>Not assigned to a light</small></h3>
+    ${editable ? `<div class="pitem loose"><div class="accsel">${t.map(([aid]) => `<div class="accopt"><a class="acclink" href="#/acc/${aid}"><img loading="lazy" src="${esc(imgOf(aid))}" alt=""><span class="accnm">${esc(accById[aid].name)}<span class="ty">${esc(accById[aid].type)}</span></span></a>${tileStepHtml(aid, '', p.id)}</div>`).join('')}</div></div>`
+      : `<div class="pitem loose">${accRowsHtml({ acc: p.acc }, false)}</div>`}</section></div>`;
 }
 function stepPkg(id, d) {
   const a = activePkg(); if (!a) return;
@@ -1556,8 +1555,9 @@ function srcGroups(items) {
   return gs.filter(([, g]) => g.length);
 }
 function groupedItemsHtml(items, editable) {
-  return srcGroups(items).map(([lab, g]) => `<section class="srcgrp"><h3 class="srchd"><span class="tag ${CHIPCLS.source[lab] || ''}">${esc(lab)}</span></h3>
-    ${g.map(([it, i]) => pkgItemHtml(it, i, editable)).join('')}</section>`).join('');
+  if (!items.length) return '';
+  return `<div class="ptable"><div class="pth"><span>Unit</span><span>Qty</span></div>${srcGroups(items).map(([lab, g]) => `<section class="srcgrp"><h3 class="srchd"><span class="tag ${CHIPCLS.source[lab] || ''}">${esc(lab)}</span></h3>
+    ${g.map(([it, i]) => pkgItemHtml(it, i, editable)).join('')}</section>`).join('')}</div>`;
 }
 const itemsByType = (items) => srcGroups(items).flatMap(([, g]) => g.map(([it]) => it));
 
@@ -1566,7 +1566,7 @@ function pkgItemHtml(it, idx, editable) {
   const accs = compatAccs(l);
   const chosen = accList(it);
   const powerStr = it.batt && l.battery ? 'Battery' : `${fmtW(drawW(l))} · ${ampsOf(l).toFixed(1)} A each`;
-  const noteHtml = `<input class="pnote" data-pact="note" placeholder="Note (include accessory etc)" value="${esc(it.note || '')}">`;
+  const noteHtml = `<input class="pnote" data-pact="note" placeholder="Add note" value="${esc(it.note || '')}">`;
   if (!editable) {
     return `<div class="pitem"><a class="pi" href="#/light/${l.id}"><img src="${esc(imgOf(l.id))}" alt=""></a><div>
       <div class="nm">${it.qty}× ${esc(l.model)}${lenTag(l)}</div><div class="meta">${esc(l.brand)} · ${powerStr}</div>
@@ -1581,12 +1581,13 @@ function pkgItemHtml(it, idx, editable) {
         <button class="xbtn" data-pact="rm" aria-label="Remove">×</button></div>
       <div class="meta">${esc(l.brand)} · ${esc(TIERS[l.tier].label)} · ${powerStr}</div>
       ${l.battery ? `<div class="row2"><span class="seg"><button data-pact="ac" class="${it.batt ? '' : 'on'}">AC</button><button data-pact="batt" class="${it.batt ? 'on' : ''}">Battery</button></span></div>` : ''}
-      ${chosen.length ? '' : noteHtml}
     </div>
-    ${chosen.length ? `<div class="chosen">${accRowsHtml(it, true)}</div>${noteHtml}` : ''}
-    ${accs.length ? `<details><summary>Add accessories</summary><div class="accsel">
+    ${chosen.length ? `<div class="chosen">${accRowsHtml(it, true)}</div>` : ''}
+    ${accs.length ? `<details><summary>+ Add accessories</summary><div class="accsel">
       ${accSections(l, accs).map((g) => `<div class="accsec">${esc(g.title)}</div>${g.list.map((a) => `<div class="accopt" data-aid="${a.id}"><a class="acclink" href="#/acc/${a.id}"><img loading="lazy" src="${esc(imgOf(a.id))}" alt=""><span class="accnm">${esc(a.name)}<span class="ty">${esc(a.type)}</span></span></a>${accStepHtml(a, accCount(it, a.id))}</div>`).join('')}`).join('')}
+      <div class="accclose"><button type="button" class="xbtn" data-accclose aria-label="Close accessory list">×</button></div>
     </div></details>` : ''}
+    ${noteHtml}
   </div>`;
 }
 
@@ -1817,6 +1818,7 @@ function versionsHtml(P) {
     <div class="vhead"><h2>Versions</h2><span>
       ${P.items.length || P.acc?.length ? '<button class="btn small ghost clearbtn" data-vclear>Clear list</button>' : ''}
       ${dirty ? `<button class="btn small savebtn" data-vsave>Save v${nextVerN(P)}</button>` : ''}
+      ${dirty && bv ? `<button class="btn small ghost" data-vrevert>Revert</button>` : ''}
       ${vs.length ? `<button class="btn small ghost" data-vcmp="${dirty ? 'now' : bv.n}">Compare</button>` : ''}</span></div>
     <div class="vstrip${VFAN ? ' fanned' : ''}" id="vstrip"><div class="vdeck" style="--n:${Math.max(1, vs.length)}">${cards}</div></div>
     ${dirty && bv ? `<div class="vstate warn">Unsaved changes to v${bv.n}</div>`
@@ -1825,7 +1827,7 @@ function versionsHtml(P) {
 }
 function sentHtml(P) {
   const shares = P.shares.map((s, i) => ({ ...s, i })).reverse();
-  return shares.length ? `<div class="section sentlog"><h3>Sent</h3>${shares.map((s) => `<div class="sentrow"><span>${P.versions.some((v) => v.n === s.v) ? `<a href="#/package/${P.id}" data-vsel="${s.v}"><b>v${s.v}</b></a>` : `<b class="faint">v${s.v}</b> <span class="faint">(deleted)</span>`} · ${esc(s.how)} · ${fmtWhen(s.at)}</span><button class="linkbtn" data-sto="${s.i}">${s.to ? `to ${esc(s.to)}` : '+ who'}</button></div>`).join('')}</div>` : '';
+  return shares.length ? `<div class="section sentlog"><h3>Sent</h3>${shares.map((s) => `<div class="sentrow"><span>${P.versions.some((v) => v.n === s.v) ? `<a href="#/package/${P.id}" data-vsel="${s.v}"><b>v${s.v}</b></a>` : `<b class="faint">v${s.v}</b> <span class="faint">(deleted)</span>`} · ${esc(s.how)} · ${fmtWhen(s.at)}</span>${s.to ? `<span class="faint">to ${esc(s.to)}</span>` : ''}</div>`).join('')}</div>` : '';
 }
 // Compare: pick another version (or the unsaved list) to compare `base` against, then open the comparison.
 async function pickCompare(P, base) {
@@ -1909,6 +1911,8 @@ function renderPackage(view, { id }) {
   $('#paddto').onclick = () => { setActivePkg(PKG); toast(`Adding lights to ${fullTitle(PKG)}`); LEAVE_OK = true; location.hash = '#/'; };
 
   $('#pitems').onclick = (e) => {
+    const x = e.target.closest('[data-accclose]');
+    if (x) { const d = x.closest('details'); d.open = false; const r = d.closest('.pitem').getBoundingClientRect(); if (r.top < 60) d.closest('.pitem').scrollIntoView({ block: 'nearest' }); return; }
     const b = e.target.closest('[data-pact]'); if (!b) return;
     const idx = +b.closest('.pitem').dataset.idx; const it = PKG.items[idx];
     const act = b.dataset.pact;
@@ -1927,11 +1931,8 @@ function renderPackage(view, { id }) {
       pi.querySelectorAll('.accsel .accstep').forEach((st) => { if (st.querySelector(`[data-acc="${aid}"]`)) st.outerHTML = accStepHtml(accById[aid], accCount(it, aid)); });
       const has = accList(it).length;
       let c = pi.querySelector('.chosen');
-      if (has) { if (!c) { c = document.createElement('div'); c.className = 'chosen'; pi.insertBefore(c, pi.querySelector('details')); } c.innerHTML = accRowsHtml(it, true); }
+      if (has) { if (!c) { c = document.createElement('div'); c.className = 'chosen'; pi.insertBefore(c, pi.querySelector(':scope > details') || pi.querySelector(':scope > .pnote')); } c.innerHTML = accRowsHtml(it, true); }
       else if (c) c.remove();
-      // The note follows: under the accessories when there are some, else back under the light's details.
-      const nt = pi.querySelector('.pnote');
-      if (nt) { if (has) c.after(nt); else pi.children[1].appendChild(nt); }
       return;
     }
     else return;
@@ -1957,10 +1958,17 @@ function renderPackage(view, { id }) {
     PKG.items = []; PKG.acc = [];
     savePkg(); renderPackage(view, { id }); toast(`Cleared ${pkgTitle(PKG)}`);
   }
+  // Throw away the unsaved edits and go back to the version they started from.
+  async function revertList() {
+    const bv = baseVer(PKG); if (!bv || !isDirty(PKG)) return;
+    if (!await askConfirm({ title: `Revert to v${bv.n}?`, body: `Your unsaved changes are thrown away and the list goes back to v${bv.n} as it was saved. This can't be undone.`, ok: 'Revert', danger: true })) return;
+    loadVersion(PKG, bv.n); renderPackage(view, { id }); toast(`Back to v${bv.n}`);
+  }
   function wireVers() {
     wireStrip(view, PKG, () => renderPackage(view, { id }));
     view.querySelectorAll('[data-vsave]').forEach((b) => { b.onclick = saveVer; });
     view.querySelectorAll('[data-vclear]').forEach((b) => { b.onclick = clearList; });
+    view.querySelectorAll('[data-vrevert]').forEach((b) => { b.onclick = revertList; });
     const log = $('#psent .sentlog');
     if (log) log.onclick = async (e) => {
       const b = e.target.closest('[data-sto]'); if (!b) return;
@@ -1998,11 +2006,10 @@ function diffItems(A, B) {
     const aa = accTally(a), bb = accTally(b), nm = (x, n) => `${n > 1 ? `${n}× ` : ''}${accById[x].name}`;
     const accAdd = [...bb].filter(([x, n]) => n > (aa.get(x) || 0)).map(([x, n]) => nm(x, n - (aa.get(x) || 0)));
     const accRm = [...aa].filter(([x, n]) => n > (bb.get(x) || 0)).map(([x, n]) => nm(x, n - (bb.get(x) || 0)));
-    if (accAdd.length) ch.push(`Added ${accAdd.join(', ')}`);
-    if (accRm.length) ch.push(`Dropped ${accRm.join(', ')}`);
+    const accCh = accAdd.length + accRm.length; // shown as their own rows on the compare sheet
     if (!!a.batt !== !!b.batt) ch.push(b.batt ? 'Now on battery' : 'Now on AC');
     if ((a.note || '') !== (b.note || '')) ch.push(b.note ? `Note: “${b.note}”` : 'Note removed');
-    return { kind: dq > 0 ? 'add' : dq < 0 ? 'rm' : ch.length ? 'chg' : 'same', id, a, b, ch, dq };
+    return { kind: dq > 0 ? 'add' : dq < 0 ? 'rm' : ch.length || accCh ? 'chg' : 'same', id, a, b, ch, dq };
   });
 }
 function renderVdiff(view, { id, a, b }) {
@@ -2019,14 +2026,29 @@ function renderVdiff(view, { id, a, b }) {
   const cnt = (k) => D.filter((d) => d.kind === k).length;
   const changed = D.filter((d) => d.kind !== 'same');
   const notesChanged = (A.notes || '') !== (B.notes || '');
-  const la = accTally({ acc: A.acc }), lb = accTally({ acc: B.acc }), lnm = (x, n) => `${n > 1 ? `${n}× ` : ''}${accById[x].name}`;
-  const looseCh = [[...lb].filter(([x, n]) => n > (la.get(x) || 0)).map(([x, n]) => lnm(x, n - (la.get(x) || 0))), [...la].filter(([x, n]) => n > (lb.get(x) || 0)).map(([x, n]) => lnm(x, n - (lb.get(x) || 0)))];
+  const la = accTally({ acc: A.acc }), lb = accTally({ acc: B.acc });
+  const looseIds = [...new Set([...la.keys(), ...lb.keys()])];
+  const looseDiff = looseIds.some((x) => (la.get(x) || 0) !== (lb.get(x) || 0));
   // Side-by-side table of every unit in either version, grouped by source: old qty | change | new qty.
   const qa = (d) => (d.a ? d.a.qty : 0), qb = (d) => (d.b ? d.b.qty : 0);
   const delta = (n) => (n > 0 ? `<b class="up">+${n}</b>` : n < 0 ? `<b class="dn">−${-n}</b>` : '');
   const cell = (n) => (n ? `<b>${n}</b>` : '<span class="faint">—</span>');
   const SRC = Object.fromEntries(SRC_ORDER.map(([k, lab]) => [k, lab]));
   const groups = [...SRC_ORDER.map(([, lab]) => lab), 'Other'].map((lab) => [lab, D.filter((d) => (SRC[byId[d.id].source] || 'Other') === lab)]).filter(([, g]) => g.length);
+  // One indented row per accessory on a light (or on the package itself when lid is '').
+  const accRow = (aid, na, nb, lid, editable) => {
+    const x = accById[aid], dq = nb - na, kind = !na ? 'add' : !nb ? 'rm' : dq > 0 ? 'up' : dq < 0 ? 'down' : 'same';
+    return `<div class="dtr dacc ${kind}">
+      <a class="dnm" href="#/acc/${aid}"><img loading="lazy" src="${esc(imgOf(aid))}" alt=""><span><b>${esc(x.name)}</b><small>${esc(x.type)}</small></span></a>
+      <span class="dq">${cell(na)}</span>
+      <span class="dq dd">${dq ? delta(dq) : '<span class="faint">·</span>'}</span>
+      ${EDIT && editable ? `<span class="dq dnewq"><span class="stepper sm"><button data-daq="-1" data-acc="${aid}" data-id="${lid}" aria-label="One less ${esc(x.name)}">−</button><span>${nb}</span><button data-daq="1" data-acc="${aid}" data-id="${lid}" aria-label="One more ${esc(x.name)}">+</button></span></span>`
+        : `<span class="dq dnewq">${cell(nb)}</span>`}</div>`;
+  };
+  const accRowsOf = (d) => {
+    const ta = accTally(d.a), tb = accTally(d.b);
+    return [...new Set([...ta.keys(), ...tb.keys()])].map((aid) => accRow(aid, ta.get(aid) || 0, tb.get(aid) || 0, d.id, !!d.b)).join('');
+  };
   const row = (d) => {
     const l = byId[d.id], dq = qb(d) - qa(d);
     const kind = !d.a ? 'add' : !d.b ? 'rm' : dq > 0 ? 'up' : dq < 0 ? 'down' : d.kind;
@@ -2035,7 +2057,7 @@ function renderVdiff(view, { id, a, b }) {
       <span class="dq">${cell(qa(d))}</span>
       <span class="dq dd">${dq ? delta(dq) : d.kind === 'chg' ? '<b class="ed">edited</b>' : '<span class="faint">·</span>'}</span>
       ${EDIT ? `<span class="dq dnewq"><span class="stepper sm"><button data-dq="-1" data-id="${l.id}" aria-label="One less ${esc(l.model)}">−</button><span>${qb(d)}</span><button data-dq="1" data-id="${l.id}" aria-label="One more ${esc(l.model)}">+</button></span></span>`
-        : `<span class="dq dnewq">${cell(qb(d))}</span>`}</div>`;
+        : `<span class="dq dnewq">${cell(qb(d))}</span>`}</div>${accRowsOf(d)}`;
   };
   const sum = (g, f) => g.reduce((n, d) => n + f(d), 0);
   const ta = sum(D, qa), tb = sum(D, qb);
@@ -2045,23 +2067,33 @@ function renderVdiff(view, { id, a, b }) {
     <h1 class="vpk">Compare versions</h1>
     <div class="muted" style="margin-bottom:6px">${esc(fullTitle(P))}</div>
     <div class="vpick"><select id="va" aria-label="From">${opts(a)}</select><button class="btn small ghost" id="vswap" aria-label="Swap">⇄</button><select id="vb" aria-label="To">${opts(b)}</select></div>
-    ${changed.length || notesChanged || looseCh.some((x) => x.length) ? '' : '<div class="dsum"><span>No differences</span></div>'}
+    ${changed.length || notesChanged || looseDiff ? '' : '<div class="dsum"><span>No differences</span></div>'}
     <div class="dtable${EDIT ? ' edit' : ''}">
       <div class="dth"><span>Unit</span><span>${A.n === 'now' ? (isDirty(P) ? 'Unsaved' : 'Current') : esc(name(A))}</span><span>Change</span><span>${B.n === 'now' ? (isDirty(P) ? 'Unsaved' : 'Current') : esc(name(B))}</span></div>
       ${groups.map(([lab, g]) => `<div class="dtg"><span><span class="tag ${CHIPCLS.source[lab] || ''}">${esc(lab)}</span></span><span class="dq">${sum(g, qa)}</span><span class="dq dd">${delta(sum(g, qb) - sum(g, qa))}</span><span class="dq dnewq">${sum(g, qb)}</span></div>
         ${g.map(row).join('')}`).join('')}
+      ${looseIds.length ? `<div class="dtg"><span><span class="tag accsrc">Accessories</span></span><span class="dq"></span><span class="dq dd"></span><span class="dq dnewq"></span></div>
+        ${looseIds.map((aid) => accRow(aid, la.get(aid) || 0, lb.get(aid) || 0, '', true)).join('')}` : ''}
       <div class="dtg dtot"><span>Total units</span><span class="dq">${ta}</span><span class="dq dd">${delta(tb - ta)}</span><span class="dq dnewq">${tb}</span></div>
     </div>
-    ${looseCh.some((x) => x.length) ? `<div class="drow chg notes"><span><span class="tag">Package accessories</span>${looseCh[0].length ? `<span class="meta chg">Added ${esc(looseCh[0].join(', '))}</span>` : ''}${looseCh[1].length ? `<span class="meta">Dropped ${esc(looseCh[1].join(', '))}</span>` : ''}</span></div>` : ''}
     ${notesChanged ? `<div class="drow chg notes"><span><span class="tag">Notes changed</span>${A.notes ? `<span class="meta">Before: ${esc(A.notes)}</span>` : ''}<span class="meta chg">${B.notes ? `Now: ${esc(B.notes)}` : 'Notes removed'}</span></span></div>` : ''}`;
   const go = () => replaceHash(`#/package/${id}/compare/${$('#va').value}/${$('#vb').value}`);
   $('#va').onchange = go; $('#vb').onchange = go;
   // +/− on the right column edits the package list itself; the column becomes "Unsaved".
   view.querySelector('.dtable').onclick = (e) => {
-    const btn = e.target.closest('[data-dq]'); if (!btn) return;
-    const lid = btn.dataset.id, d = +btn.dataset.dq;
-    const i = P.items.findIndex((x) => x.id === lid);
-    if (i >= 0) { P.items[i].qty += d; if (P.items[i].qty <= 0) P.items.splice(i, 1); }
+    const ab = e.target.closest('[data-daq]');
+    if (ab) {
+      const aid = ab.dataset.acc, lid = ab.dataset.id, d = +ab.dataset.daq;
+      const it = lid ? P.items.find((x) => x.id === lid) : P;
+      if (!it) return;
+      if (d > 0) it.acc = [...(it.acc || []), aid];
+      else { const k = (it.acc || []).lastIndexOf(aid); if (k >= 0) it.acc.splice(k, 1); }
+    }
+    const btn = e.target.closest('[data-dq]'); if (!btn && !ab) return;
+    const lid = btn?.dataset.id, d = btn ? +btn.dataset.dq : 0;
+    const i = btn ? P.items.findIndex((x) => x.id === lid) : -2;
+    if (!btn) {}
+    else if (i >= 0) { P.items[i].qty += d; if (P.items[i].qty <= 0) P.items.splice(i, 1); }
     else if (d > 0) { const src = A.items.find((x) => x.id === lid); P.items.push(src ? { ...clone(src), qty: 1 } : { id: lid, qty: 1 }); }
     touchPkg(P);
     const y = window.scrollY;
