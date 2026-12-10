@@ -1321,7 +1321,10 @@ function renderDetail(view, { id }) {
     <div class="section"><h2>Accessories & modifiers (${accs.length})</h2><div class="box accsum">
       ${accs.length ? '' : '<div class="note">No dedicated modifiers in our list yet — universal ones are in the Accessories tab.</div>'}
       ${(() => { const it = activePkg()?.items.find((x) => x.id === l.id); return it && accTally(it).size ? `<div class="accinpkg"><div class="k">In ${esc(pkgTitle(activePkg()))}</div>${accRowsHtml(it, false)}</div>` : ''; })()}
-      <button type="button" class="btn axgo" data-act="accgo" data-id="${l.id}">Browse & add accessories ›</button>
+      <div class="actions axacts">
+        <div class="bigpk" data-pkl="${l.id}">${pkCellHtml(l.id, 'Add to package')}</div>
+        <button type="button" class="btn ghost axgo" data-act="accgo" data-id="${l.id}">+ Accessories</button>
+      </div>
     </div></div>
 
     ${matchSets.length ? `<div class="section cmpfold${CMP_OPEN ? ' open' : ''}" id="cmpSec"><h2 class="cmph2"><button type="button" class="cmptog" aria-expanded="${CMP_OPEN}" aria-label="${CMP_OPEN ? 'Hide' : 'Show'} closest comparison"><i aria-hidden="true">▸</i></button>Closest

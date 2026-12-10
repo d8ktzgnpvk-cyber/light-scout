@@ -1686,3 +1686,7 @@ body.gated #view { max-width: 420px; margin: 0 auto; padding-top: 6vh; }
   .pinhead.lacts.nopin { position: static; border-bottom: 0; box-shadow: none; }
 }
 @media (min-width: 760px) { .pinhead.lhead, .pinhead.lacts { position: static; margin: 0; padding: 0; background: none; border: 0; box-shadow: none; } }
+/* Light page Accessories box: package stepper on the left, + Accessories on the right */
+.accsum .axacts { margin-top: 0; flex-wrap: nowrap; }
+.accsum .accinpkg + .axacts { margin-top: 12px; }
+.accsum .axacts .axgo { width: auto; margin-top: 0; min-width: 0; }
