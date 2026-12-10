@@ -22,6 +22,8 @@ alter table public.contact_messages enable row level security;
 drop policy if exists "send contact messages" on public.contact_messages;
 create policy "send contact messages" on public.contact_messages
   for insert to authenticated with check (user_id = auth.uid());
+-- Newer projects don't grant table access to signed-in users by default; sending needs insert only.
+grant insert on public.contact_messages to authenticated;
 
 create or replace function public.contact_send() returns trigger
 language plpgsql security definer set search_path = public, extensions

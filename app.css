@@ -1588,3 +1588,38 @@ body.gated #view { max-width: 420px; margin: 0 auto; padding-top: 6vh; }
 /* Accessories with a light: the light's card scrolls away; the pinned part starts at "Adds to…" */
 .axhero + .pinhead.axhead { margin-top: 0; padding-top: 8px; }
 .pinhead.axhead > .axdest:first-child { margin-top: 0; }
+
+/* Compare tables split in two: pinned column heads + rows. Same fixed widths, so the columns line up. */
+.cmp.cmpfix { --c0: 120px; --cw: 170px; table-layout: fixed; min-width: 0; width: max(100%, calc(var(--c0) + var(--n) * var(--cw))); }
+.cmp.cphoto.cmpfix { --cw: 190px; }
+.cmp.cmpfix col.c0 { width: var(--c0); }
+.cmp.cmpfix th, .cmp.cmpfix td, .cmp.cphoto.cmpfix th.rl, .cmp.cphoto.cmpfix td, .cmp.cphoto.cmpfix th.colhead { width: auto; min-width: 0; max-width: none; overflow-wrap: anywhere; }
+.cmp.cmpfix thead th { position: static; }
+.cmp.cmpfix thead th.rl { position: sticky; left: 0; }
+.cmphwrap { border-radius: var(--radius) var(--radius) 0 0; scrollbar-width: none; }
+.cmphwrap::-webkit-scrollbar { display: none; }
+.cmphwrap .cmp tr:last-child th, .cmphwrap .cmp tr:last-child td { border-bottom: 0; }
+.cmpbwrap { border-radius: 0 0 var(--radius) var(--radius); border-top: 0; }
+.pinhead.cmppin { padding-bottom: 0; border-bottom: 0; box-shadow: none; }
+.pinhead.cmppin .cmphwrap { border-bottom: 1px solid var(--line); box-shadow: 0 8px 16px -12px rgba(0,0,0,.7); }
+.pinhead.cmppin + .cmpbwrap { margin-top: -12px; }
+/* Photometrics: the light heads pin a second time, under the exposure settings */
+.pinhead.pin2 { top: calc(var(--hdr-h, 56px) + var(--pin1-h, 0px)); z-index: 21; margin: 0 -14px; padding: 0 14px; border-bottom: 0; box-shadow: none; }
+.pinhead.pin2 .cmphwrap { box-shadow: 0 8px 16px -12px rgba(0,0,0,.7); }
+.pinhead.pin2.nopin { position: static; }
+@media (max-width: 619px) {
+  .cmp.cmpfix { --c0: 104px; --cw: 140px; }
+  .cmp.cphoto.cmpfix { --c0: 84px; --cw: 140px; }
+  .cmphwrap .colhead img { height: 52px; }
+}
+.cmp.cmpfix th.rl { overflow-wrap: normal; hyphens: auto; }
+@media (max-width: 619px) {
+  .cmp.cphoto.cmpfix { --c0: 96px; }
+  .cmp.cphoto.cmpfix .rl .lw { display: none; }
+  .cmp.cphoto.cmpfix .rl .ln { display: inline; }
+}
+@media (max-width: 619px) {
+  .cmphwrap .cphoto .colhead img { height: 40px; margin-bottom: 2px; }
+  .cmphwrap .cphoto .colhead .faint { display: none; }
+  .cmphwrap .cphoto th, .cmphwrap .cphoto td { padding-top: 7px; padding-bottom: 7px; }
+}

@@ -841,7 +841,7 @@ function trackHistory() {
   try { sessionStorage.setItem('ls.hist', JSON.stringify(HIST)); } catch { /* private mode */ }
 }
 function routeLabel(r) {
-  return { accs: 'Accessories', catalog: 'Lights', detail: r.id && byId[r.id] ? byId[r.id].model : 'Light', acc: r.id && accById[r.id] ? accById[r.id].name : 'Accessory', photo: 'Photometrics', compare: 'Compare', cphoto: 'Compare photometrics', package: 'Projects', pkgedit: r.id && pkgById(r.id) ? pkgTitle(pkgById(r.id)) : 'Package', shared: 'Shared package', account: 'Account',
+  return { home: 'Home', accs: 'Accessories', catalog: 'Lights', detail: r.id && byId[r.id] ? byId[r.id].model : 'Light', acc: r.id && accById[r.id] ? accById[r.id].name : 'Accessory', photo: 'Photometrics', compare: 'Compare', cphoto: 'Compare photometrics', package: 'Projects', pkgedit: r.id && pkgById(r.id) ? pkgTitle(pkgById(r.id)) : 'Package', shared: 'Shared package', account: 'Account',
     project: r.id && projById(r.id) ? projTitle(projById(r.id)) : 'Project', version: `Version ${r.n}`, vdiff: 'Compare versions' }[r.name];
 }
 const pkgParent = (p) => (p && projOf(p) ? `#/project/${projOf(p)}` : '#/package');
@@ -852,6 +852,7 @@ function cameFrom(same) {
 }
 function backTarget() {
   const r = currentRoute();
+  if (r.name === 'compare') return cameFrom((x) => x.name === 'compare' || x.name === 'cphoto') || { hash: '#/' };
   if (r.name === 'detail' || r.name === 'acc' || r.name === 'account') {
     // Light and accessory pages go back to wherever they were opened from.
     const same = r.name === 'detail' ? (x) => ['detail', 'photo'].includes(x.name) && x.id === r.id : (x) => x.name === r.name && x.id === r.id;
@@ -1111,7 +1112,13 @@ function renderCatalog(view) {
   if (tb) new ResizeObserver(() => document.documentElement.style.setProperty('--hdr-h', `${tb.offsetHeight}px`)).observe(tb); }
 // A page header is pinned only while it leaves most of the screen for the list (the accessories
 // filters on a phone would cover half of it); taller ones scroll away as normal.
-{ const fitPin = () => { const p = document.querySelector('.pinhead'); if (p) p.classList.toggle('nopin', p.offsetHeight > innerHeight * 0.45); };
+{ const fitPin = () => {
+    let tot = 0;
+    document.querySelectorAll('.pinhead').forEach((p, i) => {
+      const h = p.offsetHeight; tot += h; p.classList.toggle('nopin', tot > innerHeight * 0.45);
+      if (i === 0) document.documentElement.style.setProperty('--pin1-h', p.classList.contains('nopin') ? '0px' : `${h}px`);
+    });
+  };
   const v = document.getElementById('view'); if (v) new ResizeObserver(fitPin).observe(v);
   addEventListener('resize', fitPin); }
 // Search row and filter/sort row stay pinned under the top bar while scrolling.
@@ -1555,9 +1562,20 @@ const ROWS = [
 ];
 const rowLabel = (r) => (typeof r.label === 'function' ? r.label() : r.label);
 
+// Comparison tables come in two parts: the column heads (light names) in a pinned table at the top,
+// and the rows below. Both use the same fixed column widths, and their sideways scroll moves together.
+const cmpCols = (n) => `<colgroup><col class="c0">${'<col>'.repeat(n)}</colgroup>`;
+const cmpHeadHtml = (cls, n, rows) => `<div class="cmpwrap cmphwrap"><table class="cmp ${cls} cmpfix" style="--n:${n}">${cmpCols(n)}<thead>${rows}</thead></table></div>`;
+const cmpBodyHtml = (cls, n, rows) => `<div class="cmpwrap cmpbwrap"><table class="cmp ${cls} cmpfix" style="--n:${n}">${cmpCols(n)}<tbody>${rows}</tbody></table></div>`;
+function syncCmpScroll(view) {
+  const h = view.querySelector('.cmphwrap'), b = view.querySelector('.cmpbwrap'); if (!h || !b) return;
+  let from = null;
+  const link = (a, c) => a.addEventListener('scroll', () => { if (from && from !== a) return; from = a; c.scrollLeft = a.scrollLeft; clearTimeout(link.t); link.t = setTimeout(() => { from = null; }, 80); }, { passive: true });
+  link(h, b); link(b, h);
+}
 function renderCompare(view) {
   if (!CMP.length) {
-    view.innerHTML = `<div class="cmphead"><h1>Compare</h1></div><div class="empty">Tap <b>Compare</b> on up to ${MAX_CMP} lights to see them side by side.<br><br><a class="btn" href="#/">Browse lights</a></div>`;
+    view.innerHTML = `${backBtn()}<div class="cmphead"><h1>Compare</h1></div><div class="empty">Tap <b>Compare</b> on up to ${MAX_CMP} lights to see them side by side.<br><br><a class="btn" href="#/">Browse lights</a></div>`;
     return;
   }
   let cols = CMP.map((id) => byId[id]);
@@ -1582,19 +1600,22 @@ function renderCompare(view) {
   }).join('');
 
   view.innerHTML = `
+    <div class="pinhead cmppin">
+    ${backBtn()}
     <div class="cmphead"><h1>Compare <span class="faint" style="font-size:15px">${cols.length}/${MAX_CMP}</span></h1>
       <span style="display:flex;gap:12px;align-items:center">
         <a class="btn small ghost photobtn" href="#/compare/photometrics">${PHOTO_ICON}Full photometrics</a>
         <label class="toggle"><input type="checkbox" id="diff"${CMPSORT.diff ? ' checked' : ''}> Differences only</label>
         <button class="linkbtn" data-act="cmp-clear">Clear</button></span></div>
-    <div class="cmpwrap"><table class="cmp">
-      <thead><tr><th class="rl">${sortRow ? `Sorted by<br><span style="color:var(--accent)">${esc(rowLabel(sortRow))}</span>` : 'Tap a row name to sort'}</th>
+    ${cmpHeadHtml('', cols.length, `<tr><th class="rl">${sortRow ? `Sorted by<br><span style="color:var(--accent)">${esc(rowLabel(sortRow))}</span>` : 'Tap a row name to sort'}</th>
         ${cols.map((l) => `<th class="colhead"><a href="#/light/${l.id}"><img src="${esc(imgOf(l.id))}" alt=""><span class="faint" style="font-size:11px;font-weight:400">${esc(l.brand)}</span>${esc(l.model)}${lenTag(l)}</a>
           <button class="xbtn" data-act="cmp-rm" data-id="${l.id}" aria-label="Remove ${esc(l.model)}">×</button>
-          <button class="btn small ghost" data-act="pkg" data-id="${l.id}" style="margin-top:4px">+ Package</button></th>`).join('')}</tr></thead>
-      <tbody>${body}</tbody></table></div>
+          <button class="btn small ghost" data-act="pkg" data-id="${l.id}" style="margin-top:4px">+ Package</button></th>`).join('')}</tr>`)}
+    </div>
+    ${cmpBodyHtml('', cols.length, body)}
     <p class="hint">▲ green = best in this row. Tap a row name to sort columns by it; tap again to flip. The distance row uses your exposure settings (change them on any light's page).</p>`;
 
+  syncCmpScroll(view);
   $('#diff').onchange = (e) => { CMPSORT.diff = e.target.checked; renderCompare(view); };
   view.querySelectorAll('[data-sort]').forEach((b) => {
     b.onclick = () => {
@@ -1661,15 +1682,16 @@ function renderCphoto(view) {
   }).join('');
 
   view.innerHTML = `
+    <div class="pinhead">
     <nav class="crumbs" aria-label="Location"><a href="#/compare">Compare</a><span>›</span><b aria-current="page">Photometrics</b></nav>
     <div class="cmphead"><h1>${PHOTO_ICON.replace('class="ico"', 'class="ico h1ico"')}Compare photometrics</h1></div>
     <div class="box" id="expoBox">${expoControls()}</div>
+    </div>
     ${diffBoxHtml(dStops)}
     <div class="section"><h2>Side by side${dStops ? ' <span class="dtot sm">with modifiers</span>' : ''}</h2>
-    <div class="cmpwrap"><table class="cmp cphoto">
-      <thead><tr><th class="rl"><span class="lw">Tap a configuration to change it</span><span class="ln">Tap a setup to change it</span></th>
-        ${cols.map((l) => `<th class="colhead"><a href="#/light/${l.id}${l.photo.length ? '/photometrics' : ''}"><img src="${esc(imgOf(l.id))}" alt=""><span class="faint" style="font-size:11px;font-weight:400">${esc(l.brand)}</span>${esc(l.model)}${lenTag(l)}</a></th>`).join('')}</tr></thead>
-      <tbody>${cfgRow}${head}<tr class="sep"><th class="rl" scope="row"><span class="lw">Center beam by distance</span><span class="ln">By distance</span></th>${C.map(() => '<td></td>').join('')}</tr>${dist}</tbody></table></div></div>
+    <div class="pinhead pin2">${cmpHeadHtml('cphoto', cols.length, `<tr><th class="rl"><span class="lw">Tap a configuration to change it</span><span class="ln">Tap a setup to change it</span></th>
+        ${cols.map((l) => `<th class="colhead"><a href="#/light/${l.id}${l.photo.length ? '/photometrics' : ''}"><img src="${esc(imgOf(l.id))}" alt=""><span class="faint" style="font-size:11px;font-weight:400">${esc(l.brand)}</span>${esc(l.model)}${lenTag(l)}</a></th>`).join('')}</tr>${cfgRow}`)}</div>
+    ${cmpBodyHtml('cphoto', cols.length, `${head}<tr class="sep"><th class="rl" scope="row"><span class="lw">Center beam by distance</span><span class="ln">By distance</span></th>${C.map(() => '<td></td>').join('')}</tr>${dist}`)}</div>
     <ul class="pkey">
       <li><span class="kok num">${fmtLux(need)}</span> <span><b class="kok">Green</b> = enough light — at least the ${fmtLux(need)} you need <span class="faint">(${expoTxt(' · ')})</span></span></li>
       <li><span class="klow num">${fmtLux(need / 2)}</span> <span><b class="klow">Grey</b> = not enough light at that distance</span></li>
@@ -1681,7 +1703,8 @@ function renderCphoto(view) {
       <li class="faint">Worked out by inverse-square law from each maker's published figure${dStops ? `, less ${fmtStop(dStops)} stops for the modifier stack` : ''}.</li>
     </ul>`;
 
-  const rerender = () => { const y = window.scrollY, sx = view.querySelector('.cmpwrap')?.scrollLeft || 0; renderCphoto(view); window.scrollTo(0, y); const w = view.querySelector('.cmpwrap'); if (w) w.scrollLeft = sx; };
+  const rerender = () => { const y = window.scrollY, sx = view.querySelector('.cmpbwrap')?.scrollLeft || 0; renderCphoto(view); window.scrollTo(0, y); view.querySelectorAll('.cmpwrap').forEach((w) => { w.scrollLeft = sx; }); };
+  syncCmpScroll(view);
   bindExpo(view, rerender);
   bindDiff(view, rerender);
   view.querySelectorAll('[data-cid]').forEach((b) => { b.onclick = () => { PH.cfg[b.dataset.cid] = +b.dataset.ci; rerender(); }; });
