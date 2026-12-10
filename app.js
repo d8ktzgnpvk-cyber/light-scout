@@ -1902,7 +1902,7 @@ function pkCardHtml(p) {
   return `<div class="pkcard" data-pid="${p.id}">
     <a class="pkmain" href="#/package/${p.id}">
       <span class="pkthumbs">${p.items.length ? p.items.slice(0, 4).map((it) => `<img loading="lazy" src="${esc(imgOf(it.id))}" alt="">`).join('') : '<i>empty</i>'}</span>
-      <span class="pkinfo"><b class="rename" data-ren="pkg" data-id="${p.id}" title="Rename"><span>${esc(pkgTitle(p))}</span></b><small>${pkgFixtures(p)} fixture${pkgFixtures(p) === 1 ? '' : 's'}${T.acW ? ` · ${fmtW(T.acW)}` : ''}</small><small class="pkver">${esc(verLine)}</small><small class="faint">Edited ${shortDate(p.updated)}</small></span>
+      <span class="pkinfo"><b>${esc(pkgTitle(p))}</b><small>${pkgFixtures(p)} fixture${pkgFixtures(p) === 1 ? '' : 's'}${T.acW ? ` · ${fmtW(T.acW)}` : ''}</small><small class="pkver">${esc(verLine)}</small><small class="faint">Edited ${shortDate(p.updated)}</small></span>
     </a>
     <div class="pkacts"><button type="button" data-pk="dup" aria-label="Duplicate" title="Duplicate">${DUP_ICO}</button><button type="button" data-pk="move" aria-label="Move to another project" title="Move to another project">${MOVE_ICO}</button><button type="button" data-pk="del" class="danger" aria-label="Delete" title="Delete">${TRASH_ICO}</button></div>
   </div>`;
