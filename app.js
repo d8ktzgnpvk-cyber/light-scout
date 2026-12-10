@@ -781,7 +781,7 @@ function syncChrome() {
   // Bottom tab that jumps straight to the package being worked on.
   const ct = $('#curPkgTab');
   if (ct) { ct.href = ap ? `#/package/${ap.id}` : '#/package'; ct.title = ap ? `Packages · ${fullTitle(ap)}` : 'Choose a package'; $('#curPkgLab').textContent = 'Packages'; }
-  $('#units').textContent = imp() ? 'ft · lb' : 'm · kg';
+
   // The tab opens all accessories with no light picked; only unsaved picks bring you back to the light they belong to.
   const at = $('#accTab'); if (at) { at.href = draftCount() ? AX.cur || '#/accessories' : '#/accessories';
     at.onclick = () => { at.href = draftCount() ? AX.cur || '#/accessories' : '#/accessories'; }; }
@@ -2633,6 +2633,10 @@ const contactRows = () => [
 const profileHtml = () => `<h2 class="acct-sub">Contact details</h2>
   <p class="muted acct-p">Optional. When you send a package as a PDF or text you can choose to include these.</p>
   <div class="box acctbox profbox">${PROFILE_FIELDS.map(([k, lab, type, ac, ph]) => `<label class="acctrow"><span class="faint">${lab}</span><input data-prof="${k}" type="${type}" autocomplete="${ac}" placeholder="${esc(ph)}" value="${esc(PROFILE[k] || '')}"></label>`).join('')}</div>`;
+// Preferences on the Account page (units used to sit in the top bar).
+const prefsHtml = () => `<h2 class="acct-sub">Preferences</h2>
+  <div class="box acctbox"><div class="acctrow prefrow"><span class="faint">Units</span><span class="seg"><button type="button" data-units="imp" class="${imp() ? 'on' : ''}">ft · lb</button><button type="button" data-units="met" class="${imp() ? '' : 'on'}">m · kg</button></span></div></div>`;
+const wirePrefs = (view) => view.querySelectorAll('[data-units]').forEach((b) => { b.onclick = () => { SET.units = b.dataset.units; save('ls.set', SET); view.querySelectorAll('[data-units]').forEach((x) => x.classList.toggle('on', x === b)); }; });
 const wireProfile = (view) => view.querySelectorAll('[data-prof]').forEach((i) => { i.oninput = () => { PROFILE[i.dataset.prof] = i.value; save('ls.profile', PROFILE); }; });
 // Share-sheet checkbox: ticked when there are details to include.
 const contactCk = () => hasContact()
@@ -2694,8 +2698,8 @@ function renderAccount(view, r, gate = false) {
   const u = window.Cloud && Cloud.user();
   if (!window.Cloud || !Cloud.enabled) {
     view.innerHTML = `<div class="modalhead"><h1 class="acct-h">Account</h1>${DONE_BTN}</div>
-      <div class="box"><div class="note">Accounts aren't switched on yet. Packages are saved on this device.</div></div>${profileHtml()}`;
-    wireProfile(view); return;
+      <div class="box"><div class="note">Accounts aren't switched on yet. Packages are saved on this device.</div></div>${prefsHtml()}${profileHtml()}`;
+    wireProfile(view); wirePrefs(view); return;
   }
   if (u) {
     view.innerHTML = `<div class="modalhead"><h1 class="acct-h">Account</h1>${DONE_BTN}</div>
@@ -2708,10 +2712,10 @@ function renderAccount(view, r, gate = false) {
         <button class="btn ghost" id="async">Sync now</button>
         <button class="btn ghost" id="aout">Sign out</button>
       </div>
-      ${profileHtml()}
+      ${prefsHtml()}${profileHtml()}
       ${contactUsHtml()}
       <div class="pkfoot"><button class="linkbtn" id="adel" style="color:var(--warn)">Delete account…</button></div>`;
-    wireProfile(view);
+    wireProfile(view); wirePrefs(view);
     $('#acontact').onclick = () => openContactSheet();
     $('#async').onclick = () => syncNow();
     $('#aout').onclick = async () => {
@@ -3417,7 +3421,7 @@ document.querySelector('.tabbar').addEventListener('click', (e) => {
     if (['pkgedit', 'version', 'vdiff'].includes(currentRoute().name)) { e.preventDefault(); e.stopPropagation(); switchPkg(); }
   };
 }
-$('#units').onclick = () => { SET.units = imp() ? 'met' : 'imp'; save('ls.set', SET); const y = window.scrollY; render(); window.scrollTo(0, y); };
+
 // The draft is always kept, so leaving a package never asks.
 let LAST_HASH = location.hash, LEAVE_OK = false;
 window.addEventListener('hashchange', () => { if (location.hash === LAST_HASH) return; LAST_HASH = location.hash; LEAVE_OK = false; render(); });
