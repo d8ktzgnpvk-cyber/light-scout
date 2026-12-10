@@ -455,17 +455,15 @@ function createPkg(name = '', from = null, project = lastProj()) {
   PKGS.list.push(p); if (project) setLastProj(project); savePkgs(); return p;
 }
 
-/* Versions: a snapshot of the list is saved each time it is shared (or by hand), so earlier versions can be
-   viewed, compared and restored. "Current" is the list being edited. */
+/* Versions: the package list is a draft, always kept (and synced) as you edit. A version is a frozen,
+   numbered copy of it (v1, v2, …), made by "Save as vN" or when the package is sent. Versions are read-only:
+   they can be viewed, compared and restored into the draft, and numbers only go up (no branches). */
 // `acc` = accessories in the package that aren't on a particular light (its "Accessories" section).
 const snapOf = (p) => ({ items: clone(p.items), notes: p.notes || '', acc: [...(p.acc || [])] });
 const sameSnap = (a, b) => JSON.stringify([a.items, a.notes || '', a.acc || []]) === JSON.stringify([b.items, b.notes || '', b.acc || []]);
 const lastVer = (p) => p.versions[p.versions.length - 1] || null;
-// The version the list on screen was loaded from (picked in the deck); edits since then are unsaved.
-// Kept per device; falls back to the newest version.
-const BASES = load('ls.pkgBase', {});
-const baseVer = (p) => p.versions.find((v) => v.n === BASES[p.id]) || lastVer(p);
-const setBase = (p, n) => { BASES[p.id] = n; save('ls.pkgBase', BASES); };
+// The draft is always measured against the newest version, the same on every device.
+const baseVer = (p) => lastVer(p);
 const isDirty = (p) => !baseVer(p) || !sameSnap(snapOf(p), baseVer(p));
 // Highest version number used so far (a deleted version that was sent keeps its number taken).
 const topVerN = (p) => Math.max(lastVer(p)?.n || 0, ...p.shares.map((x) => x.v || 0));
@@ -476,25 +474,19 @@ const fmtWhen = (t) => new Date(t).toLocaleString(undefined, { month: 'short', d
 function saveVersion(p, label = '') {
   if (!isDirty(p)) { const b = baseVer(p); if (label && !b.label) { b.label = label; touchPkg(p); } return b; }
   const v = { n: topVerN(p) + 1, at: Date.now(), label, ...snapOf(p) };
-  p.versions.push(v); setBase(p, v.n); touchPkg(p); return v;
+  p.versions.push(v); touchPkg(p); return v;
 }
-// Load a saved version into the list being edited (it becomes the base for new edits).
+// Copy a version into the draft.
 function loadVersion(p, n) {
   const V = p.versions.find((v) => v.n === n); if (!V) return;
   p.items = clone(V.items).filter((it) => byId[it.id]); p.notes = V.notes || ''; p.acc = (V.acc || []).filter((a) => accById[a]);
-  setBase(p, n); touchPkg(p);
+  touchPkg(p);
 }
-// Unsaved edits: save them as a new version, throw them away, or stay. Resolves true to go on.
-async function askUnsaved(p) {
-  const n = nextVerN(p);
-  const opts = [{ k: 'save', icon: '✓', label: `Save as v${n}`, sub: 'Keep these changes as a new version' }];
-  // No "discard" here: undoing changes is the Revert button's job, never a one-tap choice on the way out.
-  opts.push({ k: 'leave', icon: '→', label: 'Not now', sub: 'The changes stay here, unsaved' });
-  opts.push({ k: 'stay', icon: '‹', label: 'Keep editing' });
-  const k = await chooseSheet('You have unsaved changes', opts);
-  if (!k || k === 'stay') return false;
-  if (k === 'save') { const v = saveVersion(p); toast(`Saved version ${v.n}`); }
-  return true;
+// Restore an older version into the draft. Draft changes not in any version are saved as one first,
+// so nothing is lost. Returns the version saved on the way, if any.
+function restoreVersion(p, n) {
+  const kept = isDirty(p) ? saveVersion(p, `Draft before restoring v${n}`) : null;
+  loadVersion(p, n); return kept;
 }
 function logShare(p, how) {
   const v = saveVersion(p);
@@ -2063,83 +2055,48 @@ function renderProject(view, { id }) {
   wirePkCards(view, () => renderProject(view, { id }));
 }
 
-// Versions strip at the top of the package screen. `sel` is the version being viewed (null = the current list).
-// Tapping a chip swaps the list below to that version, on the same screen.
-let VFAN = false; // version cards fanned out (true) or stacked like a deck (false, the default)
+// Versions section on the package screen: the draft's state, then the versions newest first (read-only;
+// tapping one opens it). Only the newest few show until "All versions".
+let VALL = false;
 function versionsHtml(P) {
-  const vs = P.versions, bv = baseVer(P), dirty = isDirty(P), lv = lastVer(P);
-  if (!vs.length && !P.items.length) return '';
-  const cards = vs.length ? vs.map((v, i) => { const sn = sentOf(P, v.n).length; const bi = vs.indexOf(bv), si = i === bi ? vs.length - 1 : i > bi && bi >= 0 ? i - 1 : i; return `<a class="vchip${sn ? ' sent' : ''}${bv === v ? ' on' : ''}" style="--i:${i};--s:${si}" data-vsel="${v.n}" href="#/package/${P.id}"><b>v${v.n}</b><small>${shortDate(v.at)}</small>${v.label && v.label !== `v${v.n}` ? `<small class="vl">${esc(v.label)}</small>` : ''}${sn ? `<i>sent${sn > 1 ? ` ×${sn}` : ''}</i>` : ''}<button type="button" class="vdel" data-vdel="${v.n}" aria-label="Delete version ${v.n}">${TRASH_ICO}</button></a>`; }).join('')
-    : `<span class="vchip on draft" style="--i:0"><b>v1</b><small>not saved yet</small></span>`;
+  const vs = P.versions, dirty = isDirty(P), lv = lastVer(P);
+  if (!vs.length && !P.items.length && !P.acc?.length) return '';
+  const shown = VALL ? [...vs].reverse() : [...vs].reverse().slice(0, 3);
+  const row = (v) => { const sn = sentOf(P, v.n).length;
+    return `<a class="vrow" href="#/package/${P.id}/v/${v.n}"><b>v${v.n}</b><span><small>${fmtWhen(v.at)}</small>${v.label ? `<small class="vl">${esc(v.label)}</small>` : ''}</span>${sn ? `<i class="vsentb">Sent${sn > 1 ? ` ×${sn}` : ''}</i>` : ''}<em aria-hidden="true">›</em></a>`; };
   return `<div class="vsec">
     <div class="vhead"><h2>Versions</h2><span>
       ${P.items.length || P.acc?.length ? '<button class="btn small ghost clearbtn" data-vclear>Clear list</button>' : ''}
-      ${dirty ? `<button class="btn small savebtn" data-vsave>Save v${nextVerN(P)}</button>` : ''}
-      ${dirty && bv ? `<button class="btn small ghost" data-vrevert>Revert</button>` : ''}
-      ${vs.length ? `<button class="btn small ghost" data-vcmp="${dirty ? 'now' : bv.n}">Compare</button>` : ''}</span></div>
-    <div class="vstrip${VFAN ? ' fanned' : ''}" id="vstrip"><div class="vdeck" style="--n:${Math.max(1, vs.length)}">${cards}</div></div>
-    ${dirty && bv ? `<div class="vstate warn">Unsaved changes to v${bv.n}</div>`
-      : !dirty && bv && bv !== lv ? `<div class="vstate">Showing v${bv.n} · newest is v${lv.n} <button class="linkbtn" data-vnewest>Make this newest version</button></div>` : ''}
+      ${vs.length ? `<button class="btn small ghost" data-vcmp="${dirty ? 'now' : lv.n}">Compare</button>` : ''}</span></div>
+    <div class="vlist">
+      <div class="vrow draft${dirty ? ' dirty' : ''}"><b>Draft</b><span><small>${dirty ? (lv ? `Changes since v${lv.n}` : 'Not saved as a version yet') : `Same as v${lv.n}`}</small><small class="vl">The list below, always kept</small></span>
+        ${dirty ? `<span class="vdbtns">${lv ? '<button class="btn small ghost" data-vrevert>Discard</button>' : ''}<button class="btn small savebtn" data-vsave>Save as v${nextVerN(P)}</button></span>` : ''}</div>
+      ${shown.map(row).join('')}
+      ${vs.length > 3 ? `<button type="button" class="linkbtn vallbtn" data-vall>${VALL ? 'Show fewer' : `All ${vs.length} versions`}</button>` : ''}
+    </div>
   </div>`;
 }
 function sentHtml(P) {
   const shares = P.shares.map((s, i) => ({ ...s, i })).reverse();
-  return shares.length ? `<div class="section sentlog"><h3>Sent</h3>${shares.map((s) => `<div class="sentrow"><span>${P.versions.some((v) => v.n === s.v) ? `<a href="#/package/${P.id}" data-vsel="${s.v}"><b>v${s.v}</b></a>` : `<b class="faint">v${s.v}</b> <span class="faint">(deleted)</span>`} · ${esc(s.how)} · ${fmtWhen(s.at)}</span>${s.to ? `<span class="faint">to ${esc(s.to)}</span>` : ''}</div>`).join('')}</div>` : '';
+  return shares.length ? `<div class="section sentlog"><h3>Sent</h3>${shares.map((s) => `<div class="sentrow"><span>${P.versions.some((v) => v.n === s.v) ? `<a href="#/package/${P.id}/v/${s.v}"><b>v${s.v}</b></a>` : `<b class="faint">v${s.v}</b> <span class="faint">(deleted)</span>`} · ${esc(s.how)} · ${fmtWhen(s.at)}</span>${s.to ? `<span class="faint">to ${esc(s.to)}</span>` : ''}</div>`).join('')}</div>` : '';
 }
-// Compare: pick another version (or the unsaved list) to compare `base` against, then open the comparison.
+// Compare: pick another version (or the draft) to compare `base` against, then open the comparison.
 async function pickCompare(P, base) {
   const dirty = isDirty(P), lv = baseVer(P);
   const opts = [...P.versions].reverse().filter((v) => String(v.n) !== String(base))
     .map((v) => ({ k: String(v.n), icon: `v${v.n}`, label: `Version ${v.n}`, sub: `${fmtWhen(v.at)}${sentOf(P, v.n).length ? ' · sent' : ''}` }));
-  if (base !== 'now' && dirty) opts.unshift({ k: 'now', icon: '●', label: 'Unsaved changes', sub: `Edited since v${lv.n}` });
+  if (base !== 'now' && dirty) opts.unshift({ k: 'now', icon: '●', label: 'Draft', sub: `Changes since v${lv.n}` });
   if (!opts.length) { toast('Nothing else to compare with yet'); return; }
-  const k = await chooseSheet(`Compare ${base === 'now' ? 'unsaved changes' : `v${base}`} with…`, opts);
+  const k = await chooseSheet(`Compare ${base === 'now' ? 'the draft' : `v${base}`} with…`, opts);
   if (!k) return;
   const ord = (x) => (x === 'now' ? Infinity : +x);
   const [a, b] = [String(base), k].sort((x, y) => ord(x) - ord(y));
   location.hash = `#/package/${P.id}/compare/${a}/${b}`;
 }
-function setFan(on) {
-  VFAN = on; const strip = $('#vstrip'); if (!strip) return;
-  strip.classList.toggle('fanned', on);
-  if (on) setTimeout(() => { const c = strip.querySelector('.vchip.on'); strip.scrollTo({ left: c ? c.offsetLeft - strip.clientWidth / 2 + c.offsetWidth / 2 : strip.scrollWidth, behavior: 'smooth' }); }, 380);
-  else strip.scrollTo({ left: 0, behavior: 'smooth' });
-}
-// A tap anywhere outside the fanned cards stacks them again.
-document.addEventListener('click', (e) => { const s = $('#vstrip'); if (VFAN && s && !s.contains(e.target)) setFan(false); }, true);
-// Deck of version cards: tap the stack to fan out; tap a card to load that version (the deck stacks back with it on top).
 function wireStrip(root, P, rerender) {
   root.querySelectorAll('[data-vcmp]').forEach((b) => { b.onclick = () => pickCompare(P, b.dataset.vcmp); });
-  const strip = root.querySelector('#vstrip');
-  const redraw = () => { const y = window.scrollY; rerender(); window.scrollTo(0, y); };
-  root.querySelectorAll('[data-vdel]').forEach((b) => { b.onclick = async (e) => {
-    e.preventDefault(); e.stopPropagation();
-    const n = +b.dataset.vdel, sent = sentOf(P, n).length;
-    if (!await askConfirm({ title: `Delete version ${n}?`, body: `${sent ? 'It stays listed in the Sent log, marked deleted. ' : ''}Other versions and the list you're editing aren't changed. This can't be undone.`, ok: 'Delete', danger: true })) return;
-    P.versions = P.versions.filter((v) => v.n !== n); touchPkg(P); toast(`Deleted v${n}`);
-    VFAN = false; redraw();
-  }; });
-  root.querySelectorAll('[data-vsel]').forEach((a) => { a.onclick = async (e) => {
-    e.preventDefault();
-    const inDeck = strip && strip.contains(a);
-    if (inDeck && !VFAN) { setFan(true); return; }
-    const n = +a.dataset.vsel, same = baseVer(P)?.n === n;
-    if (!same && isDirty(P) && !await askUnsaved(P)) { if (inDeck) setFan(false); return; }
-    if (!same) loadVersion(P, n);
-    if (inDeck) {
-      const cs = [...strip.querySelectorAll('.vchip')], ai = cs.indexOf(a);
-      cs.forEach((c, i) => { c.classList.toggle('on', c === a); c.style.setProperty('--s', i === ai ? cs.length - 1 : i > ai ? i - 1 : i); });
-      setFan(false);
-      if (!same) setTimeout(redraw, 480);
-    } else { VFAN = false; rerender(); window.scrollTo({ top: 0, behavior: 'smooth' }); toast(`Showing v${n}`); }
-  }; });
-  const nw = root.querySelector('[data-vnewest]');
-  if (nw) nw.onclick = async () => {
-    const bv = baseVer(P), nn = topVerN(P) + 1;
-    if (!await askConfirm({ title: `Make v${bv.n} the newest version?`, body: `Version ${bv.n} is copied to the top as v${nn}. Every version stays in the history.`, ok: `Make it v${nn}` })) return;
-    const v = { n: nn, at: Date.now(), label: `From v${bv.n}`, ...snapOf(P) };
-    P.versions.push(v); setBase(P, nn); touchPkg(P); toast(`v${bv.n} is now v${nn}, the newest version`); redraw();
-  };
+  const all = root.querySelector('[data-vall]');
+  if (all) all.onclick = () => { VALL = !VALL; const y = window.scrollY; rerender(); window.scrollTo(0, y); };
 }
 
 // Unsaved edits on the package screen, against the version the list was loaded from: the stepper of
@@ -2213,7 +2170,7 @@ function paintLooseDiff(PKG) {
 function renderPackage(view, { id }) {
   const PKG = pkgById(id);
   const savePkg = () => touchPkg(PKG);
-  view.onclick = null; VFAN = false;
+  view.onclick = null; VALL = false;
   view.innerHTML = `
     ${crumbsHtml(PKG)}
     <div class="pkghero"><span class="pkglab">Package</span>
@@ -2225,13 +2182,13 @@ function renderPackage(view, { id }) {
     <div id="ploose" data-pid="${PKG.id}">${looseHtml(PKG, true)}</div>
     <div id="ptotals">${PKG.items.length ? totalsHtml(PKG) : ''}</div>
     ${PKG.items.length ? `<div class="section"><h2>Notes</h2><textarea class="pnote" id="pnotes" placeholder="Location power, access, call times…">${esc(PKG.notes)}</textarea></div>` : ''}
-    <div class="addrow"><button class="btn ghost" data-act="accgo" data-id="" data-pid="${PKG.id}">+ Accessories</button><button class="btn ghost addto${activePkg() === PKG ? ' on' : ''}" id="paddto">${activePkg() === PKG ? '✓ Adding lights here · browse' : '+ Add to this package'}</button>
-      <span id="vsave2w">${isDirty(PKG) ? `<button class="btn savebtn" data-vsave>Save v${nextVerN(PKG)}</button>` : ''}</span></div>
+    <div class="addrow"><button class="btn ghost addto${activePkg() === PKG ? ' on' : ''}" id="paddto">${activePkg() === PKG ? '✓ Adding lights here · browse' : '+ Add to this package'}</button>
+      <span id="vsave2w">${isDirty(PKG) ? `<button class="btn savebtn" data-vsave>Save as v${nextVerN(PKG)}</button>` : ''}</span></div>
     ${actRow('p', PKG.items.length)}`;
 
   const refreshTotals = () => { const t = $('#ptotals'); if (t) t.innerHTML = PKG.items.length ? totalsHtml(PKG) : ''; };
   // Typing doesn't redraw the page, but the "Current / edited since" chip should follow along.
-  const refreshVers = () => { const v = $('#pvers'); if (v) { v.innerHTML = versionsHtml(PKG); $('#vsave2w').innerHTML = isDirty(PKG) ? `<button class="btn savebtn" data-vsave>Save v${nextVerN(PKG)}</button>` : ''; wireVers(); } paintPkgDiff(PKG); };
+  const refreshVers = () => { const v = $('#pvers'); if (v) { v.innerHTML = versionsHtml(PKG); $('#vsave2w').innerHTML = isDirty(PKG) ? `<button class="btn savebtn" data-vsave>Save as v${nextVerN(PKG)}</button>` : ''; wireVers(); } paintPkgDiff(PKG); };
   $('#pname').oninput = (e) => { PKG.name = e.target.value; savePkg(); };
   const notes = $('#pnotes'); if (notes) notes.oninput = (e) => { PKG.notes = e.target.value; savePkg(); refreshVers(); };
   $('#paddto').onclick = () => { setActivePkg(PKG); toast(`Adding lights to ${fullTitle(PKG)}`); LEAVE_OK = true; location.hash = '#/'; };
@@ -2285,7 +2242,7 @@ function renderPackage(view, { id }) {
 
   async function saveVer(e) {
     if (!isDirty(PKG)) { toast(`No changes since v${baseVer(PKG).n}`); return; }
-    const label = await askText({ title: `Save v${nextVerN(PKG)}`, value: '', placeholder: 'Add optional note', ok: 'Save', anchor: e?.currentTarget });
+    const label = await askText({ title: `Save the draft as v${nextVerN(PKG)}`, value: '', placeholder: 'Add optional note', ok: 'Save', anchor: e?.currentTarget, hint: 'A frozen copy you can come back to, compare or send.' });
     if (label === null) return;
     const v = saveVersion(PKG, label); toast(`Saved version ${v.n}`); refreshVers();
   }
@@ -2297,11 +2254,11 @@ function renderPackage(view, { id }) {
     PKG.items = []; PKG.acc = []; CLEARED.add(PKG.id);
     savePkg(); renderPackage(view, { id }); toast(`Cleared ${pkgTitle(PKG)}`);
   }
-  // Throw away the unsaved edits and go back to the version they started from.
+  // Throw away the draft's changes since the newest version.
   async function revertList() {
     const bv = baseVer(PKG); if (!bv || !isDirty(PKG)) return;
-    if (!await askConfirm({ title: `Revert to v${bv.n}?`, body: `Your unsaved changes are thrown away and the list goes back to v${bv.n} as it was saved. This can't be undone.`, ok: 'Revert', danger: true })) return;
-    loadVersion(PKG, bv.n); renderPackage(view, { id }); toast(`Back to v${bv.n}`);
+    if (!await askConfirm({ title: `Discard changes since v${bv.n}?`, body: `The draft goes back to v${bv.n} as it was saved. This can't be undone.`, ok: 'Discard changes', danger: true })) return;
+    loadVersion(PKG, bv.n); renderPackage(view, { id }); toast(`Draft is back to v${bv.n}`);
   }
   function wireVers() {
     wireStrip(view, PKG, () => renderPackage(view, { id }));
@@ -2322,15 +2279,41 @@ function renderPackage(view, { id }) {
   if ($('#pshare')) {
     $('#pshare').onclick = () => openShareSheet(PKG);
   }
-  $('#pdup').onclick = async () => { if (isDirty(PKG) && PKG.versions.length && !await askUnsaved(PKG)) return; LEAVE_OK = true; const c = createPkg(`${pkgTitle(PKG)} (copy)`, PKG, projOf(PKG)); toast('Duplicated — now editing the copy'); location.hash = `#/package/${c.id}`; };
+  $('#pdup').onclick = async () => { const c = createPkg(`${pkgTitle(PKG)} (copy)`, PKG, projOf(PKG)); toast('Duplicated — now editing the copy'); location.hash = `#/package/${c.id}`; };
   $('#pdel').onclick = async () => { if (await confirmDelPkg(PKG)) { deletePkg(PKG); replaceHash(projOf(PKG) ? `#/project/${projOf(PKG)}` : '#/package'); } };
 }
 
-// Old version links (#/package/id/v/n) open the package with that version loaded, unless there are unsaved edits.
+// One version, read-only: what was in it, with compare / restore / delete.
 function renderVersion(view, { id, n }) {
-  const P = pkgById(id);
-  if (!isDirty(P)) loadVersion(P, n); else toast('Save or discard your changes first');
-  LEAVE_OK = true; replaceHash(`#/package/${id}`);
+  const P = pkgById(id), V = P.versions.find((v) => v.n === n), lv = lastVer(P), sent = sentOf(P, n);
+  if (!V) { replaceHash(`#/package/${id}`); return; }
+  const same = !isDirty(P) && V === lv;
+  view.onclick = null;
+  view.innerHTML = `
+    ${backBtn()}
+    <h1 class="vpk">Version ${V.n}${V === lv ? ' <span class="tag">Newest</span>' : ''}</h1>
+    <div class="muted">${fmtWhen(V.at)}${V.label ? ` · ${esc(V.label)}` : ''}</div>
+    <p class="vsent${sent.length ? '' : ' no'}">${sent.length ? sent.map((x) => `Sent ${esc(x.how)} · ${fmtWhen(x.at)}${x.to ? ` to ${esc(x.to)}` : ''}`).join('<br>') : 'Not sent'}</p>
+    <div class="info vro">Read-only. ${same ? 'The draft is the same as this version.' : 'Restore it to make it the draft again.'}</div>
+    <div class="vacts">
+      ${same ? '' : `<a class="btn ghost" href="#/package/${id}/compare/${n}/now">Compare with draft</a><button class="btn" data-vrestore>Restore to draft</button>`}
+    </div>
+    ${groupedItemsHtml(V.items.filter((it) => byId[it.id]), false)}
+    ${looseHtml({ acc: (V.acc || []).filter((a) => accById[a]) }, false)}
+    ${V.notes ? `<div class="section"><h2>Notes</h2><div class="box"><div class="note" style="white-space:pre-wrap">${esc(V.notes)}</div></div></div>` : ''}
+    <button type="button" class="linkbtn vdelbtn" data-vdel>Delete version ${V.n}</button>`;
+  const rs = $('[data-vrestore]');
+  if (rs) rs.onclick = async () => {
+    const dirty = isDirty(P);
+    if (!await askConfirm({ title: `Restore v${n} to the draft?`, body: `The draft becomes a copy of v${n}.${dirty ? ` Its current changes are saved first as v${topVerN(P) + 1}, so nothing is lost.` : ` v${lv.n} stays in the list of versions.`}`, ok: 'Restore' })) return;
+    const kept = restoreVersion(P, n);
+    toast(kept ? `Saved the draft as v${kept.n}, then restored v${n}` : `Restored v${n} to the draft`);
+    location.hash = `#/package/${id}`;
+  };
+  $('[data-vdel]').onclick = async () => {
+    if (!await askConfirm({ title: `Delete version ${n}?`, body: `${sent.length ? 'It stays listed in the Sent log, marked deleted. ' : ''}The draft and other versions aren't changed. This can't be undone.`, ok: 'Delete', danger: true })) return;
+    P.versions = P.versions.filter((v) => v.n !== n); touchPkg(P); toast(`Deleted v${n}`); replaceHash(`#/package/${id}`);
+  };
 }
 
 // What changed between two versions of a package ('now' = current list).
@@ -2357,10 +2340,10 @@ function renderVdiff(view, { id, a, b }) {
   if (!ok(a)) a = vs.length ? String(vs[Math.max(0, vs.length - (isDirty(P) ? 1 : 2))].n) : 'now';
   if (!ok(b)) b = 'now';
   const A = verOf(P, a === 'now' ? 'now' : +a), B = verOf(P, b === 'now' ? 'now' : +b);
-  const name = (v) => (v.n === 'now' ? (isDirty(P) ? 'Unsaved changes' : 'Current') : `v${v.n}`);
-  const opts = (sel) => `${vs.map((v) => `<option value="${v.n}"${String(v.n) === sel ? ' selected' : ''}>v${v.n} · ${shortDate(v.at)}${sentOf(P, v.n).length ? ' · sent' : ''}${v.label ? ` · ${esc(v.label)}` : ''}</option>`).join('')}<option value="now"${sel === 'now' ? ' selected' : ''}>${isDirty(P) ? 'Unsaved changes' : `Current (same as v${baseVer(P)?.n})`}</option>`;
-  // The right-hand column can be edited when it is the list being edited (unsaved changes, or the version it was loaded from).
-  const EDIT = b === 'now' || (!isDirty(P) && +b === baseVer(P)?.n);
+  const name = (v) => (v.n === 'now' ? 'Draft' : `v${v.n}`);
+  const opts = (sel) => `${vs.map((v) => `<option value="${v.n}"${String(v.n) === sel ? ' selected' : ''}>v${v.n} · ${shortDate(v.at)}${sentOf(P, v.n).length ? ' · sent' : ''}${v.label ? ` · ${esc(v.label)}` : ''}</option>`).join('')}<option value="now"${sel === 'now' ? ' selected' : ''}>${isDirty(P) || !baseVer(P) ? 'Draft' : `Draft (same as v${baseVer(P).n})`}</option>`;
+  // The right-hand column can be edited when it is the draft.
+  const EDIT = b === 'now';
   const D = diffItems(A.items, B.items);
   const cnt = (k) => D.filter((d) => d.kind === k).length;
   const changed = D.filter((d) => d.kind !== 'same');
@@ -2401,8 +2384,8 @@ function renderVdiff(view, { id, a, b }) {
   const sum = (g, f) => g.reduce((n, d) => n + f(d), 0);
   const ta = sum(D, qa), tb = sum(D, qb);
   view.onclick = null;
-  // Save shows above and below the table while there are unsaved changes.
-  const saveBtn = isDirty(P) ? `<div class="dsave"><button class="btn savebtn" data-dsave>Save v${nextVerN(P)}</button></div>` : '';
+  // Save shows above and below the table while the draft has changes.
+  const saveBtn = isDirty(P) ? `<div class="dsave"><button class="btn savebtn" data-dsave>Save draft as v${nextVerN(P)}</button></div>` : '';
   view.innerHTML = `
     ${backBtn()}
     <h1 class="vpk">Compare versions</h1>
@@ -2411,7 +2394,7 @@ function renderVdiff(view, { id, a, b }) {
     ${saveBtn}
     ${changed.length || notesChanged || looseDiff ? '' : '<div class="dsum"><span>No differences</span></div>'}
     <div class="dtable${EDIT ? ' edit' : ''}">
-      <div class="dth"><span>Unit</span><span>${A.n === 'now' ? (isDirty(P) ? 'Unsaved' : 'Current') : esc(name(A))}</span><span>Change</span><span>${B.n === 'now' ? (isDirty(P) ? 'Unsaved' : 'Current') : esc(name(B))}</span></div>
+      <div class="dth"><span>Unit</span><span>${esc(name(A))}</span><span>Change</span><span>${esc(name(B))}</span></div>
       ${groups.map(([lab, g]) => `<div class="dtg"><span><span class="tag ${CHIPCLS.source[lab] || ''}">${esc(lab)}</span></span><span class="dq">${sum(g, qa)}</span><span class="dq dd">${delta(sum(g, qb) - sum(g, qa))}</span><span class="dq dnewq">${sum(g, qb)}</span></div>
         ${g.map(row).join('')}`).join('')}
       ${looseIds.length ? `<div class="dtg"><span><span class="tag accsrc">Accessories</span></span><span class="dq"></span><span class="dq dd"></span><span class="dq dnewq"></span></div>
@@ -2422,7 +2405,7 @@ function renderVdiff(view, { id, a, b }) {
     ${notesChanged ? `<div class="drow chg notes"><span><span class="tag">Notes changed</span>${A.notes ? `<span class="meta">Before: ${esc(A.notes)}</span>` : ''}<span class="meta chg">${B.notes ? `Now: ${esc(B.notes)}` : 'Notes removed'}</span></span></div>` : ''}`;
   const go = () => replaceHash(`#/package/${id}/compare/${$('#va').value}/${$('#vb').value}`);
   $('#va').onchange = go; $('#vb').onchange = go;
-  // +/− on the right column edits the package list itself; the column becomes "Unsaved".
+  // +/− on the right column edits the draft itself.
   view.querySelector('.dtable').onclick = (e) => {
     const ab = e.target.closest('[data-daq]');
     if (ab) {
@@ -2441,12 +2424,12 @@ function renderVdiff(view, { id, a, b }) {
     else if (d > 0) { const src = A.items.find((x) => x.id === lid); P.items.push(src ? { ...clone(src), qty: 1 } : { id: lid, qty: 1 }); }
     touchPkg(P);
     const y = window.scrollY;
-    if (b !== 'now') { replaceHash(`#/package/${id}/compare/${a}/now`); } else render();
+    render();
     window.scrollTo(0, y);
   };
   $('#vswap').onclick = () => replaceHash(`#/package/${id}/compare/${b}/${a}`);
   view.querySelectorAll('[data-dsave]').forEach((ds) => { ds.onclick = async () => {
-    const label = await askText({ title: `Save v${nextVerN(P)}`, value: '', placeholder: 'Add optional note', ok: 'Save', anchor: ds });
+    const label = await askText({ title: `Save the draft as v${nextVerN(P)}`, value: '', placeholder: 'Add optional note', ok: 'Save', anchor: ds });
     if (label === null) return;
     const v = saveVersion(P, label); toast(`Saved version ${v.n}`);
     replaceHash(`#/package/${id}/compare/${a}/${v.n}`);
@@ -3288,25 +3271,9 @@ document.querySelector('.tabbar').addEventListener('click', (e) => {
   };
 }
 $('#units').onclick = () => { SET.units = imp() ? 'met' : 'imp'; save('ls.set', SET); const y = window.scrollY; render(); window.scrollTo(0, y); };
-// Leaving a package with unsaved edits asks first (save / discard / keep editing). Light pages, this
-// package's compare screen and "Add to this package" don't count as leaving.
+// The draft is always kept, so leaving a package never asks.
 let LAST_HASH = location.hash, LEAVE_OK = false;
-window.addEventListener('hashchange', async () => {
-  const prev = LAST_HASH, to = location.hash;
-  if (to === prev) return; // our own undo of a blocked move
-  const from = currentRoute(prev), P = from.name === 'pkgedit' ? pkgById(from.id) : null, dest = currentRoute(to);
-  const free = LEAVE_OK || !P || !isDirty(P) || ['detail', 'photo', 'acc', 'accs'].includes(dest.name) || (dest.name === 'vdiff' && dest.id === P.id);
-  LEAVE_OK = false;
-  if (!free) {
-    // Undo the move. The entry we're on now (new, or an older one reached with the phone's back) shows the package again.
-    const st = history.state, at = st && Number.isInteger(st.ls) ? st.ls : CUR + 1;
-    location.replace(prev); history.replaceState({ ls: at }, '', location.href); REPLACING = false;
-    CUR = at; HIST.length = Math.max(HIST.length, at + 1); HIST[at] = normHash(prev);
-    if (await askUnsaved(P)) { LEAVE_OK = true; location.hash = to; } else { const y = window.scrollY; render(); window.scrollTo(0, y); }
-    return;
-  }
-  LAST_HASH = to; render();
-});
+window.addEventListener('hashchange', () => { if (location.hash === LAST_HASH) return; LAST_HASH = location.hash; LEAVE_OK = false; render(); });
 (async () => {
   if (window.Cloud && Cloud.enabled) {
     const r = await Cloud.finishRedirect(); // back from Google sign-in

@@ -608,6 +608,26 @@ a.projname b::after { content: ' ›'; color: var(--accent); }
 
 /* Versions + sent log */
 .vsec { margin-top: 22px; }
+.vlist { display: grid; gap: 6px; }
+.vrow { display: flex; align-items: center; gap: 12px; padding: 10px 12px; background: var(--panel2); border: 1px solid var(--line); border-radius: 12px; color: var(--text); text-decoration: none; }
+.vrow > b { flex: none; min-width: 34px; font-size: 16px; }
+.vrow > span { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.vrow small { font-size: 12px; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vrow small.vl { color: var(--faint); }
+.vrow .vsentb { flex: none; font-style: normal; font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--good); }
+.vrow em { flex: none; font-style: normal; color: var(--faint); font-size: 20px; line-height: 1; }
+a.vrow:hover { border-color: var(--accent); }
+.vrow.draft { background: transparent; border-style: dashed; }
+.vrow.draft > b { color: var(--text); }
+.vrow.draft.dirty { border: 1px solid var(--accent); background: rgba(255, 180, 60, .08); flex-wrap: wrap; }
+.vrow.draft.dirty > span small:first-child { color: var(--accent); font-weight: 700; }
+.vrow > .vdbtns { display: flex; gap: 6px; flex: 1 1 100%; flex-direction: row; }
+.vdbtns .btn { flex: 1; }
+.vdbtns .savebtn { flex: 2; }
+.vallbtn { justify-self: start; padding: 4px 2px; }
+.vro { margin: 10px 0 0; }
+.vacts { margin-bottom: 14px; }
+.vdelbtn { display: block; margin: 18px 0 8px; color: var(--warn); }
 .vhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
 .vhead > span { display: flex; gap: 8px; }
 .vstrip { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
