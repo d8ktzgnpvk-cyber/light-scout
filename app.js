@@ -2693,12 +2693,12 @@ const needsLogin = () => !!(window.Cloud && Cloud.enabled && !Cloud.user());
 function renderAccount(view, r, gate = false) {
   const u = window.Cloud && Cloud.user();
   if (!window.Cloud || !Cloud.enabled) {
-    view.innerHTML = `<div class="modalhead"><h1 class="acct-h">Account</h1><button type="button" class="xbtn" data-act="back" aria-label="Close">×</button></div>
+    view.innerHTML = `<div class="modalhead"><h1 class="acct-h">Account</h1>${DONE_BTN}</div>
       <div class="box"><div class="note">Accounts aren't switched on yet. Packages are saved on this device.</div></div>${profileHtml()}`;
     wireProfile(view); return;
   }
   if (u) {
-    view.innerHTML = `<div class="modalhead"><h1 class="acct-h">Account</h1><button type="button" class="xbtn" data-act="back" aria-label="Close">×</button></div>
+    view.innerHTML = `<div class="modalhead"><h1 class="acct-h">Account</h1>${DONE_BTN}</div>
       <div class="box acctbox">
         <div class="acctrow"><span class="faint">Signed in as</span><b>${esc(u.email || 'your account')}</b></div>
         <div class="acctrow"><span class="faint">Packages</span><b>${PKGS.projects.length} project${PKGS.projects.length === 1 ? '' : 's'} · ${PKGS.list.length} package${PKGS.list.length === 1 ? '' : 's'} · backed up</b></div>
@@ -2737,7 +2737,7 @@ function renderAccount(view, r, gate = false) {
   view.innerHTML = `${gate ? `<div class="gatehead"><span class="gatedot" aria-hidden="true"></span><h1 class="htitle">LIGHT SCOUT</h1><p class="hsub">Put your lighting in order.</p></div>
     <h2 class="gate-h">Sign in to get started</h2>
     <p class="muted acct-p">Your projects and packages are saved to your account and on all your devices.${local ? ` The ${local} package${local === 1 ? '' : 's'} on this device will be added to your account.` : ''}</p>`
-    : `<div class="modalhead"><h1 class="acct-h">Sign in</h1><button type="button" class="xbtn" data-act="back" aria-label="Close">×</button></div>
+    : `<div class="modalhead"><h1 class="acct-h">Sign in</h1>${DONE_BTN}</div>
     <p class="muted acct-p">Back up your packages and use them on all your devices.${local ? ` The ${local} package${local === 1 ? '' : 's'} on this device will be added to your account.` : ''}</p>`}
     ${Cloud.google ? `<button class="btn ghost acct-g" id="agoogle"><svg viewBox="0 0 24 24" aria-hidden="true" class="gic"><path fill="#4285F4" d="M23 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.2a5.3 5.3 0 0 1-2.3 3.5v2.9h3.7c2.2-2 3.4-5 3.4-8.5z"/><path fill="#34A853" d="M12 23.5c3.1 0 5.7-1 7.6-2.8l-3.7-2.9c-1 .7-2.4 1.1-3.9 1.1-3 0-5.5-2-6.4-4.7H1.8v3A11.5 11.5 0 0 0 12 23.5z"/><path fill="#FBBC05" d="M5.6 14.2a6.9 6.9 0 0 1 0-4.4v-3H1.8a11.5 11.5 0 0 0 0 10.4z"/><path fill="#EA4335" d="M12 5.1c1.7 0 3.2.6 4.4 1.7l3.3-3.3A11.5 11.5 0 0 0 1.8 6.8l3.8 3C6.5 7.1 9 5.1 12 5.1z"/></svg>Continue with Google</button>
       <div class="acct-or"><span>or use your email</span></div>` : ''}

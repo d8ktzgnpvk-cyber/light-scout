@@ -1,6 +1,6 @@
 // Offline support: precache the app, data and every product photo, then serve cache-first.
 // Bump VERSION whenever app files or data change so phones pick up the update.
-const VERSION = 'ls-v230';
+const VERSION = 'ls-v231';
 self.window = self;
 importScripts('data/images.js');
 
