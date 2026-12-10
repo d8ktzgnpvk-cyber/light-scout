@@ -1443,7 +1443,7 @@ function renderAcc(view, { id }) {
   const nl = (v) => esc(v).replace(/\n/g, '<br>');
   const src = { wizard: `${esc(a.brand)}'s compatibility wizard`, name: 'the product name', manual: 'our own list', guide: `${esc(a.brand)}'s accessory guide and catalog` }[a.src];
   view.innerHTML = `
-    ${backBtn()}
+    <div class="pinhead lback solo">${backBtn()}</div>
     <div class="hero">
       <div class="hero-img"><img src="${esc(imgOf(a.id))}" alt="${esc(a.name)}"></div>
       <div>
@@ -1547,7 +1547,7 @@ function renderPhoto(view, { id }) {
   }).join('');
 
   view.innerHTML = `
-    ${backBtn()}
+    <div class="pinhead lback solo">${backBtn()}</div>
     <div class="phead"><img src="${esc(imgOf(l.id))}" alt=""><div><div class="brand">${esc(l.brand)}${l.series && l.series !== l.model ? ` · ${esc(l.series)}` : ''}</div><h1>${esc(l.model)}${lenTag(l)}</h1><div class="faint" style="font-size:13px">Photometrics</div></div></div>
 
     <div class="box" id="expoBox">${expoControls()}</div>

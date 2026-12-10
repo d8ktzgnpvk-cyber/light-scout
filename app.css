@@ -1690,3 +1690,4 @@ body.gated #view { max-width: 420px; margin: 0 auto; padding-top: 6vh; }
 .accsum .axacts { margin-top: 0; flex-wrap: nowrap; }
 .accsum .accinpkg + .axacts { margin-top: 12px; }
 .accsum .axacts .axgo { width: auto; margin-top: 0; min-width: 0; }
+.pinhead.lback.solo { border-bottom: 1px solid var(--line); box-shadow: 0 8px 16px -12px rgba(0,0,0,.7); margin-bottom: 12px; }
