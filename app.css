@@ -1699,3 +1699,9 @@ body.gated #view { max-width: 420px; margin: 0 auto; padding-top: 6vh; }
 @media (max-width: 479px) { .actpkg:not(.none) .apl { display: none; } .topbar { gap: 8px; } }
 /* Short of room, the project name gives way before the package name */
 .actpkg .apj { flex-shrink: 3; min-width: 3em; }
+/* Package header: no rule under the name (it shows only while renaming), none over the buttons, and one-line buttons */
+.pkgnamerow { border-bottom-color: transparent; }
+.pkgnamerow:focus-within { border-bottom-color: var(--accent); }
+.pkgnamerow .pkacts { border-top: 0; }
+.pkgnamerow .pkacts .btn { white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; }
+.pkgnamerow .pkacts .clearbtn { gap: .28em; }
