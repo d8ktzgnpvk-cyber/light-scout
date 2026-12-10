@@ -1538,3 +1538,48 @@ body.gated #view { max-width: 420px; margin: 0 auto; padding-top: 6vh; }
 .ctopics { display: flex; flex-wrap: wrap; gap: 6px; }
 .cerr { margin: 0; color: var(--warn); font-size: 13px; }
 .cform .btn[type=submit] { padding: 13px; font-size: 15px; }
+
+/* Pinned page headers (package, compare, accessories): everything above the line stays put on scroll */
+.pinhead {
+  position: sticky; top: var(--hdr-h, 56px); z-index: 22;
+  margin: -12px -14px 12px; padding: 12px 14px 10px; background: var(--bg);
+  border-bottom: 1px solid var(--line); box-shadow: 0 8px 16px -12px rgba(0,0,0,.7);
+}
+.pinhead .crumbs { padding-bottom: 6px; }
+.pinhead .pkghero { margin-bottom: 8px; }
+.pkacts { flex: none; display: flex; gap: 6px; align-items: center; }
+.pkacts #pacts { display: contents; }
+/* One compact Draft line: label · state · Discard · Save */
+.vrow.dbar { padding: 6px 6px 6px 12px; gap: 10px; flex-wrap: nowrap; }
+.vrow.dbar > b { min-width: 0; font-size: 15px; }
+.vrow.dbar > small { flex: 1; min-width: 0; }
+.vrow.draft.dirty.dbar { flex-wrap: nowrap; }
+.vrow.dbar.dirty > small { color: var(--accent); font-weight: 700; }
+.vrow.dbar > .vdbtns { flex: none; }
+.vrow.dbar .vdbtns .btn { flex: none; padding-left: 12px; padding-right: 12px; white-space: nowrap; }
+.pinhead + #pvers .vsec { margin: 0 0 12px; }
+/* Compare: Save next to the title */
+.vtitle { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.vtitle > div { min-width: 0; }
+.vtitle .savebtn { flex: none; white-space: nowrap; }
+.pinhead .vpick { margin: 10px 0 0; }
+/* Accessories */
+.pinhead.axhead .axhero { margin-bottom: 6px; }
+.pinhead.axhead .axhero.none .axdest { margin: 2px 0 0; }
+.pinhead.axhead .axcount { margin-top: 6px; }
+.axpkl b { color: var(--text); font-weight: 650; }
+.axbtns .axpk { width: auto; min-width: 132px; }
+.axbtns .axpk .pkadd { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 14px; }
+.axbtns .axpk .pkadd .pkl { padding: 0; }
+.axbtns .axpk .pkadd .pkp { flex: none; }
+@media (max-width: 619px) {
+  .pkgnamerow { flex-wrap: wrap; row-gap: 4px; padding-bottom: 6px; }
+  .pkgnamerow .pkgname.big { flex: 1 1 100%; }
+  .pkacts { flex: 1 1 100%; }
+  .pkacts .btn { flex: 1 1 0; min-width: 0; white-space: nowrap; padding-left: 6px; padding-right: 6px; }
+  .vrow.dbar .vdbtns .btn { padding-left: 9px; padding-right: 9px; }
+  .vtitle .vpk { font-size: 18px; }
+}
+@media (max-width: 619px) { .vrow.dbar .dw { display: none; } }
+.vtitle .vpk { text-align: left; margin: 0 0 2px; }
+.pinhead.nopin { position: static; box-shadow: none; }

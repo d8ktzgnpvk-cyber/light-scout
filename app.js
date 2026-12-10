@@ -1105,6 +1105,14 @@ function renderCatalog(view) {
   pinCatalogBars();
 }
 
+// Every pinned header sits right under the top bar, whose height changes (Adding-to pill, wrapping).
+{ const tb = document.querySelector('.topbar');
+  if (tb) new ResizeObserver(() => document.documentElement.style.setProperty('--hdr-h', `${tb.offsetHeight}px`)).observe(tb); }
+// A page header is pinned only while it leaves most of the screen for the list (the accessories
+// filters on a phone would cover half of it); taller ones scroll away as normal.
+{ const fitPin = () => { const p = document.querySelector('.pinhead'); if (p) p.classList.toggle('nopin', p.offsetHeight > innerHeight * 0.45); };
+  const v = document.getElementById('view'); if (v) new ResizeObserver(fitPin).observe(v);
+  addEventListener('resize', fitPin); }
 // Search row and filter/sort row stay pinned under the top bar while scrolling.
 // Their sticky offsets come from the live heights of the bars above them.
 let pinRO = null;
@@ -2058,21 +2066,26 @@ function renderProject(view, { id }) {
 // Versions section on the package screen: the draft's state, then the versions as a stack of small cards
 // (newest on top; spread out oldest to newest, left to right). Tap the stack to fan it out; tap a card to open that version (read-only).
 let VFAN = false;
-function versionsHtml(P) {
+// Package header (pinned): Clear list · Compare next to Switch, and one compact Draft line under the name.
+function pkgActsHtml(P) {
+  const vs = P.versions, lv = lastVer(P);
+  return `${P.items.length || P.acc?.length ? '<button class="btn small ghost clearbtn" data-vclear>Clear list</button>' : ''}${vs.length ? `<button class="btn small ghost" data-vcmp="${isDirty(P) ? 'now' : lv.n}">Compare</button>` : ''}`;
+}
+function draftBarHtml(P) {
   const vs = P.versions, dirty = isDirty(P), lv = lastVer(P);
   if (!vs.length && !P.items.length && !P.acc?.length) return '';
-  const n = vs.length, cards = vs.map((v, i) => { const sn = sentOf(P, v.n).length;
+  return `<div class="vrow draft dbar${dirty ? ' dirty' : ''}"><b>Draft</b><small>${dirty ? (lv ? `<span class="dw">Changes </span>since v${lv.n}` : 'Not saved yet') : `Same as v${lv.n}`}</small>
+    ${dirty ? `<span class="vdbtns">${lv ? '<button class="btn small ghost" data-vrevert>Discard</button>' : ''}<button class="btn small savebtn" data-vsave>Save as v${nextVerN(P)}</button></span>` : ''}</div>`;
+}
+// Saved versions, below the pinned header: the card deck.
+function versionsHtml(P) {
+  const vs = P.versions, n = vs.length;
+  if (!n) return '';
+  const cards = vs.map((v, i) => { const sn = sentOf(P, v.n).length;
     return `<a class="vchip vsq${sn ? ' sent' : ''}" style="--i:${i};--s:${i}" href="#/package/${P.id}/v/${v.n}" data-vcard title="v${v.n} · ${esc(fmtWhen(v.at))}${v.label ? ` · ${esc(v.label)}` : ''}"><b>v${v.n}</b><small>${shortDate(v.at)}</small>${sn ? '<i>Sent</i>' : ''}<button type="button" class="vdel" data-vdel="${v.n}" aria-label="Delete version ${v.n}">${TRASH_ICO}</button></a>`; }).join('');
-  return `<div class="vsec">
-    <div class="vhead"><h2>Versions</h2><span>
-      ${P.items.length || P.acc?.length ? '<button class="btn small ghost clearbtn" data-vclear>Clear list</button>' : ''}
-      ${vs.length ? `<button class="btn small ghost" data-vcmp="${dirty ? 'now' : lv.n}">Compare</button>` : ''}</span></div>
-    <div class="vlist">
-      <div class="vrow draft${dirty ? ' dirty' : ''}"><b>Draft</b><span><small>${dirty ? (lv ? `Changes since v${lv.n}` : 'Not saved as a version yet') : `Same as v${lv.n}`}</small><small class="vl">The list below, always kept</small></span>
-        ${dirty ? `<span class="vdbtns">${lv ? '<button class="btn small ghost" data-vrevert>Discard</button>' : ''}<button class="btn small savebtn" data-vsave>Save as v${nextVerN(P)}</button></span>` : ''}</div>
-      ${n ? `<div class="vstrip${VFAN ? ' fanned' : ''}" id="vstrip"><div class="vdeck" style="--n:${n}">${cards}</div>${VFAN ? '' : `<span class="vhint">${n} version${n === 1 ? '' : 's'} · tap to spread</span>`}</div>` : ''}
-    </div>
-  </div>`;
+  return `<div class="vsec"><div class="vlist">
+      <div class="vstrip${VFAN ? ' fanned' : ''}" id="vstrip"><div class="vdeck" style="--n:${n}">${cards}</div>${VFAN ? '' : `<span class="vhint">${n} version${n === 1 ? '' : 's'} · tap to spread</span>`}</div>
+    </div></div>`;
 }
 function setFan(on) {
   VFAN = on; const strip = $('#vstrip'); if (!strip) return;
@@ -2186,10 +2199,13 @@ function renderPackage(view, { id }) {
   const savePkg = () => touchPkg(PKG);
   view.onclick = null; VFAN = false;
   view.innerHTML = `
-    ${crumbsHtml(PKG)}
-    <div class="pkghero"><span class="pkglab">Package</span>
-      <div class="pkgnamerow"><input class="pkgname big" id="pname" aria-label="Package name" placeholder="Package name (e.g. Main unit, 2nd unit, Stage 5)" value="${esc(PKG.name)}">
-      <button type="button" class="btn small ghost pkswbtn" data-act="pkswitch" aria-label="Switch package" title="Switch package">Switch ▾</button></div></div>
+    <div class="pinhead">
+      ${crumbsHtml(PKG)}
+      <div class="pkghero"><span class="pkglab">Package</span>
+        <div class="pkgnamerow"><input class="pkgname big" id="pname" aria-label="Package name" placeholder="Package name (e.g. Main unit, 2nd unit, Stage 5)" value="${esc(PKG.name)}">
+        <span class="pkacts"><span id="pacts">${pkgActsHtml(PKG)}</span><button type="button" class="btn small ghost pkswbtn" data-act="pkswitch" aria-label="Switch package" title="Switch package">Switch ▾</button></span></div></div>
+      <div id="ptop">${draftBarHtml(PKG)}</div>
+    </div>
     <div id="pvers">${versionsHtml(PKG)}</div>
     ${PKG.items.length ? '' : `<div class="empty">This package is empty.<br>Tap <b>Add Lights to Package</b>, then <b>+ Package</b> on any light.</div>`}
     <div id="pitems">${groupedItemsHtml(PKG.items, true, PKG.id)}</div>
@@ -2202,7 +2218,7 @@ function renderPackage(view, { id }) {
 
   const refreshTotals = () => { const t = $('#ptotals'); if (t) t.innerHTML = PKG.items.length ? totalsHtml(PKG) : ''; };
   // Typing doesn't redraw the page, but the "Current / edited since" chip should follow along.
-  const refreshVers = () => { const v = $('#pvers'); if (v) { v.innerHTML = versionsHtml(PKG); $('#vsave2w').innerHTML = isDirty(PKG) ? `<button class="btn savebtn" data-vsave>Save as v${nextVerN(PKG)}</button>` : ''; wireVers(); } paintPkgDiff(PKG); };
+  const refreshVers = () => { const v = $('#pvers'); if (v) { v.innerHTML = versionsHtml(PKG); $('#ptop').innerHTML = draftBarHtml(PKG); $('#pacts').innerHTML = pkgActsHtml(PKG); $('#vsave2w').innerHTML = isDirty(PKG) ? `<button class="btn savebtn" data-vsave>Save as v${nextVerN(PKG)}</button>` : ''; wireVers(); } paintPkgDiff(PKG); };
   $('#pname').oninput = (e) => { PKG.name = e.target.value; savePkg(); };
   const notes = $('#pnotes'); if (notes) notes.oninput = (e) => { PKG.notes = e.target.value; savePkg(); refreshVers(); };
   $('#paddto').onclick = () => { setActivePkg(PKG); toast(`Adding lights to ${fullTitle(PKG)}`); LEAVE_OK = true; location.hash = '#/'; };
@@ -2397,14 +2413,14 @@ function renderVdiff(view, { id, a, b }) {
   const sum = (g, f) => g.reduce((n, d) => n + f(d), 0);
   const ta = sum(D, qa), tb = sum(D, qb);
   view.onclick = null;
-  // Save shows above and below the table while the draft has changes.
-  const saveBtn = isDirty(P) ? `<div class="dsave"><button class="btn savebtn" data-dsave>Save draft as v${nextVerN(P)}</button></div>` : '';
+  // Save sits in the pinned header, next to the title, while the draft has changes.
+  const saveBtn = isDirty(P) ? `<button class="btn small savebtn" data-dsave>Save draft as v${nextVerN(P)}</button>` : '';
   view.innerHTML = `
-    ${backBtn()}
-    <h1 class="vpk">Compare versions</h1>
-    <div class="muted" style="margin-bottom:6px">${esc(fullTitle(P))}</div>
-    <div class="vpick"><select id="va" aria-label="From">${opts(a)}</select><button class="btn small ghost" id="vswap" aria-label="Swap">⇄</button><select id="vb" aria-label="To">${opts(b)}</select></div>
-    ${saveBtn}
+    <div class="pinhead">
+      ${backBtn()}
+      <div class="vtitle"><div><h1 class="vpk">Compare versions</h1><div class="muted">${esc(fullTitle(P))}</div></div>${saveBtn}</div>
+      <div class="vpick"><select id="va" aria-label="From">${opts(a)}</select><button class="btn small ghost" id="vswap" aria-label="Swap">⇄</button><select id="vb" aria-label="To">${opts(b)}</select></div>
+    </div>
     ${changed.length || notesChanged || looseDiff ? '' : '<div class="dsum"><span>No differences</span></div>'}
     <div class="dtable${EDIT ? ' edit' : ''}">
       <div class="dth"><span>Unit</span><span>${esc(name(A))}</span><span>Change</span><span>${esc(name(B))}</span></div>
@@ -2414,7 +2430,6 @@ function renderVdiff(view, { id, a, b }) {
         ${looseIds.map((aid) => accRow(aid, la.get(aid) || 0, lb.get(aid) || 0, '', true)).join('')}` : ''}
       <div class="dtg dtot"><span>Total units</span><span class="dq">${ta}</span><span class="dq dd">${delta(tb - ta)}</span><span class="dq dnewq">${tb}</span></div>
     </div>
-    ${saveBtn}
     ${notesChanged ? `<div class="drow chg notes"><span><span class="tag">Notes changed</span>${A.notes ? `<span class="meta">Before: ${esc(A.notes)}</span>` : ''}<span class="meta chg">${B.notes ? `Now: ${esc(B.notes)}` : 'Notes removed'}</span></span></div>` : ''}`;
   const go = () => replaceHash(`#/package/${id}/compare/${$('#va').value}/${$('#vb').value}`);
   $('#va').onchange = go; $('#vb').onchange = go;
@@ -3090,15 +3105,15 @@ function axListHtml() {
   if (!l) { const m = {}; secs.forEach((s) => { if (m[s.k]) m[s.k].list.push(...s.list); else m[s.k] = s; }); secs.length = 0; secs.push(...Object.values(m).sort((x, y) => x.k - y.k)); }
   const body = secs.map((s) => { if (left <= 0) return ''; const list = s.list.slice(0, left); left -= list.length;
     return `<section class="axsec"><h3>${esc(s.title)} <span class="faint">(${s.list.length})</span></h3><div class="axgrid">${list.map(axTileHtml).join('')}</div></section>`; }).join('');
-  return `${l ? axChips('fit', FIT_CHIPS.map(([v, t]) => [v, v === 'own' ? `${l.brand}` : t]), AX.fit, 'Fit') : ''}
+  return { filt: `${l ? axChips('fit', FIT_CHIPS.map(([v, t]) => [v, v === 'own' ? `${l.brand}` : t]), AX.fit, 'Fit') : ''}
     ${axChips('grp', grps.map((g) => [g, g]), AX.grp, 'Type', grpOff)}
     ${axChips('kind', kinds.map((k) => [k, k]), AX.kind)}
     ${axChips('brand', bShown.map((b) => [b, b]), AX.brand, 'Brand', brandOff, bMore)}
-    ${axPickedHtml(l)}
+    <div class="axcount"><span>${groups.length} item${groups.length === 1 ? '' : 's'}${l ? ` fit ${esc(l.model)}` : ''}</span>${axActiveHtml(l)}</div>`,
+    body: `${axPickedHtml(l)}
     ${addons.length ? `<section class="axsec addons"><h3>Add-ons for what you picked</h3><div class="axgrid">${addons.map((a) => axTileHtml({ r: { a, tier: null, hot: '', ways: [] }, members: [{ a }] })).join('')}</div></section>` : ''}
-    <div class="axcount"><span>${groups.length} item${groups.length === 1 ? '' : 's'}${l ? ` fit ${esc(l.model)}` : ''}</span>${axActiveHtml(l)}</div>
     ${body || `<div class="empty">Nothing matches.${AX.q || AX.fit.length || AX.grp.length || AX.kind.length || AX.brand.length ? '<br><button class="linkbtn" data-ax="clear">Clear filters</button>' : ''}</div>`}
-    ${groups.length > AX.limit ? `<button class="btn ghost axmore" data-ax="more">Show more (${groups.length - AX.limit})</button>` : ''}`;
+    ${groups.length > AX.limit ? `<button class="btn ghost axmore" data-ax="more">Show more (${groups.length - AX.limit})</button>` : ''}` };
 }
 function axTrayHtml() {
   const l = byId[AX.lid], n = draftCount();
@@ -3198,19 +3213,23 @@ function renderAccs(view, r) {
   AX.lid = r.lid; AX.pid = r.pid; AX.cur = location.hash;
   refitDraft(r.lid);
   const l = byId[AX.lid], P = axPkg();
+  const dest = `<div class="axdest">Adds to ${l ? `<b>${esc(l.model)}</b> in ` : ''}${P ? `<b>${esc(fullTitle(P))}</b>` : 'a package you pick when saving'}${l ? '' : ' · <span class="faint">not assigned to a light</span>'}</div>`;
+  const AL = axListHtml();
   view.innerHTML = `
+    <div class="pinhead axhead">
     ${l ? `<div class="axhero"><a class="axhi" href="#/light/${l.id}"><img src="${esc(imgOf(l.id))}" alt=""></a><div class="axht">
         <div class="brand">${esc(l.brand)}</div><h1>${esc(l.model)}${lenTag(l)}</h1>
         <div class="axmeta">${esc(fmtW(l.powerW))} ${esc(l.source)} · ${esc(FORM[l.form])}${l.mount.length ? ` · ${esc(l.mount.join(', '))}` : ''}</div>
-        <div class="axbtns"><button type="button" class="btn small ghost" data-ax="pick">Change light</button><div class="bigpk axpk" data-pkl="${l.id}">${pkCellHtml(l.id, 'Add to package')}</div><span class="axpkl">in ${esc(activePkg() ? pkgTitle(activePkg()) : 'package')}</span></div></div></div>`
-      : `<div class="axhero none"><div class="axht"><h1>Accessories</h1><p class="hint">Browse everything, or pick a light to see only what fits it — with the speed ring or adapter it needs.</p>
+        <div class="axbtns"><button type="button" class="btn small ghost" data-ax="pick">Change light</button><div class="bigpk axpk" data-pkl="${l.id}">${pkCellHtml(l.id, 'Add to package')}</div><span class="axpkl">in <b>${esc(activePkg() ? pkgTitle(activePkg()) : 'package')}</b></span></div></div></div>${dest}`
+      : `<div class="axhero none"><div class="axht"><h1>Accessories</h1>${dest}
         <div class="axbtns"><button type="button" class="btn small" data-ax="pick">Pick a light</button></div></div></div>`}
-    <div class="axdest">Adds to ${l ? `<b>${esc(l.model)}</b> in ` : ''}${P ? `<b>${esc(fullTitle(P))}</b>` : 'a package you pick when saving'}${l ? '' : ' · <span class="faint">not assigned to a light</span>'}</div>
     <div class="search axsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="axq" type="search" placeholder="Search softboxes, grids, brands, SKUs" autocomplete="off" enterkeyhint="search" value="${esc(AX.q)}"></div>
-    <div id="axlist">${axListHtml()}</div>
+    <div id="axfilt">${AL.filt}</div>
+    </div>
+    <div id="axlist">${AL.body}</div>
     <div id="axtrayw">${axTrayHtml()}</div>
     <div id="axsheetw">${axSheetHtml()}</div>`;
-  const refresh = (keepY = true) => { const y = window.scrollY, sy = $('.axsheet')?.scrollTop || 0; $('#axlist').innerHTML = axListHtml(); $('#axtrayw').innerHTML = axTrayHtml();
+  const refresh = (keepY = true) => { const y = window.scrollY, sy = $('.axsheet')?.scrollTop || 0; const AL = axListHtml(); $('#axfilt').innerHTML = AL.filt; $('#axlist').innerHTML = AL.body; $('#axtrayw').innerHTML = axTrayHtml();
     $('#axsheetw').innerHTML = axSheetHtml(); if ($('.axsheet')) $('.axsheet').scrollTop = sy; document.body.classList.toggle('axsheet-open', !!$('#axsheetw').innerHTML); document.body.classList.toggle('has-axtray', !!$('#axtrayw').innerHTML); if (keepY) window.scrollTo(0, y); };
   document.body.classList.toggle('has-axtray', !!$('#axtrayw').innerHTML);
   const q = $('#axq');
