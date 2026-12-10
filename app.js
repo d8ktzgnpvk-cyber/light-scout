@@ -619,30 +619,32 @@ function addToPkg(p, id, qty = 1) {
 function openPkgPicker({ title, has = () => 0, onPick, cur = '', proj = null }) {
   const el = document.createElement('div');
   el.className = 'sheetwrap';
-  const list = PKGS.list;
-  // Packages grouped by project (most recently active first), unfiled ones last.
-  // `proj` (an id, '' for unfiled) keeps the list to one project's packages, and new ones go into it.
-  const groups = proj !== null ? [[proj ? projTitle(projById(proj)) : 'No project', pkgsIn(proj)]]
-    : [...projectsByRecent().filter((j) => !isArchived(j) || j.id === projOf(pkgById(cur) || {})).map((j) => [projTitle(j), pkgsIn(j.id)]), ['No project', pkgsIn('')]].filter((g) => g[1].length);
+  // A project dropdown at the top; below it only that project's packages, and "+ New package" asks for a name.
+  // `proj` (an id, '' for unfiled) fixes the project: no dropdown.
+  const curP = pkgById(cur);
+  let pj = proj !== null ? proj : curP ? projOf(curP) || '' : lastProj();
+  const rows = () => { const ps = pkgsIn(pj);
+    return `${ps.map((p) => { const n = has(p); return `<button class="sopt${p.id === cur ? ' on' : ''}" data-pid="${p.id}">
+      <span class="sic">${p.id === cur ? '✓' : pkgFixtures(p)}</span><span><b>${esc(pkgTitle(p))}</b><small>${p.id === cur ? '<span class="pkhas">adding here · </span>' : ''}${pkgFixtures(p)} fixture${pkgFixtures(p) === 1 ? '' : 's'} · ${shortDate(p.updated)}${n ? ` · <span class="pkhas">already has ${n}</span>` : ''}</small></span></button>`; }).join('')}
+      ${ps.length ? '' : '<p class="hint pkempty">No packages in this project yet.</p>'}
+      <button type="button" class="pkaddnew" data-s="new">+ New package</button>`; };
   el.innerHTML = `<div class="sheet pkpick" role="dialog" aria-label="${esc(title)}">
     <div class="sheethead"><b>${esc(title)}</b><button class="xbtn" data-s="close" aria-label="Close">×</button></div>
-    <form class="pknew${proj !== null ? '' : ' pknew2'}">${proj !== null ? `<input type="hidden" id="pknewproj" value="${esc(proj)}">` : `<select class="pkpsel" id="pknewproj" aria-label="Project">${projOptions(lastProj())}</select>`}
-      <span class="pknewrow"><input id="pknewname" placeholder="New package (e.g. Main unit)" autocomplete="off" enterkeyhint="done"><button class="btn" type="submit">+ New</button></span></form>
-    ${list.length ? `<div class="pklist">${groups.map(([gt, ps]) => `${proj !== null ? '' : `<div class="pklabel">${esc(gt)}</div>`}${ps.map((p) => { const n = has(p); return `<button class="sopt${p.id === cur ? ' on' : ''}" data-pid="${p.id}">
-      <span class="sic">${p.id === cur ? '✓' : pkgFixtures(p)}</span><span><b>${esc(pkgTitle(p))}</b><small>${p.id === cur ? '<span class="pkhas">adding here · </span>' : ''}${pkgFixtures(p)} fixture${pkgFixtures(p) === 1 ? '' : 's'} · ${shortDate(p.updated)}${n ? ` · <span class="pkhas">already has ${n}</span>` : ''}</small></span></button>`; }).join('')}`).join('')}</div>` : '<p class="hint" style="margin:6px 2px 4px">No saved packages yet — name your first one above.</p>'}
+    ${proj !== null ? '' : `<label class="pkprojrow"><span class="pklabel">Project</span><select class="pkpsel" id="pkproj" aria-label="Project">${projOptions(pj)}</select></label><div class="pklabel">Packages</div>`}
+    <div class="pklist">${rows()}</div>
   </div>`;
   document.body.appendChild(el);
   requestAnimationFrame(() => el.classList.add('open'));
   const close = () => { el.classList.remove('open'); setTimeout(() => el.remove(), 200); };
-  if (!list.length) setTimeout(() => el.querySelector('#pknewname').focus(), 250);
-  if (proj === null) wireProjSelect(el.querySelector('#pknewproj'), () => {});
-  el.querySelector('.pknew').onsubmit = (e) => {
-    e.preventDefault();
-    const name = el.querySelector('#pknewname').value.trim() || `Package ${PKGS.list.length + 1}`;
-    close(); onPick(createPkg(name, null, el.querySelector('#pknewproj').value), true);
-  };
-  el.onclick = (e) => {
+  const sel = el.querySelector('#pkproj');
+  if (sel) wireProjSelect(sel, (v) => { pj = v; el.querySelector('.pklist').innerHTML = rows(); });
+  el.onclick = async (e) => {
     if (e.target === el || e.target.closest('[data-s="close"]')) return close();
+    if (e.target.closest('[data-s="new"]')) {
+      const name = await askText({ title: 'New package', placeholder: 'e.g. Main unit', ok: 'Create', hint: pj ? `In ${projTitle(projById(pj))}` : '' });
+      if (!name) return;
+      close(); onPick(createPkg(name, null, pj), true); return;
+    }
     const b = e.target.closest('[data-pid]'); if (!b) return;
     close(); onPick(pkgById(b.dataset.pid), false);
   };

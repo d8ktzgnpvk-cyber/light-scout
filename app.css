@@ -1705,3 +1705,9 @@ body.gated #view { max-width: 420px; margin: 0 auto; padding-top: 6vh; }
 .pkgnamerow .pkacts { border-top: 0; }
 .pkgnamerow .pkacts .btn { white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; }
 .pkgnamerow .pkacts .clearbtn { gap: .28em; }
+/* Package picker: project dropdown, then that project's packages and a + New package button */
+.pkprojrow { display: block; margin-bottom: 12px; }
+.pkprojrow .pkpsel { display: block; width: 100%; margin-top: 2px; font-size: 16px; padding: 11px 12px; }
+.pkaddnew { display: block; width: 100%; margin-top: 4px; padding: 12px; border: 1px dashed var(--line); border-radius: 12px; background: none; color: var(--accent); font-size: 15px; font-weight: 650; text-align: center; }
+.pkaddnew:active { border-color: var(--accent); }
+.pkempty { margin: 2px 2px 10px; }
