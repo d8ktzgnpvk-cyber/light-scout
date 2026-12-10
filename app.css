@@ -1244,6 +1244,16 @@ body.has-axtray { padding-bottom: calc(var(--tab-h) + var(--safe-b) + 84px); }
 .axsum .thumbs img { width: 36px; height: 36px; object-fit: contain; background: #2c3036; border-radius: 7px; padding: 2px; }
 .axsum b { display: block; font-size: 14px; }
 .axsum small { display: block; font-size: 11.5px; color: var(--faint); }
+/* With picks waiting: an orange frame, glow and a soft fade behind so it reads as its own thing, not another card */
+.axtray.has { border: 2px solid var(--accent); background: #2a2418; box-shadow: 0 0 0 4px rgba(255, 180, 60, .16), 0 -18px 40px 10px rgba(10, 11, 13, .9), 0 10px 30px rgba(0, 0, 0, .6); }
+.axtray.has .axsum b { font-size: 17px; color: var(--accent); }
+.axtray.has .axunsaved { color: #f2d9a8; font-weight: 600; }
+.axtray.has .btn[data-ax="save"] { padding: 10px 20px; font-size: 15px; font-weight: 800; }
+.axsum > span:not(.thumbs) { min-width: 0; white-space: nowrap; }
+.axsum small { overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 619px) { .axsum .thumbs img:nth-child(n+3) { display: none; } .axtray .btn[data-ax="cancel"] { padding-inline: 10px; } }
+.axtray.bump { animation: axbump .35s ease-out; }
+@keyframes axbump { 40% { transform: scale(1.04); } }
 .axcar { font-style: normal; color: var(--accent); margin-left: auto; padding: 0 4px; }
 .axlines { max-height: 45vh; overflow-y: auto; padding: 8px 8px 0; border-bottom: 1px solid var(--line); }
 .axline { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--line); }

@@ -775,7 +775,9 @@ function syncChrome() {
   const ct = $('#curPkgTab');
   if (ct) { ct.href = ap ? `#/package/${ap.id}` : '#/package'; ct.title = ap ? `Packages · ${fullTitle(ap)}` : 'Choose a package'; $('#curPkgLab').textContent = 'Packages'; }
   $('#units').textContent = imp() ? 'ft · lb' : 'm · kg';
-  const at = $('#accTab'); if (at) at.href = AX.cur || '#/accessories';
+  // The tab opens all accessories with no light picked; only unsaved picks bring you back to the light they belong to.
+  const at = $('#accTab'); if (at) { at.href = draftCount() ? AX.cur || '#/accessories' : '#/accessories';
+    at.onclick = () => { at.href = draftCount() ? AX.cur || '#/accessories' : '#/accessories'; }; }
   const tray = $('#tray');
   const showTray = CMP.length > 0 && currentRoute().name === 'catalog';
   tray.hidden = !showTray;
@@ -3062,12 +3064,12 @@ function axTrayHtml() {
       ${ways.length > 1 ? `<select data-axvia="${a.id}" aria-label="Ring or adapter for ${esc(a.name)}">${ways.map((w) => `<option value="${w.parts.join(',')}"${w.parts.join() === d.via.join() ? ' selected' : ''}>+ ${esc(partsTxt(w.parts))}${w.conf === 'ours' ? ' (check fit)' : ''}</option>`).join('')}</select>`
         : d.via.length ? `<small>+ ${esc(partsTxt(d.via))} (needed)</small>` : ''}</span>
       <button type="button" class="xbtn" data-ax="rmd" data-aid="${a.id}" aria-label="Remove ${esc(a.name)}">×</button></div>`; }).join('');
-  const P = axPkg();
-  return `<div class="axtray${AX.open ? ' open' : ''}">
+  const P = axPkg(), bump = n > (AX.lastN || 0); AX.lastN = n;
+  return `<div class="axtray${AX.open ? ' open' : ''}${n ? ' has' : ''}${bump ? ' bump' : ''}">
     ${AX.open && n ? `<div class="axlines">${lines}<div class="axwhere">Goes to ${l ? `${esc(l.model)} in ` : ''}${P ? esc(fullTitle(P)) : 'a package you pick'}${l && parts.length ? ' · rings and adapters are added once per light unless more units need them' : ''}</div></div>` : ''}
     <div class="axbar">
       <button type="button" class="axsum" data-ax="open"${n ? '' : ' disabled'}><span class="thumbs">${AX.draft.slice(0, 6).map((d) => `<img src="${esc(imgOf(d.aid))}" alt="">`).join('')}</span>
-        <span>${n ? `<b>${n} picked</b>${parts.length ? `<small>+ ${parts.length} ring${parts.length === 1 ? '' : 's'} / adapter${parts.length === 1 ? '' : 's'}</small>` : ''}` : '<small>Nothing picked yet</small>'}</span>${n ? `<i class="axcar">${AX.open ? '▾' : '▴'}</i>` : ''}</button>
+        <span>${n ? `<b>${n} picked</b><small class="axunsaved">Unsaved${parts.length ? ` · + ${parts.length} ring${parts.length === 1 ? '' : 's'} / adapter${parts.length === 1 ? '' : 's'}` : ''}</small>` : '<small>Nothing picked yet</small>'}</span>${n ? `<i class="axcar">${AX.open ? '▾' : '▴'}</i>` : ''}</button>
       ${AX.ret ? '<button type="button" class="btn ghost small" data-ax="cancel">Cancel</button>' : ''}
       <button type="button" class="btn small" data-ax="save"${n || AX.ret ? '' : ' disabled'}>${n ? 'Save' : 'Done'}</button>
     </div></div>`;
