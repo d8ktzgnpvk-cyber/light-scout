@@ -41,6 +41,20 @@ const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } cat
 const SET = load('ls.set', { units: 'imp', iso: 800, t: 2.8, fps: 24, ang: 180 });
 const F = load('ls.filters', { q: '', brand: [], tier: [], color: [], emit: [], cct: [], source: [], form: [], wt: [], pwr: [], feat: [], fav: [], sort: 'bright', view: 'grid', open: false });
 let CMP = loadArr('ls.cmp').filter((id) => byId[id]);
+// Coming back after 15+ minutes away starts clean: the Lights and Accessories filter tags and the
+// Compare picks are cleared (sort, view, units, packages and everything else stay).
+const IDLE_MS = 15 * 60 * 1000;
+const markActive = () => { try { localStorage.setItem('ls.lastActive', String(Date.now())); } catch { /* private mode */ } };
+function clearIfIdle() {
+  const last = +localStorage.getItem('ls.lastActive') || 0;
+  if (!last || Date.now() - last <= IDLE_MS) return false;
+  F.q = ''; ['brand', 'tier', 'color', 'emit', 'cct', 'source', 'form', 'wt', 'pwr', 'feat', 'fav'].forEach((k) => { F[k] = []; });
+  save('ls.filters', F);
+  CMP = []; save('ls.cmp', CMP);
+  AX.q = ''; AX.fit = []; AX.grp = []; AX.kind = []; AX.brand = [];
+  return true;
+}
+clearIfIdle(); markActive();
 const isFav = (id) => FAVS.has(id);
 const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3 4.6 13A4.9 4.9 0 0 1 11.5 6l.5.5.5-.5a4.9 4.9 0 0 1 6.9 6.9z"/></svg>';
 const favBtn = (id) => `<button type="button" class="favbtn${isFav(id) ? ' on' : ''}" data-act="fav" data-id="${id}" aria-pressed="${isFav(id)}" aria-label="${isFav(id) ? 'Remove from favorites' : 'Add to favorites'}">${HEART}</button>`;
@@ -3421,6 +3435,17 @@ window.addEventListener('hashchange', () => { if (location.hash === LAST_HASH) r
   if (!location.hash || location.hash === '#') history.replaceState(null, '', `${location.pathname}#/home`); // opening the app lands on the home screen
   LAST_HASH = location.hash; render(); syncUi(); syncSoon(300);
 })();
+
+// Activity stamp for the 15-minute idle reset: touches, typing, and leaving the app all count.
+{ let t = 0; const bump = () => { const n = Date.now(); if (n - t > 30000) { t = n; markActive(); } };
+  ['pointerdown', 'keydown', 'scroll'].forEach((ev) => addEventListener(ev, bump, { passive: true, capture: true }));
+  // A phone usually resumes the app from the background instead of relaunching it: check again on return.
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') { markActive(); return; }
+    if (clearIfIdle()) { const y = window.scrollY; render(); syncChrome(); if (currentRoute().name !== 'catalog') window.scrollTo(0, y); }
+    markActive(); t = Date.now();
+  });
+  addEventListener('pageshow', (e) => { if (e.persisted && clearIfIdle()) { render(); syncChrome(); } markActive(); }); }
 
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   navigator.serviceWorker.register('sw.js').catch(() => {});
