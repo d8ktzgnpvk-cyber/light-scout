@@ -1,0 +1,42 @@
+{
+ "_notes": [
+  "Per-brand overrides for tools/watch/watch.mjs. A brand with no entry here is still watched: its site and product folders are learned from the app's own links.",
+  "site: the maker's website, when the app's links don't show it (e.g. a brand whose links are all archive.org)",
+  "sitemaps: sitemap URLs to read instead of the ones robots.txt lists",
+  "sitemapInclude: regex; only child sitemaps whose URL matches are read",
+  "include: regex on the page address (host + path, no www, lower case) that marks a product page; replaces the learned folders",
+  "exclude: regex for pages that are never products",
+  "listing: pages whose product links are read too (for sites without a usable sitemap)",
+  "shopify: false to skip the /products.json feed; true to take every product in it",
+  "search: a reason the site can't be read by script; the brand is listed for a web-search check instead",
+  "skip: a reason; the brand is listed as skipped in every report"
+ ],
+ "brands": {
+  "ETC": {
+   "exclude": "(/documentation|/support---training|/downloads?|/related-products|/faq|/workarea/|/blog/|/news/)"
+  },
+  "K5600": {
+   "site": "http://www.k5600.com",
+   "listing": [
+    "/products/index.html"
+   ],
+   "include": "^k5600\\.com/products/",
+   "shopify": false
+  },
+  "Lightning Strikes": {
+   "site": "https://www.lightningstrikes.com",
+   "skip": "lightningstrikes.com is a parked page and the app's links point to archive.org: check by web search whether the company is selling again"
+  },
+  "NANLITE": {
+   "site": "https://www.nanlite.com",
+   "search": "nanlite.com builds its product pages in the browser and has no sitemap: check its news page and a web search for new NANLITE lights and accessories since the last report"
+  },
+  "NANLUX": {
+   "site": "https://www.nanlux.com",
+   "search": "nanlux.com builds its product pages in the browser and has no sitemap: check its news page and a web search for new NANLUX lights and accessories since the last report"
+  },
+  "Creamsource": {
+   "include": "^creamsource\\.com/(product|accessory)/[^/]+$"
+  }
+ }
+}
