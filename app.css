@@ -626,6 +626,7 @@ a.vrow:hover { border-color: var(--accent); }
 .vdbtns .savebtn { flex: 2; }
 .vro { margin: 10px 0 0; }
 .vacts { margin-bottom: 14px; }
+.vacts .vrestore { color: var(--accent); border-color: rgba(255, 180, 60, .55); }
 .vdelbtn { display: block; margin: 18px 0 8px; color: var(--warn); }
 .vhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
 .vhead > span { display: flex; gap: 8px; }
@@ -830,6 +831,8 @@ a.projname b.rename.editing::after { content: none; }
 .vsq small { font-size: 10.5px; }
 .vsq i { font-size: 8.5px; margin-top: 1px; }
 .vsq.sent { border-color: rgba(70, 200, 120, .45); }
+.vsq .vdel { top: 1px; right: 1px; width: 20px; height: 20px; border-radius: 6px; }
+.vsq .vdel .ico { width: 12px; height: 12px; }
 .vdeck .vsq:last-child { border-color: var(--accent); }
 .vhint { font-size: 12px; color: var(--faint); white-space: nowrap; }
 /* Version deck: unsaved-changes state and Save button */

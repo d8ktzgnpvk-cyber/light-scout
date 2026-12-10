@@ -2062,7 +2062,7 @@ function versionsHtml(P) {
   const vs = P.versions, dirty = isDirty(P), lv = lastVer(P);
   if (!vs.length && !P.items.length && !P.acc?.length) return '';
   const n = vs.length, cards = vs.map((v, i) => { const sn = sentOf(P, v.n).length;
-    return `<a class="vchip vsq${sn ? ' sent' : ''}" style="--i:${i};--s:${i}" href="#/package/${P.id}/v/${v.n}" data-vcard title="v${v.n} · ${esc(fmtWhen(v.at))}${v.label ? ` · ${esc(v.label)}` : ''}"><b>v${v.n}</b><small>${shortDate(v.at)}</small>${sn ? '<i>Sent</i>' : ''}</a>`; }).join('');
+    return `<a class="vchip vsq${sn ? ' sent' : ''}" style="--i:${i};--s:${i}" href="#/package/${P.id}/v/${v.n}" data-vcard title="v${v.n} · ${esc(fmtWhen(v.at))}${v.label ? ` · ${esc(v.label)}` : ''}"><b>v${v.n}</b><small>${shortDate(v.at)}</small>${sn ? '<i>Sent</i>' : ''}<button type="button" class="vdel" data-vdel="${v.n}" aria-label="Delete version ${v.n}">${TRASH_ICO}</button></a>`; }).join('');
   return `<div class="vsec">
     <div class="vhead"><h2>Versions</h2><span>
       ${P.items.length || P.acc?.length ? '<button class="btn small ghost clearbtn" data-vclear>Clear list</button>' : ''}
@@ -2098,11 +2098,19 @@ async function pickCompare(P, base) {
   const [a, b] = [String(base), k].sort((x, y) => ord(x) - ord(y));
   location.hash = `#/package/${P.id}/compare/${a}/${b}`;
 }
-function wireStrip(root, P) {
+function wireStrip(root, P, rerender) {
   root.querySelectorAll('[data-vcmp]').forEach((b) => { b.onclick = () => pickCompare(P, b.dataset.vcmp); });
   const strip = root.querySelector('#vstrip'); if (!strip) return;
-  // Stacked: a tap spreads the cards. Spread: a tap on a card opens it.
-  strip.onclick = (e) => { if (!VFAN) { e.preventDefault(); setFan(true); } };
+  // Stacked: a tap spreads the cards. Spread: a tap on a card opens it, its trash can deletes it.
+  strip.onclick = async (e) => {
+    if (!VFAN) { e.preventDefault(); setFan(true); return; }
+    const del = e.target.closest('[data-vdel]'); if (!del) return;
+    e.preventDefault(); e.stopPropagation();
+    const n = +del.dataset.vdel, sent = sentOf(P, n).length;
+    if (!await askConfirm({ title: `Delete version ${n}?`, body: `${sent ? 'It stays listed in the Sent log, marked deleted. ' : ''}The draft and other versions aren't changed. This can't be undone.`, ok: 'Delete', danger: true })) return;
+    P.versions = P.versions.filter((v) => v.n !== n); touchPkg(P); toast(`Deleted v${n}`);
+    const y = window.scrollY; rerender(); window.scrollTo(0, y); if (P.versions.length) setFan(true);
+  };
 }
 
 // Unsaved edits on the package screen, against the version the list was loaded from: the stepper of
@@ -2302,7 +2310,8 @@ function renderVersion(view, { id, n }) {
     <p class="vsent${sent.length ? '' : ' no'}">${sent.length ? sent.map((x) => `Sent ${esc(x.how)} · ${fmtWhen(x.at)}${x.to ? ` to ${esc(x.to)}` : ''}`).join('<br>') : 'Not sent'}</p>
     <div class="info vro">Read-only. ${same ? 'The draft is the same as this version.' : 'Restore it to make it the draft again.'}</div>
     <div class="vacts">
-      ${same ? '' : `<a class="btn ghost" href="#/package/${id}/compare/${n}/now">Compare with draft</a><button class="btn" data-vrestore>Restore to draft</button>`}
+      ${same ? '' : `<a class="btn ghost" href="#/package/${id}/compare/${n}/now">Compare with draft</a><button class="btn ghost vrestore" data-vrestore>Restore to draft</button>`}
+      <a class="btn" href="#/package/${id}">Back to draft</a>
     </div>
     ${groupedItemsHtml(V.items.filter((it) => byId[it.id]), false)}
     ${looseHtml({ acc: (V.acc || []).filter((a) => accById[a]) }, false)}
