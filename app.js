@@ -3420,8 +3420,13 @@ document.querySelector('.tabbar').addEventListener('click', (e) => {
   tab.onclick = (e) => {
     if (longFired) { e.preventDefault(); longFired = false; return; }
     if (!activePkg()) { e.preventDefault(); chooseActivePkg(); return; }
-    // Already looking at a package: a second tap opens the list of packages to jump to.
-    if (['pkgedit', 'version', 'vdiff'].includes(currentRoute().name)) { e.preventDefault(); e.stopPropagation(); switchPkg(); }
+    // Already looking at a package: a second tap opens the same picker as the top bar's "Adding to"
+    // (project dropdown + that project's packages), and the package picked opens.
+    if (['pkgedit', 'version', 'vdiff'].includes(currentRoute().name)) {
+      e.preventDefault(); e.stopPropagation();
+      const r = currentRoute(), P = (r.id && pkgById(r.id)) || activePkg();
+      openPkgPicker({ title: 'Add lights to…', cur: P?.id, onPick: (p) => { setActivePkg(p); location.hash = `#/package/${p.id}`; } });
+    }
   };
 }
 
