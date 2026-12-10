@@ -1523,3 +1523,18 @@ body.gated #view { max-width: 420px; margin: 0 auto; padding-top: 6vh; }
 .axrow.sub::before { top: 6px; }
 .axchips .chip.dim { opacity: .35; }
 .axchips .chip.more { border-style: dashed; color: var(--dim); }
+
+/* Contact us (Account page) */
+.contactbox { margin-top: 22px; padding: 16px; text-align: center; }
+.contactbox .acct-sub { margin: 0 0 6px; font-size: 16px; text-transform: none; letter-spacing: 0; color: var(--text); }
+.contactbox .acct-p { margin: 0 0 12px; }
+.contactbox .btn { min-width: 160px; }
+.cform { display: grid; gap: 12px; padding: 0 2px 14px; }
+.cform label { display: grid; gap: 5px; font-size: 13px; color: var(--dim); }
+.cform label i { font-style: normal; font-size: 11px; color: var(--accent); margin-left: 4px; }
+.cform input, .cform textarea { width: 100%; font: inherit; font-size: 16px; color: var(--text); background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.cform textarea { resize: vertical; min-height: 110px; }
+.cform input:focus, .cform textarea:focus { outline: none; border-color: var(--accent); }
+.ctopics { display: flex; flex-wrap: wrap; gap: 6px; }
+.cerr { margin: 0; color: var(--warn); font-size: 13px; }
+.cform .btn[type=submit] { padding: 13px; font-size: 15px; }

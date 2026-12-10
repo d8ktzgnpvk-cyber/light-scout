@@ -142,12 +142,17 @@
     } catch (e) { if (table !== 'projects' || noInfo || !missingInfo(e)) throw e; noInfo = true; await push(table, rows); }
   }
 
+  // Contact form: saved to contact_messages, which emails it on (see supabase/contact.sql).
+  async function contact(msg) {
+    await api('/rest/v1/contact_messages', { method: 'POST', auth: true, body: msg, headers: { Prefer: 'return=minimal' } });
+  }
+
   window.Cloud = {
     enabled,
     google: enabled && !!C.google,
     user: () => (sess ? sess.user : null),
     onChange: (f) => subs.add(f),
     sendCode, verifyCode, signInWithGoogle, finishRedirect, signOut, deleteAccount,
-    pull, push,
+    pull, push, contact,
   };
 })();

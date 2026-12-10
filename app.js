@@ -2558,6 +2558,55 @@ const contactCk = () => hasContact()
   ? `<label class="shck"><input type="checkbox" id="shcontact" checked><span><b>Include my contact details</b><small>${esc(contactRows().map(([, v]) => v).join(' · '))}</small></span></label>`
   : `<label class="shck off"><input type="checkbox" disabled><span><b>Include my contact details</b><small>Add them on the Account page first</small></span></label>`;
 
+// Contact us (Account page): a short form that's emailed to us behind the scenes.
+const CONTACT_TOPICS = ['Add a light', 'Need help', 'Feature idea', 'Something else'];
+const contactUsHtml = () => `<div class="box contactbox">
+  <h2 class="acct-sub">Want a light added? Need help? Have a feature idea?</h2>
+  <p class="muted acct-p">We read every message and reply by email.</p>
+  <button type="button" class="btn" id="acontact">Contact us</button></div>`;
+function openContactSheet() {
+  const u = window.Cloud && Cloud.user();
+  const el = document.createElement('div');
+  el.className = 'sheetwrap';
+  el.innerHTML = `<div class="sheet contactsheet" role="dialog" aria-label="Contact us">
+    <div class="sheethead"><b>Contact us</b><button class="xbtn" data-s="close" aria-label="Close">×</button></div>
+    <form class="cform" novalidate>
+      <div class="ctopics" role="radiogroup" aria-label="Topic">${CONTACT_TOPICS.map((t, i) => `<button type="button" class="chip${i ? '' : ' on'}" role="radio" aria-checked="${i ? 'false' : 'true'}" data-topic="${esc(t)}">${esc(t)}</button>`).join('')}</div>
+      <label><span>Name</span><input id="cname" autocomplete="name" maxlength="120" placeholder="Your name" value="${esc(PROFILE.name || '')}"></label>
+      <label><span>Email <i>required</i></span><input id="cemail" type="email" autocomplete="email" maxlength="200" required placeholder="you@example.com" value="${esc(PROFILE.email || u?.email || '')}"></label>
+      <label><span>Message <i>required</i></span><textarea id="cmsg" rows="5" maxlength="5000" required placeholder="Which light, what you need help with, or your idea…"></textarea></label>
+      <p class="cerr" id="cerr" hidden></p>
+      <button class="btn" type="submit" id="csend">Send</button>
+    </form></div>`;
+  document.body.appendChild(el);
+  requestAnimationFrame(() => el.classList.add('open'));
+  const close = () => { el.classList.remove('open'); setTimeout(() => el.remove(), 200); };
+  let topic = CONTACT_TOPICS[0];
+  const err = (t) => { const p = el.querySelector('#cerr'); p.textContent = t; p.hidden = !t; };
+  el.onclick = (e) => {
+    if (e.target === el || e.target.closest('[data-s="close"]')) return close();
+    const c = e.target.closest('[data-topic]'); if (!c) return;
+    topic = c.dataset.topic;
+    el.querySelectorAll('[data-topic]').forEach((b) => { const on = b === c; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); });
+  };
+  el.querySelector('form').onsubmit = async (e) => {
+    e.preventDefault();
+    const name = el.querySelector('#cname').value.trim(), email = el.querySelector('#cemail').value.trim(), message = el.querySelector('#cmsg').value.trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { err('Please enter your email address so we can reply.'); el.querySelector('#cemail').focus(); return; }
+    if (!message) { err('Please write a message.'); el.querySelector('#cmsg').focus(); return; }
+    err('');
+    const b = el.querySelector('#csend'); b.disabled = true; b.textContent = 'Sending…';
+    try {
+      await Cloud.contact({ name, email, topic, message });
+      close(); toast('Thanks! Your message was sent.');
+    } catch (x) {
+      b.disabled = false; b.textContent = 'Send';
+      err(/too many/i.test(x.message) ? 'Too many messages in the last hour. Please try again later.' : navigator.onLine ? "Couldn't send right now. Please try again in a moment." : "You're offline. Connect and try again.");
+    }
+  };
+  setTimeout(() => el.querySelector(el.querySelector('#cemail').value ? '#cmsg' : '#cemail').focus(), 250);
+}
+
 // The app needs an account (when accounts are switched on). Shared package links stay open to anyone.
 const needsLogin = () => !!(window.Cloud && Cloud.enabled && !Cloud.user());
 function renderAccount(view, r, gate = false) {
@@ -2579,8 +2628,10 @@ function renderAccount(view, r, gate = false) {
         <button class="btn ghost" id="aout">Sign out</button>
       </div>
       ${profileHtml()}
+      ${contactUsHtml()}
       <div class="pkfoot"><button class="linkbtn" id="adel" style="color:var(--warn)">Delete account…</button></div>`;
     wireProfile(view);
+    $('#acontact').onclick = () => openContactSheet();
     $('#async').onclick = () => syncNow();
     $('#aout').onclick = async () => {
       if (!await askConfirm({ title: 'Sign out?', body: 'Your packages stay in your account and come back when you sign in again. They\'ll be removed from this device.', ok: 'Sign out' })) return;

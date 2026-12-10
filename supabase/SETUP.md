@@ -68,3 +68,20 @@ Do the same for the **Confirm signup** template, since a brand-new user's first 
 ## Later, with the iOS app
 
 Sign in with Apple needs the paid Apple Developer account. Apple requires it in the App Store version if Google sign-in is offered, so we'll add it in step 2 (the iOS app).
+
+## Contact form (Account page → Contact us)
+
+Messages are saved in the `contact_messages` table and emailed to you through Resend.
+
+1. **SQL Editor → New query**: paste all of `supabase/contact.sql`, click **Run**.
+2. In Resend, **API Keys → Create API key** (permission: Sending access, domain `mail.ericjhaase.com`). Copy it.
+3. Back in **SQL Editor**, run these two lines with your own values (they're stored encrypted in Supabase Vault, never in this repo):
+
+   ```sql
+   select vault.create_secret('re_your_key_here', 'resend_api_key');
+   select vault.create_secret('you@example.com', 'contact_to');
+   ```
+
+To change the address later: `select vault.update_secret((select id from vault.secrets where name = 'contact_to'), 'new@example.com');`
+
+Every message is also kept in **Table Editor → contact_messages**, even if an email fails.
