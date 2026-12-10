@@ -1671,17 +1671,18 @@ body.gated #view { max-width: 420px; margin: 0 auto; padding-top: 6vh; }
 .donerow > .back, .donerow > .crumbs { min-width: 0; }
 .donerow .btn.small.donebtn { flex: none; min-height: 0; line-height: 1.2; padding: 3px 9px; font-size: 11.5px; font-weight: 650; border-radius: 7px; margin-bottom: 8px; }
 
-/* Light page: the back link and the name + package/compare buttons stay pinned; the photo and Brightness scroll.
-   On phones the hero wrappers dissolve so the pinned block's sticky range is the whole page. */
+/* Light page (phones): the back link, the name block and the package/compare buttons stay pinned;
+   the photo and Brightness scroll away under them. The hero wrappers dissolve so each sticky range is the whole page. */
 .pinhead.lback { padding: 12px 14px 0; border-bottom: 0; box-shadow: none; margin-bottom: 0; }
 .pinhead.lback .back { padding-bottom: 8px; }
-.pinhead.lhead { padding-bottom: 6px; }
-.lhead .heroacc { margin-top: 6px; }
-.hero-info > .tierbox { margin-top: 12px; }
+.lacts .heroacc { margin-top: 6px; }
 @media (max-width: 759px) {
   .hero, .hero-info { display: contents; }
   .hero-img { margin-bottom: 16px; }
-  .pinhead.lhead { padding-top: 8px; border-bottom: 1px solid var(--line); box-shadow: 0 8px 16px -12px rgba(0,0,0,.7); }
-  .pinhead.lhead.nopin { position: static; border-bottom: 0; box-shadow: none; }
+  .pinhead.lhead { padding-top: 8px; padding-bottom: 8px; }
+  .hero-info > .tierbox { margin-top: 4px; }
+  .pinhead.lacts { top: calc(var(--hdr-h, 56px) + var(--pin1-h, 0px) + var(--lhead-h, 0px)); z-index: 20; margin: 0 -14px; padding: 0 14px 6px;
+    border-bottom: 1px solid var(--line); box-shadow: 0 8px 16px -12px rgba(0,0,0,.7); }
+  .pinhead.lacts.nopin { position: static; border-bottom: 0; box-shadow: none; }
 }
-@media (min-width: 760px) { .pinhead.lhead { position: static; margin: 0; padding: 0; background: none; } }
+@media (min-width: 760px) { .pinhead.lhead, .pinhead.lacts { position: static; margin: 0; padding: 0; background: none; border: 0; box-shadow: none; } }

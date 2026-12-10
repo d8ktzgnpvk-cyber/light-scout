@@ -1119,6 +1119,7 @@ function renderCatalog(view) {
     document.querySelectorAll('.pinhead').forEach((p, i) => {
       const h = p.offsetHeight; tot += h; p.classList.toggle('nopin', tot > innerHeight * 0.45);
       if (i === 0) document.documentElement.style.setProperty('--pin1-h', p.classList.contains('nopin') ? '0px' : `${h}px`);
+      if (p.classList.contains('lhead')) document.documentElement.style.setProperty('--lhead-h', p.classList.contains('nopin') ? '0px' : `${h}px`);
     });
   };
   const v = document.getElementById('view'); if (v) new ResizeObserver(fitPin).observe(v);
@@ -1289,13 +1290,15 @@ function renderDetail(view, { id }) {
         ${l.subtitle ? `<div class="sub">${esc(l.subtitle)}</div>` : ''}
         <div class="herotags">${tags(l)}</div>
         <div class="ltype">${esc(FORM[l.form])}</div>
+        </div>
+        <div class="tierbox"><div class="tierhd">Brightness</div>${bars(l.tier, true)}<p><b style="color:var(--text)">${esc(t.eq)}.</b></p>${l.use ? `<p class="use">${esc(l.use)}</p>` : `<p>${esc(t.use)}</p>`}</div>
+        <div class="pinhead lacts">
         <div class="actions">
           <div class="bigpk" data-pkl="${l.id}">${pkCellHtml(l.id, 'Add to package')}</div>
           <button class="btn ghost" data-act="cmp" data-id="${l.id}">${CMP.includes(l.id) ? '✓ In compare' : 'Add to compare'}</button>
         </div>
         <button type="button" class="linkbtn heroacc" data-act="accgo" data-id="${l.id}">+ Accessories</button>
         </div>
-        <div class="tierbox"><div class="tierhd">Brightness</div>${bars(l.tier, true)}<p><b style="color:var(--text)">${esc(t.eq)}.</b></p>${l.use ? `<p class="use">${esc(l.use)}</p>` : `<p>${esc(t.use)}</p>`}</div>
       </div>
     </div>
 
