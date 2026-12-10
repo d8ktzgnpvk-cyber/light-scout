@@ -585,7 +585,7 @@ const accCount = (it, aid) => (it?.acc || []).filter((x) => x === aid).length;
 function accTally(it) { const m = new Map(); (it?.acc || []).forEach((a) => { if (accById[a]) m.set(a, (m.get(a) || 0) + 1); }); return m; }
 function accRowsHtml(it, editable, brand = false) {
   const t = [...accTally(it)]; if (!t.length) return '';
-  return `<div class="accrows">${t.map(([aid, n]) => { const a = accById[aid]; return `<div class="accrow"><a class="acclink" href="#/acc/${aid}"><img loading="lazy" src="${esc(imgOf(aid))}" alt=""><span class="accnm">${esc(accBrandName(a))}<span class="ty">${esc(a.type)}</span></span></a>${editable ? `<span class="stepper sm"><button data-pact="accdec" data-acc="${aid}" aria-label="One less ${esc(a.name)}">−</button><span>${n}</span><button data-pact="accinc" data-acc="${aid}" aria-label="One more ${esc(a.name)}">+</button></span><button class="xbtn" data-pact="accrm" data-acc="${aid}" aria-label="Remove ${esc(a.name)}">×</button>` : `<b class="accqty">×${n}</b>`}</div>`; }).join('')}</div>`;
+  return `<div class="accrows">${t.map(([aid, n]) => { const a = accById[aid]; return `<div class="accrow"><a class="acclink" href="#/acc/${aid}"><img loading="lazy" src="${esc(imgOf(aid))}" alt=""><span class="accnm">${esc(accBrandName(a))}<span class="ty">${esc(a.type)}</span></span></a>${editable ? `<span class="stepper sm"><button data-pact="accdec" data-acc="${aid}" aria-label="One less ${esc(a.name)}">−</button><span>${n}</span><button data-pact="accinc" data-acc="${aid}" aria-label="One more ${esc(a.name)}">+</button></span><button class="xbtn" data-pact="accrm" data-acc="${aid}" aria-label="Remove ${esc(a.name)}">×</button>` : `<b class="accqty roq">${n}</b>`}</div>`; }).join('')}</div>`;
 }
 // A loose accessory (not on a light) says whose it is, unless its name already starts with the brand.
 const accBrandName = (a) => (a.brand && !a.name.toLowerCase().startsWith(a.brand.toLowerCase()) ? `${a.brand} ${a.name}` : a.name);
@@ -1803,7 +1803,7 @@ function pkgItemHtml(it, idx, editable, pid = '') {
   const noteHtml = `<input class="pnote" data-pact="note" placeholder="Add note" value="${esc(it.note || '')}">`;
   if (!editable) {
     return `<div class="pitem"><a class="pi" href="#/light/${l.id}"><img src="${esc(imgOf(l.id))}" alt=""></a><div>
-      <div class="nm">${it.qty}× ${esc(l.model)}${lenTag(l)}</div><div class="meta">${esc(l.brand)} · ${powerStr}</div>
+      <div class="ronm"><span class="nm">${esc(l.model)}${lenTag(l)}</span><b class="roq">${it.qty}</b></div><div class="meta">${esc(l.brand)} · ${powerStr}</div>
       ${accRowsHtml(it, false)}
       ${it.note ? `<div class="meta">Note: ${esc(it.note)}</div>` : ''}</div></div>`;
   }
@@ -2055,15 +2055,14 @@ function renderProject(view, { id }) {
   wirePkCards(view, () => renderProject(view, { id }));
 }
 
-// Versions section on the package screen: the draft's state, then the versions newest first (read-only;
-// tapping one opens it). Only the newest few show until "All versions".
-let VALL = false;
+// Versions section on the package screen: the draft's state, then the versions as a stack of small cards
+// (newest on top; spread out oldest to newest, left to right). Tap the stack to fan it out; tap a card to open that version (read-only).
+let VFAN = false;
 function versionsHtml(P) {
   const vs = P.versions, dirty = isDirty(P), lv = lastVer(P);
   if (!vs.length && !P.items.length && !P.acc?.length) return '';
-  const shown = VALL ? [...vs].reverse() : [...vs].reverse().slice(0, 3);
-  const row = (v) => { const sn = sentOf(P, v.n).length;
-    return `<a class="vrow" href="#/package/${P.id}/v/${v.n}"><b>v${v.n}</b><span><small>${fmtWhen(v.at)}</small>${v.label ? `<small class="vl">${esc(v.label)}</small>` : ''}</span>${sn ? `<i class="vsentb">Sent${sn > 1 ? ` ×${sn}` : ''}</i>` : ''}<em aria-hidden="true">›</em></a>`; };
+  const n = vs.length, cards = vs.map((v, i) => { const sn = sentOf(P, v.n).length;
+    return `<a class="vchip vsq${sn ? ' sent' : ''}" style="--i:${i};--s:${i}" href="#/package/${P.id}/v/${v.n}" data-vcard title="v${v.n} · ${esc(fmtWhen(v.at))}${v.label ? ` · ${esc(v.label)}` : ''}"><b>v${v.n}</b><small>${shortDate(v.at)}</small>${sn ? '<i>Sent</i>' : ''}</a>`; }).join('');
   return `<div class="vsec">
     <div class="vhead"><h2>Versions</h2><span>
       ${P.items.length || P.acc?.length ? '<button class="btn small ghost clearbtn" data-vclear>Clear list</button>' : ''}
@@ -2071,11 +2070,17 @@ function versionsHtml(P) {
     <div class="vlist">
       <div class="vrow draft${dirty ? ' dirty' : ''}"><b>Draft</b><span><small>${dirty ? (lv ? `Changes since v${lv.n}` : 'Not saved as a version yet') : `Same as v${lv.n}`}</small><small class="vl">The list below, always kept</small></span>
         ${dirty ? `<span class="vdbtns">${lv ? '<button class="btn small ghost" data-vrevert>Discard</button>' : ''}<button class="btn small savebtn" data-vsave>Save as v${nextVerN(P)}</button></span>` : ''}</div>
-      ${shown.map(row).join('')}
-      ${vs.length > 3 ? `<button type="button" class="linkbtn vallbtn" data-vall>${VALL ? 'Show fewer' : `All ${vs.length} versions`}</button>` : ''}
+      ${n ? `<div class="vstrip${VFAN ? ' fanned' : ''}" id="vstrip"><div class="vdeck" style="--n:${n}">${cards}</div>${VFAN ? '' : `<span class="vhint">${n} version${n === 1 ? '' : 's'} · tap to spread</span>`}</div>` : ''}
     </div>
   </div>`;
 }
+function setFan(on) {
+  VFAN = on; const strip = $('#vstrip'); if (!strip) return;
+  strip.classList.toggle('fanned', on); strip.querySelector('.vhint')?.toggleAttribute('hidden', on);
+  strip.scrollTo({ left: on ? strip.scrollWidth : 0, behavior: 'smooth' }); // spread: oldest on the left, newest in view
+}
+// A tap anywhere outside the fanned cards stacks them again.
+document.addEventListener('click', (e) => { const s = $('#vstrip'); if (VFAN && s && !s.contains(e.target)) setFan(false); }, true);
 function sentHtml(P) {
   const shares = P.shares.map((s, i) => ({ ...s, i })).reverse();
   return shares.length ? `<div class="section sentlog"><h3>Sent</h3>${shares.map((s) => `<div class="sentrow"><span>${P.versions.some((v) => v.n === s.v) ? `<a href="#/package/${P.id}/v/${s.v}"><b>v${s.v}</b></a>` : `<b class="faint">v${s.v}</b> <span class="faint">(deleted)</span>`} · ${esc(s.how)} · ${fmtWhen(s.at)}</span>${s.to ? `<span class="faint">to ${esc(s.to)}</span>` : ''}</div>`).join('')}</div>` : '';
@@ -2093,10 +2098,11 @@ async function pickCompare(P, base) {
   const [a, b] = [String(base), k].sort((x, y) => ord(x) - ord(y));
   location.hash = `#/package/${P.id}/compare/${a}/${b}`;
 }
-function wireStrip(root, P, rerender) {
+function wireStrip(root, P) {
   root.querySelectorAll('[data-vcmp]').forEach((b) => { b.onclick = () => pickCompare(P, b.dataset.vcmp); });
-  const all = root.querySelector('[data-vall]');
-  if (all) all.onclick = () => { VALL = !VALL; const y = window.scrollY; rerender(); window.scrollTo(0, y); };
+  const strip = root.querySelector('#vstrip'); if (!strip) return;
+  // Stacked: a tap spreads the cards. Spread: a tap on a card opens it.
+  strip.onclick = (e) => { if (!VFAN) { e.preventDefault(); setFan(true); } };
 }
 
 // Unsaved edits on the package screen, against the version the list was loaded from: the stepper of
@@ -2170,7 +2176,7 @@ function paintLooseDiff(PKG) {
 function renderPackage(view, { id }) {
   const PKG = pkgById(id);
   const savePkg = () => touchPkg(PKG);
-  view.onclick = null; VALL = false;
+  view.onclick = null; VFAN = false; CMP_EDITED = '';
   view.innerHTML = `
     ${crumbsHtml(PKG)}
     <div class="pkghero"><span class="pkglab">Package</span>
@@ -2334,6 +2340,8 @@ function diffItems(A, B) {
     return { kind: dq > 0 ? 'add' : dq < 0 ? 'rm' : ch.length || accCh ? 'chg' : 'same', id, a, b, ch, dq };
   });
 }
+// Set once the draft is edited (or saved) on the compare screen, so a Done button takes you back to the package.
+let CMP_EDITED = '';
 function renderVdiff(view, { id, a, b }) {
   const P = pkgById(id), vs = P.versions;
   const ok = (x) => x === 'now' || vs.some((v) => v.n === +x);
@@ -2401,7 +2409,7 @@ function renderVdiff(view, { id, a, b }) {
         ${looseIds.map((aid) => accRow(aid, la.get(aid) || 0, lb.get(aid) || 0, '', true)).join('')}` : ''}
       <div class="dtg dtot"><span>Total units</span><span class="dq">${ta}</span><span class="dq dd">${delta(tb - ta)}</span><span class="dq dnewq">${tb}</span></div>
     </div>
-    ${saveBtn}
+    ${CMP_EDITED === id ? `<div class="dsave">${isDirty(P) ? `<button class="btn ghost savebtn2" data-dsave>Save draft as v${nextVerN(P)}</button>` : ''}<button class="btn savebtn" data-ddone>Done</button></div>` : saveBtn}
     ${notesChanged ? `<div class="drow chg notes"><span><span class="tag">Notes changed</span>${A.notes ? `<span class="meta">Before: ${esc(A.notes)}</span>` : ''}<span class="meta chg">${B.notes ? `Now: ${esc(B.notes)}` : 'Notes removed'}</span></span></div>` : ''}`;
   const go = () => replaceHash(`#/package/${id}/compare/${$('#va').value}/${$('#vb').value}`);
   $('#va').onchange = go; $('#vb').onchange = go;
@@ -2422,16 +2430,17 @@ function renderVdiff(view, { id, a, b }) {
     if (!btn) {}
     else if (i >= 0) { P.items[i].qty += d; if (P.items[i].qty <= 0) P.items.splice(i, 1); }
     else if (d > 0) { const src = A.items.find((x) => x.id === lid); P.items.push(src ? { ...clone(src), qty: 1 } : { id: lid, qty: 1 }); }
-    touchPkg(P);
+    touchPkg(P); CMP_EDITED = id;
     const y = window.scrollY;
     render();
     window.scrollTo(0, y);
   };
+  const dn = $('[data-ddone]'); if (dn) dn.onclick = () => { CMP_EDITED = ''; location.hash = `#/package/${id}`; };
   $('#vswap').onclick = () => replaceHash(`#/package/${id}/compare/${b}/${a}`);
   view.querySelectorAll('[data-dsave]').forEach((ds) => { ds.onclick = async () => {
     const label = await askText({ title: `Save the draft as v${nextVerN(P)}`, value: '', placeholder: 'Add optional note', ok: 'Save', anchor: ds });
     if (label === null) return;
-    const v = saveVersion(P, label); toast(`Saved version ${v.n}`);
+    const v = saveVersion(P, label); toast(`Saved version ${v.n}`); CMP_EDITED = id;
     replaceHash(`#/package/${id}/compare/${a}/${v.n}`);
   }; });
 }

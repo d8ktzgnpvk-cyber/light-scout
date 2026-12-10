@@ -624,7 +624,6 @@ a.vrow:hover { border-color: var(--accent); }
 .vrow > .vdbtns { display: flex; gap: 6px; flex: 1 1 100%; flex-direction: row; }
 .vdbtns .btn { flex: 1; }
 .vdbtns .savebtn { flex: 2; }
-.vallbtn { justify-self: start; padding: 4px 2px; }
 .vro { margin: 10px 0 0; }
 .vacts { margin-bottom: 14px; }
 .vdelbtn { display: block; margin: 18px 0 8px; color: var(--warn); }
@@ -806,7 +805,7 @@ a.projname b.rename.editing::after { content: none; }
 .drow.add .dnew b { color: var(--good); }
 
 /* Version cards: stacked like a deck, fanned out on tap (positions animate) */
-.vstrip { --cw: 116px; --ch: 78px; --gap: 8px; display: block; overflow-x: auto; overflow-y: hidden; padding: 6px 2px 8px; scroll-snap-type: none; }
+.vstrip { --cw: 116px; --ch: 78px; --gap: 8px; display: flex; align-items: center; gap: 14px; overflow-x: auto; overflow-y: hidden; padding: 6px 2px 8px; scroll-snap-type: none; }
 .vdeck { position: relative; height: calc(var(--ch) + 8px); width: calc(var(--cw) + (var(--n) - 1) * 7px + 12px); transition: width .45s cubic-bezier(.2, .8, .2, 1); }
 .vstrip.fanned .vdeck { width: calc(var(--n) * (var(--cw) + var(--gap))); }
 .vdeck .vchip { position: absolute; top: 4px; left: calc(var(--s, var(--i)) * 7px); z-index: var(--s, var(--i)); width: var(--cw); max-width: none; min-width: 0; height: var(--ch); overflow: hidden;
@@ -823,6 +822,16 @@ a.projname b.rename.editing::after { content: none; }
 .vchip .vdel:hover { background: rgba(255, 93, 93, .12); opacity: 1; }
 .vtoggle { margin-left: 8px; background: none; border: 1px solid var(--line); border-radius: 99px; padding: 2px 9px; font: inherit; font-size: 11px; letter-spacing: .02em; text-transform: none; color: var(--accent); cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .vdeck, .vdeck .vchip { transition: none; } }
+/* Square version cards, as tall as the Draft row */
+.vlist .vstrip { --cw: 58px; --ch: 58px; --gap: 8px; padding: 2px 2px 6px; }
+.vlist .vdeck { flex: none; }
+.vsq { padding: 6px; align-items: center; justify-content: center; text-align: center; gap: 0; color: var(--text); text-decoration: none; }
+.vsq b { font-size: 17px; line-height: 1.1; }
+.vsq small { font-size: 10.5px; }
+.vsq i { font-size: 8.5px; margin-top: 1px; }
+.vsq.sent { border-color: rgba(70, 200, 120, .45); }
+.vdeck .vsq:last-child { border-color: var(--accent); }
+.vhint { font-size: 12px; color: var(--faint); white-space: nowrap; }
 /* Version deck: unsaved-changes state and Save button */
 .vstate { font-size: 12px; color: var(--dim); margin-top: 6px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .vstate.warn { color: var(--accent); font-weight: 600; }
@@ -1058,6 +1067,10 @@ textarea.jnotes:focus, textarea.jnotes.has { height: 72px; overflow: auto; resiz
 .accrow img { width: 34px; height: 34px; object-fit: contain; background: #23262b; border-radius: 6px; flex: none; }
 .accrow .accnm .ty { color: var(--faint); font-size: 11px; font-weight: 400; display: block; }
 .accrow .accqty { color: var(--accent); font-size: 14px; flex: none; }
+/* Read-only lists (versions, shared links): counts in the Qty column, plain white numbers */
+.ronm { display: flex; align-items: baseline; gap: 8px; }
+.ronm .nm { flex: 1; min-width: 0; }
+.roq, .accrow .accqty.roq { flex: none; width: 96px; margin-right: 30px; text-align: center; color: var(--text); font-size: 16px; font-weight: 700; margin-left: auto; }
 .pitem .meta + .accrows { margin-top: 6px; }
 .accrow .xbtn { margin-right: -1px; }
 /* Note under the accessories (full card width) when the light has some */
@@ -1146,7 +1159,8 @@ html, body, button, a, input, select, label { touch-action: manipulation; } /* p
 .profbox input { width: 100%; min-width: 0; background: none; border: 0; color: var(--text); font: inherit; font-size: 16px; padding: 0; outline: none; }
 .profbox input::placeholder { color: var(--faint); }
 .shck.off { opacity: .55; cursor: default; }
-.dsave { display: flex; justify-content: flex-end; margin: 10px 0; }
+.dsave { display: flex; justify-content: flex-end; gap: 8px; margin: 10px 0; }
+.dsave [data-ddone] { min-width: 110px; }
 /* Safari/Chrome autofill: keep the app's dark field instead of the yellow fill */
 input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:focus, textarea:-webkit-autofill, select:-webkit-autofill {
   -webkit-text-fill-color: var(--text); caret-color: var(--text);
@@ -1430,9 +1444,9 @@ body.axsheet-open { overflow: hidden; }
 .xline { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
 .accnm .xline { margin-top: 3px; }
 .accnm .xtag { font-size: 10.5px; }
-.stepper.xup, .pkstep.xup { border-color: var(--good); box-shadow: 0 0 0 1px var(--good) inset; }
+.stepper.xup, .pkstep.xup { border-color: var(--good); }
 .stepper.xup > span, .pkstep.xup .num { color: var(--good); }
-.stepper.xdown, .pkstep.xdown { border-color: #ff6b6b; box-shadow: 0 0 0 1px #ff6b6b inset; }
+.stepper.xdown, .pkstep.xdown { border-color: #ff6b6b; }
 .stepper.xdown > span, .pkstep.xdown .num { color: #ff6b6b; }
 .pnote.xchg { border-color: var(--good); color: var(--good); }
 .xgone { margin: 6px 0 2px; padding: 2px 8px; color: #ff6b6b; font-size: 13px; }
