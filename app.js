@@ -1627,7 +1627,7 @@ function renderCphoto(view) {
     return `<tr class="${cls}"><th class="rl" scope="row">${label}</th>${C.map((c, i) => `<td class="${b != null && vals[i] === b ? 'best' : ''}">${show(c, i)}</td>`).join('')}</tr>`;
   };
 
-  const cfgRow = `<tr class="cfgrow"><th class="rl" scope="row">Configuration</th>${C.map((c) => `<td>${c.p
+  const cfgRow = `<tr class="cfgrow"><th class="rl" scope="row"><span class="lw">Configuration</span><span class="ln">Setup</span></th>${C.map((c) => `<td>${c.p
     ? `<div class="cfgs">${c.l.photo.map((q, i) => `<button type="button" class="chip${i === c.ci ? ' on' : ''}" data-cid="${c.l.id}" data-ci="${i}">${esc(q.c)}${q.std ? ' ★' : ''}</button>`).join('')}</div>`
     : none}</td>`).join('')}</tr>`;
   const ref = imp() ? 10 / M_FT : 3;
@@ -1658,9 +1658,9 @@ function renderCphoto(view) {
     ${diffBoxHtml(dStops)}
     <div class="section"><h2>Side by side${dStops ? ' <span class="dtot sm">with modifiers</span>' : ''}</h2>
     <div class="cmpwrap"><table class="cmp cphoto">
-      <thead><tr><th class="rl">Tap a configuration to change it</th>
+      <thead><tr><th class="rl"><span class="lw">Tap a configuration to change it</span><span class="ln">Tap a setup to change it</span></th>
         ${cols.map((l) => `<th class="colhead"><a href="#/light/${l.id}${l.photo.length ? '/photometrics' : ''}"><img src="${esc(imgOf(l.id))}" alt=""><span class="faint" style="font-size:11px;font-weight:400">${esc(l.brand)}</span>${esc(l.model)}${lenTag(l)}</a></th>`).join('')}</tr></thead>
-      <tbody>${cfgRow}${head}<tr class="sep"><th class="rl" scope="row">Center beam by distance</th>${C.map(() => '<td></td>').join('')}</tr>${dist}</tbody></table></div></div>
+      <tbody>${cfgRow}${head}<tr class="sep"><th class="rl" scope="row"><span class="lw">Center beam by distance</span><span class="ln">By distance</span></th>${C.map(() => '<td></td>').join('')}</tr>${dist}</tbody></table></div></div>
     <ul class="pkey">
       <li><span class="kok num">${fmtLux(need)}</span> <span><b class="kok">Green</b> = enough light — at least the ${fmtLux(need)} you need <span class="faint">(${expoTxt(' · ')})</span></span></li>
       <li><span class="klow num">${fmtLux(need / 2)}</span> <span><b class="klow">Grey</b> = not enough light at that distance</span></li>
@@ -2191,12 +2191,12 @@ function renderPackage(view, { id }) {
       <div class="pkgnamerow"><input class="pkgname big" id="pname" aria-label="Package name" placeholder="Package name (e.g. Main unit, 2nd unit, Stage 5)" value="${esc(PKG.name)}">
       <button type="button" class="btn small ghost pkswbtn" data-act="pkswitch" aria-label="Switch package" title="Switch package">Switch ▾</button></div></div>
     <div id="pvers">${versionsHtml(PKG)}</div>
-    ${PKG.items.length ? '' : `<div class="empty">This package is empty.<br>Tap <b>Add to this package</b>, then <b>+ Package</b> on any light.</div>`}
+    ${PKG.items.length ? '' : `<div class="empty">This package is empty.<br>Tap <b>Add Lights to Package</b>, then <b>+ Package</b> on any light.</div>`}
     <div id="pitems">${groupedItemsHtml(PKG.items, true, PKG.id)}</div>
     <div id="ploose" data-pid="${PKG.id}">${looseHtml(PKG, true)}</div>
     <div id="ptotals">${PKG.items.length ? totalsHtml(PKG) : ''}</div>
     ${PKG.items.length ? `<div class="section"><h2>Notes</h2><textarea class="pnote" id="pnotes" placeholder="Location power, access, call times…">${esc(PKG.notes)}</textarea></div>` : ''}
-    <div class="addrow"><button class="btn ghost addto${activePkg() === PKG ? ' on' : ''}" id="paddto">${activePkg() === PKG ? '✓ Adding lights here · browse' : '+ Add to this package'}</button>
+    <div class="addrow"><button class="btn ghost addto${activePkg() === PKG ? ' on' : ''}" id="paddto">${activePkg() === PKG ? 'Add Lights to Package' : '+ Add Lights to Package'}</button>
       <span id="vsave2w">${isDirty(PKG) ? `<button class="btn savebtn" data-vsave>Save as v${nextVerN(PKG)}</button>` : ''}</span></div>
     ${actRow('p', PKG.items.length)}`;
 
