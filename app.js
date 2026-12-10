@@ -448,6 +448,8 @@ const isArchived = (j) => !!j?.info?.archived;
 function setArchived(j, on) {
   j.info = { ...(j.info || {}) }; if (on) j.info.archived = Date.now(); else delete j.info.archived;
   j.updated = Date.now(); savePkgs();
+  // Filing a job away also stops lights going into it: the next add asks which package.
+  if (on && activePkg() && projOf(activePkg()) === j.id) setActivePkg(null);
 }
 // A copy of a project and all its packages (fresh version history), as a current project.
 function dupProject(J) {
@@ -574,7 +576,7 @@ function chooseSheet(title, opts) {
 function projOptions(sel, extra = '') {
   return `<option value="">No project</option>${projectsByRecent().map((j) => `<option value="${j.id}"${j.id === sel ? ' selected' : ''}>${esc(projTitle(j))}</option>`).join('')}${extra ? `<option value="__mk" selected>New project “${esc(extra)}”</option>` : ''}<option value="__new">+ New project…</option>`;
 }
-function wireProjSelect(sel, onPick) {
+function wireProjSelect(sel, onPick, remember = true) {
   let prev = sel.value;
   sel.onchange = async () => {
     if (sel.value === '__new') {
@@ -584,7 +586,7 @@ function wireProjSelect(sel, onPick) {
       sel.innerHTML = projOptions(j.id);
     }
     prev = sel.value;
-    if (sel.value !== '__mk') setLastProj(sel.value);
+    if (remember && sel.value !== '__mk') setLastProj(sel.value);
     onPick(sel.value);
   };
 }
@@ -637,7 +639,7 @@ function openPkgPicker({ title, has = () => 0, onPick, cur = '', proj = null }) 
   requestAnimationFrame(() => el.classList.add('open'));
   const close = () => { el.classList.remove('open'); setTimeout(() => el.remove(), 200); };
   const sel = el.querySelector('#pkproj');
-  if (sel) wireProjSelect(sel, (v) => { pj = v; el.querySelector('.pklist').innerHTML = rows(); });
+  if (sel) wireProjSelect(sel, (v) => { pj = v; el.querySelector('.pklist').innerHTML = rows(); }, false); // remembered only once a package is picked or made
   el.onclick = async (e) => {
     if (e.target === el || e.target.closest('[data-s="close"]')) return close();
     if (e.target.closest('[data-s="new"]')) {
@@ -1940,7 +1942,7 @@ function wirePkCards(view, redraw) {
     if (ren) { e.preventDefault(); startRename(ren); return; }
     const b = e.target.closest('[data-pk]'); if (!b) return;
     const p = pkgById(b.closest('.pkcard').dataset.pid); if (!p) return;
-    if (b.dataset.pk === 'dup') { const c = createPkg(`${pkgTitle(p)} (copy)`, p, projOf(p)); toast(`Duplicated as ${pkgTitle(c)}`); redraw(); }
+    if (b.dataset.pk === 'dup') { const c = createPkg(`${pkgTitle(p)} (copy)`, p, projOf(p)); setActivePkg(c); toast(`Duplicated as ${pkgTitle(c)} · adding lights here`); redraw(); }
     else if (b.dataset.pk === 'move' && await movePkg(p)) redraw();
     else if (b.dataset.pk === 'del' && await confirmDelPkg(p)) { deletePkg(p); redraw(); }
   };
@@ -2267,6 +2269,8 @@ function renderPackage(view, { id }) {
   const PKG = pkgById(id);
   const savePkg = () => touchPkg(PKG);
   view.onclick = null; VFAN = false;
+  // The package on screen is always the one lights and accessories are added to.
+  if (PKG && activePkg() !== PKG) { setActivePkg(PKG); toast(`Adding lights to ${fullTitle(PKG)}`); }
   view.innerHTML = `
     <div class="pinhead">
       ${crumbsHtml(PKG)}
@@ -3284,6 +3288,8 @@ function refitDraft(lid) {
 const axSetLight = (lid) => replaceHash(axHash(lid, AX.pid));
 function renderAccs(view, r) {
   AX.lid = r.lid; AX.pid = r.pid; AX.cur = location.hash;
+  // Opened for a package: that package is the active one, so every button on the page means the same package.
+  if (AX.pid && pkgById(AX.pid) && activePkg() !== pkgById(AX.pid)) setActivePkg(pkgById(AX.pid));
   refitDraft(r.lid);
   const l = byId[AX.lid], P = axPkg();
   const dest = `<div class="axdest">Adds to ${l ? `<b>${esc(l.model)}</b> in ` : ''}${P ? `<b>${esc(fullTitle(P))}</b>` : 'a package you pick when saving'}${l ? '' : ' · <span class="faint">not assigned to a light</span>'}</div>`;
