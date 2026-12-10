@@ -1638,3 +1638,30 @@ body.gated #view { max-width: 420px; margin: 0 auto; padding-top: 6vh; }
   .axrow.ax-fit .axchips { flex-wrap: nowrap; gap: 5px; }
   .axrow.ax-fit .chip { font-size: 12.5px; padding: 5px 9px; white-space: nowrap; max-width: 104px; overflow: hidden; text-overflow: ellipsis; }
 }
+
+/* Phones: the exposure settings fit on one line (values stay 16px so iOS doesn't zoom when one is tapped) */
+@media (max-width: 619px) {
+  .expo { flex-wrap: nowrap; gap: 5px; padding: 10px; align-items: flex-end; }
+  .expo:has(.photobtn) { flex-wrap: wrap; }
+  .expo label, .expo .lu { flex: 0 1 auto; font-size: 10.5px; gap: 2px; white-space: nowrap; }
+  .expo select { -webkit-appearance: none; appearance: none; padding: 5px 5px; font-size: 16px; text-align: center; text-align-last: center; color: var(--text); }
+  .expo .lu .seg button { padding: 6px 7px; font-size: 14px; }
+  .expo .need { flex: none; margin-left: auto; font-size: 10.5px; }
+  .expo .needin { margin-top: 0; }
+  .expo .needin input { width: 2.9em; padding: 4px 5px; font-size: 16px; }
+  .expo .needin i { font-size: 12px; }
+  .needauto { font-size: 10px; padding-right: 2px; }
+}
+@media (max-width: 619px) { .expo label { flex: none; } .expo select { max-width: none; } }
+@media (max-width: 619px) {
+  .expo .lu { flex: none; }
+  .expo select { padding-left: 3px; padding-right: 3px; }
+  .expo .need { flex: 0 1 auto; min-width: 0; }
+  .expo .needin input { width: 2.7em; }
+}
+@media (max-width: 619px) {
+  .expo { flex-wrap: wrap; row-gap: 8px; }
+  .expo .need { flex: none; }
+  .expo .needin input { width: auto; }
+}
+@media (min-width: 620px) { .expo .needin input { width: 4.6em !important; } }

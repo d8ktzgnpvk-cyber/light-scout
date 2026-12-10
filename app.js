@@ -1179,12 +1179,28 @@ function fitExpo(lux) {
   SET.iso = iso;
   SET.t = STOPS.reduce((b, x) => (Math.abs(Math.log(x / n)) < Math.abs(Math.log(b / n)) ? x : b));
 }
+// On phones each exposure dropdown is only as wide as the value it shows (not its longest option),
+// so all the settings fit on one line.
+let fitCtx = null;
+function fitExpoSelects(root) {
+  if (!matchMedia('(max-width: 619px)').matches) { root.querySelectorAll('.expo select').forEach((s) => { s.style.width = ''; }); return; }
+  fitCtx = fitCtx || document.createElement('canvas').getContext('2d');
+  root.querySelectorAll('.expo select').forEach((s) => {
+    const cs = getComputedStyle(s); fitCtx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    const pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + parseFloat(cs.borderLeftWidth) + parseFloat(cs.borderRightWidth);
+    s.style.width = `${Math.ceil(fitCtx.measureText(s.options[s.selectedIndex]?.text || '').width + pad + 2)}px`;
+  });
+  root.querySelectorAll('.expo [data-need]').forEach((i) => { i.style.width = `${Math.max(2, String(i.value).length) * 0.62 + 0.9}em`; });
+}
+addEventListener('resize', () => fitExpoSelects(document));
 function bindExpo(root, rerender) {
+  fitExpoSelects(root);
   root.querySelectorAll('select[data-set]').forEach((s) => {
     s.onchange = () => { SET[s.dataset.set] = +s.value; if (s.dataset.set === 'iso') SET.baseIso = +s.value; delete SET.need; save('ls.set', SET); rerender(); };
   });
   root.querySelectorAll('[data-lu]').forEach((b) => { b.onclick = () => { SET.lu = b.dataset.lu; save('ls.set', SET); rerender(); }; });
   const ni = root.querySelector('[data-need]');
+  if (ni) ni.addEventListener('input', () => fitExpoSelects(root));
   if (ni) {
     ni.onfocus = () => ni.select();
     ni.onkeydown = (e) => { if (e.key === 'Enter') ni.blur(); };
