@@ -869,6 +869,8 @@ function goBack() {
   const t = backTarget();
   if (Number.isInteger(t.idx) && HIST[t.idx] === t.hash) history.go(t.idx - CUR); else location.hash = t.hash;
 }
+// Done goes the same place as Back: Compare → where you came from, Compare photometrics → Compare.
+const DONE_BTN = '<button type="button" class="btn small donebtn" data-act="back">Done</button>';
 const backBtn = () => `<button class="back" data-act="back">‹ ${esc(routeLabel(currentRoute(backTarget().hash)))}</button>`;
 // The active package is the green tab's home page: show where it lives instead of a Back that seems to leave the tab.
 function crumbsHtml(p) {
@@ -1617,7 +1619,7 @@ function renderCompare(view) {
 
   view.innerHTML = `
     <div class="pinhead cmppin">
-    ${backBtn()}
+    <div class="donerow">${backBtn()}${DONE_BTN}</div>
     <div class="cmphead"><h1>Compare <span class="faint" style="font-size:15px">${cols.length}/${MAX_CMP}</span></h1>
       <span style="display:flex;gap:12px;align-items:center">
         <a class="btn small ghost photobtn" href="#/compare/photometrics">${PHOTO_ICON}Full photometrics</a>
@@ -1699,7 +1701,7 @@ function renderCphoto(view) {
 
   view.innerHTML = `
     <div class="pinhead">
-    <nav class="crumbs" aria-label="Location"><a href="#/compare">Compare</a><span>›</span><b aria-current="page">Photometrics</b></nav>
+    <div class="donerow"><nav class="crumbs" aria-label="Location"><a href="#/compare">Compare</a><span>›</span><b aria-current="page">Photometrics</b></nav>${DONE_BTN}</div>
     <div class="cmphead"><h1>${PHOTO_ICON.replace('class="ico"', 'class="ico h1ico"')}Compare photometrics</h1></div>
     </div>
     <div class="box" id="expoBox">${expoControls()}</div>
