@@ -2158,7 +2158,7 @@ function setFan(on) {
   strip.classList.toggle('fanned', on); strip.querySelector('.vhint')?.toggleAttribute('hidden', on);
   strip.scrollTo({ left: on ? strip.scrollWidth : 0, behavior: 'smooth' }); // spread: oldest on the left, newest in view
 }
-// A tap anywhere outside the fanned cards stacks them again.
+// A tap anywhere outside the fanned cards (including the empty strip beside them) stacks them again.
 document.addEventListener('click', (e) => { const s = $('#vstrip'); if (VFAN && s && !s.contains(e.target)) setFan(false); }, true);
 function sentHtml(P) {
   const shares = P.shares.map((s, i) => ({ ...s, i })).reverse();
@@ -2183,6 +2183,7 @@ function wireStrip(root, P, rerender) {
   // Stacked: a tap spreads the cards. Spread: a tap on a card opens it, its trash can deletes it.
   strip.onclick = async (e) => {
     if (!VFAN) { e.preventDefault(); setFan(true); return; }
+    if (!e.target.closest('[data-vcard]')) { e.preventDefault(); setFan(false); return; } // empty space beside the cards stacks them again
     const del = e.target.closest('[data-vdel]'); if (!del) return;
     e.preventDefault(); e.stopPropagation();
     const n = +del.dataset.vdel, sent = sentOf(P, n).length;
