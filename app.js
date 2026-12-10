@@ -1279,21 +1279,23 @@ function renderDetail(view, { id }) {
         </div>`;
 
   view.innerHTML = `
-    ${backBtn()}
+    <div class="pinhead lback">${backBtn()}</div>
     <div class="hero">
       <div class="hero-img"><img src="${esc(imgOf(l.id))}" alt="${esc(l.model)}"></div>
-      <div>
+      <div class="hero-info">
+        <div class="pinhead pin2 lhead">
         <div class="brand">${esc(l.brand)}${l.series && l.series !== l.model ? ` · ${esc(l.series)}` : ''}</div>
         <h1>${esc(l.model)}${lenTag(l)}</h1>
         ${l.subtitle ? `<div class="sub">${esc(l.subtitle)}</div>` : ''}
         <div class="herotags">${tags(l)}</div>
         <div class="ltype">${esc(FORM[l.form])}</div>
-        <div class="tierbox"><div class="tierhd">Brightness</div>${bars(l.tier, true)}<p><b style="color:var(--text)">${esc(t.eq)}.</b></p>${l.use ? `<p class="use">${esc(l.use)}</p>` : `<p>${esc(t.use)}</p>`}</div>
         <div class="actions">
           <div class="bigpk" data-pkl="${l.id}">${pkCellHtml(l.id, 'Add to package')}</div>
           <button class="btn ghost" data-act="cmp" data-id="${l.id}">${CMP.includes(l.id) ? '✓ In compare' : 'Add to compare'}</button>
         </div>
         <button type="button" class="linkbtn heroacc" data-act="accgo" data-id="${l.id}">+ Accessories</button>
+        </div>
+        <div class="tierbox"><div class="tierhd">Brightness</div>${bars(l.tier, true)}<p><b style="color:var(--text)">${esc(t.eq)}.</b></p>${l.use ? `<p class="use">${esc(l.use)}</p>` : `<p>${esc(t.use)}</p>`}</div>
       </div>
     </div>
 
