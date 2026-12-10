@@ -853,6 +853,8 @@ function cameFrom(same) {
 function backTarget() {
   const r = currentRoute();
   if (r.name === 'compare') return cameFrom((x) => x.name === 'compare' || x.name === 'cphoto') || { hash: '#/' };
+  // Accessories goes back to wherever it was opened from (usually the light), else that light, else Lights.
+  if (r.name === 'accs') return cameFrom((x) => x.name === 'accs') || { hash: r.lid && byId[r.lid] ? `#/light/${r.lid}` : '#/' };
   if (r.name === 'detail' || r.name === 'acc' || r.name === 'account') {
     // Light and accessory pages go back to wherever they were opened from.
     const same = r.name === 'detail' ? (x) => ['detail', 'photo'].includes(x.name) && x.id === r.id : (x) => x.name === r.name && x.id === r.id;
@@ -3266,6 +3268,7 @@ function renderAccs(view, r) {
   const dest = `<div class="axdest">Adds to ${l ? `<b>${esc(l.model)}</b> in ` : ''}${P ? `<b>${esc(fullTitle(P))}</b>` : 'a package you pick when saving'}${l ? '' : ' · <span class="faint">not assigned to a light</span>'}</div>`;
   const AL = axListHtml();
   view.innerHTML = `
+    ${backBtn()}
     ${l ? `<div class="axhero"><a class="axhi" href="#/light/${l.id}"><img src="${esc(imgOf(l.id))}" alt=""></a><div class="axht">
         <div class="brand">${esc(l.brand)}</div><h1>${esc(l.model)}${lenTag(l)}</h1>
         <div class="axmeta">${esc(fmtW(l.powerW))} ${esc(l.source)} · ${esc(FORM[l.form])}${l.mount.length ? ` · ${esc(l.mount.join(', '))}` : ''}</div>
