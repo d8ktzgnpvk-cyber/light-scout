@@ -35,8 +35,11 @@ For every **new page**, open it (fetch the page) and decide which it is:
 - **Noise**: a kit, bundle, promo, refurbished unit, spare part of something minor, regional duplicate, or a page
   that isn't a product. List these briefly in one line each, so the owner can dismiss them together.
 
-Also check whether a "new" page is really an item the app already has under a different address (search
-`data/lights.js` and `data/accessories.js` for the model name). If so, say so: the fix is only a baseline mark.
+Before calling ANYTHING new (script finds and web-search finds alike), check the app doesn't already have it.
+Lights store their name in `model:` and accessories in `name:`, so search the whole data files case-insensitively
+for the bare model name without the brand, e.g. `grep -i -n "c3" data/lights.js data/accessories.js data/modifiers.js`,
+and also for the maker URL slug (e.g. `creamsource.com/c3`). If the app has it, it's not new: for a script find the
+fix is only a baseline mark; for a web-search find, leave it out of the report.
 
 For every **gone page**, try to confirm discontinuation (the maker's discontinued list, a redirect to a successor,
 a dealer listing marked discontinued). Never suggest deleting an item: discontinued items are kept and flagged
