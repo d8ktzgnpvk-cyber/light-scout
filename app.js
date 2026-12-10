@@ -3268,13 +3268,12 @@ function renderAccs(view, r) {
   const dest = `<div class="axdest">Adds to ${l ? `<b>${esc(l.model)}</b> in ` : ''}${P ? `<b>${esc(fullTitle(P))}</b>` : 'a package you pick when saving'}${l ? '' : ' · <span class="faint">not assigned to a light</span>'}</div>`;
   const AL = axListHtml();
   view.innerHTML = `
-    ${backBtn()}
-    ${l ? `<div class="axhero"><a class="axhi" href="#/light/${l.id}"><img src="${esc(imgOf(l.id))}" alt=""></a><div class="axht">
+    ${l ? `${backBtn()}<div class="axhero"><a class="axhi" href="#/light/${l.id}"><img src="${esc(imgOf(l.id))}" alt=""></a><div class="axht">
         <div class="brand">${esc(l.brand)}</div><h1>${esc(l.model)}${lenTag(l)}</h1>
         <div class="axmeta">${esc(fmtW(l.powerW))} ${esc(l.source)} · ${esc(FORM[l.form])}${l.mount.length ? ` · ${esc(l.mount.join(', '))}` : ''}</div>
         <div class="axbtns"><button type="button" class="btn small ghost" data-ax="pick">Change light</button><div class="bigpk axpk" data-pkl="${l.id}">${pkCellHtml(l.id, 'Add to package')}</div><span class="axpkl">in <b>${esc(activePkg() ? pkgTitle(activePkg()) : 'package')}</b></span></div></div></div>
     <div class="pinhead axhead">${dest}`
-      : `<div class="pinhead axhead"><div class="axhero none"><div class="axht"><h1>Accessories</h1>${dest}
+      : `<div class="pinhead axhead">${backBtn()}<div class="axhero none"><div class="axht"><h1>Accessories</h1>${dest}
         <div class="axbtns"><button type="button" class="btn small" data-ax="pick">Pick a light</button></div></div></div>`}
     <div class="search axsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="axq" type="search" placeholder="Search softboxes, grids, brands, SKUs" autocomplete="off" enterkeyhint="search" value="${esc(AX.q)}"></div>
     <div id="axfilt">${AL.filt}</div>
