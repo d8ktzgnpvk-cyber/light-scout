@@ -2176,7 +2176,7 @@ function paintLooseDiff(PKG) {
 function renderPackage(view, { id }) {
   const PKG = pkgById(id);
   const savePkg = () => touchPkg(PKG);
-  view.onclick = null; VFAN = false; CMP_EDITED = '';
+  view.onclick = null; VFAN = false;
   view.innerHTML = `
     ${crumbsHtml(PKG)}
     <div class="pkghero"><span class="pkglab">Package</span>
@@ -2340,8 +2340,6 @@ function diffItems(A, B) {
     return { kind: dq > 0 ? 'add' : dq < 0 ? 'rm' : ch.length || accCh ? 'chg' : 'same', id, a, b, ch, dq };
   });
 }
-// Set once the draft is edited (or saved) on the compare screen, so a Done button takes you back to the package.
-let CMP_EDITED = '';
 function renderVdiff(view, { id, a, b }) {
   const P = pkgById(id), vs = P.versions;
   const ok = (x) => x === 'now' || vs.some((v) => v.n === +x);
@@ -2409,7 +2407,7 @@ function renderVdiff(view, { id, a, b }) {
         ${looseIds.map((aid) => accRow(aid, la.get(aid) || 0, lb.get(aid) || 0, '', true)).join('')}` : ''}
       <div class="dtg dtot"><span>Total units</span><span class="dq">${ta}</span><span class="dq dd">${delta(tb - ta)}</span><span class="dq dnewq">${tb}</span></div>
     </div>
-    ${CMP_EDITED === id ? `<div class="dsave">${isDirty(P) ? `<button class="btn ghost savebtn2" data-dsave>Save draft as v${nextVerN(P)}</button>` : ''}<button class="btn savebtn" data-ddone>Done</button></div>` : saveBtn}
+    ${saveBtn}
     ${notesChanged ? `<div class="drow chg notes"><span><span class="tag">Notes changed</span>${A.notes ? `<span class="meta">Before: ${esc(A.notes)}</span>` : ''}<span class="meta chg">${B.notes ? `Now: ${esc(B.notes)}` : 'Notes removed'}</span></span></div>` : ''}`;
   const go = () => replaceHash(`#/package/${id}/compare/${$('#va').value}/${$('#vb').value}`);
   $('#va').onchange = go; $('#vb').onchange = go;
@@ -2430,18 +2428,17 @@ function renderVdiff(view, { id, a, b }) {
     if (!btn) {}
     else if (i >= 0) { P.items[i].qty += d; if (P.items[i].qty <= 0) P.items.splice(i, 1); }
     else if (d > 0) { const src = A.items.find((x) => x.id === lid); P.items.push(src ? { ...clone(src), qty: 1 } : { id: lid, qty: 1 }); }
-    touchPkg(P); CMP_EDITED = id;
+    touchPkg(P);
     const y = window.scrollY;
     render();
     window.scrollTo(0, y);
   };
-  const dn = $('[data-ddone]'); if (dn) dn.onclick = () => { CMP_EDITED = ''; location.hash = `#/package/${id}`; };
   $('#vswap').onclick = () => replaceHash(`#/package/${id}/compare/${b}/${a}`);
   view.querySelectorAll('[data-dsave]').forEach((ds) => { ds.onclick = async () => {
     const label = await askText({ title: `Save the draft as v${nextVerN(P)}`, value: '', placeholder: 'Add optional note', ok: 'Save', anchor: ds });
     if (label === null) return;
-    const v = saveVersion(P, label); toast(`Saved version ${v.n}`); CMP_EDITED = id;
-    replaceHash(`#/package/${id}/compare/${a}/${v.n}`);
+    const v = saveVersion(P, label); toast(`Saved version ${v.n}`);
+    location.hash = `#/package/${id}`; // saved: back to the package
   }; });
 }
 
