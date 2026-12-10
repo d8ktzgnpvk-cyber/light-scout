@@ -2256,9 +2256,7 @@ function renderPackage(view, { id }) {
 
   async function saveVer(e) {
     if (!isDirty(PKG)) { toast(`No changes since v${baseVer(PKG).n}`); return; }
-    const label = await askText({ title: `Save the draft as v${nextVerN(PKG)}`, value: '', placeholder: 'Add optional note', ok: 'Save', anchor: e?.currentTarget, hint: 'A frozen copy you can come back to, compare or send.' });
-    if (label === null) return;
-    const v = saveVersion(PKG, label); toast(`Saved version ${v.n}`); refreshVers();
+    const v = saveVersion(PKG); toast(`Saved version ${v.n}`); refreshVers();
   }
   // Empty the list being edited (lights and their accessories, plus the package's own accessories).
   // Saved versions and the notes stay, so a saved version can be loaded back.
@@ -2444,9 +2442,7 @@ function renderVdiff(view, { id, a, b }) {
   };
   $('#vswap').onclick = () => replaceHash(`#/package/${id}/compare/${b}/${a}`);
   view.querySelectorAll('[data-dsave]').forEach((ds) => { ds.onclick = async () => {
-    const label = await askText({ title: `Save the draft as v${nextVerN(P)}`, value: '', placeholder: 'Add optional note', ok: 'Save', anchor: ds });
-    if (label === null) return;
-    const v = saveVersion(P, label); toast(`Saved version ${v.n}`);
+    const v = saveVersion(P); toast(`Saved version ${v.n}`);
     location.hash = `#/package/${id}`; // saved: back to the package
   }; });
 }
