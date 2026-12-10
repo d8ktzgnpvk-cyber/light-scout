@@ -1685,8 +1685,8 @@ function renderCphoto(view) {
     <div class="pinhead">
     <nav class="crumbs" aria-label="Location"><a href="#/compare">Compare</a><span>›</span><b aria-current="page">Photometrics</b></nav>
     <div class="cmphead"><h1>${PHOTO_ICON.replace('class="ico"', 'class="ico h1ico"')}Compare photometrics</h1></div>
-    <div class="box" id="expoBox">${expoControls()}</div>
     </div>
+    <div class="box" id="expoBox">${expoControls()}</div>
     ${diffBoxHtml(dStops)}
     <div class="section"><h2>Side by side${dStops ? ' <span class="dtot sm">with modifiers</span>' : ''}</h2>
     <div class="pinhead pin2">${cmpHeadHtml('cphoto', cols.length, `<tr><th class="rl"><span class="lw">Tap a configuration to change it</span><span class="ln">Tap a setup to change it</span></th>
@@ -2093,7 +2093,7 @@ let VFAN = false;
 // Package header (pinned): Clear list · Compare next to Switch, and one compact Draft line under the name.
 function pkgActsHtml(P) {
   const vs = P.versions, lv = lastVer(P);
-  return `${P.items.length || P.acc?.length ? '<button class="btn small ghost clearbtn" data-vclear>Clear list</button>' : ''}${vs.length ? `<button class="btn small ghost" data-vcmp="${isDirty(P) ? 'now' : lv.n}">Compare</button>` : ''}`;
+  return `${P.items.length || P.acc?.length ? '<button class="btn small ghost clearbtn" data-vclear>Clear<span class="wl"> list</span></button>' : ''}${vs.length ? `<button class="btn small ghost" data-vcmp="${isDirty(P) ? 'now' : lv.n}">Compare</button>` : ''}`;
 }
 function draftBarHtml(P) {
   const vs = P.versions, dirty = isDirty(P), lv = lastVer(P);
@@ -2992,7 +2992,7 @@ function accKind(a) {
   if (a.type === 'Softbox') return /octa/i.test(a.name) ? 'Octa' : /strip/i.test(a.name) ? 'Strip' : 'Softbox';
   return a.type || 'Part';
 }
-const FIT_CHIPS = [['made', 'Made for it'], ['own', 'Same brand'], ['fits', 'Compatible'], ['chain', 'With ring / adapter']];
+const FIT_CHIPS = [['made', 'Made for it', 'Made for'], ['own', 'Same brand'], ['fits', 'Compatible', 'Fits'], ['chain', 'With ring / adapter', '+ Adapter']];
 const axHash = (lid, pid) => `#/accessories${lid || pid ? `/${lid || '-'}` : ''}${pid ? `/${pid}` : ''}`;
 const axPkg = () => (AX.pid ? pkgById(AX.pid) : activePkg());
 const axItem = () => { const p = axPkg(); return p && AX.lid ? p.items.find((x) => x.id === AX.lid) : null; };
@@ -3069,8 +3069,8 @@ function axTileHtml({ r, members }) {
       : `<span class="accstep add"><button type="button" data-ax="inc" aria-label="Add ${esc(a.name)}"${r.hot ? ' disabled' : ''}>+</button></span>`}</div>
   </div>`;
 }
-const axChips = (g, opts, on, lab = '', off = [], more = '') => (opts.length ? `<div class="axrow${g === 'kind' ? ' sub' : ''}">${lab ? `<span class="axlab">${lab}</span>` : ''}<div class="axchips" data-g="${g}">${opts.map(([v, t]) => { const dim = off.includes(v) && !on.includes(v);
-  return `<button type="button" class="chip${on.includes(v) ? ' on' : ''}${dim ? ' dim' : ''}" data-ax="chip" data-v="${esc(v)}"${dim ? ' disabled' : ''}>${esc(t)}</button>`; }).join('')}${more}</div></div>` : '');
+const axChips = (g, opts, on, lab = '', off = [], more = '') => (opts.length ? `<div class="axrow${g === 'kind' ? ' sub' : ''} ax-${g}">${lab ? `<span class="axlab">${lab}</span>` : ''}<div class="axchips" data-g="${g}">${opts.map(([v, t, short]) => { const dim = off.includes(v) && !on.includes(v);
+  return `<button type="button" class="chip${on.includes(v) ? ' on' : ''}${dim ? ' dim' : ''}" data-ax="chip" data-v="${esc(v)}"${dim ? ' disabled' : ''}>${short && short !== t ? `<span class="wl">${esc(t)}</span><span class="wn">${esc(short)}</span>` : esc(t)}</button>`; }).join('')}${more}</div></div>` : '');
 const AX_BRANDS_SHOWN = 8; // the Brand row shows this many until "More" is tapped
 // Grids, cloths and parts made for one item (what the add-ons sheet offers after it's picked).
 const addonsFor = (aid, l) => ACCS.filter((x) => isAddon(x) && x.for.includes(aid) && (!l || !heatWhy(x, l)));
@@ -3129,7 +3129,7 @@ function axListHtml() {
   if (!l) { const m = {}; secs.forEach((s) => { if (m[s.k]) m[s.k].list.push(...s.list); else m[s.k] = s; }); secs.length = 0; secs.push(...Object.values(m).sort((x, y) => x.k - y.k)); }
   const body = secs.map((s) => { if (left <= 0) return ''; const list = s.list.slice(0, left); left -= list.length;
     return `<section class="axsec"><h3>${esc(s.title)} <span class="faint">(${s.list.length})</span></h3><div class="axgrid">${list.map(axTileHtml).join('')}</div></section>`; }).join('');
-  return { filt: `${l ? axChips('fit', FIT_CHIPS.map(([v, t]) => [v, v === 'own' ? `${l.brand}` : t]), AX.fit, 'Fit') : ''}
+  return { filt: `${l ? axChips('fit', FIT_CHIPS.map(([v, t, sh]) => [v, v === 'own' ? `${l.brand}` : t, sh]), AX.fit, 'Fit') : ''}
     ${axChips('grp', grps.map((g) => [g, g]), AX.grp, 'Type', grpOff)}
     ${axChips('kind', kinds.map((k) => [k, k]), AX.kind)}
     ${axChips('brand', bShown.map((b) => [b, b]), AX.brand, 'Brand', brandOff, bMore)}

@@ -1623,3 +1623,18 @@ body.gated #view { max-width: 420px; margin: 0 auto; padding-top: 6vh; }
   .cmphwrap .cphoto .colhead .faint { display: none; }
   .cmphwrap .cphoto th, .cmphwrap .cphoto td { padding-top: 7px; padding-bottom: 7px; }
 }
+
+/* Short labels on phones: .wl = wide text, .wn = narrow text */
+.wn { display: none; }
+@media (max-width: 619px) {
+  .wl { display: none; }
+  .wn { display: inline; }
+  /* Package: Clear · Compare · Switch stay on the name's row */
+  .pkgnamerow { flex-wrap: nowrap; padding-bottom: 0; }
+  .pkgnamerow .pkgname.big { flex: 1 1 auto; font-size: 24px; }
+  .pkacts { flex: none; gap: 4px; }
+  .pkacts .btn { flex: none; padding: 6px 9px; font-size: 13px; }
+  /* Accessories: the Fit row stays on one line */
+  .axrow.ax-fit .axchips { flex-wrap: nowrap; gap: 5px; }
+  .axrow.ax-fit .chip { font-size: 12.5px; padding: 5px 9px; white-space: nowrap; max-width: 104px; overflow: hidden; text-overflow: ellipsis; }
+}
