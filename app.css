@@ -1736,3 +1736,10 @@ body.gated #view { max-width: 420px; margin: 0 auto; padding-top: 6vh; }
 /* Spread version cards: "Delete all previous versions" under them */
 .vdelold { display: block; margin: 2px 2px 0; font-size: 12.5px; color: var(--warn); }
 .vdelold[hidden] { display: none; }
+/* Small heart: favorite an accessory wherever it's listed */
+.favbtn.mini { position: static; width: 22px; height: 22px; flex: none; display: inline-grid; place-items: center; vertical-align: middle; margin-left: 2px; }
+.favbtn.mini svg { width: 13px; height: 13px; stroke-width: 2.2; }
+.axnl { display: flex; align-items: center; gap: 2px; min-width: 0; }
+.axnl .axn, .axnl b { min-width: 0; }
+.accrow .favbtn.mini { margin: 0 4px 0 -2px; }
+.axsec.axfavs h3 { color: #ff6b81; }
