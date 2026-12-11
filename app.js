@@ -3558,7 +3558,7 @@ function renderAccs(view, r) {
   const dest = `<div class="axdest">Adds to ${l ? `<b>${esc(l.model)}</b> in ` : ''}${P ? `<b>${esc(fullTitle(P))}</b>` : 'a package you pick when saving'}${l ? '' : ' · <span class="faint">not assigned to a light</span>'}</div>`;
   const AL = axListHtml();
   view.innerHTML = `
-    ${l ? `${backBtn()}<div class="axhero"><a class="axhi" href="#/light/${l.id}"><img src="${esc(imgOf(l.id))}" alt=""></a><div class="axht">
+    ${l ? `<div class="pinhead lback">${backBtn()}</div><div class="axhero"><a class="axhi" href="#/light/${l.id}"><img src="${esc(imgOf(l.id))}" alt=""></a><div class="axht">
         <div class="brand">${esc(l.brand)}</div><h1>${esc(l.model)}${lenTag(l)}</h1>
         <div class="axmeta">${esc(fmtW(l.powerW))} ${esc(l.source)} · ${esc(FORM[l.form])}${l.mount.length ? ` · ${esc(l.mount.join(', '))}` : ''}</div>
         <div class="axbtns"><button type="button" class="btn small ghost" data-ax="pick">Change light</button><div class="bigpk axpk" data-pkl="${l.id}">${pkCellHtml(l.id, 'Add to package')}</div><span class="axpkl">in <b>${esc(activePkg() ? pkgTitle(activePkg()) : 'package')}</b></span></div></div></div>

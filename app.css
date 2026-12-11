@@ -2012,3 +2012,6 @@ body.gated #view { max-width: 420px; margin: 0 auto; padding-top: 6vh; }
   .pkhdr #ptop .vrow.dbar.dirty > small { display: none; }
   .pkhdr #ptop .vdbtns .btn { min-height: 34px; font-size: 13px; }
 }
+
+/* v278 Accessories for a light: the back link stays pinned, the search + filters sit right under it. */
+.pinhead.lback + .axhero + .pinhead.axhead { top: calc(var(--hdr-h, 56px) + var(--pin1-h, 0px)); z-index: 21; }
