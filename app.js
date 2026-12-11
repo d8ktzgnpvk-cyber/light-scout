@@ -2980,28 +2980,41 @@ const copyText = async (txt, msg) => {
 const pdfName = (p, n) => `${(fullTitle(p) || 'Light package').replace(/ · /g, ' - ').replace(/[\\/:*?"<>|]+/g, '-').trim()}${n ? ` v${n}` : ''}.pdf`;
 
 // PDF accessory lines, grouped like the package list: each main piece, then its add-ons / ring under it.
+// Full brand + name on every line: the rental house looks each one up in its own inventory.
 const accPdf = (it, l) => accBlocks([...accTally(it)], l).flatMap((b) => [b.main, ...b.kids].map(([aid, n], k) => {
-  const a = accById[aid]; return { t: `${n > 1 ? `${n}× ` : ''}${k > 0 ? kidName(a, accById[b.main[0]]) : accBrandName(a)}`, kid: k > 0, ty: k > 0 ? (isAddon(a) ? 'Add-on' : 'Needed') : '' }; }));
+  const a = accById[aid]; return { q: n, t: accBrandName(a), kid: k > 0, ty: k > 0 ? (isAddon(a) ? 'Add-on' : 'Needed') : '' }; }));
+// Every accessory in the package once, with its total across all lights (and loose ones).
+const accTotals = (p) => { const m = new Map(); [...p.items.filter((it) => byId[it.id]), { acc: p.acc || [] }].forEach((it) => accTally(it).forEach((n, a) => m.set(a, (m.get(a) || 0) + n)));
+  return [...m].map(([a, n]) => ({ q: n, t: accBrandName(accById[a]) })); };
 function pkgPdfDoc(p, n) {
   const date = new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+  const lights = p.items.filter((it) => byId[it.id]);
+  const fx = lights.reduce((t, it) => t + it.qty, 0), tot = accTotals(p), nAcc = tot.reduce((t, x) => t + x.q, 0);
+  const watts = lights.reduce((t, it) => t + (it.batt && byId[it.id].battery ? 0 : drawW(byId[it.id]) * it.qty), 0);
+  const amps = lights.reduce((t, it) => t + (it.batt && byId[it.id].battery ? 0 : ampsOf(byId[it.id]) * it.qty), 0);
+  const loose = accPdf({ acc: p.acc || [] }, null);
   return {
+    kicker: 'LIGHTING ORDER · REQUEST FOR QUOTE',
     title: fullTitle(p) || 'Light package',
     subtitle: `${n ? `Version ${n} · ` : ''}Prepared ${date}`,
+    runhead: `${fullTitle(p) || 'Light package'}${n ? ` · v${n}` : ''}`,
+    summary: [[String(fx), `fixture${fx === 1 ? '' : 's'}`], [String(nAcc), `accessor${nAcc === 1 ? 'y' : 'ies'}`], ...(watts ? [[fmtW(watts), `total draw · ${Math.round(amps)} A`]] : [])],
     stats: [],
     alerts: [],
     // Same groups as the package list: LED, HMI, Tungsten, then accessories not on a light.
     items: srcGroups(p.items).flatMap(([lab, g]) => { const u = g.reduce((s, [it]) => s + it.qty, 0); return [{ group: lab, count: `${u} unit${u === 1 ? '' : 's'}` }, ...g.map(([it]) => {
       const l = byId[it.id];
-      const acc = accPdf(it, l);
-      const power = it.batt && l.battery ? 'on battery' : `${fmtW(drawW(l))} · ${ampsOf(l).toFixed(1)} A each`;
+      const power = it.batt && l.battery ? 'on battery' : `${fmtW(drawW(l))} each`;
       return {
         img: imgOf(l.id),
-        title: `${it.qty}× ${l.brand} ${nameTxt(l)}${l.subtitle ? ` (${l.subtitle})` : ''}`,
+        qty: it.qty,
+        title: `${l.brand} ${nameTxt(l)}${l.subtitle ? ` (${l.subtitle})` : ''}`,
         meta: [`${colorName(l)} ${cctStr(l)} · ${power}`],
-        acc,
+        acc: accPdf(it, l),
         lines: it.note ? [`Note: ${it.note}`] : [],
       };
-    })]; }).concat(looseList(p).length ? [{ group: 'Accessories' }, { loose: true, title: 'Not assigned to a light', meta: [], acc: accPdf({ acc: p.acc || [] }, null), lines: [] }] : []),
+    })]; }).concat(loose.length ? [{ group: 'Accessories', count: 'not assigned to a light' }, { loose: true, acc: loose, lines: [] }] : [])
+      .concat(tot.length ? [{ group: 'Accessory totals', count: 'each item once, all lights combined' }, ...tot.map((x) => ({ tot: true, qty: x.q, title: x.t }))] : []),
     details: projDetails(projById(projOf(p))),
     notes: p.notes,
     link: shareUrl(p, n),
@@ -3024,14 +3037,14 @@ function projPdfDoc(J, sel) {
     const d = pkgPdfDoc(p, nextVerN(p));
     items.push({ heading: `${pkgTitle(p)} · v${nextVerN(p)}`, lines: p.notes ? [`Notes: ${p.notes}`] : [] }, ...d.items);
   });
-  return { kicker: 'LIGHTING PACKAGES', title: projTitle(J), subtitle: `Prepared ${date}`, details: selDetails(J, sel), stats: [], alerts: [], items, notes: J.notes || '' };
+  return { kicker: 'LIGHTING ORDER · REQUEST FOR QUOTE', title: projTitle(J), runhead: projTitle(J), subtitle: `Prepared ${date}`, details: selDetails(J, sel), stats: [], alerts: [], items, notes: J.notes || '' };
 }
 function openProjShareSheet(J) {
   const title = projTitle(J);
   const name = `${title.replace(/[\\/:*?"<>|]+/g, '-').trim() || 'Project'}.pdf`;
   const PS = projShareable(J), DET = projDetails(J);
   // Everything is ticked to start with; the PDF and text follow the ticks.
-  const sel = { pkgs: new Set(PS.map((p) => p.id)), det: new Set(DET.map(([k]) => k)), photos: true, contact: hasContact(), prod: prodRows(J).length > 0 };
+  const sel = { pkgs: new Set(PS.map((p) => p.id)), det: new Set(DET.map(([k]) => k)), photos: false, contact: hasContact(), prod: prodRows(J).length > 0 };
   let text = '', pdfFile = null, pdfReady = null, gen = 0;
   const rebuild = () => {
     const extra = [...(sel.prod ? prodRows(J) : []), ...(sel.contact ? contactRows() : [])];
@@ -3050,7 +3063,7 @@ function openProjShareSheet(J) {
     <div class="shpick">
       ${PS.length ? `<div class="shgrp"><h4>Packages</h4>${PS.map((p) => tick('pkg', p.id, pkgTitle(p), `v${nextVerN(p)} · ${pkgFixtures(p)} fixture${pkgFixtures(p) === 1 ? '' : 's'}`)).join('')}</div>` : ''}
       ${DET.length ? `<div class="shgrp"><h4>Production details</h4>${DET.map(([k, v]) => tick('det', k, k, String(v).replace(/\n+/g, ', '))).join('')}</div>` : ''}
-      <div class="shgrp"><h4>PDF</h4>${tick('photos', '1', 'Photo thumbnails', 'A small picture of each light')}</div>
+      <div class="shgrp"><h4>PDF</h4><label class="shck"><input type="checkbox" data-ck="photos" value="1"><span><b>Photo thumbnails</b><small>A small picture of each light</small></span></label></div>
       <div class="shgrp"><h4>Contact</h4>${prodCk(J)}${contactCk()}</div>
     </div>
     <button class="sopt" data-s="pdf"><span class="sic">PDF</span><span><b>Send as PDF</b><small>The ticked packages and notes. Messages, Mail, AirDrop or Files.</small></span></button>
@@ -3118,7 +3131,7 @@ async function viewPdf(p) {
   document.addEventListener('keydown', onKey);
   el.querySelector('#pvclose').onclick = close;
   try {
-    const blob = await PkgPDF.build(d);
+    const blob = await PkgPDF.build({ ...d, noPhotos: true }); // same default as the share sheet
     if (!el.isConnected) return;
     url = URL.createObjectURL(blob);
     const save = el.querySelector('#pvsave'); save.href = url; save.download = pdfName(p, n); save.hidden = false;
@@ -3135,7 +3148,7 @@ function openShareSheet(p) {
   // once the share goes through; who it went to can't be read from the share sheet, so that's optional to add.
   const n = nextVerN(p), lv = baseVer(p), title = fullTitle(p);
   const name = pdfName(p, n), J = projById(projOf(p));
-  let withContact = hasContact(), withProd = prodRows(J).length > 0, photos = true, text = '', url = '';
+  let withContact = hasContact(), withProd = prodRows(J).length > 0, photos = false, text = '', url = '';
   // Other packages in the same project can go out together: this one is ticked, the rest start unticked.
   // Just this one ticked = the single-package send (with a link); anything else = a project-style send.
   const PS = J ? [p, ...projShareable(J).filter((x) => x !== p)] : [p];
@@ -3168,7 +3181,7 @@ function openShareSheet(p) {
     <p class="hint sharever" id="shver"></p>
     ${PS.length > 1 ? `<div class="shpick"><div class="shgrp"><h4>Packages in ${esc(projTitle(J))}</h4>${PS.map((x) => `<label class="shck"><input type="checkbox" data-pk="${x.id}"${x === p ? ' checked' : ''}><span><b>${esc(pkgTitle(x))}${x === p ? ' <span class="faint">· this one</span>' : ''}</b><small>v${nextVerN(x)} · ${pkgFixtures(x)} fixture${pkgFixtures(x) === 1 ? '' : 's'}</small></span></label>`).join('')}</div></div>` : ''}
     <div class="shopts">
-      <label class="shck"><input type="checkbox" id="shphotos" checked><span><b>Photo thumbnails in the PDF</b></span></label>
+      <label class="shck"><input type="checkbox" id="shphotos"><span><b>Photo thumbnails in the PDF</b></span></label>
       ${prodCk(J)}
       ${contactCk()}
     </div>

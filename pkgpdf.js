@@ -75,7 +75,7 @@
   const n = (v) => +v.toFixed(2);
 
   async function build(doc) {
-    const photos = await Promise.all(doc.items.map((it) => (it.heading || it.group || it.loose || doc.noPhotos ? null : photoJpeg(it.img))));
+    const photos = await Promise.all(doc.items.map((it) => (it.heading || it.group || it.loose || it.tot || doc.noPhotos ? null : photoJpeg(it.img))));
     const pages = []; let ops, y, annots;
     const newPage = () => { ops = []; annots = []; pages.push({ ops, annots }); y = H - M; };
     const text = (str, x, yy, size, { bold = false, color = '1b1c1f' } = {}) =>
@@ -84,41 +84,65 @@
     const ensure = (h) => { if (y - h < M + 24) newPage(); };
     newPage();
 
+    // ── Layout: a request-for-quote order sheet. Quantities in one right-aligned column, full item names,
+    //    black text on white with thin rules (it gets printed, faxed and copied into quoting systems).
+    const INK = '17181b', SOFT = '55585f', FAINT = '8a8d94', RULE = 'd9dadf', HAIR = 'ececf0';
+    const QX = M + 26;           // right edge of the quantity column
+    const IX = M + 38;           // where item names start
+    const pic = doc.noPhotos ? 0 : 30, NX = IX + (pic ? pic + 10 : 0);
+    const GROUP_INK = { LED: '2f9a58', HMI: '2d8ac0', Tungsten: 'b8651f', Accessories: 'd08a10', 'Accessory totals': '6b6e76' };
+    const hline = (x1, x2, yy, color = RULE, w = 0.6) => ops.push(`${rgb(color)} RG ${w} w ${n(x1)} ${n(yy)} m ${n(x2)} ${n(yy)} l S`);
+    const qtyText = (q, yy, size, bold) => { const s = String(q); text(s, QX - widthOf(s, size, bold), yy, size, { bold, color: INK }); };
+    const colHead = () => {
+      text('QTY', QX - widthOf('QTY', 7.5, true), y, 7.5, { bold: true, color: FAINT });
+      text('ITEM', IX, y, 7.5, { bold: true, color: FAINT });
+      y -= 6; hline(M, W - M, y, INK, 0.8); y -= 2;
+    };
+    // Room left on this page; a new page repeats the running header and the column labels.
+    const ensure2 = (h, withCols = true) => { if (y - h < M + 28) { newPage(); runHead(); if (withCols) { colHead(); y -= 14; } } };
+    function runHead() {
+      if (pages.length < 2) return;
+      text(doc.runhead || doc.title, M, y - 2, 8.5, { bold: true, color: SOFT });
+      y -= 10; hline(M, W - M, y, RULE); y -= 18;
+    }
+
     // Header
-    rect(0, H - 6, W, 6, 'ffb43c');
-    text(doc.kicker || 'LIGHT PACKAGE', M, y - 10, 9, { bold: true, color: 'b87400' });
-    y -= 36;
-    for (const line of wrap(doc.title, 22, true, W - 2 * M)) { text(line, M, y, 22, { bold: true }); y -= 26; }
-    if (doc.subtitle) { text(doc.subtitle, M, y + 4, 10, { color: '6b6e76' }); y -= 14; }
+    rect(0, H - 5, W, 5, 'ffb43c');
+    text(doc.kicker || 'LIGHT PACKAGE', M, y - 8, 8.5, { bold: true, color: 'a86a00' });
+    y -= 32;
+    for (const line of wrap(doc.title, 21, true, W - 2 * M)) { text(line, M, y, 21, { bold: true, color: INK }); y -= 25; }
+    if (doc.subtitle) { text(doc.subtitle, M, y + 5, 10, { color: SOFT }); y -= 12; }
     y -= 10;
 
-    // Production details: label / value rows in a light box
+    // Quote details: label / value pairs in two columns (dates, pickup / delivery, PO, who gets the quote)
     if (doc.details?.length) {
-      const lw = 118, vw = W - 2 * M - lw - 24;
-      const rows = doc.details.map(([k, v]) => [k, wrap(String(v), 10, false, vw)]);
-      const h = rows.reduce((t, [, vl]) => t + vl.length * 13 + 3, 0) + 14;
-      ensure(h + 10);
-      rect(M, y - h, W - 2 * M, h, 'f6f6f8', 'e2e3e8');
-      let yy = y - 17;
-      rows.forEach(([k, vl]) => {
-        text(k.toUpperCase(), M + 12, yy, 8, { bold: true, color: '6b6e76' });
-        vl.forEach((l, j) => text(l, M + 12 + lw, yy - j * 13, 10, { bold: j === 0 && /date|company/i.test(k) }));
-        yy -= vl.length * 13 + 3;
+      const colW = (W - 2 * M - 20) / 2, rows = [];
+      for (let i = 0; i < doc.details.length; i += 2) rows.push(doc.details.slice(i, i + 2));
+      hline(M, W - M, y, RULE); y -= 14;
+      rows.forEach((pair) => {
+        const cells = pair.map(([k, v]) => [k, wrap(String(v), 10.5, false, colW)]);
+        const h = Math.max(...cells.map(([, vl]) => vl.length)) * 13 + 12;
+        cells.forEach(([k, vl], c) => {
+          const x = M + c * (colW + 20);
+          text(k.toUpperCase(), x, y, 7.5, { bold: true, color: FAINT });
+          vl.forEach((l, j) => text(l, x, y - 12 - j * 13, 10.5, { color: INK }));
+        });
+        y -= h + 6;
       });
-      y -= h + 14;
+      y += 4;
     }
 
-    // Stat boxes
-    if (doc.stats?.length) {
-      const gap = 8, bw = (W - 2 * M - gap * (doc.stats.length - 1)) / doc.stats.length, bh = 50;
-      doc.stats.forEach(([big, small], i) => {
-        const x = M + i * (bw + gap);
-        rect(x, y - bh, bw, bh, 'f6f6f8', 'e2e3e8');
-        text(big, x + 10, y - 22, 16, { bold: true });
-        wrap(small, 8.5, false, bw - 20).slice(0, 2).forEach((l, j) => text(l, x + 10, y - 35 - j * 10, 8.5, { color: '6b6e76' }));
+    // Summary line: what the house sizes the quote from
+    if (doc.summary?.length) {
+      hline(M, W - M, y, RULE); y -= 20;
+      let x = M;
+      doc.summary.forEach(([big, small], i) => {
+        if (i) { text('·', x, y, 12, { color: FAINT }); x += 12; }
+        text(big, x, y, 13, { bold: true, color: INK }); x += widthOf(big, 13, true) + 4;
+        text(small, x, y, 10, { color: SOFT }); x += widthOf(small, 10, false) + 10;
       });
-      y -= bh + 12;
-    }
+      y -= 12; hline(M, W - M, y, RULE); y -= 22;
+    } else y -= 6;
 
     // Alerts
     for (const a of doc.alerts || []) {
@@ -128,94 +152,113 @@
       lines.forEach((l, i) => text(l, M + 10, y - 16 - i * 12, 9.5, { color: a.kind === 'warn' ? '8a2a1c' : '6b4a00' }));
       y -= h + 6;
     }
-    y -= 8;
 
     // Items
-    const img = doc.noPhotos ? 0 : 58, tx = doc.noPhotos ? M : M + img + 14, tw = W - M - tx;
     const xobjs = [];
-    if (!doc.items[0]?.heading && !doc.items[0]?.group) { text('FIXTURES', M, y, 9, { bold: true, color: '6b6e76' }); y -= 10; }
-    doc.items.forEach((it, i) => {
-      if (it.heading) { // section heading (e.g. one package within a project)
-        const hl = wrap(it.heading, 14, true, W - 2 * M), nl = (it.lines || []).flatMap((m) => wrap(m, 9.5, false, W - 2 * M));
-        ensure(40 + hl.length * 17 + nl.length * 12.5 + 70);
-        if (i) y -= 14;
-        hl.forEach((l) => { text(l, M, y - 4, 14, { bold: true, color: 'b87400' }); y -= 17; });
-        nl.forEach((l) => { text(l, M, y - 4, 9.5, { color: '5c5f66' }); y -= 12.5; });
-        y -= 8; return;
-      }
-      if (it.group) { // source band (LED / HMI / Tungsten / Accessories), tinted like the package list
-        const c = GROUP_COLORS[it.group] || GROUP_COLORS.Other, bh = 22;
-        ensure(bh + 80);
-        if (i && !doc.items[i - 1].heading) y -= 6;
-        rect(M, y - bh, W - 2 * M, bh, c[0]);
-        ops.push(`${rgb(c[1])} rg ${n(M)} ${n(y - bh)} 3.5 ${bh} re f`);
-        text(it.group.toUpperCase(), M + 12, y - 15, 9.5, { bold: true, color: c[2] });
-        if (it.count) text(it.count, W - M - 10 - it.count.length * 5.4, y - 15, 9.5, { bold: true, color: c[2] });
-        y -= bh; return;
-      }
-      const titleL = wrap(it.title, 12.5, true, tw);
-      const metaL = (it.meta || []).flatMap((m) => wrap(m, 9.5, false, tw));
-      const lineL = (it.lines || []).flatMap((m) => wrap(m, 9.5, false, tw));
-      // Accessories added to this light: one per line, bold on a tinted band so they stand out.
-      // Each entry is a string (older callers) or { t, kid, ty }: add-ons and rings sit indented under their
-      // accessory with a connector, like the package list. Lines keep which entry they came from.
-      const KID = 20;
-      const accE = (it.acc || []).map((m) => (typeof m === 'string' ? { t: m } : m));
-      const accL = accE.flatMap((e, ei) => wrap(e.kid ? `${e.t}${e.ty ? ` · ${e.ty}` : ''}` : `+ ${e.t}`, 9.5, !e.kid, tw - 12 - (e.kid ? KID : 0))
-        .map((s, li) => ({ s, e, ei, first: li === 0 })));
-      const accH = accL.length ? accL.length * 12.5 + 8 : 0;
-      const h = Math.max(img, titleL.length * 15 + (metaL.length + lineL.length) * 12.5 + accH) + (doc.noPhotos ? 10 : 16);
-      ensure(h);
-      ops.push(`${rgb('e2e3e8')} RG 0.6 w ${M} ${n(y)} m ${W - M} ${n(y)} l S`);
-      const top = y - 8;
-      if (photos[i]) {
-        const name = 'Im' + i; xobjs.push({ name, ...photos[i] });
-        ops.push(`q ${img} 0 0 ${img} ${M} ${n(top - img)} cm /${name} Do Q`);
-      } else if (img && !it.loose) rect(M, top - img, img, img, 'f1f1f3');
-      let yy = top - 12;
-      titleL.forEach((l) => { text(l, tx, yy, 12.5, { bold: true }); yy -= 15; });
-      metaL.forEach((l) => { text(l, tx, yy, 9.5, { color: '5c5f66' }); yy -= 12.5; });
-      if (accL.length) {
-        rect(tx, yy - accH + 12.5 - 2, W - M - tx, accH - 2, 'fff3d6');
-        ops.push(`${rgb('f0a020')} rg ${n(tx)} ${n(yy - accH + 12.5 - 2)} 2 ${n(accH - 2)} re f`);
-        yy -= 2;
-        accL.forEach(({ s, e, ei, first }, k) => {
-          if (e.kid && first) { // connector: down from the line above, then across to this add-on
-            const x = tx + 14, top = yy + 12.5 - 3, mid = yy + 3, prevKid = k > 0 && accL[k - 1].e.kid;
-            ops.push(`${rgb('e0a040')} RG 0.9 w ${n(x)} ${n(prevKid ? top + 5 : top)} m ${n(x)} ${n(mid)} l ${n(x + 8)} ${n(mid)} l S`);
-          }
-          text(s, tx + 8 + (e.kid ? KID : 0), yy, 9.5, e.kid ? { color: '7a4a00' } : { bold: true, color: '7a4a00' }); yy -= 12.5;
-        });
-        yy -= 6;
-      }
-      lineL.forEach((l) => { text(l, tx, yy, 9.5, { color: '1b1c1f' }); yy -= 12.5; });
-      y -= h;
+    const accRows = (acc) => (acc || []).map((m) => (typeof m === 'string' ? { t: m, q: '' } : m)).map((e) => {
+      const ind = e.kid ? 30 : 14, w = W - M - (NX + ind);
+      return { e, ind, lines: wrap(e.kid && e.ty ? `${e.t}` : e.t, e.kid ? 10 : 10.5, false, w) };
     });
-    ops.push(`${rgb('e2e3e8')} RG 0.6 w ${M} ${n(y)} m ${W - M} ${n(y)} l S`);
-    y -= 18;
+    const accH = (rows) => rows.reduce((t, r) => t + r.lines.length * 13 + 2, 0);
+    colHead();
+    doc.items.forEach((it, i) => {
+      if (it.heading) { // one package within a project
+        const hl = wrap(it.heading, 14, true, W - 2 * M), nl = (it.lines || []).flatMap((m) => wrap(m, 9.5, false, W - 2 * M));
+        ensure2(40 + hl.length * 17 + nl.length * 12.5 + 70, false);
+        if (i) y -= 16;
+        hl.forEach((l) => { text(l, M, y - 4, 14, { bold: true, color: INK }); y -= 17; });
+        nl.forEach((l) => { text(l, M, y - 4, 9.5, { color: SOFT }); y -= 12.5; });
+        y -= 10; colHead(); return;
+      }
+      if (it.group) { // LED / HMI / Tungsten / Accessories: a bold label with a short coloured tick, count on the right
+        ensure2(22 + 40);
+        y -= i && !doc.items[i - 1].heading ? 14 : 12;
+        rect(M, y - 4, 3, 13, GROUP_INK[it.group] || '6b6e76');
+        text(it.group.toUpperCase(), M + 10, y, 9.5, { bold: true, color: INK });
+        if (it.count) text(it.count, W - M - widthOf(it.count, 9, false), y, 9, { color: SOFT });
+        y -= 7; hline(M, W - M, y, RULE); y -= 15;
+        return;
+      }
+      if (it.tot) { // accessory totals: qty + full name, one line each
+        const tl = wrap(it.title, 10.5, false, W - M - IX);
+        ensure2(tl.length * 13 + 4);
+        qtyText(it.qty, y, 10.5, true);
+        tl.forEach((l) => { text(l, IX, y, 10.5, { color: INK }); y -= 13; });
+        y -= 3; hline(IX, W - M, y + 9, HAIR, 0.5);
+        return;
+      }
+      const rows = accRows(it.acc);
+      if (it.loose) { // accessories not on a light: just the accessory rows
+        rows.forEach((r) => {
+          ensure2(r.lines.length * 13 + 2);
+          if (r.e.q !== '') qtyText(r.e.q, y, 10.5, false);
+          r.lines.forEach((l) => { text(l, IX, y, 10.5, { color: INK }); y -= 13; });
+          y -= 2;
+        });
+        y -= 6; return;
+      }
+      const titleL = wrap(it.title, 12, true, W - M - NX);
+      const metaL = (it.meta || []).flatMap((m) => wrap(m, 9.5, false, W - M - NX));
+      const lineL = (it.lines || []).flatMap((m) => wrap(m, 9.5, false, W - M - NX));
+      const headH = Math.max(pic, titleL.length * 14.5 + metaL.length * 12);
+      const h = headH + 6 + accH(rows) + lineL.length * 12 + 10;
+      // Keep a light with its accessories when it fits on one page; long ones may run on.
+      ensure2(Math.min(h, H - 2 * M - 120));
+      const top = y;
+      qtyText(it.qty, y, 13, true);
+      if (pic && photos[i]) {
+        const name = 'Im' + i; xobjs.push({ name, ...photos[i] });
+        ops.push(`q ${pic} 0 0 ${pic} ${IX} ${n(top + 10 - pic)} cm /${name} Do Q`);
+      }
+      let yy = y;
+      titleL.forEach((l) => { text(l, NX, yy, 12, { bold: true, color: INK }); yy -= 14.5; });
+      metaL.forEach((l) => { text(l, NX, yy + 1, 9.5, { color: SOFT }); yy -= 12; });
+      y = Math.min(yy, top - pic + 4) - 4;
+      rows.forEach((r, k) => {
+        ensure2(r.lines.length * 13 + 2);
+        const x = NX + r.ind;
+        if (r.e.q !== '') qtyText(r.e.q, y, 10.5, false);
+        if (r.e.kid) { // connector from the accessory above
+          const cx = NX + 20, prevKid = k > 0 && rows[k - 1].e.kid;
+          ops.push(`${rgb('b9bcc4')} RG 0.8 w ${n(cx)} ${n(y + (prevKid ? 12 : 9))} m ${n(cx)} ${n(y + 3)} l ${n(cx + 6)} ${n(y + 3)} l S`);
+        } else text('+', NX + 3, y, 10.5, { bold: true, color: FAINT });
+        r.lines.forEach((l, j) => {
+          text(l, x, y, r.e.kid ? 10 : 10.5, { color: INK });
+          if (j === r.lines.length - 1 && r.e.kid && r.e.ty) text(`  ${r.e.ty}`, x + widthOf(l, 10, false), y, 8.5, { color: FAINT });
+          y -= 13;
+        });
+        y -= 2;
+      });
+      lineL.forEach((l) => { text(l, NX, y, 9.5, { color: SOFT }); y -= 12; });
+      y -= 6; hline(IX, W - M, y + 8, HAIR, 0.5); y -= 4;
+    });
+    y -= 10;
 
     // Notes
     if (doc.notes) {
       const lines = wrap(doc.notes, 10.5, false, W - 2 * M);
-      ensure(30 + Math.min(lines.length, 6) * 14);
-      text('NOTES', M, y, 9, { bold: true, color: '6b6e76' }); y -= 16;
-      lines.forEach((l) => { ensure(14); text(l, M, y, 10.5); y -= 14; });
+      ensure2(30 + Math.min(lines.length, 6) * 14, false);
+      text('NOTES', M, y, 8.5, { bold: true, color: SOFT }); y -= 6; hline(M, W - M, y, RULE); y -= 14;
+      lines.forEach((l) => { ensure2(14, false); text(l, M, y, 10.5, { color: INK }); y -= 14; });
       y -= 10;
     }
 
-    // Link back into the app
-    if (doc.link) {
-      ensure(30);
-      const label = doc.linkText || 'Open this package in Light Scout';
-      text(label, M, y, 10.5, { bold: true, color: '1a5fd0' });
-      const lw = widthOf(label, 10.5, true);
-      ops.push(`${rgb('1a5fd0')} RG 0.6 w ${M} ${n(y - 2)} m ${n(M + lw)} ${n(y - 2)} l S`);
-      annots.push({ rect: [M, y - 4, M + lw, y + 11], uri: doc.link });
-      y -= 20;
-    }
+    // Footers: source note on the left, page x of y on the right
+    pages.forEach((p, i) => {
+      const pg = `Page ${i + 1} of ${pages.length}`;
+      p.ops.push(`${rgb(RULE)} RG 0.5 w ${M} 34 m ${W - M} 34 l S`);
+      p.ops.push(`BT /F1 7.5 Tf ${rgb(FAINT)} rg ${M} 22 Td ${pdfStr('Light Scout · specs from manufacturer data', false)} Tj ET`);
+      p.ops.push(`BT /F2 8 Tf ${rgb(SOFT)} rg ${n(W - M - widthOf(pg, 8, true))} 22 Td ${pdfStr(pg, true)} Tj ET`);
+      // The link back into the app sits in the last page's footer, so it never gets a page of its own.
+      if (doc.link && i === pages.length - 1) {
+        const label = doc.linkText || 'Open this package in Light Scout', lx = M + widthOf('Light Scout · specs from manufacturer data', 7.5, false) + 14;
+        p.ops.push(`BT /F1 7.5 Tf ${rgb('1a5fd0')} rg ${n(lx)} 22 Td ${pdfStr(label, false)} Tj ET`);
+        const lw = widthOf(label, 7.5, false);
+        p.ops.push(`${rgb('1a5fd0')} RG 0.4 w ${n(lx)} 20.5 m ${n(lx + lw)} 20.5 l S`);
+        p.annots.push({ rect: [lx, 18, lx + lw, 30], uri: doc.link });
+      }
+    });
 
-    // Footers
-    pages.forEach((p, i) => p.ops.push(`BT /F1 8 Tf ${rgb('9a9ca3')} rg ${M} 24 Td ${pdfStr(`Light Scout · page ${i + 1} of ${pages.length} · specs from manufacturer data, verify with your rental house`, false)} Tj ET`));
 
     // ---- serialise ----
     const enc = new TextEncoder();
