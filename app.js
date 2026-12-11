@@ -81,6 +81,7 @@ PKGS.favs = PKGS.favs || loadArr('ls.favs').filter((id) => byId[id]).map((id) =>
 PKGS.goneFav = PKGS.goneFav || [];
 let FAVS = new Set(PKGS.favs.map((f) => f.id));
 function toggleFav(id) {
+  tick();
   const now = Date.now(), i = PKGS.favs.findIndex((f) => f.id === id);
   if (i >= 0) { PKGS.favs.splice(i, 1); PKGS.goneFav.push({ id, updated: now }); FAVS.delete(id); }
   else { PKGS.favs.push({ id, created: now, updated: now }); PKGS.goneFav = PKGS.goneFav.filter((g) => g.id !== id); FAVS.add(id); }
@@ -375,8 +376,9 @@ function cctBar(l, ref) { // log-scale range bar 1,000–20,000K; the reference 
 /* A light tap instead of a pop-up when something is added or removed: a short vibration where the
    browser allows it (Android), the iOS 18 switch-checkbox haptic on iPhone, and a very quiet click. */
 let tickAudio, tickSwitch;
-// Account › Preferences can turn the haptic and the click off (both on unless switched off).
-const hapticsOn = () => SET.haptics !== false, soundOn = () => SET.sound !== false;
+// Account › Preferences: the haptic and the click on every add to or removal from a list.
+// Haptics on unless switched off; sound off unless switched on.
+const hapticsOn = () => SET.haptics !== false, soundOn = () => SET.sound === true;
 function tick() {
   if (hapticsOn()) try { if (navigator.vibrate) navigator.vibrate(8); } catch {}
   if (hapticsOn()) try {
@@ -408,7 +410,7 @@ function toggleCmp(id) {
   if (i >= 0) CMP.splice(i, 1);
   else if (CMP.length >= MAX_CMP) { toast(`Compare holds ${MAX_CMP} lights`); return false; }
   else CMP.push(id);
-  save('ls.cmp', CMP); syncChrome(); return true;
+  tick(); save('ls.cmp', CMP); syncChrome(); return true;
 }
 const savePkgs = (quiet = false) => { save('ls.pkgs', PKGS); syncChrome(); if (!quiet) syncSoon(); };
 const touchPkg = (p) => { p.updated = Date.now(); savePkgs(); };
@@ -2316,7 +2318,7 @@ function renderPackage(view, { id }) {
     const sel = `.pitem[data-idx="${idx}"] [data-pact="${act}"]${b.dataset.acc ? `[data-acc="${b.dataset.acc}"]` : ''}`;
     const y0 = b.getBoundingClientRect().top;
     const hold = () => { const n = view.querySelector(sel) || view.querySelector(`.pitem[data-idx="${idx}"]`); if (n) { const d = n.getBoundingClientRect().top - y0; if (Math.abs(d) > 0.5) window.scrollBy(0, d); } };
-    if (/^(inc|dec|rm|accinc|accdec|accrm)$/.test(act)) tick();
+    if (/^(inc|dec|rm|accinc|accdec|accrm|addparts)$/.test(act)) tick();
     if (act === 'inc') it.qty++;
     else if (act === 'dec') { if (it.qty > 1) it.qty--; else { PKG.items.splice(idx, 1); } }
     else if (act === 'rm') PKG.items.splice(idx, 1);
@@ -2362,7 +2364,7 @@ function renderPackage(view, { id }) {
   async function clearList() {
     const n = pkgFixtures(PKG), saved = PKG.versions.length;
     if (!await askConfirm({ title: `Clear ${pkgTitle(PKG)}?`, body: `Removes ${n === 1 ? 'the 1 fixture and its' : `all ${n} fixtures and their`} accessories from the list. ${saved ? 'Saved versions stay, so you can load one back.' : "There's no saved version, so this can't be undone."}`, ok: 'Clear list', danger: true })) return;
-    PKG.items = []; PKG.acc = []; CLEARED.add(PKG.id);
+    tick(); PKG.items = []; PKG.acc = []; CLEARED.add(PKG.id);
     savePkg(); renderPackage(view, { id }); toast(`Cleared ${pkgTitle(PKG)}`);
   }
   // Throw away the draft's changes since the newest version.
@@ -3346,7 +3348,7 @@ function renderAccs(view, r) {
         if (!AX.sheet && !isAddon(accById[aid]) && addonsFor(aid, l).length) AX.sheet = aid; } } // first pick: offer its add-ons right away
       else if (d && --d.n <= 0) AX.draft.splice(AX.draft.indexOf(d), 1);
       refresh();
-    } else if (k === 'pinc' || k === 'pdec') { e.preventDefault(); stepAcc(AX.lid, aid, k === 'pinc' ? 1 : -1); tick(); refresh();
+    } else if (k === 'pinc' || k === 'pdec') { e.preventDefault(); stepAcc(AX.lid, aid, k === 'pinc' ? 1 : -1); refresh();
     } else if (k === 'size') { AX.famSel[b.dataset.fam] = aid; refresh(); }
     else if (k === 'chip') {
       const g = b.closest('[data-g]').dataset.g, arr = AX[g], v = b.dataset.v, i = arr.indexOf(v);
@@ -3370,7 +3372,7 @@ function renderAccs(view, r) {
     } else if (k === 'open') { AX.open = !AX.open; refresh(); }
     else if (k === 'sheetx') { AX.sheet = null; refresh(); }
     else if (k === 'addons') { AX.sheet = aid; refresh(); }
-    else if (k === 'rmd') { AX.draft = AX.draft.filter((d) => d.aid !== aid); if (!AX.draft.length) AX.open = false; refresh(); }
+    else if (k === 'rmd') { tick(); AX.draft = AX.draft.filter((d) => d.aid !== aid); if (!AX.draft.length) AX.open = false; refresh(); }
     else if (k === 'cancel') axLeave();
     else if (k === 'save') {
       if (!draftCount()) { axLeave(); return; }
@@ -3414,7 +3416,7 @@ document.addEventListener('click', (e) => {
   } else if (act === 'pkinc' || act === 'pkdec') {
     e.preventDefault(); stepPkg(id, act === 'pkinc' ? 1 : -1);
   } else if (act === 'cmp-clear') {
-    CMP = []; save('ls.cmp', CMP); if (currentRoute().name === 'compare') render(); else syncChrome();
+    tick(); CMP = []; save('ls.cmp', CMP); if (currentRoute().name === 'compare') render(); else syncChrome();
   } else if (act === 'cmp-set') {
     CMP = b.dataset.ids.split(',').filter((x) => byId[x]).slice(0, MAX_CMP); save('ls.cmp', CMP); location.hash = '#/compare';
   } else if (act === 'cmp-rm') {
