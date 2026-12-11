@@ -2654,7 +2654,7 @@ const profileHtml = () => `<h2 class="acct-sub">Contact details</h2>
 // Preferences on the Account page (units used to sit in the top bar).
 const prefsHtml = () => `<h2 class="acct-sub">Preferences</h2>
   <div class="box acctbox"><div class="acctrow prefrow"><span class="faint">Units</span><span class="seg"><button type="button" data-units="imp" class="${imp() ? 'on' : ''}">ft · lb</button><button type="button" data-units="met" class="${imp() ? '' : 'on'}">m · kg</button></span></div>
-    ${[['sound', 'Sound', soundOn()], ['haptics', 'Haptics', hapticsOn()]].map(([k, lab, on]) => `<div class="acctrow prefrow"><span class="faint">${lab}</span><span class="prefsw"><input type="checkbox" switch data-pref="${k}" aria-label="${lab}"${on ? ' checked' : ''}>${k === 'haptics' ? '<button type="button" class="btn small ghost" data-preftest>Test</button>' : ''}</span></div>`).join('')}
+    ${[['sound', 'Sound', soundOn()], ['haptics', 'Haptics', hapticsOn()]].map(([k, lab, on]) => `<div class="acctrow prefrow"><span class="faint">${lab}</span><span class="prefsw"><input type="checkbox" switch data-pref="${k}" aria-label="${lab}"${on ? ' checked' : ''}></span></div>`).join('')}
     <div class="acctrow prefrow"><span class="faint">Version</span><span class="faint" id="appver">…</span></div></div>`;
 const wirePrefs = (view) => {
   view.querySelectorAll('[data-units]').forEach((b) => { b.onclick = () => { SET.units = b.dataset.units; save('ls.set', SET); view.querySelectorAll('[data-units]').forEach((x) => x.classList.toggle('on', x === b)); }; });
@@ -2663,7 +2663,6 @@ const wirePrefs = (view) => {
     SET[b.dataset.pref] = b.checked; save('ls.set', SET);
     if (b.checked && b.dataset.pref === 'sound') tick(); // a sample of the click
   }; });
-  view.querySelectorAll('[data-preftest]').forEach((b) => { b.onclick = () => { if (!hapticsOn()) { toast('Haptics are off'); return; } tick(); toast('Haptic sent', true); }; });
   const av = view.querySelector('#appver');
   if (av) (window.caches ? caches.keys() : Promise.resolve([])).then((ks) => { const v = ks.map((k) => (k.match(/^ls-v(\d+)/) || [])[1]).filter(Boolean).sort((a, b) => b - a)[0]; av.textContent = v ? `v${v}` : 'not installed'; }).catch(() => { av.textContent = '—'; });
 };
