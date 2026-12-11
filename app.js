@@ -1911,22 +1911,33 @@ const prodCk = (J) => { const r = prodRows(J); return r.length
   : `<label class="shck off"><input type="checkbox" disabled><span><b>Include production contact</b><small>Add one in the project's Production details</small></span></label>`; };
 const detailsText = (d) => d.map(([k, v]) => `${k}: ${String(v).replace(/\n+/g, ', ')}`);
 
+// Plain text can't carry formatting, so a heading is drawn in Unicode bold sans letters with a
+// combining underline under each one. Mail and Messages show it bold and underlined.
+const boldLine = (t) => [...t].map((ch) => {
+  const c = ch.codePointAt(0);
+  const b = c >= 65 && c <= 90 ? String.fromCodePoint(0x1D5D4 + c - 65) : c >= 97 && c <= 122 ? String.fromCodePoint(0x1D5EE + c - 97)
+    : c >= 48 && c <= 57 ? String.fromCodePoint(0x1D7EC + c - 48) : ch;
+  return ch === ' ' ? ch : `${b}\u0332`;
+}).join('');
 function pkgText(p, n, extra = []) {
   const head = p.id ? fullTitle(p) : p.name;
   const lines = [`LIGHT PACKAGE${head ? ` — ${head}` : ''}${n ? ` (v${n})` : ''}`];
   const det = p.details || (p.id ? projDetails(projById(projOf(p))) : []);
   const all = [...(p.noDetails ? [] : det), ...extra];
   if (all.length) lines.push(...detailsText(all));
-  srcGroups(p.items).forEach(([lab, g]) => { lines.push('', `${lab.toUpperCase()}:`); g.forEach(([it]) => {
+  // Email / text body: a bullet per light, its accessories one level in, and each one's add-ons and
+  // rings one level further. Indents are em spaces, which mail apps keep (plain spaces can collapse).
+  const L0 = '\u2003', IN = L0 + '\u2003\u2003', IN2 = IN + '\u2003\u2003';
+  const accName = ([aid, n]) => `${n > 1 ? `${n}× ` : ''}${accBrandName(accById[aid])}`;
+  srcGroups(p.items).forEach(([lab, g]) => { lines.push('', boldLine(lab.toUpperCase()), ''); g.forEach(([it]) => {
     const l = byId[it.id];
-    lines.push(`${it.qty}× ${l.brand} ${nameTxt(l)}${l.subtitle ? ` (${l.subtitle})` : ''} — ${it.batt && l.battery ? 'battery' : `AC ${fmtW(drawW(l))} ea`}`);
-    const acc = accList(it);
-    if (acc.length) lines.push(`   + ${acc.join(', ')}`);
-    if (it.note) lines.push(`   Note: ${it.note}`);
+    lines.push(`${L0}• ${it.qty}× ${l.brand} ${nameTxt(l)}${l.subtitle ? ` (${l.subtitle})` : ''} — ${it.batt && l.battery ? 'battery' : `AC ${fmtW(drawW(l))} each`}`);
+    accBlocks([...accTally(it)], l).forEach((b) => { lines.push(`${IN}◦ ${accName(b.main)}`); b.kids.forEach((k) => lines.push(`${IN2}▪ ${accName(k)}`)); });
+    if (it.note) lines.push(`${IN}Note: ${it.note}`);
   }); });
-  const loose = looseList(p);
-  if (loose.length) lines.push('', 'ACCESSORIES:', ...loose.map((x) => `+ ${x}`));
-  if (p.notes) lines.push('', p.notes);
+  const loose = [...accTally({ acc: p.acc || [] })];
+  if (loose.length) lines.push('', boldLine('ACCESSORIES'), '', ...loose.map((x) => `${L0}• ${accName(x)}`));
+  if (p.notes) lines.push('', boldLine('NOTES'), '', ...p.notes.split('\n').map((x) => (x.trim() ? `${L0}${x}` : x)));
   return lines.join('\n');
 }
 
@@ -2381,8 +2392,8 @@ function renderPackage(view, { id }) {
   // The package on screen is always the one lights and accessories are added to.
   if (PKG && activePkg() !== PKG) { setActivePkg(PKG); toast(`Adding lights to ${fullTitle(PKG)}`); }
   view.innerHTML = `
-    <div class="pinhead">
-      ${crumbsHtml(PKG)}
+    <div class="pinhead pkcrumb">${crumbsHtml(PKG)}</div>
+    <div class="pinhead pin2 pkhead">
       <div class="pkghero"><span class="pkglab">Package</span>
         <div class="pkgnamerow"><input class="pkgname big" id="pname" aria-label="Package name" placeholder="Package name (e.g. Main unit, 2nd unit, Stage 5)" value="${esc(PKG.name)}">
         <span class="pkacts"><span id="pacts">${pkgActsHtml(PKG)}</span><button type="button" class="btn small ghost pkswbtn" data-act="pkswitch" aria-label="Switch package" title="Switch package">Switch ▾</button></span></div></div>
@@ -3075,14 +3086,28 @@ function openShareSheet(p) {
   const n = nextVerN(p), lv = baseVer(p), title = fullTitle(p);
   const name = pdfName(p, n), J = projById(projOf(p));
   let withContact = hasContact(), withProd = prodRows(J).length > 0, photos = true, text = '', url = '';
+  // Other packages in the same project can go out together: this one is ticked, the rest start unticked.
+  // Just this one ticked = the single-package send (with a link); anything else = a project-style send.
+  const PS = J ? [p, ...projShareable(J).filter((x) => x !== p)] : [p];
+  const pick = new Set([p.id]);
+  const solo = () => pick.size === 1 && pick.has(p.id);
+  const multiSel = () => ({ pkgs: pick, det: new Set(projDetails(J).map(([k]) => k)) });
+  const projName = () => `${projTitle(J).replace(/[\\/:*?"<>|]+/g, '-').trim() || 'Project'}.pdf`;
+  const shTitle = () => (solo() ? title : projTitle(J));
   // Build the PDF as soon as the sheet opens, so tapping "PDF" can hand it to the share sheet immediately
   // (iOS only allows sharing while the tap is still "fresh").
   let pdfFile = null, pdfReady = null, gen = 0;
   const buildPdf = () => {
     const extra = [...(withProd ? prodRows(J) : []), ...(withContact ? contactRows() : [])];
-    text = pkgText(p, n, extra); url = shareUrl(p, n, extra);
-    const d = pkgPdfDoc(p, n); d.details = [...(d.details || []), ...extra]; d.link = url;
-    pdfFile = null; const g = ++gen; pdfReady = PkgPDF.build({ ...d, noPhotos: !photos }).then((blob) => { const f = new File([blob], name, { type: 'application/pdf' }); if (g === gen) pdfFile = f; return f; }); };
+    let d, fname;
+    if (solo()) {
+      text = pkgText(p, n, extra); url = shareUrl(p, n, extra);
+      d = pkgPdfDoc(p, n); d.details = [...(d.details || []), ...extra]; d.link = url; fname = name;
+    } else {
+      const sel = multiSel(); text = projText(J, sel, extra); url = '';
+      d = projPdfDoc(J, sel); d.details = [...(d.details || []), ...extra]; fname = projName();
+    }
+    pdfFile = null; const g = ++gen; pdfReady = PkgPDF.build({ ...d, noPhotos: !photos }).then((blob) => { const f = new File([blob], fname, { type: 'application/pdf' }); if (g === gen) pdfFile = f; return f; }); };
   buildPdf();
   const canShareFiles = (f) => !!(navigator.canShare && f && navigator.canShare({ files: [f] }));
 
@@ -3090,10 +3115,13 @@ function openShareSheet(p) {
   el.className = 'sheetwrap';
   el.innerHTML = `<div class="sheet" role="dialog" aria-label="Share package">
     <div class="sheethead"><b>Share package</b><button class="xbtn" data-s="close" aria-label="Close">×</button></div>
-    <p class="hint sharever">Sends <b>version ${n}</b>${lv && n !== lv.n ? ` (changed since v${lv.n})` : lv ? ' (no changes since it was saved)' : ''}. It's logged on the package when you send it.</p>
-    <label class="shck"><input type="checkbox" id="shphotos" checked><span><b>Photo thumbnails in the PDF</b><small>A small picture of each light</small></span></label>
-    ${prodCk(J)}
-    ${contactCk()}
+    <p class="hint sharever" id="shver"></p>
+    ${PS.length > 1 ? `<div class="shpick"><div class="shgrp"><h4>Packages in ${esc(projTitle(J))}</h4>${PS.map((x) => `<label class="shck"><input type="checkbox" data-pk="${x.id}"${x === p ? ' checked' : ''}><span><b>${esc(pkgTitle(x))}${x === p ? ' <span class="faint">· this one</span>' : ''}</b><small>v${nextVerN(x)} · ${pkgFixtures(x)} fixture${pkgFixtures(x) === 1 ? '' : 's'}</small></span></label>`).join('')}</div></div>` : ''}
+    <div class="shopts">
+      <label class="shck"><input type="checkbox" id="shphotos" checked><span><b>Photo thumbnails in the PDF</b></span></label>
+      ${prodCk(J)}
+      ${contactCk()}
+    </div>
     <button class="sopt" data-s="pdf"><span class="sic">PDF</span><span><b>Send as PDF</b><small>Spec sheet with power and notes. Messages, Mail, AirDrop or Files.</small></span></button>
     <button class="sopt" data-s="link"><span class="sic">🔗</span><span><b>Send as link</b><small>Opens this exact package in Light Scout on their phone.</small></span></button>
     <button class="sopt" data-s="text"><span class="sic">Aa</span><span><b>Send as text</b><small>Plain list that pastes into any message or email.</small></span></button>
@@ -3104,20 +3132,36 @@ function openShareSheet(p) {
   document.body.appendChild(el);
   requestAnimationFrame(() => el.classList.add('open'));
   el.querySelector('#shphotos').onchange = (e) => { photos = e.target.checked; buildPdf(); };
+  const verHint = () => {
+    el.querySelector('#shver').innerHTML = solo()
+      ? `Sends <b>version ${n}</b>${lv && n !== lv.n ? ` (changed since v${lv.n})` : lv ? ' (no changes since it was saved)' : ''}. It's logged on the package when you send it.`
+      : pick.size ? `Sends <b>${pick.size} package${pick.size === 1 ? '' : 's'}</b> in one PDF or text. Each is logged as sent. Links go one package at a time.` : 'Tick at least one package.';
+    el.querySelectorAll('[data-s="link"], [data-s="copylink"]').forEach((b) => { b.disabled = !solo(); });
+    el.querySelectorAll('[data-s="pdf"], [data-s="text"], [data-s="copytext"], [data-s="savepdf"]').forEach((b) => { b.disabled = !pick.size; });
+  };
+  verHint();
+  el.querySelectorAll('[data-pk]').forEach((c) => { c.onchange = () => { if (c.checked) pick.add(c.dataset.pk); else pick.delete(c.dataset.pk); verHint(); buildPdf(); }; });
   const cc = el.querySelector('#shcontact'); if (cc) cc.onchange = (e) => { withContact = e.target.checked; buildPdf(); };
   const pc = el.querySelector('#shprod'); if (pc) pc.onchange = (e) => { withProd = e.target.checked; buildPdf(); };
   const close = () => { el.classList.remove('open'); setTimeout(() => el.remove(), 200); };
+  const logIt = (how) => {
+    if (solo()) return logShare(p, how);
+    const ps = PS.filter((x) => pick.has(x.id));
+    ps.forEach((x) => { const v = saveVersion(x); x.shares.push({ at: Date.now(), how, v: v.n, to: '' }); x.updated = Date.now(); });
+    savePkgs(); toast(`Logged as sent: ${ps.length} package${ps.length === 1 ? '' : 's'}`);
+    if (currentRoute().name === 'pkgedit') { const y = window.scrollY; render(); window.scrollTo(0, y); }
+  };
   const share = async (data, how, fallback) => {
-    if (navigator.share) { try { await navigator.share(data); close(); logShare(p, how); } catch (e) { if (e.name !== 'AbortError') fallback(); } }
+    if (navigator.share) { try { await navigator.share(data); close(); logIt(how); } catch (e) { if (e.name !== 'AbortError') fallback(); } }
     else fallback();
   };
   const savePdf = async () => {
     await pdfReady;
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(pdfFile); a.download = name;
+    a.href = URL.createObjectURL(pdfFile); a.download = solo() ? name : projName();
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 60000);
-    close(); logShare(p, 'Saved PDF');
+    close(); logIt('Saved PDF');
   };
   el.onclick = async (e) => {
     if (e.target === el) return close();
@@ -3126,12 +3170,12 @@ function openShareSheet(p) {
     if (s === 'close') close();
     else if (s === 'pdf') {
       if (!pdfFile) { b.classList.add('busy'); await pdfReady; b.classList.remove('busy'); }
-      if (canShareFiles(pdfFile)) share({ files: [pdfFile], title }, 'PDF', savePdf);
+      if (canShareFiles(pdfFile)) share({ files: [pdfFile], title: shTitle() }, 'PDF', savePdf);
       else savePdf();
-    } else if (s === 'link') share({ title, text: `Light package: ${title} (v${n}) — open in Light Scout`, url }, 'Link', () => { copyText(url, 'Link copied'); close(); logShare(p, 'Copied link'); });
-    else if (s === 'text') share({ title, text }, 'Text', () => { copyText(text, 'Package text copied'); close(); logShare(p, 'Copied text'); });
-    else if (s === 'copytext') { copyText(text, 'Package text copied'); close(); logShare(p, 'Copied text'); }
-    else if (s === 'copylink') { copyText(url, 'Link copied'); close(); logShare(p, 'Copied link'); }
+    } else if (s === 'link') share({ title, text: `Light package: ${title} (v${n}) — open in Light Scout`, url }, 'Link', () => { copyText(url, 'Link copied'); close(); logIt('Copied link'); });
+    else if (s === 'text') share({ title: shTitle(), text }, 'Text', () => { copyText(text, 'Package text copied'); close(); logIt('Copied text'); });
+    else if (s === 'copytext') { copyText(text, 'Package text copied'); close(); logIt('Copied text'); }
+    else if (s === 'copylink') { copyText(url, 'Link copied'); close(); logIt('Copied link'); }
     else if (s === 'savepdf') savePdf();
   };
 }
