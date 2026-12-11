@@ -375,9 +375,11 @@ function cctBar(l, ref) { // log-scale range bar 1,000–20,000K; the reference 
 /* A light tap instead of a pop-up when something is added or removed: a short vibration where the
    browser allows it (Android), the iOS 18 switch-checkbox haptic on iPhone, and a very quiet click. */
 let tickAudio, tickSwitch;
+// Account › Preferences can turn the haptic and the click off (both on unless switched off).
+const hapticsOn = () => SET.haptics !== false, soundOn = () => SET.sound !== false;
 function tick() {
-  try { if (navigator.vibrate) navigator.vibrate(8); } catch {}
-  try {
+  if (hapticsOn()) try { if (navigator.vibrate) navigator.vibrate(8); } catch {}
+  if (hapticsOn()) try {
     if (!tickSwitch) {
       tickSwitch = document.createElement('label'); tickSwitch.setAttribute('aria-hidden', 'true');
       tickSwitch.style.cssText = 'position:fixed;left:-99px;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none';
@@ -385,7 +387,7 @@ function tick() {
     }
     tickSwitch.click();
   } catch {}
-  try {
+  if (soundOn()) try {
     const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
     tickAudio = tickAudio || new C(); if (tickAudio.state === 'suspended') tickAudio.resume();
     const t = tickAudio.currentTime, o = tickAudio.createOscillator(), g = tickAudio.createGain();
@@ -2650,8 +2652,16 @@ const profileHtml = () => `<h2 class="acct-sub">Contact details</h2>
   <div class="box acctbox profbox">${PROFILE_FIELDS.map(([k, lab, type, ac, ph]) => `<label class="acctrow"><span class="faint">${lab}</span><input data-prof="${k}" type="${type}" autocomplete="${ac}" placeholder="${esc(ph)}" value="${esc(PROFILE[k] || '')}"></label>`).join('')}</div>`;
 // Preferences on the Account page (units used to sit in the top bar).
 const prefsHtml = () => `<h2 class="acct-sub">Preferences</h2>
-  <div class="box acctbox"><div class="acctrow prefrow"><span class="faint">Units</span><span class="seg"><button type="button" data-units="imp" class="${imp() ? 'on' : ''}">ft · lb</button><button type="button" data-units="met" class="${imp() ? '' : 'on'}">m · kg</button></span></div></div>`;
-const wirePrefs = (view) => view.querySelectorAll('[data-units]').forEach((b) => { b.onclick = () => { SET.units = b.dataset.units; save('ls.set', SET); view.querySelectorAll('[data-units]').forEach((x) => x.classList.toggle('on', x === b)); }; });
+  <div class="box acctbox"><div class="acctrow prefrow"><span class="faint">Units</span><span class="seg"><button type="button" data-units="imp" class="${imp() ? 'on' : ''}">ft · lb</button><button type="button" data-units="met" class="${imp() ? '' : 'on'}">m · kg</button></span></div>
+    ${[['sound', 'Sound', soundOn()], ['haptics', 'Haptics', hapticsOn()]].map(([k, lab, on]) => `<div class="acctrow prefrow"><span class="faint">${lab}</span><span class="seg"><button type="button" data-pref="${k}" data-v="1" class="${on ? 'on' : ''}">On</button><button type="button" data-pref="${k}" data-v="0" class="${on ? '' : 'on'}">Off</button></span></div>`).join('')}</div>`;
+const wirePrefs = (view) => {
+  view.querySelectorAll('[data-units]').forEach((b) => { b.onclick = () => { SET.units = b.dataset.units; save('ls.set', SET); view.querySelectorAll('[data-units]').forEach((x) => x.classList.toggle('on', x === b)); }; });
+  view.querySelectorAll('[data-pref]').forEach((b) => { b.onclick = () => {
+    const k = b.dataset.pref; SET[k] = b.dataset.v === '1'; save('ls.set', SET);
+    view.querySelectorAll(`[data-pref="${k}"]`).forEach((x) => x.classList.toggle('on', x === b));
+    if (SET[k]) tick(); // a sample of what was just switched on
+  }; });
+};
 const wireProfile = (view) => view.querySelectorAll('[data-prof]').forEach((i) => { i.oninput = () => { PROFILE[i.dataset.prof] = i.value; save('ls.profile', PROFILE); }; });
 // Share-sheet checkbox: ticked when there are details to include.
 const contactCk = () => hasContact()
@@ -3426,7 +3436,7 @@ document.querySelector('.tabbar').addEventListener('click', (e) => {
   const cancel = () => { clearTimeout(timer); timer = 0; };
   tab.addEventListener('pointerdown', (e) => {
     longFired = false; sx = e.clientX; sy = e.clientY; cancel();
-    timer = setTimeout(() => { timer = 0; longFired = true; if (navigator.vibrate) navigator.vibrate(10); chooseActivePkg(); }, 450);
+    timer = setTimeout(() => { timer = 0; longFired = true; if (hapticsOn() && navigator.vibrate) navigator.vibrate(10); chooseActivePkg(); }, 450);
   });
   tab.addEventListener('pointermove', (e) => { if (timer && Math.hypot(e.clientX - sx, e.clientY - sy) > 10) cancel(); });
   ['pointerup', 'pointercancel', 'pointerleave'].forEach((ev) => tab.addEventListener(ev, cancel));
