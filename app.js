@@ -507,6 +507,14 @@ function restoreVersion(p, n) {
   const kept = isDirty(p) ? saveVersion(p, `Draft before restoring v${n}`) : null;
   loadVersion(p, n); return kept;
 }
+// Confirm, then copy version n into the draft (saving unsaved changes first) and go back to the package.
+async function askRestore(P, n) {
+  const dirty = isDirty(P), lv = P.versions[P.versions.length - 1];
+  if (!await askConfirm({ title: `Restore v${n} to the draft?`, body: `The draft becomes a copy of v${n}.${dirty ? ` Its current changes are saved first as v${topVerN(P) + 1}, so nothing is lost.` : ` v${lv.n} stays in the list of versions.`}`, ok: 'Restore' })) return;
+  tick(); const kept = restoreVersion(P, n);
+  toast(kept ? `Saved the draft as v${kept.n}, then restored v${n}` : `Restored v${n} to the draft`);
+  location.hash = `#/package/${P.id}`;
+}
 function logShare(p, how) {
   const v = saveVersion(p);
   p.shares.push({ at: Date.now(), how, v: v.n, to: '' }); touchPkg(p);
@@ -2166,15 +2174,17 @@ function versionsHtml(P) {
     return `<a class="vchip vsq${sn ? ' sent' : ''}" style="--i:${i};--s:${i}" href="#/package/${P.id}/v/${v.n}" data-vcard title="v${v.n} · ${esc(fmtWhen(v.at))}${v.label ? ` · ${esc(v.label)}` : ''}"><b>v${v.n}</b><small>${shortDate(v.at)}</small>${sn ? '<i>Sent</i>' : ''}<button type="button" class="vdel" data-vdel="${v.n}" aria-label="Delete version ${v.n}">${TRASH_ICO}</button></a>`; }).join('');
   return `<div class="vsec"><div class="vlist">
       <div class="vstrip${VFAN ? ' fanned' : ''}" id="vstrip"><div class="vdeck" style="--n:${n}">${cards}</div>${VFAN ? '' : `<span class="vhint">${n} version${n === 1 ? '' : 's'} · tap to spread</span>`}</div>
+      ${n > 1 ? `<button type="button" class="linkbtn vdelold" data-vdelold${VFAN ? '' : ' hidden'}>Delete all previous versions</button>` : ''}
     </div></div>`;
 }
 function setFan(on) {
   VFAN = on; const strip = $('#vstrip'); if (!strip) return;
   strip.classList.toggle('fanned', on); strip.querySelector('.vhint')?.toggleAttribute('hidden', on);
+  $('[data-vdelold]')?.toggleAttribute('hidden', !on);
   strip.scrollTo({ left: on ? strip.scrollWidth : 0, behavior: 'smooth' }); // spread: oldest on the left, newest in view
 }
 // A tap anywhere outside the fanned cards (including the empty strip beside them) stacks them again.
-document.addEventListener('click', (e) => { const s = $('#vstrip'); if (VFAN && s && !s.contains(e.target)) setFan(false); }, true);
+document.addEventListener('click', (e) => { const s = $('#vstrip'); if (VFAN && s && !s.contains(e.target) && !e.target.closest('[data-vdelold]')) setFan(false); }, true);
 function sentHtml(P) {
   const shares = P.shares.map((s, i) => ({ ...s, i })).reverse();
   return shares.length ? `<div class="section sentlog"><h3>Sent</h3>${shares.map((s) => `<div class="sentrow"><span>${P.versions.some((v) => v.n === s.v) ? `<a href="#/package/${P.id}/v/${s.v}"><b>v${s.v}</b></a>` : `<b class="faint">v${s.v}</b> <span class="faint">(deleted)</span>`} · ${esc(s.how)} · ${fmtWhen(s.at)}</span>${s.to ? `<span class="faint">to ${esc(s.to)}</span>` : ''}</div>`).join('')}</div>` : '';
@@ -2195,6 +2205,15 @@ async function pickCompare(P, base) {
 function wireStrip(root, P, rerender) {
   root.querySelectorAll('[data-vcmp]').forEach((b) => { b.onclick = () => pickCompare(P, b.dataset.vcmp); });
   const strip = root.querySelector('#vstrip'); if (!strip) return;
+  // Spread: one button clears out every version but the newest.
+  const old = root.querySelector('[data-vdelold]');
+  if (old) old.onclick = async () => {
+    const lv = P.versions[P.versions.length - 1], gone = P.versions.filter((v) => v !== lv), sent = gone.filter((v) => sentOf(P, v.n).length).length;
+    const list = gone.length === 1 ? `v${gone[0].n}` : `${gone.length} versions (v${gone[0].n}–v${gone[gone.length - 1].n})`;
+    if (!await askConfirm({ title: `Delete ${list}?`, body: `Keeps v${lv.n}, the newest, and the draft.${sent ? ' Sent ones stay listed in the Sent log, marked deleted.' : ''} This can't be undone.`, ok: 'Delete', danger: true })) return;
+    tick(); P.versions = [lv]; touchPkg(P); toast(`Deleted ${gone.length} version${gone.length === 1 ? '' : 's'}`);
+    VFAN = false; const y = window.scrollY; rerender(); window.scrollTo(0, y);
+  };
   // Stacked: a tap spreads the cards. Spread: a tap on a card opens it, its trash can deletes it.
   strip.onclick = async (e) => {
     if (!VFAN) { e.preventDefault(); setFan(true); return; }
@@ -2416,13 +2435,7 @@ function renderVersion(view, { id, n }) {
     ${V.notes ? `<div class="section"><h2>Notes</h2><div class="box"><div class="note" style="white-space:pre-wrap">${esc(V.notes)}</div></div></div>` : ''}
     <button type="button" class="linkbtn vdelbtn" data-vdel>Delete version ${V.n}</button>`;
   const rs = $('[data-vrestore]');
-  if (rs) rs.onclick = async () => {
-    const dirty = isDirty(P);
-    if (!await askConfirm({ title: `Restore v${n} to the draft?`, body: `The draft becomes a copy of v${n}.${dirty ? ` Its current changes are saved first as v${topVerN(P) + 1}, so nothing is lost.` : ` v${lv.n} stays in the list of versions.`}`, ok: 'Restore' })) return;
-    const kept = restoreVersion(P, n);
-    toast(kept ? `Saved the draft as v${kept.n}, then restored v${n}` : `Restored v${n} to the draft`);
-    location.hash = `#/package/${id}`;
-  };
+  if (rs) rs.onclick = () => askRestore(P, n);
   $('[data-vdel]').onclick = async () => {
     if (!await askConfirm({ title: `Delete version ${n}?`, body: `${sent.length ? 'It stays listed in the Sent log, marked deleted. ' : ''}The draft and other versions aren't changed. This can't be undone.`, ok: 'Delete', danger: true })) return;
     P.versions = P.versions.filter((v) => v.n !== n); touchPkg(P); toast(`Deleted v${n}`); replaceHash(`#/package/${id}`);
@@ -2498,12 +2511,18 @@ function renderVdiff(view, { id, a, b }) {
   const ta = sum(D, qa), tb = sum(D, qb);
   view.onclick = null;
   // Save sits in the pinned header, next to the title, while the draft has changes.
+  // Each side's picker carries a small button: a saved version can be restored to the draft; the draft side
+  // goes back to the package as it is. None when that version already is the draft.
+  const latest = vs[vs.length - 1]?.n, isDraftNow = (x) => !isDirty(P) && +x === latest;
+  const vsel = (sid, lab, x) => `<span class="vsel"><select id="${sid}" aria-label="${lab}">${opts(x)}</select>${x === 'now'
+    ? '<button type="button" class="vselbtn" data-vuse>Use current</button>'
+    : isDraftNow(x) ? '' : `<button type="button" class="vselbtn" data-vrest="${x}">Restore to draft</button>`}</span>`;
   const saveBtn = isDirty(P) ? `<button class="btn small savebtn" data-dsave>Save draft as v${nextVerN(P)}</button>` : '';
   view.innerHTML = `
     <div class="pinhead">
       ${backBtn()}
       <div class="vtitle"><div><h1 class="vpk">Compare versions</h1><div class="muted">${esc(fullTitle(P))}</div></div>${saveBtn}</div>
-      <div class="vpick"><select id="va" aria-label="From">${opts(a)}</select><button class="btn small ghost" id="vswap" aria-label="Swap">⇄</button><select id="vb" aria-label="To">${opts(b)}</select></div>
+      <div class="vpick">${vsel('va', 'From', a)}<button class="btn small ghost" id="vswap" aria-label="Swap">⇄</button>${vsel('vb', 'To', b)}</div>
     </div>
     ${changed.length || notesChanged || looseDiff ? '' : '<div class="dsum"><span>No differences</span></div>'}
     <div class="dtable${EDIT ? ' edit' : ''}">
@@ -2540,6 +2559,8 @@ function renderVdiff(view, { id, a, b }) {
     window.scrollTo(0, y);
   };
   $('#vswap').onclick = () => replaceHash(`#/package/${id}/compare/${b}/${a}`);
+  view.querySelectorAll('[data-vrest]').forEach((x) => { x.onclick = () => askRestore(P, +x.dataset.vrest); });
+  view.querySelectorAll('[data-vuse]').forEach((x) => { x.onclick = () => { location.hash = `#/package/${id}`; }; });
   view.querySelectorAll('[data-dsave]').forEach((ds) => { ds.onclick = async () => {
     tick(); const v = saveVersion(P); toast(`Saved version ${v.n}`);
     location.hash = `#/package/${id}`; // saved: back to the package
