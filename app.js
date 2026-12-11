@@ -9,7 +9,7 @@ const byId = Object.fromEntries(LIGHTS.map((l) => [l.id, l]));
 const accById = Object.fromEntries(ACCS.map((a) => [a.id, a]));
 const MAX_CMP = 6;
 // Accessories tab state (see the Accessories tab section): light, package, where to return, the draft of picks, filters.
-const AX = { lid: '', pid: '', ret: '', draft: [], addOpen: new Set(), q: '', fit: [], brand: [], grp: [], kind: [], heat: true, famSel: {}, limit: 60, open: false, cur: '#/accessories' };
+const AX = { lid: '', pid: '', ret: '', draft: [], addOpen: new Set(), src: {}, q: '', fit: [], brand: [], grp: [], kind: [], heat: true, famSel: {}, limit: 60, open: false, cur: '#/accessories' };
 const CMP_SRC = {}; // detail page: which source's closest comparison is showing, per light
 let CMP_OPEN = false; // detail page: closest comparison unfolded (folded by default, for this visit)
 const CIRCUIT_A = 16; // usable continuous amps on a 20A, 120V circuit (80% rule)
@@ -3143,10 +3143,14 @@ function axGroups(rows) {
   out.forEach((g) => { const sel = g.members.find((m) => m.a.id === AX.famSel[g.r.a.fam]) || g.members.find((m) => draftOf(m.a.id)); if (sel) g.r = sel; });
   return out;
 }
-function axTileHtml({ r, members }) {
+function axTileHtml({ r, members }, where = 'main') {
   const a = r.a, l = byId[AX.lid];
-  const n = l ? accCount(axItem(), a.id) : looseCount(axPkg(), a.id); // + / − change the package straight away
+  const inPkg = l ? accCount(axItem(), a.id) : looseCount(axPkg(), a.id); // + / − change the package straight away
+  // A favorite is listed twice (Favorites and its own section): only the copy you used shows the count in green;
+  // the other says how many are in, with a plain +.
+  const mine = (AX.src[a.id] || 'main') === where, n = mine ? inPkg : 0;
   const tags = [];
+  if (inPkg && !mine) tags.push(`<span class="axtag have">${inPkg} in package</span>`);
   if (l && r.tier === 3) { const pp = bestParts(a, l); if (pp.length) tags.push(`<span class="axtag need">+ ${esc(partsTxt(pp))}</span>`); }
   if (!l && a.needs) tags.push('<span class="axtag need">Needs a ring or adapter for the light</span>');
   if (r.hot) tags.push(`<span class="axtag hot">Too hot · ${esc(r.hot)}</span>`);
@@ -3220,7 +3224,7 @@ function axListHtml() {
   const groups = axGroups(rows);
   // Favorites (of what the filters show) float to the top; they stay in their own section below too.
   const favs = groups.filter((g) => g.members.some((m) => FAVS.has(m.a.id)));
-  const favSec = favs.length ? `<section class="axsec axfavs" data-sec="fav"><h3>Favorites <span class="faint">(${favs.length})</span></h3><div class="axgrid">${favs.map(axTileHtml).join('')}</div></section>` : '';
+  const favSec = favs.length ? `<section class="axsec axfavs" data-sec="fav"><h3>Favorites <span class="faint">(${favs.length})</span></h3><div class="axgrid">${favs.map((g) => axTileHtml(g, 'fav')).join('')}</div></section>` : '';
   let left = AX.limit;
   const secs = [];
   groups.forEach((g) => {
@@ -3231,7 +3235,7 @@ function axListHtml() {
   // Without a light, sections follow the kind order rather than the catalog order.
   if (!l) { const m = {}; secs.forEach((s) => { if (m[s.k]) m[s.k].list.push(...s.list); else m[s.k] = s; }); secs.length = 0; secs.push(...Object.values(m).sort((x, y) => x.k - y.k)); }
   const body = secs.map((s) => { if (left <= 0) return ''; const list = s.list.slice(0, left); left -= list.length;
-    return `<section class="axsec" data-sec="m${s.k}"><h3>${esc(s.title)} <span class="faint">(${s.list.length})</span></h3><div class="axgrid">${list.map(axTileHtml).join('')}</div></section>`; }).join('');
+    return `<section class="axsec" data-sec="m${s.k}"><h3>${esc(s.title)} <span class="faint">(${s.list.length})</span></h3><div class="axgrid">${list.map((g) => axTileHtml(g)).join('')}</div></section>`; }).join('');
   return { filt: `${l ? axChips('fit', FIT_CHIPS.map(([v, t, sh]) => [v, v === 'own' ? `${l.brand}` : t, sh]), AX.fit, 'Fit') : ''}
     ${axChips('grp', grps.map((g) => [g, g]), AX.grp, 'Type', grpOff)}
     ${axChips('kind', kinds.map((k) => [k, k]), AX.kind)}
@@ -3369,6 +3373,7 @@ function renderAccs(view, r) {
     if (k === 'inc' || k === 'dec') {
       e.preventDefault();
       const was = l ? accCount(axItem(), aid) : looseCount(axPkg(), aid);
+      const sec = b.closest('[data-sec]')?.dataset.sec; if (!b.closest('.axaddr') && sec && sec !== 'picked') AX.src[aid] = sec === 'fav' ? 'fav' : 'main';
       if (!axPkg()) { chooseActivePkg(); return; }
       stepAccTo(aid, AX.lid, k === 'inc' ? 1 : -1, AX.pid); // adds the ring / adapter it needs too
       if (k === 'inc' && !was && !isAddon(accById[aid]) && addonsFor(aid, l).length) AX.addOpen.add(aid); // first one: show its add-ons in the tile
