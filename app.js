@@ -600,8 +600,9 @@ function deletePkg(p) {
 const accCount = (it, aid) => (it?.acc || []).filter((x) => x === aid).length;
 function accTally(it) { const m = new Map(); (it?.acc || []).forEach((a) => { if (accById[a]) m.set(a, (m.get(a) || 0) + 1); }); return m; }
 function accRowsHtml(it, editable, brand = false) {
+  // editable: true = package page (− n + ×), 'light' = a light's own page (− n +, reaching 0 removes it), false = read-only count
   const t = [...accTally(it)]; if (!t.length) return '';
-  return `<div class="accrows">${t.map(([aid, n]) => { const a = accById[aid]; return `<div class="accrow"><a class="acclink" href="#/acc/${aid}"><img loading="lazy" src="${esc(imgOf(aid))}" alt=""><span class="accnm">${esc(accBrandName(a))}<span class="ty">${esc(a.type)}</span></span></a>${editable ? `<span class="stepper sm"><button data-pact="accdec" data-acc="${aid}" aria-label="One less ${esc(a.name)}">−</button><span>${n}</span><button data-pact="accinc" data-acc="${aid}" aria-label="One more ${esc(a.name)}">+</button></span><button class="xbtn" data-pact="accrm" data-acc="${aid}" aria-label="Remove ${esc(a.name)}">×</button>` : `<b class="accqty roq">${n}</b>`}</div>`; }).join('')}</div>`;
+  return `<div class="accrows">${t.map(([aid, n]) => { const a = accById[aid]; return `<div class="accrow"><a class="acclink" href="#/acc/${aid}"><img loading="lazy" src="${esc(imgOf(aid))}" alt=""><span class="accnm">${esc(accBrandName(a))}<span class="ty">${esc(a.type)}</span></span></a>${editable === 'light' ? `<span class="stepper sm"><button data-act="accdec" data-id="${it.id}" data-acc="${aid}" aria-label="One less ${esc(a.name)}">−</button><span>${n}</span><button data-act="accinc" data-id="${it.id}" data-acc="${aid}" aria-label="One more ${esc(a.name)}">+</button></span>` : editable ? `<span class="stepper sm"><button data-pact="accdec" data-acc="${aid}" aria-label="One less ${esc(a.name)}">−</button><span>${n}</span><button data-pact="accinc" data-acc="${aid}" aria-label="One more ${esc(a.name)}">+</button></span><button class="xbtn" data-pact="accrm" data-acc="${aid}" aria-label="Remove ${esc(a.name)}">×</button>` : `<b class="accqty roq">${n}</b>`}</div>`; }).join('')}</div>`;
 }
 // A loose accessory (not on a light) says whose it is, unless its name already starts with the brand.
 const accBrandName = (a) => (a.brand && !a.name.toLowerCase().startsWith(a.brand.toLowerCase()) ? `${a.brand} ${a.name}` : a.name);
@@ -683,7 +684,13 @@ function accPanelHtml(l) {
     <button type="button" class="acctoggle" data-act="accgo" data-id="${l.id}"><span>Accessories</span><i aria-hidden="true">›</i>${inPkg ? `<b class="accin">${inPkg} in package</b>` : ''}</button>
   </div>`;
 }
+// A light's page: the accessories already on this light in the active package, each with − n +.
+function inPkgAccHtml(lid) {
+  const it = activePkg()?.items.find((x) => x.id === lid);
+  return it && accTally(it).size ? `<div class="accinpkg"><div class="k">In ${esc(pkgTitle(activePkg()))}</div>${accRowsHtml(it, 'light')}</div>` : '';
+}
 function refreshAccPanel(id) {
+  const ip = document.getElementById('inpkgacc'); if (ip && currentRoute().name === 'detail' && currentRoute().id === id) ip.innerHTML = inPkgAccHtml(id);
   document.querySelectorAll(`.accpanel[data-accfor="${id}"]`).forEach((el) => { el.outerHTML = accPanelHtml(byId[id]); });
 }
 async function editLightNote(id) {
@@ -1340,7 +1347,7 @@ function renderDetail(view, { id }) {
 
     <div class="section"><h2>Accessories & modifiers (${accs.length})</h2><div class="box accsum">
       ${accs.length ? '' : '<div class="note">No dedicated modifiers in our list yet — universal ones are in the Accessories tab.</div>'}
-      ${(() => { const it = activePkg()?.items.find((x) => x.id === l.id); return it && accTally(it).size ? `<div class="accinpkg"><div class="k">In ${esc(pkgTitle(activePkg()))}</div>${accRowsHtml(it, false)}</div>` : ''; })()}
+      <div id="inpkgacc">${inPkgAccHtml(l.id)}</div>
       <div class="actions axacts">
         <div class="bigpk" data-pkl="${l.id}">${pkCellHtml(l.id, 'Add to package')}</div>
         <button type="button" class="btn ghost axgo" data-act="accgo" data-id="${l.id}">+ Accessories</button>
