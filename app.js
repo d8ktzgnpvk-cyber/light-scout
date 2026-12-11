@@ -184,6 +184,13 @@ function lenStr(l) {
 }
 const lenTxt = (l) => (l.lengthMm ? `${lenStr(l)} ${l.form === 'tube' ? 'tube' : 'bar'}` : '');
 const lenTag = (l) => (l.lengthMm ? ` <span class="len">${esc(lenTxt(l))}</span>` : '');
+// Package rows: a small colour-coded chip saying what an LED can do with colour. Nothing for HMI / tungsten.
+const cTag = (l) => {
+  if (l.source !== 'LED') return '';
+  const [cls, txt] = l.color === 'fullcolor' ? ['rgb', 'RGB'] : l.color === 'bicolor' ? ['bi', 'Bi-color']
+    : l.cctOpts && l.cctOpts.length > 1 ? ['fix', 'Single'] : (l.cct?.[1] ?? 5600) < 4500 ? ['warm', 'Warm'] : ['cool', 'Cool'];
+  return `<span class="ctag ${cls}" title="${esc(colorStr(l))}">${txt}</span>`;
+};
 const nameTxt = (l) => `${l.model}${l.lengthMm ? ` (${lenTxt(l)})` : ''}`;
 // Fixed-white fixtures sold in several CCTs (one per unit) carry cctOpts instead of being tunable.
 const colorName = (l) => (l.cctOpts ? 'Fixed white' : COLOR[l.color]);
@@ -1970,7 +1977,7 @@ function pkgItemHtml(it, idx, editable, pid = '') {
   const noteHtml = `<input class="pnote" data-pact="note" placeholder="Add note" value="${esc(it.note || '')}">`;
   if (!editable) {
     return `<div class="pitem"><a class="pi" href="#/light/${l.id}"><img src="${esc(imgOf(l.id))}" alt=""></a><div>
-      <div class="ronm"><span class="nm">${esc(l.model)}${lenTag(l)}</span><b class="roq">${it.qty}</b></div><div class="meta">${esc(l.brand)} · ${powerStr}</div>
+      <div class="ronm"><span class="nm">${esc(l.model)}${lenTag(l)}</span><b class="roq">${it.qty}</b></div><div class="meta">${cTag(l)}${esc(l.brand)} · ${powerStr}</div>
       ${accRowsHtml(it, false)}
       ${it.note ? `<div class="meta">Note: ${esc(it.note)}</div>` : ''}</div></div>`;
   }
@@ -1980,7 +1987,7 @@ function pkgItemHtml(it, idx, editable, pid = '') {
       <div class="top"><div class="nmrow"><span class="nmwrap"><a class="nm" href="#/light/${l.id}">${esc(l.model)}</a>${lenTag(l)}</span>
           <span class="stepper sm"><button data-pact="dec" aria-label="Fewer">−</button><span>${it.qty}</span><button data-pact="inc" aria-label="More">+</button></span></div>
         <button class="xbtn trashx" data-pact="rm" aria-label="Remove">${TRASH_ICO}</button></div>
-      <div class="meta">${esc(l.brand)} · ${esc(TIERS[l.tier].label)} · ${powerStr}</div>
+      <div class="meta">${cTag(l)}${esc(l.brand)} · ${esc(TIERS[l.tier].label)} · ${powerStr}</div>
       ${l.battery ? `<div class="row2"><span class="seg mini" aria-label="Power"><button data-pact="ac" class="${it.batt ? '' : 'on'}">AC</button><button data-pact="batt" class="${it.batt ? 'on' : ''}">Battery</button></span></div>` : ''}
     </div>
     ${chosen.length ? `<div class="chosen">${accRowsHtml(it, true)}</div>` : ''}

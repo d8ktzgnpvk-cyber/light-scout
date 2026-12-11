@@ -1825,3 +1825,11 @@ body.gated #view { max-width: 420px; margin: 0 auto; padding-top: 6vh; }
 .ptable .accblock .accrow.kid .acclink { font-weight: 500; }
 .ptable .accblock + .accrow { border-top: 0; }
 .ptable .accrows > .accblock:first-child { margin-top: 2px; }
+
+/* Package rows: colour-capability chip for LEDs */
+.ctag { display: inline-block; vertical-align: 1px; margin-right: 6px; padding: 0 6px; border-radius: 6px; font-size: 10px; font-weight: 700; line-height: 16px; letter-spacing: .02em; color: #111; }
+.ctag.cool { background: #9fd0ff; }
+.ctag.warm { background: #ffb866; }
+.ctag.fix { background: #e6e6e6; }
+.ctag.bi { background: linear-gradient(90deg, #ffb866, #9fd0ff); }
+.ctag.rgb { background: linear-gradient(90deg, #ff7a7a, #ffd36b, #7be38f, #7cc4ff, #c99bff); }
