@@ -26,6 +26,8 @@
     beam     native/standard beam description
     mount    accessory mount names (for compatibility), e.g. ['Bowens']
     control  list of control methods
+    pixels   independently controllable pixels / zones / cells, when the maker says the fixture has them:
+             a count where published, true where pixel control is stated without a count. Omitted otherwise.
     noise    loudest fan mode in dBA at 1 m, or null
     photo    [{c: config, d: metres, lux}]   — first entry flagged std:true is the as-shipped config
     tier     1–6 brightness tier (see app.js TIERS)
@@ -289,7 +291,7 @@ window.LIGHTS = [
     cct: [1800, 20000], cri: 95, tlci: 95, tm30: 95, gm: 'Full ±G', engine: 'BLAIR-CG',
     powerW: 1250, battery: null, ip: 'IP65',
     headKg: 18.65, boxKg: 0, beam: '35° bare · 95° flat diffuser', mount: ['NOVA 2x1'],
-    control: ['On-board', 'Sidus Link app', 'DMX/RDM', 'CRMX', 'Art-Net/sACN'], noise: 40,
+    pixels: 2, control: ['On-board', 'Sidus Link app', 'DMX/RDM', 'CRMX', 'Art-Net/sACN'], noise: 40,
     photo: [
       { c: 'Flat Diffuser', d: 3, lux: 5130, std: true },
       { c: 'No Modifier', d: 3, lux: 28380 },
@@ -304,7 +306,7 @@ window.LIGHTS = [
     cct: [1800, 20000], cri: 95, tlci: 95, tm30: 95, gm: 'Full ±G', engine: 'BLAIR',
     powerW: 800, battery: null, ip: 'IP65',
     headKg: 19.65, boxKg: 0, beam: '9° bare (hard, punchy) · 80° flat diffuser', mount: ['NOVA 2x1'],
-    control: ['On-board', 'Sidus Link app', 'DMX/RDM', 'CRMX', 'Art-Net/sACN'], noise: 40,
+    pixels: 4, control: ['On-board', 'Sidus Link app', 'DMX/RDM', 'CRMX', 'Art-Net/sACN'], noise: 40,
     photo: [
       { c: 'No Modifier (9°)', d: 5, lux: 29730, std: true },
       { c: 'Flat Diffuser', d: 5, lux: 935 },
@@ -333,7 +335,7 @@ window.LIGHTS = [
     cct: [2000, 10000], cri: 95, tlci: 98, tm30: 93, gm: '±G',
     lengthMm: 300, powerW: 9, battery: 'Internal battery (~2 hr), USB-C', ip: null,
     headKg: 0.39, boxKg: 0, beam: 'Pixel tube', mount: ['MT Pro'],
-    control: ['On-board', 'Sidus Link app', 'DMX/RDM', 'CRMX'], noise: 0,
+    pixels: 36, control: ['On-board', 'Sidus Link app', 'DMX/RDM', 'CRMX'], noise: 0,
     photo: [
       { c: 'Bare', d: 1, lux: 159, std: true },
     ],
@@ -346,7 +348,7 @@ window.LIGHTS = [
     cct: [2000, 10000], cri: 96, tlci: 98, tm30: 94, gm: '±G',
     lengthMm: 1204, powerW: 40, battery: 'Internal 59Wh battery (~80 min)', ip: 'IP20',
     headKg: null, boxKg: 0, beam: '120° pixel bar', mount: ['INFINIBAR rail'],
-    control: ['Sidus Link app', 'DMX/RDM', 'CRMX'], noise: 0,
+    pixels: 96, control: ['Sidus Link app', 'DMX/RDM', 'CRMX'], noise: 0,
     photo: [
       { c: 'Bare', d: 1, lux: 593, std: true },
     ],
@@ -359,7 +361,7 @@ window.LIGHTS = [
     cct: [2000, 10000], cri: 96, tlci: 97, tm30: 92, gm: '±G',
     powerW: 400, battery: 'DC 12–16.8V or 22–33.6V (V-mount)', ip: 'IP65',
     headKg: 4.8, boxKg: 7.2, beam: 'Soft mat with inflatable softbox', mount: ['INFINIMAT 2x4'],
-    control: ['On-board', 'Sidus Link app', 'DMX/RDM', 'CRMX', 'etherCON'], noise: 29.3,
+    pixels: 4, control: ['On-board', 'Sidus Link app', 'DMX/RDM', 'CRMX', 'etherCON'], noise: 29.3,
     photo: [
       { c: 'No Modifier', d: 3, lux: 1581, std: true },
       { c: 'Airbag + 1-stop diffusion', d: 1, lux: 8820 },
@@ -373,7 +375,7 @@ window.LIGHTS = [
     cct: [2000, 10000], cri: 96, tlci: 97, tm30: 92, gm: '±G',
     powerW: 800, battery: 'DC 12–16.8V or 22–33.6V (V-mount)', ip: 'IP65',
     headKg: 8.36, boxKg: 19.38, beam: 'Soft mat with inflatable softbox', mount: ['INFINIMAT 4x4'],
-    control: ['On-board', 'Sidus Link app', 'DMX/RDM', 'CRMX', 'etherCON'], noise: 35.9,
+    pixels: 4, control: ['On-board', 'Sidus Link app', 'DMX/RDM', 'CRMX', 'etherCON'], noise: 35.9,
     photo: [
       { c: 'No Modifier', d: 1, lux: 22070, std: true },
       { c: 'Airbag + 1-stop diffusion', d: 1, lux: 17030 },
@@ -632,7 +634,7 @@ window.LIGHTS = [
     cct: [1500, 20000], cri: 99, tlci: 93, tm30: null, gm: 'Full ±G', engine: 'RGBACL',
     powerW: 800, battery: 'DC 48V input', ip: 'IP66',
     headKg: 18, boxKg: 0, beam: 'Hard (HyPer Optic) or soft (X21 Dome / S60 adapter)', mount: ['SkyPanel X21', 'SkyPanel S60'],
-    control: ['On-board (removable panel)', 'DMX/RDM', 'CRMX', 'Art-Net/sACN', 'Bluetooth'], noise: null,
+    pixels: 8, control: ['On-board (removable panel)', 'DMX/RDM', 'CRMX', 'Art-Net/sACN', 'Bluetooth'], noise: null,
     photo: [
       { c: 'Native hard light', d: 10, lux: 4800, std: true },
     ],
@@ -646,7 +648,7 @@ window.LIGHTS = [
     cct: [1500, 20000], cri: 99, tlci: 93, tm30: null, gm: 'Full ±G', engine: 'RGBACL',
     powerW: 1600, battery: 'DC 48V input ×2', ip: 'IP66',
     headKg: 38, boxKg: 0, beam: 'Hard (HyPer Optic) or soft (X21 Domes)', mount: ['SkyPanel X21'],
-    control: ['On-board (removable panel)', 'DMX/RDM', 'CRMX', 'Art-Net/sACN', 'Bluetooth'], noise: null,
+    pixels: 16, control: ['On-board (removable panel)', 'DMX/RDM', 'CRMX', 'Art-Net/sACN', 'Bluetooth'], noise: null,
     photo: [
       { c: 'Native hard light', d: 10, lux: 9600, std: true },
     ],
@@ -660,7 +662,7 @@ window.LIGHTS = [
     cct: [1500, 20000], cri: 99, tlci: 93, tm30: null, gm: 'Full ±G', engine: 'RGBACL',
     powerW: 2400, battery: 'DC 48V input ×3', ip: 'IP66',
     headKg: 54, boxKg: 0, beam: 'Hard (HyPer Optic) or soft (X21 Domes)', mount: ['SkyPanel X21'],
-    control: ['On-board (removable panel)', 'DMX/RDM', 'CRMX', 'Art-Net/sACN', 'Bluetooth'], noise: null,
+    pixels: 24, control: ['On-board (removable panel)', 'DMX/RDM', 'CRMX', 'Art-Net/sACN', 'Bluetooth'], noise: null,
     photo: [
       { c: 'Native hard light', d: 10, lux: 14400, std: true },
     ],
@@ -674,7 +676,7 @@ window.LIGHTS = [
     cct: [2800, 10000], cri: 95, tlci: 90, tm30: 92, gm: 'Full ±G', engine: 'RGBW',
     powerW: 500, battery: 'DC 48–52V', ip: 'IP20',
     headKg: 14, boxKg: 0, beam: '103° standard diffusion', mount: ['SkyPanel S60'],
-    control: ['On-board', 'DMX/RDM', 'CRMX', 'Bluetooth', 'Art-Net/sACN'], noise: null,
+    pixels: 4, control: ['On-board', 'DMX/RDM', 'CRMX', 'Bluetooth', 'Art-Net/sACN'], noise: null,
     photo: [
       { c: 'Standard Diffusion', d: 5, lux: 680, std: true },
       { c: 'Intensifier (71°)', d: 5, lux: 1001 },
@@ -1201,7 +1203,7 @@ window.LIGHTS = [
     cct: [1750, 20000], cri: 96, tlci: 96, tm30: null, gm: 'Full ±G', engine: 'Titan LED Engine',
     lengthMm: 550, powerW: 30, battery: 'Built-in (up to 20 h)', ip: 'IP65',
     headKg: 0.765, boxKg: 0, beam: '135° × 115° · 8 pixels', mount: ['Helios Tube'],
-    control: ['Astera app (Bluetooth)', 'CRMX', 'DMX (via PowerBox)'], noise: 0,
+    pixels: 8, control: ['Astera app (Bluetooth)', 'CRMX', 'DMX (via PowerBox)'], noise: 0,
     photo: [
       { c: 'Bare (4000K)', d: 1, lux: 393, std: true },
     ],
@@ -1216,7 +1218,7 @@ window.LIGHTS = [
     cct: [1750, 20000], cri: 96, tlci: 96, tm30: null, gm: 'Full ±G', engine: 'Titan LED Engine',
     lengthMm: 1035, powerW: 48, battery: 'Built-in (up to 20 h)', ip: 'IP65',
     headKg: 1.35, boxKg: 0, beam: '135° × 115° · 16 pixels', mount: ['Titan Tube'],
-    control: ['Astera app (Bluetooth)', 'CRMX', 'DMX (via PowerBox)'], noise: 0,
+    pixels: 16, control: ['Astera app (Bluetooth)', 'CRMX', 'DMX (via PowerBox)'], noise: 0,
     photo: [
       { c: 'Bare (4000K)', d: 1, lux: 785, std: true },
     ],
@@ -1230,7 +1232,7 @@ window.LIGHTS = [
     cct: [1750, 20000], cri: 96, tlci: 96, tm30: null, gm: 'Full ±G', engine: 'Titan LED Engine',
     lengthMm: 2031, powerW: 96, battery: 'Built-in (up to 20 h)', ip: 'IP65',
     headKg: 2.9, boxKg: 0, beam: '135° × 115° · 32 pixels', mount: ['Hyperion Tube'],
-    control: ['Astera app (Bluetooth)', 'CRMX', 'DMX (via data link)'], noise: 0,
+    pixels: 32, control: ['Astera app (Bluetooth)', 'CRMX', 'DMX (via data link)'], noise: 0,
     photo: [
       { c: 'Bare (4000K)', d: 1, lux: 1570, std: true },
     ],
@@ -1286,7 +1288,7 @@ window.LIGHTS = [
     cct: [1750, 20000], cri: 96, tlci: 96, tm30: null, gm: 'Full ±G', engine: 'Titan LED Engine',
     powerW: 20, battery: 'Built-in (up to 20 h)', ip: 'IP65',
     headKg: 0.604, boxKg: 0, beam: '110° × 100° · 6 pixels', mount: ['HydraPanel'],
-    control: ['Astera app (Bluetooth)', 'CRMX', 'DMX (via data link)'], noise: 0,
+    pixels: 6, control: ['Astera app (Bluetooth)', 'CRMX', 'DMX (via data link)'], noise: 0,
     photo: [
       { c: 'Bare', d: 1, lux: 516, std: true },
     ],
@@ -1474,7 +1476,7 @@ window.LIGHTS = [
       'LiteMat 2',
       'kMount'
     ],
-    control: [
+    pixels: 2, control: [
       'LiteDimmer Spectrum (on-board)',
       'DMX/RDM',
       'CRMX',
@@ -1541,7 +1543,7 @@ window.LIGHTS = [
       'LiteMat 2L',
       'kMount'
     ],
-    control: [
+    pixels: 2, control: [
       'LiteDimmer Spectrum (on-board)',
       'DMX/RDM',
       'CRMX',
@@ -1608,7 +1610,7 @@ window.LIGHTS = [
       'LiteMat 3',
       'kMount'
     ],
-    control: [
+    pixels: 3, control: [
       'LiteDimmer Spectrum (on-board)',
       'DMX/RDM',
       'CRMX',
@@ -1675,7 +1677,7 @@ window.LIGHTS = [
       'LiteMat 4',
       'kMount'
     ],
-    control: [
+    pixels: 4, control: [
       'LiteDimmer Spectrum (on-board)',
       'DMX/RDM',
       'CRMX',
@@ -1742,7 +1744,7 @@ window.LIGHTS = [
       'LiteMat 8',
       'kMount'
     ],
-    control: [
+    pixels: 8, control: [
       'LiteDimmer Spectrum (on-board)',
       'DMX/RDM',
       'CRMX',
@@ -2132,7 +2134,7 @@ window.LIGHTS = [
     mount: [
       'LiteTile 4'
     ],
-    control: [
+    pixels: 32, control: [
       'LiteDimmer Spectrum (on-board)',
       'DMX/RDM',
       'CRMX',
@@ -2183,7 +2185,7 @@ window.LIGHTS = [
     mount: [
       'LiteTile 8'
     ],
-    control: [
+    pixels: 64, control: [
       'LiteDimmer Spectrum (on-board)',
       'DMX/RDM',
       'CRMX',
@@ -2322,7 +2324,7 @@ window.LIGHTS = [
     mount: [
       'Auroris X'
     ],
-    control: [
+    pixels: 24, control: [
       'LiteDimmer Spectrum AC600',
       'DMX/RDM',
       'CRMX',
@@ -2388,7 +2390,7 @@ window.LIGHTS = [
     mount: [
       'Auroris V'
     ],
-    control: [
+    pixels: 12, control: [
       'LiteDimmer Spectrum AC600',
       'DMX/RDM',
       'CRMX',
@@ -3637,7 +3639,7 @@ window.LIGHTS = [
     ip: null,
     boxKg: 0.27,
     noise: null,
-    control: ['On-board', 'Remote controller', 'NANLINK app', 'DMX/RDM', 'CRMX (XR)', 'Pixel control'],
+    pixels: true, control: ['On-board', 'Remote controller', 'NANLINK app', 'DMX/RDM', 'CRMX (XR)', 'Pixel control'],
     id: 'nt-pavotube-ii-30x', use: '4 ft pixel tube; in-frame practical, edge light, pixel effects.',
     model: 'PavoTube II 30X / 30XR',
     series: 'PavoTube',
@@ -3667,7 +3669,7 @@ window.LIGHTS = [
     ip: null,
     boxKg: 0.2,
     noise: null,
-    control: ['On-board', 'Remote controller', 'NANLINK app', 'DMX/RDM', 'CRMX (XR)', 'Pixel control'],
+    pixels: true, control: ['On-board', 'Remote controller', 'NANLINK app', 'DMX/RDM', 'CRMX (XR)', 'Pixel control'],
     id: 'nt-pavotube-ii-15x', use: '2 ft pixel tube; hidden accents and in-frame effects.',
     model: 'PavoTube II 15X / 15XR',
     series: 'PavoTube',
@@ -3697,7 +3699,7 @@ window.LIGHTS = [
     ip: null,
     boxKg: 0.2,
     noise: null,
-    control: ['On-board', 'Remote controller', 'NANLINK app', 'DMX/RDM'],
+    pixels: true, control: ['On-board', 'Remote controller', 'NANLINK app', 'DMX/RDM'],
     id: 'nt-pavotube-ii-30c', use: '4 ft color tube; edge light, in-frame practicals and effects.',
     model: 'PavoTube II 30C',
     series: 'PavoTube',
@@ -3784,7 +3786,7 @@ window.LIGHTS = [
     ip: null,
     boxKg: 0,
     noise: null,
-    control: ['On-board', '2.4G / Bluetooth (NANLINK app)'],
+    pixels: true, control: ['On-board', '2.4G / Bluetooth (NANLINK app)'],
     id: 'nt-pavotube-ii-6c', use: 'Mini magnetic color tube; car interiors and tiny hiding spots.',
     model: 'PavoTube II 6C',
     series: 'PavoTube',
@@ -5869,7 +5871,7 @@ window.LIGHTS = [
     cct: [2000, 10000], cri: 95, tlci: 90, tm30: null, gm: '±G/M', engine: 'DiCon Dense Matrix RGBW',
     powerW: 900, battery: null, ip: 'IPX5',
     headKg: 15.5, boxKg: 0, beam: '12° lens · 18° / 30° / 50° optional lenses', mount: ['Baby pin', 'Junior pin'],
-    control: ['On-board', 'DMX/RDM', 'CRMX', 'Art-Net/sACN', 'Pixel control'], noise: null,
+    pixels: true, control: ['On-board', 'DMX/RDM', 'CRMX', 'Art-Net/sACN', 'Pixel control'], noise: null,
     photo: [
       { c: '12° lens · 5600K', d: 3, lux: 47301, std: true },
       { c: '18° lens · 5600K', d: 3, lux: 38999 },
@@ -5886,7 +5888,7 @@ window.LIGHTS = [
     cct: [2000, 10000], cri: 95, tlci: 90, tm30: null, gm: '±G/M', engine: 'DiCon Dense Matrix RGBW',
     powerW: 900, battery: null, ip: 'IPX5',
     headKg: 24.7, boxKg: 0, beam: '12° lens · 18° / 30° / 50° optional lenses · pan 540°, tilt 300°', mount: ['Pipe clamp', 'Junior pin'],
-    control: ['On-board', 'DMX/RDM', 'CRMX', 'Art-Net/sACN', 'Pixel control'], noise: null,
+    pixels: true, control: ['On-board', 'DMX/RDM', 'CRMX', 'Art-Net/sACN', 'Pixel control'], noise: null,
     photo: [
       { c: '12° lens · 5600K', d: 3, lux: 47301, std: true },
       { c: '18° lens · 5600K', d: 3, lux: 38999 },
@@ -5904,7 +5906,7 @@ window.LIGHTS = [
     cct: [2000, 10000], cri: 95, tlci: 90, tm30: null, gm: '±G/M', engine: 'DiCon Dense Matrix RGBW',
     powerW: 900, battery: null, ip: 'IPX5', lengthMm: 659,
     headKg: 15.1, boxKg: 0, beam: '12° lens · 18° / 30° / 50° optional lenses', mount: ['Clamp brackets', 'Floor feet', 'Double yoke'],
-    control: ['On-board', 'DMX/RDM', 'CRMX', 'Art-Net/sACN', 'Pixel control'], noise: null,
+    pixels: true, control: ['On-board', 'DMX/RDM', 'CRMX', 'Art-Net/sACN', 'Pixel control'], noise: null,
     photo: [
       { c: '12° lens · 5600K', d: 3, lux: 35328, std: true },
       { c: '18° lens · 5600K', d: 3, lux: 21463 },
@@ -5921,7 +5923,7 @@ window.LIGHTS = [
     cct: [2000, 10000], cri: 95, tlci: 90, tm30: null, gm: '±G/M', engine: 'DiCon Dense Matrix RGBW',
     powerW: 3200, battery: null, ip: 'IPX5',
     headKg: 48.5, boxKg: 0, beam: '12° lens · 18° / 30° / 50° optional lenses', mount: ['Baby pin', 'Junior pin', 'Dual truss clamp (option)'],
-    control: ['On-board', 'DMX/RDM', 'CRMX', 'Art-Net/sACN', 'Pixel control'], noise: null,
+    pixels: true, control: ['On-board', 'DMX/RDM', 'CRMX', 'Art-Net/sACN', 'Pixel control'], noise: null,
     photo: [
       { c: '12° lens · 5600K', d: 3, lux: 86800, std: true },
       { c: '18° lens · 5600K', d: 3, lux: 63600 },
@@ -5938,7 +5940,7 @@ window.LIGHTS = [
     cct: [2000, 10000], cri: 95, tlci: 90, tm30: null, gm: '±G/M', engine: 'DiCon Dense Matrix RGBW',
     powerW: 3200, battery: null, ip: 'IPX4',
     headKg: 54.5, boxKg: 0, beam: '12° lens · 18° / 30° / 50° optional lenses · pan 540°, tilt 300°', mount: ['Pipe clamp', 'Junior pin'],
-    control: ['On-board', 'DMX/RDM', 'CRMX', 'Art-Net/sACN', 'Pixel control'], noise: null,
+    pixels: true, control: ['On-board', 'DMX/RDM', 'CRMX', 'Art-Net/sACN', 'Pixel control'], noise: null,
     photo: [
       { c: '12° lens · 5600K', d: 3, lux: 86800, std: true },
       { c: '18° lens · 5600K', d: 3, lux: 63600 },
@@ -5956,7 +5958,7 @@ window.LIGHTS = [
     cct: [1800, 10000], cri: 86, tlci: null, tm30: null, gm: null, engine: 'RGBL multichip',
     powerW: 1320, battery: null, ip: 'IP65',
     headKg: 30.9, boxKg: null, beam: '3,8°–54° · pan 540°, tilt 220°', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'CRMX'], noise: 19,
+    pixels: 4, control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'CRMX'], noise: 19,
     photo: [
       { c: 'Min zoom 3.7° · CRI 83 · 4200K', d: 5, lux: 120380, via: 'Robe photometric report', std: true },
       { c: 'Min zoom 3.7° · CRI 78 (max output) · 8000K', d: 5, lux: 148636, via: 'Robe photometric report' },
@@ -5973,7 +5975,7 @@ window.LIGHTS = [
     cct: [1800, 10000], cri: 86, tlci: null, tm30: null, gm: null, engine: 'RGBL multichip',
     powerW: 330, battery: null, ip: 'IP65',
     headKg: 11.5, boxKg: null, beam: '3.8° - 55° · pan 540°, tilt 228°', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'CRMX'], noise: null,
+    pixels: 2, control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'CRMX'], noise: null,
     photo: [
       { c: 'Robe headline figure (narrowest zoom)', d: 5, lux: 27000, via: 'Robe spec', std: true },
     ],
@@ -5987,7 +5989,7 @@ window.LIGHTS = [
     cct: [1800, 10000], cri: 86, tlci: null, tm30: null, gm: null, engine: 'RGBL multichip',
     powerW: 550, battery: null, ip: 'IP65',
     headKg: 14.5, boxKg: null, beam: '3,8°–52° · pan 540°, tilt 228°', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'CRMX'], noise: 15,
+    pixels: 2, control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'CRMX'], noise: 15,
     photo: [
       { c: 'Robe headline figure (narrowest zoom)', d: 5, lux: 46000, via: 'Robe spec', std: true },
     ],
@@ -6001,7 +6003,7 @@ window.LIGHTS = [
     cct: [1800, 10000], cri: 86, tlci: null, tm30: null, gm: null, engine: 'RGBL multichip',
     powerW: 750, battery: null, ip: 'IP65',
     headKg: 17.8, boxKg: null, beam: '3.8° - 60° · pan 540°, tilt 228°', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'CRMX'], noise: 46,
+    pixels: 3, control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'CRMX'], noise: 46,
     photo: [
       { c: 'Min zoom 3.6° · CRI 86 · R+G+B+L', d: 5, lux: 83432, via: 'Robe photometric report', std: true },
       { c: '23.3° · CRI 86 · R+G+B+L', d: 5, lux: 7051, via: 'Robe photometric report' },
@@ -6104,7 +6106,7 @@ window.LIGHTS = [
     cct: [2700, 8000], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBW single-chip LED (also WW / TW versions)',
     powerW: 45, battery: null, ip: 'IP65',
     headKg: 9.4, boxKg: null, beam: 'Asymmetrical field angle 55° x 50°', mount: [],
-    control: ['On-board', 'DMX/RDM', 'CRMX'], noise: 0,
+    pixels: 2, control: ['On-board', 'DMX/RDM', 'CRMX'], noise: 0,
     photo: [
       { c: 'R+G+B+W', d: 5, lux: 261, via: 'Robe photometric report', std: true },
     ],
@@ -6118,7 +6120,7 @@ window.LIGHTS = [
     cct: [2700, 8000], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBA multichip (RGBW version available)',
     powerW: 45, battery: null, ip: 'IP65',
     headKg: 9.4, boxKg: null, beam: 'Asymmetrical field angle 55° x 50°', mount: [],
-    control: ['On-board', 'DMX/RDM', 'CRMX'], noise: 0,
+    pixels: 2, control: ['On-board', 'DMX/RDM', 'CRMX'], noise: 0,
     photo: [
       { c: 'R+G+B+A', d: 5, lux: 143, via: 'Robe photometric report', std: true },
     ],
@@ -6132,7 +6134,7 @@ window.LIGHTS = [
     cct: [2700, 8000], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBW single-chip LED (also WW / TW versions)',
     powerW: 45, battery: null, ip: 'IP65',
     headKg: 7.5, boxKg: null, beam: 'Asymmetrical field angle 55° x 50°', mount: [],
-    control: ['On-board', 'DMX/RDM', 'CRMX'], noise: 0,
+    pixels: 2, control: ['On-board', 'DMX/RDM', 'CRMX'], noise: 0,
     photo: [
       { c: 'R+G+B+W', d: 5, lux: 261, via: 'Robe photometric report', std: true },
     ],
@@ -6146,7 +6148,7 @@ window.LIGHTS = [
     cct: [2700, 8000], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBW single-chip LED (also WW / TW versions)',
     powerW: 85, battery: null, ip: 'IP65',
     headKg: 17.1, boxKg: null, beam: 'Asymmetrical field angle 55° x 50°', mount: [],
-    control: ['On-board', 'DMX/RDM', 'CRMX'], noise: 0,
+    pixels: 4, control: ['On-board', 'DMX/RDM', 'CRMX'], noise: 0,
     photo: [
       { c: 'R+G+B+W', d: 5, lux: 522, via: 'Robe photometric report', std: true },
     ],
@@ -6160,7 +6162,7 @@ window.LIGHTS = [
     cct: [2700, 8000], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBA multichip (RGBW version available)',
     powerW: 85, battery: null, ip: 'IP65',
     headKg: 17.1, boxKg: null, beam: 'Asymmetrical field angle 55° x 50°', mount: [],
-    control: ['On-board', 'DMX/RDM', 'CRMX'], noise: 0,
+    pixels: 4, control: ['On-board', 'DMX/RDM', 'CRMX'], noise: 0,
     photo: [],
     notes: 'Footlight / ground-row unit; photometrics are the RGBW version.',
     tier: 1, img: 'https://cdn.aws.robe.cz/v1/image/get/a1fafd8480ad85702ff6ffff493bd69d6ca59ec7',
@@ -6172,7 +6174,7 @@ window.LIGHTS = [
     cct: [2700, 8000], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBW single-chip LED (also WW / TW versions)',
     powerW: 85, battery: null, ip: 'IP65',
     headKg: 13.3, boxKg: null, beam: 'Asymmetrical field angle 55° x 50°', mount: [],
-    control: ['On-board', 'DMX/RDM', 'CRMX'], noise: 0,
+    pixels: 4, control: ['On-board', 'DMX/RDM', 'CRMX'], noise: 0,
     photo: [
       { c: 'R+G+B+W', d: 5, lux: 522, via: 'Robe photometric report', std: true },
     ],
@@ -6358,7 +6360,7 @@ window.LIGHTS = [
     cct: [1800, 10000], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBL multichip',
     powerW: 550, battery: null, ip: 'IP20',
     headKg: 10.6, boxKg: null, beam: '3,8°-60° · pan 540°(standard), tilt 228°', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'Wireless DMX (option)'], noise: 26,
+    pixels: 2, control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'Wireless DMX (option)'], noise: 26,
     photo: [
       { c: 'Robe headline figure (narrowest zoom)', d: 5, lux: 52000, via: 'Robe spec', std: true },
     ],
@@ -6372,7 +6374,7 @@ window.LIGHTS = [
     cct: [1800, 10000], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBL multichip',
     powerW: 800, battery: null, ip: 'IP20',
     headKg: 13.5, boxKg: null, beam: '3,8°-60° · pan 540°(standard), tilt 228°', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'Wireless DMX (option)'], noise: null,
+    pixels: 3, control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'Wireless DMX (option)'], noise: null,
     photo: [
       { c: 'Robe headline figure (narrowest zoom)', d: 5, lux: 92000, via: 'Robe spec', std: true },
     ],
@@ -6490,7 +6492,7 @@ window.LIGHTS = [
     cct: [2700, 8000], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBW multichip',
     powerW: 240, battery: null, ip: 'IP20',
     headKg: 3, boxKg: 3, beam: '', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'Wireless DMX (option)'], noise: null,
+    pixels: true, control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'Wireless DMX (option)'], noise: null,
     photo: [],
     notes: '',
     tier: 1, img: 'https://cdn.aws.robe.cz/v1/image/get/e30d584f68573b945dc1923243bd8349714b7d4f',
@@ -6560,7 +6562,7 @@ window.LIGHTS = [
     cct: [2700, 8000], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBW multichip + white strobe',
     powerW: 330, battery: null, ip: 'IP20',
     headKg: 7.2, boxKg: null, beam: '3.8° - 50°', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'Wireless DMX (option)'], noise: 34,
+    pixels: true, control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'Wireless DMX (option)'], noise: 34,
     photo: [
       { c: 'Min zoom 3.3° · 5600K', d: 5, lux: 18111, via: 'Robe photometric report', std: true },
       { c: 'Mid zoom 23° · 5600K', d: 5, lux: 1881, via: 'Robe photometric report' },
@@ -6576,7 +6578,7 @@ window.LIGHTS = [
     cct: [2700, 8000], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBW multichip + white strobe',
     powerW: 2400, battery: null, ip: 'IP20',
     headKg: 39.7, boxKg: 8.9, beam: '3.8° - 50° · pan Manual, tilt Manual', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'CRMX'], noise: 34,
+    pixels: true, control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'CRMX'], noise: 34,
     photo: [
       { c: 'Robe headline figure (narrowest zoom)', d: 5, lux: 118000, via: 'Robe spec', std: true },
     ],
@@ -6616,7 +6618,7 @@ window.LIGHTS = [
     cct: [2700, 8000], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBW multichip',
     powerW: 660, battery: null, ip: 'IP20',
     headKg: 13.3, boxKg: null, beam: '4° - 50° · pan 540°, tilt 220°', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'Wireless DMX (option)'], noise: null,
+    pixels: true, control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'Wireless DMX (option)'], noise: null,
     photo: [
       { c: 'Min zoom 4° · R+G+B+W', d: 5, lux: 50100, via: 'Robe photometric report', std: true },
       { c: 'Mid zoom 21.5° · R+G+B+W', d: 5, lux: 4844, via: 'Robe photometric report' },
@@ -7023,7 +7025,7 @@ window.LIGHTS = [
     cct: [2700, 8000], cri: 96, tlci: 97, tm30: null, gm: null, engine: 'MSL multi-spectral LED (RGBBAL)',
     powerW: 270, battery: null, ip: 'IP20',
     headKg: 15.8, boxKg: null, beam: 'Asymmetrical field angle 85° x 45°', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'Wireless DMX (option)'], noise: null,
+    pixels: 2, control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'Wireless DMX (option)'], noise: null,
     photo: [],
     notes: 'Robe MSL multi-spectral engine: tunable white with ± green plus full color.',
     tier: 2, img: 'https://cdn.aws.robe.cz/v1/image/get/c9852e42969ac8ccf1c5be7398cad3b23a4eb743',
@@ -7035,7 +7037,7 @@ window.LIGHTS = [
     cct: [2700, 8000], cri: 96, tlci: 97, tm30: null, gm: null, engine: 'MSL multi-spectral LED (RGBBAL)',
     powerW: 270, battery: null, ip: 'IP20',
     headKg: 13.4, boxKg: null, beam: 'Asymmetrical field angle 85° x 45°', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'Wireless DMX (option)'], noise: null,
+    pixels: 2, control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'Wireless DMX (option)'], noise: null,
     photo: [
       { c: '8000K', d: 5, lux: 1912, via: 'Robe photometric report', std: true },
     ],
@@ -7049,7 +7051,7 @@ window.LIGHTS = [
     cct: [2700, 8000], cri: 96, tlci: 97, tm30: null, gm: null, engine: 'MSL multi-spectral LED (RGBBAL)',
     powerW: 500, battery: null, ip: 'IP20',
     headKg: 29.9, boxKg: null, beam: 'Asymmetrical field angle 85° x 45°', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'Wireless DMX (option)'], noise: null,
+    pixels: 4, control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'Wireless DMX (option)'], noise: null,
     photo: [
       { c: '8000K', d: 5, lux: 3332, via: 'Robe photometric report', std: true },
     ],
@@ -7063,7 +7065,7 @@ window.LIGHTS = [
     cct: [2700, 8000], cri: 96, tlci: 97, tm30: null, gm: null, engine: 'MSL multi-spectral LED (RGBBAL)',
     powerW: 500, battery: null, ip: 'IP20',
     headKg: 21.5, boxKg: null, beam: 'Asymmetrical field angle 85° x 45°', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'Wireless DMX (option)'], noise: null,
+    pixels: 4, control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'Wireless DMX (option)'], noise: null,
     photo: [],
     notes: 'Robe MSL multi-spectral engine: tunable white with ± green plus full color.',
     tier: 3, img: 'https://cdn.aws.robe.cz/v1/image/get/023cac68b58cf5ec6ad7f39e6042132dc2ad928d',
@@ -7092,7 +7094,7 @@ window.LIGHTS = [
     cct: [2700, 8000], cri: 76, tlci: null, tm30: null, gm: null, engine: 'RGBW multichip',
     powerW: 1000, battery: null, ip: 'IP20',
     headKg: 21.2, boxKg: null, beam: '4° - 50° · pan 540°, tilt 220°', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'Wireless DMX (option)'], noise: null,
+    pixels: true, control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'Wireless DMX (option)'], noise: null,
     photo: [
       { c: 'Min zoom 4° · R+G+B+W', d: 5, lux: 90400, via: 'Robe photometric report', std: true },
       { c: 'Mid zoom 21.2° · R+G+B+W', d: 5, lux: 9205, via: 'Robe photometric report' },
@@ -7108,7 +7110,7 @@ window.LIGHTS = [
     cct: [2700, 8000], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBW multichip',
     powerW: 300, battery: null, ip: 'IP20',
     headKg: 11.3, boxKg: null, beam: '4°- 45°', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'Wireless DMX (option)'], noise: null,
+    pixels: true, control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'Wireless DMX (option)'], noise: null,
     photo: [
       { c: 'Min zoom 7° · R+G+B+W', d: 5, lux: 7300, via: 'Robe photometric report', std: true },
       { c: 'Mid zoom 21° · R+G+B+W', d: 5, lux: 2584, via: 'Robe photometric report' },
@@ -7124,7 +7126,7 @@ window.LIGHTS = [
     cct: [2700, 8000], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBW multichip',
     powerW: 600, battery: null, ip: 'IP20',
     headKg: 18.1, boxKg: null, beam: '4°- 45°', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'Wireless DMX (option)'], noise: null,
+    pixels: true, control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'Wireless DMX (option)'], noise: null,
     photo: [
       { c: 'Min zoom 7° · R+G+B+W', d: 5, lux: 14600, via: 'Robe photometric report', std: true },
       { c: 'Mid zoom 21° · R+G+B+W', d: 5, lux: 5080, via: 'Robe photometric report' },
@@ -7140,7 +7142,7 @@ window.LIGHTS = [
     cct: [2700, 8000], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBW multichip',
     powerW: 320, battery: null, ip: 'IP20',
     headKg: 15.7, boxKg: null, beam: '4°- 45°', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'Wireless DMX (option)'], noise: null,
+    pixels: true, control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'Wireless DMX (option)'], noise: null,
     photo: [
       { c: 'Min zoom 7° · R+G+B+W', d: 5, lux: 6759, via: 'Robe photometric report', std: true },
       { c: 'Mid zoom 17° · R+G+B+W', d: 5, lux: 2008, via: 'Robe photometric report' },
@@ -7156,7 +7158,7 @@ window.LIGHTS = [
     cct: [2700, 8000], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBW multichip + white strobe',
     powerW: 1400, battery: null, ip: 'IP65',
     headKg: 31.9, boxKg: null, beam: 'White LED strobe: 98° x 14° - 125° x 97°RGBW LED wash: 13° - 95°', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'CRMX'], noise: null,
+    pixels: 28, control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'CRMX'], noise: null,
     photo: [],
     notes: '',
     tier: 4, img: 'https://cdn.aws.robe.cz/v1/image/get/8f62409ff02486e24a18ce6d2e58333ec63c1d85',
@@ -7429,7 +7431,7 @@ window.LIGHTS = [
     cct: [2700, 8000], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBW multichip',
     powerW: 700, battery: null, ip: 'IP65',
     headKg: 19, boxKg: null, beam: '4° - 50° · pan 540°, tilt 220°', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'CRMX'], noise: 46,
+    pixels: true, control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'CRMX'], noise: 46,
     photo: [
       { c: 'Min zoom 3.8° · 8000K', d: 5, lux: 49939, via: 'Robe photometric report', std: true },
       { c: 'Mid zoom 21° · 8000K', d: 5, lux: 5467, via: 'Robe photometric report' },
@@ -7506,7 +7508,7 @@ window.LIGHTS = [
     cct: [2700, 8000], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBW multichip',
     powerW: 600, battery: null, ip: 'IP65',
     headKg: 29.3, boxKg: null, beam: '4°- 45°', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'CRMX'], noise: null,
+    pixels: true, control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'CRMX'], noise: null,
     photo: [
       { c: 'Min zoom 4° · R+G+B+W', d: 5, lux: 13578, via: 'Robe photometric report', std: true },
       { c: 'Mid zoom 21° · R+G+B+W', d: 5, lux: 4724, via: 'Robe photometric report' },
@@ -7536,7 +7538,7 @@ window.LIGHTS = [
     cct: [2700, 8000], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBW multichip + white strobe',
     powerW: 2300, battery: null, ip: 'IP20',
     headKg: 67.4, boxKg: null, beam: '3,8°–50° · pan 540°, tilt 270°', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'CRMX'], noise: 31,
+    pixels: true, control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'CRMX'], noise: 31,
     photo: [
       { c: 'Robe headline figure (narrowest zoom)', d: 5, lux: 118000, via: 'Robe spec', std: true },
     ],
@@ -7786,7 +7788,7 @@ window.LIGHTS = [
     cct: [2000, 10000], cri: 73, tlci: 61, tm30: null, gm: null, engine: 'RGBW multichip',
     powerW: 560, battery: null, ip: 'IP20',
     headKg: 15.6, boxKg: null, beam: '1:8 · pan 540°, tilt 268°', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Art-Net/sACN'], noise: 32.6,
+    pixels: 19, control: ['On-board', 'DMX/RDM', 'Art-Net/sACN'], noise: 32.6,
     photo: [
       { c: 'Narrow', d: 3, lux: 104106, src: '936,956 cd peak', via: 'Martin IES file', std: true },
       { c: 'Medium', d: 3, lux: 8666, src: '77,991 cd peak', via: 'Martin IES file' },
@@ -7968,7 +7970,7 @@ window.LIGHTS = [
     cct: [2000, 12850], cri: 71, tlci: 47, tm30: null, gm: null, engine: 'White LED + CMY / CTO',
     powerW: 708, battery: null, ip: 'IP54',
     headKg: 25, boxKg: null, beam: '1:11 · pan 540°, tilt 270°', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Art-Net/sACN'], noise: null,
+    pixels: 4, control: ['On-board', 'DMX/RDM', 'Art-Net/sACN'], noise: null,
     photo: [
       { c: 'Narrow', d: 3, lux: 222093, src: '1,998,833 cd peak', via: 'Martin IES file', std: true },
       { c: '10 Degree', d: 3, lux: 104042, src: '936,375 cd peak', via: 'Martin IES file' },
@@ -8035,7 +8037,7 @@ window.LIGHTS = [
     cct: [2000, 11000], cri: 83, tlci: 85, tm30: null, gm: null, engine: 'RGB LED',
     powerW: 400, battery: null, ip: 'IP65',
     headKg: 9.32, boxKg: null, beam: '12 Degrees (half peak)', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Art-Net/sACN'], noise: 25.9,
+    pixels: true, control: ['On-board', 'DMX/RDM', 'Art-Net/sACN'], noise: 25.9,
     photo: [
       { c: 'Beam Boost', d: 3, lux: 18930, src: '170,369 cd peak', via: 'Martin IES file', std: true },
       { c: 'Beam Continuous', d: 3, lux: 11487, src: '103,382 cd peak', via: 'Martin IES file' },
@@ -8050,7 +8052,7 @@ window.LIGHTS = [
     cct: [2000, 11000], cri: 80, tlci: null, tm30: null, gm: null, engine: 'RGB + cool white LED',
     powerW: 55, battery: null, ip: 'IP65',
     headKg: 2.2, boxKg: null, beam: '11 Degrees (half peak)', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Art-Net/sACN'], noise: null,
+    pixels: true, control: ['On-board', 'DMX/RDM', 'Art-Net/sACN'], noise: null,
     photo: [
       { c: 'No Diffuser', d: 3, lux: 6439, src: '57,954 cd peak', via: 'Martin IES file', std: true },
       { c: 'No Diffuser Steady State', d: 3, lux: 3060, src: '27,541 cd peak', via: 'Martin IES file' },
@@ -8065,7 +8067,7 @@ window.LIGHTS = [
     cct: [2000, 11000], cri: 84, tlci: null, tm30: null, gm: null, engine: 'RGB + warm white LED',
     powerW: 55, battery: null, ip: 'IP65',
     headKg: 2.2, boxKg: null, beam: '11 Degrees (half peak)', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Art-Net/sACN'], noise: null,
+    pixels: true, control: ['On-board', 'DMX/RDM', 'Art-Net/sACN'], noise: null,
     photo: [
       { c: 'No Diffuser', d: 3, lux: 5328, src: '47,952 cd peak', via: 'Martin IES file', std: true },
       { c: 'No Diffuser Steady State', d: 3, lux: 2609, src: '23,477 cd peak', via: 'Martin IES file' },
@@ -8080,7 +8082,7 @@ window.LIGHTS = [
     cct: [1800, 12850], cri: 78, tlci: 61, tm30: null, gm: null, engine: 'RGBW LED',
     powerW: 30, battery: null, ip: 'IP65',
     headKg: 1.6, boxKg: null, beam: '122x122° (without diffuser/lens installed)', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Art-Net/sACN'], noise: null,
+    pixels: 100, control: ['On-board', 'DMX/RDM', 'Art-Net/sACN'], noise: null,
     photo: [
       { c: 'No Lens', d: 3, lux: 92, src: '827 cd peak', via: 'Martin IES file', std: true },
     ],
@@ -8162,7 +8164,7 @@ window.LIGHTS = [
     cct: [2000, 3100], cri: null, tlci: null, tm30: null, gm: null, engine: 'Warm white + amber COB',
     powerW: 310, battery: null, ip: 'IP65',
     headKg: 8.2, boxKg: null, beam: '', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Wireless DMX'], noise: null,
+    pixels: true, control: ['On-board', 'DMX/RDM', 'Wireless DMX'], noise: null,
     photo: [],
     notes: 'Elation publishes no lux or candela figures for this fixture yet.',
     tier: 2, img: 'https://cdn.shopify.com/s/files/1/0620/6563/9533/files/9491a509cac2001cc18af6615c1c7175628d0613_DTW350__IMG__001__b1e42fd9a2c4.jpg?v=1776814992',
@@ -8174,7 +8176,7 @@ window.LIGHTS = [
     cct: [2000, 3100], cri: null, tlci: null, tm30: null, gm: null, engine: 'Warm white + amber COB',
     powerW: 680, battery: null, ip: 'IP65',
     headKg: 12.7, boxKg: null, beam: '', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Wireless DMX'], noise: null,
+    pixels: true, control: ['On-board', 'DMX/RDM', 'Wireless DMX'], noise: null,
     photo: [],
     notes: 'Elation publishes no lux or candela figures for this fixture yet.',
     tier: 3, img: 'https://cdn.shopify.com/s/files/1/0620/6563/9533/files/e451b15fa394481e5ab5245d43f613fac8f52073_DTW700__IMG__001__69cc2b6bc850.jpg?v=1776814781',
@@ -8364,7 +8366,7 @@ window.LIGHTS = [
     cct: [2400, 8500], cri: 95, tlci: null, tm30: null, gm: null, engine: 'RGBMA (red, green, blue, mint, amber)',
     powerW: 200, battery: null, ip: 'IP65',
     headKg: 6.7, boxKg: null, beam: '22°x20° beam', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'Wireless DMX'], noise: null,
+    pixels: true, control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'Wireless DMX'], noise: null,
     photo: [],
     notes: 'Elation publishes no lux or candela figures for this fixture yet.',
     tier: 2, img: 'https://cdn.shopify.com/s/files/1/0620/6563/9533/files/3bd1a0b0264b7db0d62b0f32f4fe98a8c56bef4e_KLB112__IMG__001__93ca88bf506d.png?v=1776815027',
@@ -8376,7 +8378,7 @@ window.LIGHTS = [
     cct: [2400, 8500], cri: 95, tlci: null, tm30: null, gm: null, engine: 'RGBMA (red, green, blue, mint, amber)',
     powerW: 800, battery: null, ip: 'IP65',
     headKg: 19.6, boxKg: null, beam: '62°x21° beam', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'Wireless DMX'], noise: null,
+    pixels: true, control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'Wireless DMX'], noise: null,
     photo: [],
     notes: 'Elation publishes no lux or candela figures for this fixture yet.',
     tier: 3, img: 'https://cdn.shopify.com/s/files/1/0620/6563/9533/files/cdcb674d04ab524e9b84dcaa90ec9809ea3d9558_KLB248__IMG__001__ed54bcf73a69.png?v=1776814885',
@@ -8388,7 +8390,7 @@ window.LIGHTS = [
     cct: [2400, 8500], cri: 95, tlci: null, tm30: null, gm: null, engine: 'RGBMA (red, green, blue, mint, amber)',
     powerW: 1200, battery: null, ip: 'IP65',
     headKg: 27.4, boxKg: null, beam: '82°x22° beam', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'Wireless DMX'], noise: null,
+    pixels: true, control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'Wireless DMX'], noise: null,
     photo: [],
     notes: 'Elation publishes no lux or candela figures for this fixture yet.',
     tier: 4, img: 'https://cdn.shopify.com/s/files/1/0620/6563/9533/files/7708a7c8e3decacc41f4ad8b06b3d84392771865_KLB372__IMG__001__fb51d5164d87.png?v=1776815774',
@@ -8412,7 +8414,7 @@ window.LIGHTS = [
     cct: [7600, 7600], cri: 94, tlci: 86, tm30: null, gm: null, engine: 'RGBMA (red, green, blue, mint, amber)',
     powerW: 196, battery: null, ip: 'IP65',
     headKg: 7.3, boxKg: null, beam: '40°x90° beam', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Wireless DMX'], noise: null,
+    pixels: 4, control: ['On-board', 'DMX/RDM', 'Wireless DMX'], noise: null,
     photo: [
       { c: '5600K · CRI 94', d: 3, lux: 89, src: '802 cd peak', via: 'Elation photometric report', std: true },
       { c: '5800K · CRI 93', d: 3, lux: 136, src: '1,221 cd peak', via: 'Elation photometric report' },
@@ -8427,7 +8429,7 @@ window.LIGHTS = [
     cct: [7800, 7800], cri: 94, tlci: 88, tm30: null, gm: null, engine: 'RGBMA (red, green, blue, mint, amber)',
     powerW: 100, battery: null, ip: 'IP65',
     headKg: 3.5, boxKg: null, beam: '40°x90° beam', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Wireless DMX'], noise: null,
+    pixels: 2, control: ['On-board', 'DMX/RDM', 'Wireless DMX'], noise: null,
     photo: [
       { c: '5600K · CRI 94', d: 3, lux: 66, src: '593 cd peak', via: 'Elation photometric report', std: true },
       { c: '5900K · CRI 94', d: 3, lux: 80, src: '724 cd peak', via: 'Elation photometric report' },
@@ -8653,7 +8655,7 @@ window.LIGHTS = [
     cct: [2000, 10000], cri: 94, tlci: 93, tm30: null, gm: null, engine: 'RGBWLC (red, green, blue, white, lime, cyan)',
     powerW: 544, battery: 'DC input (24–36 V)', ip: 'IP20',
     headKg: 17.2, boxKg: null, beam: '101° beam', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Wireless DMX'], noise: null,
+    pixels: 8, control: ['On-board', 'DMX/RDM', 'Wireless DMX'], noise: null,
     photo: [
       { c: '5600K · CRI 94', d: 3, lux: 1488, src: '13,389 cd peak', via: 'Elation photometric report', std: true },
       { c: 'No Diffuser 5600K · CRI 93', d: 3, lux: 1469, src: '13,222 cd peak', via: 'Elation photometric report' },
@@ -8668,7 +8670,7 @@ window.LIGHTS = [
     cct: [2000, 10000], cri: 92, tlci: 90, tm30: null, gm: null, engine: 'RGBWLC (red, green, blue, white, lime, cyan)',
     powerW: 681, battery: 'DC input (24–36 V)', ip: 'IP65',
     headKg: 20.7, boxKg: null, beam: '', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Wireless DMX'], noise: null,
+    pixels: 8, control: ['On-board', 'DMX/RDM', 'Wireless DMX'], noise: null,
     photo: [
       { c: 'Intensifier · 5600K · CRI 92', d: 3, lux: 2379, src: '21,408 cd peak', via: 'Elation photometric report', std: true },
       { c: 'Intensifier · 15600K · CRI 73', d: 3, lux: 1898, src: '17,078 cd peak', via: 'Elation photometric report' },
@@ -8735,7 +8737,7 @@ window.LIGHTS = [
     cct: [2400, 8500], cri: 72, tlci: 63, tm30: null, gm: null, engine: 'RGBL multichip',
     powerW: 570, battery: null, ip: 'IP65',
     headKg: 9.9, boxKg: null, beam: 'Zoom 5–40°', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Wireless DMX'], noise: null,
+    pixels: 2, control: ['On-board', 'DMX/RDM', 'Wireless DMX'], noise: null,
     photo: [
       { c: 'Narrow · 5600K · CRI 72', d: 3, lux: 56062, src: '504,555 cd peak', via: 'Elation photometric report', std: true },
       { c: 'Narrow', d: 3, lux: 53250, src: '479,247 cd peak', via: 'Elation photometric report' },
@@ -8752,7 +8754,7 @@ window.LIGHTS = [
     cct: [2400, 8500], cri: 76, tlci: 69, tm30: null, gm: null, engine: 'RGBL multichip',
     powerW: 332, battery: null, ip: 'IP65',
     headKg: 9.1, boxKg: null, beam: 'Zoom 5–42°', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Wireless DMX'], noise: null,
+    pixels: 2, control: ['On-board', 'DMX/RDM', 'Wireless DMX'], noise: null,
     photo: [
       { c: 'Narrow · 5600K · CRI 76', d: 3, lux: 23606, src: '212,451 cd peak', via: 'Elation photometric report', std: true },
       { c: 'Narrow', d: 3, lux: 22586, src: '203,274 cd peak', via: 'Elation photometric report' },
@@ -8769,7 +8771,7 @@ window.LIGHTS = [
     cct: [5400, 5400], cri: 84, tlci: 68, tm30: null, gm: null, engine: 'RGBW multichip',
     powerW: 390, battery: null, ip: 'IP65',
     headKg: 9.5, boxKg: null, beam: '', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Wireless DMX'], noise: null,
+    pixels: 6, control: ['On-board', 'DMX/RDM', 'Wireless DMX'], noise: null,
     photo: [
       { c: 'Full output · 5400K · CRI 84', d: 3, lux: 9434, src: '84,908 cd peak', via: 'Elation photometric report', std: true },
     ],
@@ -8784,7 +8786,7 @@ window.LIGHTS = [
     cct: [5100, 5100], cri: 84, tlci: 78, tm30: null, gm: null, engine: 'RGBW multichip',
     powerW: 120, battery: null, ip: 'IP65',
     headKg: 4.75, boxKg: null, beam: '', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Wireless DMX'], noise: null,
+    pixels: 3, control: ['On-board', 'DMX/RDM', 'Wireless DMX'], noise: null,
     photo: [
       { c: 'Full output · 5100K · CRI 84', d: 3, lux: 2162, src: '19,459 cd peak', via: 'Elation photometric report', std: true },
     ],
@@ -8799,7 +8801,7 @@ window.LIGHTS = [
     cct: [5800, 5800], cri: 84, tlci: 73, tm30: null, gm: null, engine: 'RGBW multichip',
     powerW: 800, battery: null, ip: 'IP65',
     headKg: 15, boxKg: null, beam: '', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Wireless DMX'], noise: null,
+    pixels: 10, control: ['On-board', 'DMX/RDM', 'Wireless DMX'], noise: null,
     photo: [
       { c: 'Full output · 5800K · CRI 84', d: 3, lux: 19329, src: '173,960 cd peak', via: 'Elation photometric report', std: true },
     ],
@@ -8814,7 +8816,7 @@ window.LIGHTS = [
     cct: [6500, 6500], cri: null, tlci: null, tm30: null, gm: null, engine: 'Cool-white strobe LEDs + RGB',
     powerW: 1300, battery: null, ip: 'IP65',
     headKg: 12.5, boxKg: null, beam: '', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'Wireless DMX'], noise: null,
+    pixels: 40, control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'Wireless DMX'], noise: null,
     photo: [],
     notes: 'Elation publishes no lux or candela figures for this fixture yet (22,614 lm total output). No CCT published; 6,500K shown as a placeholder.',
     approx: ['cct'],
@@ -8827,7 +8829,7 @@ window.LIGHTS = [
     cct: [6500, 6500], cri: null, tlci: null, tm30: null, gm: null, engine: 'Cool-white strobe LEDs + RGB',
     powerW: 750, battery: null, ip: 'IP65',
     headKg: 7.2, boxKg: null, beam: '', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'Wireless DMX'], noise: null,
+    pixels: 20, control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'Wireless DMX'], noise: null,
     photo: [],
     notes: 'Elation publishes no lux or candela figures for this fixture yet (10,400 lm total output). No CCT published; 6,500K shown as a placeholder.',
     approx: ['cct'],
@@ -8840,7 +8842,7 @@ window.LIGHTS = [
     cct: [6500, 6500], cri: null, tlci: null, tm30: null, gm: null, engine: 'Cool-white strobe LEDs + RGB',
     powerW: 1400, battery: null, ip: 'IP65',
     headKg: 13.4, boxKg: null, beam: '68° beam', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Wireless DMX'], noise: null,
+    pixels: 24, control: ['On-board', 'DMX/RDM', 'Wireless DMX'], noise: null,
     photo: [],
     notes: 'Elation publishes no lux or candela figures for this fixture yet (77,919 lm total output). No CCT published; 6,500K shown as a placeholder.',
     approx: ['cct'],
@@ -8853,7 +8855,7 @@ window.LIGHTS = [
     cct: [6500, 6500], cri: 70, tlci: null, tm30: null, gm: null, engine: 'Cool-white strobe LEDs + RGB',
     powerW: 1750, battery: null, ip: 'IP65',
     headKg: 17.5, boxKg: null, beam: '68° beam', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'Wireless DMX'], noise: null,
+    pixels: 24, control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'Wireless DMX'], noise: null,
     photo: [],
     notes: 'Elation publishes no lux or candela figures for this fixture yet (78,265 lm total output). No CCT published; 6,500K shown as a placeholder.',
     approx: ['cct'],
@@ -8926,7 +8928,7 @@ window.LIGHTS = [
     cct: [2400, 8000], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBL multichip',
     powerW: 1400, battery: null, ip: 'IP66',
     headKg: 22, boxKg: null, beam: 'Zoom 3.5–53° · pan 540°/630°, tilt 270°', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'Wireless DMX'], noise: null,
+    pixels: true, control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'Wireless DMX'], noise: null,
     photo: [],
     notes: 'Elation publishes no lux or candela figures for this fixture yet (22,425 lm total output).',
     tier: 4, img: 'https://cdn.shopify.com/s/files/1/0620/6563/9533/files/068a27ddcfd580fbd875dadace74f624a5657fdb_Artemis_Wash_7_right_red_blue_sparkle.png?v=1796427320',
@@ -9073,7 +9075,7 @@ window.LIGHTS = [
     cct: [2700, 8000], cri: 80, tlci: null, tm30: null, gm: null, engine: 'RGBW multichip',
     powerW: 1600, battery: null, ip: 'IP65',
     headKg: 33.1, boxKg: null, beam: 'Zoom 5–55° · pan 360°, tilt 360°', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'Wireless DMX'], noise: null,
+    pixels: true, control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'Wireless DMX'], noise: null,
     photo: [
       { c: 'Narrow zoom', d: 3, lux: 117617, src: '1,058,557 cd peak', via: 'Elation photometric report', std: true },
       { c: '50% zoom', d: 3, lux: 9385, src: '84,466 cd peak', via: 'Elation photometric report' },
@@ -9090,7 +9092,7 @@ window.LIGHTS = [
     cct: [2700, 8000], cri: 80, tlci: null, tm30: null, gm: null, engine: 'RGBW multichip',
     powerW: 700, battery: null, ip: 'IP65',
     headKg: 18.6, boxKg: null, beam: 'Zoom 5–77° · pan 540°/630°, tilt 270°', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'Wireless DMX'], noise: null,
+    pixels: true, control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'Wireless DMX'], noise: null,
     photo: [
       { c: 'Narrow zoom', d: 3, lux: 44623, src: '401,608 cd peak', via: 'Elation photometric report', std: true },
       { c: '50% zoom', d: 3, lux: 3023, src: '27,206 cd peak', via: 'Elation photometric report' },
@@ -9106,7 +9108,7 @@ window.LIGHTS = [
     cct: [2700, 8000], cri: 80, tlci: 79, tm30: null, gm: null, engine: 'RGBW multichip',
     powerW: 1400, battery: null, ip: 'IP65',
     headKg: 33, boxKg: null, beam: 'Zoom 6–45°', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'Wireless DMX'], noise: null,
+    pixels: true, control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'Wireless DMX'], noise: null,
     photo: [
       { c: 'High-CRI mode · 6100K · CRI 80', d: 3, lux: 5192, src: '46,724 cd peak', via: 'Elation photometric report', std: true },
     ],
@@ -9120,7 +9122,7 @@ window.LIGHTS = [
     cct: [2700, 8000], cri: 80, tlci: null, tm30: null, gm: null, engine: 'RGBW multichip',
     powerW: 700, battery: null, ip: 'IP65',
     headKg: 17.9, boxKg: null, beam: 'Zoom 6–45°', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'Wireless DMX'], noise: null,
+    pixels: true, control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'Wireless DMX'], noise: null,
     photo: [],
     notes: 'Elation publishes no lux or candela figures for this fixture yet (6,000 lm total output).',
     tier: 3, img: 'https://cdn.shopify.com/s/files/1/0620/6563/9533/files/a9412e441c896ec3b488e692a19369d540565009_PRR052__IMG__001__57bdd0319541.jpg?v=1776814499',
@@ -9146,7 +9148,7 @@ window.LIGHTS = [
     cct: [2400, 8500], cri: 82, tlci: null, tm30: null, gm: null, engine: 'RGBL multichip',
     powerW: 1690, battery: null, ip: 'IP55',
     headKg: 23.3, boxKg: null, beam: 'Zoom 4–35°', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'Wireless DMX'], noise: null,
+    pixels: true, control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'Wireless DMX'], noise: null,
     photo: [],
     notes: 'Elation publishes no lux or candela figures for this fixture yet (25,355 lm total output).',
     tier: 4, img: 'https://cdn.shopify.com/s/files/1/0620/6563/9533/files/c7f335cb12f60278ca178c7f0d68fb8cf74b459b_REB216__IMG__001__48baea08ab67.png?v=1776815192',
@@ -9158,7 +9160,7 @@ window.LIGHTS = [
     cct: [2400, 8500], cri: 82, tlci: null, tm30: null, gm: null, engine: 'RGBL multichip',
     powerW: 810, battery: null, ip: 'IP55',
     headKg: 13.3, boxKg: null, beam: 'Zoom 4–35°', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'Wireless DMX'], noise: null,
+    pixels: true, control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'Wireless DMX'], noise: null,
     photo: [],
     notes: 'Elation publishes no lux or candela figures for this fixture yet (11,548 lm total output).',
     tier: 4, img: 'https://cdn.shopify.com/s/files/1/0620/6563/9533/files/fd7daa054f8d5f7bef4f4da9e0ea93f1bb36f420_REB208__IMG__001__ef75a843cf44.png?v=1776815067',
@@ -9187,7 +9189,7 @@ window.LIGHTS = [
     cct: [2400, 8500], cri: 83, tlci: null, tm30: null, gm: null, engine: 'RGBL multichip',
     powerW: 730, battery: null, ip: 'IP65',
     headKg: 16.5, boxKg: null, beam: 'Zoom 5–40°', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'Wireless DMX'], noise: null,
+    pixels: true, control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'Wireless DMX'], noise: null,
     photo: [],
     notes: 'Elation publishes no lux or candela figures for this fixture yet (14000 lm total output).',
     tier: 3, img: 'https://cdn.shopify.com/s/files/1/0620/6563/9533/files/369386a62f71f4b26b0ffd6f2b81acec2bb5cedc_REB112__IMG__001__c71fcb203787.png?v=1776815601',
@@ -9199,7 +9201,7 @@ window.LIGHTS = [
     cct: [2400, 8500], cri: 83, tlci: null, tm30: null, gm: null, engine: 'RGBL multichip',
     powerW: 340, battery: null, ip: 'IP65',
     headKg: 8.6, boxKg: null, beam: 'Zoom 5–40°', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'Wireless DMX'], noise: null,
+    pixels: true, control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'Wireless DMX'], noise: null,
     photo: [],
     notes: 'Elation publishes no lux or candela figures for this fixture yet (4000 lm total output).',
     tier: 2, img: 'https://cdn.shopify.com/s/files/1/0620/6563/9533/files/7b57e2e74986b69d0a5eed8cb3451e09723aa875_REB104__IMG__001__113b54a62982.png?v=1776814455',
@@ -9211,7 +9213,7 @@ window.LIGHTS = [
     cct: [6500, 6500], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBAWL+UV 7-in-1',
     powerW: 201, battery: null, ip: 'IP20',
     headKg: 7.7, boxKg: null, beam: '', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Art-Net/sACN'], noise: null,
+    pixels: 2, control: ['On-board', 'DMX/RDM', 'Art-Net/sACN'], noise: null,
     photo: [],
     notes: 'Elation publishes no lux or candela figures for this fixture yet. Includes a UV emitter. No CCT published; 6,500K shown as a placeholder.',
     approx: ['cct'],
@@ -9224,7 +9226,7 @@ window.LIGHTS = [
     cct: [6500, 6500], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBAWL+UV 7-in-1',
     powerW: 614, battery: null, ip: 'IP20',
     headKg: 17.7, boxKg: null, beam: '', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Art-Net/sACN'], noise: null,
+    pixels: 6, control: ['On-board', 'DMX/RDM', 'Art-Net/sACN'], noise: null,
     photo: [],
     notes: 'Elation publishes no lux or candela figures for this fixture yet. Includes a UV emitter. No CCT published; 6,500K shown as a placeholder.',
     approx: ['cct'],
@@ -9237,7 +9239,7 @@ window.LIGHTS = [
     cct: [6500, 6500], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGBAWL+UV 7-in-1',
     powerW: 1000, battery: null, ip: 'IP20',
     headKg: 26.3, boxKg: null, beam: '', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Art-Net/sACN'], noise: null,
+    pixels: 10, control: ['On-board', 'DMX/RDM', 'Art-Net/sACN'], noise: null,
     photo: [],
     notes: 'Elation publishes no lux or candela figures for this fixture yet. Includes a UV emitter. No CCT published; 6,500K shown as a placeholder.',
     approx: ['cct'],
@@ -9280,7 +9282,7 @@ window.LIGHTS = [
     cct: [2400, 8500], cri: 90, tlci: 84, tm30: null, gm: null, engine: 'RGBLA+UV (red, green, blue, lime, amber, UV)',
     powerW: 210, battery: null, ip: 'IP65',
     headKg: 10.9, boxKg: null, beam: '20° beam', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'Wireless DMX'], noise: null,
+    pixels: true, control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'Wireless DMX'], noise: null,
     photo: [
       { c: '5600K · CRI 90', d: 3, lux: 5224, src: '47,015 cd peak', via: 'Elation photometric report', std: true },
       { c: '7500K · CRI 64', d: 3, lux: 5042, src: '45,375 cd peak', via: 'Elation photometric report' },
@@ -9296,7 +9298,7 @@ window.LIGHTS = [
     cct: [2400, 8500], cri: 90, tlci: 82, tm30: null, gm: null, engine: 'RGBLA+UV (red, green, blue, lime, amber, UV)',
     powerW: 110, battery: null, ip: 'IP65',
     headKg: 6.75, boxKg: null, beam: '20° beam', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'Wireless DMX'], noise: null,
+    pixels: true, control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'Wireless DMX'], noise: null,
     photo: [
       { c: '5600K · CRI 90', d: 3, lux: 3361, src: '30,249 cd peak', via: 'Elation photometric report', std: true },
       { c: '6800K · CRI 65', d: 3, lux: 3885, src: '34,967 cd peak', via: 'Elation photometric report' },
@@ -9350,7 +9352,7 @@ window.LIGHTS = [
     cct: [2400, 8500], cri: 92, tlci: null, tm30: null, gm: null, engine: 'RGBLA+UV (red, green, blue, lime, amber, UV)',
     powerW: 1300, battery: null, ip: 'IP65',
     headKg: 20.4, boxKg: null, beam: '15° beam', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'Wireless DMX'], noise: null,
+    pixels: 10, control: ['On-board', 'DMX/RDM', 'Art-Net/sACN', 'Wireless DMX'], noise: null,
     photo: [],
     notes: 'Elation publishes no lux or candela figures for this fixture yet. Includes a UV emitter.',
     tier: 4, img: 'https://cdn.shopify.com/s/files/1/0620/6563/9533/files/671ab7917e89d3f9b5f0502f8556f46672d51fbb_SIX501__IMG__001__4431308ebc63.png?v=1776815259',
@@ -9405,7 +9407,7 @@ window.LIGHTS = [
     cct: [1800, 8500], cri: null, tlci: null, tm30: null, gm: null, engine: 'Cool-white strobe LEDs + RGB',
     powerW: 267, battery: null, ip: 'IP65',
     headKg: 3.2, boxKg: null, beam: '60° beam', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Wireless DMX'], noise: null,
+    pixels: 16, control: ['On-board', 'DMX/RDM', 'Wireless DMX'], noise: null,
     photo: [],
     notes: 'Elation publishes no lux or candela figures for this fixture yet.',
     tier: 2, img: 'https://cdn.shopify.com/s/files/1/0620/6563/9533/files/6648ca712b8adf754e72d22d03c620108273dd85_SOL051__IMG__001__19cf5ef634a1.png?v=1776815433',
@@ -9441,7 +9443,7 @@ window.LIGHTS = [
     cct: [2400, 8500], cri: 91, tlci: null, tm30: null, gm: null, engine: 'RGBLA+UV (red, green, blue, lime, amber, UV)',
     powerW: 110, battery: null, ip: 'IP65',
     headKg: 10.2, boxKg: null, beam: '20° beam', mount: [],
-    control: ['On-board', 'DMX/RDM', 'Wireless DMX'], noise: null,
+    pixels: true, control: ['On-board', 'DMX/RDM', 'Wireless DMX'], noise: null,
     photo: [],
     notes: 'Elation publishes no lux or candela figures for this fixture yet. Includes a UV emitter.',
     tier: 2, img: 'https://cdn.shopify.com/s/files/1/0620/6563/9533/files/e499179342475cf4c9cf95a902166840529173c1_VOL405__IMG__001__3e454c943e32.png?v=1776815438',
@@ -9478,7 +9480,7 @@ window.LIGHTS = [
     cct: [2500, 9900], cri: null, tlci: 99, tm30: 96.3, gm: 'Full ±G', engine: 'RGB + cool white + warm white (RGBWW)',
     powerW: 1200, battery: null, ip: 'IP65',
     headKg: 33, boxKg: 0, beam: '109° (standard diffusion)', mount: [],
-    control: ['On-board', 'DMX/RDM', 'CRMX', 'sACN', 'Art-Net'], noise: null,
+    pixels: 16, control: ['On-board', 'DMX/RDM', 'CRMX', 'sACN', 'Art-Net'], noise: null,
     photo: [
       { c: 'Standard diffusion · 5600K', d: 3, lux: 5079, src: '45,709 cd peak', via: 'Kino Flo IES file', std: true },
       { c: 'Standard diffusion · 3200K', d: 3, lux: 4532, src: '40,788 cd peak', via: 'Kino Flo IES file' },
@@ -9495,7 +9497,7 @@ window.LIGHTS = [
     cct: [2700, 9990], cri: null, tlci: 99, tm30: 95.7, gm: 'Full ±G', engine: 'RGB + cool white + warm white (RGBWW)',
     powerW: 600, battery: '48 VDC input (3-pin XLR)', ip: 'IP65',
     headKg: 18.1, boxKg: 0, beam: '107° (standard optics)', mount: [],
-    control: ['On-board', 'DMX/RDM', 'CRMX', 'sACN', 'Art-Net'], noise: null,
+    pixels: 8, control: ['On-board', 'DMX/RDM', 'CRMX', 'sACN', 'Art-Net'], noise: null,
     photo: [
       { c: 'Standard optics · 5600K', d: 3, lux: 1835, src: '16,516 cd peak', via: 'Kino Flo IES file', std: true },
       { c: 'Standard optics · 3200K', d: 3, lux: 1622, src: '14,598 cd peak', via: 'Kino Flo IES file' },
@@ -9510,7 +9512,7 @@ window.LIGHTS = [
     cct: [2500, 9900], cri: null, tlci: 99, tm30: 96, gm: 'Full ±G', engine: 'RGBwWcW (RGBWW)',
     powerW: 500, battery: '48 VDC input', ip: null,
     headKg: 14.9, boxKg: 0, beam: '106°', mount: [],
-    control: ['On-board', 'DMX/RDM', 'CRMX'], noise: null,
+    pixels: 4, control: ['On-board', 'DMX/RDM', 'CRMX'], noise: null,
     photo: [
       { c: 'Standard optics · 3200K', d: 3, lux: 1424, src: '12,815 cd peak', via: 'Kino Flo IES file', std: true },
       { c: 'Filter lens · 5600K', d: 3, lux: 1307, src: '11,760 cd peak', via: 'Kino Flo IES file' },
@@ -9527,7 +9529,7 @@ window.LIGHTS = [
     cct: [2700, 6500], cri: null, tlci: null, tm30: null, gm: null, engine: 'RGB + 2700K + 6500K white (RGBWW)',
     powerW: 400, battery: null, ip: 'IP20',
     headKg: 12.5, boxKg: 0, beam: null, mount: [],
-    control: ['Megapixel Helios processor', 'Ethernet'], noise: null,
+    pixels: 7200, control: ['Megapixel Helios processor', 'Ethernet'], noise: null,
     photo: [],
     notes: '10 mm pixel pitch, 120 × 60 pixels, about 10,000 nits; 200 W average draw. 120 × 60 × 8 cm. Kino Flo publishes no lux figures.',
     tier: 3, img: 'https://kinoflo.com/wp-content/uploads/2023/02/mimik-120-right.jpg',
@@ -9946,7 +9948,7 @@ window.LIGHTS = [
     cct: [2200, 15000], cri: 95.3, tlci: 96.4, tm30: null, gm: 'Full ±G', engine: 'RGBW (RRGBBW)',
     powerW: 650, battery: '48 VDC input', ip: 'IP65',
     headKg: 17.8, boxKg: 0, beam: '20° native', mount: [],
-    control: ['On-board', 'DMX/RDM', 'CRMX', 'sACN', 'Art-Net', 'Bluetooth app'], noise: null,
+    pixels: 8, control: ['On-board', 'DMX/RDM', 'CRMX', 'sACN', 'Art-Net', 'Bluetooth app'], noise: null,
     photo: [
       { c: 'Naked · 5600K', d: 3, lux: 13900, std: true },
       { c: 'Naked · 3200K', d: 3, lux: 12700 },
@@ -9979,7 +9981,7 @@ window.LIGHTS = [
     cct: [2200, 15000], cri: null, tlci: null, tm30: null, gm: 'Full ±G', engine: 'RGBW (RRGBBW)',
     powerW: 325, battery: '48 VDC input', ip: 'IP65',
     headKg: 11.6, boxKg: 0, beam: '20° native', mount: [],
-    control: ['On-board', 'DMX/RDM', 'CRMX', 'sACN', 'Art-Net', 'Bluetooth app'], noise: null,
+    pixels: 4, control: ['On-board', 'DMX/RDM', 'CRMX', 'sACN', 'Art-Net', 'Bluetooth app'], noise: null,
     photo: [
       { c: 'Naked · 5600K', d: 3, lux: 7300, std: true },
       { c: 'Naked · 3200K', d: 3, lux: 6700 },
@@ -10013,7 +10015,7 @@ window.LIGHTS = [
     cct: [2200, 15000], cri: null, tlci: null, tm30: null, gm: 'Full ±G', engine: 'RGBW (RRGBBW)',
     powerW: 1950, battery: null, ip: 'IP65',
     headKg: 55.3, boxKg: 0, beam: '20° native', mount: [],
-    control: ['On-board', 'DMX/RDM', 'CRMX', 'sACN', 'Art-Net', 'Bluetooth app'], noise: null,
+    pixels: 24, control: ['On-board', 'DMX/RDM', 'CRMX', 'sACN', 'Art-Net', 'Bluetooth app'], noise: null,
     photo: [
       { c: 'Naked · 5600K', d: 3, lux: 27560, std: true },
       { c: 'Diffuser · 5600K', d: 3, lux: 3730 },
@@ -10042,7 +10044,7 @@ window.LIGHTS = [
     cct: [2200, 15000], cri: null, tlci: null, tm30: null, gm: 'Full ±G', engine: 'RGBW (RRGBBW)',
     powerW: 160, battery: null, ip: 'IP65',
     headKg: 7.45, boxKg: 0, beam: '20° native', mount: [],
-    control: ['On-board', 'DMX/RDM', 'CRMX', 'sACN', 'Art-Net', 'Bluetooth app'], noise: null,
+    pixels: 2, control: ['On-board', 'DMX/RDM', 'CRMX', 'sACN', 'Art-Net', 'Bluetooth app'], noise: null,
     photo: [
       { c: 'Open face · 5600K', d: 3, lux: 3410, std: true },
     ],
@@ -10208,7 +10210,7 @@ window.LIGHTS = [
     cct: [1750, 10000], cri: 95, tlci: 97, tm30: null, gm: 'Full ±G', engine: 'RGBX (RGB + white)',
     lengthMm: 584, powerW: 25, battery: 'DC 10–30 V (locking barrel); 12/24 V batteries', ip: null,
     headKg: 0.8, boxKg: 0, beam: null, mount: ['Ossium'],
-    control: ['On-board', 'DMX/RDM', 'CRMX', 'W-DMX', 'sACN', 'Art-Net', 'Bluetooth app'], noise: null,
+    pixels: 10, control: ['On-board', 'DMX/RDM', 'CRMX', 'W-DMX', 'sACN', 'Art-Net', 'Bluetooth app'], noise: null,
     photo: [
       { c: 'Bare tube · 5600K', d: 3, lux: 41, std: true },
       { c: 'Bare tube · 3200K', d: 3, lux: 35 },
@@ -10223,7 +10225,7 @@ window.LIGHTS = [
     cct: [1750, 10000], cri: 95, tlci: 97, tm30: null, gm: 'Full ±G', engine: 'RGBX (RGB + white)',
     lengthMm: 1162, powerW: 50, battery: 'DC 10–30 V (locking barrel); 12/24 V batteries', ip: null,
     headKg: 1.5, boxKg: 0, beam: null, mount: ['Ossium'],
-    control: ['On-board', 'DMX/RDM', 'CRMX', 'W-DMX', 'sACN', 'Art-Net', 'Bluetooth app'], noise: null,
+    pixels: 24, control: ['On-board', 'DMX/RDM', 'CRMX', 'W-DMX', 'sACN', 'Art-Net', 'Bluetooth app'], noise: null,
     photo: [
       { c: 'Bare tube · 5600K', d: 3, lux: 92, std: true },
       { c: 'Bare tube · 3200K', d: 3, lux: 79 },
@@ -10238,7 +10240,7 @@ window.LIGHTS = [
     cct: [1750, 10000], cri: 95, tlci: 97, tm30: null, gm: 'Full ±G', engine: 'RGBX (RGB + white)',
     lengthMm: 2438, powerW: 100, battery: 'DC 10–30 V (locking barrel); 12/24 V batteries', ip: null,
     headKg: 2.64, boxKg: 0, beam: null, mount: ['Ossium'],
-    control: ['On-board', 'DMX/RDM', 'CRMX', 'W-DMX', 'sACN', 'Art-Net', 'Bluetooth app'], noise: null,
+    pixels: 48, control: ['On-board', 'DMX/RDM', 'CRMX', 'W-DMX', 'sACN', 'Art-Net', 'Bluetooth app'], noise: null,
     photo: [
       { c: 'Bare tube · 5600K', d: 3, lux: 127, std: true },
       { c: 'Bare tube · 3200K', d: 3, lux: 108 },
@@ -10254,7 +10256,7 @@ window.LIGHTS = [
     cct: [1750, 10000], cri: 95, tlci: 97, tm30: null, gm: 'Full ±G', engine: 'RGBX (RGB + white)',
     lengthMm: 577, powerW: 50, battery: 'DC 10–30 V (locking barrel); 12/24 V batteries', ip: null,
     headKg: 1.5, boxKg: 0, beam: null, mount: ['Ossium'],
-    control: ['On-board', 'DMX/RDM', 'CRMX', 'W-DMX', 'sACN', 'Art-Net', 'Bluetooth app'], noise: null,
+    pixels: 20, control: ['On-board', 'DMX/RDM', 'CRMX', 'W-DMX', 'sACN', 'Art-Net', 'Bluetooth app'], noise: null,
     photo: [
       { c: 'Bare tube · 5600K', d: 3.048, lux: 79, src: '7.32 fc @ 10 ft', std: true },
       { c: 'Bare tube · 3200K', d: 3.048, lux: 67, src: '6.25 fc @ 10 ft' },
@@ -10269,7 +10271,7 @@ window.LIGHTS = [
     cct: [1750, 10000], cri: 95, tlci: 97, tm30: null, gm: 'Full ±G', engine: 'RGBX (RGB + white)',
     lengthMm: 1171, powerW: 100, battery: 'DC 10–30 V (locking barrel); 12/24 V batteries', ip: null,
     headKg: 2.6, boxKg: 0, beam: null, mount: ['Ossium'],
-    control: ['On-board', 'DMX/RDM', 'CRMX', 'W-DMX', 'sACN', 'Art-Net', 'Bluetooth app'], noise: null,
+    pixels: 48, control: ['On-board', 'DMX/RDM', 'CRMX', 'W-DMX', 'sACN', 'Art-Net', 'Bluetooth app'], noise: null,
     photo: [
       { c: 'Bare tube · 5600K', d: 3.048, lux: 153, src: '14.2 fc @ 10 ft', std: true },
       { c: 'Bare tube · 3200K', d: 3.048, lux: 130, src: '12.1 fc @ 10 ft' },

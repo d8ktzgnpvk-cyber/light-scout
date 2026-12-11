@@ -1065,7 +1065,7 @@ const GROUPS = [
   { k: 'emit', label: 'Emitter type (full color)', opts: EMITTERS.map(([k, hint]) => [k, k, hint]) },
   { k: 'wt', label: 'Size / weight (head)', opts: WCLS.map((w) => [w.k, w.label, w.hint]) },
   { k: 'pwr', label: 'Power', opts: [['batt', 'Runs on battery'], ['house', 'House circuit OK', '≤ 16A @ 120V'], ['distro', 'Needs distro', '> 16A @ 120V']] },
-  { k: 'feat', label: 'Must have', opts: [['wx', 'Weather-resistant', 'IP54 or better'], ['crmx', 'Wireless DMX', 'CRMX built in'], ['photo', 'Published photometrics'], ['moving', 'Moving head', 'motorized pan / tilt']] },
+  { k: 'feat', label: 'Must have', opts: [['wx', 'Weather-resistant', 'IP54 or better'], ['crmx', 'Wireless DMX', 'CRMX built in'], ['photo', 'Published photometrics'], ['moving', 'Moving head', 'motorized pan / tilt'], ['pixels', 'Pixel control', '2+ addressable zones']] },
 ];
 const SORTS = {
   bright: ['Brightest first', (a, b) => b.tier - a.tier || (lux3(b) ?? 0) - (lux3(a) ?? 0) || b.powerW - a.powerW],
@@ -1077,6 +1077,9 @@ const SORTS = {
   cri: ['Best color fidelity', (a, b) => ((b.tlci ?? b.cri ?? 0) - (a.tlci ?? a.cri ?? 0))],
   name: ['Brand & model', (a, b) => a.brand.localeCompare(b.brand) || a.model.localeCompare(b.model, undefined, { numeric: true })],
 };
+
+// Pixel control: a count of independently controllable pixels / zones, true when the maker states it without a count.
+const pixStr = (l) => (l.pixels === true ? 'Yes' : l.pixels ? `${l.pixels.toLocaleString()} ${l.pixels === 1 ? 'zone' : 'zones'}` : 'No');
 
 function matches(l) {
   const q = F.q.trim().toLowerCase();
@@ -1105,6 +1108,7 @@ function matches(l) {
     if (f === 'crmx' && !l.control.some((c) => /CRMX/.test(c))) return false;
     if (f === 'photo' && !l.photo.length) return false;
     if (f === 'moving' && !l.moving) return false;
+    if (f === 'pixels' && !l.pixels) return false;
   }
   return true;
 }
@@ -1359,6 +1363,7 @@ function renderDetail(view, { id }) {
     ['Beam / optics', esc(l.beam || '—')],
     ['Mount', esc(l.mount.join(', '))],
     ['Control', esc(l.control.join(', '))],
+    ['Pixel control', pixStr(l)],
   ].filter(Boolean);
 
   const photoRows = l.photo.map((p) => {
@@ -1686,6 +1691,7 @@ const ROWS = [
   { k: 'beam', label: 'Beam / optics', v: (l) => l.beam },
   { k: 'mount', label: 'Mount', v: (l) => l.mount.join(', ') },
   { k: 'control', label: 'Control', v: (l) => l.control.join(', ') },
+  { k: 'pixels', label: 'Pixel control', v: (l) => (l.pixels === true ? 1 : l.pixels || null), f: pixStr },
   { k: 'acc', label: 'Modifiers in list', v: (l) => compatAccs(l).length, best: 'max' },
 ];
 const rowLabel = (r) => (typeof r.label === 'function' ? r.label() : r.label);
