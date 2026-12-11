@@ -2060,7 +2060,9 @@ const SHARE_ICO = '<svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path
 const DUP_ICO = '<svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>';
 const MOVE_ICO = '<svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M10 13h6M13 10l3 3-3 3"/></svg>';
 const TRASH_ICO = '<svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>';
+const EYE_ICO = '<svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
 const actRow = (k, canShare) => `<div class="actrow">
+    ${canShare && k === 'p' ? `<button class="btn ghost" id="pview" aria-label="View PDF" title="View PDF">${EYE_ICO}</button>` : ''}
     ${canShare ? `<button class="btn" id="${k}share" aria-label="Share" title="Share">${SHARE_ICO}</button>` : ''}
     <button class="btn ghost" id="${k}dup" aria-label="Duplicate" title="Duplicate">${DUP_ICO}</button>
     <button class="btn ghost delbtn" id="${k}del" aria-label="Delete" title="Delete">${TRASH_ICO}</button></div>`;
@@ -2479,6 +2481,7 @@ function renderPackage(view, { id }) {
   if ($('#pshare')) {
     $('#pshare').onclick = () => openShareSheet(PKG);
   }
+  if ($('#pview')) $('#pview').onclick = () => viewPdf(PKG);
   $('#pdup').onclick = async () => { const c = createPkg(`${pkgTitle(PKG)} (copy)`, PKG, projOf(PKG)); toast('Duplicated — now editing the copy'); location.hash = `#/package/${c.id}`; };
   $('#pdel').onclick = async () => { if (await confirmDelPkg(PKG)) { deletePkg(PKG); replaceHash(projOf(PKG) ? `#/project/${projOf(PKG)}` : '#/package'); } };
 }
@@ -3027,6 +3030,35 @@ function openProjShareSheet(J) {
     else if (s === 'copytext') { copyText(text, 'Project text copied'); close(); logAll('Copied text'); }
     else if (s === 'savepdf') savePdf();
   };
+}
+
+// Eye button on a package: build the PDF exactly as Share would send it (same defaults) and show it.
+// Viewing saves no version and logs nothing. Browsers that can't show a PDF inline get it to open or save instead.
+async function viewPdf(p) {
+  const n = nextVerN(p), J = projById(projOf(p));
+  const extra = [...prodRows(J), ...(hasContact() ? contactRows() : [])];
+  const d = pkgPdfDoc(p, n); d.details = [...(d.details || []), ...extra]; d.link = shareUrl(p, n, extra);
+  const el = document.createElement('div');
+  el.className = 'pdfview';
+  el.innerHTML = `<div class="pdfbar"><b>${esc(fullTitle(p) || 'Light package')}</b><span class="pdfacts"><a class="btn small ghost" id="pvsave" hidden>Save</a><button class="xbtn" id="pvclose" aria-label="Close">×</button></span></div>
+    <div class="pdfbody"><div class="muted pdfwait">Making the PDF…</div></div>`;
+  document.body.appendChild(el);
+  let url = null;
+  const close = () => { el.remove(); if (url) URL.revokeObjectURL(url); document.removeEventListener('keydown', onKey); };
+  const onKey = (e) => { if (e.key === 'Escape') close(); };
+  document.addEventListener('keydown', onKey);
+  el.querySelector('#pvclose').onclick = close;
+  try {
+    const blob = await PkgPDF.build(d);
+    if (!el.isConnected) return;
+    url = URL.createObjectURL(blob);
+    const save = el.querySelector('#pvsave'); save.href = url; save.download = pdfName(p, n); save.hidden = false;
+    el.querySelector('.pdfbody').innerHTML = navigator.pdfViewerEnabled === false
+      ? `<div class="pdfwait"><p class="muted">This browser can't show PDFs inside the app.</p><a class="btn" href="${url}" target="_blank" rel="noopener">Open PDF</a></div>`
+      : `<iframe title="Package PDF" src="${url}"></iframe>`;
+  } catch {
+    el.querySelector('.pdfbody').innerHTML = '<div class="muted pdfwait">Couldn’t make the PDF.</div>';
+  }
 }
 
 function openShareSheet(p) {

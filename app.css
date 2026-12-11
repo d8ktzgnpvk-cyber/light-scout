@@ -1804,3 +1804,12 @@ body.gated #view { max-width: 420px; margin: 0 auto; padding-top: 6vh; }
 .fvn b { font-size: 14.5px; }
 .fvall { display: block; margin: 14px auto 6px; color: #ff6b6b; font-size: 13px; }
 .fvall[hidden] { display: none; }
+
+/* Package PDF viewer (eye button) */
+.pdfview { position: fixed; inset: 0; z-index: 60; background: var(--bg); display: flex; flex-direction: column; padding-top: env(safe-area-inset-top); }
+.pdfbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 10px 8px 16px; border-bottom: 1px solid var(--line); }
+.pdfbar b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pdfacts { display: flex; align-items: center; gap: 6px; flex: none; }
+.pdfbody { flex: 1; min-height: 0; display: flex; padding-bottom: env(safe-area-inset-bottom); }
+.pdfbody iframe { flex: 1; width: 100%; border: 0; background: #fff; }
+.pdfwait { margin: auto; text-align: center; padding: 20px; }
