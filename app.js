@@ -375,19 +375,18 @@ function cctBar(l, ref) { // log-scale range bar 1,000–20,000K; the reference 
 
 /* A light tap instead of a pop-up when something is added or removed: a short vibration where the
    browser allows it (Android), the iOS 18 switch-checkbox haptic on iPhone, and a very quiet click. */
-let tickAudio, tickSwitch;
+let tickAudio;
 // Account › Preferences: the haptic and the click on every add to or removal from a list.
 // Haptics on unless switched off; sound off unless switched on.
 const hapticsOn = () => SET.haptics !== false, soundOn = () => SET.sound === true;
 function tick() {
   if (hapticsOn()) try { if (navigator.vibrate) navigator.vibrate(8); } catch {}
+  // iPhone (Safari has no vibrate): toggling a native switch through its label plays the system haptic
+  // (iOS 18+). A fresh, hidden switch each time, clicked inside the tap and removed straight away.
   if (hapticsOn()) try {
-    if (!tickSwitch) {
-      tickSwitch = document.createElement('label'); tickSwitch.setAttribute('aria-hidden', 'true');
-      tickSwitch.style.cssText = 'position:fixed;left:-99px;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none';
-      tickSwitch.innerHTML = '<input type="checkbox" switch tabindex="-1">'; document.body.appendChild(tickSwitch);
-    }
-    tickSwitch.click();
+    const lab = document.createElement('label'); lab.setAttribute('aria-hidden', 'true'); lab.style.display = 'none';
+    const inp = document.createElement('input'); inp.type = 'checkbox'; inp.setAttribute('switch', ''); lab.appendChild(inp);
+    document.head.appendChild(lab); lab.click(); lab.remove();
   } catch {}
   if (soundOn()) try {
     const C = window.AudioContext || window.webkitAudioContext; if (!C) return;

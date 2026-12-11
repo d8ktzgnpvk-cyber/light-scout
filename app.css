@@ -1712,3 +1712,6 @@ body.gated #view { max-width: 420px; margin: 0 auto; padding-top: 6vh; }
 .pkaddnew:active { border-color: var(--accent); }
 .pkempty { margin: 2px 2px 10px; }
 .accsum #inpkgacc:not(:empty) + .axacts { margin-top: 12px; }
+/* Stacked pinned bars: each one reaches a few px up under the bar above, so rounding never leaves a see-through line */
+.pinhead:not(.nopin)::before { content: ""; position: absolute; left: 0; right: 0; top: -4px; height: 4px; background: var(--bg); pointer-events: none; }
+@media (min-width: 760px) { .pinhead.lhead::before, .pinhead.lacts::before { display: none; } }
