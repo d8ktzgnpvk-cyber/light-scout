@@ -9,7 +9,7 @@ const byId = Object.fromEntries(LIGHTS.map((l) => [l.id, l]));
 const accById = Object.fromEntries(ACCS.map((a) => [a.id, a]));
 const MAX_CMP = 6;
 // Accessories tab state (see the Accessories tab section): light, package, where to return, the draft of picks, filters.
-const AX = { lid: '', pid: '', ret: '', draft: [], q: '', fit: [], brand: [], grp: [], kind: [], heat: true, famSel: {}, limit: 60, open: false, cur: '#/accessories' };
+const AX = { lid: '', pid: '', ret: '', draft: [], addOpen: new Set(), q: '', fit: [], brand: [], grp: [], kind: [], heat: true, famSel: {}, limit: 60, open: false, cur: '#/accessories' };
 const CMP_SRC = {}; // detail page: which source's closest comparison is showing, per light
 let CMP_OPEN = false; // detail page: closest comparison unfolded (folded by default, for this visit)
 const CIRCUIT_A = 16; // usable continuous amps on a 20A, 120V circuit (80% rule)
@@ -3144,18 +3144,22 @@ function axGroups(rows) {
   return out;
 }
 function axTileHtml({ r, members }) {
-  const a = r.a, l = byId[AX.lid], d = draftOf(a.id), n = d ? d.n : 0;
-  const have = l ? accCount(axItem(), a.id) : looseCount(axPkg(), a.id);
+  const a = r.a, l = byId[AX.lid];
+  const n = l ? accCount(axItem(), a.id) : looseCount(axPkg(), a.id); // + / − change the package straight away
   const tags = [];
-  if (l && r.tier === 3) { const pp = d ? d.via : bestParts(a, l); if (pp.length) tags.push(`<span class="axtag need">+ ${esc(partsTxt(pp))}</span>`); }
+  if (l && r.tier === 3) { const pp = bestParts(a, l); if (pp.length) tags.push(`<span class="axtag need">+ ${esc(partsTxt(pp))}</span>`); }
   if (!l && a.needs) tags.push('<span class="axtag need">Needs a ring or adapter for the light</span>');
   if (r.hot) tags.push(`<span class="axtag hot">Too hot · ${esc(r.hot)}</span>`);
   if (l && r.ways[0]?.conf === 'ours') tags.push(`<span class="axtag verify" title="${esc(CONF_TXT.ours)}">Check fit</span>`);
   if (a.incl) tags.push(`<span class="axtag incl">Comes with ${esc(a.incl.join(', ').toLowerCase())}</span>`);
   if (a.disc) tags.push('<span class="axtag">Discontinued</span>');
-  if (have) tags.push(`<span class="axtag have">${have} in package</span>`);
-  if (n && !AX.sheet) { const ad = addonsFor(a.id, l); if (ad.length) { const g = ad.reduce((k, x) => k + (draftOf(x.id)?.n || 0), 0);
-    tags.push(`<button type="button" class="axtag addon" data-ax="addons">${g ? `${g} add-on${g === 1 ? '' : 's'} ✓` : `Pick add-ons (${ad.length})`} ›</button>`); } }
+  // Add-ons (grids, cloths, parts made for it) open inside the tile once it's in the package.
+  const ad = n && !isAddon(a) ? addonsFor(a.id, l) : [], adOpen = ad.length && AX.addOpen.has(a.id);
+  const cnt = (x) => (l ? accCount(axItem(), x.id) : looseCount(axPkg(), x.id));
+  const adGot = ad.reduce((k, x) => k + cnt(x), 0);
+  const addons = ad.length ? `<div class="axadd${adOpen ? ' open' : ''}"><button type="button" class="axaddh" data-ax="addtog">Add-ons <span class="faint">${adGot ? `${adGot} added · ` : ''}${ad.length} made for it</span><i aria-hidden="true">${adOpen ? '▾' : '▸'}</i></button>
+    ${adOpen ? `<div class="axaddl">${ad.map((x) => { const c = cnt(x); return `<div class="axaddr${c ? ' on' : ''}" data-aid="${x.id}"><a href="#/acc/${x.id}"><img loading="lazy" src="${esc(imgOf(x.id))}" alt=""></a><span class="axaddn"><a href="#/acc/${x.id}">${esc(x.name)}</a><small>${esc(accKind(x))}</small></span>${favBtn(x.id, true)}
+      ${c ? `<span class="pkstep accstep sm"><button type="button" data-ax="dec" aria-label="One less ${esc(x.name)}">−</button><b class="num">${c}</b><button type="button" data-ax="inc" aria-label="One more ${esc(x.name)}">+</button></span>` : `<span class="accstep add sm"><button type="button" data-ax="inc" aria-label="Add ${esc(x.name)}">+</button></span>`}</div>`; }).join('')}</div>` : ''}</div>` : '';
   const sizes = members.length > 1 ? `<span class="axsizes" role="group" aria-label="Size">${members.map((m) => `<button type="button" data-ax="size" data-fam="${esc(a.fam)}" data-aid="${m.a.id}" class="${m.a.id === a.id ? 'on' : ''}${draftOf(m.a.id) ? ' got' : ''}">${esc(m.a.size)}</button>`).join('')}</span>` : '';
   const name = a.fam && members.length > 1 ? a.fam.replace(new RegExp(`^${a.brand} `), '') : a.name;
   return `<div class="axt${n ? ' on' : ''}" data-aid="${a.id}">
@@ -3163,6 +3167,7 @@ function axTileHtml({ r, members }) {
     <div class="axb"><small>${esc(a.brand)} · ${esc(accKind(a))}${a.sku ? ` · ${esc(a.sku)}` : ''}</small><span class="axnl"><a class="axn" href="#/acc/${a.id}">${esc(name)}</a>${favBtn(a.id, true)}</span>${sizes}${tags.length ? `<div class="axtags">${tags.join('')}</div>` : ''}</div>
     <div class="axq">${n ? `<span class="pkstep accstep"><button type="button" data-ax="dec" aria-label="One less ${esc(a.name)}">−</button><b class="num">${n}</b><button type="button" data-ax="inc" aria-label="One more ${esc(a.name)}">+</button></span>`
       : `<span class="accstep add"><button type="button" data-ax="inc" aria-label="Add ${esc(a.name)}"${r.hot ? ' disabled' : ''}>+</button></span>`}</div>
+    ${addons}
   </div>`;
 }
 const axChips = (g, opts, on, lab = '', off = [], more = '') => (opts.length ? `<div class="axrow${g === 'kind' ? ' sub' : ''} ax-${g}">${lab ? `<span class="axlab">${lab}</span>` : ''}<div class="axchips" data-g="${g}">${opts.map(([v, t, short]) => { const dim = off.includes(v) && !on.includes(v);
@@ -3195,12 +3200,11 @@ function axActiveHtml(l) {
 function axPickedHtml(l) {
   if (!l) return '';
   const it = axItem(), saved = [...accTally(it)], P = axPkg();
-  if (!saved.length && !AX.draft.length) return '';
+  if (!saved.length) return '';
   const row = (aid, n, tag, inc, dec, cls) => { const a = accById[aid]; return `<div class="axpick ${cls}" data-aid="${aid}"><a href="#/acc/${aid}"><img src="${esc(imgOf(aid))}" alt=""></a>
     <div class="axpn"><small>${esc(a.brand)} · ${esc(accKind(a))}</small><span class="axnl"><b>${esc(a.name)}</b>${favBtn(aid, true)}</span><span class="axptag">${tag}</span></div>
     <span class="pkstep accstep"><button type="button" data-ax="${dec}" aria-label="One less ${esc(a.name)}">−</button><b class="num">${n}</b><button type="button" data-ax="${inc}" aria-label="One more ${esc(a.name)}">+</button></span></div>`; };
   return `<section class="axsec axpicked" data-sec="picked"><h3>On ${esc(l.model)}</h3><div class="axplist">
-    ${AX.draft.filter((d) => accById[d.aid]).map((d) => row(d.aid, d.n, `Picked · adds on Done${d.via.length ? ` · + ${esc(partsTxt(d.via))}` : ''}`, 'inc', 'dec', 'new')).join('')}
     ${saved.map(([aid, n]) => row(aid, n, `In ${esc(P ? pkgTitle(P) : 'package')}`, 'pinc', 'pdec', 'saved')).join('')}
   </div></section>`;
 }
@@ -3235,28 +3239,14 @@ function axListHtml() {
     <div class="axcount"><span>${groups.length} item${groups.length === 1 ? '' : 's'}${l ? ` fit ${esc(l.model)}` : ''}</span>${axActiveHtml(l)}</div>`,
     body: `${axPickedHtml(l)}
     ${favSec}
-    ${addons.length ? `<section class="axsec addons" data-sec="addons"><h3>Add-ons for what you picked</h3><div class="axgrid">${addons.map((a) => axTileHtml({ r: { a, tier: null, hot: '', ways: [] }, members: [{ a }] })).join('')}</div></section>` : ''}
     ${body || `<div class="empty">Nothing matches.${AX.q || AX.fit.length || AX.grp.length || AX.kind.length || AX.brand.length ? '<br><button class="linkbtn" data-ax="clear">Clear filters</button>' : ''}</div>`}
     ${groups.length > AX.limit ? `<button class="btn ghost axmore" data-ax="more">Show more (${groups.length - AX.limit})</button>` : ''}` };
 }
 function axTrayHtml() {
-  const l = byId[AX.lid], n = draftCount();
-  if (!n && !AX.ret) return '';
-  const parts = [...new Set(AX.draft.flatMap((d) => d.via))];
-  const lines = AX.draft.map((d) => { const a = accById[d.aid], ways = l ? coolWays(a, l).filter((w) => w.parts.length) : [];
-    return `<div class="axline"><img src="${esc(imgOf(a.id))}" alt=""><span class="axln"><b>${d.n > 1 ? `${d.n}× ` : ''}${esc(accBrandName(a))}</b>
-      ${ways.length > 1 ? `<select data-axvia="${a.id}" aria-label="Ring or adapter for ${esc(a.name)}">${ways.map((w) => `<option value="${w.parts.join(',')}"${w.parts.join() === d.via.join() ? ' selected' : ''}>+ ${esc(partsTxt(w.parts))}${w.conf === 'ours' ? ' (check fit)' : ''}</option>`).join('')}</select>`
-        : d.via.length ? `<small>+ ${esc(partsTxt(d.via))} (needed)</small>` : ''}</span>
-      <button type="button" class="xbtn" data-ax="rmd" data-aid="${a.id}" aria-label="Remove ${esc(a.name)}">×</button></div>`; }).join('');
-  const P = axPkg(), bump = n > (AX.lastN || 0); AX.lastN = n;
-  return `<div class="axtray${AX.open ? ' open' : ''}${n ? ' has' : ''}${bump ? ' bump' : ''}">
-    ${AX.open && n ? `<div class="axlines">${lines}<div class="axwhere">Goes to ${l ? `${esc(l.model)} in ` : ''}${P ? esc(fullTitle(P)) : 'a package you pick'}${l && parts.length ? ' · rings and adapters are added once per light unless more units need them' : ''}</div></div>` : ''}
-    <div class="axbar">
-      <button type="button" class="axsum" data-ax="open"${n ? '' : ' disabled'}><span class="thumbs">${AX.draft.slice(0, 6).map((d) => `<img src="${esc(imgOf(d.aid))}" alt="">`).join('')}</span>
-        <span>${n ? `<b>${n} picked</b><small class="axunsaved">Unsaved${parts.length ? ` · + ${parts.length} ring${parts.length === 1 ? '' : 's'} / adapter${parts.length === 1 ? '' : 's'}` : ''}</small>` : '<small>Nothing picked yet</small>'}</span>${n ? `<i class="axcar">${AX.open ? '▾' : '▴'}</i>` : ''}</button>
-      ${n ? `<button type="button" class="btn ghost small" data-ax="cancel">${AX.ret ? 'Cancel' : 'Clear'}</button><button type="button" class="btn small" data-ax="save">Save</button>` : ''}
-      ${AX.ret ? `<button type="button" class="btn small${n ? ' ghost' : ''}" data-ax="done">Done</button>` : ''}
-    </div></div>`;
+  if (!AX.ret) return '';
+  const l = byId[AX.lid], P = axPkg(), n = l ? (axItem()?.acc || []).length : (P?.acc || []).length;
+  return `<div class="axtray has"><div class="axbar"><span class="axsum static"><span>${n ? `<b>${n} on ${l ? esc(l.model) : 'the package'}</b>` : '<b>Nothing added yet</b>'}<small>${P ? `In ${esc(fullTitle(P))}` : 'Pick a package with +'}</small></span></span>
+    <button type="button" class="btn small" data-ax="done">Done</button></div></div>`;
 }
 // Put the draft in a package: on the light's line (adding the light if it isn't there), with the parts it needs.
 function axCommit(p) {
@@ -3377,10 +3367,11 @@ function renderAccs(view, r) {
     const A = anchor(b); requestAnimationFrame(() => hold(A));
     const k = b.dataset.ax, aid = b.dataset.aid || b.closest('[data-aid]')?.dataset.aid;
     if (k === 'inc' || k === 'dec') {
-      e.preventDefault(); tick();
-      let d = draftOf(aid);
-      if (k === 'inc') { if (d) d.n++; else AX.draft.push(d = { aid, n: 1, via: l ? bestParts(accById[aid], l) : [] }); } // add-ons: its "Pick add-ons" tag, not a pop-up
-      else if (d && --d.n <= 0) AX.draft.splice(AX.draft.indexOf(d), 1);
+      e.preventDefault();
+      const was = l ? accCount(axItem(), aid) : looseCount(axPkg(), aid);
+      if (!axPkg()) { chooseActivePkg(); return; }
+      stepAccTo(aid, AX.lid, k === 'inc' ? 1 : -1, AX.pid); // adds the ring / adapter it needs too
+      if (k === 'inc' && !was && !isAddon(accById[aid]) && addonsFor(aid, l).length) AX.addOpen.add(aid); // first one: show its add-ons in the tile
       refresh();
     } else if (k === 'pinc' || k === 'pdec') { e.preventDefault(); stepAcc(AX.lid, aid, k === 'pinc' ? 1 : -1); refresh();
     } else if (k === 'size') { AX.famSel[b.dataset.fam] = aid; refresh(); }
@@ -3405,7 +3396,7 @@ function renderAccs(view, r) {
       replaceHash(axHash('', AX.pid));
     } else if (k === 'open') { AX.open = !AX.open; refresh(); }
     else if (k === 'sheetx') { AX.sheet = null; refresh(); }
-    else if (k === 'addons') { AX.sheet = aid; refresh(); }
+    else if (k === 'addtog') { if (AX.addOpen.has(aid)) AX.addOpen.delete(aid); else AX.addOpen.add(aid); refresh(); }
     else if (k === 'rmd') { tick(); AX.draft = AX.draft.filter((d) => d.aid !== aid); if (!AX.draft.length) AX.open = false; refresh(); }
     else if (k === 'cancel') { if (AX.ret) axLeave(); else { AX.draft = []; AX.open = false; refresh(); } }
     else if (k === 'save' || k === 'done') {
