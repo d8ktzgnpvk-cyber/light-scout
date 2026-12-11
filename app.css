@@ -1744,7 +1744,7 @@ body.gated #view { max-width: 420px; margin: 0 auto; padding-top: 6vh; }
 .accrow .favbtn.mini { margin: 0 4px 0 -2px; }
 .axsec.axfavs h3 { color: #ff6b81; }
 /* Accessories page: add-ons inside a tile once it's in the package */
-.axadd { grid-column: 1 / -1; margin-top: 0; border-top: 1px solid var(--line); padding: 6px 2px 0; }
+.axadds { grid-column: 1 / -1; margin-top: 0; border-top: 1px solid var(--line); padding: 6px 2px 0; }
 .axaddh { display: flex; align-items: center; gap: 6px; width: 100%; background: none; border: 0; padding: 2px 0; color: var(--accent); font-size: 12.5px; font-weight: 650; text-align: left; }
 .axaddh .faint { font-weight: 500; font-size: 11.5px; }
 .axaddh i { margin-left: auto; font-style: normal; color: var(--faint); }
@@ -1765,3 +1765,42 @@ body.gated #view { max-width: 420px; margin: 0 auto; padding-top: 6vh; }
 .axpicked .axpick { background: var(--panel); border-color: rgba(0, 0, 0, .25); border-radius: 11px; box-shadow: 0 1px 2px rgba(0, 0, 0, .35); }
 .axpicked .axptag { color: rgb(110, 220, 150); font-weight: 600; }
 .axpicked h3::before { content: "✓ "; }
+/* An accessory and the add-ons / ring it came with: one block, each still with its own stepper */
+.axblock { display: flex; flex-direction: column; background: var(--panel); border-radius: 11px; box-shadow: 0 1px 2px rgba(0, 0, 0, .35); overflow: hidden; }
+.axpicked .axblock .axpick { border: 0; border-radius: 0; box-shadow: none; background: none; }
+.axblock .axpick + .axpick { border-top: 1px solid var(--line); }
+.axblock .axpick.kid { padding-left: 26px; position: relative; }
+.axblock .axpick.kid::before { content: ""; position: absolute; left: 12px; top: 0; bottom: 50%; width: 9px; border-left: 2px solid rgba(110, 220, 150, .55); border-bottom: 2px solid rgba(110, 220, 150, .55); border-bottom-left-radius: 6px; }
+.axblock .axpick.kid img { width: 38px; height: 38px; }
+.axblock .axpick.kid .axptag { color: var(--faint); font-weight: 500; }
+.accblock { display: flex; flex-direction: column; border-radius: 10px; background: var(--panel2); border: 1px solid var(--line); border-left: 3px solid var(--accent); overflow: hidden; }
+.accblock .accrow { border: 0; border-radius: 0; border-left: 0; background: none; }
+.accblock .accrow + .accrow { border-top: 1px solid var(--line); }
+.accblock .accrow.kid { padding-left: 24px; position: relative; }
+.accblock .accrow.kid::before { content: ""; position: absolute; left: 10px; top: 0; bottom: 50%; width: 8px; border-left: 2px solid var(--line); border-bottom: 2px solid var(--line); border-bottom-left-radius: 5px; }
+.accblock .accrow.kid img { width: 28px; height: 28px; }
+/* Package page: red trash cans instead of ×; removed accessories get the row's full width */
+.xbtn.trashx { color: #ff6b6b; padding: 4px 6px; display: inline-grid; place-items: center; }
+.xbtn.trashx svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.xbtn.trashx:hover { color: #ff8585; }
+.pitem > .xgone { grid-column: 2 / -1; }
+.xgone > div { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
+.xgone s { min-width: 0; flex: 0 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.xgone .xtag { flex: none; }
+.pitem > .xgone { min-width: 0; max-width: 100%; overflow: hidden; }
+.xgone > div { min-width: 0; }
+.pitem > * { min-width: 0; }
+/* Favorites manager */
+.fvh { margin: 6px 0 12px; }
+.fvsearch { margin-bottom: 10px; }
+.fvbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.fvsort { font-size: 13px; color: var(--faint); display: flex; align-items: center; gap: 6px; }
+.fvsort select { background: var(--panel2); border: 1px solid var(--line); border-radius: 8px; color: var(--text); padding: 5px 8px; font-size: 14px; }
+.fvlist { display: grid; gap: 6px; }
+.fvrow { display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 8px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+.fvi img { width: 46px; height: 46px; object-fit: contain; background: var(--panel2); border-radius: 8px; padding: 3px; display: block; }
+.fvn { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.fvn small { font-size: 11px; color: var(--faint); }
+.fvn b { font-size: 14.5px; }
+.fvall { display: block; margin: 14px auto 6px; color: #ff6b6b; font-size: 13px; }
+.fvall[hidden] { display: none; }

@@ -87,6 +87,52 @@ function toggleFav(id) {
   else { PKGS.favs.push({ id, created: now, updated: now }); PKGS.goneFav = PKGS.goneFav.filter((g) => g.id !== id); FAVS.add(id); }
   savePkgs();
 }
+// Account › Preferences: clear every favorite (lights and accessories); the deletions sync like single ones.
+function clearFavs(ids = PKGS.favs.map((f) => f.id)) {
+  const now = Date.now(), drop = new Set(ids);
+  PKGS.favs.filter((f) => drop.has(f.id)).forEach((f) => PKGS.goneFav.push({ id: f.id, updated: now }));
+  PKGS.favs = PKGS.favs.filter((f) => !drop.has(f.id)); FAVS = new Set(PKGS.favs.map((f) => f.id)); savePkgs();
+}
+// Favorites manager (Account › Preferences › Favorites): search, sort, filter and remove. Hearting happens elsewhere.
+const FV = { q: '', sort: 'recent', kind: 'all' };
+function renderFavs(view) {
+  const info = (f) => { const l = byId[f.id], a = accById[f.id];
+    return l ? { f, id: f.id, kind: 'light', name: l.model, brand: l.brand, type: FORM[l.form] || l.source, href: `#/light/${l.id}` }
+      : a ? { f, id: f.id, kind: 'acc', name: a.name, brand: a.brand || '', type: accKind(a), href: `#/acc/${a.id}` } : null; };
+  const all = PKGS.favs.map(info).filter(Boolean);
+  const paint = () => {
+    const ws = FV.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    let list = all.filter((x) => FAVS.has(x.id) && (FV.kind === 'all' || x.kind === FV.kind) && ws.every((w) => `${x.name} ${x.brand} ${x.type}`.toLowerCase().includes(w)));
+    const by = { recent: (x, y) => (y.f.created || 0) - (x.f.created || 0), name: (x, y) => x.name.localeCompare(y.name),
+      brand: (x, y) => x.brand.localeCompare(y.brand) || x.name.localeCompare(y.name), type: (x, y) => x.type.localeCompare(y.type) || x.name.localeCompare(y.name) }[FV.sort];
+    list = list.sort(by);
+    const nL = all.filter((x) => FAVS.has(x.id) && x.kind === 'light').length, nA = all.filter((x) => FAVS.has(x.id) && x.kind === 'acc').length;
+    $('#fvkind').innerHTML = [['all', `All ${nL + nA}`], ['light', `Lights ${nL}`], ['acc', `Accessories ${nA}`]].map(([k, t]) => `<button type="button" data-fvk="${k}" class="${FV.kind === k ? 'on' : ''}">${t}</button>`).join('');
+    $('#fvlist').innerHTML = list.length ? list.map((x) => `<div class="fvrow" data-id="${x.id}"><a class="fvi" href="${x.href}"><img loading="lazy" src="${esc(imgOf(x.id))}" alt=""></a>
+      <a class="fvn" href="${x.href}"><small>${x.kind === 'light' ? 'Light' : 'Accessory'} · ${esc(x.brand)} · ${esc(x.type)}</small><b>${esc(x.name)}</b></a>
+      <button type="button" class="xbtn trashx" data-fvdel="${x.id}" aria-label="Remove ${esc(x.name)} from favorites">${TRASH_ICO}</button></div>`).join('')
+      : `<div class="empty">${all.some((x) => FAVS.has(x.id)) ? 'No favorites match.' : 'No favorites yet. Tap a ♡ on any light or accessory to save it here.'}</div>`;
+    const ra = $('#fvall'); ra.hidden = !list.length; ra.textContent = list.length === nL + nA ? `Remove all ${list.length}` : `Remove these ${list.length}`; ra.dataset.ids = list.map((x) => x.id).join(',');
+  };
+  view.innerHTML = `${backBtn()}<h1 class="fvh">Favorites</h1>
+    <div class="search fvsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="fvq" type="search" placeholder="Search favorites" autocomplete="off" value="${esc(FV.q)}"></div>
+    <div class="fvbar"><span class="seg" id="fvkind"></span><label class="fvsort">Sort <select id="fvsort">${[['recent', 'Recently added'], ['name', 'Name'], ['brand', 'Brand'], ['type', 'Type']].map(([k, t]) => `<option value="${k}"${FV.sort === k ? ' selected' : ''}>${t}</option>`).join('')}</select></label></div>
+    <div id="fvlist" class="fvlist"></div>
+    <button type="button" class="linkbtn fvall" id="fvall" hidden></button>`;
+  paint();
+  $('#fvq').oninput = (e) => { FV.q = e.target.value; paint(); };
+  $('#fvsort').onchange = (e) => { FV.sort = e.target.value; paint(); };
+  view.onclick = async (e) => {
+    const k = e.target.closest('[data-fvk]'); if (k) { FV.kind = k.dataset.fvk; paint(); return; }
+    const d = e.target.closest('[data-fvdel]');
+    if (d) { const x = all.find((y) => y.id === d.dataset.fvdel); clearFavs([x.id]); tick(); toast(`Removed ${x.name} from favorites`, true); paint(); return; }
+    if (e.target.closest('#fvall')) {
+      const ids = $('#fvall').dataset.ids.split(',').filter(Boolean);
+      if (!await askConfirm({ title: `Remove ${ids.length} favorite${ids.length === 1 ? '' : 's'}?`, body: 'They come off every device you\'re signed in on. You can heart them again any time.', ok: 'Remove', danger: true })) return;
+      clearFavs(ids); tick(); toast('Favorites removed'); paint();
+    }
+  };
+}
 const CMPSORT = { k: null, dir: -1, diff: false };
 
 /* ---------- helpers ---------- */
@@ -610,10 +656,26 @@ function deletePkg(p) {
 /* Accessories on a package line: it.acc lists accessory ids, repeated once per unit (["sb90", "sb90"] = 2 softboxes). */
 const accCount = (it, aid) => (it?.acc || []).filter((x) => x === aid).length;
 function accTally(it) { const m = new Map(); (it?.acc || []).forEach((a) => { if (accById[a]) m.set(a, (m.get(a) || 0) + 1); }); return m; }
+// Blocks of a line's accessories: each main piece together with the add-ons made for it (grids, cloths)
+// and the ring / adapter it needs on this light. Worked out from what's there, so taking the main piece
+// out lets its add-ons fall back to rows of their own. tally: [[aid, n]] in list order.
+function accBlocks(tally, l) {
+  const here = new Set(tally.map(([aid]) => aid)), kidOf = new Map();
+  tally.forEach(([pid]) => {
+    const p = accById[pid]; if (!p || isAddon(p) || kidOf.has(pid)) return;
+    const parts = l && fitOf(p, l)?.tier === 3 ? bestParts(p, l) : [];
+    tally.forEach(([kid]) => { const k = accById[kid]; if (kid === pid || !k || kidOf.has(kid) || [...kidOf.values()].includes(kid)) return;
+      if ((isAddon(k) && k.for.includes(pid)) || parts.includes(kid)) kidOf.set(kid, pid); });
+  });
+  const n = new Map(tally), out = [];
+  tally.forEach(([aid]) => { if (kidOf.has(aid)) return; const kids = [...kidOf].filter(([, pid]) => pid === aid).map(([k]) => [k, n.get(k)]); out.push({ main: [aid, n.get(aid)], kids }); });
+  return out.filter(() => here.size);
+}
 function accRowsHtml(it, editable, brand = false) {
   // editable: true = package page (− n + ×), 'light' = a light's own page (− n +, reaching 0 removes it), false = read-only count
   const t = [...accTally(it)]; if (!t.length) return '';
-  return `<div class="accrows">${t.map(([aid, n]) => { const a = accById[aid]; return `<div class="accrow"><a class="acclink" href="#/acc/${aid}"><img loading="lazy" src="${esc(imgOf(aid))}" alt=""><span class="accnm">${esc(accBrandName(a))}<span class="ty">${esc(a.type)}</span></span></a>${favBtn(aid, true)}${editable === 'light' ? `<span class="stepper sm"><button data-act="accdec" data-id="${it.id}" data-acc="${aid}" aria-label="One less ${esc(a.name)}">−</button><span>${n}</span><button data-act="accinc" data-id="${it.id}" data-acc="${aid}" aria-label="One more ${esc(a.name)}">+</button></span>` : editable ? `<span class="stepper sm"><button data-pact="accdec" data-acc="${aid}" aria-label="One less ${esc(a.name)}">−</button><span>${n}</span><button data-pact="accinc" data-acc="${aid}" aria-label="One more ${esc(a.name)}">+</button></span><button class="xbtn" data-pact="accrm" data-acc="${aid}" aria-label="Remove ${esc(a.name)}">×</button>` : `<b class="accqty roq">${n}</b>`}</div>`; }).join('')}</div>`;
+  const row = ([aid, n], kid = false) => { const a = accById[aid]; return `<div class="accrow${kid ? ' kid' : ''}"><a class="acclink" href="#/acc/${aid}"><img loading="lazy" src="${esc(imgOf(aid))}" alt=""><span class="accnm">${esc(accBrandName(a))}<span class="ty">${esc(a.type)}</span></span></a>${favBtn(aid, true)}${editable === 'light' ? `<span class="stepper sm"><button data-act="accdec" data-id="${it.id}" data-acc="${aid}" aria-label="One less ${esc(a.name)}">−</button><span>${n}</span><button data-act="accinc" data-id="${it.id}" data-acc="${aid}" aria-label="One more ${esc(a.name)}">+</button></span>` : editable ? `<span class="stepper sm"><button data-pact="accdec" data-acc="${aid}" aria-label="One less ${esc(a.name)}">−</button><span>${n}</span><button data-pact="accinc" data-acc="${aid}" aria-label="One more ${esc(a.name)}">+</button></span><button class="xbtn trashx" data-pact="accrm" data-acc="${aid}" aria-label="Remove ${esc(a.name)}">${TRASH_ICO}</button>` : `<b class="accqty roq">${n}</b>`}</div>`; };
+  return `<div class="accrows">${accBlocks(t, byId[it.id]).map((b) => (b.kids.length ? `<div class="accblock">${row(b.main)}${b.kids.map((x) => row(x, true)).join('')}</div>` : row(b.main))).join('')}</div>`;
 }
 // A loose accessory (not on a light) says whose it is, unless its name already starts with the brand.
 const accBrandName = (a) => (a.brand && !a.name.toLowerCase().startsWith(a.brand.toLowerCase()) ? `${a.brand} ${a.name}` : a.name);
@@ -844,6 +906,7 @@ function currentRoute(hash = location.hash) {
   if (a === 'compare' && b === 'photometrics') return { name: 'cphoto' };
   if (a === 'compare') return { name: 'compare' };
   if (a === 'account') return { name: 'account' };
+  if (a === 'favorites') return { name: 'favs' };
   if (a === 'home') return { name: 'home' };
   if (a === 'project' && b && projById(b)) return { name: 'project', id: b };
   if (a === 'package' && b && pkgById(b)) {
@@ -877,7 +940,7 @@ function trackHistory() {
   try { sessionStorage.setItem('ls.hist', JSON.stringify(HIST)); } catch { /* private mode */ }
 }
 function routeLabel(r) {
-  return { home: 'Home', accs: 'Accessories', catalog: 'Lights', detail: r.id && byId[r.id] ? byId[r.id].model : 'Light', acc: r.id && accById[r.id] ? accById[r.id].name : 'Accessory', photo: 'Photometrics', compare: 'Compare', cphoto: 'Compare photometrics', package: 'Projects', pkgedit: r.id && pkgById(r.id) ? pkgTitle(pkgById(r.id)) : 'Package', shared: 'Shared package', account: 'Account',
+  return { home: 'Home', favs: 'Favorites', accs: 'Accessories', catalog: 'Lights', detail: r.id && byId[r.id] ? byId[r.id].model : 'Light', acc: r.id && accById[r.id] ? accById[r.id].name : 'Accessory', photo: 'Photometrics', compare: 'Compare', cphoto: 'Compare photometrics', package: 'Projects', pkgedit: r.id && pkgById(r.id) ? pkgTitle(pkgById(r.id)) : 'Package', shared: 'Shared package', account: 'Account',
     project: r.id && projById(r.id) ? projTitle(projById(r.id)) : 'Project', version: `Version ${r.n}`, vdiff: 'Compare versions' }[r.name];
 }
 const pkgParent = (p) => (p && projOf(p) ? `#/project/${projOf(p)}` : '#/package');
@@ -900,7 +963,7 @@ function backTarget() {
     : r.name === 'cphoto' ? '#/compare'
     : r.name === 'vdiff' || r.name === 'version' ? `#/package/${r.id}`
     : r.name === 'pkgedit' ? pkgParent(pkgById(r.id))
-    : r.name === 'project' ? '#/package' : '#/';
+    : r.name === 'project' ? '#/package' : r.name === 'favs' ? '#/account' : '#/';
   return HIST[CUR - 1] === up ? { hash: up, idx: CUR - 1 } : { hash: up };
 }
 function goBack() {
@@ -928,10 +991,10 @@ function render() {
   const gated = needsLogin() && r.name !== 'shared';
   document.body.classList.toggle('gated', gated);
   if (gated) { renderAccount(view, r, true); syncChrome(); window.scrollTo(0, 0); lastRouteKey = key; return; }
-  ({ home: renderHome, accs: renderAccs, catalog: renderCatalog, detail: renderDetail, acc: renderAcc, photo: renderPhoto, compare: renderCompare, cphoto: renderCphoto, package: renderPackages, pkgedit: renderPackage, shared: renderShared, account: renderAccount, project: renderProject, version: renderVersion, vdiff: renderVdiff })[r.name](view, r);
+  ({ home: renderHome, accs: renderAccs, catalog: renderCatalog, detail: renderDetail, acc: renderAcc, photo: renderPhoto, compare: renderCompare, cphoto: renderCphoto, package: renderPackages, pkgedit: renderPackage, shared: renderShared, account: renderAccount, favs: renderFavs, project: renderProject, version: renderVersion, vdiff: renderVdiff })[r.name](view, r);
   // Any package screen (opened from a project or from the tab) lights up the Packages tab.
   const inCur = ['pkgedit', 'version', 'vdiff'].includes(r.name);
-  const tabOf = inCur ? 'pkgedit' : ({ accs: 'accs', catalog: 'lights', detail: 'lights', acc: 'lights', photo: 'lights', compare: 'compare', cphoto: 'compare', package: 'package', pkgedit: 'package', shared: 'package', account: '', home: '', project: 'package', version: 'package', vdiff: 'package' })[r.name];
+  const tabOf = inCur ? 'pkgedit' : ({ accs: 'accs', catalog: 'lights', detail: 'lights', acc: 'lights', photo: 'lights', compare: 'compare', cphoto: 'compare', package: 'package', pkgedit: 'package', shared: 'package', account: '', favs: '', home: '', project: 'package', version: 'package', vdiff: 'package' })[r.name];
   document.querySelectorAll('.tabbar a').forEach((a) => a.classList.toggle('on', a.dataset.tab === tabOf));
   syncChrome();
   window.scrollTo(0, scrollMem[key] || 0);
@@ -1909,7 +1972,7 @@ function pkgItemHtml(it, idx, editable, pid = '') {
     <div>
       <div class="top"><div class="nmrow"><span class="nmwrap"><a class="nm" href="#/light/${l.id}">${esc(l.model)}</a>${lenTag(l)}</span>
           <span class="stepper sm"><button data-pact="dec" aria-label="Fewer">−</button><span>${it.qty}</span><button data-pact="inc" aria-label="More">+</button></span></div>
-        <button class="xbtn" data-pact="rm" aria-label="Remove">×</button></div>
+        <button class="xbtn trashx" data-pact="rm" aria-label="Remove">${TRASH_ICO}</button></div>
       <div class="meta">${esc(l.brand)} · ${esc(TIERS[l.tier].label)} · ${powerStr}</div>
       ${l.battery ? `<div class="row2"><span class="seg mini" aria-label="Power"><button data-pact="ac" class="${it.batt ? '' : 'on'}">AC</button><button data-pact="batt" class="${it.batt ? 'on' : ''}">Battery</button></span></div>` : ''}
     </div>
@@ -2676,6 +2739,7 @@ const profileHtml = () => `<h2 class="acct-sub">Contact details</h2>
 const prefsHtml = () => `<h2 class="acct-sub">Preferences</h2>
   <div class="box acctbox"><div class="acctrow prefrow"><span class="faint">Units</span><span class="seg"><button type="button" data-units="imp" class="${imp() ? 'on' : ''}">ft · lb</button><button type="button" data-units="met" class="${imp() ? '' : 'on'}">m · kg</button></span></div>
     ${[['sound', 'Sound', soundOn()], ['haptics', 'Haptics', hapticsOn()]].map(([k, lab, on]) => `<div class="acctrow prefrow"><span class="faint">${lab}</span><span class="prefsw"><input type="checkbox" switch data-pref="${k}" aria-label="${lab}"${on ? ' checked' : ''}></span></div>`).join('')}
+    <div class="acctrow prefrow"><span class="faint">Favorites</span><span class="prefsw"><span class="faint" id="favn">${PKGS.favs.length ? `${PKGS.favs.length} saved` : 'None'}</span><a class="btn small ghost" href="#/favorites">Manage ›</a></span></div>
     <div class="acctrow prefrow"><span class="faint">Version</span><span class="faint" id="appver">…</span></div></div>`;
 const wirePrefs = (view) => {
   view.querySelectorAll('[data-units]').forEach((b) => { b.onclick = () => { SET.units = b.dataset.units; save('ls.set', SET); view.querySelectorAll('[data-units]').forEach((x) => x.classList.toggle('on', x === b)); }; });
@@ -3161,7 +3225,7 @@ function axTileHtml({ r, members }, where = 'main') {
   const ad = n && !isAddon(a) ? addonsFor(a.id, l) : [], adOpen = ad.length && AX.addOpen.has(a.id);
   const cnt = (x) => (l ? accCount(axItem(), x.id) : looseCount(axPkg(), x.id));
   const adGot = ad.reduce((k, x) => k + cnt(x), 0);
-  const addons = ad.length ? `<div class="axadd${adOpen ? ' open' : ''}"><button type="button" class="axaddh" data-ax="addtog">Add-ons <span class="faint">${adGot ? `${adGot} added · ` : ''}${ad.length} made for it</span><i aria-hidden="true">${adOpen ? '▾' : '▸'}</i></button>
+  const addons = ad.length ? `<div class="axadds${adOpen ? ' open' : ''}"><button type="button" class="axaddh" data-ax="addtog">Add-ons <span class="faint">${adGot ? `${adGot} added · ` : ''}${ad.length} made for it</span><i aria-hidden="true">${adOpen ? '▾' : '▸'}</i></button>
     ${adOpen ? `<div class="axaddl">${ad.map((x) => { const c = cnt(x); return `<div class="axaddr${c ? ' on' : ''}" data-aid="${x.id}"><a href="#/acc/${x.id}"><img loading="lazy" src="${esc(imgOf(x.id))}" alt=""></a><span class="axaddn"><a href="#/acc/${x.id}">${esc(x.name)}</a><small>${esc(accKind(x))}</small></span>${favBtn(x.id, true)}
       ${c ? `<span class="pkstep accstep sm"><button type="button" data-ax="dec" aria-label="One less ${esc(x.name)}">−</button><b class="num">${c}</b><button type="button" data-ax="inc" aria-label="One more ${esc(x.name)}">+</button></span>` : `<span class="accstep add sm"><button type="button" data-ax="inc" aria-label="Add ${esc(x.name)}">+</button></span>`}</div>`; }).join('')}</div>` : ''}</div>` : '';
   const sizes = members.length > 1 ? `<span class="axsizes" role="group" aria-label="Size">${members.map((m) => `<button type="button" data-ax="size" data-fam="${esc(a.fam)}" data-aid="${m.a.id}" class="${m.a.id === a.id ? 'on' : ''}${draftOf(m.a.id) ? ' got' : ''}">${esc(m.a.size)}</button>`).join('')}</span>` : '';
@@ -3209,7 +3273,10 @@ function axPickedHtml(l) {
     <div class="axpn"><small>${esc(a.brand)} · ${esc(accKind(a))}</small><span class="axnl"><b>${esc(a.name)}</b>${favBtn(aid, true)}</span><span class="axptag">${tag}</span></div>
     <span class="pkstep accstep"><button type="button" data-ax="${dec}" aria-label="One less ${esc(a.name)}">−</button><b class="num">${n}</b><button type="button" data-ax="${inc}" aria-label="One more ${esc(a.name)}">+</button></span></div>`; };
   return `<section class="axsec axpicked" data-sec="picked"><h3>On ${esc(l.model)}</h3><div class="axplist">
-    ${saved.map(([aid, n]) => row(aid, n, `In ${esc(P ? pkgTitle(P) : 'package')}`, 'pinc', 'pdec', 'saved')).join('')}
+    ${accBlocks(saved, l).map((b) => { const tag = `In ${esc(P ? pkgTitle(P) : 'package')}`;
+      if (!b.kids.length) return row(b.main[0], b.main[1], tag, 'pinc', 'pdec', 'saved');
+      const m = accById[b.main[0]];
+      return `<div class="axblock">${row(b.main[0], b.main[1], tag, 'pinc', 'pdec', 'saved')}${b.kids.map(([k, n]) => row(k, n, `${isAddon(accById[k]) ? 'Add-on' : 'Needed'} for ${esc(m.name)}`, 'pinc', 'pdec', 'saved kid')).join('')}</div>`; }).join('')}
   </div></section>`;
 }
 function axListHtml() {
