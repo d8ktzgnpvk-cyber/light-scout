@@ -1138,13 +1138,14 @@ function renderCatalog(view) {
 
 // Every pinned header sits right under the top bar, whose height changes (Adding-to pill, wrapping).
 { const tb = document.querySelector('.topbar');
-  if (tb) new ResizeObserver(() => document.documentElement.style.setProperty('--hdr-h', `${tb.offsetHeight}px`)).observe(tb); }
+  if (tb) new ResizeObserver(() => document.documentElement.style.setProperty('--hdr-h', `${Math.floor(tb.getBoundingClientRect().height)}px`)).observe(tb); }
 // A page header is pinned only while it leaves most of the screen for the list (the accessories
 // filters on a phone would cover half of it); taller ones scroll away as normal.
 { const fitPin = () => {
     let tot = 0;
     document.querySelectorAll('.pinhead').forEach((p, i) => {
-      const h = p.offsetHeight; tot += h; p.classList.toggle('nopin', tot > innerHeight * 0.45);
+      // Rounded down from the real height: a fraction rounded up left a 1px gap that showed the page through.
+      const h = Math.floor(p.getBoundingClientRect().height); tot += h; p.classList.toggle('nopin', tot > innerHeight * 0.45);
       if (i === 0) document.documentElement.style.setProperty('--pin1-h', p.classList.contains('nopin') ? '0px' : `${h}px`);
       if (p.classList.contains('lhead')) document.documentElement.style.setProperty('--lhead-h', p.classList.contains('nopin') ? '0px' : `${h}px`);
     });
@@ -1159,8 +1160,8 @@ function pinCatalogBars() {
   const hdr = $('.topbar'), srch = $('.searchrow'), rbar = $('.resultbar');
   if (!hdr || !srch || !rbar) return;
   const measure = () => {
-    root.setProperty('--hdr-h', `${hdr.offsetHeight}px`);
-    root.setProperty('--srch-h', `${srch.offsetHeight}px`);
+    root.setProperty("--hdr-h", `${Math.floor(hdr.getBoundingClientRect().height)}px`);
+    root.setProperty("--srch-h", `${Math.floor(srch.getBoundingClientRect().height)}px`);
     onPinScroll();
   };
   pinRO?.disconnect();
