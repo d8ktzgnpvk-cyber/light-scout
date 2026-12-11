@@ -2356,7 +2356,7 @@ function renderPackage(view, { id }) {
 
   async function saveVer(e) {
     if (!isDirty(PKG)) { toast(`No changes since v${baseVer(PKG).n}`); return; }
-    const v = saveVersion(PKG); toast(`Saved version ${v.n}`); refreshVers();
+    tick(); const v = saveVersion(PKG); toast(`Saved version ${v.n}`); refreshVers();
   }
   // Empty the list being edited (lights and their accessories, plus the package's own accessories).
   // Saved versions and the notes stay, so a saved version can be loaded back.
@@ -2541,7 +2541,7 @@ function renderVdiff(view, { id, a, b }) {
   };
   $('#vswap').onclick = () => replaceHash(`#/package/${id}/compare/${b}/${a}`);
   view.querySelectorAll('[data-dsave]').forEach((ds) => { ds.onclick = async () => {
-    const v = saveVersion(P); toast(`Saved version ${v.n}`);
+    tick(); const v = saveVersion(P); toast(`Saved version ${v.n}`);
     location.hash = `#/package/${id}`; // saved: back to the package
   }; });
 }
@@ -2654,14 +2654,18 @@ const profileHtml = () => `<h2 class="acct-sub">Contact details</h2>
 // Preferences on the Account page (units used to sit in the top bar).
 const prefsHtml = () => `<h2 class="acct-sub">Preferences</h2>
   <div class="box acctbox"><div class="acctrow prefrow"><span class="faint">Units</span><span class="seg"><button type="button" data-units="imp" class="${imp() ? 'on' : ''}">ft · lb</button><button type="button" data-units="met" class="${imp() ? '' : 'on'}">m · kg</button></span></div>
-    ${[['sound', 'Sound', soundOn()], ['haptics', 'Haptics', hapticsOn()]].map(([k, lab, on]) => `<div class="acctrow prefrow"><span class="faint">${lab}</span><span class="seg"><button type="button" data-pref="${k}" data-v="1" class="${on ? 'on' : ''}">On</button><button type="button" data-pref="${k}" data-v="0" class="${on ? '' : 'on'}">Off</button></span></div>`).join('')}</div>`;
+    ${[['sound', 'Sound', soundOn()], ['haptics', 'Haptics', hapticsOn()]].map(([k, lab, on]) => `<div class="acctrow prefrow"><span class="faint">${lab}</span><span class="prefsw"><input type="checkbox" switch data-pref="${k}" aria-label="${lab}"${on ? ' checked' : ''}>${k === 'haptics' ? '<button type="button" class="btn small ghost" data-preftest>Test</button>' : ''}</span></div>`).join('')}
+    <div class="acctrow prefrow"><span class="faint">Version</span><span class="faint" id="appver">…</span></div></div>`;
 const wirePrefs = (view) => {
   view.querySelectorAll('[data-units]').forEach((b) => { b.onclick = () => { SET.units = b.dataset.units; save('ls.set', SET); view.querySelectorAll('[data-units]').forEach((x) => x.classList.toggle('on', x === b)); }; });
-  view.querySelectorAll('[data-pref]').forEach((b) => { b.onclick = () => {
-    const k = b.dataset.pref; SET[k] = b.dataset.v === '1'; save('ls.set', SET);
-    view.querySelectorAll(`[data-pref="${k}"]`).forEach((x) => x.classList.toggle('on', x === b));
-    if (SET[k]) tick(); // a sample of what was just switched on
+  // Native iOS switches: tapping one plays the system haptic itself, so they double as a check that the phone allows it.
+  view.querySelectorAll('[data-pref]').forEach((b) => { b.onchange = () => {
+    SET[b.dataset.pref] = b.checked; save('ls.set', SET);
+    if (b.checked && b.dataset.pref === 'sound') tick(); // a sample of the click
   }; });
+  view.querySelectorAll('[data-preftest]').forEach((b) => { b.onclick = () => { if (!hapticsOn()) { toast('Haptics are off'); return; } tick(); toast('Haptic sent', true); }; });
+  const av = view.querySelector('#appver');
+  if (av) (window.caches ? caches.keys() : Promise.resolve([])).then((ks) => { const v = ks.map((k) => (k.match(/^ls-v(\d+)/) || [])[1]).filter(Boolean).sort((a, b) => b - a)[0]; av.textContent = v ? `v${v}` : 'not installed'; }).catch(() => { av.textContent = '—'; });
 };
 const wireProfile = (view) => view.querySelectorAll('[data-prof]').forEach((i) => { i.oninput = () => { PROFILE[i.dataset.prof] = i.value; save('ls.profile', PROFILE); }; });
 // Share-sheet checkbox: ticked when there are details to include.

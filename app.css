@@ -1723,3 +1723,7 @@ body.gated #view { max-width: 420px; margin: 0 auto; padding-top: 6vh; }
 .pinhead.phpin .phead { margin: 0 0 10px; }
 .pinhead.phcfg { top: calc(var(--hdr-h, 56px) + var(--pin1-h, 0px) + var(--lhead-h, 0px)); z-index: 20; margin: 14px -14px 0; padding: 10px 14px 12px; max-width: none; }
 .pinhead.phcfg.nopin, .pinhead.phpin.nopin { position: static; }
+/* Account › Preferences: Sound and Haptics as the phone's own switches */
+.prefsw { display: inline-flex; align-items: center; gap: 10px; }
+.prefsw input[type=checkbox] { width: auto; height: auto; margin: 0; accent-color: var(--accent); transform-origin: right center; }
+.prefsw input[type=checkbox]:not([switch]) { width: 20px; height: 20px; }
