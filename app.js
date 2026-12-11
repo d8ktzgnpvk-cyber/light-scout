@@ -1150,7 +1150,7 @@ function renderCatalog(view) {
       // Rounded down from the real height: a fraction rounded up left a 1px gap that showed the page through.
       const h = Math.floor(p.getBoundingClientRect().height); tot += h; p.classList.toggle('nopin', tot > innerHeight * 0.45);
       if (i === 0) document.documentElement.style.setProperty('--pin1-h', p.classList.contains('nopin') ? '0px' : `${h}px`);
-      if (p.classList.contains('lhead')) document.documentElement.style.setProperty('--lhead-h', p.classList.contains('nopin') ? '0px' : `${h}px`);
+      if (p.classList.contains('lhead') || p.classList.contains('phpin')) document.documentElement.style.setProperty('--lhead-h', p.classList.contains('nopin') ? '0px' : `${h}px`);
     });
   };
   const v = document.getElementById('view'); if (v) new ResizeObserver(fitPin).observe(v);
@@ -1562,12 +1562,12 @@ function renderPhoto(view, { id }) {
   }).join('');
 
   view.innerHTML = `
-    <div class="pinhead lback solo">${backBtn()}</div>
-    <div class="phead"><img src="${esc(imgOf(l.id))}" alt=""><div><div class="brand">${esc(l.brand)}${l.series && l.series !== l.model ? ` · ${esc(l.series)}` : ''}</div><h1>${esc(l.model)}${lenTag(l)}</h1><div class="faint" style="font-size:13px">Photometrics</div></div></div>
+    <div class="pinhead lback">${backBtn()}</div>
+    <div class="pinhead phpin"><div class="phead"><img src="${esc(imgOf(l.id))}" alt=""><div><div class="brand">${esc(l.brand)}${l.series && l.series !== l.model ? ` · ${esc(l.series)}` : ''}</div><h1>${esc(l.model)}${lenTag(l)}</h1><div class="faint" style="font-size:13px">Photometrics</div></div></div></div>
 
     <div class="box" id="expoBox">${expoControls()}</div>
 
-    <div class="section"><h2>Configuration</h2>
+    <div class="section pinhead phcfg"><h2>Configuration</h2>
       <div class="opts cfgs">${l.photo.map((q, i) => `<button type="button" class="chip${i === ci ? ' on' : ''}" data-ci="${i}">${esc(q.c)}${q.std ? ' ★' : ''}</button>`).join('')}</div>
     </div>
 
