@@ -114,22 +114,43 @@
     if (doc.subtitle) { text(doc.subtitle, M, y + 5, 10, { color: SOFT }); y -= 12; }
     y -= 10;
 
-    // Quote details: label / value pairs in two columns (dates, pickup / delivery, PO, who gets the quote)
+    // Quote details, compact: three short columns (the job, the production's contact, who prepared it).
     if (doc.details?.length) {
-      const colW = (W - 2 * M - 20) / 2, rows = [];
-      for (let i = 0; i < doc.details.length; i += 2) rows.push(doc.details.slice(i, i + 2));
-      hline(M, W - M, y, RULE); y -= 14;
-      rows.forEach((pair) => {
-        const cells = pair.map(([k, v]) => [k, wrap(String(v), 10.5, false, colW)]);
-        const h = Math.max(...cells.map(([, vl]) => vl.length)) * 13 + 12;
-        cells.forEach(([k, vl], c) => {
-          const x = M + c * (colW + 20);
-          text(k.toUpperCase(), x, y, 7.5, { bold: true, color: FAINT });
-          vl.forEach((l, j) => text(l, x, y - 12 - j * 13, 10.5, { color: INK }));
-        });
-        y -= h + 6;
+      const phone = (v) => { const d = String(v).replace(/\D/g, ''); const u = d.length === 11 && d[0] === '1' ? d.slice(1) : d;
+        return u.length === 10 ? `(${u.slice(0, 3)}) ${u.slice(3, 6)}-${u.slice(6)}` : String(v); };
+      const JOB = { 'Production company': '', 'PO number': 'PO #', 'Quote number': 'Quote #', 'Shoot dates': 'Shoot', 'Pickup date': 'Pickup', 'Pickup notes': 'Pickup notes',
+        'Delivery date': 'Delivery', 'Delivery address': 'Deliver to', 'Delivery notes': 'Delivery notes' };
+      const cols = [['JOB', []], ['PRODUCTION CONTACT', []], ['PREPARED BY', []]];
+      doc.details.forEach(([k, v]) => {
+        if (!v) return;
+        if (k === 'Production contact') cols[1][1].push(['', v]);
+        else if (k === 'Production email') cols[1][1].push(['', v]);
+        else if (k === 'Production phone') cols[1][1].push(['', phone(v)]);
+        else if (k === 'Prepared by') cols[2][1].push(['', v]);
+        else if (k === 'Email') cols[2][1].push(['', v]);
+        else if (k === 'Phone') cols[2][1].push(['', phone(v)]);
+        else cols[0][1].push([k in JOB ? JOB[k] : k, v]);
       });
-      y += 4;
+      const used = cols.filter(([, r]) => r.length), gap = 18, avail = W - 2 * M - gap * (used.length - 1);
+      // The job column holds dates, so it gets more room when the contact columns are there too.
+      const share = used.map(([h]) => (h === 'JOB' && used.length > 1 ? 1.45 : 1)), tot = share.reduce((a, b) => a + b, 0);
+      const cw = share.map((f) => avail * f / tot), cx = cw.map((_, c) => M + cw.slice(0, c).reduce((a, b) => a + b + gap, 0));
+      const laid = used.map(([h, rows], c) => [h, rows.flatMap(([lab, v]) => {
+        const lw = lab ? widthOf(lab.toUpperCase(), 7, true) + 5 : 0;
+        return wrap(String(v), 9.5, false, cw[c] - lw).map((l, j) => [j ? '' : lab, l, lw]);
+      })]);
+      const tallest = Math.max(...laid.map(([, ls]) => ls.length));
+      hline(M, W - M, y, RULE); y -= 15;
+      laid.forEach(([h, ls], c) => {
+        const x = cx[c];
+        text(h, x, y, 7, { bold: true, color: FAINT });
+        ls.forEach(([lab, l, lw], j) => {
+          const yy = y - 13 - j * 12.5;
+          if (lab) text(lab.toUpperCase(), x, yy + 0.5, 7, { bold: true, color: SOFT });
+          text(l, x + lw, yy, 9.5, { color: INK });
+        });
+      });
+      y -= 13 + tallest * 12.5 + 4;
     }
 
     // Summary line: what the house sizes the quote from
@@ -160,12 +181,12 @@
       return { e, ind, lines: wrap(e.kid && e.ty ? `${e.t}` : e.t, e.kid ? 10 : 10.5, false, w) };
     });
     const accH = (rows) => rows.reduce((t, r) => t + r.lines.length * 13 + 2, 0);
-    colHead();
+    if (!doc.items[0]?.heading) colHead(); // a project PDF draws them under each package heading
     doc.items.forEach((it, i) => {
       if (it.heading) { // one package within a project
         const hl = wrap(it.heading, 14, true, W - 2 * M), nl = (it.lines || []).flatMap((m) => wrap(m, 9.5, false, W - 2 * M));
         ensure2(40 + hl.length * 17 + nl.length * 12.5 + 70, false);
-        if (i) y -= 16;
+        y -= i ? 16 : 6;
         hl.forEach((l) => { text(l, M, y - 4, 14, { bold: true, color: INK }); y -= 17; });
         nl.forEach((l) => { text(l, M, y - 4, 9.5, { color: SOFT }); y -= 12.5; });
         y -= 10; colHead(); return;
@@ -203,7 +224,7 @@
       const headH = Math.max(pic, titleL.length * 14.5 + metaL.length * 12);
       const h = headH + 6 + accH(rows) + lineL.length * 12 + 10;
       // Keep a light with its accessories when it fits on one page; long ones may run on.
-      ensure2(Math.min(h, H - 2 * M - 120));
+      ensure2(Math.min(h - 10, H - 2 * M - 120)); // the last 10pt is spacing after the block
       const top = y;
       qtyText(it.qty, y, 13, true);
       if (pic && photos[i]) {

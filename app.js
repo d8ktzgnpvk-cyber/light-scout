@@ -2887,7 +2887,7 @@ function renderAccount(view, r, gate = false) {
   const u = window.Cloud && Cloud.user();
   if (!window.Cloud || !Cloud.enabled) {
     view.innerHTML = `<div class="modalhead"><h1 class="acct-h">Account</h1>${DONE_BTN}</div>
-      <div class="box"><div class="note">Accounts aren't switched on yet. Packages are saved on this device.</div></div>${prefsHtml()}${profileHtml()}`;
+      <div class="box"><div class="note">Accounts aren't switched on yet. Packages are saved on this device.</div></div>${profileHtml()}${prefsHtml()}`;
     wireProfile(view); wirePrefs(view); return;
   }
   if (u) {
@@ -2901,7 +2901,7 @@ function renderAccount(view, r, gate = false) {
         <button class="btn ghost" id="async">Sync now</button>
         <button class="btn ghost" id="aout">Sign out</button>
       </div>
-      ${prefsHtml()}${profileHtml()}
+      ${profileHtml()}${prefsHtml()}
       ${contactUsHtml()}
       <div class="pkfoot"><button class="linkbtn" id="adel" style="color:var(--warn)">Delete account…</button></div>`;
     wireProfile(view); wirePrefs(view);
