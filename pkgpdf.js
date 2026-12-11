@@ -157,7 +157,12 @@
       const metaL = (it.meta || []).flatMap((m) => wrap(m, 9.5, false, tw));
       const lineL = (it.lines || []).flatMap((m) => wrap(m, 9.5, false, tw));
       // Accessories added to this light: one per line, bold on a tinted band so they stand out.
-      const accL = (it.acc || []).flatMap((m) => wrap(`+ ${m}`, 9.5, true, tw - 12));
+      // Each entry is a string (older callers) or { t, kid, ty }: add-ons and rings sit indented under their
+      // accessory with a connector, like the package list. Lines keep which entry they came from.
+      const KID = 20;
+      const accE = (it.acc || []).map((m) => (typeof m === 'string' ? { t: m } : m));
+      const accL = accE.flatMap((e, ei) => wrap(e.kid ? `${e.t}${e.ty ? ` · ${e.ty}` : ''}` : `+ ${e.t}`, 9.5, !e.kid, tw - 12 - (e.kid ? KID : 0))
+        .map((s, li) => ({ s, e, ei, first: li === 0 })));
       const accH = accL.length ? accL.length * 12.5 + 8 : 0;
       const h = Math.max(img, titleL.length * 15 + (metaL.length + lineL.length) * 12.5 + accH) + (doc.noPhotos ? 10 : 16);
       ensure(h);
@@ -174,7 +179,13 @@
         rect(tx, yy - accH + 12.5 - 2, W - M - tx, accH - 2, 'fff3d6');
         ops.push(`${rgb('f0a020')} rg ${n(tx)} ${n(yy - accH + 12.5 - 2)} 2 ${n(accH - 2)} re f`);
         yy -= 2;
-        accL.forEach((l) => { text(l, tx + 8, yy, 9.5, { bold: true, color: '7a4a00' }); yy -= 12.5; });
+        accL.forEach(({ s, e, ei, first }, k) => {
+          if (e.kid && first) { // connector: down from the line above, then across to this add-on
+            const x = tx + 14, top = yy + 12.5 - 3, mid = yy + 3, prevKid = k > 0 && accL[k - 1].e.kid;
+            ops.push(`${rgb('e0a040')} RG 0.9 w ${n(x)} ${n(prevKid ? top + 5 : top)} m ${n(x)} ${n(mid)} l ${n(x + 8)} ${n(mid)} l S`);
+          }
+          text(s, tx + 8 + (e.kid ? KID : 0), yy, 9.5, e.kid ? { color: '7a4a00' } : { bold: true, color: '7a4a00' }); yy -= 12.5;
+        });
         yy -= 6;
       }
       lineL.forEach((l) => { text(l, tx, yy, 9.5, { color: '1b1c1f' }); yy -= 12.5; });

@@ -682,10 +682,31 @@ function accRowsHtml(it, editable, brand = false) {
   // editable: true = package page (− n + ×), 'light' = a light's own page (− n +, reaching 0 removes it), false = read-only count
   // Hearts only on a light's own page: the package list stays a plain order.
   const t = [...accTally(it)]; if (!t.length) return '';
-  const row = ([aid, n], kid = false) => { const a = accById[aid]; return `<div class="accrow${kid ? ' kid' : ''}"><a class="acclink" href="#/acc/${aid}"><img loading="lazy" src="${esc(imgOf(aid))}" alt=""><span class="accnm">${esc(accBrandName(a))}<span class="ty">${kid ? `${isAddon(a) ? 'Add-on' : 'Needed'} · ` : ''}${esc(a.type)}</span></span></a>${editable === 'light' ? favBtn(aid, true) : ''}${editable === 'light' ? `<span class="stepper sm"><button data-act="accdec" data-id="${it.id}" data-acc="${aid}" aria-label="One less ${esc(a.name)}">−</button><span>${n}</span><button data-act="accinc" data-id="${it.id}" data-acc="${aid}" aria-label="One more ${esc(a.name)}">+</button></span>` : editable ? `<span class="stepper sm"><button data-pact="accdec" data-acc="${aid}" aria-label="One less ${esc(a.name)}">−</button><span>${n}</span><button data-pact="accinc" data-acc="${aid}" aria-label="One more ${esc(a.name)}">+</button></span><button class="xbtn trashx" data-pact="accrm" data-acc="${aid}" aria-label="Remove ${esc(a.name)}">${TRASH_ICO}</button>` : `<b class="accqty roq">${n}</b>`}</div>`; };
-  return `<div class="accrows">${accBlocks(t, byId[it.id]).map((b) => (b.kids.length ? `<div class="accblock">${row(b.main)}${b.kids.map((x) => row(x, true)).join('')}</div>` : row(b.main))).join('')}</div>`;
+  const row = ([aid, n], kid = false, par = null) => { const a = accById[aid];
+    // Package page and read-only views: quantity first, in the same left column as the lights.
+    if (editable !== 'light') return `<div class="accrow pvrow${kid ? ' kid' : ''}"><span class="qcol">${editable
+      ? `<span class="stepper sm"><button data-pact="accdec" data-acc="${aid}" aria-label="One less ${esc(a.name)}">−</button><span>${n}</span><button data-pact="accinc" data-acc="${aid}" aria-label="One more ${esc(a.name)}">+</button></span>`
+      : `<b class="roq">${n}</b>`}</span><a class="acclink" href="#/acc/${aid}"><img loading="lazy" src="${esc(imgOf(aid))}" alt=""><span class="accnm">${esc(kid ? kidName(a, accById[par]) : accBrandName(a))}<span class="ty">${kid ? `${isAddon(a) ? 'Add-on' : 'Needed'} · ` : ''}${esc(a.type)}</span></span></a></div>`;
+    return `<div class="accrow${kid ? ' kid' : ''}"><a class="acclink" href="#/acc/${aid}"><img loading="lazy" src="${esc(imgOf(aid))}" alt=""><span class="accnm">${esc(accBrandName(a))}<span class="ty">${kid ? `${isAddon(a) ? 'Add-on' : 'Needed'} · ` : ''}${esc(a.type)}</span></span></a>${editable === 'light' ? favBtn(aid, true) : ''}${editable === 'light' ? `<span class="stepper sm"><button data-act="accdec" data-id="${it.id}" data-acc="${aid}" aria-label="One less ${esc(a.name)}">−</button><span>${n}</span><button data-act="accinc" data-id="${it.id}" data-acc="${aid}" aria-label="One more ${esc(a.name)}">+</button></span>` : editable ? `<span class="stepper sm"><button data-pact="accdec" data-acc="${aid}" aria-label="One less ${esc(a.name)}">−</button><span>${n}</span><button data-pact="accinc" data-acc="${aid}" aria-label="One more ${esc(a.name)}">+</button></span><button class="xbtn trashx" data-pact="accrm" data-acc="${aid}" aria-label="Remove ${esc(a.name)}">${TRASH_ICO}</button>` : `<b class="accqty roq">${n}</b>`}</div>`; };
+  return `<div class="accrows">${accBlocks(t, byId[it.id]).map((b) => (b.kids.length ? `<div class="accblock">${row(b.main)}${b.kids.map((x) => row(x, true, b.main[0])).join('')}</div>` : row(b.main))).join('')}</div>`;
 }
 // A loose accessory (not on a light) says whose it is, unless its name already starts with the brand.
+// An add-on or ring listed under its accessory drops what the parent already says: the brand,
+// the parent's name at the start, and "for <parent>" at the end. "Aputure Front Fabric Diffusion
+// (1.5 Stop) For Light Dome 150" under "Aputure Light Dome 150" reads "Front Fabric Diffusion (1.5 Stop)".
+const kidName = (a, parent) => {
+  if (!parent) return accBrandName(a);
+  const rx = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  let t = a.name.trim();
+  if (a.brand && t.toLowerCase().startsWith(`${a.brand.toLowerCase()} `)) t = t.slice(a.brand.length + 1);
+  const pn = parent.name.replace(new RegExp(`^${rx(parent.brand || '')}\\s+`, 'i'), '').trim();
+  // "… for <X>" goes when X is the parent or part of its name ("for SNAPBAG MEDIUM" under "SNAPBAG MEDIUM RABBIT-EARS").
+  const m = t.match(/\s*[-–—,]?\s*\b(?:for|fits)\s+(?:the\s+)?(.+?)\s*$/i);
+  let out = m && m[1].length >= 4 && pn.toLowerCase().includes(m[1].toLowerCase()) ? t.slice(0, m.index) : t;
+  out = out.replace(new RegExp(`^${rx(pn)}\\s+`, 'i'), '').trim();
+  const res = out.length > 2 ? out : t;
+  return a.brand && parent.brand && a.brand.toLowerCase() !== parent.brand.toLowerCase() ? `${a.brand} ${res}` : res;
+};
 const accBrandName = (a) => (a.brand && !a.name.toLowerCase().startsWith(a.brand.toLowerCase()) ? `${a.brand} ${a.name}` : a.name);
 const looseList = (p) => [...accTally({ acc: p.acc || [] })].map(([a, n]) => `${n > 1 ? `${n}× ` : ''}${accBrandName(accById[a])}`);
 const accTy = (a, brand) => (brand && a.brand ? `${a.brand} · ${a.type}` : a.type);
@@ -842,7 +863,7 @@ function accPkHtml(a) {
 function looseHtml(p, editable) {
   const t = [...accTally({ acc: p.acc || [] })]; if (!t.length) return '';
   return `<div class="ptable"><section class="srcgrp loosegrp"><h3 class="srchd"><span class="tag accsrc">Accessories</span><small>Not assigned to a light</small></h3>
-    ${editable ? `<div class="pitem loose"><div class="accsel">${t.map(([aid]) => `<div class="accopt"><a class="acclink" href="#/acc/${aid}"><img loading="lazy" src="${esc(imgOf(aid))}" alt=""><span class="accnm">${esc(accBrandName(accById[aid]))}<span class="ty">${esc(accById[aid].type)}</span></span></a>${tileStepHtml(aid, '', p.id)}</div>`).join('')}</div></div>`
+    ${editable ? `<div class="pitem loose"><div class="accsel">${t.map(([aid]) => `<div class="accopt pvrow"><span class="qcol">${tileStepHtml(aid, '', p.id)}</span><a class="acclink" href="#/acc/${aid}"><img loading="lazy" src="${esc(imgOf(aid))}" alt=""><span class="accnm">${esc(accBrandName(accById[aid]))}<span class="ty">${esc(accById[aid].type)}</span></span></a><span></span></div>`).join('')}</div></div>`
       : `<div class="pitem loose">${accRowsHtml({ acc: p.acc }, false, true)}</div>`}</section></div>`;
 }
 function stepPkg(id, d) {
@@ -863,6 +884,35 @@ const switchPkg = () => { const r = currentRoute(), P = (r.id && pkgById(r.id)) 
   title: j ? `Packages in ${projTitle(projById(j))}` : 'Go to package', cur: P?.id, proj: j,
   onPick: (p) => { setActivePkg(p); location.hash = `#/package/${p.id}`; },
 }); };
+
+// Dropdown under the package name's arrow: the other packages in this project, tap one to go there.
+function pkgMenu(btn) {
+  const old = document.querySelector('.pkmenu'); if (old) { old.remove(); return; }
+  const P = pkgById(currentRoute().id); if (!P) return;
+  const j = projOf(P), ps = pkgsIn(j);
+  const m = document.createElement('div');
+  m.className = 'pkmenu'; m.setAttribute('role', 'menu');
+  m.innerHTML = `<div class="pkmhead">${j ? esc(projTitle(projById(j))) : 'Not in a project'}</div>
+    ${ps.map((p) => `<button role="menuitem" class="pkmi${p === P ? ' on' : ''}" data-pid="${p.id}"><span class="pkmck">${p === P ? '✓' : ''}</span><span class="pkmnm">${esc(pkgTitle(p))}</span><small>${pkgFixtures(p)}</small></button>`).join('')}
+    <button role="menuitem" class="pkmi pkmnew" data-new="1"><span class="pkmck">+</span><span class="pkmnm">New package</span></button>`;
+  document.body.appendChild(m);
+  const r = btn.getBoundingClientRect(), w = m.offsetWidth;
+  m.style.top = `${r.bottom + 6}px`; m.style.left = `${Math.max(8, Math.min(r.left - 12, innerWidth - w - 8))}px`;
+  btn.setAttribute('aria-expanded', 'true');
+  const close = () => { m.remove(); btn.setAttribute('aria-expanded', 'false'); removeEventListener('pointerdown', out, true); removeEventListener('scroll', close, true); removeEventListener('keydown', esc_); };
+  const out = (e) => { if (!m.contains(e.target) && !btn.contains(e.target)) close(); };
+  const esc_ = (e) => { if (e.key === 'Escape') close(); };
+  addEventListener('pointerdown', out, true); addEventListener('scroll', close, true); addEventListener('keydown', esc_);
+  m.onclick = async (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    close();
+    if (b.dataset.new) {
+      const name = await askText({ title: 'New package', placeholder: 'e.g. Main unit', ok: 'Create', hint: j ? `In ${projTitle(projById(j))}` : '' });
+      if (!name) return; const np = createPkg(name, null, j); setActivePkg(np); location.hash = `#/package/${np.id}`; return;
+    }
+    const p = pkgById(b.dataset.pid); if (p && p !== P) { setActivePkg(p); location.hash = `#/package/${p.id}`; }
+  };
+}
 
 function syncChrome() {
   $('#cmpBadge').textContent = CMP.length || '';
@@ -1932,7 +1982,7 @@ function pkgText(p, n, extra = []) {
   srcGroups(p.items).forEach(([lab, g]) => { lines.push('', boldLine(lab.toUpperCase()), ''); g.forEach(([it]) => {
     const l = byId[it.id];
     lines.push(`${L0}• ${it.qty}× ${l.brand} ${nameTxt(l)}${l.subtitle ? ` (${l.subtitle})` : ''} — ${it.batt && l.battery ? 'battery' : `AC ${fmtW(drawW(l))} each`}`);
-    accBlocks([...accTally(it)], l).forEach((b) => { lines.push(`${IN}◦ ${accName(b.main)}`); b.kids.forEach((k) => lines.push(`${IN2}▪ ${accName(k)}`)); });
+    accBlocks([...accTally(it)], l).forEach((b) => { lines.push(`${IN}◦ ${accName(b.main)}`); b.kids.forEach(([kid, kn]) => lines.push(`${IN2}▪ ${kn > 1 ? `${kn}× ` : ''}${kidName(accById[kid], accById[b.main[0]])}`)); });
     if (it.note) lines.push(`${IN}Note: ${it.note}`);
   }); });
   const loose = [...accTally({ acc: p.acc || [] })];
@@ -1976,7 +2026,7 @@ function srcGroups(items) {
 }
 function groupedItemsHtml(items, editable, pid = '') {
   if (!items.length) return '';
-  return `<div class="ptable"><div class="pth"><span>Unit</span><span>Qty</span></div>${srcGroups(items).map(([lab, g]) => `<section class="srcgrp"><h3 class="srchd"><span class="tag ${CHIPCLS.source[lab] || ''}">${esc(lab)}</span></h3>
+  return `<div class="ptable"><div class="pth pvth"><span class="qcol">Qty</span><span>Unit</span></div>${srcGroups(items).map(([lab, g]) => `<section class="srcgrp"><h3 class="srchd"><span class="tag ${CHIPCLS.source[lab] || ''}">${esc(lab)}</span></h3>
     ${g.map(([it, i]) => pkgItemHtml(it, i, editable, pid)).join('')}</section>`).join('')}</div>`;
 }
 
@@ -1986,25 +2036,26 @@ function pkgItemHtml(it, idx, editable, pid = '') {
   const chosen = accList(it);
   const powerStr = it.batt && l.battery ? 'Battery' : `${fmtW(drawW(l))} · ${ampsOf(l).toFixed(1)} A each`;
   const noteHtml = `<input class="pnote" data-pact="note" placeholder="Add note" value="${esc(it.note || '')}">`;
+  // Every row is a grid: quantity column on the left (lined up down the whole list), photo, text, trash on the right.
+  // Accessory rows span the full width with the same columns, so their quantities line up with the lights'.
   if (!editable) {
-    return `<div class="pitem"><a class="pi" href="#/light/${l.id}"><img src="${esc(imgOf(l.id))}" alt=""></a><div>
-      <div class="ronm"><span class="nm">${esc(l.model)}${lenTag(l)}</span><b class="roq">${it.qty}</b></div><div class="meta">${cTag(l)}${esc(l.brand)} · ${powerStr}</div>
-      ${accRowsHtml(it, false)}
-      ${it.note ? `<div class="meta">Note: ${esc(it.note)}</div>` : ''}</div></div>`;
+    return `<div class="pitem pv ro"><span class="qcol"><b class="roq">${it.qty}</b></span><a class="pi" href="#/light/${l.id}"><img src="${esc(imgOf(l.id))}" alt=""></a>
+      <div class="pbody"><div class="nmrow"><span class="nm">${esc(l.model)}${lenTag(l)}</span></div><div class="meta">${cTag(l)}${esc(l.brand)} · ${powerStr}</div></div><span></span>
+      ${chosen.length ? `<div class="chosen">${accRowsHtml(it, false)}</div>` : ''}
+      ${it.note ? `<div class="meta pvnote">Note: ${esc(it.note)}</div>` : ''}</div>`;
   }
-  return `<div class="pitem" data-idx="${idx}">
+  return `<div class="pitem pv" data-idx="${idx}">
+    <span class="qcol"><span class="stepper sm lq"><button data-pact="dec" aria-label="Fewer">−</button><span>${it.qty}</span><button data-pact="inc" aria-label="More">+</button></span></span>
     <a class="pi" href="#/light/${l.id}"><img src="${esc(imgOf(l.id))}" alt=""></a>
-    <div>
-      <div class="top"><div class="nmrow"><span class="nmwrap"><a class="nm" href="#/light/${l.id}">${esc(l.model)}</a>${lenTag(l)}</span>
-          <span class="stepper sm"><button data-pact="dec" aria-label="Fewer">−</button><span>${it.qty}</span><button data-pact="inc" aria-label="More">+</button></span></div>
-        <button class="xbtn trashx" data-pact="rm" aria-label="Remove">${TRASH_ICO}</button></div>
+    <div class="pbody">
+      <div class="nmrow"><span class="nmwrap"><a class="nm" href="#/light/${l.id}">${esc(l.model)}</a>${lenTag(l)}</span></div>
       <div class="meta">${cTag(l)}${esc(l.brand)} · ${esc(TIERS[l.tier].label)} · ${powerStr}</div>
       ${l.battery ? `<div class="row2"><span class="seg mini" aria-label="Power"><button data-pact="ac" class="${it.batt ? '' : 'on'}">AC</button><button data-pact="batt" class="${it.batt ? 'on' : ''}">Battery</button></span></div>` : ''}
     </div>
+    <button class="xbtn trashx" data-pact="rm" aria-label="Remove">${TRASH_ICO}</button>
     ${chosen.length ? `<div class="chosen">${accRowsHtml(it, true)}</div>` : ''}
     ${probs.length ? `<div class="accwarn">${probs.map((x) => `<div>⚠ ${esc(x)}</div>`).join('')}<button type="button" class="linkbtn" data-pact="addparts">Add the missing rings / adapters</button></div>` : ''}
-    <button type="button" class="btn small ghost axadd" data-act="accgo" data-id="${l.id}" data-pid="${pid}">+ accessories</button>
-    ${noteHtml}
+    <div class="pvacts"><button type="button" class="btn small ghost axadd" data-act="accgo" data-id="${l.id}" data-pid="${pid}">+ accessories</button>${noteHtml}</div>
   </div>`;
 }
 
@@ -2079,6 +2130,7 @@ const SHARE_ICO = '<svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path
 const DUP_ICO = '<svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>';
 const MOVE_ICO = '<svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M10 13h6M13 10l3 3-3 3"/></svg>';
 const TRASH_ICO = '<svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>';
+const CHEV_ICO = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 const EYE_ICO = '<svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
 const actRow = (k, canShare) => `<div class="actrow">
     ${canShare && k === 'p' ? `<button class="btn ghost" id="pview" aria-label="View PDF" title="View PDF">${EYE_ICO}</button>` : ''}
@@ -2340,11 +2392,11 @@ function paintPkgDiff(PKG) {
   const base = new Map(bv.items.filter((it) => byId[it.id]).map((it) => [it.id, it]));
   box.querySelectorAll('.pitem[data-idx]').forEach((row) => {
     const it = PKG.items[+row.dataset.idx], a = it && base.get(it.id); if (!it) return;
-    const tags = [], st = row.querySelector('.nmrow > .stepper');
+    const tags = [], st = row.querySelector('.qcol > .stepper');
     const dq = it.qty - (a?.qty || 0);
     if (dq) { st?.classList.add(dq > 0 ? 'xup' : 'xdown'); tags.push(xTag(dq > 0, xDelta(dq, a))); }
     if (a && !!a.batt !== !!it.batt) tags.push(xTag(true, it.batt ? 'Now on battery' : 'Now on AC'));
-    if (a && (a.note || '') !== (it.note || '')) row.querySelector(':scope > .pnote')?.classList.add('xchg');
+    if (a && (a.note || '') !== (it.note || '')) row.querySelector('.pvacts > .pnote')?.classList.add('xchg');
     if (tags.length) row.querySelector('.meta')?.insertAdjacentHTML('afterend', `<div class="xmark xline">${tags.join('')}</div>`);
     // Accessories on this light: same outline + tag; ones taken off stay listed, struck through in red.
     const was = a ? accTally(a) : new Map(), now = accTally(it);
@@ -2354,15 +2406,9 @@ function paintPkgDiff(PKG) {
       ar.querySelector('.stepper')?.classList.add(d > 0 ? 'xup' : 'xdown');
       ar.querySelector('.accnm')?.insertAdjacentHTML('beforeend', `<span class="xmark xline">${xTag(d > 0, xDelta(d, was.get(aid)))}</span>`);
     });
-    const gone = [...was].filter(([aid]) => !now.has(aid) && accById[aid]);
-    if (gone.length) { const c = row.querySelector('.chosen');
-      (c || row.querySelector('.axadd'))?.insertAdjacentHTML(c ? 'beforeend' : 'beforebegin',
-        `<div class="xmark xgone">${gone.map(([aid, n]) => `<div><s>${n > 1 ? `${n}× ` : ''}${esc(accBrandName(accById[aid]))}</s> ${xTag(false, 'Removed')}</div>`).join('')}</div>`); }
+    // Accessories taken off aren't listed struck through: the draft bar already says something changed.
   });
-  // Lights taken off since the saved version, with a way to put them back.
-  const cur = new Set(PKG.items.map((it) => it.id)), gone = CLEARED.has(PKG.id) ? [] : [...base.values()].filter((a) => !cur.has(a.id));
-  if (gone.length) box.insertAdjacentHTML('beforeend', `<div class="xmark xremoved"><h3>Removed since v${bv.n}</h3>${gone.map((a) => { const l = byId[a.id];
-    return `<div class="xrow"><img src="${esc(imgOf(l.id))}" alt=""><span><s>${a.qty}× ${esc(l.model)}</s><small>${esc(l.brand)}${(a.acc || []).length ? ` · with ${a.acc.length} accessor${a.acc.length === 1 ? 'y' : 'ies'}` : ''}</small></span><button type="button" class="btn small ghost" data-xres="${a.id}">Put back</button></div>`; }).join('')}</div>`);
+  // Lights taken off aren't listed either: Discard on the draft bar brings everything back.
 }
 // The package's own accessories (not on a light), same marks.
 function paintLooseDiff(PKG) {
@@ -2377,13 +2423,7 @@ function paintLooseDiff(PKG) {
     o.querySelector('.pkstep')?.classList.add(d > 0 ? 'xup' : 'xdown');
     o.querySelector('.accnm')?.insertAdjacentHTML('beforeend', `<span class="xmark xline">${xTag(d > 0, xDelta(d, was.get(aid)))}</span>`);
   });
-  const gone = CLEARED.has(PKG.id) ? [] : [...was].filter(([aid]) => !now.has(aid) && accById[aid]);
-  const sel = lo.querySelector('.accsel');
-  if (gone.length) {
-    const html = `<div class="xmark xgone">${gone.map(([aid, n]) => `<div><s>${n > 1 ? `${n}× ` : ''}${esc(accBrandName(accById[aid]))}</s> ${xTag(false, 'Removed')}</div>`).join('')}</div>`;
-    if (sel) sel.insertAdjacentHTML('beforeend', html);
-    else lo.insertAdjacentHTML('beforeend', `<div class="ptable xmark"><section class="srcgrp loosegrp"><h3 class="srchd"><span class="tag accsrc">Accessories</span><small>Not assigned to a light</small></h3><div class="pitem loose">${html}</div></section></div>`);
-  }
+
 }
 function renderPackage(view, { id }) {
   const PKG = pkgById(id);
@@ -2393,11 +2433,11 @@ function renderPackage(view, { id }) {
   if (PKG && activePkg() !== PKG) { setActivePkg(PKG); toast(`Adding lights to ${fullTitle(PKG)}`); }
   view.innerHTML = `
     <div class="pinhead pkcrumb">${crumbsHtml(PKG)}</div>
-    <div class="pinhead pin2 pkhead">
+    <div class="pinhead pin2 pkhdr">
       <div class="pkghero"><span class="pkglab">Package</span>
-        <div class="pkgnamerow"><input class="pkgname big" id="pname" aria-label="Package name" placeholder="Package name (e.g. Main unit, 2nd unit, Stage 5)" value="${esc(PKG.name)}">
-        <span class="pkacts"><span id="pacts">${pkgActsHtml(PKG)}</span><button type="button" class="btn small ghost pkswbtn" data-act="pkswitch" aria-label="Switch package" title="Switch package">Switch ▾</button></span></div></div>
-      <div id="ptop">${draftBarHtml(PKG)}</div>
+        <div class="pkgnamerow"><span class="pknamewrap"><input class="pkgname big" id="pname" aria-label="Package name" placeholder="Package name (e.g. Main unit, 2nd unit, Stage 5)" value="${esc(PKG.name)}"><button type="button" class="pkswico" data-act="pkswitch" aria-label="Switch package" title="Switch package" aria-haspopup="menu">${CHEV_ICO}</button></span>
+        <div id="ptop">${draftBarHtml(PKG)}</div>
+        <span class="pkacts"><span id="pacts">${pkgActsHtml(PKG)}</span></span></div></div>
     </div>
     <div id="pvers">${versionsHtml(PKG)}</div>
     ${PKG.items.length ? '' : `<div class="empty">This package is empty.<br>Tap <b>Add Lights to Package</b>, then <b>+ Package</b> on any light.</div>`}
@@ -2412,7 +2452,14 @@ function renderPackage(view, { id }) {
   const refreshTotals = () => { const t = $('#ptotals'); if (t) t.innerHTML = PKG.items.length ? totalsHtml(PKG) : ''; };
   // Typing doesn't redraw the page, but the "Current / edited since" chip should follow along.
   const refreshVers = () => { const v = $('#pvers'); if (v) { v.innerHTML = versionsHtml(PKG); $('#ptop').innerHTML = draftBarHtml(PKG); $('#pacts').innerHTML = pkgActsHtml(PKG); $('#vsave2w').innerHTML = isDirty(PKG) ? `<button class="btn savebtn" data-vsave>Save as v${nextVerN(PKG)}</button>` : ''; wireVers(); } paintPkgDiff(PKG); };
-  $('#pname').oninput = (e) => { PKG.name = e.target.value; savePkg(); };
+  // The name box is as wide as its text, so the switch arrow sits right after the name.
+  const fitName = () => { const i = $('#pname'); if (!i) return; const cs = getComputedStyle(i), c = fitName.c || (fitName.c = document.createElement('canvas').getContext('2d'));
+    c.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; c.letterSpacing = cs.letterSpacing;
+    // A little slack: canvas and the input can round a heavy font differently, which clipped the last letter.
+    i.style.width = `${Math.ceil(c.measureText(i.value || i.placeholder).width * 1.04) + 14}px`; };
+  $('#pname').oninput = (e) => { PKG.name = e.target.value; savePkg(); fitName(); };
+  fitName(); requestAnimationFrame(fitName); document.fonts?.ready.then(fitName);
+  if (!renderPackage.fitRO) { renderPackage.fitRO = true; addEventListener('resize', () => { if ($('#pname')) fitName(); }); }
   const notes = $('#pnotes'); if (notes) notes.oninput = (e) => { PKG.notes = e.target.value; savePkg(); refreshVers(); };
   $('#paddto').onclick = () => { setActivePkg(PKG); toast(`Adding lights to ${fullTitle(PKG)}`); LEAVE_OK = true; location.hash = '#/'; };
 
@@ -2442,7 +2489,7 @@ function renderPackage(view, { id }) {
       savePkg(); refreshVers();
       const has = accList(it).length;
       let c = pi.querySelector('.chosen');
-      if (has) { if (!c) { c = document.createElement('div'); c.className = 'chosen'; pi.insertBefore(c, pi.querySelector(':scope > details') || pi.querySelector(':scope > .pnote')); } c.innerHTML = accRowsHtml(it, true); }
+      if (has) { if (!c) { c = document.createElement('div'); c.className = 'chosen'; pi.insertBefore(c, pi.querySelector(':scope > .accwarn') || pi.querySelector(':scope > .pvacts')); } c.innerHTML = accRowsHtml(it, true); }
       else if (c) c.remove();
       paintPkgDiff(PKG); hold();
       return;
@@ -2932,6 +2979,9 @@ const copyText = async (txt, msg) => {
 };
 const pdfName = (p, n) => `${(fullTitle(p) || 'Light package').replace(/ · /g, ' - ').replace(/[\\/:*?"<>|]+/g, '-').trim()}${n ? ` v${n}` : ''}.pdf`;
 
+// PDF accessory lines, grouped like the package list: each main piece, then its add-ons / ring under it.
+const accPdf = (it, l) => accBlocks([...accTally(it)], l).flatMap((b) => [b.main, ...b.kids].map(([aid, n], k) => {
+  const a = accById[aid]; return { t: `${n > 1 ? `${n}× ` : ''}${k > 0 ? kidName(a, accById[b.main[0]]) : accBrandName(a)}`, kid: k > 0, ty: k > 0 ? (isAddon(a) ? 'Add-on' : 'Needed') : '' }; }));
 function pkgPdfDoc(p, n) {
   const date = new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
   return {
@@ -2942,7 +2992,7 @@ function pkgPdfDoc(p, n) {
     // Same groups as the package list: LED, HMI, Tungsten, then accessories not on a light.
     items: srcGroups(p.items).flatMap(([lab, g]) => { const u = g.reduce((s, [it]) => s + it.qty, 0); return [{ group: lab, count: `${u} unit${u === 1 ? '' : 's'}` }, ...g.map(([it]) => {
       const l = byId[it.id];
-      const acc = accList(it);
+      const acc = accPdf(it, l);
       const power = it.batt && l.battery ? 'on battery' : `${fmtW(drawW(l))} · ${ampsOf(l).toFixed(1)} A each`;
       return {
         img: imgOf(l.id),
@@ -2951,7 +3001,7 @@ function pkgPdfDoc(p, n) {
         acc,
         lines: it.note ? [`Note: ${it.note}`] : [],
       };
-    })]; }).concat(looseList(p).length ? [{ group: 'Accessories' }, { loose: true, title: 'Not assigned to a light', meta: [], acc: looseList(p), lines: [] }] : []),
+    })]; }).concat(looseList(p).length ? [{ group: 'Accessories' }, { loose: true, title: 'Not assigned to a light', meta: [], acc: accPdf({ acc: p.acc || [] }, null), lines: [] }] : []),
     details: projDetails(projById(projOf(p))),
     notes: p.notes,
     link: shareUrl(p, n),
@@ -3582,7 +3632,7 @@ document.addEventListener('click', (e) => {
       const inc = CMP.includes(id);
       b.textContent = b.closest('.match') ? `${inc ? '✓' : '+'} Compare` : inc ? '✓ In compare' : 'Add to compare';
     }
-  } else if (act === 'pkswitch') { e.preventDefault(); switchPkg();
+  } else if (act === 'pkswitch') { e.preventDefault(); pkgMenu(b);
   } else if (act === 'accgo') {
     e.preventDefault(); openAccTab(id, b.dataset.pid || '');
   } else if (act === 'lnote') {
