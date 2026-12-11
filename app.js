@@ -2232,8 +2232,8 @@ function projInfoHtml(J) {
     <div id="jlog">${projLogHtml(f)}</div>
     <h3 class="jsubh">Production contact</h3>
     <div class="jgrid">
-      ${inp('pcRole', 'Role', 'text', 'e.g. UPM, Line producer, Coordinator')}
       ${inp('pcName', 'Name', 'text', 'Full name')}
+      ${inp('pcRole', 'Role', 'text', 'e.g. UPM, Line producer, Coordinator')}
       ${inp('pcEmail', 'Email', 'email', 'name@production.com')}
       ${inp('pcPhone', 'Phone', 'tel', '(555) 555-0123')}
     </div>
