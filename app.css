@@ -1758,3 +1758,10 @@ body.gated #view { max-width: 420px; margin: 0 auto; padding-top: 6vh; }
 .axsum.static { flex: 1; display: flex; align-items: center; min-width: 0; background: none; border: 0; padding: 0; }
 .axsum.static > span { display: flex; flex-direction: column; min-width: 0; }
 .axsum.static small { color: var(--faint); font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* "On <light>": what's already in the package sits on a green panel, the green showing between the rows */
+.axpicked .axplist { gap: 7px; padding: 8px; border-radius: 16px;
+  background: linear-gradient(180deg, rgba(70, 200, 120, .55), rgba(46, 160, 92, .42));
+  border: 1px solid rgba(90, 215, 140, .8); box-shadow: 0 0 0 3px rgba(70, 200, 120, .10), 0 6px 18px -10px rgba(70, 200, 120, .45); }
+.axpicked .axpick { background: var(--panel); border-color: rgba(0, 0, 0, .25); border-radius: 11px; box-shadow: 0 1px 2px rgba(0, 0, 0, .35); }
+.axpicked .axptag { color: rgb(110, 220, 150); font-weight: 600; }
+.axpicked h3::before { content: "✓ "; }
