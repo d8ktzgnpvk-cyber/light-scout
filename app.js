@@ -2511,12 +2511,12 @@ function renderVdiff(view, { id, a, b }) {
   const ta = sum(D, qa), tb = sum(D, qb);
   view.onclick = null;
   // Save sits in the pinned header, next to the title, while the draft has changes.
-  // Each side's picker carries a small button: a saved version can be restored to the draft; the draft side
-  // goes back to the package as it is. None when that version already is the draft.
+  // Each side's picker carries a small button: an older version can be restored to the draft; the draft, or the
+  // version the draft is the same as, says "Use this version" and goes back to the package as it is.
   const latest = vs[vs.length - 1]?.n, isDraftNow = (x) => !isDirty(P) && +x === latest;
-  const vsel = (sid, lab, x) => `<span class="vsel"><select id="${sid}" aria-label="${lab}">${opts(x)}</select>${x === 'now'
-    ? '<button type="button" class="vselbtn" data-vuse>Use current</button>'
-    : isDraftNow(x) ? '' : `<button type="button" class="vselbtn" data-vrest="${x}">Restore to draft</button>`}</span>`;
+  const vsel = (sid, lab, x) => `<span class="vsel"><select id="${sid}" aria-label="${lab}">${opts(x)}</select>${x === 'now' || isDraftNow(x)
+    ? '<button type="button" class="vselbtn" data-vuse>Use this version</button>'
+    : `<button type="button" class="vselbtn" data-vrest="${x}">Restore to draft</button>`}</span>`;
   const saveBtn = isDirty(P) ? `<button class="btn small savebtn" data-dsave>Save draft as v${nextVerN(P)}</button>` : '';
   view.innerHTML = `
     <div class="pinhead">
