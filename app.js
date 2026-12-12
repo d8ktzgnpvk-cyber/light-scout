@@ -575,6 +575,96 @@ function logShare(p, how) {
   if (currentRoute().name === 'pkgedit') { const y = window.scrollY; render(); window.scrollTo(0, y); }
 }
 
+// ── Shared sheet behaviour ────────────────────────────────────────────────────────────
+// Every bottom sheet (.sheetwrap) gets the same handling the moment it's added to the page:
+// drag it down by the handle (or from the top of its content) to close it, Escape closes it,
+// and the phone's Back gesture / the browser's Back button close the top sheet instead of
+// leaving the page. Closing always goes through the sheet's own backdrop tap, so each sheet's
+// own close logic (and the promise it returns) runs exactly as before.
+const Sheets = (() => {
+  const stack = [];
+  let seq = 0;
+  const top = () => stack[stack.length - 1];
+  const dismiss = (s) => { if (s && s.el.isConnected && s.el.classList.contains('open')) s.el.click(); };
+  function closed(s) {
+    const i = stack.indexOf(s); if (i < 0) return;
+    stack.splice(i, 1);
+    // Still on this sheet's own history entry (nothing navigated meanwhile): step back off it quietly.
+    // Wait a tick first: a choice in the sheet may be about to move to another page, and then the
+    // sheet's entry is simply left behind instead of being stepped back over (which would undo the move).
+    setTimeout(() => { if (history.state && history.state.lsSheet === s.id) { s.popping = true; history.back(); } }, 0);
+  }
+  function drag(s) {
+    const sheet = s.el.querySelector('.sheet'); if (!sheet) return;
+    let y0 = 0, x0 = 0, dy = 0, t0 = 0, on = false, decided = false;
+    const scroller = (t) => { for (let n = t; n && n !== s.el; n = n.parentElement) if (n.scrollHeight > n.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(n).overflowY)) return n; return null; };
+    const start = (y, x, target) => {
+      if (target.closest('input, textarea, select, [contenteditable], .hscroll, .vstrip')) return;
+      const sc = scroller(target), nearTop = y - sheet.getBoundingClientRect().top < 44;
+      if (!nearTop && sc && sc.scrollTop > 0) return; // let the list scroll first
+      y0 = y; x0 = x; dy = 0; t0 = Date.now(); on = true; decided = false;
+    };
+    const move = (y, x, e) => {
+      if (!on) return;
+      const d = y - y0;
+      if (!decided) { if (Math.abs(d) < 6 && Math.abs(x - x0) < 6) return; decided = true; if (d <= 0 || Math.abs(x - x0) > Math.abs(d)) { on = false; return; } }
+      dy = Math.max(0, d);
+      if (e.cancelable) e.preventDefault();
+      sheet.style.transition = 'none';
+      sheet.style.transform = `translateY(${dy}px)`;
+      s.el.style.background = `rgba(0,0,0,${Math.max(0, .6 - dy / 600)})`;
+    };
+    const end = () => {
+      if (!on) return; on = false;
+      const v = dy / Math.max(1, Date.now() - t0);
+      sheet.style.transition = ''; s.el.style.background = '';
+      if (decided && (dy > Math.min(140, sheet.offsetHeight * .35) || v > .6)) { sheet.style.transform = 'translateY(110%)'; dismiss(s); }
+      else sheet.style.transform = '';
+    };
+    sheet.addEventListener('touchstart', (e) => start(e.touches[0].clientY, e.touches[0].clientX, e.target), { passive: true });
+    sheet.addEventListener('touchmove', (e) => move(e.touches[0].clientY, e.touches[0].clientX, e), { passive: false });
+    sheet.addEventListener('touchend', end); sheet.addEventListener('touchcancel', end);
+    // Mouse: drag by the handle area only, so text in the sheet can still be selected.
+    sheet.addEventListener('mousedown', (e) => {
+      if (e.clientY - sheet.getBoundingClientRect().top > 28) return;
+      start(e.clientY, e.clientX, e.target);
+      const mm = (ev) => move(ev.clientY, ev.clientX, ev), mu = () => { end(); removeEventListener('mousemove', mm); removeEventListener('mouseup', mu); };
+      addEventListener('mousemove', mm); addEventListener('mouseup', mu);
+    });
+  }
+  function adopt(el) {
+    if (el._sheet) return;
+    const s = el._sheet = { el, id: ++seq, popping: false };
+    stack.push(s);
+    if (!el.classList.contains('pop')) drag(s);
+    history.pushState({ ...(history.state || {}), lsSheet: s.id }, '', location.href);
+    // Closed by its own buttons: its 'open' class goes first, then it is removed.
+    new MutationObserver((_, mo) => { if (!el.classList.contains('open') || !el.isConnected) { mo.disconnect(); closed(s); } })
+      .observe(el, { attributes: true, attributeFilter: ['class'] });
+    new MutationObserver((_, mo) => { if (!el.isConnected) { mo.disconnect(); closed(s); } }).observe(document.body, { childList: true });
+  }
+  new MutationObserver((muts) => muts.forEach((m) => m.addedNodes.forEach((n) => { if (n.nodeType === 1 && n.classList.contains('sheetwrap')) adopt(n); })))
+    .observe(document.body, { childList: true });
+  // Last page position seen (the app numbers its history entries in state.ls), to tell Back from Forward.
+  let lastLs = history.state?.ls;
+  const noteLs = () => { if (Number.isInteger(history.state?.ls)) lastLs = history.state.ls; };
+  addEventListener('hashchange', () => setTimeout(noteLs, 0));
+  addEventListener('popstate', () => {
+    const st = history.state || {}, s = top();
+    if (s && st.lsSheet !== s.id) { s.popping = true; dismiss(s); noteLs(); return; }
+    // Landed on an entry left by a sheet that has since closed: step over it in the same direction.
+    if (st.lsSheet && !stack.some((x) => x.id === st.lsSheet)) {
+      const back = Number.isInteger(lastLs) && st.ls < lastLs;
+      noteLs();
+      if (back) history.back(); else history.forward();
+      return;
+    }
+    noteLs();
+  });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && top()) dismiss(top()); });
+  return { top };
+})();
+
 // Small bottom sheets: ask for one line of text, or choose one of a few options. Resolve null when dismissed.
 function askText({ title, placeholder = '', value = '', ok = 'Save', hint = '', anchor = null }) {
   return new Promise((resolve) => {
