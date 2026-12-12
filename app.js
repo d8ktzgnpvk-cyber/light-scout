@@ -2675,7 +2675,7 @@ function renderPackages(view) {
         <button class="addpk" data-jadd="${j.id}">+ Order</button></div>` : ''}</div>`;
   };
   view.innerHTML = `
-    <div class="pkhead"><h1>Projects</h1><div class="pkheadbtns">${PKGS.projects.length > 1 ? `<select id="jsort" class="jsort" aria-label="Sort projects">${Object.entries(PROJ_SORTS).map(([k, lab]) => `<option value="${k}"${projSortKey() === k ? ' selected' : ''}>${lab}</option>`).join('')}</select>` : ''}<button class="btn jnewbtn" id="jnew"><span>+</span> New project</button></div></div>
+    <div class="pkhead jlhero"><div class="jlhtop"><div><span class="jkick">Your work</span><h1>Projects</h1></div></div><div class="jlstats"><div class="jst"><b>${projs.length}</b><small>project${projs.length === 1 ? '' : 's'}</small></div><div class="jst"><b>${PKGS.list.length}</b><small>order${PKGS.list.length === 1 ? '' : 's'}</small></div></div><div class="pkheadbtns">${PKGS.projects.length > 1 ? `<select id="jsort" class="jsort" aria-label="Sort projects">${Object.entries(PROJ_SORTS).map(([k, lab]) => `<option value="${k}"${projSortKey() === k ? ' selected' : ''}>${lab}</option>`).join('')}</select>` : ''}<button class="btn jnewbtn" id="jnew"><span>+</span> New project</button></div></div>
     ${projs.length || loose.length || arch.length ? `<div class="projlist">${projs.map(projRow).join('')}</div>
       ${loose.length ? `<section class="projsec"><div class="projhd"><div class="projname"><b class="noproj">No project</b>
         <span class="projmeta"><button class="addpk" data-jadd="">+ Order</button><small>${loose.length} order${loose.length === 1 ? '' : 's'}</small></span></div></div>
