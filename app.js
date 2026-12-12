@@ -594,32 +594,64 @@ const Sheets = (() => {
     // sheet's entry is simply left behind instead of being stepped back over (which would undo the move).
     setTimeout(() => { if (history.state && history.state.lsSheet === s.id) { s.popping = true; history.back(); } }, 0);
   }
+  // Resting heights: a sheet marked .detents opens part way (about 60% of the screen) when it is
+  // taller than that; drag up for all of it, down to step back to half, then off the screen.
+  const HALF = 0.6;
+  function setPos(s, y, animate = true) {
+    const sheet = s.sheet;
+    sheet.style.transition = animate ? '' : 'none';
+    sheet.style.transform = y ? `translateY(${y}px)` : '';
+    s.pos = y;
+  }
+  function halfOffset(s) {
+    if (!s.el.classList.contains('detents') || innerWidth >= 760) return 0;
+    const h = s.sheet.offsetHeight, rest = innerHeight * HALF;
+    return h > rest + 60 ? Math.round(h - rest) : 0;
+  }
   function drag(s) {
-    const sheet = s.el.querySelector('.sheet'); if (!sheet) return;
-    let y0 = 0, x0 = 0, dy = 0, t0 = 0, on = false, decided = false;
+    const sheet = s.sheet = s.el.querySelector('.sheet'); if (!sheet) return;
+    s.pos = 0;
+    if (s.el.classList.contains('detents')) requestAnimationFrame(() => requestAnimationFrame(() => { s.half = halfOffset(s); if (s.half) setPos(s, s.half); }));
+    let y0 = 0, x0 = 0, dy = 0, t0 = 0, base = 0, on = false, decided = false;
     const scroller = (t) => { for (let n = t; n && n !== s.el; n = n.parentElement) if (n.scrollHeight > n.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(n).overflowY)) return n; return null; };
     const start = (y, x, target) => {
       if (target.closest('input, textarea, select, [contenteditable], .hscroll, .vstrip')) return;
       const sc = scroller(target), nearTop = y - sheet.getBoundingClientRect().top < 44;
-      if (!nearTop && sc && sc.scrollTop > 0) return; // let the list scroll first
-      y0 = y; x0 = x; dy = 0; t0 = Date.now(); on = true; decided = false;
+      if (!s.pos && !nearTop && sc && sc.scrollTop > 0) return; // let the list scroll first
+      y0 = y; x0 = x; dy = 0; t0 = Date.now(); base = s.pos || 0; on = true; decided = false;
     };
     const move = (y, x, e) => {
       if (!on) return;
       const d = y - y0;
-      if (!decided) { if (Math.abs(d) < 6 && Math.abs(x - x0) < 6) return; decided = true; if (d <= 0 || Math.abs(x - x0) > Math.abs(d)) { on = false; return; } }
-      dy = Math.max(0, d);
+      if (!decided) {
+        if (Math.abs(d) < 6 && Math.abs(x - x0) < 6) return;
+        decided = true;
+        const upOk = base > 0; // only a part-way sheet can be pulled up
+        if ((d <= 0 && !upOk) || Math.abs(x - x0) > Math.abs(d)) { on = false; return; }
+        // Pulled up while full height: that is a scroll, not a drag.
+      }
+      dy = d;
+      let p = base + d;
+      if (p < 0) p = p / 4; // rubber band past full height
       if (e.cancelable) e.preventDefault();
-      sheet.style.transition = 'none';
-      sheet.style.transform = `translateY(${dy}px)`;
-      s.el.style.background = `rgba(0,0,0,${Math.max(0, .6 - dy / 600)})`;
+      setPos(s, p, false);
+      const shown = Math.max(0, p - (s.half || 0));
+      s.el.style.background = `rgba(0,0,0,${Math.max(0, .6 - shown / 600)})`;
     };
     const end = () => {
       if (!on) return; on = false;
-      const v = dy / Math.max(1, Date.now() - t0);
-      sheet.style.transition = ''; s.el.style.background = '';
-      if (decided && (dy > Math.min(140, sheet.offsetHeight * .35) || v > .6)) { sheet.style.transform = 'translateY(110%)'; dismiss(s); }
-      else sheet.style.transform = '';
+      s.el.style.background = '';
+      if (!decided) return;
+      const v = dy / Math.max(1, Date.now() - t0), p = base + dy, half = s.half || 0;
+      const stops = half ? [0, half] : [0];
+      let target;
+      if (v > .6) target = stops.find((x) => x > base + 1) ?? 'close';
+      else if (v < -.6) target = [...stops].reverse().find((x) => x < base - 1) ?? 0;
+      else {
+        const closeAt = half ? half + Math.min(140, (sheet.offsetHeight - half) * .35) : Math.min(140, sheet.offsetHeight * .35);
+        target = p > closeAt ? 'close' : stops.reduce((a, b) => (Math.abs(b - p) < Math.abs(a - p) ? b : a));
+      }
+      if (target === 'close') { setPos(s, sheet.offsetHeight + 40); dismiss(s); } else setPos(s, target);
     };
     sheet.addEventListener('touchstart', (e) => start(e.touches[0].clientY, e.touches[0].clientX, e.target), { passive: true });
     sheet.addEventListener('touchmove', (e) => move(e.touches[0].clientY, e.touches[0].clientX, e), { passive: false });
@@ -631,6 +663,8 @@ const Sheets = (() => {
       const mm = (ev) => move(ev.clientY, ev.clientX, ev), mu = () => { end(); removeEventListener('mousemove', mm); removeEventListener('mouseup', mu); };
       addEventListener('mousemove', mm); addEventListener('mouseup', mu);
     });
+    // A tap on the handle of a part-way sheet opens it fully.
+    sheet.addEventListener('click', (e) => { if (s.pos > 0 && e.clientY - sheet.getBoundingClientRect().top < 28) setPos(s, 0); });
   }
   function adopt(el) {
     if (el._sheet) return;
@@ -1265,29 +1299,64 @@ const QUICK_GROUPS = ['tier', 'source'];
 const activeFilterCount = () => GROUPS.reduce((n, g) => n + (QUICK_GROUPS.includes(g.k) ? 0 : F[g.k].length), 0);
 const saveF = () => save('ls.filters', F);
 
+// Short output figure for cards: "432k fc" at the reference distance (same rounding as the output chip).
+function outShort(l) {
+  const lx = lux3(l); if (lx == null) return '';
+  const v = atRef(lx), n = fc() ? v / LUX_FC : v;
+  const num = n < 10 ? n.toFixed(1) : n < 1000 ? String(Math.round(n)) : `${+(n / 1000).toFixed(n < 9950 ? 1 : 0)}k`;
+  return `${num} ${fc() ? 'fc' : 'lux'}`;
+}
+// A light in the catalog: photo, name, colour pills, one output figure and the package button.
+// Everything else (compare, favourite, beam, weight, power, accessories) is one tap away in its quick look.
 function card(l) {
-  const lx = lux3(l);
-  const w = weightKg(l);
-  const specs = [w != null ? fmtKg(w) : null, fmtW(l.powerW), l.battery ? 'Battery' : null].filter(Boolean).join(' · ');
-  return `<article class="card" data-id="${l.id}">
+  const o = outShort(l);
+  return `<article class="card slim" data-id="${l.id}">
     <span class="card-tick">✓</span>
-    <a class="card-img" href="#/light/${l.id}"><img loading="lazy" src="${esc(imgOf(l.id))}" alt=""></a>
-    <a class="card-body" href="#/light/${l.id}">
-      <span class="brand">${esc(l.brand)}${l.series && l.series !== l.model ? ` · ${esc(l.series)}` : ''}</span>
+    <a class="card-img" href="#/light/${l.id}" data-ql="${l.id}"><img loading="lazy" src="${esc(imgOf(l.id))}" alt=""></a>
+    <a class="card-body" href="#/light/${l.id}" data-ql="${l.id}">
+      <span class="brand">${esc(l.brand)}</span>
       <span class="model">${esc(l.model)}${lenTag(l)}</span>
-      ${tags(l)}
-      ${FORM[l.form] ? `<span class="ctype">${esc(FORM[l.form])}</span>` : ''}
-      <span class="tierrow">${bars(l.tier, false, true)}${outTag(l)}</span>
-      <span class="specs">${esc(specs)}</span>
-      ${F.view === 'list' && lx ? `<span class="out num">${fmtAt3(lx)} ${at3()} <span class="faint">(${esc(stdPhoto(l).c)})</span></span>` : ''}
+      <span class="cline">${tags(l)}${o ? `<span class="cout num" title="${esc(`${o} ${at3()}`)}">${o}</span>` : ''}</span>
     </a>
-    <div class="favrow">${favBtn(l.id)}</div>
-    <div class="card-actions">
-      <button type="button" data-act="cmp" data-id="${l.id}">Compare</button>
-      ${pkCellHtml(l.id)}
-    </div>
-    ${accPanelHtml(l)}
+    <div class="card-actions one">${pkCellHtml(l.id)}</div>
   </article>`;
+}
+
+// Quick look: a half-height sheet over the list with everything that used to crowd the card.
+// Drag it up for the rest, down to close; "Full details" opens the light's page as before.
+function quickLook(id) {
+  const l = byId[id]; if (!l) return;
+  const lx = lux3(l), w = weightKg(l);
+  const el = document.createElement('div');
+  el.className = 'sheetwrap detents';
+  const cmpLabel = () => (CMP.includes(id) ? '✓ In compare' : 'Add to compare');
+  el.innerHTML = `<div class="sheet ql" role="dialog" aria-label="${esc(nameTxt(l))}">
+    <div class="qlhead"><span><span class="brand">${esc(l.brand)}${l.series && l.series !== l.model ? ` · ${esc(l.series)}` : ''}</span>
+      <b class="qlname">${esc(l.model)}${lenTag(l)}</b></span>
+      <span class="qlhbtns">${favBtn(id)}<button class="xbtn" data-s="close" aria-label="Close">×</button></span></div>
+    <a class="qlimg" href="#/light/${id}"><img src="${esc(imgOf(id))}" alt=""></a>
+    <div class="qltags">${tags(l)}${FORM[l.form] ? `<span class="ctype">${esc(FORM[l.form])}</span>` : ''}</div>
+    <div class="actions qlacts"><div class="bigpk" data-pkl="${id}">${pkCellHtml(id, 'Add to package')}</div>
+      <button class="btn ghost" data-act="cmp" data-id="${id}" data-ql-cmp>${cmpLabel()}</button></div>
+    <div class="qlstats">
+      <div class="qlstat wide"><small>Output ${esc(at3())}</small><b class="num">${lx != null ? esc(fmtAt3(lx)) : '—'}</b>${bars(l.tier, false, true)}</div>
+      <div class="qlstat"><small>Power</small><b class="num">${esc(fmtW(l.powerW))}</b><span class="faint">${l.battery ? 'Battery or AC' : `${ampsOf(l).toFixed(1)} A @ 120V`}</span></div>
+      <div class="qlstat"><small>Weight</small><b class="num">${w != null ? esc(fmtKg(w)) : '—'}</b><span class="faint">${l.boxKg ? `+ ${esc(fmtKg(l.boxKg))} box` : 'head'}</span></div>
+      <div class="qlstat"><small>Color</small><b>${esc(cctShort(l))}</b><span class="faint">${esc(colorName(l))}</span></div>
+    </div>
+    <div class="qllinks">${compatAccs(l).length ? `<button type="button" class="sopt" data-act="accgo" data-id="${id}"><span><b>Accessories</b><small>${compatAccs(l).length} that fit</small></span><i>›</i></button>` : ''}
+      <a class="sopt" href="#/light/${id}"><span><b>Full details</b><small>Photometrics, specs, closest matches</small></span><i>›</i></a></div>
+  </div>`;
+  document.body.appendChild(el);
+  requestAnimationFrame(() => el.classList.add('open'));
+  let done = false;
+  const close = () => { if (done) return; done = true; removeEventListener('hashchange', close); el.classList.remove('open'); setTimeout(() => el.remove(), 250); };
+  addEventListener('hashchange', close); // Accessories / Full details move to another page: the sheet goes with it
+  el.addEventListener('click', (e) => {
+    if (e.target === el || e.target.closest('[data-s="close"]')) return close();
+    // Compare is handled by the page-wide handler; refresh this sheet's label after it runs.
+    if (e.target.closest('[data-ql-cmp]')) setTimeout(() => { const b = el.querySelector('[data-ql-cmp]'); if (b) b.textContent = cmpLabel(); });
+  });
 }
 
 function renderCatalog(view) {
@@ -1301,7 +1370,7 @@ function renderCatalog(view) {
     <div class="srcbar">${[['Tungsten', 'TUNG'], ['HMI', 'HMI'], ['LED', 'LED']].map(([v, lab]) => `<button type="button" class="chip tc ${CHIPCLS.source[v]}" data-g="source" data-v="${v}" aria-label="${v} only">${lab}</button>`).join('')}</div>
     </section>
     <div class="resultbar">
-      <span class="fleft"><button class="fbtn${F.open ? ' on' : ''}" id="ftoggle" type="button" aria-expanded="${F.open}">
+      <span class="fleft"><button class="fbtn" id="ftoggle" type="button" aria-haspopup="dialog">
         <svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>More filters <span class="countpill" id="fcount"></span></button>
         <span class="active" id="active" hidden></span></span>
       <span style="display:flex;gap:6px;align-items:center">
@@ -1311,12 +1380,11 @@ function renderCatalog(view) {
           : '<svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg>'}</button>
       </span>
     </div>
-    <div class="filters" id="filters" ${F.open ? '' : 'hidden'}>
-      <button type="button" class="fclose" id="fclose" aria-label="Close filters">×</button>
+    <div class="filters" id="filters" hidden>
       ${GROUPS.filter((g) => !QUICK_GROUPS.includes(g.k)).map((g) => `<div class="fgroup">${g.k === 'fav' ? '' : `<h4>${esc(g.label)}</h4>`}<div class="opts">
         ${g.opts.map(([v, lab, hint]) => `<button type="button" class="chip${CHIPCLS[g.k]?.[v] ? ` tc ${CHIPCLS[g.k][v]}` : ''}" data-g="${g.k}" data-v="${esc(v)}">${esc(lab)}${hint ? `<small>${esc(hint)}</small>` : ''}</button>`).join('')}
       </div></div>`).join('')}
-      <div class="foot"><button type="button" class="linkbtn" id="fclear">Clear all filters</button><button type="button" class="btn small" id="fdone">Done</button></div>
+      <div class="foot"><button type="button" class="linkbtn" id="fclear">Clear all</button><button type="button" class="btn" id="fdone">Show lights</button></div>
     </div>
     <div class="rcount muted" id="rcount"></div>
     <div id="results" class="grid${F.view === 'list' ? ' list' : ''}"></div>`;
@@ -1326,6 +1394,7 @@ function renderCatalog(view) {
     $('#results').innerHTML = list.length ? list.map(card).join('')
       : `<div class="empty" style="grid-column:1/-1">No lights match.<br><button class="linkbtn" data-act="fclear">Clear filters</button></div>`;
     $('#rcount').textContent = `${list.length} light${list.length === 1 ? '' : 's'}`;
+    $('#fdone').textContent = list.length ? `Show ${list.length} light${list.length === 1 ? '' : 's'}` : 'No lights match';
     const n = activeFilterCount(); $('#fcount').textContent = n || ''; $('#fcount').hidden = !n;
     // Summary of every selection (brightness and source first), in accent color; tap one to remove it.
     const sel = [...QUICK_GROUPS.map((k) => GROUPS.find((g) => g.k === k)), ...GROUPS.filter((g) => !QUICK_GROUPS.includes(g.k))].flatMap((g) => F[g.k].map((v) => [g.k, v, (g.opts.find((o) => o[0] === v) || [v, v])[1]]));
@@ -1333,24 +1402,43 @@ function renderCatalog(view) {
     $('#active').hidden = !sel.length && !q;
     $('#active').innerHTML = (q ? `<button type="button" class="afilter" data-rm-q="1" aria-label="Clear search ${esc(q)}">“${esc(q)}”<span aria-hidden="true">×</span></button>` : '') + sel.map(([g, v, lab]) => `<button type="button" class="afilter" data-rm-g="${g}" data-rm-v="${esc(v)}" aria-label="Remove filter ${esc(lab)}">${esc(lab)}<span aria-hidden="true">×</span></button>`).join('')
       + (sel.length || q ? '<button type="button" class="afilter clear" data-act="fclear">Clear all</button>' : '');
-    view.querySelectorAll('.chip[data-g]').forEach((c) => c.classList.toggle('on', F[c.dataset.g].includes(c.dataset.v)));
+    [...view.querySelectorAll('.chip[data-g]'), ...$('#filters').querySelectorAll('.chip[data-g]')].forEach((c) => c.classList.toggle('on', F[c.dataset.g].includes(c.dataset.v)));
     syncChrome(); saveF();
   };
   const clearAll = () => { GROUPS.forEach((g) => { F[g.k] = []; }); F.q = ''; $('#q').value = ''; refresh(); };
 
   $('#q').addEventListener('input', (e) => { F.q = e.target.value; refresh(); });
   $('#q').addEventListener('keydown', (e) => { if (e.key === 'Enter') e.target.blur(); });
+  // More filters: the same filter groups, in a sheet over the list; the button at the bottom shows
+  // how many lights match as you tap, and closes the sheet.
   $('#ftoggle').onclick = () => {
-    F.open = !F.open; $('#filters').hidden = !F.open; $('#ftoggle').classList.toggle('on', F.open); saveF();
-    // When scrolled down, the panel opens above the pinned bars; bring it into view just below them.
-    if (F.open) { const gap = $('#filters').getBoundingClientRect().top - $('.resultbar').getBoundingClientRect().bottom; if (gap < 0) window.scrollBy(0, gap); }
+    const panel = $('#filters'), home = panel.parentNode, next = panel.nextSibling;
+    const el = document.createElement('div');
+    el.className = 'sheetwrap';
+    el.innerHTML = `<div class="sheet fsheet" role="dialog" aria-label="Filters"><div class="sheethead"><b>Filters</b><button class="xbtn" data-s="close" aria-label="Close">×</button></div></div>`;
+    el.firstChild.appendChild(panel); panel.hidden = false;
+    document.body.appendChild(el);
+    requestAnimationFrame(() => el.classList.add('open'));
+    $('#ftoggle').classList.add('on');
+    let done = false;
+    const close = () => {
+      if (done) return; done = true; removeEventListener('hashchange', close);
+      el.classList.remove('open'); $('#ftoggle')?.classList.remove('on');
+      setTimeout(() => { panel.hidden = true; if (home.isConnected) home.insertBefore(panel, next); el.remove(); }, 250);
+    };
+    addEventListener('hashchange', close);
+    el.onclick = (e) => {
+      if (e.target === el || e.target.closest('[data-s="close"], #fdone')) return close();
+      const c = e.target.closest('.chip[data-g]');
+      if (c) { const arr = F[c.dataset.g]; const i = arr.indexOf(c.dataset.v); if (i >= 0) arr.splice(i, 1); else arr.push(c.dataset.v); refresh(); }
+    };
   };
-  $('#fclose').onclick = () => $('#fdone').click();
-  $('#fdone').onclick = () => { F.open = false; $('#filters').hidden = true; $('#ftoggle').classList.remove('on'); saveF(); };
   $('#fclear').onclick = clearAll;
   $('#sort').onchange = (e) => { F.sort = e.target.value; refresh(); };
   $('#vtoggle').onclick = () => { F.view = F.view === 'grid' ? 'list' : 'grid'; saveF(); renderCatalog(view); };
   view.onclick = (e) => {
+    const ql = e.target.closest('[data-ql]');
+    if (ql && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) { e.preventDefault(); quickLook(ql.dataset.ql); return; }
     const c = e.target.closest('.chip[data-g]');
     if (c) { const arr = F[c.dataset.g]; const i = arr.indexOf(c.dataset.v); if (i >= 0) arr.splice(i, 1); else arr.push(c.dataset.v); refresh(); }
     if (e.target.closest('[data-rm-q]')) { F.q = ''; $('#q').value = ''; refresh(); return; }
