@@ -575,6 +575,23 @@ function logShare(p, how) {
   if (currentRoute().name === 'pkgedit') { const y = window.scrollY; render(); window.scrollTo(0, y); }
 }
 
+// Mouse wheel / trackpad version of "swipe it down": scrolling up while already at the top pulls the
+// panel down after your fingers, and past a threshold lets it go. The scroll must start at the top
+// (a fling that only reaches the top on its way up never closes anything).
+function wheelPull(target, { atTop, pull, release }) {
+  let acc = 0, live = false, last = 0, idle = 0;
+  target.addEventListener('wheel', (e) => {
+    const now = Date.now(), fresh = now - last > 250; last = now;
+    if (fresh) { live = e.deltaY < 0 && atTop(e); acc = 0; }
+    if (!live || e.deltaY > 0) { if (acc) { acc = 0; pull(0); } live = live && e.deltaY <= 0; return; }
+    e.preventDefault();
+    acc += -e.deltaY;
+    pull(Math.min(acc, 400) * 0.6);
+    clearTimeout(idle);
+    idle = setTimeout(() => { const a = acc; acc = 0; live = false; release(a); }, 160);
+  }, { passive: false });
+}
+
 // ── Shared sheet behaviour ────────────────────────────────────────────────────────────
 // Every bottom sheet (.sheetwrap) gets the same handling the moment it's added to the page:
 // drag it down by the handle (or from the top of its content) to close it, Escape closes it,
@@ -666,6 +683,17 @@ const Sheets = (() => {
     // Wheel or trackpad scrolling a part-way sheet opens it fully first (its lower part is off the
     // screen, so there is nothing to scroll to until it does); after that it scrolls as normal.
     sheet.addEventListener('wheel', (e) => { if (s.pos > 0 && e.deltaY > 0) { e.preventDefault(); setPos(s, 0); } }, { passive: false });
+    // Scrolling up at the top: a full-height sheet with a half stop drops to it; otherwise the sheet
+    // follows the scroll down and closes past about 120px.
+    wheelPull(sheet, {
+      atTop: (e) => !(scroller(e.target)?.scrollTop > 0) && !(sheet.scrollTop > 0),
+      pull: (px) => { sheet.style.transition = 'none'; sheet.style.transform = `translateY(${(s.pos || 0) + px}px)`; },
+      release: (a) => {
+        if (s.half && !s.pos && a > 60) setPos(s, s.half);
+        else if (a * 0.6 > 120) { setPos(s, sheet.offsetHeight + 40); dismiss(s); }
+        else setPos(s, s.pos || 0);
+      },
+    });
     // A tap on the handle of a part-way sheet opens it fully.
     sheet.addEventListener('click', (e) => { if (s.pos > 0 && e.clientY - sheet.getBoundingClientRect().top < 28) setPos(s, 0); });
   }
@@ -3568,6 +3596,18 @@ function openAccTab(lid, pid = '') {
 function axSheetGesture(view, enter) {
   if (enter && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     view.animate([{ transform: 'translateY(60vh)', opacity: 0.4 }, { transform: 'none', opacity: 1 }], { duration: 340, easing: 'cubic-bezier(.2,.8,.2,1)' });
+  }
+  if (!view._wheelPull) { // once per page element; it only acts while the accessories sheet is showing
+    view._wheelPull = true;
+    wheelPull(view, {
+      atTop: () => document.body.classList.contains('axmodal') && window.scrollY <= 0,
+      pull: (px) => { view.style.transition = 'none'; view.style.transform = px ? `translateY(${px}px)` : ''; },
+      release: (a) => {
+        view.style.transition = 'transform .25s cubic-bezier(.2,.8,.2,1)';
+        if (a * 0.6 > 120) { view.style.transform = 'translateY(100vh)'; setTimeout(() => $('[data-act="back"]', view)?.click(), 180); }
+        else view.style.transform = '';
+      },
+    });
   }
   let y0 = 0, x0 = 0, dy = 0, t0 = 0, on = false, decided = false;
   view.ontouchstart = (e) => {

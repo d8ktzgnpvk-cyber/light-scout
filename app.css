@@ -2276,7 +2276,7 @@ div.ptable, table.ptable { border-color: transparent; }
 
 /* Accessories for one light: the page shown as a sheet over where it was opened from */
 body.axmodal { background: #03060c; }
-body.axmodal #view { --bg: var(--panel); background: var(--panel); border-radius: 22px 22px 0 0; margin-top: 8px; min-height: calc(100dvh - var(--hdr-h, 56px) - 8px); box-shadow: 0 -12px 40px rgba(0, 0, 0, .5); position: relative; will-change: transform; }
+body.axmodal #view { --bg: var(--panel); background: var(--panel); border-radius: 22px 22px 0 0; margin-top: 8px; min-height: calc(100dvh - var(--hdr-h, 56px) - 8px); box-shadow: 0 -12px 40px rgba(0, 0, 0, .5); position: relative; }
 body.axmodal .axgrab { width: 40px; height: 5px; border-radius: 3px; background: rgba(196, 210, 232, .35); margin: -4px auto 6px; position: relative; }
 body.axmodal .pinhead.lback { border-radius: 22px 22px 0 0; }
 body.axmodal .axgrab::after { content: ""; position: absolute; inset: -14px -60px; }
