@@ -9,7 +9,9 @@ const byId = Object.fromEntries(LIGHTS.map((l) => [l.id, l]));
 const accById = Object.fromEntries(ACCS.map((a) => [a.id, a]));
 const MAX_CMP = 6;
 // Accessories tab state (see the Accessories tab section): light, package, where to return, the draft of picks, filters.
-const AX = { lid: '', pid: '', ret: '', draft: [], src: {}, q: '', fit: [], brand: [], grp: [], kind: [], heat: true, famSel: {}, limit: 60, open: false, cur: '#/accessories' };
+const AX = { lid: '', pid: '', q: '', fit: [], brand: [], grp: [], kind: [], fav: false, famSel: {}, limit: 60, cur: '#/accessories' };
+// After "Accessories" in a package row's panel, coming back to that package reopens the panel: { pid, lid }.
+let ROW_REOPEN = null;
 const CMP_SRC = {}; // detail page: which source's closest comparison is showing, per light
 let CMP_OPEN = false; // detail page: closest comparison unfolded (folded by default, for this visit)
 const CIRCUIT_A = 16; // usable continuous amps on a 20A, 120V circuit (80% rule)
@@ -975,6 +977,11 @@ function accPanelHtml(l) {
     <button type="button" class="acctoggle" data-act="accgo" data-id="${l.id}"><span>Accessories</span><i aria-hidden="true">›</i>${inPkg ? `<b class="accin">${inPkg} in package</b>` : ''}</button>
   </div>`;
 }
+// The one way into Accessories for a light (light page, quick look, package row panel), worded the same everywhere.
+function accEntryHtml(l, pid = '') {
+  const P = pid ? pkgById(pid) : activePkg(), it = P?.items.find((x) => x.id === l.id), on = it ? accTotal(it) : 0, fit = compatAccs(l).length;
+  return `<button type="button" class="sopt accentry" data-act="accgo" data-id="${l.id}"${pid ? ` data-pid="${pid}"` : ''}><span><b>Accessories</b><small>${on ? `${on} on this light · ` : ''}${fit ? `${fit} fit` : 'Universal ones'}</small></span><i aria-hidden="true">›</i></button>`;
+}
 // A light's page: the accessories already on this light in the active package, each with − n +.
 function inPkgAccHtml(lid) {
   const it = activePkg()?.items.find((x) => x.id === lid);
@@ -983,6 +990,7 @@ function inPkgAccHtml(lid) {
 function refreshAccPanel(id) {
   const ip = document.getElementById('inpkgacc'); if (ip && currentRoute().name === 'detail' && currentRoute().id === id) ip.innerHTML = inPkgAccHtml(id);
   document.querySelectorAll(`.accpanel[data-accfor="${id}"]`).forEach((el) => { el.outerHTML = accPanelHtml(byId[id]); });
+  document.querySelectorAll(`.accentry[data-id="${id}"]`).forEach((el) => { el.outerHTML = accEntryHtml(byId[id], el.dataset.pid || ''); });
 }
 async function editLightNote(id) {
   const a = activePkg(); if (!a) { chooseActivePkg(); return; }
@@ -1118,9 +1126,7 @@ function syncChrome() {
   const ct = $('#curPkgTab');
   if (ct) { ct.href = ap ? `#/package/${ap.id}` : '#/package'; ct.title = ap ? `Packages · ${fullTitle(ap)}` : 'Choose a package'; $('#curPkgLab').textContent = 'Packages'; }
 
-  // The tab opens all accessories with no light picked; only unsaved picks bring you back to the light they belong to.
-  const at = $('#accTab'); if (at) { at.href = draftCount() ? AX.cur || '#/accessories' : '#/accessories';
-    at.onclick = () => { at.href = draftCount() ? AX.cur || '#/accessories' : '#/accessories'; }; }
+  const at = $('#accTab'); if (at) at.href = '#/accessories'; // the tab opens all accessories, no light picked
   const tray = $('#tray');
   const showTray = CMP.length > 0 && currentRoute().name === 'catalog';
   tray.hidden = !showTray;
@@ -1243,10 +1249,10 @@ function render() {
   const r = currentRoute();
   const key = location.hash || '#/';
   trackHistory();
-  if (r.name !== 'accs' && r.name !== 'acc') AX.ret = '';
+  if (!['accs', 'acc', 'pkgedit'].includes(r.name)) ROW_REOPEN = null;
   const view = $('#view');
   if (lastRouteKey) scrollMem[lastRouteKey] = window.scrollY;
-  view.onclick = null; view.onchange = null; document.body.classList.remove('has-axtray', 'axmodal'); view.style.transform = ''; view.style.transition = ''; view.ontouchstart = view.ontouchmove = view.ontouchend = view.ontouchcancel = view.onmousedown = null; 
+  view.onclick = null; view.onchange = null; document.body.classList.remove('has-axtray'); view.style.transform = ''; view.style.transition = ''; view.ontouchstart = view.ontouchmove = view.ontouchend = view.ontouchcancel = view.onmousedown = null; 
   // Signed out: everything except a shared package link shows the sign-in screen.
   const gated = needsLogin() && r.name !== 'shared';
   document.body.classList.toggle('gated', gated);
@@ -1423,7 +1429,7 @@ function quickLook(id) {
       ${colorTile(l)}
       <div class="qlstat"><small>Weight</small><b class="num">${w != null ? esc(fmtKg(w)) : '—'}</b><span class="faint">${l.boxKg ? `+ ${esc(fmtKg(l.boxKg))} box` : 'head'}</span></div>
     </div>
-    <div class="qllinks">${compatAccs(l).length ? `<button type="button" class="sopt" data-act="accgo" data-id="${id}"><span><b>Accessories</b><small>${compatAccs(l).length} that fit</small></span><i>›</i></button>` : accPanelHtml(l)}
+    <div class="qllinks">${accEntryHtml(l)}${compatAccs(l).length ? '' : accPanelHtml(l)}
       <a class="sopt" href="#/light/${id}"><span><b>Full details</b><small>Photometrics, specs, closest matches</small></span><i>›</i></a></div>
   </div>`;
   document.body.appendChild(el);
@@ -1764,7 +1770,6 @@ function renderDetail(view, { id }) {
           <div class="bigpk" data-pkl="${l.id}">${pkCellHtml(l.id, 'Add to package')}</div>
           <button class="btn ghost" data-act="cmp" data-id="${l.id}">${CMP.includes(l.id) ? '✓ In compare' : 'Add to compare'}</button>
         </div>
-        <button type="button" class="linkbtn heroacc" data-act="accgo" data-id="${l.id}">+ Accessories</button>
         </div>
       </div>
     </div>
@@ -1787,10 +1792,7 @@ function renderDetail(view, { id }) {
     <div class="section"><h2>Accessories & modifiers (${accs.length})</h2><div class="box accsum">
       ${accs.length ? '' : '<div class="note">No dedicated modifiers in our list yet — universal ones are in the Accessories tab.</div>'}
       <div id="inpkgacc">${inPkgAccHtml(l.id)}</div>
-      <div class="actions axacts">
-        <div class="bigpk" data-pkl="${l.id}">${pkCellHtml(l.id, 'Add to package')}</div>
-        <button type="button" class="btn ghost axgo" data-act="accgo" data-id="${l.id}">+ Accessories</button>
-      </div>
+      ${accEntryHtml(l)}
     </div></div>
 
     ${matchSets.length ? `<div class="section cmpfold${CMP_OPEN ? ' open' : ''}" id="cmpSec"><h2 class="cmph2"><button type="button" class="cmptog" aria-expanded="${CMP_OPEN}" aria-label="${CMP_OPEN ? 'Hide' : 'Show'} closest comparison"><i aria-hidden="true">▸</i></button>Closest
@@ -2393,7 +2395,7 @@ function rowChipHtml(it, probs) {
   const n = accTotal(it), bits = [];
   if (n) bits.push(`${n} accessor${n === 1 ? 'y' : 'ies'}`);
   if (it.note) bits.push('note');
-  const label = bits.length ? bits.join(' · ') : '+ Add-ons or note';
+  const label = bits.length ? bits.join(' · ') : '+ Accessories or note';
   return `<button type="button" class="rowchip${bits.length ? ' has' : ''}${probs.length ? ' warn' : ''}" data-pact="rowsheet" aria-haspopup="dialog">${probs.length ? '⚠ ' : ''}${esc(label)}<i aria-hidden="true">›</i></button>`;
 }
 function pkgItemHtml(it, idx, editable, pid = '') {
@@ -2458,20 +2460,22 @@ function openAddonsSheet({ a, list, count, step }) {
 
 // The pull-up panel for one package row: its accessories (− n + ×), the missing-parts fix, Add accessories,
 // the note, and Remove. Every change is saved at once and the list underneath redraws.
-function openRowSheet(PKG, it, changed) {
+function openRowSheet(PKG, it, changed, opts = {}) {
   const l = byId[it.id]; if (!l) return;
   const el = document.createElement('div');
   el.className = 'sheetwrap';
   const body = () => {
     const probs = lineProblems(it), rows = accRowsHtml(it, true);
     return `<div class="sheet rowsheet" role="dialog" aria-label="${esc(l.model)}">
-      <div class="sheethead"><span class="rshd"><img src="${esc(imgOf(l.id))}" alt=""><span><b>${esc(l.model)}</b><small>${it.qty}× in ${esc(pkgTitle(PKG))}</small></span></span><button class="xbtn" data-s="close" aria-label="Close">×</button></div>
+      <div class="sheethead"><span class="rshd"><img src="${esc(imgOf(l.id))}" alt=""><span><b>${esc(l.model)}</b>${opts.qty
+        ? `<small class="rsqty"><span class="stepper sm"><button type="button" data-rs="qdec" aria-label="Fewer ${esc(l.model)}">−</button><span>${it.qty}</span><button type="button" data-rs="qinc" aria-label="More ${esc(l.model)}">+</button></span> in ${esc(pkgTitle(PKG))}</small>`
+        : `<small>${it.qty}× in ${esc(pkgTitle(PKG))}</small>`}</span></span><button class="xbtn" data-s="close" aria-label="Close">×</button></div>
       <h4 class="rslab">Accessories</h4>
       ${rows ? `<div class="chosen">${rows}</div>` : '<p class="muted rsnone">None on this light yet.</p>'}
       ${probs.length ? `<div class="accwarn">${probs.map((x) => `<div>⚠ ${esc(x)}</div>`).join('')}<button type="button" class="linkbtn" data-pact="addparts">Add the missing rings / adapters</button></div>` : ''}
       ${[...new Set(it.acc || [])].filter((x) => accById[x] && !isAddon(accById[x]) && addonsFor(x, l).length).map((x) => { const ad = addonsFor(x, l), got = ad.reduce((n, y) => n + accCount(it, y.id), 0);
         return `<button type="button" class="rsaddon" data-addgo="${x}">Add-ons for ${esc(accById[x].name)} <span>${got ? `${got} added · ` : ''}${ad.length} made for it</span><i aria-hidden="true">›</i></button>`; }).join('')}
-      <button type="button" class="btn ghost rsadd" data-act="accgo" data-id="${l.id}" data-pid="${PKG.id}">+ Add accessories</button>
+      ${opts.noAdd ? '' : accEntryHtml(l, PKG.id)}
       <h4 class="rslab">Note</h4>
       <input class="pnote" data-rs="note" placeholder="e.g. bring spare bulb, needs 100A feed" value="${esc(it.note || '')}" aria-label="Note for ${esc(l.model)}">
       <button type="button" class="linkbtn danger rsrm" data-pact="rm">Remove ${esc(l.model)} from the package</button>
@@ -2486,6 +2490,18 @@ function openRowSheet(PKG, it, changed) {
   const redraw = () => { const t = document.createElement('div'); t.innerHTML = body(); el.firstElementChild.replaceChildren(...t.firstElementChild.childNodes); };
   el.addEventListener('click', (e) => {
     if (e.target === el || e.target.closest('[data-s="close"]')) return close();
+    if (e.target.closest('[data-act="accgo"]')) { ROW_REOPEN = { pid: PKG.id, lid: l.id }; return; } // the panel comes back with you
+    const q = e.target.closest('[data-rs="qinc"], [data-rs="qdec"]');
+    if (q) {
+      const d = q.dataset.rs === 'qinc' ? 1 : -1;
+      if (d < 0 && it.qty <= 1) { // the last one: taking it out takes its accessories too, so ask first
+        const n = accTotal(it);
+        askConfirm({ title: `Remove ${l.model}?`, body: `Takes ${l.model}${n ? ` and its ${n} accessor${n === 1 ? 'y' : 'ies'}` : ''} out of ${pkgTitle(PKG)}.`, ok: 'Remove', danger: true })
+          .then((ok) => { if (!ok) return; const i = PKG.items.indexOf(it); if (i >= 0) PKG.items.splice(i, 1); changed(true); toast(`Removed ${l.model}`); close(); });
+        return;
+      }
+      tick(); it.qty += d; changed(true); redraw(); return;
+    }
     const ag = e.target.closest('[data-addgo]');
     if (ag) { const x0 = ag.dataset.addgo; openAddonsSheet({ a: accById[x0], list: addonsFor(x0, l), count: (x) => accCount(it, x.id),
       step: (x, d) => { tick(); if (d > 0) it.acc = [...(it.acc || []), x.id]; else { const i = (it.acc || []).lastIndexOf(x.id); if (i >= 0) it.acc.splice(i, 1); } changed(true); redraw(); } }); return; }
@@ -3043,6 +3059,9 @@ function renderPackage(view, { id }) {
   if ($('#pview')) $('#pview').onclick = () => viewPdf(PKG);
   $('#pdup').onclick = async () => { const c = createPkg(`${pkgTitle(PKG)} (copy)`, PKG, projOf(PKG)); toast('Duplicated — now editing the copy'); location.hash = `#/package/${c.id}`; };
   $('#pdel').onclick = async () => { if (await confirmDelPkg(PKG)) { deletePkg(PKG); replaceHash(projOf(PKG) ? `#/project/${projOf(PKG)}` : '#/package'); } };
+  if (ROW_REOPEN && ROW_REOPEN.pid === id && PKG) { const ri = PKG.items.findIndex((x) => x.id === ROW_REOPEN.lid); ROW_REOPEN = null;
+    // after the Back navigation has fully settled (a sheet open during it would be closed by it)
+    if (ri >= 0) setTimeout(() => { if (currentRoute().name === "pkgedit" && currentRoute().id === id) view.querySelector(`.pitem[data-idx="${ri}"] [data-pact="rowsheet"]`)?.click(); }, 450); }
 }
 
 // One version, read-only: what was in it, with compare / restore / delete.
@@ -3798,73 +3817,17 @@ function accKind(a) {
   if (a.type === 'Softbox') return /octa/i.test(a.name) ? 'Octa' : /strip/i.test(a.name) ? 'Strip' : 'Softbox';
   return a.type || 'Part';
 }
-const FIT_CHIPS = [['made', 'Made for it', 'Made for'], ['own', 'Same brand'], ['fits', 'Compatible', 'Fits'], ['chain', 'With ring / adapter', '+ Adapter']];
+const FIT_CHIPS = [['made', 'Made for this light'], ['own', 'Same brand'], ['fits', 'Fits'], ['chain', 'Fits with a ring (added for you)']];
+const fitWord = (v, l) => (v === 'own' ? `Same brand (${l?.brand || '—'})` : (FIT_CHIPS.find((c) => c[0] === v) || [v, v])[1]);
 const axHash = (lid, pid) => `#/accessories${lid || pid ? `/${lid || '-'}` : ''}${pid ? `/${pid}` : ''}`;
 const axPkg = () => (AX.pid ? pkgById(AX.pid) : activePkg());
 const axItem = () => { const p = axPkg(); return p && AX.lid ? p.items.find((x) => x.id === AX.lid) : null; };
-const draftOf = (aid) => AX.draft.find((d) => d.aid === aid);
 const axCount = (aid) => (AX.lid ? accCount(axItem(), aid) : looseCount(axPkg(), aid));
-const draftCount = () => AX.draft.reduce((n, d) => n + d.n, 0);
 // Ways an item can go on the light that aren't too hot, one per distinct set of parts.
 const coolWays = (a, l) => { const seen = new Set(); return mountWays(a, l).filter((w) => !w.hot && !seen.has(w.parts.join()) && seen.add(w.parts.join())); };
 function openAccTab(lid, pid = '') {
-  AX.ret = location.hash || '#/'; AX.draft = []; AX.dlid = lid; AX.q = ''; AX.limit = 60; AX.open = false; AX.fit = [];
+  AX.q = ''; AX.limit = 60; AX.fit = []; AX.pidSet = ''; // a fresh way in: the package it's opened for becomes the active one
   location.hash = axHash(lid, pid);
-}
-// The accessories sheet: slides up when it opens, and a downward swipe that starts on its handle or
-// header (with the page at the top) slides it away and returns to where it was opened from.
-function axSheetGesture(view, enter) {
-  if (enter && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    view.animate([{ transform: 'translateY(60vh)', opacity: 0.4 }, { transform: 'none', opacity: 1 }], { duration: 340, easing: 'cubic-bezier(.2,.8,.2,1)' });
-  }
-  if (!view._wheelPull) { // once per page element; it only acts while the accessories sheet is showing
-    view._wheelPull = true;
-    wheelPull(view, {
-      atTop: () => document.body.classList.contains('axmodal') && window.scrollY <= 0,
-      pull: (px) => { view.style.transition = 'none'; view.style.transform = px ? `translateY(${px}px)` : ''; },
-      release: (a, far) => {
-        view.style.transition = 'transform .25s cubic-bezier(.2,.8,.2,1)';
-        if (far) { view.style.transform = 'translateY(100vh)'; setTimeout(() => $('[data-act="back"]', view)?.click(), 180); }
-        else view.style.transform = '';
-      },
-    });
-  }
-  let y0 = 0, x0 = 0, dy = 0, t0 = 0, on = false, decided = false;
-  view.ontouchstart = (e) => {
-    const t = e.target;
-    if (window.scrollY > 2 || !t.closest('.axgrab, .lback, .axhero') || t.closest('button, a, input, select')) return;
-    y0 = e.touches[0].clientY; x0 = e.touches[0].clientX; dy = 0; t0 = Date.now(); on = true; decided = false;
-  };
-  view.ontouchmove = (e) => {
-    if (!on) return;
-    const d = e.touches[0].clientY - y0, dx = e.touches[0].clientX - x0;
-    if (!decided) { if (Math.abs(d) < 6 && Math.abs(dx) < 6) return; decided = true; if (d <= 0 || Math.abs(dx) > Math.abs(d)) { on = false; return; } }
-    dy = Math.max(0, d); if (e.cancelable) e.preventDefault();
-    view.style.transition = 'none'; view.style.transform = `translateY(${dy}px)`;
-  };
-  view.ontouchend = view.ontouchcancel = () => {
-    if (!on) return; on = false;
-    const v = dy / Math.max(1, Date.now() - t0);
-    view.style.transition = 'transform .25s cubic-bezier(.2,.8,.2,1)';
-    if (decided && (dy > 120 || v > .6)) { view.style.transform = 'translateY(100vh)'; setTimeout(() => $('[data-act="back"]', view)?.click(), 180); }
-    else view.style.transform = '';
-  };
-  // Mouse: the same drag, by the handle strip at the top (the row with "‹ Lights").
-  view.onmousedown = (e) => {
-    if (e.button !== 0 || window.scrollY > 2 || !e.target.closest('.lback') || e.target.closest('button, a')) return;
-    e.preventDefault();
-    const fake = (ev) => ({ touches: [{ clientY: ev.clientY, clientX: ev.clientX }], target: e.target, cancelable: false, preventDefault() {} });
-    view.ontouchstart(fake(e));
-    const mm = (ev) => view.ontouchmove(fake(ev));
-    const mu = () => { removeEventListener('mousemove', mm); removeEventListener('mouseup', mu); view.ontouchend(); };
-    addEventListener('mousemove', mm); addEventListener('mouseup', mu);
-  };
-}
-// Leave the tab: back to where it was opened from (same history entry, so scroll and filters are as you left them).
-function axLeave() {
-  const ret = AX.ret; AX.ret = ''; AX.draft = []; AX.open = false;
-  if (!ret) { render(); return; }
-  if (HIST[CUR - 1] === normHash(ret)) history.back(); else location.hash = ret;
 }
 // Rows for the current light and filters: { a, tier, hot, ways }. Also returns what the chip rows should offer.
 function axRows() {
@@ -3889,7 +3852,8 @@ function axRows() {
   const lead = [l?.brand, 'DoPchoice', 'Chimera'].filter(Boolean);
   const brands = [...new Set([...rows.map((r) => r.a.brand), ...AX.brand])].sort((x, y) => ((lead.indexOf(x) + 1 || 99) - (lead.indexOf(y) + 1 || 99)) || x.localeCompare(y));
   const brandOff = brands.filter((b) => !byKind.some((r) => r.a.brand === b));
-  const out = AX.brand.length ? byKind.filter((r) => AX.brand.includes(r.a.brand)) : byKind;
+  let out = AX.brand.length ? byKind.filter((r) => AX.brand.includes(r.a.brand)) : byKind;
+  if (AX.fav) out = out.filter((r) => FAVS.has(r.a.id) || (r.a.fam && ACCS.some((x) => x.fam === r.a.fam && FAVS.has(x.id))));
   return { rows: out, kinds: kinds.length > 1 ? kinds : [], grps, grpOff, brands, brandOff };
 }
 // One tile per product; sizes of one family (Octa 3' / 5' / 7') share a tile with size buttons.
@@ -3903,76 +3867,43 @@ function axGroups(rows) {
   out.forEach((g) => { const sel = g.members.find((m) => m.a.id === AX.famSel[g.r.a.fam]) || g.members.find((m) => axCount(m.a.id)); if (sel) g.r = sel; });
   return out;
 }
-function axTileHtml({ r, members }, where = 'main') {
-  const a = r.a, l = byId[AX.lid];
-  const inPkg = l ? accCount(axItem(), a.id) : looseCount(axPkg(), a.id); // + / − change the package straight away
-  // A favorite is listed twice (Favorites and its own section): only the copy you used shows the count in green;
-  // the other says how many are in, with a plain +.
-  const mine = (AX.src[a.id] || 'main') === where, n = mine ? inPkg : 0;
+function axTileHtml({ r, members }) {
+  const a = r.a, l = byId[AX.lid], n = axCount(a.id); // + / − change the package straight away
   const tags = [];
-  if (inPkg && !mine) tags.push(`<span class="axtag have">${inPkg} in package</span>`);
-  if (l && r.tier === 3) { const pp = bestParts(a, l); if (pp.length) tags.push(`<span class="axtag need">+ ${esc(partsTxt(pp))}</span>`); }
+  if (l && r.tier === 3) { const pp = bestParts(a, l); if (pp.length) tags.push(`<span class="axtag need">Needs ${esc(partsTxt(pp))} · added for you</span>`); }
   if (!l && a.needs) tags.push('<span class="axtag need">Needs a ring or adapter for the light</span>');
-  if (r.hot) tags.push(`<span class="axtag hot">Too hot · ${esc(r.hot)}</span>`);
   if (l && r.ways[0]?.conf === 'ours') tags.push(`<span class="axtag verify" title="${esc(CONF_TXT.ours)}">Check fit</span>`);
   if (a.incl) tags.push(`<span class="axtag incl">Comes with ${esc(a.incl.join(', ').toLowerCase())}</span>`);
   if (a.disc) tags.push('<span class="axtag">Discontinued</span>');
-  // Add-ons (grids, cloths, parts made for it) open inside the tile once it's in the package.
+  // Add-ons (grids, cloths, parts made for it): a link once it's in, opening the add-ons panel.
   const ad = n && !isAddon(a) ? addonsFor(a.id, l) : [];
-  const cnt = (x) => (l ? accCount(axItem(), x.id) : looseCount(axPkg(), x.id));
-  const adGot = ad.reduce((k, x) => k + cnt(x), 0);
-  const addons = ad.length ? `<div class="axadds"><button type="button" class="axaddh" data-ax="addtog" aria-haspopup="dialog">Add-ons <span class="faint">${adGot ? `${adGot} added · ` : ''}${ad.length} made for it</span><i aria-hidden="true">›</i></button></div>` : '';
+  const adGot = ad.reduce((k, x) => k + axCount(x.id), 0);
+  const addons = ad.length ? `<button type="button" class="axaddh" data-ax="addtog" aria-haspopup="dialog">Add-ons · ${adGot ? `${adGot} added · ` : ''}${ad.length} made for it<i aria-hidden="true">›</i></button>` : '';
   const sizes = members.length > 1 ? `<span class="axsizes" role="group" aria-label="Size">${members.map((m) => `<button type="button" data-ax="size" data-fam="${esc(a.fam)}" data-aid="${m.a.id}" class="${m.a.id === a.id ? 'on' : ''}${axCount(m.a.id) ? ' got' : ''}">${esc(m.a.size)}</button>`).join('')}</span>` : '';
   const name = a.fam && members.length > 1 ? a.fam.replace(new RegExp(`^${a.brand} `), '') : a.name;
-  return `<div class="axt${n ? ' on' : ''}" data-aid="${a.id}">
-    <a class="axi" href="#/acc/${a.id}"><img loading="lazy" src="${esc(imgOf(a.id))}" alt=""></a>
-    <div class="axb"><small>${esc(a.brand)} · ${esc(accKind(a))}${a.sku ? ` · ${esc(a.sku)}` : ''}</small><span class="axnl"><a class="axn" href="#/acc/${a.id}">${esc(name)}</a>${favBtn(a.id, true)}</span>${sizes}${tags.length ? `<div class="axtags">${tags.join('')}</div>` : ''}</div>
+  const pic = IMAGES[a.id] ? `<a class="axi" href="#/acc/${a.id}"><img loading="lazy" src="${esc(imgOf(a.id))}" alt=""></a>` : '';
+  return `<div class="axt slim${n ? ' on' : ''}${pic ? '' : ' noimg'}" data-aid="${a.id}">${pic}
+    <div class="axb"><small>${esc(a.brand)} · ${esc(accKind(a))}</small><a class="axn" href="#/acc/${a.id}">${esc(name)}</a>${sizes}${tags.length ? `<div class="axtags">${tags.join('')}</div>` : ''}${addons}</div>
     <div class="axq">${n ? `<span class="pkstep accstep"><button type="button" data-ax="dec" aria-label="One less ${esc(a.name)}">−</button><b class="num">${n}</b><button type="button" data-ax="inc" aria-label="One more ${esc(a.name)}">+</button></span>`
-      : `<span class="accstep add"><button type="button" data-ax="inc" aria-label="Add ${esc(a.name)}"${r.hot ? ' disabled' : ''}>+</button></span>`}</div>
-    ${addons}
+      : `<span class="accstep add"><button type="button" data-ax="inc" aria-label="Add ${esc(a.name)}">+</button></span>`}</div>
   </div>`;
 }
 const axChips = (g, opts, on, lab = '', off = [], more = '') => (opts.length ? `<div class="axrow${g === 'kind' ? ' sub' : ''} ax-${g}">${lab ? `<span class="axlab">${lab}</span>` : ''}<div class="axchips" data-g="${g}">${opts.map(([v, t, short]) => { const dim = off.includes(v) && !on.includes(v);
   return `<button type="button" class="chip${on.includes(v) ? ' on' : ''}${dim ? ' dim' : ''}" data-ax="chip" data-v="${esc(v)}"${dim ? ' disabled' : ''}>${short && short !== t ? `<span class="wl">${esc(t)}</span><span class="wn">${esc(short)}</span>` : esc(t)}</button>`; }).join('')}${more}</div></div>` : '');
-const AX_BRANDS_SHOWN = 8; // the Brand row shows this many until "More" is tapped
 // Grids, cloths and parts made for one item (what the add-ons sheet offers after it's picked).
 const addonsFor = (aid, l) => ACCS.filter((x) => isAddon(x) && x.for.includes(aid) && (!l || !heatWhy(x, l)));
 // What's filtered, in accent text, each with × to drop it, plus Clear all (as on the Lights page).
 function axActiveHtml(l) {
-  const sel = [...AX.fit.map((v) => ['fit', v, v === 'own' ? l?.brand || v : (FIT_CHIPS.find((c) => c[0] === v) || [v, v])[1]]),
+  const sel = [...AX.fit.map((v) => ['fit', v, fitWord(v, l)]), ...(AX.fav ? [['fav', '1', '♥ Favorites']] : []),
     ...AX.grp.map((v) => ['grp', v, v]), ...AX.kind.map((v) => ['kind', v, v]), ...AX.brand.map((v) => ['brand', v, v])];
   const q = AX.q.trim();
   if (!sel.length && !q) return '';
+  // (pills shown under the count; the panel has the full list)
   return `<span class="active">${q ? `<button type="button" class="afilter" data-ax="rmq" aria-label="Clear search ${esc(q)}">“${esc(q)}”<span aria-hidden="true">×</span></button>` : ''}${sel.map(([g, v, lab]) => `<button type="button" class="afilter" data-ax="rm" data-g="${g}" data-v="${esc(v)}" aria-label="Remove filter ${esc(lab)}">${esc(lab)}<span aria-hidden="true">×</span></button>`).join('')}<button type="button" class="afilter clear" data-ax="clear">Clear all</button></span>`;
-}
-// What's on this light: saved in the package (steppers edit the package now) and picked here (saved on Done).
-function axPickedHtml(l) {
-  if (!l) return '';
-  const it = axItem(), saved = [...accTally(it)], P = axPkg();
-  if (!saved.length) return '';
-  const row = (aid, n, tag, inc, dec, cls) => { const a = accById[aid]; return `<div class="axpick ${cls}" data-aid="${aid}"><a href="#/acc/${aid}"><img src="${esc(imgOf(aid))}" alt=""></a>
-    <div class="axpn"><small>${esc(a.brand)} · ${esc(accKind(a))}</small><span class="axnl"><b>${esc(a.name)}</b>${favBtn(aid, true)}</span><span class="axptag">${tag}</span></div>
-    <span class="pkstep accstep"><button type="button" data-ax="${dec}" aria-label="One less ${esc(a.name)}">−</button><b class="num">${n}</b><button type="button" data-ax="${inc}" aria-label="One more ${esc(a.name)}">+</button></span></div>`; };
-  return `<section class="axsec axpicked" data-sec="picked"><h3>On ${esc(l.model)}</h3><div class="axplist">
-    ${accBlocks(saved, l).map((b) => { const tag = `In ${esc(P ? pkgTitle(P) : 'package')}`;
-      if (!b.kids.length) return row(b.main[0], b.main[1], tag, 'pinc', 'pdec', 'saved');
-      const m = accById[b.main[0]];
-      return `<div class="axblock">${row(b.main[0], b.main[1], tag, 'pinc', 'pdec', 'saved')}${b.kids.map(([k, n]) => row(k, n, `${isAddon(accById[k]) ? 'Add-on' : 'Needed'} for ${esc(m.name)}`, 'pinc', 'pdec', 'saved kid')).join('')}</div>`; }).join('')}
-  </div></section>`;
 }
 function axListHtml() {
   const l = byId[AX.lid], { rows, kinds, grps, grpOff, brands, brandOff } = axRows();
-  // Brand row: the first few, plus any picked ones, until "More" opens the rest (order never changes).
-  const bShown = AX.brandsAll ? brands : brands.filter((b, i) => i < AX_BRANDS_SHOWN || AX.brand.includes(b));
-  const bMore = brands.length > bShown.length ? `<button type="button" class="chip more" data-ax="bmore">+${brands.length - bShown.length} more</button>`
-    : AX.brandsAll && brands.length > AX_BRANDS_SHOWN ? '<button type="button" class="chip more" data-ax="bmore">Fewer</button>' : '';
-  // Add-ons (grids, fabrics) for what's picked or already on the light.
-  const parents = new Set([...AX.draft.map((d) => d.aid), ...(axItem()?.acc || [])]);
-  const addons = ACCS.filter((x) => isAddon(x) && x.for.some((p) => parents.has(p)) && (!l || !heatWhy(x, l)));
   const groups = axGroups(rows);
-  // Favorites (of what the filters show) float to the top; they stay in their own section below too.
-  const favs = groups.filter((g) => g.members.some((m) => FAVS.has(m.a.id)));
-  const favSec = favs.length ? `<section class="axsec axfavs" data-sec="fav"><h3>Favorites <span class="faint">(${favs.length})</span></h3><div class="axgrid">${favs.map((g) => axTileHtml(g, 'fav')).join('')}</div></section>` : '';
   let left = AX.limit;
   const secs = [];
   groups.forEach((g) => {
@@ -3984,34 +3915,36 @@ function axListHtml() {
   if (!l) { const m = {}; secs.forEach((s) => { if (m[s.k]) m[s.k].list.push(...s.list); else m[s.k] = s; }); secs.length = 0; secs.push(...Object.values(m).sort((x, y) => x.k - y.k)); }
   const body = secs.map((s) => { if (left <= 0) return ''; const list = s.list.slice(0, left); left -= list.length;
     return `<section class="axsec" data-sec="m${s.k}"><h3>${esc(s.title)} <span class="faint">(${s.list.length})</span></h3><div class="axgrid">${list.map((g) => axTileHtml(g)).join('')}</div></section>`; }).join('');
-  return { filt: `${l ? axChips('fit', FIT_CHIPS.map(([v, t, sh]) => [v, v === 'own' ? `${l.brand}` : t, sh]), AX.fit, 'Fit') : ''}
-    ${axChips('grp', grps.map((g) => [g, g]), AX.grp, 'Type', grpOff)}
-    ${axChips('kind', kinds.map((k) => [k, k]), AX.kind)}
-    ${axChips('brand', bShown.map((b) => [b, b]), AX.brand, 'Brand', brandOff, bMore)}
-    <div class="axcount"><span>${groups.length} item${groups.length === 1 ? '' : 's'}${l ? ` fit ${esc(l.model)}` : ''}</span>${axActiveHtml(l)}</div>`,
-    body: `${axPickedHtml(l)}
-    ${favSec}
-    ${body || `<div class="empty">Nothing matches.${AX.q || AX.fit.length || AX.grp.length || AX.kind.length || AX.brand.length ? '<br><button class="linkbtn" data-ax="clear">Clear filters</button>' : ''}</div>`}
-    ${groups.length > AX.limit ? `<button class="btn ghost axmore" data-ax="more">Show more (${groups.length - AX.limit})</button>` : ''}` };
+  const any = AX.q || AX.fit.length || AX.grp.length || AX.kind.length || AX.brand.length || AX.fav;
+  const favAny = ACCS.some((x) => FAVS.has(x.id));
+  return {
+    n: groups.length,
+    // On the page: the four types (as the Lights page keeps its three sources), plus Favorites once there are some.
+    quick: `<div class="axchips" data-g="grp">${grps.map((g) => { const on = AX.grp.includes(g), dim = grpOff.includes(g) && !on;
+      return `<button type="button" class="chip${on ? ' on' : ''}${dim ? ' dim' : ''}" data-ax="chip" data-v="${esc(g)}"${dim ? ' disabled' : ''}>${esc(g)}</button>`; }).join('')}${favAny ? `<button type="button" class="chip fav${AX.fav ? ' on' : ''}" data-ax="favf">♥ Favorites</button>` : ''}</div>`,
+    count: `<span>${groups.length} item${groups.length === 1 ? '' : 's'}${l ? ` fit ${esc(l.model)}` : ''}</span>${axActiveHtml(l)}`,
+    // Everything else lives in the Filters panel: every option, in full words.
+    filt: `${l ? axChips('fit', FIT_CHIPS.map(([v]) => [v, fitWord(v, l)]), AX.fit, 'Fit') : ''}
+      ${axChips('grp', grps.map((g) => [g, g]), AX.grp, 'Type', grpOff)}
+      ${axChips('kind', kinds.map((k) => [k, k]), AX.kind)}
+      ${axChips('brand', brands.map((b) => [b, b]), AX.brand, 'Brand', brandOff)}
+      ${favAny ? `<div class="axrow ax-fav"><span class="axlab">Saved</span><div class="axchips"><button type="button" class="chip${AX.fav ? ' on' : ''}" data-ax="favf">♥ Favorites only</button></div></div>` : ''}
+      <div class="foot"><button type="button" class="linkbtn" data-ax="clear">Clear all</button><button type="button" class="btn" data-ax="fdone">${groups.length ? `Show ${groups.length} accessor${groups.length === 1 ? 'y' : 'ies'}` : 'Nothing matches'}</button></div>`,
+    body: `${body || `<div class="empty">Nothing matches.${any ? '<br><button class="linkbtn" data-ax="clear">Clear filters</button>' : ''}</div>`}
+      ${groups.length > AX.limit ? `<button class="btn ghost axmore" data-ax="more">Show more (${groups.length - AX.limit})</button>` : ''}`,
+  };
 }
-function axTrayHtml() {
-  if (!AX.ret) return '';
-  const l = byId[AX.lid], P = axPkg(), n = l ? (axItem()?.acc || []).length : (P?.acc || []).length;
-  return `<div class="axtray has"><div class="axbar"><span class="axsum static"><span>${n ? `<b>${n} on ${l ? esc(l.model) : 'the package'}</b>` : '<b>Nothing added yet</b>'}<small>${P ? `In ${esc(fullTitle(P))}` : 'Pick a package with +'}</small></span></span>
-    <button type="button" class="btn small" data-ax="done">Done</button></div></div>`;
-}
-// Put the draft in a package: on the light's line (adding the light if it isn't there), with the parts it needs.
-function axCommit(p) {
-  const l = byId[AX.lid];
-  if (l) {
-    let it = p.items.find((x) => x.id === l.id);
-    if (!it) { it = { id: l.id, qty: 1, batt: false, acc: [], note: '' }; p.items.push(it); }
-    it.acc = it.acc || [];
-    AX.draft.forEach((d) => { for (let i = 0; i < d.n; i++) it.acc.push(d.aid); });
-    addNeededParts(it, AX.draft);
-  } else AX.draft.forEach((d) => { p.acc = [...(p.acc || []), ...Array(d.n).fill(d.aid)]; });
-  touchPkg(p); tick();
-  toast(`Added ${draftCount()} to ${l ? `${l.model} · ` : ''}${pkgTitle(p)}`);
+// Filters set in the panel (Type counts once, with its kinds).
+const axFilterCount = () => AX.fit.length + AX.grp.length + AX.kind.length + AX.brand.length + (AX.fav ? 1 : 0);
+// Pinned to the bottom: where these accessories go. Tapping it opens the light's panel (the one the Package page uses).
+function axBarHtml() {
+  const l = byId[AX.lid], P = axPkg();
+  if (!P) return '<button type="button" class="axsumbar" data-ax="pkpick"><span><b>Pick a package</b><small>Accessories are added to a package</small></span><i aria-hidden="true">›</i></button>';
+  if (!l) { const n = (P.acc || []).length; return `<div class="axsumbar static"><span><b>Package extras · ${n} accessor${n === 1 ? 'y' : 'ies'}</b><small>In ${esc(fullTitle(P))} · not on a light</small></span></div>`; }
+  const it = axItem();
+  if (!it) return `<div class="axsumbar static"><span><b>${esc(l.model)} isn't in ${esc(pkgTitle(P))} yet</b><small>Adding an accessory adds the light too</small></span></div>`;
+  const n = accTotal(it), probs = lineProblems(it);
+  return `<button type="button" class="axsumbar${probs.length ? ' warn' : ''}" data-ax="onlight" aria-haspopup="dialog"><img src="${esc(imgOf(l.id))}" alt=""><span><b>${probs.length ? '⚠ ' : ''}${esc(l.model)} · ${n} accessor${n === 1 ? 'y' : 'ies'}</b><small>${it.qty}× in ${esc(pkgTitle(P))} · review, add-ons, note</small></span><i aria-hidden="true">›</i></button>`;
 }
 // Make sure a package line has the rings and adapters its accessories need: one per accessory that uses it,
 // but never more than the number of lights (banks on the same light swap onto the same ring).
@@ -4062,111 +3995,96 @@ function pickLightSheet(onPick) {
     const b = e.target.closest('[data-lid]'); if (b) { close(); onPick(b.dataset.lid); }
   };
 }
-// Picks belong to one light. On another light, keep the ones that fit it (with its own rings) and drop the rest;
-// with no light, picks go to the package's own Accessories list without parts.
-function refitDraft(lid) {
-  const l = byId[lid], from = AX.dlid; AX.dlid = lid;
-  if (!AX.draft.length || from === lid) return;
-  if (!l) { AX.draft.forEach((d) => { d.via = []; }); return; }
-  const keep = AX.draft.filter((d) => coolWays(accById[d.aid], l).length);
-  const gone = AX.draft.length - keep.length;
-  keep.forEach((d) => { d.via = bestParts(accById[d.aid], l); });
-  AX.draft = keep;
-  if (gone) toast(`${gone} pick${gone === 1 ? " doesn't" : "s don't"} fit ${l.model} and ${gone === 1 ? 'was' : 'were'} removed`);
-}
 const axSetLight = (lid) => replaceHash(axHash(lid, AX.pid));
 function renderAccs(view, r) {
-  if ('flid' in AX && AX.flid !== r.lid) { AX.q = ''; AX.fit = []; AX.grp = []; AX.kind = []; AX.brand = []; AX.limit = 60; } // another light: filters start fresh
+  if ('flid' in AX && AX.flid !== r.lid) { AX.q = ''; AX.fit = []; AX.grp = []; AX.kind = []; AX.brand = []; AX.fav = false; AX.limit = 60; } // another light: filters start fresh
   AX.flid = r.lid;
   AX.lid = r.lid; AX.pid = r.pid; AX.cur = location.hash;
-  // Opened for a package: that package is the active one, so every button on the page means the same package.
   // Only on the way in: switching package from the header afterwards moves the page to that package (syncChrome).
   if (AX.pid && pkgById(AX.pid) && AX.pidSet !== AX.pid) { AX.pidSet = AX.pid; if (activePkg() !== pkgById(AX.pid)) setActivePkg(pkgById(AX.pid)); }
-  refitDraft(r.lid);
-  const l = byId[AX.lid], P = axPkg();
-  const dest = `<div class="axdest">Adds to ${l ? `<b>${esc(l.model)}</b> in ` : ''}${P ? `<b>${esc(fullTitle(P))}</b>` : 'a package you pick when saving'}${l ? '' : ' · <span class="faint">not assigned to a light</span>'}</div>`;
+  const l = byId[AX.lid], P = axPkg(), it = axItem();
   const AL = axListHtml();
-  // Opened for one light from another page (a package row, a quick look, the light's page): the same
-  // page, shown as a sheet that slides up over where you were. Swipe it down or go Back to return.
-  const modal = !!(AX.ret && l);
-  document.body.classList.toggle('axmodal', modal);
+  const scope = l
+    ? `<div class="axscopew"><button type="button" class="axscope" data-ax="pick" aria-haspopup="dialog" aria-label="Change light"><img src="${esc(imgOf(l.id))}" alt=""><span><small>For</small><b>${esc(l.model)}</b><small>${it ? `${it.qty}× in ${esc(pkgTitle(P))}` : P ? `Not in ${esc(pkgTitle(P))} yet` : 'No package picked'}</small></span><i aria-hidden="true">▾</i></button><button type="button" class="axscopex" data-ax="nolight" aria-label="Accessories not for a particular light">×</button></div>`
+    : `<div class="axscopew"><button type="button" class="axscope none" data-ax="pick" aria-haspopup="dialog"><span><small>For</small><b>Package extras</b><small>Not on a light · tap to pick a light</small></span><i aria-hidden="true">▾</i></button></div>`;
   view.innerHTML = `
-    ${l ? `<div class="pinhead lback">${modal ? '<div class="axgrab" aria-hidden="true"></div>' : ''}${backBtn()}</div><div class="axhero"><a class="axhi" href="#/light/${l.id}"><img src="${esc(imgOf(l.id))}" alt=""></a><div class="axht">
-        <div class="brand">${esc(l.brand)}</div><h1>${esc(l.model)}${lenTag(l)}</h1>
-        <div class="axmeta">${esc(fmtW(l.powerW))} ${esc(l.source)} · ${esc(FORM[l.form])}${l.mount.length ? ` · ${esc(l.mount.join(', '))}` : ''}</div>
-        <div class="axbtns"><button type="button" class="btn small ghost" data-ax="pick">Change light</button><div class="bigpk axpk" data-pkl="${l.id}">${pkCellHtml(l.id, 'Add to package')}</div><span class="axpkl">in <b>${esc(activePkg() ? pkgTitle(activePkg()) : 'package')}</b></span></div></div></div>
-    <div class="pinhead axhead">${dest}`
-      : `<div class="pinhead axhead">${backBtn()}<div class="axhero none"><div class="axht"><h1>Accessories</h1>${dest}
-        <div class="axbtns"><button type="button" class="btn small" data-ax="pick">Pick a light</button></div></div></div>`}
-    <div class="search axsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="axq" type="search" placeholder="Search softboxes, grids, brands, SKUs" autocomplete="off" enterkeyhint="search" value="${esc(AX.q)}"></div>
-    <div id="axfilt">${AL.filt}</div>
-    </div>
+    ${l ? `<div class="axtop">${backBtn()}${DONE_BTN}</div>` : ''}
+    <h1 class="axh1">Accessories</h1>
+    ${scope}
+    <p class="axhelp">Quantities are totals for the package. Changes save as you tap.</p>
+    <div class="pinhead axpin"><div class="axsrow"><div class="search axsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="axq" type="search" placeholder="Search softboxes, grids, brands, SKUs" autocomplete="off" enterkeyhint="search" value="${esc(AX.q)}"></div>
+      <button type="button" class="fbtn axfbtn" data-ax="filters" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filters <span class="countpill" id="axfcount"${axFilterCount() ? '' : ' hidden'}>${axFilterCount() || ''}</span></button></div></div>
+    <div class="axquick" id="axquick">${AL.quick}</div>
+    <div class="axcount" id="axcount">${AL.count}</div>
+    <div class="filters axfilters" id="axfilt" hidden>${AL.filt}</div>
     <div id="axlist">${AL.body}</div>
-    <div id="axtrayw">${axTrayHtml()}</div>`;
-  const refresh = (keepY = true) => { AX.pkSeen = activePkg()?.id || ''; const y = window.scrollY; const AL = axListHtml(); $('#axfilt').innerHTML = AL.filt; $('#axlist').innerHTML = AL.body; $('#axtrayw').innerHTML = axTrayHtml();
-    document.body.classList.toggle('has-axtray', !!$('#axtrayw').innerHTML); if (keepY) window.scrollTo(0, y); };
-  document.body.classList.toggle('has-axtray', !!$('#axtrayw').innerHTML);
+    <div id="axbarw">${axBarHtml()}</div>`;
+  document.body.classList.add('has-axtray');
+  const refresh = (keepY = true) => { AX.pkSeen = activePkg()?.id || ''; const y = window.scrollY; const AL = axListHtml();
+    $('#axquick').innerHTML = AL.quick; $('#axcount').innerHTML = AL.count; $('#axfilt').innerHTML = AL.filt; $('#axlist').innerHTML = AL.body; $('#axbarw').innerHTML = axBarHtml();
+    const fc2 = $('#axfcount'); if (fc2) { fc2.textContent = axFilterCount() || ''; fc2.hidden = !axFilterCount(); }
+    const sc = $('.axscope small:last-of-type'); if (sc && l) { const it2 = axItem(), P2 = axPkg(); sc.textContent = it2 ? `${it2.qty}× in ${pkgTitle(P2)}` : P2 ? `Not in ${pkgTitle(P2)} yet` : 'No package picked'; }
+    if (keepY) window.scrollTo(0, y); };
+  AX.pkSeen = activePkg()?.id || '';
   const q = $('#axq');
   q.oninput = () => { AX.q = q.value; AX.limit = 60; refresh(false); };
-  view.onchange = (e) => {
-    const t = e.target;
-    if (t.dataset.ax === 'heat') { AX.heat = t.checked; refresh(); }
-    else if (t.dataset.axvia) { const d = draftOf(t.dataset.axvia); if (d) { d.via = t.value ? t.value.split(',') : []; refresh(); } }
-  };
+  q.onkeydown = (e) => { if (e.key === 'Enter') q.blur(); };
   AX.refresh = () => refresh();
-  // Add-ons for an accessory just added here: same stepping as the tiles (the light's own list, or the package's).
-  const axAddons = (aid) => openAddonsSheet({ a: accById[aid], list: addonsFor(aid, l),
-    count: (x) => (l ? accCount(axItem(), x.id) : looseCount(axPkg(), x.id)),
-    step: (x, d) => { stepAccTo(x.id, AX.lid, d, AX.pid); refresh(); } });
-  if (modal) axSheetGesture(view, !(lastRouteKey || '').startsWith('#/accessories'));
+  // Add-ons for an accessory just added here: same stepping as the rows (the light's own list, or the package's).
+  const axAddons = (aid) => openAddonsSheet({ a: accById[aid], list: addonsFor(aid, l), count: (x) => axCount(x.id),
+    step: (x, d) => { stepAccTo(x.id, AX.lid, d, axPkg()?.id); refresh(); } });
+  // Filters: the panel over the list, as on the Lights page; the button at the bottom shows how many match.
+  const openFilters = () => {
+    const panel = $('#axfilt'), home = panel.parentNode, next = panel.nextSibling;
+    const el = document.createElement('div');
+    el.className = 'sheetwrap';
+    el.innerHTML = '<div class="sheet fsheet axfsheet" role="dialog" aria-label="Accessory filters"><div class="sheethead"><b>Filters</b><button class="xbtn" data-s="close" aria-label="Close">×</button></div></div>';
+    el.firstChild.appendChild(panel); panel.hidden = false;
+    document.body.appendChild(el);
+    requestAnimationFrame(() => el.classList.add('open'));
+    let done = false;
+    const close = () => { if (done) return; done = true; removeEventListener('hashchange', close); el.classList.remove('open');
+      setTimeout(() => { panel.hidden = true; if (home.isConnected) home.insertBefore(panel, next); el.remove(); }, 250); };
+    addEventListener('hashchange', close);
+    el.onclick = (e) => { if (e.target === el || e.target.closest('[data-s="close"], [data-ax="fdone"]')) { close(); return; } onAx(e); };
+  };
   // Keep the row you tapped at the same spot on screen while rows appear or go above it.
   const anchor = (b) => { const row = b.closest('[data-aid]'), sec = b.closest('[data-sec]'); if (!row || !sec) return null;
     return { sel: `[data-sec="${sec.dataset.sec}"] [data-aid="${row.dataset.aid}"]`, top: row.getBoundingClientRect().top }; };
   const hold = (A) => { if (!A) return; const n = $(A.sel); if (n) { const d = n.getBoundingClientRect().top - A.top; if (Math.abs(d) > 0.5) window.scrollBy(0, d); } };
-  view.onclick = (e) => {
+  const onAx = (e) => {
     const b = e.target.closest('[data-ax]'); if (!b || b.tagName === 'INPUT') return;
     const A = anchor(b); requestAnimationFrame(() => hold(A));
     const k = b.dataset.ax, aid = b.dataset.aid || b.closest('[data-aid]')?.dataset.aid;
     if (k === 'inc' || k === 'dec') {
       e.preventDefault();
-      const was = l ? accCount(axItem(), aid) : looseCount(axPkg(), aid);
-      const sec = b.closest('[data-sec]')?.dataset.sec; if (!b.closest('.axaddr') && sec && sec !== 'picked') AX.src[aid] = sec === 'fav' ? 'fav' : 'main';
-      if (!axPkg()) { chooseActivePkg(); return; }
-      stepAccTo(aid, AX.lid, k === 'inc' ? 1 : -1, AX.pid); // adds the ring / adapter it needs too
+      const P2 = axPkg(); if (!P2) { chooseActivePkg(); return; }
+      const was = axCount(aid);
+      stepAccTo(aid, AX.lid, k === 'inc' ? 1 : -1, P2.id); // adds the ring / adapter it needs too
       refresh();
-      if (k === 'inc' && !was && !b.closest('.addsheet') && !isAddon(accById[aid]) && addonsFor(aid, l).length) axAddons(aid); // first one: offer its add-ons
-    } else if (k === 'pinc' || k === 'pdec') { e.preventDefault(); stepAcc(AX.lid, aid, k === 'pinc' ? 1 : -1); refresh();
+      if (k === 'inc' && !was && !isAddon(accById[aid]) && addonsFor(aid, l).length) axAddons(aid); // first one: offer its add-ons
     } else if (k === 'size') { AX.famSel[b.dataset.fam] = aid; refresh(); }
     else if (k === 'chip') {
       const g = b.closest('[data-g]').dataset.g, arr = AX[g], v = b.dataset.v, i = arr.indexOf(v);
       if (i >= 0) arr.splice(i, 1); else arr.push(v);
       if (g === 'grp') AX.kind = AX.kind.filter((x) => AX.grp.includes(kindGroup(x))); // closing a group drops its kinds
       AX.limit = 60; refresh();
-    } else if (k === 'rm') {
-      const g = b.dataset.g; AX[g] = AX[g].filter((x) => x !== b.dataset.v);
+    } else if (k === 'favf') { AX.fav = !AX.fav; AX.limit = 60; refresh(); }
+    else if (k === 'rm') {
+      const g = b.dataset.g; if (g === 'fav') AX.fav = false; else AX[g] = AX[g].filter((x) => x !== b.dataset.v);
       if (g === 'grp') AX.kind = AX.kind.filter((x) => AX.grp.includes(kindGroup(x)));
       AX.limit = 60; refresh();
     } else if (k === 'rmq') { AX.q = ''; q.value = ''; AX.limit = 60; refresh(false);
-    } else if (k === 'clear') { AX.q = ''; q.value = ''; AX.fit = []; AX.grp = []; AX.kind = []; AX.brand = []; refresh(false); }
+    } else if (k === 'clear') { AX.q = ''; q.value = ''; AX.fit = []; AX.grp = []; AX.kind = []; AX.brand = []; AX.fav = false; refresh(false); }
     else if (k === 'more') { AX.limit += 120; refresh(); }
-    else if (k === 'bmore') { AX.brandsAll = !AX.brandsAll; refresh(); }
+    else if (k === 'filters') openFilters();
     else if (k === 'pick') pickLightSheet((lid) => axSetLight(lid)); // pick or change the light here, same package
-    else if (k === 'nolight') {
-      if (AX.draft.length) { toast(`Picks for ${l.model} cleared`); AX.draft = []; }
-      replaceHash(axHash('', AX.pid));
-    } else if (k === 'open') { AX.open = !AX.open; refresh(); }
+    else if (k === 'nolight') replaceHash(axHash('', AX.pid));
     else if (k === 'addtog') axAddons(aid);
-    else if (k === 'rmd') { tick(); AX.draft = AX.draft.filter((d) => d.aid !== aid); if (!AX.draft.length) AX.open = false; refresh(); }
-    else if (k === 'cancel') { if (AX.ret) axLeave(); else { AX.draft = []; AX.open = false; refresh(); } }
-    else if (k === 'save' || k === 'done') {
-      // Save puts the picks in the package and stays here; Done does the same (if anything is picked) and goes back.
-      const after = () => { if (k === 'done') axLeave(); else { AX.draft = []; AX.open = false; refresh(); } };
-      if (!draftCount()) { after(); return; }
-      const P2 = axPkg();
-      if (P2) { axCommit(P2); after(); return; }
-      openPkgPicker({ title: `Save ${draftCount()} accessor${draftCount() === 1 ? 'y' : 'ies'} to…`, onPick: (p) => { setActivePkg(p); axCommit(p); after(); } });
-    }
+    else if (k === 'pkpick') chooseActivePkg();
+    else if (k === 'onlight') { const P2 = axPkg(), it2 = axItem(); if (P2 && it2) openRowSheet(P2, it2, () => { touchPkg(P2); refresh(); }, { qty: true, noAdd: true }); }
   };
+  view.onclick = onAx;
 }
 
 /* ---------- global events ---------- */

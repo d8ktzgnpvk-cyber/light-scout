@@ -1254,17 +1254,6 @@ input:autofill { background: none; }
 
 /* ---------- Accessories tab ---------- */
 body.has-axtray { padding-bottom: calc(var(--tab-h) + var(--safe-b) + 84px); }
-.axhero { display: flex; gap: 14px; align-items: center; margin: 2px 0 10px; }
-.axhi { flex: none; width: 108px; aspect-ratio: 1; background: radial-gradient(circle at 50% 40%, var(--panel2), var(--panel) 72%); border: 1px solid var(--line); border-radius: 18px; display: flex; align-items: center; justify-content: center; padding: 8px; }
-.axhi img { max-width: 100%; max-height: 100%; object-fit: contain; }
-.axht { min-width: 0; flex: 1; }
-.axht .brand { color: var(--dim); text-transform: uppercase; letter-spacing: .08em; font-size: 12px; }
-.axht h1 { font-size: 22px; margin: 1px 0 3px; }
-.axmeta { color: var(--faint); font-size: 13px; line-height: 1.35; }
-.axbtns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
-.axhero.none .hint { margin: 2px 0 0; font-size: 13px; }
-.axdest { font-size: 13px; color: var(--dim); margin: 0 2px 10px; }
-.axdest b { color: var(--good); font-weight: 650; }
 .axsearch { margin-bottom: 8px; }
 .axrow { display: flex; align-items: center; gap: 8px; min-width: 0; max-width: 100%; margin-bottom: 4px; }
 .axrow.sub { padding-left: 76px; position: relative; }
@@ -1303,23 +1292,7 @@ body.has-axtray { padding-bottom: calc(var(--tab-h) + var(--safe-b) + 84px); }
 .axq .accstep.add { margin-left: 0; }
 .axq .accstep.add button:disabled { color: var(--faint); opacity: .5; }
 .axmore { width: 100%; margin-top: 12px; }
-.axtray { position: fixed; left: 8px; right: 8px; bottom: calc(var(--tab-h) + var(--safe-b) + 8px); z-index: 35; max-width: 760px; margin: 0 auto;
-  background: rgba(28, 28, 30, .97); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 10px 30px rgba(0, 0, 0, .5); overflow: hidden; }
-.axbar { display: flex; align-items: center; gap: 8px; padding: 8px; }
-.axsum { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; background: none; border: 0; color: var(--text); text-align: left; padding: 0; }
-.axsum .thumbs { display: flex; gap: 4px; flex: none; }
-.axsum .thumbs img { width: 36px; height: 36px; object-fit: contain; background: var(--panel2); border-radius: 8px; padding: 2px; }
-.axsum b { display: block; font-size: 14px; }
-.axsum small { display: block; font-size: 12px; color: var(--faint); }
 /* With picks waiting: an orange frame, glow and a soft fade behind so it reads as its own thing, not another card */
-.axtray.has { border: 2px solid var(--accent); background: #2a2418; box-shadow: 0 0 0 4px rgba(141, 99, 255, .16), 0 -18px 40px 10px rgba(10, 11, 13, .9), 0 10px 30px rgba(0, 0, 0, .6); }
-.axtray.has .axsum b { font-size: 17px; color: var(--accent); }
-.axtray.has .axunsaved { color: #f2d9a8; font-weight: 600; }
-.axtray.has .btn[data-ax="save"] { padding: 10px 20px; font-size: 15px; font-weight: 800; }
-.axsum > span:not(.thumbs) { min-width: 0; white-space: nowrap; }
-.axsum small { overflow: hidden; text-overflow: ellipsis; }
-@media (max-width: 619px) { .axsum .thumbs img:nth-child(n+3) { display: none; } .axtray .btn[data-ax="cancel"] { padding-inline: 10px; } }
-.axtray.bump { animation: axbump .35s ease-out; }
 @keyframes axbump { 40% { transform: scale(1.04); } }
 .axcar { font-style: normal; color: var(--accent); margin-left: auto; padding: 0 4px; }
 .axlines { max-height: 45vh; overflow-y: auto; padding: 8px 8px 0; border-bottom: 1px solid var(--line); }
@@ -1340,7 +1313,6 @@ body.has-axtray { padding-bottom: calc(var(--tab-h) + var(--safe-b) + 84px); }
 .accsum .accstrip img { width: 56px; height: 56px; object-fit: contain; background: var(--panel2); border-radius: 12px; padding: 4px; }
 .accsum .accinpkg { margin-top: 10px; }
 .accsum .accinpkg .k { font-size: 12px; color: var(--faint); margin-bottom: 6px; }
-.accsum .axgo { width: 100%; margin-top: 12px; }
 /* Package line: way into the tab, and what's missing */
 .pitem > .axadd { grid-column: 1 / -1; justify-self: start; }
 .pitem > .btn.ghost.axadd { background: none; border: 0; padding: 4px 0; color: var(--accent); font-weight: 650; }
@@ -1356,8 +1328,6 @@ body.has-axtray { padding-bottom: calc(var(--tab-h) + var(--safe-b) + 84px); }
 .accwarn .linkbtn { font-size: 13px; }
 @media (max-width: 619px) {
   .axgrid { grid-template-columns: 1fr; }
-  .axhi { width: 84px; }
-  .axht h1 { font-size: 19px; }
   .tabbar a { font-size: 10px; }
 }
 
@@ -1372,26 +1342,8 @@ body.has-axtray { padding-bottom: calc(var(--tab-h) + var(--safe-b) + 84px); }
 .axcount .active { display: inline-flex; flex-wrap: wrap; gap: 4px 10px; }
 
 /* Light page: way into the Accessories tab, under the package stepper */
-.heroacc { display: block; margin-top: 10px; padding: 4px 0; font-size: 15px; font-weight: 650; color: var(--accent); background: none; border: 0; cursor: pointer; }
-.heroacc:hover { text-decoration: underline; }
-.accsum .axgo { margin-top: 0; }
-.accsum .accinpkg + .axgo { margin-top: 12px; }
 
 /* Accessories tab: the light's own package stepper, and what's on the light */
-.axbtns { align-items: center; }
-.axbtns .axpk { display: inline-flex; flex: 0 0 auto; width: 132px; }
-.axbtns .axpk .pkcell { width: 100%; min-width: 0; height: 36px; }
-.axpkl { font-size: 12px; color: var(--faint); }
-.axpicked h3 { color: rgb(70, 200, 120); }
-.axplist { display: grid; gap: 6px; }
-.axpick { display: grid; grid-template-columns: 48px 1fr auto; gap: 10px; align-items: center; padding: 6px 8px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
-.axpick.new { border-color: rgba(48, 209, 88, .55); }
-.axpick img { width: 48px; height: 48px; object-fit: contain; background: var(--panel2); border-radius: 8px; padding: 3px; display: block; }
-.axpn { min-width: 0; }
-.axpn small { display: block; font-size: 11px; color: var(--faint); }
-.axpn b { display: block; font-size: 14px; line-height: 1.25; }
-.axptag { display: block; font-size: 12px; color: var(--dim); margin-top: 1px; }
-.axpick.new .axptag { color: rgb(70, 200, 120); }
 .accfit .accvia { color: var(--accent); font-weight: 600; }
 /* Project page: a small + right beside the "Packages" heading */
 .jpkhead { gap: 4px; }
@@ -1575,14 +1527,6 @@ body.gated #view { max-width: 420px; margin: 0 auto; padding-top: 6vh; }
 .vtitle .savebtn { flex: none; white-space: nowrap; }
 .pinhead .vpick { margin: 10px 0 0; }
 /* Accessories */
-.pinhead.axhead .axhero { margin-bottom: 6px; }
-.pinhead.axhead .axhero.none .axdest { margin: 2px 0 0; }
-.pinhead.axhead .axcount { margin-top: 6px; }
-.axpkl b { color: var(--text); font-weight: 650; }
-.axbtns .axpk { width: auto; min-width: 132px; }
-.axbtns .axpk .pkadd { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 14px; }
-.axbtns .axpk .pkadd .pkl { padding: 0; }
-.axbtns .axpk .pkadd .pkp { flex: none; }
 @media (max-width: 619px) {
   .pkgnamerow { flex-wrap: wrap; row-gap: 4px; padding-bottom: 6px; }
   .pkgnamerow .pkgname.big { flex: 1 1 100%; }
@@ -1597,8 +1541,6 @@ body.gated #view { max-width: 420px; margin: 0 auto; padding-top: 6vh; }
 /* Small confirmation, e.g. "Electro Storm CS15 added to Stage" */
 .toast.sm { font-size: 13px; padding: 6px 12px; max-width: calc(100vw - 32px); overflow: hidden; text-overflow: ellipsis; }
 /* Accessories with a light: the light's card scrolls away; the pinned part starts at "Adds to…" */
-.axhero + .pinhead.axhead { margin-top: 0; padding-top: 8px; }
-.pinhead.axhead > .axdest:first-child { margin-top: 0; }
 
 /* Compare tables split in two: pinned column heads + rows. Same fixed widths, so the columns line up. */
 .cmp.cmpfix { --c0: 120px; --cw: 170px; table-layout: fixed; min-width: 0; width: max(100%, calc(var(--c0) + var(--n) * var(--cw))); }
@@ -1686,7 +1628,6 @@ body.gated #view { max-width: 420px; margin: 0 auto; padding-top: 6vh; }
    the photo and Brightness scroll away under them. The hero wrappers dissolve so each sticky range is the whole page. */
 .pinhead.lback { padding: 12px 14px 0; border-bottom: 0; box-shadow: none; margin-bottom: 0; }
 .pinhead.lback .back { padding-bottom: 8px; }
-.lacts .heroacc { margin-top: 6px; }
 @media (max-width: 759px) {
   .hero, .hero-info { display: contents; }
   .hero-img { margin-bottom: 16px; }
@@ -1698,9 +1639,6 @@ body.gated #view { max-width: 420px; margin: 0 auto; padding-top: 6vh; }
 }
 @media (min-width: 760px) { .pinhead.lhead, .pinhead.lacts { position: static; margin: 0; padding: 0; background: none; border: 0; box-shadow: none; } }
 /* Light page Accessories box: package stepper on the left, + Accessories on the right */
-.accsum .axacts { margin-top: 0; flex-wrap: nowrap; }
-.accsum .accinpkg + .axacts { margin-top: 12px; }
-.accsum .axacts .axgo { width: auto; margin-top: 0; min-width: 0; }
 .pinhead.lback.solo { border-bottom: 1px solid var(--line); box-shadow: 0 8px 16px -12px rgba(0,0,0,.7); margin-bottom: 12px; }
 .modalhead .btn.small.donebtn { flex: none; min-height: 0; line-height: 1.2; padding: 3px 9px; font-size: 12px; font-weight: 650; border-radius: 8px; }
 .acctrow.prefrow { align-items: center; }
@@ -1720,7 +1658,6 @@ body.gated #view { max-width: 420px; margin: 0 auto; padding-top: 6vh; }
 .pkaddnew { display: block; width: 100%; margin-top: 4px; padding: 12px; border: 1px dashed var(--line); border-radius: 12px; background: none; color: var(--accent); font-size: 15px; font-weight: 650; text-align: center; }
 .pkaddnew:active { border-color: var(--accent); }
 .pkempty { margin: 2px 2px 10px; }
-.accsum #inpkgacc:not(:empty) + .axacts { margin-top: 12px; }
 /* Stacked pinned bars: each one reaches a few px up under the bar above, so rounding never leaves a see-through line */
 .pinhead:not(.nopin)::before { content: ""; position: absolute; left: 0; right: 0; top: -4px; height: 4px; background: var(--bg); pointer-events: none; }
 @media (min-width: 760px) { .pinhead.lhead::before, .pinhead.lacts::before { display: none; } }
@@ -1748,7 +1685,6 @@ body.gated #view { max-width: 420px; margin: 0 auto; padding-top: 6vh; }
 .axnl { display: flex; align-items: center; gap: 2px; min-width: 0; }
 .axnl .axn, .axnl b { min-width: 0; }
 .accrow .favbtn.mini { margin: 0 4px 0 -2px; }
-.axsec.axfavs h3 { color: #ff375f; }
 /* Accessories page: add-ons inside a tile once it's in the package */
 .axadds { grid-column: 1 / -1; margin-top: 0; border-top: 1px solid var(--line); padding: 6px 2px 0; }
 .axaddh { display: flex; align-items: center; gap: 6px; width: 100%; background: none; border: 0; padding: 2px 0; color: var(--accent); font-size: 13px; font-weight: 650; text-align: left; }
@@ -1761,24 +1697,8 @@ body.gated #view { max-width: 420px; margin: 0 auto; padding-top: 6vh; }
 .axaddn small { color: var(--faint); font-size: 11px; }
 .axaddr .accstep.sm button, .axaddr .pkstep.sm button { width: 26px; height: 26px; font-size: 15px; }
 .axaddr .pkstep.sm .num { min-width: 16px; font-size: 13px; }
-.axsum.static { flex: 1; display: flex; align-items: center; min-width: 0; background: none; border: 0; padding: 0; }
-.axsum.static > span { display: flex; flex-direction: column; min-width: 0; }
-.axsum.static small { color: var(--faint); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* "On <light>": what's already in the package sits on a green panel, the green showing between the rows */
-.axpicked .axplist { gap: 7px; padding: 8px; border-radius: 18px;
-  background: linear-gradient(180deg, rgba(48, 209, 88, .55), rgba(48, 209, 88, .42));
-  border: 1px solid rgba(48, 209, 88, .8); box-shadow: 0 0 0 3px rgba(48, 209, 88, .10), 0 6px 18px -10px rgba(48, 209, 88, .45); }
-.axpicked .axpick { background: var(--panel); border-color: rgba(0, 0, 0, .25); border-radius: 12px; box-shadow: 0 1px 2px rgba(0, 0, 0, .35); }
-.axpicked .axptag { color: rgb(110, 220, 150); font-weight: 600; }
-.axpicked h3::before { content: "✓ "; }
 /* An accessory and the add-ons / ring it came with: one block, each still with its own stepper */
-.axblock { display: flex; flex-direction: column; background: var(--panel); border-radius: 12px; box-shadow: 0 1px 2px rgba(0, 0, 0, .35); overflow: hidden; }
-.axpicked .axblock .axpick { border: 0; border-radius: 0; box-shadow: none; background: none; }
-.axblock .axpick + .axpick { border-top: 1px solid var(--line); }
-.axblock .axpick.kid { padding-left: 26px; position: relative; }
-.axblock .axpick.kid::before { content: ""; position: absolute; left: 12px; top: 0; bottom: 50%; width: 9px; border-left: 2px solid rgba(48, 209, 88, .55); border-bottom: 2px solid rgba(48, 209, 88, .55); border-bottom-left-radius: 6px; }
-.axblock .axpick.kid img { width: 38px; height: 38px; }
-.axblock .axpick.kid .axptag { color: var(--faint); font-weight: 500; }
 .accblock { display: flex; flex-direction: column; border-radius: 12px; background: var(--panel2); border: 1px solid var(--line); border-left: 3px solid var(--accent); overflow: hidden; }
 .accblock .accrow { border: 0; border-radius: 0; border-left: 0; background: none; }
 .accblock .accrow + .accrow { border-top: 1px solid var(--line); }
@@ -2020,7 +1940,6 @@ body.gated #view { max-width: 420px; margin: 0 auto; padding-top: 6vh; }
 }
 
 /* v278 Accessories for a light: the back link stays pinned, the search + filters sit right under it. */
-.pinhead.lback + .axhero + .pinhead.axhead { top: calc(var(--hdr-h, 56px) + var(--pin1-h, 0px)); z-index: 21; }
 
 /* ══════════════════════════════════════════════════════════════════════════
    Flighty-style skin (redesign). Presentation only: true black, borderless
@@ -2264,16 +2183,7 @@ div.ptable, table.ptable { border-color: transparent; }
 }
 
 /* Accessories for one light: the page shown as a sheet over where it was opened from */
-body.axmodal { background: #000; }
-body.axmodal #view { --bg: var(--panel); background: var(--panel); border-radius: 22px 22px 0 0; margin-top: 8px; min-height: calc(100dvh - var(--hdr-h, 56px) - 8px); box-shadow: 0 -12px 40px rgba(0, 0, 0, .5); position: relative; }
-body.axmodal .axgrab { width: 40px; height: 5px; border-radius: 3px; background: rgba(235, 235, 245, .35); margin: -4px auto 6px; position: relative; }
-body.axmodal .pinhead.lback { border-radius: 22px 22px 0 0; }
-body.axmodal .axgrab::after { content: ""; position: absolute; inset: -14px -60px; }
-body.axmodal .pinhead:not(.nopin)::before { background: var(--panel); }
-body.axmodal .axhero .axhi { background: var(--panel2); }
 /* Tray of unsaved picks: navy instead of the old amber-brown */
-.axtray.has { background: #2b1680; }
-.axtray.has .axunsaved { color: var(--sky); }
 
 /* ── Phase 4: package page ───────────────────────────────────────────────────────────── */
 /* Accessory count on each row; the list opens in place */
@@ -2323,7 +2233,6 @@ body.axmodal .axhero .axhi { background: var(--panel2); }
   .pinhead.lhead .ltype { display: inline-block; margin: 0 0 0 8px; vertical-align: middle; }
   .pinhead.lhead .sub { font-size: 13px; }
   .pinhead.lacts .actions { margin-top: 8px; }
-  .lacts .heroacc { margin-top: 2px; padding: 6px 0 2px; font-size: 14px; }
 }
 
 /* ── Phase 6: Projects, Compare, Account ─────────────────────────────────────────────── */
@@ -2357,8 +2266,6 @@ label.toggle input[type="checkbox"] { appearance: none; -webkit-appearance: none
 label.toggle input[type="checkbox"]::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 2px 4px rgba(0, 0, 0, .35); transition: transform .22s var(--spring); }
 label.toggle input[type="checkbox"]:checked { background: var(--good); }
 label.toggle input[type="checkbox"]:checked::after { transform: translateX(16px); }
-body.axmodal .pinhead.lback { cursor: grab; }
-body.axmodal .pinhead.lback:active { cursor: grabbing; }
 /* Source is the only row on the page now: the three chips share the width */
 @media (max-width: 759px) { .step1 .srcbar .chip { flex: 1 1 0; min-height: 48px; } .step1 { overflow-x: visible; } }
 @media (min-width: 760px) { .step1 { display: inline-block; padding: 8px; } .step1 .srcbar { padding-top: 0; grid-template-columns: repeat(3, 110px); } .step1 .srcbar .chip { justify-content: center; text-align: center; min-height: 40px; } }
@@ -2644,3 +2551,39 @@ body.axmodal .pinhead.lback:active { cursor: grabbing; }
 .sopt.phrow small { color: rgba(255, 255, 255, .78); }
 .sopt.phrow i { color: #fff; }
 .sopt.phrow:active { filter: brightness(1.2); }
+
+/* ── Accessories as a normal page (v304): scope chip, one pinned search + Filters row, slim rows, summary bar ── */
+.axtop { display: flex; justify-content: space-between; align-items: center; margin: 4px 0 6px; }
+.axh1 { font-size: 26px; font-weight: 800; margin: 2px 0 10px; }
+.axscopew { display: flex; gap: 8px; align-items: center; }
+.axscope { flex: 1; display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 14px; border: 0; border-radius: var(--r-md); background: var(--panel); color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.axscope img { width: 40px; height: 40px; object-fit: contain; border-radius: 10px; background: var(--panel2); }
+.axscope span { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.axscope b { font-size: 16px; } .axscope small { color: var(--dim); font-size: 12.5px; }
+.axscope > i { font-style: normal; color: var(--faint); }
+.axscopex { width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--panel); color: var(--dim); font-size: 20px; }
+.axhelp { margin: 8px 2px 10px; color: var(--faint); font-size: 12.5px; }
+.axpin { margin: 0 -14px 10px; padding: 8px 14px; }
+.axsrow { display: flex; gap: 8px; align-items: center; }
+.axsrow .axsearch { flex: 1; margin: 0; }
+.axfbtn { white-space: nowrap; min-height: 44px; }
+.axquick .axchips { display: flex; flex-wrap: nowrap; gap: 6px; overflow-x: auto; padding: 0 0 8px; scrollbar-width: none; }
+.axquick .chip { flex: none; }
+.axt.slim { grid-template-columns: 48px 1fr auto; padding: 8px 10px; }
+.axt.slim.noimg { grid-template-columns: 1fr auto; }
+.axt.slim .axi { width: 48px; height: 48px; }
+.axt.slim .axaddh { align-self: flex-start; margin-top: 4px; padding: 6px 0; border: 0; background: none; color: var(--accent); font: inherit; font-size: 13px; font-weight: 600; min-height: 32px; }
+.axfilters .foot { position: sticky; bottom: calc(-16px - var(--safe-b)); display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0 calc(14px + var(--safe-b)); background: var(--panel); }
+.axfilters .axchips { display: flex; flex-wrap: wrap; gap: 6px; }
+.axsumbar { position: fixed; left: 8px; right: 8px; bottom: calc(var(--tab-h) + var(--safe-b) + 8px); z-index: 35; max-width: 760px; margin: 0 auto; display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 8px 14px; border: 1px solid transparent; border-radius: 16px; color: #fff; font: inherit; text-align: left;
+  background: linear-gradient(120deg, #3b1d9e, #6a3cf0) padding-box, linear-gradient(120deg, var(--accent), #8fd8ff) border-box; box-shadow: 0 10px 30px rgba(0, 0, 0, .6); cursor: pointer; }
+.axsumbar.static { cursor: default; background: var(--panel2); border-color: var(--line); }
+.axsumbar.warn { background: linear-gradient(120deg, #5a3a0c, #6a3cf0) padding-box, linear-gradient(120deg, #ffb340, var(--accent)) border-box; }
+.axsumbar img { width: 40px; height: 40px; object-fit: contain; border-radius: 10px; background: rgba(0, 0, 0, .25); }
+.axsumbar span { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.axsumbar b { font-size: 15px; } .axsumbar small { color: rgba(255, 255, 255, .78); font-size: 12.5px; }
+.axsumbar > i { font-style: normal; font-size: 22px; }
+.rsqty { display: inline-flex; align-items: center; gap: 6px; }
+.axsumbar.static { min-height: 48px; padding: 6px 14px; } .axsumbar.static b { font-size: 14px; }
+.axsumbar small, .axsumbar b, .axscope b, .axscope small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sopt.accentry { display: flex; width: 100%; justify-content: space-between; align-items: center; text-align: left; } .accsum .sopt.accentry { margin-top: 8px; }
