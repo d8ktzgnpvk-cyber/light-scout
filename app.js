@@ -1371,7 +1371,7 @@ function quickLook(id) {
     <div class="actions qlacts"><div class="bigpk" data-pkl="${id}">${pkCellHtml(id, 'Add to package')}</div>
       <button class="btn ghost" data-act="cmp" data-id="${id}" data-ql-cmp>${cmpLabel()}</button></div>
     <div class="qlstats">
-      <div class="qlstat wide"><small>Output ${esc(at3())}</small><b class="num">${lx != null ? esc(fmtAt3(lx)) : '—'}</b>${bars(l.tier, false, true)}</div>
+      <div class="qlstat wide"><small>Output ${esc(at3())}</small><b class="num">${lx != null ? bigNum(fmtAt3(lx)) : '—'}</b>${bars(l.tier, false, true)}</div>
       <div class="qlstat"><small>Power</small><b class="num">${esc(fmtW(l.powerW))}</b><span class="faint" title="${ampsOf(l).toFixed(1)} A @ 120V">${l.battery ? 'Battery or AC' : `${ampsOf(l).toFixed(1)} A`}</span></div>
       <div class="qlstat"><small>Weight</small><b class="num">${w != null ? esc(fmtKg(w)) : '—'}</b><span class="faint">${l.boxKg ? `+ ${esc(fmtKg(l.boxKg))} box` : 'head'}</span></div>
       <div class="qlstat"><small>Color</small><b>${esc(cctShort(l))}</b><span class="faint">${esc(colorName(l))}</span></div>
@@ -1390,6 +1390,9 @@ function quickLook(id) {
     if (e.target.closest('[data-ql-cmp]')) setTimeout(() => { const b = el.querySelector('[data-ql-cmp]'); if (b) b.textContent = cmpLabel(); });
   });
 }
+
+// "11,196 fc" → big figure with the unit set smaller and dimmer (Flighty-style headline number).
+const bigNum = (txt) => esc(txt).replace(/\s+([^\s\d][^\s]*)$/, ' <span class="unit">$1</span>');
 
 function renderCatalog(view) {
   view.innerHTML = `
@@ -1669,7 +1672,7 @@ function renderDetail(view, { id }) {
         <div class="ltype">${esc(FORM[l.form])}</div>
         </div>
         <div class="qlstats hstats">
-          <div class="qlstat wide"><small>Output ${esc(at3())}</small><b class="num">${lux3(l) != null ? esc(fmtAt3(lux3(l))) : '—'}</b>${bars(l.tier, false, true)}</div>
+          <div class="qlstat wide"><small>Output ${esc(at3())}</small><b class="num">${lux3(l) != null ? bigNum(fmtAt3(lux3(l))) : '—'}</b>${bars(l.tier, false, true)}</div>
           <div class="qlstat"><small>Power</small><b class="num">${esc(fmtW(l.powerW))}</b><span class="faint" title="${ampsOf(l).toFixed(1)} A @ 120V">${l.battery ? 'Battery or AC' : `${ampsOf(l).toFixed(1)} A`}</span></div>
           <div class="qlstat"><small>Weight</small><b class="num">${weightKg(l) != null ? esc(fmtKg(weightKg(l))) : '—'}</b><span class="faint">${l.boxKg ? `+ ${esc(fmtKg(l.boxKg))} box` : 'head'}</span></div>
           <div class="qlstat"><small>Color</small><b>${esc(cctShort(l))}</b><span class="faint">${esc(colorName(l))}</span></div>
