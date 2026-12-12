@@ -2311,3 +2311,28 @@ body.axmodal .axhero .axhi { background: var(--panel2); }
 .vli .sopt { flex: 1; min-width: 0; text-decoration: none; }
 .vfoot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
 .linkbtn.danger { color: var(--bad); }
+
+/* ── Phase 5: Light page ─────────────────────────────────────────────────────────────── */
+.hstats { margin-top: 12px; }
+/* The stat strip shows the brightness bars; the brightness box keeps its words */
+.hero .tierbox .tierhd, .hero .tierbox > .tier { display: none; }
+.hero .tierbox { border: 0; background: var(--panel); }
+.hero .tierbox p:first-child, .hero .tierbox .tierhd + .bars + p { margin-top: 0; }
+/* Specs: first rows, the rest behind a toggle */
+.kv.kvmore { border-top: 1px solid var(--line); }
+.kv.kvmore[hidden] { display: none; }
+.kvtog { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; padding: 12px; border: 0; border-top: 1px solid var(--line); background: none; color: var(--sky); font: 600 14px/1 var(--font); }
+.kvtog i { font-style: normal; font-size: 17px; transform: rotate(90deg); transition: transform .2s var(--ease); }
+.kvtog.on i { transform: rotate(-90deg); }
+@media (max-width: 759px) {
+  /* Shorter photo so the name and numbers are on the first screen */
+  .hero { gap: 10px; }
+  .hero-img { aspect-ratio: 16 / 10; }
+  /* Compact pinned header: name and colour on one line block, smaller title */
+  .pinhead.lhead h1 { font-size: 26px; }
+  .pinhead.lhead .herotags { display: inline-flex; vertical-align: middle; }
+  .pinhead.lhead .ltype { display: inline-block; margin: 0 0 0 8px; vertical-align: middle; }
+  .pinhead.lhead .sub { font-size: 13px; }
+  .pinhead.lacts .actions { margin-top: 8px; }
+  .lacts .heroacc { margin-top: 2px; padding: 6px 0 2px; font-size: 14px; }
+}

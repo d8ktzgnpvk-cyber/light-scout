@@ -1341,7 +1341,7 @@ function quickLook(id) {
       <button class="btn ghost" data-act="cmp" data-id="${id}" data-ql-cmp>${cmpLabel()}</button></div>
     <div class="qlstats">
       <div class="qlstat wide"><small>Output ${esc(at3())}</small><b class="num">${lx != null ? esc(fmtAt3(lx)) : '—'}</b>${bars(l.tier, false, true)}</div>
-      <div class="qlstat"><small>Power</small><b class="num">${esc(fmtW(l.powerW))}</b><span class="faint">${l.battery ? 'Battery or AC' : `${ampsOf(l).toFixed(1)} A @ 120V`}</span></div>
+      <div class="qlstat"><small>Power</small><b class="num">${esc(fmtW(l.powerW))}</b><span class="faint" title="${ampsOf(l).toFixed(1)} A @ 120V">${l.battery ? 'Battery or AC' : `${ampsOf(l).toFixed(1)} A`}</span></div>
       <div class="qlstat"><small>Weight</small><b class="num">${w != null ? esc(fmtKg(w)) : '—'}</b><span class="faint">${l.boxKg ? `+ ${esc(fmtKg(l.boxKg))} box` : 'head'}</span></div>
       <div class="qlstat"><small>Color</small><b>${esc(cctShort(l))}</b><span class="faint">${esc(colorName(l))}</span></div>
     </div>
@@ -1579,6 +1579,9 @@ function moreHtml(id) {
   return `<details class="more"><summary>More</summary><div class="kv">${secs.map(([k, v]) => `<div class="k">${esc(k)}</div><div>${esc(v).replace(/\n/g, '<br>')}</div>`).join('')}</div></details>`;
 }
 
+// Specs on a light's page: the first few rows, the rest behind "All N specs" (stays open between lights).
+const SPEC_SHOWN = 5;
+let SPECS_OPEN = false;
 function renderDetail(view, { id }) {
   const l = byId[id];
   const t = TIERS[l.tier];
@@ -1635,6 +1638,12 @@ function renderDetail(view, { id }) {
         <div class="herotags">${tags(l)}</div>
         <div class="ltype">${esc(FORM[l.form])}</div>
         </div>
+        <div class="qlstats hstats">
+          <div class="qlstat wide"><small>Output ${esc(at3())}</small><b class="num">${lux3(l) != null ? esc(fmtAt3(lux3(l))) : '—'}</b>${bars(l.tier, false, true)}</div>
+          <div class="qlstat"><small>Power</small><b class="num">${esc(fmtW(l.powerW))}</b><span class="faint" title="${ampsOf(l).toFixed(1)} A @ 120V">${l.battery ? 'Battery or AC' : `${ampsOf(l).toFixed(1)} A`}</span></div>
+          <div class="qlstat"><small>Weight</small><b class="num">${weightKg(l) != null ? esc(fmtKg(weightKg(l))) : '—'}</b><span class="faint">${l.boxKg ? `+ ${esc(fmtKg(l.boxKg))} box` : 'head'}</span></div>
+          <div class="qlstat"><small>Color</small><b>${esc(cctShort(l))}</b><span class="faint">${esc(colorName(l))}</span></div>
+        </div>
         <div class="tierbox"><div class="tierhd">Brightness</div>${bars(l.tier, true)}<p><b style="color:var(--text)">${esc(t.eq)}.</b></p>${l.use ? `<p class="use">${esc(l.use)}</p>` : `<p>${esc(t.use)}</p>`}</div>
         <div class="pinhead lacts">
         <div class="actions">
@@ -1655,7 +1664,9 @@ function renderDetail(view, { id }) {
         : `<div class="note">${esc(l.brand)} doesn't publish a single photometric figure for this fixture in our dataset. ${l.brand === 'ARRI' ? 'Use the ARRI Photometric app for exact numbers.' : 'Check the manufacturer photometric chart.'} Brightness tier is based on power and source type.</div>`}
     </div></div>
 
-    <div class="section"><h2>Specs</h2><div class="box"><div class="kv">${kv.map(([k, v]) => `<div class="k">${k}</div><div>${v}</div>`).join('')}</div>
+    <div class="section"><h2>Specs</h2><div class="box"><div class="kv">${kv.slice(0, SPEC_SHOWN).map(([k, v]) => `<div class="k">${k}</div><div>${v}</div>`).join('')}</div>
+      ${kv.length > SPEC_SHOWN ? `<div class="kv kvmore"${SPECS_OPEN ? '' : ' hidden'}>${kv.slice(SPEC_SHOWN).map(([k, v]) => `<div class="k">${k}</div><div>${v}</div>`).join('')}</div>
+      <button type="button" class="kvtog${SPECS_OPEN ? ' on' : ''}" data-kvtog aria-expanded="${SPECS_OPEN}"><span>${SPECS_OPEN ? 'Fewer specs' : `All ${kv.length} specs`}</span><i aria-hidden="true">›</i></button>` : ''}
       ${l.notes ? `<div class="note">${esc(l.notes)}</div>` : ''}
       ${(l.approx || []).length ? `<div class="note"><span class="approx">≈</span> Approximate — not in the manufacturer's spec sheet.</div>` : ''}
       <div id="moreslot" data-id="${l.id}">${moreHtml(l.id)}</div>
@@ -1692,6 +1703,12 @@ function renderDetail(view, { id }) {
     sw.querySelectorAll('[data-src]').forEach((x) => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-selected', on); });
     view.querySelectorAll('.cmpset').forEach((x) => { x.hidden = x.dataset.src !== b.dataset.src; });
   });
+  const kt = view.querySelector('[data-kvtog]');
+  if (kt) kt.onclick = () => {
+    SPECS_OPEN = !SPECS_OPEN; view.querySelector('.kvmore').hidden = !SPECS_OPEN;
+    kt.classList.toggle('on', SPECS_OPEN); kt.setAttribute('aria-expanded', SPECS_OPEN);
+    kt.querySelector('span').textContent = SPECS_OPEN ? 'Fewer specs' : `All ${kv.length} specs`;
+  };
   bindExpo(view, () => { const y = window.scrollY; renderDetail(view, { id }); window.scrollTo(0, y); });
 }
 
