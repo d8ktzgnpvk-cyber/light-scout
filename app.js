@@ -578,17 +578,24 @@ function logShare(p, how) {
 // Mouse wheel / trackpad version of "swipe it down": scrolling up while already at the top pulls the
 // panel down after your fingers, and past a threshold lets it go. The scroll must start at the top
 // (a fling that only reaches the top on its way up never closes anything).
+const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Scroll distance that lets a panel go: a deliberate pull, not one reflex trackpad flick.
+const WHEEL_CLOSE = 400;
 function wheelPull(target, { atTop, pull, release }) {
-  let acc = 0, live = false, last = 0, idle = 0;
+  let acc = 0, live = false, last = 0, idle = 0, prev = 0, shrink = 0;
   target.addEventListener('wheel', (e) => {
+    if (e.ctrlKey) return; // pinch-zoom, not a scroll
+    const d = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1); // lines / pages → px
     const now = Date.now(), fresh = now - last > 250; last = now;
-    if (fresh) { live = e.deltaY < 0 && atTop(e); acc = 0; }
-    if (!live || e.deltaY > 0) { if (acc) { acc = 0; pull(0); } live = live && e.deltaY <= 0; return; }
+    if (fresh) { live = d < 0 && atTop(e); acc = 0; prev = 0; shrink = 0; }
+    if (!live || d > 0) { if (acc) { acc = 0; pull(0, false); } live = live && d <= 0; return; }
     e.preventDefault();
-    acc += -e.deltaY;
-    pull(Math.min(acc, 400) * 0.6);
+    // Trackpad momentum: steps that keep getting smaller are the glide after the fingers lift; they don't count.
+    const m = -d; shrink = prev && m < prev ? shrink + 1 : 0; prev = m;
+    if (shrink < 3) acc += m;
+    pull(Math.min(acc, 600) * 0.6, acc >= WHEEL_CLOSE);
     clearTimeout(idle);
-    idle = setTimeout(() => { const a = acc; acc = 0; live = false; release(a); }, 160);
+    idle = setTimeout(() => { const a = acc; acc = 0; live = false; release(a, a >= WHEEL_CLOSE); }, 160);
   }, { passive: false });
 }
 
@@ -602,10 +609,14 @@ const Sheets = (() => {
   const stack = [];
   let seq = 0;
   const top = () => stack[stack.length - 1];
+  // While a sheet is up, the page behind it is out of reach for the keyboard and screen readers.
+  const setInert = (on) => ['#view', '.topbar', '.tabbar', '#tray'].forEach((q) => document.querySelectorAll(q).forEach((n) => { n.inert = on; }));
   const dismiss = (s) => { if (s && s.el.isConnected && s.el.classList.contains('open')) s.el.click(); };
   function closed(s) {
     const i = stack.indexOf(s); if (i < 0) return;
     stack.splice(i, 1);
+    if (!stack.length) setInert(false);
+    if (s.ret?.isConnected && !top()) s.ret.focus({ preventScroll: true });
     // Still on this sheet's own history entry (nothing navigated meanwhile): step back off it quietly.
     // Wait a tick first: a choice in the sheet may be about to move to another page, and then the
     // sheet's entry is simply left behind instead of being stepped back over (which would undo the move).
@@ -685,22 +696,35 @@ const Sheets = (() => {
     sheet.addEventListener('wheel', (e) => { if (s.pos > 0 && e.deltaY > 0) { e.preventDefault(); setPos(s, 0); } }, { passive: false });
     // Scrolling up at the top: a full-height sheet with a half stop drops to it; otherwise the sheet
     // follows the scroll down and closes past about 120px.
+    // Not on the centred desktop panel: there is nothing to pull down there.
     wheelPull(sheet, {
-      atTop: (e) => !(scroller(e.target)?.scrollTop > 0) && !(sheet.scrollTop > 0),
-      pull: (px) => { sheet.style.transition = 'none'; sheet.style.transform = `translateY(${(s.pos || 0) + px}px)`; },
-      release: (a) => {
+      atTop: (e) => innerWidth < 760 && !(scroller(e.target)?.scrollTop > 0) && !(sheet.scrollTop > 0),
+      pull: (px) => {
+        sheet.style.transition = 'none'; sheet.style.transform = `translateY(${(s.pos || 0) + px}px)`;
+        s.el.style.background = px ? `rgba(0,0,0,${Math.max(.15, .6 - px / 600)})` : '';
+      },
+      release: (a, far) => {
+        s.el.style.background = '';
         if (s.half && !s.pos && a > 60) setPos(s, s.half);
-        else if (a * 0.6 > 120) { setPos(s, sheet.offsetHeight + 40); dismiss(s); }
+        else if (far) { setPos(s, sheet.offsetHeight + 40); dismiss(s); }
         else setPos(s, s.pos || 0);
       },
     });
+    // Moving into a part-way sheet with the keyboard opens it fully, so the focused control is on screen.
+    sheet.addEventListener('focusin', (e) => { if (s.pos > 0 && e.target !== sheet) setPos(s, 0); });
     // A tap on the handle of a part-way sheet opens it fully.
     sheet.addEventListener('click', (e) => { if (s.pos > 0 && e.clientY - sheet.getBoundingClientRect().top < 28) setPos(s, 0); });
   }
   function adopt(el) {
     if (el._sheet) return;
-    const s = el._sheet = { el, id: ++seq, popping: false };
+    const s = el._sheet = { el, id: ++seq, popping: false, ret: document.activeElement };
     stack.push(s);
+    setInert(true);
+    const sh = el.querySelector('.sheet');
+    if (sh) {
+      sh.setAttribute('aria-modal', 'true'); sh.tabIndex = -1;
+      requestAnimationFrame(() => { if (el.isConnected && !sh.contains(document.activeElement)) sh.focus({ preventScroll: true }); });
+    }
     if (!el.classList.contains('pop')) drag(s);
     history.pushState({ ...(history.state || {}), lsSheet: s.id }, '', location.href);
     // Closed by its own buttons: its 'open' class goes first, then it is removed.
@@ -771,7 +795,6 @@ function askConfirm({ title, body = '', ok = 'OK', danger = false }) {
       if (e.target.closest('[data-s="ok"]')) return close(true);
       if (e.target === el || e.target.closest('[data-s="close"]')) close(false);
     };
-    el.onkeydown = (e) => { if (e.key === 'Escape') close(false); };
   });
 }
 const confirmDelPkg = (p) => askConfirm({ title: `Delete "${pkgTitle(p)}"?`, body: "This deletes the package and its version history. It can't be undone.", ok: 'Delete', danger: true });
@@ -1101,7 +1124,8 @@ function syncChrome() {
     const on = CMP.includes(c.dataset.id);
     c.classList.toggle('sel', on);
     const b = c.querySelector('[data-act="cmp"]');
-    if (b) { b.classList.toggle('on', on); b.textContent = on ? '✓ Compare' : 'Compare'; }
+    if (b?.classList.contains('card-tick')) b.setAttribute('aria-pressed', on);
+    else if (b) { b.classList.toggle('on', on); b.textContent = on ? '✓ Compare' : 'Compare'; }
     const pc = c.querySelector('.pkcell');
     if (pc) { const h = pkCellHtml(c.dataset.id); if (pc.outerHTML.replace(/\s+/g, ' ') !== h.replace(/\s+/g, ' ')) pc.outerHTML = h; }
     const ap = c.querySelector('.accpanel');
@@ -1343,12 +1367,13 @@ function outShort(l) {
 function card(l) {
   const o = outShort(l);
   return `<article class="card slim" data-id="${l.id}">
-    <span class="card-tick">✓</span>
+    <button type="button" class="card-tick" data-act="cmp" data-id="${l.id}" aria-label="Compare" aria-pressed="${CMP.includes(l.id)}"><span aria-hidden="true">✓</span></button>
     <a class="card-img" href="#/light/${l.id}" data-ql="${l.id}"><img loading="lazy" src="${esc(imgOf(l.id))}" alt=""></a>
     <a class="card-body" href="#/light/${l.id}" data-ql="${l.id}">
       <span class="brand">${esc(l.brand)}</span>
       <span class="model">${esc(l.model)}${lenTag(l)}</span>
-      <span class="cline">${tags(l)}${o ? `<span class="cout num" title="${esc(`${o} ${at3()}`)}">${o}</span>` : ''}</span>
+      <span class="cline">${tags(l)}</span>
+      ${o ? `<span class="cout num" aria-label="${esc(`Output ${o} ${at3()}`)}">${bigNum(o)} <small>${esc(at3())}</small></span>` : ''}
     </a>
     <div class="card-actions one">${pkCellHtml(l.id)}</div>
   </article>`;
@@ -1376,7 +1401,7 @@ function quickLook(id) {
       <div class="qlstat"><small>Weight</small><b class="num">${w != null ? esc(fmtKg(w)) : '—'}</b><span class="faint">${l.boxKg ? `+ ${esc(fmtKg(l.boxKg))} box` : 'head'}</span></div>
       <div class="qlstat"><small>Color</small><b>${esc(cctShort(l))}</b><span class="faint">${esc(colorName(l))}</span></div>
     </div>
-    <div class="qllinks">${compatAccs(l).length ? `<button type="button" class="sopt" data-act="accgo" data-id="${id}"><span><b>Accessories</b><small>${compatAccs(l).length} that fit</small></span><i>›</i></button>` : ''}
+    <div class="qllinks">${compatAccs(l).length ? `<button type="button" class="sopt" data-act="accgo" data-id="${id}"><span><b>Accessories</b><small>${compatAccs(l).length} that fit</small></span><i>›</i></button>` : accPanelHtml(l)}
       <a class="sopt" href="#/light/${id}"><span><b>Full details</b><small>Photometrics, specs, closest matches</small></span><i>›</i></a></div>
   </div>`;
   document.body.appendChild(el);
@@ -2589,7 +2614,9 @@ function openVersions(P, rerender) {
   let done = false;
   const close = () => { if (done) return; done = true; removeEventListener('hashchange', close); el.classList.remove('open'); setTimeout(() => el.remove(), 250); };
   addEventListener('hashchange', close);
-  const redraw = () => { const y = window.scrollY; rerender(); window.scrollTo(0, y); if (!P.versions.length) return close(); el.innerHTML = body(); el.classList.add('open'); };
+  const redraw = () => { const y = window.scrollY; rerender(); window.scrollTo(0, y); if (!P.versions.length) return close();
+    // Swap the contents only: the .sheet itself carries the drag and scroll handling.
+    const t = document.createElement('div'); t.innerHTML = body(); el.firstElementChild.replaceChildren(...t.firstElementChild.childNodes); el.classList.add('open'); };
   el.onclick = async (e) => {
     if (e.target === el || e.target.closest('[data-s="close"]')) return close();
     if (e.target.closest('[data-vcmpx]')) { pickCompare(P, P.versions[P.versions.length - 1].n); return; }
@@ -3620,11 +3647,12 @@ function axSheetGesture(view, enter) {
   if (!view._wheelPull) { // once per page element; it only acts while the accessories sheet is showing
     view._wheelPull = true;
     wheelPull(view, {
-      atTop: () => document.body.classList.contains('axmodal') && window.scrollY <= 0,
+      // Not while the add-ons sheet is up: scrolling there belongs to its list.
+      atTop: (e) => document.body.classList.contains('axmodal') && !document.body.classList.contains('axsheet-open') && !e.target.closest('.axsheet') && window.scrollY <= 0,
       pull: (px) => { view.style.transition = 'none'; view.style.transform = px ? `translateY(${px}px)` : ''; },
-      release: (a) => {
+      release: (a, far) => {
         view.style.transition = 'transform .25s cubic-bezier(.2,.8,.2,1)';
-        if (a * 0.6 > 120) { view.style.transform = 'translateY(100vh)'; setTimeout(() => $('[data-act="back"]', view)?.click(), 180); }
+        if (far) { view.style.transform = 'translateY(100vh)'; setTimeout(() => $('[data-act="back"]', view)?.click(), 180); }
         else view.style.transform = '';
       },
     });

@@ -7,7 +7,7 @@
   --line: rgba(235, 235, 245, .1);
   --text: #ffffff;
   --dim: rgba(235, 235, 245, .64);
-  --faint: rgba(235, 235, 245, .38);
+  --faint: rgba(235, 235, 245, .52);
   --accent: #8d63ff;
   --accent-ink: #ffffff;
   --sky: #b9a3ff;
@@ -2046,7 +2046,7 @@ body.gated #view { max-width: 420px; margin: 0 auto; padding-top: 6vh; }
 .logo { font-weight: 800; letter-spacing: -.02em; font-size: 18px; }
 .logo-dot { background: radial-gradient(circle at 35% 35%, #fff4d6, var(--accent) 55%, #b35f00); box-shadow: 0 0 14px rgba(141, 99, 255, .6); }
 .tabbar { background: rgba(10, 10, 12, .84); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-top: .5px solid var(--line); }
-.tabbar a { font-size: 10.5px; font-weight: 600; letter-spacing: .01em; color: rgba(235, 235, 245, .45); transition: color .2s; }
+.tabbar a { font-size: 11px; font-weight: 600; letter-spacing: .01em; color: rgba(235, 235, 245, .6); transition: color .2s; }
 .tabbar a svg { transition: transform .25s var(--spring); }
 .tabbar a.on svg { transform: translateY(-1px) scale(1.06); }
 .tabbar a.on { color: var(--accent); }
@@ -2060,7 +2060,7 @@ body.gated #view { max-width: 420px; margin: 0 auto; padding-top: 6vh; }
 .hero h1 { font-size: 30px; font-weight: 800; letter-spacing: -.025em; line-height: 1.08; }
 .pkgname, .pkgname.static, .vpk { font-weight: 800; letter-spacing: -.02em; }
 .section > h2, .jinfo h2, .vhead h2, .fgroup h4, .tierhd, .pklabel, .sentlog h3, .shgrp h4, .dgh {
-  font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--faint);
+  font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--dim);
 }
 .brand, .card .brand, .hero .brand { font-weight: 600; letter-spacing: .08em; color: var(--faint); }
 
@@ -2186,8 +2186,10 @@ body.gated #view { max-width: 420px; margin: 0 auto; padding-top: 6vh; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 @media (prefers-reduced-motion: reduce) {
-  .btn, .chip, .card, .stepper button, .toast, .tabbar a svg { transition: none; }
-  .btn:active, .chip:active, .card:active { transform: none; }
+  /* Everything that slides, springs or scales: sheets, switches, presses, chevrons, inline JS transitions */
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+  :active, .tabbar a.on svg { transform: none !important; }
+  .btn:active, .chip:active, .sopt:active, .iconbtn:active, .card:active { filter: brightness(1.15); }
 }
 
 /* Light page "Add to package +": keep the label clear of its + (the + stays where the stepper's + appears) */
@@ -2375,7 +2377,7 @@ body.axmodal .pinhead.lback:active { cursor: grabbing; }
 @media (min-width: 760px) { .step1 { display: inline-block; padding: 8px; } .step1 .srcbar { padding-top: 0; grid-template-columns: repeat(3, 110px); } .step1 .srcbar .chip { justify-content: center; text-align: center; min-height: 40px; } }
 
 /* ── Flighty "passport" look (v291): violet gradient hero cards, big white figures, dimmed units ── */
-:root { --violet-hi: #5b2bff; --violet: #3a14c4; --violet-lo: #1c0a6b; --lav: #c4b5ff; }
+:root { --violet-hi: #5b2bff; --violet: #3a14c4; --violet-lo: #1c0a6b; --lav: #e0d8ff; }
 .qlstat.wide {
   position: relative; overflow: hidden; padding: 14px 16px 16px; border-radius: 20px;
   background: radial-gradient(120% 140% at 100% 0%, rgba(160, 120, 255, .35), transparent 55%),
@@ -2435,3 +2437,42 @@ body.axmodal .pinhead.lback:active { cursor: grabbing; }
   .psc span { font-size: 10.5px; }
 }
 .psc span { white-space: normal; overflow: visible; line-height: 1.25; }
+
+/* ── EGM review fixes (v294): readable small text, legible fills, 44pt targets, card output and compare ── */
+:root { --accent-fill: #7c52ff; } /* text-carrying violet fills: white on it reads at about 4.7:1 */
+/* Passport card labels and units: brighter, nothing under 11px */
+.qlstat.wide { background: radial-gradient(120% 140% at 100% 0%, rgba(160, 120, 255, .2), transparent 55%), linear-gradient(155deg, var(--violet-hi) 0%, var(--violet) 48%, var(--violet-lo) 100%); }
+.pcard:has(.psum) { background: radial-gradient(120% 120% at 100% 0%, rgba(160, 120, 255, .2), transparent 55%), linear-gradient(160deg, var(--violet-hi) 0%, var(--violet) 50%, var(--violet-lo) 100%); }
+.psc small { font-size: 11px; }
+.psc span, .pssplit { color: rgba(255, 255, 255, .8); }
+.psc span { font-size: 12px; }
+.qlstat.wide b .unit, .psbig .unit, .psc b .unit { color: rgba(255, 255, 255, .75); }
+@media (max-width: 480px) { .psc span { font-size: 11px; } .psc small { letter-spacing: .08em; } }
+/* Fills that carry white text */
+.btn:not(.ghost):not(.danger) { background: linear-gradient(180deg, #7f56ff, #6a3df0); }
+.chip.on, .countpill, .fbtn .countpill, .fbtn.on, .btn.savebtn, .bigpk .pkadd, .badge, .sic, .addplus, .axtag.addon, .card-tick[aria-pressed="true"] span { background: var(--accent-fill); border-color: var(--accent-fill); }
+.tag.full, .chip.tc.full { background: linear-gradient(90deg, #7a1f33, #7a5a12, #1f6a3a, #1c4f86, #5a2a8a); text-shadow: none; }
+.seg button.on { background: var(--accent-fill); color: #fff; font-weight: 700; }
+.chip.tc.on { box-shadow: 0 0 0 2px var(--accent), 0 0 16px rgba(141, 99, 255, .25); }
+.chip.tc.led.on { background: rgba(48, 209, 88, .38); }
+.chip.tc.hmi.on { background: rgba(100, 210, 255, .36); }
+.chip.tc.tung.on { background: rgba(255, 159, 10, .4); }
+.chip.tc.on::before { content: "✓ "; font-weight: 800; }
+/* Slim card: output on its own line, big, with its distance; compare toggle always there */
+.card.slim .cout { display: block; margin: 4px 0 0; font-family: var(--font-round); font-size: 18px; font-weight: 800; color: var(--glow); letter-spacing: -.01em; line-height: 1.1; }
+.card.slim .cout .unit { font-size: 13px; font-weight: 600; color: rgba(255, 210, 63, .75); }
+.card.slim .cout small { font-family: var(--font); font-size: 12px; font-weight: 500; color: var(--faint); }
+.card .card-tick { display: grid; place-items: center; position: absolute; top: 0; left: 0; right: auto; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 0; background: none; color: #fff; z-index: 2; cursor: pointer; }
+.card .card-tick span { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; font-size: 13px; font-weight: 800; color: transparent; background: rgba(0, 0, 0, .45); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .7); }
+.card .card-tick[aria-pressed="true"] span { color: #fff; box-shadow: none; }
+/* Note button in the quick look (lights with no accessories) */
+.qllinks .accpanel.none { background: var(--panel2); border-radius: var(--r-md); }
+.qllinks .accpanel.none .acctoggle { min-height: 48px; color: var(--sky); font-size: 15px; font-weight: 600; }
+/* 44pt tap targets: the hit area grows, the look stays */
+.sheethead .xbtn, .qlhbtns .xbtn { min-width: 44px; min-height: 44px; display: inline-grid; place-items: center; color: var(--dim); }
+.card-actions .pkstep button, .card-actions .pkadd, .accstep button { min-height: 44px; }
+.acccount, .afilter, .seg.mini button, .vselbtn, .donebtn { position: relative; }
+.acccount::after, .afilter::after, .seg.mini button::after, .vselbtn::after, .donebtn::after { content: ""; position: absolute; inset: -12px -4px; }
+/* Desktop: sheets are centred panels, so no drag handle */
+@media (min-width: 760px) { .sheetwrap:not(.pop) .sheet::before { content: none; } }
+.sheet:focus { outline: none; }
