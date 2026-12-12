@@ -235,6 +235,14 @@ function outTag(l) {
   const txt = `${num} ${fc() ? 'fc' : 'lux'}`;
   return `<span class="tag out" style="background:hsl(0 0% ${L}%);color:${L > 55 ? '#111' : '#eee'}" title="${esc(`${txt} ${at3()} · ${stdPhoto(l).c}`)}">${txt}</span>`;
 }
+// How a full-colour light makes its colour (its LED engine), short enough for the Color tile.
+function colorTech(l) {
+  if (l.color !== 'fullcolor' || !l.engine) return '';
+  // Drop colour lists in brackets or after a colon; add the channel count only to brand names that don't say it.
+  const e = l.engine.replace(/\s*\([^)]*\)/g, '').replace(/:.*$/, '').trim(), code = emitter(l);
+  return /RGB|color|CMY|white/i.test(e) || code === 'RGB+' || e.toUpperCase().includes(code) ? e : `${code} · ${e}`;
+}
+const colorTile = (l) => `<div class="qlstat ccol ${colCls(l)}"${l.engine ? ` title="${esc(l.engine)}"` : ''}><small>Color</small><b>${esc(cctShort(l))}</b><span class="faint">${esc(colorName(l))}</span>${colorTech(l) ? `<span class="ctech">${esc(colorTech(l))}</span>` : ''}</div>`;
 // The colour-tag class for a light (daylight, tungsten, bi-colour, full colour, fixed white), for tiles too.
 const colCls = (l) => ({ daylight: 'day', tungsten: 't32', bicolor: 'bi', fullcolor: 'full', fixedwhite: 'wht' }[l.cctOpts ? 'fixedwhite' : l.color] || '');
 function tags(l) {
@@ -1404,8 +1412,8 @@ function quickLook(id) {
     <div class="qlstats">
       <div class="qlstat wide"><small>Output ${esc(at3())}</small><b class="num">${lx != null ? bigNum(fmtAt3(lx)) : '—'}</b>${bars(l.tier, false, true)}</div>
       <div class="qlstat"><small>Power</small><b class="num">${esc(fmtW(l.powerW))}</b><span class="faint" title="${ampsOf(l).toFixed(1)} A @ 120V">${l.battery ? 'Battery or AC' : `${ampsOf(l).toFixed(1)} A`}</span></div>
+      ${colorTile(l)}
       <div class="qlstat"><small>Weight</small><b class="num">${w != null ? esc(fmtKg(w)) : '—'}</b><span class="faint">${l.boxKg ? `+ ${esc(fmtKg(l.boxKg))} box` : 'head'}</span></div>
-      <div class="qlstat ccol ${colCls(l)}"><small>Color</small><b>${esc(cctShort(l))}</b><span class="faint">${esc(colorName(l))}</span></div>
     </div>
     <div class="qllinks">${compatAccs(l).length ? `<button type="button" class="sopt" data-act="accgo" data-id="${id}"><span><b>Accessories</b><small>${compatAccs(l).length} that fit</small></span><i>›</i></button>` : accPanelHtml(l)}
       <a class="sopt" href="#/light/${id}"><span><b>Full details</b><small>Photometrics, specs, closest matches</small></span><i>›</i></a></div>
@@ -1739,8 +1747,8 @@ function renderDetail(view, { id }) {
         <div class="qlstats hstats">
           <div class="qlstat wide"><small>Output ${esc(at3())}</small><b class="num">${lux3(l) != null ? bigNum(fmtAt3(lux3(l))) : '—'}</b>${bars(l.tier, false, true)}</div>
           <div class="qlstat"><small>Power</small><b class="num">${esc(fmtW(l.powerW))}</b><span class="faint" title="${ampsOf(l).toFixed(1)} A @ 120V">${l.battery ? 'Battery or AC' : `${ampsOf(l).toFixed(1)} A`}</span></div>
+          ${colorTile(l)}
           <div class="qlstat"><small>Weight</small><b class="num">${weightKg(l) != null ? esc(fmtKg(weightKg(l))) : '—'}</b><span class="faint">${l.boxKg ? `+ ${esc(fmtKg(l.boxKg))} box` : 'head'}</span></div>
-          <div class="qlstat ccol ${colCls(l)}"><small>Color</small><b>${esc(cctShort(l))}</b><span class="faint">${esc(colorName(l))}</span></div>
         </div>
         <div class="tierbox"><div class="tierhd">Brightness</div>${bars(l.tier, true)}<p><b style="color:var(--text)">${esc(t.eq)}.</b></p>${l.use ? `<p class="use">${esc(l.use)}</p>` : `<p>${esc(t.use)}</p>`}</div>
         <div class="pinhead lacts">
