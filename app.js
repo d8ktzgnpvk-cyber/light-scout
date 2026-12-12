@@ -2587,7 +2587,7 @@ function pkCardHtml(p) {
   const dirty = isDirty(p), mine = lv && !dirty ? sentOf(p, lv.n).pop() : null;
   const ver = lv ? (dirty ? `v${lv.n} + edits` : `v${lv.n}`) : dirty ? 'Not saved' : 'v1';
   const sentPill = mine ? `<span class="pkpill ok">✓ Sent ${esc(shortDate(mine.at))}</span>`
-    : sent ? `<span class="pkpill">v${sent.v} sent ${esc(shortDate(sent.at))}</span>` : '<span class="pkpill">Not sent</span>';
+    : sent ? `<span class="pkpill ok">✓ v${sent.v} sent ${esc(shortDate(sent.at))}</span>` : '<span class="pkpill">Not sent</span>';
   const kw = T.acW ? bigNum(fmtW(T.acW)) : '';
   return `<div class="pkcard v2" data-pid="${p.id}">
     <a class="pkmain" href="#/package/${p.id}">
