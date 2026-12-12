@@ -334,7 +334,8 @@ function fitList(l) {
     const tier = ways[0].parts.length ? 3 : accTier(a, l);
     out.push({ a, tier, ways, hot: ways.every((w) => w.hot) ? ways[0].hot : '', i });
   });
-  const rank = (f) => f.tier * 1000 + (f.a.disc ? 100 : 0) + ACC_CATS.indexOf(accCat(f.a));
+  // Within each fit level, the light maker's own accessories come first.
+  const rank = (f) => f.tier * 1000 + (f.a.brand === l.brand ? 0 : 500) + (f.a.disc ? 100 : 0) + ACC_CATS.indexOf(accCat(f.a));
   return (fitCache[l.id] = out.sort((x, y) => rank(x) - rank(y) || x.i - y.i));
 }
 const fitOf = (a, l) => fitList(l).find((f) => f.a === a) || null;
@@ -1413,7 +1414,7 @@ function card(l) {
   const o = outShort(l);
   return `<article class="card slim" data-id="${l.id}">
     <button type="button" class="card-tick" data-act="cmp" data-id="${l.id}" aria-label="Compare" aria-pressed="${CMP.includes(l.id)}"><span aria-hidden="true">✓</span></button>
-    <a class="card-img" href="#/light/${l.id}" data-ql="${l.id}"><img loading="lazy" src="${esc(imgOf(l.id))}" alt=""></a>
+    <a class="card-img" href="#/light/${l.id}" data-ql="${l.id}"><img loading="lazy" src="${esc(imgOf(l.id))}" alt="">${l.powerW ? `<span class="cwatt" aria-label="${esc(fmtW(l.powerW))} draw">${esc(fmtW(l.powerW))}</span>` : ''}</a>
     <a class="card-body" href="#/light/${l.id}" data-ql="${l.id}">
       <span class="brand">${esc(l.brand)}</span>
       <span class="model">${esc(l.model)}${lenTag(l)}</span>
@@ -1485,8 +1486,9 @@ function renderCatalog(view) {
       </span>
     </div>
     <div class="filters" id="filters" hidden>
+      <div class="fgroup ffav"><div class="opts"><button type="button" class="chip" data-g="fav" data-v="on">♥ Favorites</button></div></div>
       <div class="fgroup fsrcg"><div class="srcbar">${[['Tungsten', 'TUNG'], ['HMI', 'HMI'], ['LED', 'LED']].map(([v, lab]) => `<button type="button" class="chip tc ${CHIPCLS.source[v]}" data-g="source" data-v="${v}" aria-label="${v} only">${lab}</button>`).join('')}</div></div>
-      ${GROUPS.filter((g) => g.k !== 'source').map((g) => `<div class="fgroup${g.k === 'tier' ? ' ftier' : ''}">${g.k === 'fav' ? '' : `<h4>${esc(g.label)}</h4>`}<div class="opts">
+      ${GROUPS.filter((g) => g.k !== 'source' && g.k !== 'fav').map((g) => `<div class="fgroup${g.k === 'tier' ? ' ftier' : ''}">${g.k === 'fav' ? '' : `<h4>${esc(g.label)}</h4>`}<div class="opts">
         ${g.k === 'tier' ? g.opts.map(([v, lab]) => `<button type="button" class="chip tierchip" data-g="tier" data-v="${esc(v)}" aria-label="${esc(lab)} (${esc(TIER_SHORT[v])})" title="${esc(lab)}">${tierIco(+v)}<small>${esc(TIER_SHORT[v])}</small></button>`).join('')
         : g.opts.map(([v, lab, hint]) => `<button type="button" class="chip${CHIPCLS[g.k]?.[v] ? ` tc ${CHIPCLS[g.k][v]}` : ''}" data-g="${g.k}" data-v="${esc(v)}">${esc(lab)}${hint ? `<small>${esc(hint)}</small>` : ''}</button>`).join('')}
       </div></div>`).join('')}
@@ -2563,16 +2565,23 @@ function startRename(el) {
   inp.onblur = () => finish(true);
 }
 function pkCardHtml(p) {
-  const T = pkgTotals(p.items), lv = baseVer(p), sent = p.shares[p.shares.length - 1];
-  // Sent status is for the version shown (edits since it are never sent); an earlier send is mentioned after.
+  const T = pkgTotals(p.items), lv = baseVer(p), sent = p.shares[p.shares.length - 1], fx = pkgFixtures(p);
+  // At a glance: name, two big numbers, then the version and sent state as coloured pills.
+  // Sent status is for the version shown (edits since it are never sent); an earlier send is mentioned instead.
   const dirty = isDirty(p), mine = lv && !dirty ? sentOf(p, lv.n).pop() : null;
-  const verLine = (lv ? `v${dirty ? `${lv.n} + edits` : lv.n}` : 'v1') + (mine ? ` · sent ${shortDate(mine.at)}` : ` · not sent${sent ? ` · v${sent.v} sent ${shortDate(sent.at)}` : ''}`);
-  return `<div class="pkcard" data-pid="${p.id}">
+  const ver = lv ? (dirty ? `v${lv.n} + edits` : `v${lv.n}`) : dirty ? 'Not saved' : 'v1';
+  const sentPill = mine ? `<span class="pkpill ok">✓ Sent ${esc(shortDate(mine.at))}</span>`
+    : sent ? `<span class="pkpill">v${sent.v} sent ${esc(shortDate(sent.at))}</span>` : '<span class="pkpill">Not sent</span>';
+  const kw = T.acW ? bigNum(fmtW(T.acW)) : '';
+  return `<div class="pkcard v2" data-pid="${p.id}">
     <a class="pkmain" href="#/package/${p.id}">
       <span class="pkthumbs">${p.items.length ? p.items.slice(0, 4).map((it) => `<img loading="lazy" src="${esc(imgOf(it.id))}" alt="">`).join('') : '<i>empty</i>'}</span>
-      <span class="pkinfo"><b>${esc(pkgTitle(p))}</b><small>${pkgFixtures(p)} fixture${pkgFixtures(p) === 1 ? '' : 's'}${T.acW ? ` · ${fmtW(T.acW)}` : ''}</small><small class="pkver">${esc(verLine)}</small><small class="faint">Edited ${shortDate(p.updated)}</small></span>
+      <span class="pkinfo"><b class="pkname">${esc(pkgTitle(p))}</b>
+        <span class="pkstats"><span><b>${fx}</b> fixture${fx === 1 ? '' : 's'}</span>${kw ? `<span><b>${kw}</b></span>` : ''}</span>
+        <span class="pkpills"><span class="pkpill ${dirty ? 'warn' : 'ver'}">${esc(ver)}</span>${sentPill}</span></span>
+      <i class="pkgo" aria-hidden="true">›</i>
     </a>
-    <div class="pkacts"><button type="button" data-pk="dup" aria-label="Duplicate" title="Duplicate">${DUP_ICO}</button><button type="button" data-pk="move" aria-label="Move to another project" title="Move to another project">${MOVE_ICO}</button><button type="button" data-pk="del" class="danger" aria-label="Delete" title="Delete">${TRASH_ICO}</button></div>
+    <div class="pkfoot2"><small>Edited ${shortDate(p.updated)}</small><span class="pkacts"><button type="button" data-pk="dup" aria-label="Duplicate" title="Duplicate">${DUP_ICO}</button><button type="button" data-pk="move" aria-label="Move to another project" title="Move to another project">${MOVE_ICO}</button><button type="button" data-pk="del" class="danger" aria-label="Delete" title="Delete">${TRASH_ICO}</button></span></div>
   </div>`;
 }
 // Duplicate / Delete buttons on package cards (Packages and project screens).
@@ -2768,8 +2777,8 @@ function renderProject(view, { id }) {
     <div class="jhero">
       <div class="jkick">Project${f.company ? ` · ${esc(f.company)}` : ''}</div>
       <input class="pkgname jname" id="jname" placeholder="Project name (e.g. Taco Bell commercial)" value="${esc(J.name)}" aria-label="Project name">
-      <div class="jmeta">${meta || '<span class="jhint">Add shoot dates, company and PO in Production details</span>'}</div>
-      <div class="jstats">${stat(ps.length, `package${ps.length === 1 ? '' : 's'}`)}${stat(fx, `fixture${fx === 1 ? '' : 's'}`)}${stat(kw ? fmtW(kw) : '—', 'draw')}${stat(acc, `accessor${acc === 1 ? 'y' : 'ies'}`)}</div>
+      <button type="button" class="jmeta" id="jmetago" aria-label="Edit production details">${meta || '<span class="jhint">+ Add shoot dates, company and PO</span>'}</button>
+      <div class="jstats">${stat(ps.length, `package${ps.length === 1 ? '' : 's'}`)}${stat(fx, `fixture${fx === 1 ? '' : 's'}`)}${stat(kw ? fmtW(kw) : '—', kw ? '' : 'draw')}${stat(acc, `accessor${acc === 1 ? 'y' : 'ies'}`)}</div>
     </div>
     ${projInfoHtml(J)}
     <div class="pkhead sub jpkhead"><h2>Packages</h2><button class="jnewpk" id="jpadd"><span>+</span> New package</button></div>
@@ -2784,6 +2793,7 @@ function renderProject(view, { id }) {
   $('#jnotes').oninput = (e) => { J.notes = e.target.value; touch(); };
   wireProjInfo(J, touch);
   // Production details: the form moves into a pull-up panel and back; closing redraws the page so the hero's chips follow.
+  $('#jmetago').onclick = () => $('#jinfoopen').click(); // the date / pickup / PO chips open the same panel
   $('#jinfoopen').onclick = () => {
     const form = $('.jinfo'), home = form.parentNode, next = form.nextSibling, el = document.createElement('div');
     el.className = 'sheetwrap';

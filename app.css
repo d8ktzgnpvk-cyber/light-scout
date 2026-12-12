@@ -2683,3 +2683,31 @@ label.toggle input[type="checkbox"]:checked::after { transform: translateX(16px)
 .jsheet .jinfo { margin: 0; padding: 0; border: 0; background: none; }
 .jsheet .jfoot { position: sticky; bottom: calc(-16px - var(--safe-b)); display: flex; justify-content: flex-end; padding: 12px 0 calc(14px + var(--safe-b)); background: var(--panel); }
 .jsheet .jfoot .btn { min-width: 120px; }
+
+/* v309: package cards — name, two big numbers, version / sent pills; actions small in the footer */
+.pkcard.v2 .pkmain { gap: 14px; padding: 14px 12px 12px 14px; color: var(--text); text-decoration: none; }
+.pkcard.v2 .pkthumbs { width: 84px; height: 84px; border-radius: 14px; }
+.pkcard.v2 .pkinfo { flex: 1; gap: 6px; }
+.pkcard.v2 .pkname { font-size: 19px; font-weight: 800; line-height: 1.15; }
+.pkstats { display: flex; gap: 14px; color: var(--dim); font-size: 13.5px; }
+.pkstats b { color: var(--text); font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.pkstats b .unit { font-size: 13px; font-weight: 700; color: var(--dim); margin-left: 1px; }
+.pkpills { display: flex; flex-wrap: wrap; gap: 6px; }
+.pkpill { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px; background: rgba(255, 255, 255, .08); color: var(--dim); font-size: 12px; font-weight: 700; white-space: nowrap; }
+.pkpill.ver { background: rgba(141, 99, 255, .2); color: var(--lav); }
+.pkpill.warn { background: rgba(255, 179, 64, .18); color: #ffc46b; }
+.pkpill.ok { background: rgba(52, 199, 89, .18); color: #5fdc85; }
+.pkcard.v2 .pkgo { flex: none; align-self: center; font-style: normal; font-size: 22px; color: var(--faint); }
+.pkfoot2 { display: flex; align-items: center; justify-content: space-between; padding: 0 6px 6px 14px; }
+.pkfoot2 small { color: var(--faint); font-size: 12px; }
+.pkcard.v2 .pkfoot2 .pkacts { display: flex; gap: 2px; border: 0; flex: none; }
+.pkcard.v2 .pkfoot2 .pkacts button { width: 40px; height: 40px; padding: 0; border: 0; border-radius: 10px; color: var(--dim); }
+.pkcard.v2 .pkfoot2 .pkacts button + button { border-left: 0; }
+.pkcard.v2 .pkfoot2 .pkacts button:active { background: rgba(255, 255, 255, .08); }
+.pkcard.v2 .pkfoot2 .pkacts .danger { color: var(--warn); }
+.pkcard.v2 .pkfoot2 .pkacts .ico { width: 19px; height: 19px; }
+.jmeta { border: 0; background: none; padding: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; } .jmeta:active .jchip { background: rgba(255,255,255,.26); }
+/* v309: wattage on the light card's photo */
+.card-img { position: relative; }
+.cwatt { position: absolute; right: 8px; bottom: 8px; padding: 3px 8px; border-radius: 999px; background: rgba(0, 0, 0, .62); backdrop-filter: blur(6px); color: #fff; font-size: 12px; font-weight: 750; font-variant-numeric: tabular-nums; letter-spacing: .01em; pointer-events: none; }
+.grid.list .cwatt { right: 4px; bottom: 4px; padding: 2px 6px; font-size: 10.5px; }
