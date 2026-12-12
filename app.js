@@ -1300,7 +1300,8 @@ const HOME_ICO = {
   light: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V17h5v-1.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z"/>',
   acc: '<path d="M7 10 16.5 3.5v17L7 14zM6.5 12H3"/><rect x="16.5" y="3.5" width="4" height="17" rx="1" fill="currentColor" fill-opacity=".35"/><path d="M11.75 17.5 10 21M11.75 17.5 13.5 21"/>',
 };
-// Home: the four main steps as a staircase — each box steps in under the one that holds it.
+// Home: the four levels nested like the real thing — a project holds orders, an order holds lights, a light
+// holds accessories. Each level is its own tappable row, showing where you are now (the active order).
 const HOME_STEPS = [
   { k: 'proj', t: 'Projects', d: 'The job', ex: 'a commercial, a series' },
   { k: 'pkg', t: 'Orders', d: 'One per unit or location', ex: 'Main unit, 2nd unit, Stage' },
@@ -1308,14 +1309,27 @@ const HOME_STEPS = [
   { k: 'acc', t: 'Accessories', d: 'What goes on each light', ex: 'softboxes, grids, rings' },
 ];
 function renderHome(view) {
-  const P = activePkg();
+  const P = activePkg(), J = P ? projById(projOf(P)) : null;
   const href = { proj: '#/package', pkg: P ? `#/package/${P.id}` : '#/package', light: '#/', acc: '#/accessories' };
+  const nAcc = P ? P.items.reduce((n, it) => n + (it.acc || []).length, (P.acc || []).length) : 0, nFix = P ? pkgFixtures(P) : 0, nProj = PKGS.projects.filter((j) => !isArchived(j)).length;
+  const now = {
+    proj: J ? projTitle(J) : nProj ? `${nProj} project${nProj === 1 ? '' : 's'}` : 'Start one',
+    pkg: P ? pkgTitle(P) : 'Pick one',
+    light: P ? `${nFix} fixture${nFix === 1 ? '' : 's'}` : 'Browse',
+    acc: P ? `${nAcc} added` : 'Browse',
+  };
   const ico = (k) => `<span class="hmico"><svg viewBox="0 0 24 24" aria-hidden="true">${HOME_ICO[k]}</svg></span>`;
-  const box = (s) => `<a class="hbox h-${s.k}" href="${href[s.k]}">${ico(s.k)}<span class="htx"><b>${s.t}</b><small>${s.d}</small><em>${s.ex}</em></span><i aria-hidden="true">›</i></a>`;
-  view.innerHTML = `<div class="home hs-c">
-    <h1 class="htitle">LIGHT SCOUT</h1>
-    <p class="hsub">Put your lighting in order.<br>And put your lighting order in.</p>
-    <div class="hflow">${HOME_STEPS.map(box).join('')}</div>
+  const level = (i) => {
+    const st = HOME_STEPS[i]; if (!st) return '';
+    return `<div class="hlvl h-${st.k}" style="--i:${i}"><a class="hlhead" href="${href[st.k]}">${ico(st.k)}<span class="htx"><b>${st.t}</b><small>${st.d}</small><span class="hnow">${esc(now[st.k])}</span></span><i aria-hidden="true">›</i></a>${level(i + 1)}</div>`;
+  };
+  view.innerHTML = `<div class="home v2">
+    <div class="hhero"><span class="hbeam" aria-hidden="true"></span>
+      <h1 class="htitle"><span>LIGHTING</span><span>ORDER</span></h1>
+      <p class="hsub">Put your lighting in order.<br>And put your lighting order in.</p>
+    </div>
+    <div class="hnest">${level(0)}</div>
+    <p class="hfoot">Each one holds the next. Tap any level to go there.</p>
   </div>`;
 }
 
@@ -3518,7 +3532,7 @@ function renderAccount(view, r, gate = false) {
     return;
   }
   const local = PKGS.list.length;
-  view.innerHTML = `${gate ? `<div class="gatehead"><span class="gatedot" aria-hidden="true"></span><h1 class="htitle">LIGHT SCOUT</h1><p class="hsub">Put your lighting in order.</p></div>
+  view.innerHTML = `${gate ? `<div class="gatehead"><span class="gatedot" aria-hidden="true"></span><h1 class="htitle">LIGHTING ORDER</h1><p class="hsub">Put your lighting in order.</p></div>
     <h2 class="gate-h">Sign in to get started</h2>
     <p class="muted acct-p">Your projects and orders are saved to your account and on all your devices.${local ? ` The ${local} order${local === 1 ? '' : 's'} on this device will be added to your account.` : ''}</p>`
     : `<div class="modalhead"><h1 class="acct-h">Sign in</h1>${DONE_BTN}</div>
@@ -3779,7 +3793,7 @@ function openShareSheet(p) {
     </div>
     <h4 class="shsendlab">Send</h4>
     <button class="sopt shmain" data-s="pdf"><span class="sic">PDF</span><span><b>Send as PDF</b><small>Spec sheet with power and notes. Messages, Mail, AirDrop or Files.</small></span></button>
-    <button class="sopt" data-s="link"><span class="sic">🔗</span><span><b>Send as link</b><small>Opens this exact order in Light Scout on their phone.</small></span></button>
+    <button class="sopt" data-s="link"><span class="sic">🔗</span><span><b>Send as link</b><small>Opens this exact order in Lighting Order on their phone.</small></span></button>
     <button class="sopt" data-s="text"><span class="sic">Aa</span><span><b>Send as text</b><small>Plain list that pastes into any message or email.</small></span></button>
     <div class="sminor">
       <button data-s="copytext">Copy text</button><button data-s="copylink">Copy link</button><button data-s="savepdf">Save PDF</button>
@@ -3828,7 +3842,7 @@ function openShareSheet(p) {
       if (!pdfFile) { b.classList.add('busy'); await pdfReady; b.classList.remove('busy'); }
       if (canShareFiles(pdfFile)) share({ files: [pdfFile], title: shTitle() }, 'PDF', savePdf);
       else savePdf();
-    } else if (s === 'link') share({ title, text: `Light order: ${title} (v${n}) — open in Light Scout`, url }, 'Link', () => { copyText(url, 'Link copied'); close(); logIt('Copied link'); });
+    } else if (s === 'link') share({ title, text: `Lighting order: ${title} (v${n}) — open in Lighting Order`, url }, 'Link', () => { copyText(url, 'Link copied'); close(); logIt('Copied link'); });
     else if (s === 'text') share({ title: shTitle(), text }, 'Text', () => { copyText(text, 'Order text copied'); close(); logIt('Copied text'); });
     else if (s === 'copytext') { copyText(text, 'Order text copied'); close(); logIt('Copied text'); }
     else if (s === 'copylink') { copyText(url, 'Link copied'); close(); logIt('Copied link'); }
