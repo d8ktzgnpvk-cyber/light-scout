@@ -2370,3 +2370,6 @@ label.toggle input[type="checkbox"]:checked { background: var(--good); }
 label.toggle input[type="checkbox"]:checked::after { transform: translateX(16px); }
 body.axmodal .pinhead.lback { cursor: grab; }
 body.axmodal .pinhead.lback:active { cursor: grabbing; }
+/* Source is the only row on the page now: the three chips share the width */
+@media (max-width: 759px) { .step1 .srcbar .chip { flex: 1 1 0; min-height: 48px; } .step1 { overflow-x: visible; } }
+@media (min-width: 760px) { .step1 { display: inline-block; padding: 8px; } .step1 .srcbar { padding-top: 0; grid-template-columns: repeat(3, 110px); } .step1 .srcbar .chip { justify-content: center; text-align: center; min-height: 40px; } }

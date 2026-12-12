@@ -1327,7 +1327,7 @@ function matches(l) {
   return true;
 }
 // Tier and source have their own buttons above the results, so they aren't counted in or listed under Filters.
-const QUICK_GROUPS = ['tier', 'source'];
+const QUICK_GROUPS = ['source']; // on the page; Brightness and the rest live in More filters
 const activeFilterCount = () => GROUPS.reduce((n, g) => n + (QUICK_GROUPS.includes(g.k) ? 0 : F[g.k].length), 0);
 const saveF = () => save('ls.filters', F);
 
@@ -1397,8 +1397,7 @@ function renderCatalog(view) {
       <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
         <input id="q" type="search" placeholder="Search lights…" value="${esc(F.q)}" autocomplete="off" enterkeyhint="search"></label>
     </div>
-    <section class="step1" aria-label="Brightness and source">
-    <div class="quick" id="quick">${TIERS.slice(1).map((t) => `<button type="button" class="chip" data-g="tier" data-v="${t.n}">${esc(t.label)}<small>${esc(t.eq)}</small></button>`).join('')}</div>
+    <section class="step1" aria-label="Source">
     <div class="srcbar">${[['Tungsten', 'TUNG'], ['HMI', 'HMI'], ['LED', 'LED']].map(([v, lab]) => `<button type="button" class="chip tc ${CHIPCLS.source[v]}" data-g="source" data-v="${v}" aria-label="${v} only">${lab}</button>`).join('')}</div>
     </section>
     <div class="resultbar">
@@ -1428,7 +1427,7 @@ function renderCatalog(view) {
     $('#rcount').textContent = `${list.length} light${list.length === 1 ? '' : 's'}`;
     $('#fdone').textContent = list.length ? `Show ${list.length} light${list.length === 1 ? '' : 's'}` : 'No lights match';
     const n = activeFilterCount(); $('#fcount').textContent = n || ''; $('#fcount').hidden = !n;
-    // Summary of every selection (brightness and source first), in accent color; tap one to remove it.
+    // Summary of every selection (source first), in accent color; tap one to remove it.
     const sel = [...QUICK_GROUPS.map((k) => GROUPS.find((g) => g.k === k)), ...GROUPS.filter((g) => !QUICK_GROUPS.includes(g.k))].flatMap((g) => F[g.k].map((v) => [g.k, v, (g.opts.find((o) => o[0] === v) || [v, v])[1]]));
     const q = F.q.trim();
     $('#active').hidden = !sel.length && !q;
