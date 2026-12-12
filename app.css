@@ -2743,3 +2743,10 @@ label.toggle input[type="checkbox"]:checked::after { transform: translateX(16px)
 .jcfoot .trashbtn:active { background: rgba(255, 255, 255, .1); }
 .jcard .projbody { padding: 12px; background: rgba(0, 0, 0, .35); }
 .jcfoot .trashbtn { border: 0 !important; }
+
+/* v312: touch targets — 48×48 icon buttons with 12px between them; 44px-tall text toggles */
+.jcfoot .pkacts, .pkcard.v2 .pkfoot2 .pkacts { gap: 12px; }
+.jcfoot .trashbtn, .pkcard.v2 .pkfoot2 .pkacts button { width: 48px; height: 48px; border-radius: 12px; }
+.jctog { min-height: 44px; }
+.jcfoot { padding: 4px 6px 6px 12px; }
+.pkfoot2 { padding: 0 6px 6px 14px; }
