@@ -2873,3 +2873,13 @@ label.toggle input[type="checkbox"]:checked::after { transform: translateX(16px)
 .hlhead { flex: 1 1 0; min-height: 76px; align-items: center; padding: 12px 10px 12px 12px; }
 .home.v2 .hmico { width: 52px; height: 52px; border-radius: 15px; } .home.v2 .hmico svg { width: 26px; height: 26px; }
 .home.v2 .htx b { font-size: 21px; } .home.v2 .htx small { font-size: 14.5px; }
+
+/* v322: picked filters pinned under the search (above the bar's bottom line), one scrolling row of tags */
+.axtags:empty { display: none; }
+.axtags { margin: 10px -14px 0; padding: 0 14px; overflow-x: auto; scrollbar-width: none; -webkit-mask: linear-gradient(90deg, #000 calc(100% - 24px), transparent); mask: linear-gradient(90deg, #000 calc(100% - 24px), transparent); }
+.axtags::-webkit-scrollbar { display: none; }
+.axtags .active { display: flex; flex-wrap: nowrap; gap: 8px; padding-right: 24px; }
+.axtags .afilter { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px 0 14px; border-radius: 999px; border: 1px solid rgba(160, 120, 255, .45); background: rgba(124, 77, 255, .16); color: #d9c9ff; font: inherit; font-size: 14px; font-weight: 650; white-space: nowrap; cursor: pointer; }
+.axtags .afilter span { font-size: 16px; opacity: .8; }
+.axtags .linkbtn, .axtags [data-ax="clear"] { flex: none; min-height: 36px; padding: 0 8px; white-space: nowrap; }
+.axtags .afilter.clear { border: 0; background: none; color: var(--dim); font-weight: 600; padding: 0 8px; }
