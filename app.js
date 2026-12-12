@@ -639,7 +639,9 @@ const Sheets = (() => {
     // Still on this sheet's own history entry (nothing navigated meanwhile): step back off it quietly.
     // Wait a tick first: a choice in the sheet may be about to move to another page, and then the
     // sheet's entry is simply left behind instead of being stepped back over (which would undo the move).
-    setTimeout(() => { if (history.state && history.state.lsSheet === s.id) { s.popping = true; history.back(); } }, 0);
+    // The address is checked too: Safari keeps the sheet's history state through a location.replace, so the
+    // state alone can't tell that a pick (e.g. Pick a light on Accessories) already moved the page.
+    setTimeout(() => { if (history.state && history.state.lsSheet === s.id && location.href === s.href) { s.popping = true; history.back(); } }, 0);
   }
   // Resting heights: a sheet marked .detents opens part way (about 60% of the screen) when it is
   // taller than that; drag up for all of it, down to step back to half, then off the screen.
@@ -736,7 +738,7 @@ const Sheets = (() => {
   }
   function adopt(el) {
     if (el._sheet) return;
-    const s = el._sheet = { el, id: ++seq, popping: false, ret: document.activeElement };
+    const s = el._sheet = { el, id: ++seq, popping: false, ret: document.activeElement, href: location.href };
     stack.push(s);
     setInert(true);
     const sh = el.querySelector('.sheet');
@@ -1226,7 +1228,9 @@ let CUR = -1, REPLACING = false;
 function replaceHash(h) { if (normHash(h) === normHash(location.hash)) { render(); return; } REPLACING = true; location.replace(h); }
 function trackHistory() {
   const key = normHash(location.hash), st = history.state;
-  if (st && Number.isInteger(st.ls)) CUR = st.ls; // moved through history (back / forward)
+  // A replace (replaceHash) always writes a fresh entry state: Safari keeps the old one through location.replace,
+  // which could carry a closed sheet's marker onto the page.
+  if (st && Number.isInteger(st.ls) && !REPLACING) CUR = st.ls; // moved through history (back / forward)
   else { CUR = REPLACING ? Math.max(CUR, 0) : CUR + 1; HIST.length = CUR; history.replaceState({ ls: CUR }, '', location.href); }
   REPLACING = false;
   HIST[CUR] = key;
