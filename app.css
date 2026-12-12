@@ -2891,3 +2891,15 @@ label.toggle input[type="checkbox"]:checked::after { transform: translateX(16px)
 
 /* v325: the order's own accessories use the light rows' layout — photo, name and type, tall + n − on the right */
 .loosegrp .pitem.looserow { display: block; position: relative; grid-template-columns: none; padding: 0; }
+
+/* v327: version view (read-only) — numbers only need a narrow column; the products get the room.
+   Row: [qty] [photo] [name / details], accessories line up under the photo. */
+.ptable:has(.pitem.ro) { --qw: 40px; --pvgap: 10px; }
+.ptable .pitem.pv.ro { grid-template-columns: var(--qw) 48px minmax(0, 1fr); }
+.ptable .pitem.pv.ro > .qcol { grid-column: 1; grid-row: 1; justify-content: center; }
+.ptable .pitem.pv.ro > .pi { grid-column: 2; grid-row: 1; justify-self: start; width: 48px; height: 48px; }
+.ptable .pitem.pv.ro > .pbody { grid-column: 3; grid-row: 1; }
+.ptable .pitem.pv.ro > span:empty { display: none; }
+.ptable .pitem.pv.ro > .chosen { grid-column: 1 / -1; }
+.ptable .pitem.pv.ro .roq { display: block; text-align: center; }
+@media (min-width: 620px) { .ptable:has(.pitem.ro) { --qw: 56px; } .ptable .pitem.pv.ro { grid-template-columns: var(--qw) 56px minmax(0, 1fr); } .ptable .pitem.pv.ro > .pi { width: 56px; height: 56px; } }
