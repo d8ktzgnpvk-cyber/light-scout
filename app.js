@@ -989,7 +989,7 @@ function accPanelHtml(l) {
 // The one way into Accessories for a light (light page, quick look, package row panel), worded the same everywhere.
 function accEntryHtml(l, pid = '') {
   const P = pid ? pkgById(pid) : activePkg(), it = P?.items.find((x) => x.id === l.id), on = it ? accTotal(it) : 0, fit = compatAccs(l).length;
-  return `<button type="button" class="sopt accentry" data-act="accgo" data-id="${l.id}"${pid ? ` data-pid="${pid}"` : ''}><span><b>Accessories</b><small>${on ? `${on} on this light · ` : ''}${fit ? `${fit} fit` : 'Universal ones'}</small></span><i aria-hidden="true">›</i></button>`;
+  return `<button type="button" class="sopt accentry" data-act="accgo" data-id="${l.id}"${pid ? ` data-pid="${pid}"` : ''}><span><b>${on ? 'Add more accessories' : 'Add accessories'}</b><small>${on ? `${on} on this light · ` : ''}${fit ? `${fit} fit` : 'Universal ones'}</small></span><i aria-hidden="true">›</i></button>`;
 }
 // A light's page: the accessories already on this light in the active package, each with − n +.
 function inPkgAccHtml(lid) {
@@ -3654,10 +3654,11 @@ function openProjShareSheet(J) {
     <div class="shpick">
       ${PS.length ? `<div class="shgrp"><h4>Orders</h4>${PS.map((p) => tick('pkg', p.id, pkgTitle(p), `v${nextVerN(p)} · ${pkgFixtures(p)} fixture${pkgFixtures(p) === 1 ? '' : 's'}`)).join('')}</div>` : ''}
       ${DET.length ? `<div class="shgrp"><h4>Production details</h4>${DET.map(([k, v]) => tick('det', k, k, String(v).replace(/\n+/g, ', '))).join('')}</div>` : ''}
-      <div class="shgrp"><h4>PDF</h4><label class="shck"><input type="checkbox" data-ck="photos" value="1"><span><b>Photo thumbnails</b><small>A small picture of each light</small></span></label></div>
-      <div class="shgrp"><h4>Contact</h4>${prodCk(J)}${contactCk()}</div>
+      <div class="shgrp shsw"><h4>PDF</h4><label class="shck"><input type="checkbox" data-ck="photos" value="1"><span><b>Photo thumbnails</b><small>A small picture of each light</small></span></label></div>
+      <div class="shgrp shsw"><h4>Contact</h4>${prodCk(J)}${contactCk()}</div>
     </div>
-    <button class="sopt" data-s="pdf"><span class="sic">PDF</span><span><b>Send as PDF</b><small>The ticked orders and notes. Messages, Mail, AirDrop or Files.</small></span></button>
+    <h4 class="shsendlab">Send</h4>
+    <button class="sopt shmain" data-s="pdf"><span class="sic">PDF</span><span><b>Send as PDF</b><small>The ticked orders and notes. Messages, Mail, AirDrop or Files.</small></span></button>
     <button class="sopt" data-s="text"><span class="sic">Aa</span><span><b>Send as text</b><small>Plain lists that paste into any message or email.</small></span></button>
     <div class="sminor"><button data-s="copytext">Copy text</button><button data-s="savepdf">Save PDF</button></div>
   </div>`;
@@ -3771,12 +3772,13 @@ function openShareSheet(p) {
     <div class="sheethead"><b>Share order</b><button class="xbtn" data-s="close" aria-label="Close">×</button></div>
     <p class="hint sharever" id="shver"></p>
     ${PS.length > 1 ? `<div class="shpick"><div class="shgrp"><h4>Orders in ${esc(projTitle(J))}</h4>${PS.map((x) => `<label class="shck"><input type="checkbox" data-pk="${x.id}"${x === p ? ' checked' : ''}><span><b>${esc(pkgTitle(x))}${x === p ? ' <span class="faint">· this one</span>' : ''}</b><small>v${nextVerN(x)} · ${pkgFixtures(x)} fixture${pkgFixtures(x) === 1 ? '' : 's'}</small></span></label>`).join('')}</div></div>` : ''}
-    <div class="shopts">
+    <div class="shopts shsw"><h4>Include</h4>
       <label class="shck"><input type="checkbox" id="shphotos"><span><b>Photo thumbnails in the PDF</b></span></label>
       ${prodCk(J)}
       ${contactCk()}
     </div>
-    <button class="sopt" data-s="pdf"><span class="sic">PDF</span><span><b>Send as PDF</b><small>Spec sheet with power and notes. Messages, Mail, AirDrop or Files.</small></span></button>
+    <h4 class="shsendlab">Send</h4>
+    <button class="sopt shmain" data-s="pdf"><span class="sic">PDF</span><span><b>Send as PDF</b><small>Spec sheet with power and notes. Messages, Mail, AirDrop or Files.</small></span></button>
     <button class="sopt" data-s="link"><span class="sic">🔗</span><span><b>Send as link</b><small>Opens this exact order in Light Scout on their phone.</small></span></button>
     <button class="sopt" data-s="text"><span class="sic">Aa</span><span><b>Send as text</b><small>Plain list that pastes into any message or email.</small></span></button>
     <div class="sminor">

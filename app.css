@@ -2780,3 +2780,39 @@ label.toggle input[type="checkbox"]:checked::after { transform: translateX(16px)
   background: rgba(255, 255, 255, .1) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center / 16px 16px; }
 .jcfacts { align-items: baseline; }
 .jcfacts .pkpill { align-self: center; }
+
+/* v316: the accessories link in the row panel stands clear of the list above it */
+.rowsheet .sopt.accentry { margin-top: 14px; }
+
+/* v316: Share panels — grouped rows, 56px tap rows, round ticks for what goes out, switches for what's included, a clear main send */
+.sheet .sharever { margin: 0 0 14px; padding: 11px 14px; border-radius: 14px; background: rgba(255, 255, 255, .05); border: 1px solid var(--line); font-size: 14px; line-height: 1.45; color: var(--dim); }
+.sheet .sharever b { color: var(--text); }
+.shpick { max-height: none; overflow: visible; margin: 0; }
+.shgrp, .shopts { margin: 0 0 16px; }
+.shgrp h4, .shopts h4, .shsendlab { margin: 0 4px 8px; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+.shgrp .shck, .shopts .shck { min-height: 58px; gap: 14px; padding: 10px 14px; margin: 0; background: var(--panel2); border: 0; border-bottom: 1px solid var(--line); }
+.shgrp .shck:first-of-type, .shopts .shck:first-of-type { border-radius: 16px 16px 0 0; }
+.shgrp .shck:last-of-type, .shopts .shck:last-of-type { border-radius: 0 0 16px 16px; border-bottom: 0; }
+.shgrp .shck:only-of-type, .shopts .shck:only-of-type { border-radius: 16px; }
+.shgrp .shck b, .shopts .shck b { font-size: 16px; font-weight: 650; color: var(--text); }
+.shgrp .shck small, .shopts .shck small { margin-top: 2px; font-size: 13px; color: var(--dim); }
+.shck > span { flex: 1; }
+/* Round ticks: which orders / details go out */
+.shgrp:not(.shsw) .shck input { -webkit-appearance: none; appearance: none; flex: none; width: 28px; height: 28px; margin: 0; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .35); background: transparent; transition: background .15s, border-color .15s; cursor: pointer; }
+.shgrp:not(.shsw) .shck input:checked { border-color: var(--accent); background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") no-repeat center / 16px; }
+/* Switches: what's included, on the right */
+.shsw .shck input { order: 2; -webkit-appearance: none; appearance: none; flex: none; width: 51px; height: 31px; margin: 0 0 0 auto; border-radius: 999px; cursor: pointer;
+  background: rgba(255, 255, 255, .16) radial-gradient(circle, #fff 12.5px, transparent 13.5px) no-repeat 2px center / 27px 27px; transition: background-color .2s, background-position .2s; }
+.shsw .shck input:checked { background-color: var(--good, #30d158); background-position: calc(100% - 2px) center; }
+.shsw .shck input:disabled { opacity: .5; cursor: default; }
+.shsw .shck.off { opacity: .6; }
+/* Send: PDF is the main action; link and text stay as cards; quick actions are full 48px buttons */
+.shsendlab { margin-top: 4px; }
+.sheet .sopt[data-s] { min-height: 68px; padding: 12px 14px; border-radius: 16px; margin-bottom: 10px; }
+.sheet .sopt[data-s] .sic { width: 44px; height: 44px; font-size: 14px; }
+.sheet .sopt[data-s] b { font-size: 16.5px; } .sheet .sopt[data-s] small { font-size: 13.5px; }
+.sheet .sopt.shmain { background: linear-gradient(135deg, #7c4dff, #5b2bf0); border-color: transparent; color: #fff; box-shadow: 0 10px 26px -12px rgba(110, 60, 255, .8); }
+.sheet .sopt.shmain small { color: rgba(255, 255, 255, .82); }
+.sheet .sopt.shmain .sic { background: rgba(255, 255, 255, .2); color: #fff; }
+.sminor { gap: 10px; margin-top: 6px; }
+.sminor button { min-height: 48px; border-radius: 14px; font-size: 15px; font-weight: 600; background: rgba(255, 255, 255, .05); }
