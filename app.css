@@ -2398,3 +2398,40 @@ body.axmodal .pinhead.lback:active { cursor: grabbing; }
 .tierhd, .fsheet h4, .pklabel { letter-spacing: .14em; }
 /* Primary buttons: Flighty's filled purple pill with a soft glow */
 .btn:not(.ghost):not(.danger) { background: linear-gradient(180deg, #9a74ff, var(--accent)); box-shadow: 0 6px 18px rgba(141, 99, 255, .35); }
+
+/* Package summary: the violet passport card, with saved versions as its bottom strip */
+.pcard:not(:has(.psum, .vopen)) { display: none; }
+.pcard { position: relative; overflow: hidden; margin: 6px 0 14px; border-radius: 22px; color: #fff;
+  background: radial-gradient(120% 120% at 100% 0%, rgba(160, 120, 255, .35), transparent 55%),
+              linear-gradient(160deg, var(--violet-hi) 0%, var(--violet) 50%, var(--violet-lo) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 12px 34px rgba(70, 30, 220, .28); }
+.pcard::after { content: ""; position: absolute; right: -10px; top: 10px; width: 150px; height: 90px; pointer-events: none; opacity: .14;
+  background: repeating-linear-gradient(90deg, #fff 0 1px, transparent 1px 7px);
+  -webkit-mask: linear-gradient(200deg, #000, transparent 75%); mask: linear-gradient(200deg, #000, transparent 75%); }
+.pcard:not(:has(.psum)) { background: var(--panel); box-shadow: none; }
+.pcard:not(:has(.psum))::after { content: none; }
+.psum { position: relative; z-index: 1; padding: 16px 18px 14px; }
+.pslab { font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--lav); }
+.psbig { margin-top: 4px; font-size: 44px; font-weight: 800; letter-spacing: -.02em; line-height: 1; }
+.psbig .unit, .psc b .unit { font-weight: 600; color: rgba(255, 255, 255, .6); letter-spacing: 0; }
+.psbig .unit { font-size: 24px; }
+.pssplit { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; font-size: 14px; color: rgba(255, 255, 255, .7); }
+.pssplit b { color: #fff; font-weight: 700; }
+.psgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+.psc { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 10px 12px; border-radius: 14px; background: rgba(0, 0, 0, .22); }
+.psc small { font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--lav); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.psc b { font-size: 20px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.psc b .unit { font-size: 13px; }
+.psc span { font-size: 11px; color: rgba(255, 255, 255, .62); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pcard #pvers .vopen { position: relative; z-index: 1; margin: 0; border-radius: 0; background: transparent; color: #fff; }
+.pcard:has(.psum) #pvers .vopen { border-top: 1px solid rgba(255, 255, 255, .14); background: rgba(0, 0, 0, .18); }
+.pcard:has(.psum) .vopen .vot small, .pcard:has(.psum) .vopen > i { color: rgba(255, 255, 255, .65); }
+.pcard:has(.psum) .vopen .vbadge { background: rgba(255, 255, 255, .16); color: #fff; }
+@media (max-width: 480px) {
+  .psgrid { gap: 6px; }
+  .psc { padding: 9px 9px; }
+  .psc b { font-size: 17px; }
+  .psc b .unit { font-size: 12px; }
+  .psc span { font-size: 10.5px; }
+}
+.psc span { white-space: normal; overflow: visible; line-height: 1.25; }

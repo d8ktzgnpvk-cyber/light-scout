@@ -2245,6 +2245,25 @@ function totalsHtml(p) {
   </div>`;
 }
 
+// The violet summary card at the top of a package: fixture count big, then power, circuits and weight,
+// and the LED / HMI / tungsten split. On-screen only, like totalsHtml.
+function pkgSummaryHtml(p) {
+  if (!p.items.length) return '';
+  const T = pkgTotals(p.items);
+  const split = SRC_ORDER.map(([k, lab]) => [lab, p.items.reduce((n, it) => n + (byId[it.id]?.source === k ? it.qty : 0), 0)]).filter(([, n]) => n);
+  const cell = (lab, big, sub) => `<div class="psc"><small>${lab}</small><b>${bigNum(big)}</b>${sub ? `<span>${sub}</span>` : ''}</div>`;
+  return `<div class="psum">
+    <div class="pslab">Package summary</div>
+    <div class="psbig">${T.fixtures} <span class="unit">fixture${T.fixtures === 1 ? '' : 's'}</span></div>
+    <div class="pssplit">${split.map(([lab, n]) => `<span><b>${n}</b> ${esc(lab)}</span>`).join('')}${T.batt ? `<span><b>${T.batt}</b> on battery</span>` : ''}</div>
+    <div class="psgrid">
+      ${cell('Power', fmtW(T.acW), `${T.amps.toFixed(1)} A @ 120V`)}
+      ${cell('Circuits', `${T.circuits}${T.bigUnits ? `+${T.bigUnits}` : ''}`, `20A${T.bigUnits ? ' + big feeds' : ''}`)}
+      ${cell('Weight', fmtKg(T.kg, 0), `with boxes${T.unknownKg ? ' · some unknown' : ''}`)}
+    </div>
+  </div>`;
+}
+
 // Package lights grouped into labelled LED / HMI / Tungsten sections. Items keep their index into the package.
 const SRC_ORDER = [['LED', 'LED'], ['HMI', 'HMI'], ['Tungsten', 'Tungsten']];
 function srcGroups(items) {
@@ -2709,7 +2728,7 @@ function renderPackage(view, { id }) {
         <div id="ptop">${draftBarHtml(PKG)}</div>
         <span class="pkacts"><span id="pacts">${pkgActsHtml(PKG)}</span></span></div></div>
     </div>
-    <div id="pvers">${versionsHtml(PKG)}</div>
+    <div class="pcard"><div id="psum">${pkgSummaryHtml(PKG)}</div><div id="pvers">${versionsHtml(PKG)}</div></div>
     ${PKG.items.length ? '' : `<div class="empty">This package is empty.<br>Tap <b>Add Lights to Package</b>, then <b>+ Package</b> on any light.</div>`}
     <div id="pitems">${groupedItemsHtml(PKG.items, true, PKG.id)}</div>
     <div id="ploose" data-pid="${PKG.id}">${looseHtml(PKG, true)}</div>
@@ -2719,7 +2738,7 @@ function renderPackage(view, { id }) {
       <span id="vsave2w">${isDirty(PKG) ? `<button class="btn savebtn" data-vsave>Save as v${nextVerN(PKG)}</button>` : ''}</span></div>
     ${actRow('p', PKG.items.length)}`;
 
-  const refreshTotals = () => { const t = $('#ptotals'); if (t) t.innerHTML = PKG.items.length ? totalsHtml(PKG) : ''; };
+  const refreshTotals = () => { const t = $('#ptotals'); if (t) t.innerHTML = PKG.items.length ? totalsHtml(PKG) : ''; const s = $('#psum'); if (s) s.innerHTML = pkgSummaryHtml(PKG); };
   // Typing doesn't redraw the page, but the "Current / edited since" chip should follow along.
   const refreshVers = () => { const v = $('#pvers'); if (v) { v.innerHTML = versionsHtml(PKG); $('#ptop').innerHTML = draftBarHtml(PKG); $('#pacts').innerHTML = pkgActsHtml(PKG); $('#vsave2w').innerHTML = isDirty(PKG) ? `<button class="btn savebtn" data-vsave>Save as v${nextVerN(PKG)}</button>` : ''; wireVers(); } paintPkgDiff(PKG); };
   // The name box is as wide as its text, so the switch arrow sits right after the name.
