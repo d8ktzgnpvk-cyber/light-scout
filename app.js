@@ -1063,6 +1063,21 @@ function looseHtml(p, editable) {
     ${editable ? `<div class="pitem loose"><div class="accsel">${t.map(([aid]) => `<div class="accopt pvrow"><span class="qcol">${tileStepHtml(aid, '', p.id)}</span><a class="acclink" href="#/acc/${aid}"><img loading="lazy" src="${esc(imgOf(aid))}" alt=""><span class="accnm">${esc(accBrandName(accById[aid]))}<span class="ty">${esc(accById[aid].type)}</span></span></a><span></span></div>`).join('')}</div></div>`
       : `<div class="pitem loose">${accRowsHtml({ acc: p.acc }, false, true)}</div>`}</section></div>`;
 }
+// End of the package page: every accessory once, with its total across the package and the lights it's on.
+// Read-only (quantities change on each light's panel); grouped by type like the PDF's "Accessory totals".
+function pkgAccSumHtml(p) {
+  const m = new Map(), on = new Map();
+  [...p.items.filter((it) => byId[it.id]), { acc: p.acc || [] }].forEach((it) => accTally(it).forEach((n, a) => {
+    m.set(a, (m.get(a) || 0) + n); if (it.id) { if (!on.has(a)) on.set(a, []); on.get(a).push(byId[it.id].model); } }));
+  if (!m.size) return '';
+  const rows = [...m].map(([a, n]) => ({ a, n, x: accById[a] })).sort((u, v) => (u.x.type || '').localeCompare(v.x.type || '') || accBrandName(u.x).localeCompare(accBrandName(v.x)));
+  const total = rows.reduce((t, r) => t + r.n, 0), types = new Map();
+  rows.forEach((r) => { const k = r.x.type || 'Other'; if (!types.has(k)) types.set(k, []); types.get(k).push(r); });
+  return `<div class="section paccsum"><h2>Accessory totals <small>${total} item${total === 1 ? '' : 's'} · ${rows.length} kind${rows.length === 1 ? '' : 's'}</small></h2>
+    <div class="box">${[...types].map(([k, rs]) => `<div class="pasty">${esc(k)}</div>${rs.map((r) => { const ls = on.get(r.a) || [];
+      return `<a class="pasrow" href="#/acc/${r.a}"><b class="pasq">${r.n}×</b>${IMAGES[r.a] ? `<img loading="lazy" src="${esc(imgOf(r.a))}" alt="">` : '<span class="pasimg"></span>'}<span class="pasn"><span>${esc(accBrandName(r.x))}</span><small>${ls.length ? `On ${esc([...new Set(ls)].join(', '))}` : 'Not on a light'}</small></span><i aria-hidden="true">›</i></a>`; }).join('')}`).join('')}</div></div>`;
+}
+const refreshAccSum = (p) => { const el = $('#paccsum'); if (!el || el.dataset.pid !== p.id) return; const h = pkgAccSumHtml(p); if (el.dataset.h !== h) { el.innerHTML = h; el.dataset.h = h; } };
 function stepPkg(id, d) {
   const a = activePkg(); if (!a) return;
   const i = a.items.findIndex((x) => x.id === id); if (i < 0) return;
@@ -1145,7 +1160,7 @@ function syncChrome() {
     if (AX.pid && ap2 && ap2.id !== AX.pid && AX.pidSet === AX.pid) setTimeout(() => replaceHash(axHash(AX.lid, ap2.id)), 0);
     else if ((ap2?.id || '') !== AX.pkSeen) setTimeout(() => AX.refresh?.(), 0);
   }
-  const lo = $('#ploose'); if (lo) { const P = pkgById(lo.dataset.pid); if (P) { const h = looseHtml(P, true); if (lo.dataset.h !== h) { lo.innerHTML = h; lo.dataset.h = h; paintLooseDiff(P); } } }
+  const lo = $('#ploose'); if (lo) { const P = pkgById(lo.dataset.pid); if (P) refreshAccSum(P); if (P) { const h = looseHtml(P, true); if (lo.dataset.h !== h) { lo.innerHTML = h; lo.dataset.h = h; paintLooseDiff(P); } } }
   document.querySelectorAll('.bigpk[data-pka]').forEach((el) => { const h = accPkHtml(accById[el.dataset.pka]); if (el.innerHTML.replace(/\s+/g, ' ') !== h.replace(/\s+/g, ' ')) el.innerHTML = h; });
   document.querySelectorAll('.card').forEach((c) => {
     const on = CMP.includes(c.dataset.id);
@@ -2966,6 +2981,7 @@ function renderPackage(view, { id }) {
     ${PKG.items.length ? '' : `<div class="empty">This package is empty.<br>Tap <b>Add Lights to Package</b>, then <b>+ Package</b> on any light.</div>`}
     <div id="pitems">${groupedItemsHtml(PKG.items, true, PKG.id)}</div>
     <div id="ploose" data-pid="${PKG.id}">${looseHtml(PKG, true)}</div>
+    <div id="paccsum" data-pid="${PKG.id}">${pkgAccSumHtml(PKG)}</div>
     ${PKG.items.length ? `<div class="section"><h2>Notes</h2><textarea class="pnote" id="pnotes" placeholder="Location power, access, call times…">${esc(PKG.notes)}</textarea></div>` : ''}
     <div class="addrow"><button class="btn ghost addto${activePkg() === PKG ? ' on' : ''}" id="paddto">${activePkg() === PKG ? 'Add Lights to Package' : '+ Add Lights to Package'}</button>
       <span id="vsave2w">${isDirty(PKG) ? `<button class="btn savebtn" data-vsave>Save as v${nextVerN(PKG)}</button>` : ''}</span></div>
@@ -2973,7 +2989,7 @@ function renderPackage(view, { id }) {
 
   const refreshTotals = () => { const s = $('#psum'); if (s) s.innerHTML = pkgSummaryHtml(PKG); };
   // Typing doesn't redraw the page, but the "Current / edited since" chip should follow along.
-  const refreshVers = () => { const v = $('#pvers'); if (v) { v.innerHTML = versionsHtml(PKG); $('#ptop').innerHTML = draftBarHtml(PKG); $('#psave').innerHTML = hdrSaveHtml(PKG); $('#vsave2w').innerHTML = isDirty(PKG) ? `<button class="btn savebtn" data-vsave>Save as v${nextVerN(PKG)}</button>` : ''; wireVers(); } paintPkgDiff(PKG); };
+  const refreshVers = () => { const v = $('#pvers'); if (v) { v.innerHTML = versionsHtml(PKG); $('#ptop').innerHTML = draftBarHtml(PKG); $('#psave').innerHTML = hdrSaveHtml(PKG); $('#vsave2w').innerHTML = isDirty(PKG) ? `<button class="btn savebtn" data-vsave>Save as v${nextVerN(PKG)}</button>` : ''; wireVers(); } refreshAccSum(PKG); paintPkgDiff(PKG); };
   // The name box is as wide as its text, so the switch arrow sits right after the name.
   const fitName = () => { const i = $('#pname'); if (!i) return; const cs = getComputedStyle(i), c = fitName.c || (fitName.c = document.createElement('canvas').getContext('2d'));
     c.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; c.letterSpacing = cs.letterSpacing;

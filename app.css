@@ -2587,3 +2587,25 @@ label.toggle input[type="checkbox"]:checked::after { transform: translateX(16px)
 .axsumbar.static { min-height: 48px; padding: 6px 14px; } .axsumbar.static b { font-size: 14px; }
 .axsumbar small, .axsumbar b, .axscope b, .axscope small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sopt.accentry { display: flex; width: 100%; justify-content: space-between; align-items: center; text-align: left; } .accsum .sopt.accentry { margin-top: 8px; }
+
+/* Unsaved changes strip on the summary card: amber, so it reads as "needs saving" against the purple (v306) */
+.pcard:has(.psum) #ptop .dbar.dirty { background: linear-gradient(90deg, #7a4a0e, #5a3a2a 70%, rgba(90, 58, 42, .85)); border-top-color: rgba(255, 196, 102, .55); box-shadow: inset 4px 0 0 #ffb340; }
+.pcard #ptop .dbar.dirty .dbt b { display: flex; align-items: center; gap: 8px; white-space: nowrap; color: #ffd28a; }
+.pcard #ptop .dbar.dirty .dbt small { color: rgba(255, 236, 200, .85); }
+.pcard:not(:has(.psum)) #ptop .dbar.dirty { background: rgba(255, 179, 64, .12); box-shadow: inset 4px 0 0 #ffb340; border-radius: 12px; }
+
+/* Accessory totals at the end of the package page */
+#paccsum:empty { display: none; }
+.paccsum h2 small { margin-left: 6px; color: var(--faint); font-weight: 600; letter-spacing: 0; text-transform: none; }
+.paccsum .box { padding: 4px 0; }
+.pasty { padding: 12px 14px 4px; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); }
+.pasrow { display: grid; grid-template-columns: 38px 40px minmax(0, 1fr) auto; align-items: center; gap: 10px; min-height: 52px; padding: 6px 14px; color: var(--text); text-decoration: none; }
+.pasrow + .pasrow { border-top: 1px solid var(--line); }
+.pasq { font-size: 16px; font-variant-numeric: tabular-nums; color: var(--accent); }
+.pasrow img, .pasimg { width: 40px; height: 40px; border-radius: 10px; object-fit: contain; background: var(--panel2); }
+.pasn { display: flex; flex-direction: column; min-width: 0; font-size: 15px; font-weight: 600; }
+.pasn small { margin-top: 2px; font-size: 12.5px; font-weight: 500; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pasrow > i { font-style: normal; color: var(--faint); }
+@media (max-width: 420px) { .pcard #ptop .dbar.dirty { padding-left: 14px; gap: 8px; } .pcard #ptop .dbar.dirty .dbt b { font-size: 13.5px; gap: 6px; } .pcard #ptop .dbar.dirty .vdbtns .btn { padding: 0 10px; font-size: 14px; } }
+.pcard #ptop .dbar.dirty .dbt { overflow: hidden; }
+.pasn { font-size: 14px; line-height: 1.25; } .pasn > span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
