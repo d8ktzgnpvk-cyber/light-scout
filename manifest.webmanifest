@@ -1,7 +1,7 @@
 {
   "name": "Light Scout",
   "short_name": "Light Scout",
-  "description": "Pick, compare and package motion-picture lighting on the scout.",
+  "description": "Pick, compare and order motion-picture lighting on the scout.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

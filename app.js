@@ -481,7 +481,7 @@ const savePkgs = (quiet = false) => { save('ls.pkgs', PKGS); syncChrome(); if (!
 const touchPkg = (p) => { p.updated = Date.now(); savePkgs(); };
 const pkgById = (id) => PKGS.list.find((p) => p.id === id);
 const pkgsByRecent = () => [...PKGS.list].sort((a, b) => b.updated - a.updated);
-const pkgTitle = (p) => (p.name || '').trim() || 'Untitled package';
+const pkgTitle = (p) => (p.name || '').trim() || 'Untitled order';
 const pkgFixtures = (p) => p.items.reduce((n, it) => n + it.qty, 0);
 const shortDate = (t) => new Date(t).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: new Date(t).getFullYear() === new Date().getFullYear() ? undefined : 'numeric' });
 const clone = (x) => JSON.parse(JSON.stringify(x));
@@ -541,7 +541,7 @@ function createPkg(name = '', from = null, project = lastProj()) {
 }
 
 /* Versions: the package list is a draft, always kept (and synced) as you edit. A version is a frozen,
-   numbered copy of it (v1, v2, …), made by "Save as vN" or when the package is sent. Versions are read-only:
+   numbered copy of it (v1, v2, …), made by "Save as vN" or when the order is sent. Versions are read-only:
    they can be viewed, compared and restored into the draft, and numbers only go up (no branches). */
 // `acc` = accessories in the package that aren't on a particular light (its "Accessories" section).
 const snapOf = (p) => ({ items: clone(p.items), notes: p.notes || '', acc: [...(p.acc || [])] });
@@ -810,7 +810,7 @@ function askConfirm({ title, body = '', ok = 'OK', danger = false }) {
     };
   });
 }
-const confirmDelPkg = (p) => askConfirm({ title: `Delete "${pkgTitle(p)}"?`, body: "This deletes the package and its version history. It can't be undone.", ok: 'Delete', danger: true });
+const confirmDelPkg = (p) => askConfirm({ title: `Delete "${pkgTitle(p)}"?`, body: "This deletes the order and its version history. It can't be undone.", ok: 'Delete', danger: true });
 function chooseSheet(title, opts) {
   return new Promise((resolve) => {
     const el = document.createElement('div');
@@ -925,11 +925,11 @@ function openPkgPicker({ title, has = () => 0, onPick, cur = '', proj = null }) 
   const rows = () => { const ps = pkgsIn(pj);
     return `${ps.map((p) => { const n = has(p); return `<button class="sopt${p.id === cur ? ' on' : ''}" data-pid="${p.id}">
       <span class="sic">${p.id === cur ? '✓' : pkgFixtures(p)}</span><span><b>${esc(pkgTitle(p))}</b><small>${p.id === cur ? '<span class="pkhas">adding here · </span>' : ''}${pkgFixtures(p)} fixture${pkgFixtures(p) === 1 ? '' : 's'} · ${shortDate(p.updated)}${n ? ` · <span class="pkhas">already has ${n}</span>` : ''}</small></span></button>`; }).join('')}
-      ${ps.length ? '' : '<p class="hint pkempty">No packages in this project yet.</p>'}
-      <button type="button" class="pkaddnew" data-s="new">+ New package</button>`; };
+      ${ps.length ? '' : '<p class="hint pkempty">No orders in this project yet.</p>'}
+      <button type="button" class="pkaddnew" data-s="new">+ New order</button>`; };
   el.innerHTML = `<div class="sheet pkpick" role="dialog" aria-label="${esc(title)}">
     <div class="sheethead"><b>${esc(title)}</b><button class="xbtn" data-s="close" aria-label="Close">×</button></div>
-    ${proj !== null ? '' : `<label class="pkprojrow"><span class="pklabel">Project</span><select class="pkpsel" id="pkproj" aria-label="Project">${projOptions(pj)}</select></label><div class="pklabel">Packages</div>`}
+    ${proj !== null ? '' : `<label class="pkprojrow"><span class="pklabel">Project</span><select class="pkpsel" id="pkproj" aria-label="Project">${projOptions(pj)}</select></label><div class="pklabel">Orders</div>`}
     <div class="pklist">${rows()}</div>
   </div>`;
   document.body.appendChild(el);
@@ -940,7 +940,7 @@ function openPkgPicker({ title, has = () => 0, onPick, cur = '', proj = null }) 
   el.onclick = async (e) => {
     if (e.target === el || e.target.closest('[data-s="close"]')) return close();
     if (e.target.closest('[data-s="new"]')) {
-      const name = await askText({ title: 'New package', placeholder: 'e.g. Main unit', ok: 'Create', hint: pj ? `In ${projTitle(projById(pj))}` : '' });
+      const name = await askText({ title: 'New order', placeholder: 'e.g. Main unit', ok: 'Create', hint: pj ? `In ${projTitle(projById(pj))}` : '' });
       if (!name) return;
       close(); onPick(createPkg(name, null, pj), true); return;
     }
@@ -961,12 +961,12 @@ const pickPkgFor = (id) => {
   });
 };
 // Light card's package cell: "+ Package", or a green − qty + stepper once the light is in the active package.
-function pkCellHtml(id, label = 'Package') {
+function pkCellHtml(id, label = 'Order') {
   const a = activePkg(), q = a ? (a.items.find((x) => x.id === id)?.qty || 0) : 0;
-  if (!q) return `<button type="button" class="pkcell pkadd" data-act="pkg" data-id="${id}" aria-label="Add to package"><span class="pkl">${label}</span><i></i><span class="pkp">+</span></button>`;
+  if (!q) return `<button type="button" class="pkcell pkadd" data-act="pkg" data-id="${id}" aria-label="Add to order"><span class="pkl">${label}</span><i></i><span class="pkp">+</span></button>`;
   return `<span class="pkcell pkstep" title="${esc(`${q} in ${pkgTitle(a)}`)}">
     <button type="button" data-act="pkdec" data-id="${id}" aria-label="One less in ${esc(pkgTitle(a))}">−</button>
-    <b class="num" aria-label="${q} in package">${q}</b>
+    <b class="num" aria-label="${q} in order">${q}</b>
     <button type="button" data-act="pkinc" data-id="${id}" aria-label="One more in ${esc(pkgTitle(a))}">+</button></span>`;
 }
 // Accessories under each light card: opens the Accessories tab for this light (count = how many are in the active package).
@@ -977,7 +977,7 @@ function accPanelHtml(l) {
   if (!accs.length) return `<div class="accpanel none" data-accfor="${l.id}"><button type="button" class="acctoggle" data-act="lnote" data-id="${l.id}">${it?.note ? `<span class="lnote">Note: ${esc(it.note)}</span>` : 'Add note'}</button></div>`;
   const inPkg = (it?.acc || []).filter((x) => accById[x]).length;
   return `<div class="accpanel" data-accfor="${l.id}">
-    <button type="button" class="acctoggle" data-act="accgo" data-id="${l.id}"><span>Accessories</span><i aria-hidden="true">›</i>${inPkg ? `<b class="accin">${inPkg} in package</b>` : ''}</button>
+    <button type="button" class="acctoggle" data-act="accgo" data-id="${l.id}"><span>Accessories</span><i aria-hidden="true">›</i>${inPkg ? `<b class="accin">${inPkg} in order</b>` : ''}</button>
   </div>`;
 }
 // The one way into Accessories for a light (light page, quick look, package row panel), worded the same everywhere.
@@ -1019,7 +1019,7 @@ function stepAcc(id, aid, d, a = activePkg()) {
 }
 /* Accessory steppers outside the card dropdown (accessory pages, accessory tiles). Each adds to a target:
    the light it's shown for (light page tiles, or an accessory page opened from a light), else the
-   package's own Accessories section. */
+   order's own Accessories section. */
 const accOn = (p, aid) => (p ? p.items.filter((it) => (it.acc || []).includes(aid)).map((it) => [it, accCount(it, aid)]) : []);
 const looseCount = (p, aid) => (p?.acc || []).filter((x) => x === aid).length;
 const accQty = (aid, lid, p = activePkg()) => { return lid ? accCount(p?.items.find((x) => x.id === lid), aid) : looseCount(p, aid); };
@@ -1052,11 +1052,11 @@ function accPkHtml(a) {
   const p = activePkg(), lid = accCtxLight(), n = accQty(a.id, lid);
   const on = accOn(p, a.id), loose = looseCount(p, a.id);
   const where = [...on.map(([it, c]) => `<a href="#/light/${it.id}">${esc(byId[it.id].model)}</a>${c > 1 ? ` ×${c}` : ''}`), ...(loose ? [`<a href="#/package/${p.id}">Accessories</a>${loose > 1 ? ` ×${loose}` : ''}`] : [])];
-  const target = `<div class="pkwhere">${lid ? `Adds to ${esc(byId[lid].model)}` : `Adds to ${p ? esc(pkgTitle(p)) : 'the package'} · Accessories`}${where.length ? ` · in package: ${where.join(' · ')}` : ''}</div>`;
-  if (!n) return `<button type="button" class="pkcell pkadd" data-act="apkinc" data-acc="${a.id}" aria-label="Add ${esc(a.name)} to package"><span class="pkl">Add to package</span><i></i><span class="pkp">+</span></button>${target}`;
+  const target = `<div class="pkwhere">${lid ? `Adds to ${esc(byId[lid].model)}` : `Adds to ${p ? esc(pkgTitle(p)) : 'the order'} · Accessories`}${where.length ? ` · in package: ${where.join(' · ')}` : ''}</div>`;
+  if (!n) return `<button type="button" class="pkcell pkadd" data-act="apkinc" data-acc="${a.id}" aria-label="Add ${esc(a.name)} to order"><span class="pkl">Add to order</span><i></i><span class="pkp">+</span></button>${target}`;
   return `<span class="pkcell pkstep" title="${esc(`${n} in ${pkgTitle(p)}`)}">
     <button type="button" data-act="apkdec" data-acc="${a.id}" aria-label="One less ${esc(a.name)}">−</button>
-    <b class="num" aria-label="${n} in package">${n}</b>
+    <b class="num" aria-label="${n} in order">${n}</b>
     <button type="button" data-act="apkinc" data-acc="${a.id}" aria-label="One more ${esc(a.name)}">+</button></span>${target}`;
 }
 // The package's Accessories section: chips (read-only) or rows with steppers (editable).
@@ -1097,7 +1097,7 @@ const chooseActivePkg = () => openPkgPicker({
 // Jump to another package (it becomes the one lights are added to).
 // Only this project's packages: other projects are reached from the Projects tab.
 const switchPkg = () => { const r = currentRoute(), P = (r.id && pkgById(r.id)) || activePkg(), j = P ? projOf(P) : ''; openPkgPicker({
-  title: j ? `Packages in ${projTitle(projById(j))}` : 'Go to package', cur: P?.id, proj: j,
+  title: j ? `Orders in ${projTitle(projById(j))}` : 'Go to order', cur: P?.id, proj: j,
   onPick: (p) => { setActivePkg(p); location.hash = `#/package/${p.id}`; },
 }); };
 
@@ -1112,7 +1112,7 @@ function pkgMenu(btn) {
   m.className = 'pkmenu'; m.setAttribute('role', 'menu');
   m.innerHTML = `<div class="pkmhead">${j ? esc(projTitle(projById(j))) : 'Not in a project'}</div>
     ${ps.map((p) => `<button role="menuitem" class="pkmi${p === P ? ' on' : ''}" data-pid="${p.id}"><span class="pkmck">${p === P ? '✓' : ''}</span><span class="pkmnm">${esc(pkgTitle(p))}</span><small>${pkgFixtures(p)}</small></button>`).join('')}
-    <button role="menuitem" class="pkmi pkmnew" data-new="1"><span class="pkmck">+</span><span class="pkmnm">New package</span></button>
+    <button role="menuitem" class="pkmi pkmnew" data-new="1"><span class="pkmck">+</span><span class="pkmnm">New order</span></button>
     ${PKG_ACTS?.id === P.id ? `${P.versions.length ? `<button role="menuitem" class="pkmi pkmact" data-pa="cmp"><span class="pkmck">⇄</span><span class="pkmnm">Compare versions</span></button>` : ''}${P.items.length || P.acc?.length ? `<button role="menuitem" class="pkmi pkmact danger" data-pa="clear"><span class="pkmck">⌫</span><span class="pkmnm">Clear list</span></button>` : ''}` : ''}`;
   document.body.appendChild(m);
   const r = btn.getBoundingClientRect(), w = m.offsetWidth;
@@ -1127,7 +1127,7 @@ function pkgMenu(btn) {
     close();
     if (b.dataset.pa) { PKG_ACTS?.[b.dataset.pa]?.(); return; }
     if (b.dataset.new) {
-      const name = await askText({ title: 'New package', placeholder: 'e.g. Main unit', ok: 'Create', hint: j ? `In ${projTitle(projById(j))}` : '' });
+      const name = await askText({ title: 'New order', placeholder: 'e.g. Main unit', ok: 'Create', hint: j ? `In ${projTitle(projById(j))}` : '' });
       if (!name) return; const np = createPkg(name, null, j); setActivePkg(np); location.hash = `#/package/${np.id}`; return;
     }
     const p = pkgById(b.dataset.pid); if (p && p !== P) { setActivePkg(p); location.hash = `#/package/${p.id}`; }
@@ -1138,11 +1138,11 @@ function syncChrome() {
   $('#cmpBadge').textContent = CMP.length || '';
   const ap = activePkg(), chip = $('#actPkg');
   chip.innerHTML = ap ? `<span class="apl">Adding to</span>${projOf(ap) ? `<span class="apj">${esc(projTitle(projById(projOf(ap))))}</span><span class="aps">›</span>` : ''}<b>${esc(pkgTitle(ap))}</b><span class="apc">▾</span>`
-    : `<span class="apl">${PKGS.list.length ? 'Choose a package' : 'No package yet'}</span><span class="apc">▾</span>`;
+    : `<span class="apl">${PKGS.list.length ? 'Choose an order' : 'No order yet'}</span><span class="apc">▾</span>`;
   chip.classList.toggle('none', !ap);
   // Bottom tab that jumps straight to the package being worked on.
   const ct = $('#curPkgTab');
-  if (ct) { ct.href = ap ? `#/package/${ap.id}` : '#/package'; ct.title = ap ? `Packages · ${fullTitle(ap)}` : 'Choose a package'; $('#curPkgLab').textContent = 'Packages'; }
+  if (ct) { ct.href = ap ? `#/package/${ap.id}` : '#/package'; ct.title = ap ? `Orders · ${fullTitle(ap)}` : 'Choose an order'; $('#curPkgLab').textContent = 'Orders'; }
 
   const at = $('#accTab'); if (at) at.href = '#/accessories'; // the tab opens all accessories, no light picked
   const tray = $('#tray');
@@ -1155,7 +1155,7 @@ function syncChrome() {
       <a class="btn" href="#/compare">Compare ${CMP.length}</a>`;
   }
   // Light page and accessory page steppers follow the active package too.
-  document.querySelectorAll('.bigpk[data-pkl]').forEach((el) => { const h = pkCellHtml(el.dataset.pkl, 'Add to package'); if (el.innerHTML.replace(/\s+/g, ' ') !== h.replace(/\s+/g, ' ')) el.innerHTML = h; });
+  document.querySelectorAll('.bigpk[data-pkl]').forEach((el) => { const h = pkCellHtml(el.dataset.pkl, 'Add to order'); if (el.innerHTML.replace(/\s+/g, ' ') !== h.replace(/\s+/g, ' ')) el.innerHTML = h; });
   document.querySelectorAll('.tstep[data-acc]').forEach((el) => { const h = tileStepHtml(el.dataset.acc, el.dataset.lid, el.dataset.pid); if (el.outerHTML.replace(/\s+/g, ' ') !== h.replace(/\s+/g, ' ')) el.outerHTML = h; });
   // Accessories page: follow a package switched from the header, so counts and saves stay on one package.
   if (currentRoute().name === 'accs' && AX.refresh) {
@@ -1204,8 +1204,8 @@ function currentRoute(hash = location.hash) {
 const scrollMem = {};
 let lastRouteKey = '';
 /* Navigation model
-   - Back means "up": every page has a fixed parent (package → its project, project → Projects,
-     compare versions → package, photometrics → light), so the label always says where it lands.
+   - Back means "up": every page has a fixed parent (order → its project, project → Projects,
+     compare versions → order, photometrics → light), so the label always says where it lands.
    - The one exception is a light page, which goes back to wherever you opened it from.
    - HIST mirrors the browser's own history (each entry is stamped with its index in history.state),
      so when the target is the previous entry Back uses history.back() and the phone's back gesture agrees. */
@@ -1223,7 +1223,7 @@ function trackHistory() {
   try { sessionStorage.setItem('ls.hist', JSON.stringify(HIST)); } catch { /* private mode */ }
 }
 function routeLabel(r) {
-  return { home: 'Home', favs: 'Favorites', accs: 'Accessories', catalog: 'Lights', detail: r.id && byId[r.id] ? byId[r.id].model : 'Light', acc: r.id && accById[r.id] ? accById[r.id].name : 'Accessory', photo: 'Photometrics', compare: 'Compare', cphoto: 'Compare photometrics', package: 'Projects', pkgedit: r.id && pkgById(r.id) ? pkgTitle(pkgById(r.id)) : 'Package', shared: 'Shared package', account: 'Account',
+  return { home: 'Home', favs: 'Favorites', accs: 'Accessories', catalog: 'Lights', detail: r.id && byId[r.id] ? byId[r.id].model : 'Light', acc: r.id && accById[r.id] ? accById[r.id].name : 'Accessory', photo: 'Photometrics', compare: 'Compare', cphoto: 'Compare photometrics', package: 'Projects', pkgedit: r.id && pkgById(r.id) ? pkgTitle(pkgById(r.id)) : 'Order', shared: 'Shared order', account: 'Account',
     project: r.id && projById(r.id) ? projTitle(projById(r.id)) : 'Project', version: `Version ${r.n}`, vdiff: 'Compare versions' }[r.name];
 }
 const pkgParent = (p) => (p && projOf(p) ? `#/project/${projOf(p)}` : '#/package');
@@ -1297,7 +1297,7 @@ const HOME_ICO = {
 // Home: the four main steps as a staircase — each box steps in under the one that holds it.
 const HOME_STEPS = [
   { k: 'proj', t: 'Projects', d: 'The job', ex: 'a commercial, a series' },
-  { k: 'pkg', t: 'Packages', d: 'An order per unit or location', ex: 'Main unit, 2nd unit, Stage' },
+  { k: 'pkg', t: 'Orders', d: 'One per unit or location', ex: 'Main unit, 2nd unit, Stage' },
   { k: 'light', t: 'Lights', d: 'Fixtures in the order', ex: 'SkyPanel, ARRI M90, Aputure XT52' },
   { k: 'acc', t: 'Accessories', d: 'What goes on each light', ex: 'softboxes, grids, rings' },
 ];
@@ -1439,7 +1439,7 @@ function quickLook(id) {
       <span class="qlhbtns">${favBtn(id)}<button class="xbtn" data-s="close" aria-label="Close">×</button></span></div>
     <a class="qlimg" href="#/light/${id}"><img src="${esc(imgOf(id))}" alt=""></a>
     <div class="qltags">${tags(l)}${FORM[l.form] ? `<span class="ctype">${esc(FORM[l.form])}</span>` : ''}</div>
-    <div class="actions qlacts"><div class="bigpk" data-pkl="${id}">${pkCellHtml(id, 'Add to package')}</div>
+    <div class="actions qlacts"><div class="bigpk" data-pkl="${id}">${pkCellHtml(id, 'Add to order')}</div>
       <button class="btn ghost" data-act="cmp" data-id="${id}" data-ql-cmp>${cmpLabel()}</button></div>
     <div class="qlstats">
       <div class="qlstat wide"><small>Output ${esc(at3())}</small><b class="num">${lx != null ? bigNum(fmtAt3(lx)) : '—'}</b>${bars(l.tier, false, true)}</div>
@@ -1788,7 +1788,7 @@ function renderDetail(view, { id }) {
         <div class="tierbox"><div class="tierhd">Brightness</div>${bars(l.tier, true)}<p><b style="color:var(--text)">${esc(t.eq)}.</b></p>${l.use ? `<p class="use">${esc(l.use)}</p>` : `<p>${esc(t.use)}</p>`}</div>
         <div class="pinhead lacts">
         <div class="actions">
-          <div class="bigpk" data-pkl="${l.id}">${pkCellHtml(l.id, 'Add to package')}</div>
+          <div class="bigpk" data-pkl="${l.id}">${pkCellHtml(l.id, 'Add to order')}</div>
           <button class="btn ghost" data-act="cmp" data-id="${l.id}">${CMP.includes(l.id) ? '✓ In compare' : 'Add to compare'}</button>
         </div>
         </div>
@@ -2163,7 +2163,7 @@ function renderCompare(view) {
     ${cmpHeadHtml('', cols.length, `<tr><th class="rl">${sortRow ? `Sorted by<br><span style="color:var(--accent)">${esc(rowLabel(sortRow))}</span>` : 'Tap a row name to sort'}</th>
         ${cols.map((l) => `<th class="colhead"><a href="#/light/${l.id}"><img src="${esc(imgOf(l.id))}" alt=""><span class="faint" style="font-size:11px;font-weight:400">${esc(l.brand)}</span>${esc(l.model)}${lenTag(l)}</a>
           <button class="xbtn" data-act="cmp-rm" data-id="${l.id}" aria-label="Remove ${esc(l.model)}">×</button>
-          <button class="btn small ghost" data-act="pkg" data-id="${l.id}" style="margin-top:4px">+ Package</button></th>`).join('')}</tr>`)}
+          <button class="btn small ghost" data-act="pkg" data-id="${l.id}" style="margin-top:4px">+ Order</button></th>`).join('')}</tr>`)}
     </div>
     ${cmpBodyHtml('', cols.length, body)}
     <p class="hint">▲ green = best in this row. Tap a row name to sort columns by it; tap again to flip. The distance row uses your exposure settings (change them on any light's page).</p>`;
@@ -2286,7 +2286,7 @@ function pkgTotals(items) {
 }
 
 /* Production details on a project: company, PO / quote numbers, shoot dates, and pickup or delivery.
-   They go out with every shared PDF, text and link for the project or its packages. */
+   They go out with every shared PDF, text and link for the project or its orders. */
 const fmtDay = (iso, yr = true) => (iso ? new Date(`${iso}T12:00`).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric', ...(yr ? { year: 'numeric' } : {}) }) : '');
 function dayRange(a, b) {
   if (!a && !b) return '';
@@ -2332,7 +2332,7 @@ const boldLine = (t) => [...t].map((ch) => {
 }).join('');
 function pkgText(p, n, extra = []) {
   const head = p.id ? fullTitle(p) : p.name;
-  const lines = [`LIGHT PACKAGE${head ? ` — ${head}` : ''}${n ? ` (v${n})` : ''}`];
+  const lines = [`LIGHT ORDER${head ? ` — ${head}` : ''}${n ? ` (v${n})` : ''}`];
   const det = p.details || (p.id ? projDetails(projById(projOf(p))) : []);
   const all = [...(p.noDetails ? [] : det), ...extra];
   if (all.length) lines.push(...detailsText(all));
@@ -2385,7 +2385,7 @@ function pkgSummaryHtml(p) {
   const split = SRC_ORDER.map(([k, lab]) => [lab, p.items.reduce((n, it) => n + (byId[it.id]?.source === k ? it.qty : 0), 0)]).filter(([, n]) => n);
   const cell = (lab, big, sub) => `<div class="psc"><small>${lab}</small><b>${bigNum(big)}</b>${sub ? `<span>${sub}</span>` : ''}</div>`;
   return `<div class="psum">
-    <div class="pslab">Package summary</div>
+    <div class="pslab">Order summary</div>
     <div class="psbig">${T.fixtures} <span class="unit">fixture${T.fixtures === 1 ? '' : 's'}</span></div>
     <div class="pssplit">${split.map(([lab, n]) => `<span><b>${n}</b> ${esc(lab)}</span>`).join('')}${T.batt ? `<span><b>${T.batt}</b> on battery</span>` : ''}</div>
     <div class="psgrid">
@@ -2501,7 +2501,7 @@ function openRowSheet(PKG, it, changed, opts = {}) {
       ${opts.noAdd ? '' : accEntryHtml(l, PKG.id)}
       <h4 class="rslab">Note</h4>
       <input class="pnote" data-rs="note" placeholder="e.g. bring spare bulb, needs 100A feed" value="${esc(it.note || '')}" aria-label="Note for ${esc(l.model)}">
-      <button type="button" class="linkbtn danger rsrm" data-pact="rm">Remove ${esc(l.model)} from the package</button>
+      <button type="button" class="linkbtn danger rsrm" data-pact="rm">Remove ${esc(l.model)} from the order</button>
     </div>`;
   };
   el.innerHTML = body();
@@ -2550,8 +2550,8 @@ function startRename(el) {
   const label = el.querySelector('span');
   const inp = document.createElement('input');
   inp.className = 'reninput'; inp.value = obj.name || ''; inp.enterKeyHint = 'done';
-  inp.placeholder = el.dataset.ren === 'pkg' ? 'Untitled package' : 'Untitled project';
-  inp.setAttribute('aria-label', el.dataset.ren === 'pkg' ? 'Package name' : 'Project name');
+  inp.placeholder = el.dataset.ren === 'pkg' ? 'Untitled order' : 'Untitled project';
+  inp.setAttribute('aria-label', el.dataset.ren === 'pkg' ? 'Order name' : 'Project name');
   el.classList.add('editing'); el.replaceChildren(inp); inp.focus(); inp.select();
   let done = false;
   const finish = (save) => {
@@ -2599,7 +2599,7 @@ function wirePkCards(view, redraw) {
 // "Move To" on a package card: pick another project (or make a new one) and refile the package there.
 async function movePkg(p) {
   const cur = projOf(p);
-  const opts = projectsByRecent().filter((j) => j.id !== cur).map((j) => ({ k: j.id, label: projTitle(j), icon: '▸', sub: `${pkgsIn(j.id).length} package${pkgsIn(j.id).length === 1 ? '' : 's'}` }));
+  const opts = projectsByRecent().filter((j) => j.id !== cur).map((j) => ({ k: j.id, label: projTitle(j), icon: '▸', sub: `${pkgsIn(j.id).length} order${pkgsIn(j.id).length === 1 ? '' : 's'}` }));
   opts.push({ k: '__new', label: 'New project…', icon: '+' });
   const k = await chooseSheet(`Move “${pkgTitle(p)}” to…`, opts);
   if (!k) return false;
@@ -2633,9 +2633,9 @@ const actRow = (k, canShare) => `<div class="actrow">
 async function deleteProjectFlow(J) {
   const n = pkgsIn(J.id).length;
   const k = await chooseSheet(`Delete “${projTitle(J)}”?`, n ? [
-    { k: 'keep', icon: '📦', label: 'Delete project, keep packages', sub: `Its ${n} package${n === 1 ? '' : 's'} move to “No project”.` },
-    { k: 'all', icon: '🗑', label: `Delete project and its ${n} package${n === 1 ? '' : 's'}`, sub: 'Including their version history. Can’t be undone.', danger: true },
-  ] : [{ k: 'keep', icon: '🗑', label: 'Delete project', sub: 'It has no packages.', danger: true }]);
+    { k: 'keep', icon: '📦', label: 'Delete project, keep orders', sub: `Its ${n} order${n === 1 ? '' : 's'} move to “No project”.` },
+    { k: 'all', icon: '🗑', label: `Delete project and its ${n} order${n === 1 ? '' : 's'}`, sub: 'Including their version history. Can’t be undone.', danger: true },
+  ] : [{ k: 'keep', icon: '🗑', label: 'Delete project', sub: 'It has no orders.', danger: true }]);
   if (!k) return false;
   deleteProject(J, k === 'all'); toast('Project deleted'); return true;
 }
@@ -2653,7 +2653,7 @@ function renderPackages(view) {
   const archBtn = (id) => `<button type="button" class="trashbtn archbtn" data-jarch="${id}" aria-label="Archive project" title="Archive project">${ARCH_ICO}</button>`;
   // Archive rows: open, unarchive, duplicate (copy goes to the top of current projects), delete.
   const archRow = (j) => { const n = pkgsIn(j.id).length;
-    return `<div class="projrow arow"><a class="prtxt" href="#/project/${j.id}"><b>${esc(projTitle(j))}</b><small>${n} package${n === 1 ? '' : 's'} · archived ${shortDate(j.info.archived)}</small></a>
+    return `<div class="projrow arow"><a class="prtxt" href="#/project/${j.id}"><b>${esc(projTitle(j))}</b><small>${n} order${n === 1 ? '' : 's'} · archived ${shortDate(j.info.archived)}</small></a>
       <button type="button" class="trashbtn archbtn" data-junarch="${j.id}" aria-label="Move back to projects" title="Move back to projects">${UNARCH_ICO}</button>
       <button type="button" class="trashbtn archbtn" data-jdup="${j.id}" aria-label="Duplicate into projects" title="Duplicate into projects">${DUP_ICO}</button>${trash(j.id)}</div>`; };
   // A project card, in priority order: how many packages, when it was last edited, when it was sent.
@@ -2666,22 +2666,22 @@ function renderPackages(view) {
       <a class="jcmain" href="#/project/${j.id}" aria-label="Open ${esc(projTitle(j))}">
         <span class="jckick">Project${co ? ` · ${esc(co)}` : ''}</span>
         <b class="jcname">${esc(projTitle(j))}</b>
-        <span class="jcfacts"><span class="jcn"><b>${n}</b> package${n === 1 ? '' : 's'}</span><span class="jced">Edited ${shortDate(projActivity(j))}</span><span class="pkpill ${sent ? 'ok' : ''}">${sent ? `✓ Sent ${shortDate(sent)}` : 'Not sent'}</span></span>
+        <span class="jcfacts"><span class="jcn"><b>${n}</b> order${n === 1 ? '' : 's'}</span><span class="jced">Edited ${shortDate(projActivity(j))}</span><span class="pkpill ${sent ? 'ok' : ''}">${sent ? `✓ Sent ${shortDate(sent)}` : 'Not sent'}</span></span>
         ${imgs.length ? `<span class="jcimgs">${imgs.map((id) => `<img loading="lazy" src="${esc(imgOf(id))}" alt="">`).join('')}</span>` : ''}
       </a>
-      <div class="jcfoot"><button type="button" class="jctog" data-jtog="${j.id}" aria-expanded="${open}">${open ? 'Hide packages' : 'Show packages'} <i aria-hidden="true">▾</i></button>
+      <div class="jcfoot"><button type="button" class="jctog" data-jtog="${j.id}" aria-expanded="${open}">${open ? 'Hide orders' : 'Show orders'} <i aria-hidden="true">▾</i></button>
         <span class="pkacts">${archBtn(j.id)}${trash(j.id)}</span></div>
-      ${open ? `<div class="projbody">${ps.length ? `<div class="pkcards">${ps.map(pkCardHtml).join('')}</div>` : '<p class="hint" style="margin:0 2px">No packages yet.</p>'}
-        <button class="addpk" data-jadd="${j.id}">+ Package</button></div>` : ''}</div>`;
+      ${open ? `<div class="projbody">${ps.length ? `<div class="pkcards">${ps.map(pkCardHtml).join('')}</div>` : '<p class="hint" style="margin:0 2px">No orders yet.</p>'}
+        <button class="addpk" data-jadd="${j.id}">+ Order</button></div>` : ''}</div>`;
   };
   view.innerHTML = `
     <div class="pkhead"><h1>Projects</h1><div class="pkheadbtns">${PKGS.projects.length > 1 ? `<select id="jsort" class="jsort" aria-label="Sort projects">${Object.entries(PROJ_SORTS).map(([k, lab]) => `<option value="${k}"${projSortKey() === k ? ' selected' : ''}>${lab}</option>`).join('')}</select>` : ''}<button class="btn jnewbtn" id="jnew"><span>+</span> New project</button></div></div>
     ${projs.length || loose.length || arch.length ? `<div class="projlist">${projs.map(projRow).join('')}</div>
       ${loose.length ? `<section class="projsec"><div class="projhd"><div class="projname"><b class="noproj">No project</b>
-        <span class="projmeta"><button class="addpk" data-jadd="">+ Package</button><small>${loose.length} package${loose.length === 1 ? '' : 's'}</small></span></div></div>
+        <span class="projmeta"><button class="addpk" data-jadd="">+ Order</button><small>${loose.length} order${loose.length === 1 ? '' : 's'}</small></span></div></div>
         <div class="pkcards">${loose.map(pkCardHtml).join('')}</div></section>` : ''}
       ${arch.length ? `<details class="jarch"><summary><span class="jarchl">Archive</span><span class="faint">${arch.length} project${arch.length === 1 ? '' : 's'}</span></summary><div class="projlist">${arch.map(archRow).join('')}</div></details>` : ''}`
-    : `<div class="empty">No packages yet.<br>Start a project (e.g. a commercial), then add<br>a package for each unit, stage or location.<br><br><button class="btn" id="jnew2">+ New project</button><br><br><a class="linkbtn" href="#/">or browse lights first</a></div>`}`;
+    : `<div class="empty">No orders yet.<br>Start a project (e.g. a commercial), then add<br>an order for each unit, stage or location.<br><br><button class="btn" id="jnew2">+ New project</button><br><br><a class="linkbtn" href="#/">or browse lights first</a></div>`}`;
   const newProj = async () => {
     const name = await askText({ title: 'New project', placeholder: 'e.g. Taco Bell commercial', ok: 'Create' });
     if (name) { const j = createProject(name); location.hash = `#/project/${j.id}`; }
@@ -2690,7 +2690,7 @@ function renderPackages(view) {
   const js = $('#jsort'); if (js) js.onchange = () => { localStorage.setItem('ls.projSort', js.value); renderPackages(view); };
   const j2 = $('#jnew2'); if (j2) j2.onclick = newProj;
   const newPkgIn = async (pid) => {
-    const name = await askText({ title: pid ? `New package in ${projTitle(projById(pid))}` : 'New package', placeholder: 'e.g. Main unit, 2nd unit, Stage 5', ok: 'Create' });
+    const name = await askText({ title: pid ? `New order in ${projTitle(projById(pid))}` : 'New order', placeholder: 'e.g. Main unit, 2nd unit, Stage 5', ok: 'Create' });
     if (name === null) return;
     const p = createPkg(name, null, pid); location.hash = `#/package/${p.id}`;
   };
@@ -2786,11 +2786,11 @@ function renderProject(view, { id }) {
       <div class="jkick">Project${f.company ? ` · ${esc(f.company)}` : ''}</div>
       <input class="pkgname jname" id="jname" placeholder="Project name (e.g. Taco Bell commercial)" value="${esc(J.name)}" aria-label="Project name">
       <button type="button" class="jmeta" id="jmetago" aria-label="Edit production details">${meta || '<span class="jhint">+ Add shoot dates, company and PO</span>'}</button>
-      <div class="jstats">${stat(ps.length, `package${ps.length === 1 ? '' : 's'}`)}${stat(fx, `fixture${fx === 1 ? '' : 's'}`)}${stat(kw ? fmtW(kw) : '—', kw ? '' : 'draw')}${stat(acc, `accessor${acc === 1 ? 'y' : 'ies'}`)}</div>
+      <div class="jstats">${stat(ps.length, `order${ps.length === 1 ? '' : 's'}`)}${stat(fx, `fixture${fx === 1 ? '' : 's'}`)}${stat(kw ? fmtW(kw) : '—', kw ? '' : 'draw')}${stat(acc, `accessor${acc === 1 ? 'y' : 'ies'}`)}</div>
     </div>
     ${projInfoHtml(J)}
-    <div class="pkhead sub jpkhead"><h2>Packages</h2><button class="jnewpk" id="jpadd"><span>+</span> New package</button></div>
-    ${ps.length ? `<div class="pkcards">${ps.map(pkCardHtml).join('')}</div>` : '<div class="jempty"><b>No packages yet</b><span>Add one for each unit, stage or location.</span></div>'}
+    <div class="pkhead sub jpkhead"><h2>Orders</h2><button class="jnewpk" id="jpadd"><span>+</span> New order</button></div>
+    ${ps.length ? `<div class="pkcards">${ps.map(pkCardHtml).join('')}</div>` : '<div class="jempty"><b>No orders yet</b><span>Add one for each unit, stage or location.</span></div>'}
     <div class="actrow jacts">
       ${canShare ? `<button class="btn" id="jshare">${SHARE_ICO}<span>Share</span></button>` : ''}
       <button class="btn ghost" id="jdup">${DUP_ICO}<span>Duplicate</span></button>
@@ -2817,7 +2817,7 @@ function renderProject(view, { id }) {
   };
   setLastProj(id);
   $('#jpadd').onclick = async () => {
-    const name = await askText({ title: `New package in ${projTitle(J)}`, placeholder: 'e.g. Main unit, 2nd unit, Stage 5', ok: 'Create' });
+    const name = await askText({ title: `New order in ${projTitle(J)}`, placeholder: 'e.g. Main unit, 2nd unit, Stage 5', ok: 'Create' });
     if (name === null) return;
     const p = createPkg(name, null, id); location.hash = `#/package/${p.id}`;
   };
@@ -3031,16 +3031,16 @@ function renderPackage(view, { id }) {
     <div class="pinhead pkcrumb">${crumbsHtml(PKG)}</div>
     <div class="pinhead pin2 pkhdr">
       <div class="pkghero">
-        <div class="pkgnamerow"><span class="pknamewrap"><input class="pkgname big" id="pname" aria-label="Package name" placeholder="Package name (e.g. Main unit, 2nd unit, Stage 5)" value="${esc(PKG.name)}"><button type="button" class="pkswico" data-act="pkswitch" aria-label="Switch package, compare or clear" title="Switch package, compare or clear" aria-haspopup="menu">${CHEV_ICO}</button></span>
+        <div class="pkgnamerow"><span class="pknamewrap"><input class="pkgname big" id="pname" aria-label="Order name" placeholder="Order name (e.g. Main unit, 2nd unit, Stage 5)" value="${esc(PKG.name)}"><button type="button" class="pkswico" data-act="pkswitch" aria-label="Switch order, compare or clear" title="Switch order, compare or clear" aria-haspopup="menu">${CHEV_ICO}</button></span>
         <span id="psave">${hdrSaveHtml(PKG)}</span></div></div>
     </div>
     <div class="pcard"><div id="psum">${pkgSummaryHtml(PKG)}</div><div id="ptop">${draftBarHtml(PKG)}</div><div id="pvers">${versionsHtml(PKG)}</div></div>
-    ${PKG.items.length ? '' : `<div class="empty">This package is empty.<br>Tap <b>Add Lights to Package</b>, then <b>+ Package</b> on any light.</div>`}
+    ${PKG.items.length ? '' : `<div class="empty">This order is empty.<br>Tap <b>Add Lights to Order</b>, then <b>+ Order</b> on any light.</div>`}
     <div id="pitems">${groupedItemsHtml(PKG.items, true, PKG.id)}</div>
     <div id="ploose" data-pid="${PKG.id}">${looseHtml(PKG, true)}</div>
     <div id="paccsum" data-pid="${PKG.id}">${pkgAccSumHtml(PKG)}</div>
     ${PKG.items.length ? `<div class="section"><h2>Notes</h2><textarea class="pnote" id="pnotes" placeholder="Location power, access, call times…">${esc(PKG.notes)}</textarea></div>` : ''}
-    <div class="addrow"><button class="btn ghost addto${activePkg() === PKG ? ' on' : ''}" id="paddto">${activePkg() === PKG ? 'Add Lights to Package' : '+ Add Lights to Package'}</button>
+    <div class="addrow"><button class="btn ghost addto${activePkg() === PKG ? ' on' : ''}" id="paddto">${activePkg() === PKG ? 'Add Lights to Order' : '+ Add Lights to Order'}</button>
       <span id="vsave2w">${isDirty(PKG) ? `<button class="btn savebtn" data-vsave>Save as v${nextVerN(PKG)}</button>` : ''}</span></div>
     ${actRow('p', PKG.items.length)}`;
 
@@ -3393,7 +3393,7 @@ const contactRows = () => [
   ['Prepared by', [PROFILE.name, PROFILE.title].map((x) => (x || '').trim()).filter(Boolean).join(', ')],
   ['Email', (PROFILE.email || '').trim()], ['Phone', (PROFILE.phone || '').trim()]].filter(([, v]) => v);
 const profileHtml = () => `<h2 class="acct-sub">Contact details</h2>
-  <p class="muted acct-p">Optional. When you send a package as a PDF or text you can choose to include these.</p>
+  <p class="muted acct-p">Optional. When you send an order as a PDF or text you can choose to include these.</p>
   <div class="box acctbox profbox">${PROFILE_FIELDS.map(([k, lab, type, ac, ph]) => `<label class="acctrow"><span class="faint">${lab}</span><input data-prof="${k}" type="${type}" autocomplete="${ac}" placeholder="${esc(ph)}" value="${esc(PROFILE[k] || '')}"></label>`).join('')}</div>`;
 // Preferences on the Account page (units used to sit in the top bar).
 const prefsHtml = () => `<h2 class="acct-sub">Preferences</h2>
@@ -3472,14 +3472,14 @@ function renderAccount(view, r, gate = false) {
   const u = window.Cloud && Cloud.user();
   if (!window.Cloud || !Cloud.enabled) {
     view.innerHTML = `<div class="modalhead"><h1 class="acct-h">Account</h1>${DONE_BTN}</div>
-      <div class="box"><div class="note">Accounts aren't switched on yet. Packages are saved on this device.</div></div>${profileHtml()}${prefsHtml()}`;
+      <div class="box"><div class="note">Accounts aren't switched on yet. Orders are saved on this device.</div></div>${profileHtml()}${prefsHtml()}`;
     wireProfile(view); wirePrefs(view); return;
   }
   if (u) {
     view.innerHTML = `<div class="modalhead"><h1 class="acct-h">Account</h1>${DONE_BTN}</div>
       <div class="box acctbox">
         <div class="acctrow"><span class="faint">Signed in as</span><b>${esc(u.email || 'your account')}</b></div>
-        <div class="acctrow"><span class="faint">Packages</span><b>${PKGS.projects.length} project${PKGS.projects.length === 1 ? '' : 's'} · ${PKGS.list.length} package${PKGS.list.length === 1 ? '' : 's'} · backed up</b></div>
+        <div class="acctrow"><span class="faint">Orders</span><b>${PKGS.projects.length} project${PKGS.projects.length === 1 ? '' : 's'} · ${PKGS.list.length} order${PKGS.list.length === 1 ? '' : 's'} · backed up</b></div>
         <div class="acctrow"><span class="faint">Sync</span><span id="syncline" class="syncline ${SYNC.state}">${esc(syncLine())}</span></div>
       </div>
       <div class="acctbtns">
@@ -3493,7 +3493,7 @@ function renderAccount(view, r, gate = false) {
     $('#acontact').onclick = () => openContactSheet();
     $('#async').onclick = () => syncNow();
     $('#aout').onclick = async () => {
-      if (!await askConfirm({ title: 'Sign out?', body: 'Your packages stay in your account and come back when you sign in again. They\'ll be removed from this device.', ok: 'Sign out' })) return;
+      if (!await askConfirm({ title: 'Sign out?', body: 'Your orders stay in your account and come back when you sign in again. They\'ll be removed from this device.', ok: 'Sign out' })) return;
       await syncNow();
       if (SYNC.state !== 'ok' && !await askConfirm({ title: 'Sign out anyway?', body: 'Some changes haven\'t synced yet (no connection). Signing out loses them on this device.', ok: 'Sign out', danger: true })) return;
       await Cloud.signOut();
@@ -3501,7 +3501,7 @@ function renderAccount(view, r, gate = false) {
       toast('Signed out'); render();
     };
     $('#adel').onclick = async () => {
-      if (!await askConfirm({ title: 'Delete your account?', body: 'This permanently deletes your account and every package saved to it, on all devices. It can\'t be undone.', ok: 'Continue', danger: true })) return;
+      if (!await askConfirm({ title: 'Delete your account?', body: 'This permanently deletes your account and every order saved to it, on all devices. It can\'t be undone.', ok: 'Continue', danger: true })) return;
       if (await askText({ title: 'Type DELETE to confirm', placeholder: 'DELETE', ok: 'Delete account' }) !== 'DELETE') return;
       try {
         await Cloud.deleteAccount();
@@ -3514,9 +3514,9 @@ function renderAccount(view, r, gate = false) {
   const local = PKGS.list.length;
   view.innerHTML = `${gate ? `<div class="gatehead"><span class="gatedot" aria-hidden="true"></span><h1 class="htitle">LIGHT SCOUT</h1><p class="hsub">Put your lighting in order.</p></div>
     <h2 class="gate-h">Sign in to get started</h2>
-    <p class="muted acct-p">Your projects and packages are saved to your account and on all your devices.${local ? ` The ${local} package${local === 1 ? '' : 's'} on this device will be added to your account.` : ''}</p>`
+    <p class="muted acct-p">Your projects and orders are saved to your account and on all your devices.${local ? ` The ${local} order${local === 1 ? '' : 's'} on this device will be added to your account.` : ''}</p>`
     : `<div class="modalhead"><h1 class="acct-h">Sign in</h1>${DONE_BTN}</div>
-    <p class="muted acct-p">Back up your packages and use them on all your devices.${local ? ` The ${local} package${local === 1 ? '' : 's'} on this device will be added to your account.` : ''}</p>`}
+    <p class="muted acct-p">Back up your orders and use them on all your devices.${local ? ` The ${local} order${local === 1 ? '' : 's'} on this device will be added to your account.` : ''}</p>`}
     ${Cloud.google ? `<button class="btn ghost acct-g" id="agoogle"><svg viewBox="0 0 24 24" aria-hidden="true" class="gic"><path fill="#4285F4" d="M23 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.2a5.3 5.3 0 0 1-2.3 3.5v2.9h3.7c2.2-2 3.4-5 3.4-8.5z"/><path fill="#34A853" d="M12 23.5c3.1 0 5.7-1 7.6-2.8l-3.7-2.9c-1 .7-2.4 1.1-3.9 1.1-3 0-5.5-2-6.4-4.7H1.8v3A11.5 11.5 0 0 0 12 23.5z"/><path fill="#FBBC05" d="M5.6 14.2a6.9 6.9 0 0 1 0-4.4v-3H1.8a11.5 11.5 0 0 0 0 10.4z"/><path fill="#EA4335" d="M12 5.1c1.7 0 3.2.6 4.4 1.7l3.3-3.3A11.5 11.5 0 0 0 1.8 6.8l3.8 3C6.5 7.1 9 5.1 12 5.1z"/></svg>Continue with Google</button>
       <div class="acct-or"><span>or use your email</span></div>` : ''}
     ${AUTH.step === 'email' ? `<form id="aemail" class="acctform">
@@ -3562,7 +3562,7 @@ const copyText = async (txt, msg) => {
   try { await navigator.clipboard.writeText(txt); toast(msg); }
   catch { askText({ title: 'Copy this', value: txt, ok: 'Done' }); }
 };
-const pdfName = (p, n) => `${(fullTitle(p) || 'Light package').replace(/ · /g, ' - ').replace(/[\\/:*?"<>|]+/g, '-').trim()}${n ? ` v${n}` : ''}.pdf`;
+const pdfName = (p, n) => `${(fullTitle(p) || 'Light order').replace(/ · /g, ' - ').replace(/[\\/:*?"<>|]+/g, '-').trim()}${n ? ` v${n}` : ''}.pdf`;
 
 // PDF accessory lines, grouped like the package list: each main piece, then its add-ons / ring under it.
 // Full brand + name on every line: the rental house looks each one up in its own inventory.
@@ -3580,9 +3580,9 @@ function pkgPdfDoc(p, n) {
   const loose = accPdf({ acc: p.acc || [] }, null);
   return {
     kicker: 'LIGHTING ORDER · REQUEST FOR QUOTE',
-    title: fullTitle(p) || 'Light package',
+    title: fullTitle(p) || 'Light order',
     subtitle: `${n ? `Version ${n} · ` : ''}Prepared ${date}`,
-    runhead: `${fullTitle(p) || 'Light package'}${n ? ` · v${n}` : ''}`,
+    runhead: `${fullTitle(p) || 'Light order'}${n ? ` · v${n}` : ''}`,
     summary: [[String(fx), `fixture${fx === 1 ? '' : 's'}`], [String(nAcc), `accessor${nAcc === 1 ? 'y' : 'ies'}`], ...(watts ? [[fmtW(watts), `total draw · ${Math.round(amps)} A`]] : [])],
     stats: [],
     alerts: [],
@@ -3613,7 +3613,7 @@ const projShareable = (J) => pkgsIn(J.id).filter((p) => p.items.some((it) => byI
 const selPkgs = (J, sel) => projShareable(J).filter((p) => !sel || sel.pkgs.has(p.id));
 const selDetails = (J, sel) => projDetails(J).filter(([k]) => !sel || sel.det.has(k));
 function projText(J, sel, extra = []) {
-  return [`LIGHTING — ${projTitle(J)}`, ...detailsText([...selDetails(J, sel), ...extra]), ...selPkgs(J, sel).map((p) => pkgText({ ...p, noDetails: true, id: p.id }, nextVerN(p)).replace(/^LIGHT PACKAGE — .*?(\(v\d+\))?$/m, (_, v) => `\n=== ${pkgTitle(p)}${v ? ` ${v}` : ''} ===`))].join('\n');
+  return [`LIGHTING — ${projTitle(J)}`, ...detailsText([...selDetails(J, sel), ...extra]), ...selPkgs(J, sel).map((p) => pkgText({ ...p, noDetails: true, id: p.id }, nextVerN(p)).replace(/^LIGHT ORDER — .*?(\(v\d+\))?$/m, (_, v) => `\n=== ${pkgTitle(p)}${v ? ` ${v}` : ''} ===`))].join('\n');
 }
 function projPdfDoc(J, sel) {
   const date = new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
@@ -3646,12 +3646,12 @@ function openProjShareSheet(J) {
   el.innerHTML = `<div class="sheet" role="dialog" aria-label="Share project">
     <div class="sheethead"><b>Share ${esc(title)}</b><button class="xbtn" data-s="close" aria-label="Close">×</button></div>
     <div class="shpick">
-      ${PS.length ? `<div class="shgrp"><h4>Packages</h4>${PS.map((p) => tick('pkg', p.id, pkgTitle(p), `v${nextVerN(p)} · ${pkgFixtures(p)} fixture${pkgFixtures(p) === 1 ? '' : 's'}`)).join('')}</div>` : ''}
+      ${PS.length ? `<div class="shgrp"><h4>Orders</h4>${PS.map((p) => tick('pkg', p.id, pkgTitle(p), `v${nextVerN(p)} · ${pkgFixtures(p)} fixture${pkgFixtures(p) === 1 ? '' : 's'}`)).join('')}</div>` : ''}
       ${DET.length ? `<div class="shgrp"><h4>Production details</h4>${DET.map(([k, v]) => tick('det', k, k, String(v).replace(/\n+/g, ', '))).join('')}</div>` : ''}
       <div class="shgrp"><h4>PDF</h4><label class="shck"><input type="checkbox" data-ck="photos" value="1"><span><b>Photo thumbnails</b><small>A small picture of each light</small></span></label></div>
       <div class="shgrp"><h4>Contact</h4>${prodCk(J)}${contactCk()}</div>
     </div>
-    <button class="sopt" data-s="pdf"><span class="sic">PDF</span><span><b>Send as PDF</b><small>The ticked packages and notes. Messages, Mail, AirDrop or Files.</small></span></button>
+    <button class="sopt" data-s="pdf"><span class="sic">PDF</span><span><b>Send as PDF</b><small>The ticked orders and notes. Messages, Mail, AirDrop or Files.</small></span></button>
     <button class="sopt" data-s="text"><span class="sic">Aa</span><span><b>Send as text</b><small>Plain lists that paste into any message or email.</small></span></button>
     <div class="sminor"><button data-s="copytext">Copy text</button><button data-s="savepdf">Save PDF</button></div>
   </div>`;
@@ -3670,7 +3670,7 @@ function openProjShareSheet(J) {
   const logAll = (how) => {
     const ps = selPkgs(J, sel);
     ps.forEach((p) => { const v = saveVersion(p); p.shares.push({ at: Date.now(), how: `${how} (project)`, v: v.n, to: '' }); p.updated = Date.now(); });
-    savePkgs(); toast(`Logged as sent: ${ps.length} package${ps.length === 1 ? '' : 's'}`);
+    savePkgs(); toast(`Logged as sent: ${ps.length} order${ps.length === 1 ? '' : 's'}`);
     if (currentRoute().name === 'project') { const y = window.scrollY; render(); window.scrollTo(0, y); }
   };
   const share = async (data, how, fallback) => {
@@ -3707,7 +3707,7 @@ async function viewPdf(p) {
   const d = pkgPdfDoc(p, n); d.details = [...(d.details || []), ...extra]; d.link = shareUrl(p, n, extra);
   const el = document.createElement('div');
   el.className = 'pdfview';
-  el.innerHTML = `<div class="pdfbar"><b>${esc(fullTitle(p) || 'Light package')}</b><span class="pdfacts"><a class="btn small ghost" id="pvsave" hidden>Save</a><button class="xbtn" id="pvclose" aria-label="Close">×</button></span></div>
+  el.innerHTML = `<div class="pdfbar"><b>${esc(fullTitle(p) || 'Light order')}</b><span class="pdfacts"><a class="btn small ghost" id="pvsave" hidden>Save</a><button class="xbtn" id="pvclose" aria-label="Close">×</button></span></div>
     <div class="pdfbody"><div class="muted pdfwait">Making the PDF…</div></div>`;
   document.body.appendChild(el);
   let url = null;
@@ -3722,7 +3722,7 @@ async function viewPdf(p) {
     const save = el.querySelector('#pvsave'); save.href = url; save.download = pdfName(p, n); save.hidden = false;
     el.querySelector('.pdfbody').innerHTML = navigator.pdfViewerEnabled === false
       ? `<div class="pdfwait"><p class="muted">This browser can't show PDFs inside the app.</p><a class="btn" href="${url}" target="_blank" rel="noopener">Open PDF</a></div>`
-      : `<iframe title="Package PDF" src="${url}"></iframe>`;
+      : `<iframe title="Order PDF" src="${url}"></iframe>`;
   } catch {
     el.querySelector('.pdfbody').innerHTML = '<div class="muted pdfwait">Couldn’t make the PDF.</div>';
   }
@@ -3761,17 +3761,17 @@ function openShareSheet(p) {
 
   const el = document.createElement('div');
   el.className = 'sheetwrap';
-  el.innerHTML = `<div class="sheet" role="dialog" aria-label="Share package">
-    <div class="sheethead"><b>Share package</b><button class="xbtn" data-s="close" aria-label="Close">×</button></div>
+  el.innerHTML = `<div class="sheet" role="dialog" aria-label="Share order">
+    <div class="sheethead"><b>Share order</b><button class="xbtn" data-s="close" aria-label="Close">×</button></div>
     <p class="hint sharever" id="shver"></p>
-    ${PS.length > 1 ? `<div class="shpick"><div class="shgrp"><h4>Packages in ${esc(projTitle(J))}</h4>${PS.map((x) => `<label class="shck"><input type="checkbox" data-pk="${x.id}"${x === p ? ' checked' : ''}><span><b>${esc(pkgTitle(x))}${x === p ? ' <span class="faint">· this one</span>' : ''}</b><small>v${nextVerN(x)} · ${pkgFixtures(x)} fixture${pkgFixtures(x) === 1 ? '' : 's'}</small></span></label>`).join('')}</div></div>` : ''}
+    ${PS.length > 1 ? `<div class="shpick"><div class="shgrp"><h4>Orders in ${esc(projTitle(J))}</h4>${PS.map((x) => `<label class="shck"><input type="checkbox" data-pk="${x.id}"${x === p ? ' checked' : ''}><span><b>${esc(pkgTitle(x))}${x === p ? ' <span class="faint">· this one</span>' : ''}</b><small>v${nextVerN(x)} · ${pkgFixtures(x)} fixture${pkgFixtures(x) === 1 ? '' : 's'}</small></span></label>`).join('')}</div></div>` : ''}
     <div class="shopts">
       <label class="shck"><input type="checkbox" id="shphotos"><span><b>Photo thumbnails in the PDF</b></span></label>
       ${prodCk(J)}
       ${contactCk()}
     </div>
     <button class="sopt" data-s="pdf"><span class="sic">PDF</span><span><b>Send as PDF</b><small>Spec sheet with power and notes. Messages, Mail, AirDrop or Files.</small></span></button>
-    <button class="sopt" data-s="link"><span class="sic">🔗</span><span><b>Send as link</b><small>Opens this exact package in Light Scout on their phone.</small></span></button>
+    <button class="sopt" data-s="link"><span class="sic">🔗</span><span><b>Send as link</b><small>Opens this exact order in Light Scout on their phone.</small></span></button>
     <button class="sopt" data-s="text"><span class="sic">Aa</span><span><b>Send as text</b><small>Plain list that pastes into any message or email.</small></span></button>
     <div class="sminor">
       <button data-s="copytext">Copy text</button><button data-s="copylink">Copy link</button><button data-s="savepdf">Save PDF</button>
@@ -3782,8 +3782,8 @@ function openShareSheet(p) {
   el.querySelector('#shphotos').onchange = (e) => { photos = e.target.checked; buildPdf(); };
   const verHint = () => {
     el.querySelector('#shver').innerHTML = solo()
-      ? `Sends <b>version ${n}</b>${lv && n !== lv.n ? ` (changed since v${lv.n})` : lv ? ' (no changes since it was saved)' : ''}. It's logged on the package when you send it.`
-      : pick.size ? `Sends <b>${pick.size} package${pick.size === 1 ? '' : 's'}</b> in one PDF or text. Each is logged as sent. Links go one package at a time.` : 'Tick at least one package.';
+      ? `Sends <b>version ${n}</b>${lv && n !== lv.n ? ` (changed since v${lv.n})` : lv ? ' (no changes since it was saved)' : ''}. It's logged on the order when you send it.`
+      : pick.size ? `Sends <b>${pick.size} order${pick.size === 1 ? '' : 's'}</b> in one PDF or text. Each is logged as sent. Links go one order at a time.` : 'Tick at least one order.';
     el.querySelectorAll('[data-s="link"], [data-s="copylink"]').forEach((b) => { b.disabled = !solo(); });
     el.querySelectorAll('[data-s="pdf"], [data-s="text"], [data-s="copytext"], [data-s="savepdf"]').forEach((b) => { b.disabled = !pick.size; });
   };
@@ -3796,7 +3796,7 @@ function openShareSheet(p) {
     if (solo()) return logShare(p, how);
     const ps = PS.filter((x) => pick.has(x.id));
     ps.forEach((x) => { const v = saveVersion(x); x.shares.push({ at: Date.now(), how, v: v.n, to: '' }); x.updated = Date.now(); });
-    savePkgs(); toast(`Logged as sent: ${ps.length} package${ps.length === 1 ? '' : 's'}`);
+    savePkgs(); toast(`Logged as sent: ${ps.length} order${ps.length === 1 ? '' : 's'}`);
     if (currentRoute().name === 'pkgedit') { const y = window.scrollY; render(); window.scrollTo(0, y); }
   };
   const share = async (data, how, fallback) => {
@@ -3820,9 +3820,9 @@ function openShareSheet(p) {
       if (!pdfFile) { b.classList.add('busy'); await pdfReady; b.classList.remove('busy'); }
       if (canShareFiles(pdfFile)) share({ files: [pdfFile], title: shTitle() }, 'PDF', savePdf);
       else savePdf();
-    } else if (s === 'link') share({ title, text: `Light package: ${title} (v${n}) — open in Light Scout`, url }, 'Link', () => { copyText(url, 'Link copied'); close(); logIt('Copied link'); });
-    else if (s === 'text') share({ title: shTitle(), text }, 'Text', () => { copyText(text, 'Package text copied'); close(); logIt('Copied text'); });
-    else if (s === 'copytext') { copyText(text, 'Package text copied'); close(); logIt('Copied text'); }
+    } else if (s === 'link') share({ title, text: `Light order: ${title} (v${n}) — open in Light Scout`, url }, 'Link', () => { copyText(url, 'Link copied'); close(); logIt('Copied link'); });
+    else if (s === 'text') share({ title: shTitle(), text }, 'Text', () => { copyText(text, 'Order text copied'); close(); logIt('Copied text'); });
+    else if (s === 'copytext') { copyText(text, 'Order text copied'); close(); logIt('Copied text'); }
     else if (s === 'copylink') { copyText(url, 'Link copied'); close(); logIt('Copied link'); }
     else if (s === 'savepdf') savePdf();
   };
@@ -3831,20 +3831,20 @@ function openShareSheet(p) {
 const detailsHtml = (d) => (d && d.length ? `<dl class="pdet">${d.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>` : '');
 function renderShared(view, { data }) {
   let p;
-  try { p = decodePkg(data); } catch { view.innerHTML = '<div class="empty">This package link is damaged or incomplete.<br><br><a class="btn" href="#/">Browse lights</a></div>'; return; }
+  try { p = decodePkg(data); } catch { view.innerHTML = '<div class="empty">This order link is damaged or incomplete.<br><br><a class="btn" href="#/">Browse lights</a></div>'; return; }
   const match = p.project ? PKGS.projects.find((j) => projTitle(j).toLowerCase() === p.project.toLowerCase()) : null;
   view.innerHTML = `
-    <div class="info" style="margin-bottom:12px">Shared package — not saved yet.</div>
+    <div class="info" style="margin-bottom:12px">Shared order — not saved yet.</div>
     ${p.project ? `<div class="projtag">${esc(p.project)}</div>` : ''}
-    <h1 style="font-size:22px;margin-bottom:4px">${esc(p.name || 'Light package')}${p.v ? ` <span class="faint">v${p.v}</span>` : ''}</h1>
+    <h1 style="font-size:22px;margin-bottom:4px">${esc(p.name || 'Light order')}${p.v ? ` <span class="faint">v${p.v}</span>` : ''}</h1>
     ${detailsHtml(p.details)}
     ${groupedItemsHtml(p.items, false)}
     ${looseHtml(p, false)}
     ${p.notes ? `<div class="section"><h2>Notes</h2><div class="box"><div class="note" style="white-space:pre-wrap">${esc(p.notes)}</div></div></div>` : ''}
     <label class="projpick" style="margin-top:14px"><span>Save into</span><select id="sproj">${projOptions(match ? match.id : '', match ? '' : p.project)}</select></label>
     <div class="sharebar">
-      <button class="btn" id="simport">Save as new package</button>
-      ${PKGS.list.length ? '<button class="btn ghost" id="smerge">Add to a saved package…</button>' : ''}
+      <button class="btn" id="simport">Save as new order</button>
+      ${PKGS.list.length ? '<button class="btn ghost" id="smerge">Add to a saved order…</button>' : ''}
     </div>`;
   wireProjSelect($('#sproj'), () => {});
   $('#simport').onclick = () => {
@@ -3873,8 +3873,8 @@ const MOBILE_TEXT = 1.1;
 })();
 
 /* ---------- Accessories tab ----------
-   Opened for a light (light card, light page, package line) or on its own from the tab bar. Picks go into a draft;
-   Save puts them in the package — on the light's line, with any speed ring or adapter they need — and goes back to
+   Opened for a light (light card, light page, order line) or on its own from the tab bar. Picks go into a draft;
+   Save puts them in the order — on the light's line, with any speed ring or adapter they need — and goes back to
    exactly where you came from. Cancel drops the draft. */
 const KIND_ORDER = ['Softbox', 'Octa', 'Strip', 'Lantern', 'Dome', 'Grid', 'Diffusion', 'Rings & adapters', 'Barn doors', 'Fresnel', 'Projection', 'Reflector', 'Rigging', 'Power', 'Cable', 'Control', 'Case', 'Part'];
 // The four type groups the filter row offers; each opens a row of its kinds.
@@ -4014,8 +4014,8 @@ const axFilterCount = () => AX.fit.length + AX.grp.length + AX.kind.length + AX.
 function accSplit(it) { let main = 0, add = 0; accBlocks([...accTally(it)], byId[it.id]).forEach((b) => { main += b.main[1]; b.kids.forEach(([, n]) => { add += n; }); }); return { main, add }; }
 function axBarHtml() {
   const l = byId[AX.lid], P = axPkg();
-  if (!P) return '<button type="button" class="axsumbar" data-ax="pkpick"><span><b>Pick a package</b><small>Accessories are added to a package</small></span><i aria-hidden="true">›</i></button>';
-  if (!l) { const n = (P.acc || []).length; return `<div class="axsumbar static"><span><b>Package extras · ${n} accessor${n === 1 ? 'y' : 'ies'}</b><small>In ${esc(fullTitle(P))} · not on a light</small></span></div>`; }
+  if (!P) return '<button type="button" class="axsumbar" data-ax="pkpick"><span><b>Pick an order</b><small>Accessories are added to an order</small></span><i aria-hidden="true">›</i></button>';
+  if (!l) { const n = (P.acc || []).length; return `<div class="axsumbar static"><span><b>Order extras · ${n} accessor${n === 1 ? 'y' : 'ies'}</b><small>In ${esc(fullTitle(P))} · not on a light</small></span></div>`; }
   const it = axItem();
   if (!it) return `<div class="axsumbar static"><span><b>${esc(l.model)} isn't in ${esc(pkgTitle(P))} yet</b><small>Adding an accessory adds the light too</small></span></div>`;
   const { main, add } = accSplit(it), probs = lineProblems(it);
@@ -4081,13 +4081,13 @@ function renderAccs(view, r) {
   const l = byId[AX.lid], P = axPkg(), it = axItem();
   const AL = axListHtml();
   const scope = l
-    ? `<div class="axscopew"><button type="button" class="axscope" data-ax="pick" aria-haspopup="dialog" aria-label="Change light"><img src="${esc(imgOf(l.id))}" alt=""><span><small>For</small><b>${esc(l.model)}</b><small>${it ? `${it.qty}× in ${esc(pkgTitle(P))}` : P ? `Not in ${esc(pkgTitle(P))} yet` : 'No package picked'}</small></span><i aria-hidden="true">▾</i></button><button type="button" class="axscopex" data-ax="nolight" aria-label="Accessories not for a particular light">×</button></div>`
-    : `<div class="axscopew"><button type="button" class="axscope none" data-ax="pick" aria-haspopup="dialog"><span><small>For</small><b>Package extras</b><small>Not on a light · tap to pick a light</small></span><i aria-hidden="true">▾</i></button></div>`;
+    ? `<div class="axscopew"><button type="button" class="axscope" data-ax="pick" aria-haspopup="dialog" aria-label="Change light"><img src="${esc(imgOf(l.id))}" alt=""><span><small>For</small><b>${esc(l.model)}</b><small>${it ? `${it.qty}× in ${esc(pkgTitle(P))}` : P ? `Not in ${esc(pkgTitle(P))} yet` : 'No order picked'}</small></span><i aria-hidden="true">▾</i></button><button type="button" class="axscopex" data-ax="nolight" aria-label="Accessories not for a particular light">×</button></div>`
+    : `<div class="axscopew"><button type="button" class="axscope none" data-ax="pick" aria-haspopup="dialog"><span><small>For</small><b>Order extras</b><small>Not on a light · tap to pick a light</small></span><i aria-hidden="true">▾</i></button></div>`;
   view.innerHTML = `
     ${l ? `<div class="pinhead axbackpin">${backBtn()}</div>` : ''}
     <h1 class="axh1">Accessories</h1>
     ${scope}
-    <p class="axhelp">Quantities are totals for the package. Changes save as you tap.</p>
+    <p class="axhelp">Quantities are totals for the order. Changes save as you tap.</p>
     <div class="pinhead axpin${l ? ' under' : ''}"><div class="axsrow"><div class="search axsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="axq" type="search" placeholder="Search softboxes, grids, brands, SKUs" autocomplete="off" enterkeyhint="search" value="${esc(AX.q)}"></div>
       <button type="button" class="fbtn axfbtn" data-ax="filters" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filters <span class="countpill" id="axfcount"${axFilterCount() ? '' : ' hidden'}>${axFilterCount() || ''}</span></button></div></div>
     <div class="axquick" id="axquick">${AL.quick}</div>
@@ -4099,7 +4099,7 @@ function renderAccs(view, r) {
   const refresh = (keepY = true) => { AX.pkSeen = activePkg()?.id || ''; const y = window.scrollY; const AL = axListHtml();
     $('#axquick').innerHTML = AL.quick; $('#axcount').innerHTML = AL.count; $('#axfilt').innerHTML = AL.filt; $('#axlist').innerHTML = AL.body; $('#axbarw').innerHTML = axBarHtml();
     const fc2 = $('#axfcount'); if (fc2) { fc2.textContent = axFilterCount() || ''; fc2.hidden = !axFilterCount(); }
-    const sc = $('.axscope small:last-of-type'); if (sc && l) { const it2 = axItem(), P2 = axPkg(); sc.textContent = it2 ? `${it2.qty}× in ${pkgTitle(P2)}` : P2 ? `Not in ${pkgTitle(P2)} yet` : 'No package picked'; }
+    const sc = $('.axscope small:last-of-type'); if (sc && l) { const it2 = axItem(), P2 = axPkg(); sc.textContent = it2 ? `${it2.qty}× in ${pkgTitle(P2)}` : P2 ? `Not in ${pkgTitle(P2)} yet` : 'No order picked'; }
     if (keepY) window.scrollTo(0, y); };
   AX.pkSeen = activePkg()?.id || '';
   const q = $('#axq');
