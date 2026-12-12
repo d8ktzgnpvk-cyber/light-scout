@@ -1168,7 +1168,7 @@ function render() {
   trackHistory();
   const view = $('#view');
   if (lastRouteKey) scrollMem[lastRouteKey] = window.scrollY;
-  view.onclick = null; view.onchange = null; document.body.classList.remove('has-axtray', 'axsheet-open'); if (window.AX) AX.sheet = null;
+  view.onclick = null; view.onchange = null; document.body.classList.remove('has-axtray', 'axsheet-open', 'axmodal'); view.style.transform = ''; view.style.transition = ''; view.ontouchstart = view.ontouchmove = view.ontouchend = view.ontouchcancel = null; if (window.AX) AX.sheet = null;
   // Signed out: everything except a shared package link shows the sign-in screen.
   const gated = needsLogin() && r.name !== 'shared';
   document.body.classList.toggle('gated', gated);
@@ -3495,6 +3495,33 @@ function openAccTab(lid, pid = '') {
   AX.ret = location.hash || '#/'; AX.sheet = null; AX.draft = []; AX.dlid = lid; AX.q = ''; AX.limit = 60; AX.open = false; AX.fit = [];
   location.hash = axHash(lid, pid);
 }
+// The accessories sheet: slides up when it opens, and a downward swipe that starts on its handle or
+// header (with the page at the top) slides it away and returns to where it was opened from.
+function axSheetGesture(view, enter) {
+  if (enter && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    view.animate([{ transform: 'translateY(60vh)', opacity: 0.4 }, { transform: 'none', opacity: 1 }], { duration: 340, easing: 'cubic-bezier(.2,.8,.2,1)' });
+  }
+  let y0 = 0, x0 = 0, dy = 0, t0 = 0, on = false, decided = false;
+  view.ontouchstart = (e) => {
+    const t = e.target;
+    if (window.scrollY > 2 || !t.closest('.axgrab, .lback, .axhero') || t.closest('button, a, input, select')) return;
+    y0 = e.touches[0].clientY; x0 = e.touches[0].clientX; dy = 0; t0 = Date.now(); on = true; decided = false;
+  };
+  view.ontouchmove = (e) => {
+    if (!on) return;
+    const d = e.touches[0].clientY - y0, dx = e.touches[0].clientX - x0;
+    if (!decided) { if (Math.abs(d) < 6 && Math.abs(dx) < 6) return; decided = true; if (d <= 0 || Math.abs(dx) > Math.abs(d)) { on = false; return; } }
+    dy = Math.max(0, d); if (e.cancelable) e.preventDefault();
+    view.style.transition = 'none'; view.style.transform = `translateY(${dy}px)`;
+  };
+  view.ontouchend = view.ontouchcancel = () => {
+    if (!on) return; on = false;
+    const v = dy / Math.max(1, Date.now() - t0);
+    view.style.transition = 'transform .25s cubic-bezier(.2,.8,.2,1)';
+    if (decided && (dy > 120 || v > .6)) { view.style.transform = 'translateY(100vh)'; setTimeout(() => $('[data-act="back"]', view)?.click(), 180); }
+    else view.style.transform = '';
+  };
+}
 // Leave the tab: back to where it was opened from (same history entry, so scroll and filters are as you left them).
 function axLeave() {
   const ret = AX.ret; AX.ret = ''; AX.draft = []; AX.open = false;
@@ -3735,8 +3762,12 @@ function renderAccs(view, r) {
   const l = byId[AX.lid], P = axPkg();
   const dest = `<div class="axdest">Adds to ${l ? `<b>${esc(l.model)}</b> in ` : ''}${P ? `<b>${esc(fullTitle(P))}</b>` : 'a package you pick when saving'}${l ? '' : ' · <span class="faint">not assigned to a light</span>'}</div>`;
   const AL = axListHtml();
+  // Opened for one light from another page (a package row, a quick look, the light's page): the same
+  // page, shown as a sheet that slides up over where you were. Swipe it down or go Back to return.
+  const modal = !!(AX.ret && l);
+  document.body.classList.toggle('axmodal', modal);
   view.innerHTML = `
-    ${l ? `<div class="pinhead lback">${backBtn()}</div><div class="axhero"><a class="axhi" href="#/light/${l.id}"><img src="${esc(imgOf(l.id))}" alt=""></a><div class="axht">
+    ${l ? `<div class="pinhead lback">${modal ? '<div class="axgrab" aria-hidden="true"></div>' : ''}${backBtn()}</div><div class="axhero"><a class="axhi" href="#/light/${l.id}"><img src="${esc(imgOf(l.id))}" alt=""></a><div class="axht">
         <div class="brand">${esc(l.brand)}</div><h1>${esc(l.model)}${lenTag(l)}</h1>
         <div class="axmeta">${esc(fmtW(l.powerW))} ${esc(l.source)} · ${esc(FORM[l.form])}${l.mount.length ? ` · ${esc(l.mount.join(', '))}` : ''}</div>
         <div class="axbtns"><button type="button" class="btn small ghost" data-ax="pick">Change light</button><div class="bigpk axpk" data-pkl="${l.id}">${pkCellHtml(l.id, 'Add to package')}</div><span class="axpkl">in <b>${esc(activePkg() ? pkgTitle(activePkg()) : 'package')}</b></span></div></div></div>
@@ -3760,6 +3791,7 @@ function renderAccs(view, r) {
     else if (t.dataset.axvia) { const d = draftOf(t.dataset.axvia); if (d) { d.via = t.value ? t.value.split(',') : []; refresh(); } }
   };
   AX.refresh = () => refresh();
+  if (modal) axSheetGesture(view, !(lastRouteKey || '').startsWith('#/accessories'));
   // Keep the row you tapped at the same spot on screen while rows appear or go above it.
   const anchor = (b) => { const row = b.closest('[data-aid]'), sec = b.closest('[data-sec]'); if (!row || !sec || b.closest('.axsheet')) return null;
     return { sel: `[data-sec="${sec.dataset.sec}"] [data-aid="${row.dataset.aid}"]`, top: row.getBoundingClientRect().top }; };
