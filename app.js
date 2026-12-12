@@ -2656,18 +2656,26 @@ function renderPackages(view) {
     return `<div class="projrow arow"><a class="prtxt" href="#/project/${j.id}"><b>${esc(projTitle(j))}</b><small>${n} package${n === 1 ? '' : 's'} · archived ${shortDate(j.info.archived)}</small></a>
       <button type="button" class="trashbtn archbtn" data-junarch="${j.id}" aria-label="Move back to projects" title="Move back to projects">${UNARCH_ICO}</button>
       <button type="button" class="trashbtn archbtn" data-jdup="${j.id}" aria-label="Duplicate into projects" title="Duplicate into projects">${DUP_ICO}</button>${trash(j.id)}</div>`; };
+  // A project card, in priority order: how many packages, when it was last edited, when it was sent.
+  // The card itself opens the project (no separate arrow); the footer holds the package preview toggle,
+  // Archive and Delete, laid out like the package cards.
   const projRow = (j) => {
-    const ps = pkgsIn(j.id), n = ps.length, sent = projLastSent(j), open = OPEN.has(j.id);
-    return `<div class="projitem${open ? ' open' : ''}"><div class="projrow">
-      <button type="button" class="projtog" data-jtog="${j.id}" aria-expanded="${open}" aria-label="${open ? 'Hide' : 'Show'} packages in ${esc(projTitle(j))}"><i aria-hidden="true">▸</i></button>
-      <a class="prtxt" href="#/project/${j.id}"><b>${esc(projTitle(j))}</b>
-      <small>${n} package${n === 1 ? '' : 's'} · edited ${shortDate(projActivity(j))} · ${sent ? `sent ${shortDate(sent)}` : 'not sent'}</small></a>
-      ${archBtn(j.id)}${trash(j.id)}<a class="projgo" href="#/project/${j.id}" aria-label="Open ${esc(projTitle(j))}">›</a></div>
+    const ps = pkgsIn(j.id), n = ps.length, sent = projLastSent(j), open = OPEN.has(j.id), co = j.info?.company;
+    const imgs = [...new Set(ps.flatMap((p) => p.items.map((it) => it.id)))].slice(0, 6);
+    return `<div class="projitem jcard${open ? ' open' : ''}">
+      <a class="jcmain" href="#/project/${j.id}" aria-label="Open ${esc(projTitle(j))}">
+        <span class="jckick">Project${co ? ` · ${esc(co)}` : ''}</span>
+        <b class="jcname">${esc(projTitle(j))}</b>
+        <span class="jcfacts"><span class="jcn"><b>${n}</b> package${n === 1 ? '' : 's'}</span><span class="jced">Edited ${shortDate(projActivity(j))}</span><span class="pkpill ${sent ? 'ok' : ''}">${sent ? `✓ Sent ${shortDate(sent)}` : 'Not sent'}</span></span>
+        ${imgs.length ? `<span class="jcimgs">${imgs.map((id) => `<img loading="lazy" src="${esc(imgOf(id))}" alt="">`).join('')}</span>` : ''}
+      </a>
+      <div class="jcfoot"><button type="button" class="jctog" data-jtog="${j.id}" aria-expanded="${open}">${open ? 'Hide packages' : 'Show packages'} <i aria-hidden="true">▾</i></button>
+        <span class="pkacts">${archBtn(j.id)}${trash(j.id)}</span></div>
       ${open ? `<div class="projbody">${ps.length ? `<div class="pkcards">${ps.map(pkCardHtml).join('')}</div>` : '<p class="hint" style="margin:0 2px">No packages yet.</p>'}
         <button class="addpk" data-jadd="${j.id}">+ Package</button></div>` : ''}</div>`;
   };
   view.innerHTML = `
-    <div class="pkhead"><h1>Projects</h1><div class="pkheadbtns">${PKGS.projects.length > 1 ? `<select id="jsort" class="jsort" aria-label="Sort projects">${Object.entries(PROJ_SORTS).map(([k, lab]) => `<option value="${k}"${projSortKey() === k ? ' selected' : ''}>${lab}</option>`).join('')}</select>` : ''}<button class="btn small ghost" id="jnew">+ Project</button></div></div>
+    <div class="pkhead"><h1>Projects</h1><div class="pkheadbtns">${PKGS.projects.length > 1 ? `<select id="jsort" class="jsort" aria-label="Sort projects">${Object.entries(PROJ_SORTS).map(([k, lab]) => `<option value="${k}"${projSortKey() === k ? ' selected' : ''}>${lab}</option>`).join('')}</select>` : ''}<button class="btn jnewbtn" id="jnew"><span>+</span> New project</button></div></div>
     ${projs.length || loose.length || arch.length ? `<div class="projlist">${projs.map(projRow).join('')}</div>
       ${loose.length ? `<section class="projsec"><div class="projhd"><div class="projname"><b class="noproj">No project</b>
         <span class="projmeta"><button class="addpk" data-jadd="">+ Package</button><small>${loose.length} package${loose.length === 1 ? '' : 's'}</small></span></div></div>

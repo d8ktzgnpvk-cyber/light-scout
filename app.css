@@ -2711,3 +2711,35 @@ label.toggle input[type="checkbox"]:checked::after { transform: translateX(16px)
 .card-img { position: relative; }
 .cwatt { position: absolute; right: 8px; bottom: 8px; padding: 3px 8px; border-radius: 999px; background: rgba(0, 0, 0, .62); backdrop-filter: blur(6px); color: #fff; font-size: 12px; font-weight: 750; font-variant-numeric: tabular-nums; letter-spacing: .01em; pointer-events: none; }
 .grid.list .cwatt { right: 4px; bottom: 4px; padding: 2px 6px; font-size: 10.5px; }
+
+/* ── Projects list (v310): gradient project cards; packages, edited, sent in that order ── */
+.projlist:has(.jcard) { display: grid; gap: 14px; }
+@media (min-width: 760px) { .projlist:has(.jcard) { grid-template-columns: 1fr 1fr; align-items: start; } }
+.jnewbtn { display: inline-flex; align-items: center; gap: 6px; min-height: 46px; padding: 0 18px; border-radius: 999px; font-size: 15.5px; font-weight: 800;
+  background: linear-gradient(135deg, #7b4dff, #5b2bf0); color: #fff; box-shadow: 0 10px 24px -10px rgba(110, 60, 255, .9); }
+.jnewbtn span { font-size: 20px; line-height: 1; }
+.projitem.jcard { position: relative; overflow: hidden; border: 0; border-radius: 22px; color: #fff; isolation: isolate;
+  background: radial-gradient(90% 120% at 100% 0%, rgba(255, 140, 220, .28), transparent 55%), radial-gradient(80% 90% at 0% 100%, rgba(80, 170, 255, .28), transparent 60%), linear-gradient(150deg, #5b2bf0 0%, #3a1aa8 55%, #1d0f5c 100%);
+  box-shadow: 0 16px 36px -18px rgba(110, 60, 255, .75), inset 0 1px 0 rgba(255, 255, 255, .16); }
+.projitem.jcard::after { content: ""; position: absolute; z-index: -1; inset: 0; background: repeating-linear-gradient(115deg, rgba(255, 255, 255, .035) 0 2px, transparent 2px 14px); pointer-events: none; }
+.jcmain { display: flex; flex-direction: column; gap: 6px; padding: 18px 18px 12px; color: #fff; text-decoration: none; }
+.jckick { font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: rgba(255, 255, 255, .7); }
+.jcname { font-size: 26px; font-weight: 850; letter-spacing: -.02em; line-height: 1.1; }
+.jcfacts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 4px; }
+.jcn { font-size: 15px; font-weight: 650; color: rgba(255, 255, 255, .85); }
+.jcn b { font-size: 26px; font-weight: 850; color: #fff; margin-right: 2px; font-variant-numeric: tabular-nums; }
+.jced { font-size: 14px; font-weight: 600; color: rgba(255, 255, 255, .8); }
+.jcard .pkpill { background: rgba(255, 255, 255, .16); color: rgba(255, 255, 255, .85); font-size: 12.5px; padding: 4px 10px; }
+.jcard .pkpill.ok { background: rgba(52, 199, 89, .28); color: #b9ffcb; }
+.jcimgs { display: flex; gap: 6px; margin-top: 8px; }
+.jcimgs img { width: 46px; height: 46px; object-fit: contain; border-radius: 12px; background: rgba(10, 0, 40, .3); padding: 4px; }
+.jcfoot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 8px 8px 12px; border-top: 1px solid rgba(255, 255, 255, .12); background: rgba(10, 0, 40, .22); }
+.jctog { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 10px; border: 0; border-radius: 10px; background: none; color: rgba(255, 255, 255, .9); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.jctog i { font-style: normal; transition: transform .15s; }
+.jcard.open .jctog i { transform: rotate(180deg); }
+.jcfoot .pkacts { display: flex; gap: 2px; border: 0; }
+.jcfoot .trashbtn { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; color: rgba(255, 255, 255, .85); background: none; }
+.jcfoot .trashbtn:not(.archbtn) { color: #ff9b9b; }
+.jcfoot .trashbtn:active { background: rgba(255, 255, 255, .1); }
+.jcard .projbody { padding: 12px; background: rgba(0, 0, 0, .35); }
+.jcfoot .trashbtn { border: 0 !important; }
