@@ -3912,11 +3912,25 @@ const axItem = () => { const p = axPkg(); return p && AX.lid ? p.items.find((x) 
 // With a light picked that isn't in the order yet, accessories go to the order's own extras unless you choose
 // "With the light" (which adds the light too). Once the light is in the order they go on it as usual.
 const axTo = () => (AX.lid && !axItem() && AX.extras !== false ? '' : AX.lid);
+// One + / − from the Accessories page. While a light isn't in the order and "Accessories only" is on, what you add
+// is remembered (AX.xtra), so switching to "Include light" can carry those picks onto the light.
+function axStep(aid, d, pid) {
+  const to = axTo(); stepAccTo(aid, to, d, pid);
+  if (AX.lid && !to) { AX.xtra = AX.xtra || []; if (d > 0) AX.xtra.push(aid); else { const i = AX.xtra.lastIndexOf(aid); if (i >= 0) AX.xtra.splice(i, 1); } }
+}
+// "Include light": add the light, and move the accessories picked for it from the order's extras onto it.
+function axIncludeLight() {
+  const P = axPkg(), l = byId[AX.lid], picks = (AX.xtra || []).filter((aid) => (P?.acc || []).includes(aid));
+  AX.extras = false; AX.xtra = [];
+  if (!P || !l || !picks.length) return;
+  picks.forEach((aid) => { const i = P.acc.lastIndexOf(aid); if (i >= 0) P.acc.splice(i, 1); stepAcc(l.id, aid, 1, P); });
+  toast(`Added ${l.model} with ${picks.length} accessor${picks.length === 1 ? 'y' : 'ies'}`);
+}
 const axCount = (aid) => (axTo() ? accCount(axItem(), aid) : looseCount(axPkg(), aid));
 // Ways an item can go on the light that aren't too hot, one per distinct set of parts.
 const coolWays = (a, l) => { const seen = new Set(); return mountWays(a, l).filter((w) => !w.hot && !seen.has(w.parts.join()) && seen.add(w.parts.join())); };
 function openAccTab(lid, pid = '') {
-  AX.q = ''; AX.limit = 60; AX.fit = []; AX.pidSet = ''; AX.extras = true; // a fresh way in: the package it's opened for becomes the active one
+  AX.q = ''; AX.limit = 60; AX.fit = []; AX.pidSet = ''; AX.extras = true; AX.xtra = []; // a fresh way in: the package it's opened for becomes the active one
   location.hash = axHash(lid, pid);
 }
 // Rows for the current light and filters: { a, tier, hot, ways }. Also returns what the chip rows should offer.
@@ -4038,8 +4052,8 @@ function axBarHtml() {
   const it = axItem();
   if (!it) {
     const x = AX.extras !== false, n = (P.acc || []).length;
-    return `<div class="axchoice"><div class="axsumbar static"><span><b>${esc(l.model)} isn't in ${esc(pkgTitle(P))}</b><small>${x ? `Adds to Order extras only · ${n} there` : `Adding an accessory adds the ${esc(l.model)} too`}</small></span></div>
-      <div class="axseg" role="group" aria-label="Where accessories go"><button type="button" data-ax="tgt" data-v="x" aria-pressed="${x}">Order extras</button><button type="button" data-ax="tgt" data-v="l" aria-pressed="${!x}">With the light</button></div></div>`;
+    return `<div class="axchoice"><div class="axsumbar static"><span><b>${esc(l.model)} isn't in ${esc(pkgTitle(P))}</b><small>${x ? `Accessories go in Order extras · ${n} there` : `Adding an accessory adds the ${esc(l.model)} too`}</small></span></div>
+      <div class="axseg" role="group" aria-label="Where accessories go"><button type="button" data-ax="tgt" data-v="x" aria-pressed="${x}">Accessories only</button><button type="button" data-ax="tgt" data-v="l" aria-pressed="${!x}">Include light</button></div></div>`;
   }
   const { main, add } = accSplit(it), probs = lineProblems(it);
   // Left: the light's summary (tap for its panel). Right: Done, back to where you came from.
@@ -4106,7 +4120,7 @@ function pickLightSheet(onPick) {
 }
 const axSetLight = (lid) => replaceHash(axHash(lid, AX.pid));
 function renderAccs(view, r) {
-  if ('flid' in AX && AX.flid !== r.lid) { AX.q = ''; AX.fit = []; AX.grp = []; AX.kind = []; AX.brand = []; AX.fav = false; AX.limit = 60; } // another light: filters start fresh
+  if ('flid' in AX && AX.flid !== r.lid) { AX.q = ''; AX.fit = []; AX.grp = []; AX.kind = []; AX.brand = []; AX.fav = false; AX.limit = 60; AX.xtra = []; } // another light: filters start fresh
   AX.flid = r.lid;
   AX.lid = r.lid; AX.pid = r.pid; AX.cur = location.hash;
   // Only on the way in: switching package from the header afterwards moves the page to that package (syncChrome).
@@ -4140,7 +4154,7 @@ function renderAccs(view, r) {
   AX.refresh = () => refresh();
   // Add-ons for an accessory just added here: same stepping as the rows (the light's own list, or the package's).
   const axAddons = (aid) => openAddonsSheet({ a: accById[aid], list: addonsFor(aid, l), count: (x) => axCount(x.id),
-    step: (x, d) => { stepAccTo(x.id, axTo(), d, axPkg()?.id); refresh(); } });
+    step: (x, d) => { axStep(x.id, d, axPkg()?.id); refresh(); } });
   // Filters: the panel over the list, as on the Lights page; the button at the bottom shows how many match.
   const openFilters = () => {
     const panel = $('#axfilt'), home = panel.parentNode, next = panel.nextSibling;
@@ -4168,11 +4182,11 @@ function renderAccs(view, r) {
       e.preventDefault();
       const P2 = axPkg(); if (!P2) { chooseActivePkg(); return; }
       const was = axCount(aid);
-      stepAccTo(aid, axTo(), k === 'inc' ? 1 : -1, P2.id); // adds the ring / adapter it needs too
+      axStep(aid, k === 'inc' ? 1 : -1, P2.id); // adds the ring / adapter it needs too
       refresh();
       if (k === 'inc' && !was && !isAddon(accById[aid]) && addonsFor(aid, l).length) axAddons(aid); // first one: offer its add-ons
     } else if (k === 'size') { AX.famSel[b.dataset.fam] = aid; refresh(); }
-    else if (k === 'tgt') { AX.extras = b.dataset.v === 'x'; refresh(); }
+    else if (k === 'tgt') { if (b.dataset.v === 'x') AX.extras = true; else axIncludeLight(); refresh(); }
     else if (k === 'chip') {
       const g = b.closest('[data-g]').dataset.g, arr = AX[g], v = b.dataset.v, i = arr.indexOf(v);
       if (i >= 0) arr.splice(i, 1); else arr.push(v);
