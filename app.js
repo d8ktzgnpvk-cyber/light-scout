@@ -1200,7 +1200,7 @@ function render() {
   trackHistory();
   const view = $('#view');
   if (lastRouteKey) scrollMem[lastRouteKey] = window.scrollY;
-  view.onclick = null; view.onchange = null; document.body.classList.remove('has-axtray', 'axsheet-open', 'axmodal'); view.style.transform = ''; view.style.transition = ''; view.ontouchstart = view.ontouchmove = view.ontouchend = view.ontouchcancel = null; if (window.AX) AX.sheet = null;
+  view.onclick = null; view.onchange = null; document.body.classList.remove('has-axtray', 'axsheet-open', 'axmodal'); view.style.transform = ''; view.style.transition = ''; view.ontouchstart = view.ontouchmove = view.ontouchend = view.ontouchcancel = view.onmousedown = null; if (window.AX) AX.sheet = null;
   // Signed out: everything except a shared package link shows the sign-in screen.
   const gated = needsLogin() && r.name !== 'shared';
   document.body.classList.toggle('gated', gated);
@@ -3628,6 +3628,16 @@ function axSheetGesture(view, enter) {
     view.style.transition = 'transform .25s cubic-bezier(.2,.8,.2,1)';
     if (decided && (dy > 120 || v > .6)) { view.style.transform = 'translateY(100vh)'; setTimeout(() => $('[data-act="back"]', view)?.click(), 180); }
     else view.style.transform = '';
+  };
+  // Mouse: the same drag, by the handle strip at the top (the row with "‹ Lights").
+  view.onmousedown = (e) => {
+    if (e.button !== 0 || window.scrollY > 2 || !e.target.closest('.lback') || e.target.closest('button, a')) return;
+    e.preventDefault();
+    const fake = (ev) => ({ touches: [{ clientY: ev.clientY, clientX: ev.clientX }], target: e.target, cancelable: false, preventDefault() {} });
+    view.ontouchstart(fake(e));
+    const mm = (ev) => view.ontouchmove(fake(ev));
+    const mu = () => { removeEventListener('mousemove', mm); removeEventListener('mouseup', mu); view.ontouchend(); };
+    addEventListener('mousemove', mm); addEventListener('mouseup', mu);
   };
 }
 // Leave the tab: back to where it was opened from (same history entry, so scroll and filters are as you left them).
