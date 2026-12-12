@@ -2816,3 +2816,10 @@ label.toggle input[type="checkbox"]:checked::after { transform: translateX(16px)
 .sheet .sopt.shmain .sic { background: rgba(255, 255, 255, .2); color: #fff; }
 .sminor { gap: 10px; margin-top: 6px; }
 .sminor button { min-height: 48px; border-radius: 14px; font-size: 15px; font-weight: 600; background: rgba(255, 255, 255, .05); }
+
+/* v317: light not in the order — choose where accessories go (Order extras, the default, or with the light) */
+.axchoice { position: fixed; left: 8px; right: 8px; bottom: calc(var(--tab-h) + var(--safe-b) + 8px); z-index: 35; max-width: 760px; margin: 0 auto; padding: 8px; border-radius: 20px; background: var(--panel2); border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(0, 0, 0, .6); }
+.axchoice .axsumbar { position: static; max-width: none; margin: 0; padding: 2px 6px 8px; min-height: 0; border: 0; background: none; box-shadow: none; }
+.axseg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 14px; background: rgba(0, 0, 0, .35); }
+.axseg button { min-height: 44px; border: 0; border-radius: 11px; background: none; color: var(--dim); font: inherit; font-size: 15px; font-weight: 650; cursor: pointer; }
+.axseg button[aria-pressed="true"] { background: var(--accent-fill, var(--accent)); color: #fff; }

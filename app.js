@@ -3903,11 +3903,14 @@ const fitWord = (v, l) => (v === 'own' ? `Same brand (${l?.brand || '—'})` : (
 const axHash = (lid, pid) => `#/accessories${lid || pid ? `/${lid || '-'}` : ''}${pid ? `/${pid}` : ''}`;
 const axPkg = () => (AX.pid ? pkgById(AX.pid) : activePkg());
 const axItem = () => { const p = axPkg(); return p && AX.lid ? p.items.find((x) => x.id === AX.lid) : null; };
-const axCount = (aid) => (AX.lid ? accCount(axItem(), aid) : looseCount(axPkg(), aid));
+// With a light picked that isn't in the order yet, accessories go to the order's own extras unless you choose
+// "With the light" (which adds the light too). Once the light is in the order they go on it as usual.
+const axTo = () => (AX.lid && !axItem() && AX.extras !== false ? '' : AX.lid);
+const axCount = (aid) => (axTo() ? accCount(axItem(), aid) : looseCount(axPkg(), aid));
 // Ways an item can go on the light that aren't too hot, one per distinct set of parts.
 const coolWays = (a, l) => { const seen = new Set(); return mountWays(a, l).filter((w) => !w.hot && !seen.has(w.parts.join()) && seen.add(w.parts.join())); };
 function openAccTab(lid, pid = '') {
-  AX.q = ''; AX.limit = 60; AX.fit = []; AX.pidSet = ''; // a fresh way in: the package it's opened for becomes the active one
+  AX.q = ''; AX.limit = 60; AX.fit = []; AX.pidSet = ''; AX.extras = true; // a fresh way in: the package it's opened for becomes the active one
   location.hash = axHash(lid, pid);
 }
 // Rows for the current light and filters: { a, tier, hot, ways }. Also returns what the chip rows should offer.
@@ -4025,7 +4028,11 @@ function axBarHtml() {
   if (!P) return '<button type="button" class="axsumbar" data-ax="pkpick"><span><b>Pick an order</b><small>Accessories are added to an order</small></span><i aria-hidden="true">›</i></button>';
   if (!l) { const n = (P.acc || []).length; return `<div class="axsumbar static"><span><b>Order extras · ${n} accessor${n === 1 ? 'y' : 'ies'}</b><small>In ${esc(fullTitle(P))} · not on a light</small></span></div>`; }
   const it = axItem();
-  if (!it) return `<div class="axsumbar static"><span><b>${esc(l.model)} isn't in ${esc(pkgTitle(P))} yet</b><small>Adding an accessory adds the light too</small></span></div>`;
+  if (!it) {
+    const x = AX.extras !== false, n = (P.acc || []).length;
+    return `<div class="axchoice"><div class="axsumbar static"><span><b>${esc(l.model)} isn't in ${esc(pkgTitle(P))}</b><small>${x ? `Adds to Order extras only · ${n} there` : `Adding an accessory adds the ${esc(l.model)} too`}</small></span></div>
+      <div class="axseg" role="group" aria-label="Where accessories go"><button type="button" data-ax="tgt" data-v="x" aria-pressed="${x}">Order extras</button><button type="button" data-ax="tgt" data-v="l" aria-pressed="${!x}">With the light</button></div></div>`;
+  }
   const { main, add } = accSplit(it), probs = lineProblems(it);
   // Left: the light's summary (tap for its panel). Right: Done, back to where you came from.
   return `<div class="axbarrow"><button type="button" class="axsumbar${probs.length ? ' warn' : ''}" data-ax="onlight" aria-haspopup="dialog"><img src="${esc(imgOf(l.id))}" alt=""><span><b>${probs.length ? '⚠ ' : ''}${esc(l.model)}</b><small>${main} accessor${main === 1 ? 'y' : 'ies'}${add ? ` · ${add} add-on${add === 1 ? '' : 's'}` : ''}</small></span><i aria-hidden="true">›</i></button><button type="button" class="axdone" data-act="back">Done</button></div>`;
@@ -4116,7 +4123,7 @@ function renderAccs(view, r) {
   AX.refresh = () => refresh();
   // Add-ons for an accessory just added here: same stepping as the rows (the light's own list, or the package's).
   const axAddons = (aid) => openAddonsSheet({ a: accById[aid], list: addonsFor(aid, l), count: (x) => axCount(x.id),
-    step: (x, d) => { stepAccTo(x.id, AX.lid, d, axPkg()?.id); refresh(); } });
+    step: (x, d) => { stepAccTo(x.id, axTo(), d, axPkg()?.id); refresh(); } });
   // Filters: the panel over the list, as on the Lights page; the button at the bottom shows how many match.
   const openFilters = () => {
     const panel = $('#axfilt'), home = panel.parentNode, next = panel.nextSibling;
@@ -4144,10 +4151,11 @@ function renderAccs(view, r) {
       e.preventDefault();
       const P2 = axPkg(); if (!P2) { chooseActivePkg(); return; }
       const was = axCount(aid);
-      stepAccTo(aid, AX.lid, k === 'inc' ? 1 : -1, P2.id); // adds the ring / adapter it needs too
+      stepAccTo(aid, axTo(), k === 'inc' ? 1 : -1, P2.id); // adds the ring / adapter it needs too
       refresh();
       if (k === 'inc' && !was && !isAddon(accById[aid]) && addonsFor(aid, l).length) axAddons(aid); // first one: offer its add-ons
     } else if (k === 'size') { AX.famSel[b.dataset.fam] = aid; refresh(); }
+    else if (k === 'tgt') { AX.extras = b.dataset.v === 'x'; refresh(); }
     else if (k === 'chip') {
       const g = b.closest('[data-g]').dataset.g, arr = AX[g], v = b.dataset.v, i = arr.indexOf(v);
       if (i >= 0) arr.splice(i, 1); else arr.push(v);
