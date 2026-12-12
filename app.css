@@ -1349,19 +1349,6 @@ body.has-axtray { padding-bottom: calc(var(--tab-h) + var(--safe-b) + 84px); }
 .seg.mini, .pitem .row2 .seg.mini { display: inline-flex; width: auto; flex: none; border-radius: 8px; }
 .seg.mini button { padding: 2px 8px; font-size: 11px; line-height: 1.5; }
 .pitem .row2:has(.seg.mini) { margin-top: 4px; }
-/* Add-ons sheet: rises from the bottom right after a bag is picked */
-.axsheet-bg { position: fixed; inset: 0; z-index: 44; background: rgba(0, 0, 0, .55); animation: axfade .18s; }
-.axsheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; max-width: 760px; margin: 0 auto; max-height: 82vh; overflow-y: auto; overscroll-behavior: contain;
-  background: var(--bg, var(--bg)); border: 1px solid var(--line); border-bottom: 0; border-radius: 18px 18px 0 0; padding: 14px 12px 0; animation: axrise .22s ease-out; }
-.axsheet-h { display: flex; gap: 12px; align-items: center; margin-bottom: 12px; }
-.axsheet-h img { width: 64px; height: 64px; object-fit: contain; background: var(--panel2); border-radius: 12px; padding: 4px; flex: none; }
-.axsheet-h small { display: block; color: rgb(70, 200, 120); font-weight: 700; font-size: 12px; }
-.axsheet-h b { display: block; font-size: 16px; }
-.axsheet-h span { display: block; color: var(--dim); font-size: 13px; margin-top: 2px; }
-.axsheet-f { position: sticky; bottom: 0; padding: 12px 0 calc(12px + var(--safe-b, 0px)); background: linear-gradient(transparent, var(--bg, var(--bg)) 30%); }
-.axsheet-f .btn { width: 100%; padding: 13px; font-size: 15px; }
-body.axsheet-open .axtray { display: none; }
-body.axsheet-open { overflow: hidden; }
 .axtag.addon { cursor: pointer; color: var(--accent-ink); background: var(--accent); border-color: transparent; font-size: 12px; padding: 3px 8px; }
 @keyframes axrise { from { transform: translateY(40%); opacity: 0; } }
 @keyframes axfade { from { opacity: 0; } }
@@ -2568,3 +2555,26 @@ body.axmodal .pinhead.lback:active { cursor: grabbing; }
 .pkmact .pkmck { font-size: 14px; }
 .pkhdr .pkghero, .pkhdr .pkghero:is(*) { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name save"; row-gap: 0; column-gap: 10px; }
 .pkhdr #psave { grid-area: save; margin-left: 0; }
+
+/* ── Add-ons panel (v298): offered right after an accessory with add-ons is added ── */
+.addsheet .rshd { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.addsheet .rshd img { width: 52px; height: 52px; border-radius: 12px; object-fit: contain; background: var(--panel2); padding: 4px; }
+.addsheet .rshd b { display: block; font-size: 17px; font-weight: 800; }
+.addsheet .addok { display: block; color: #30d158; font-weight: 700; font-size: 13px; }
+.addsheet .addlead { margin: 6px 2px 10px; color: var(--dim); font-size: 14px; }
+.addsheet .addlist { display: grid; gap: 6px; }
+.addsheet .addrow { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 8px 10px; border-radius: 14px; background: var(--panel2); }
+.addsheet .addrow.on { box-shadow: inset 0 0 0 1.5px rgba(141, 99, 255, .6); }
+.addsheet .addimg img { width: 48px; height: 48px; border-radius: 10px; object-fit: contain; background: var(--panel3); }
+.addsheet .addnm { min-width: 0; display: flex; flex-direction: column; }
+.addsheet .addnm b { font-size: 15px; font-weight: 700; line-height: 1.25; }
+.addsheet .addnm small { color: var(--dim); font-size: 12.5px; }
+.addsheet .addplus { width: 44px; height: 44px; font-size: 24px; color: #fff; background: var(--accent-fill); }
+.addsheet .stepper.sm { background: var(--panel3); }
+.addsheet .stepper.sm button { width: 38px; height: 44px; font-size: 18px; }
+.addsheet .dsfoot { position: sticky; bottom: calc(-16px - var(--safe-b)); z-index: 2; margin: 14px -14px calc(-16px - var(--safe-b)); padding: 12px 14px calc(14px + var(--safe-b)); background: linear-gradient(180deg, rgba(28, 28, 30, 0), var(--panel) 30%); }
+.addsheet .dsdone { width: 100%; min-height: 50px; font-size: 16px; }
+.axadds .axaddh { min-height: 44px; font-size: 14px; }
+.rowsheet .rsaddon { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; margin-top: 8px; padding: 8px 12px; border: 0; border-radius: 12px; background: rgba(141, 99, 255, .14); color: var(--lav); font: inherit; font-size: 14px; font-weight: 650; text-align: left; cursor: pointer; }
+.rowsheet .rsaddon span { color: var(--dim); font-weight: 500; font-size: 12.5px; }
+.rowsheet .rsaddon i { margin-left: auto; font-style: normal; font-size: 18px; }
