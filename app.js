@@ -711,7 +711,7 @@ const Sheets = (() => {
       },
     });
     // Moving into a part-way sheet with the keyboard opens it fully, so the focused control is on screen.
-    sheet.addEventListener('focusin', (e) => { if (s.pos > 0 && e.target !== sheet) setPos(s, 0); });
+    sheet.addEventListener('focusin', (e) => { if (s.pos > 0 && e.target !== sheet && e.target.matches(':focus-visible')) setPos(s, 0); });
     // A tap on the handle of a part-way sheet opens it fully.
     sheet.addEventListener('click', (e) => { if (s.pos > 0 && e.clientY - sheet.getBoundingClientRect().top < 28) setPos(s, 0); });
   }
@@ -1775,7 +1775,7 @@ const PHOTO_ICON = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><pat
 const DISTS_FT = [5, 8, 10, 12, 15, 20, 25, 30, 40, 50, 60, 80, 100, 125, 150, 200];
 const DISTS_M = [1.5, 2, 2.5, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30, 40, 50, 60];
 const beamAngle = (p) => { const m = /(\d+(?:\.\d+)?)\s*°/.exec(p.c); return m ? +m[1] : null; };
-const PH = { cfg: {}, open: false, sort: localStorage.getItem('ls.dsort') === 'stops' ? 'stops' : 'cat' };
+const PH = { cfg: {}, sort: localStorage.getItem('ls.dsort') === 'stops' ? 'stops' : 'cat' };
 // Approximate center-beam loss in stops for common diffusion, grid cloth, silks and ND.
 // Real loss depends on distance to the source and how far the diffusion sits from it.
 const DIFF_GROUPS = [
@@ -1891,25 +1891,49 @@ function renderAcc(view, { id }) {
     ${sp?.docs?.length ? `<div class="section"><h2>Manuals & documents</h2><div class="box">${sp.docs.map(([t, u]) => `<a class="accdoc" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join('')}</div></div>` : ''}`;
 }
 
+// Modifiers: one row on the page (what is in the stack, and the stops it costs); tapping it opens a pull-up
+// panel with every diffusion / grid / silk, where the stack is built. The page underneath updates as you tap.
+const diffChips = () => (PH.sort === 'stops' ? [['Lightest to heaviest', DIFF_GROUPS.flatMap(([, xs]) => xs).sort((a, b) => a[2] - b[2])]] : DIFF_GROUPS)
+  .map(([g, xs]) => `<div class="dgroup"><div class="dgh">${esc(g)}</div><div class="opts">${xs.map(([k, n, st]) => { const c = DSTACK.filter((x) => x === k).length; return c
+    ? `<span class="chip on dsel"><button type="button" class="dstep" data-ddec="${k}" aria-label="One less ${esc(n)}">−</button><span class="dname">${esc(n)} <span class="num faint">−${fmtStop(st)}</span>${c > 1 ? ` <b>×${c}</b>` : ''}</span><button type="button" class="dstep" data-dadd="${k}" aria-label="One more ${esc(n)}">+</button><button type="button" class="dstep dx" data-dx="${k}" aria-label="Remove ${esc(n)}">×</button></span>`
+    : `<button type="button" class="chip" data-dadd="${k}">${esc(n)} <span class="num faint">−${fmtStop(st)}</span></button>`; }).join('')}</div></div>`).join('');
+const diffNames = () => { const m = new Map(); DSTACK.forEach((k) => m.set(k, (m.get(k) || 0) + 1)); return [...m].map(([k, c]) => `${DIFF[k].n}${c > 1 ? ` ×${c}` : ''}`).join(', '); };
 function diffBoxHtml(dStops) {
-  return `<div class="section"><h2>Modifiers${dStops ? ` <span class="dtot num">−${fmtStop(dStops)} stops</span>` : ''}</h2><div class="box diffbox">
-      ${DSTACK.length ? `<div class="dstack">${DSTACK.map((k, i) => `<button type="button" class="dlayer" data-drm="${i}" aria-label="Remove ${esc(DIFF[k].n)}"><span>${esc(DIFF[k].n)}</span><span class="num faint">−${fmtStop(DIFF[k].s)}</span><b>×</b></button>`).join('')}<button type="button" class="dclear" data-act="dclear">Clear</button></div>`
-        : ''}
-      <button type="button" class="dtoggle" data-act="dtoggle">${PH.open ? 'Hide modifier list ▴' : 'Add diffusion / grid / silk ▾'}</button>
-      ${PH.open ? `<div class="dsort"><span class="faint">Sort</span><span class="seg"><button type="button" data-dsort="cat" class="${PH.sort === 'cat' ? 'on' : ''}">By category</button><button type="button" data-dsort="stops" class="${PH.sort === 'stops' ? 'on' : ''}">By strength</button></span></div>` : ''}
-      ${PH.open ? (PH.sort === 'stops' ? [['Lightest to heaviest', DIFF_GROUPS.flatMap(([, xs]) => xs).sort((a, b) => a[2] - b[2])]] : DIFF_GROUPS).map(([g, xs]) => `<div class="dgroup"><div class="dgh">${esc(g)}</div><div class="opts">${xs.map(([k, n, st]) => { const c = DSTACK.filter((x) => x === k).length; return c
-        ? `<span class="chip on dsel"><button type="button" class="dstep" data-ddec="${k}" aria-label="One less ${esc(n)}">−</button><span class="dname">${esc(n)} <span class="num faint">−${fmtStop(st)}</span>${c > 1 ? ` <b>×${c}</b>` : ''}</span><button type="button" class="dstep" data-dadd="${k}" aria-label="One more ${esc(n)}">+</button><button type="button" class="dstep dx" data-dx="${k}" aria-label="Remove ${esc(n)}">×</button></span>`
-        : `<button type="button" class="chip" data-dadd="${k}">${esc(n)} <span class="num faint">−${fmtStop(st)}</span></button>`; }).join('')}</div></div>`).join('') : ''}
-    </div></div>`;
+  return `<div class="section"><h2>Modifiers</h2>
+    <button type="button" class="sopt dopen" data-act="dopen" aria-haspopup="dialog"><span class="dotxt"><b>${DSTACK.length ? esc(diffNames()) : 'None'}</b><small>${DSTACK.length ? 'Tap to change' : 'Add diffusion, grid or silk'}</small></span>${dStops ? `<span class="dtot num">−${fmtStop(dStops)} stops</span>` : ''}<i aria-hidden="true">›</i></button></div>`;
 }
-function bindDiff(view, rerender) {
-  view.querySelectorAll('[data-dadd]').forEach((b) => { b.onclick = () => { DSTACK.push(b.dataset.dadd); saveDiff(); rerender(); }; });
-  view.querySelectorAll('[data-ddec]').forEach((b) => { b.onclick = () => { const i = DSTACK.lastIndexOf(b.dataset.ddec); if (i >= 0) DSTACK.splice(i, 1); saveDiff(); rerender(); }; });
-  view.querySelectorAll('[data-dx]').forEach((b) => { b.onclick = () => { for (let i = DSTACK.length - 1; i >= 0; i--) if (DSTACK[i] === b.dataset.dx) DSTACK.splice(i, 1); saveDiff(); rerender(); }; });
-  view.querySelectorAll('[data-drm]').forEach((b) => { b.onclick = () => { DSTACK.splice(+b.dataset.drm, 1); saveDiff(); rerender(); }; });
-  view.querySelectorAll('[data-dsort]').forEach((b) => { b.onclick = () => { PH.sort = b.dataset.dsort; localStorage.setItem('ls.dsort', PH.sort); rerender(); }; });
-  view.querySelector('[data-act="dtoggle"]').onclick = () => { PH.open = !PH.open; rerender(); };
-  const dc = view.querySelector('[data-act="dclear"]'); if (dc) dc.onclick = () => { DSTACK.length = 0; saveDiff(); rerender(); };
+function bindDiff(view, rerender, live = null) {
+  view.querySelector('[data-act="dopen"]').onclick = () => openDiffSheet(rerender, live);
+}
+function openDiffSheet(rerender, live) {
+  const el = document.createElement('div');
+  el.className = 'sheetwrap detents';
+  const body = () => { const st = DSTACK.reduce((a, k) => a + DIFF[k].s, 0);
+    return `<div class="sheet dsheet" role="dialog" aria-label="Modifiers">
+      <div class="sheethead"><b>Modifiers</b><span class="dshb">${DSTACK.length ? '<button type="button" class="linkbtn" data-dclr>Clear</button>' : ''}<button class="xbtn" data-s="close" aria-label="Close">×</button></span></div>
+      <div class="dslive"><span class="num">${st ? `−${fmtStop(st)} stops` : 'No modifiers'}</span>${live ? `<b class="num">${bigNum(live())} <small>${esc(at3())}</small></b>` : ''}</div>
+      <div class="dsort"><span class="seg" aria-label="Sort"><button type="button" data-dsort="cat" class="${PH.sort === 'cat' ? 'on' : ''}">By type</button><button type="button" data-dsort="stops" class="${PH.sort === 'stops' ? 'on' : ''}">By strength</button></span></div>
+      ${diffChips()}
+      <div class="dsfoot"><button type="button" class="btn dsdone" data-s="close">Done${live ? ` · ${esc(live())}` : ''}</button></div>
+    </div>`; };
+  el.innerHTML = body();
+  document.body.appendChild(el);
+  requestAnimationFrame(() => el.classList.add('open'));
+  let done = false;
+  const close = () => { if (done) return; done = true; removeEventListener('hashchange', close); el.classList.remove('open'); setTimeout(() => el.remove(), 250); };
+  addEventListener('hashchange', close);
+  const redraw = () => { const sh = el.firstElementChild, y = sh.scrollTop, t = document.createElement('div'); t.innerHTML = body(); sh.replaceChildren(...t.firstElementChild.childNodes); sh.scrollTop = y; };
+  el.addEventListener('click', (e) => {
+    if (e.target === el || e.target.closest('[data-s="close"]')) return close();
+    const b = e.target.closest('[data-dadd], [data-ddec], [data-dx], [data-dsort], [data-dclr]'); if (!b) return;
+    const d = b.dataset;
+    if (d.dadd) DSTACK.push(d.dadd);
+    else if (d.ddec) { const i = DSTACK.lastIndexOf(d.ddec); if (i >= 0) DSTACK.splice(i, 1); }
+    else if (d.dx) { for (let i = DSTACK.length - 1; i >= 0; i--) if (DSTACK[i] === d.dx) DSTACK.splice(i, 1); }
+    else if (d.dsort) { PH.sort = d.dsort; localStorage.setItem('ls.dsort', PH.sort); redraw(); return; }
+    else if ('dclr' in d) DSTACK.length = 0;
+    saveDiff(); rerender(); redraw();
+  });
 }
 
 function renderPhoto(view, { id }) {
@@ -1977,7 +2001,8 @@ function renderPhoto(view, { id }) {
   const rerender = () => { const y = window.scrollY; renderPhoto(view, { id }); window.scrollTo(0, y); };
   bindExpo(view, rerender);
   view.querySelectorAll('[data-ci]').forEach((b) => { b.onclick = () => { PH.cfg[id] = +b.dataset.ci; rerender(); }; });
-  bindDiff(view, rerender);
+  // The panel shows the output at the reference distance with the current stack, as it changes.
+  bindDiff(view, rerender, () => { const q = l.photo[Math.min(PH.cfg[id] ?? stdIdx, l.photo.length - 1)]; return fmtAt3(norm3(q) * 2 ** -DSTACK.reduce((a, k) => a + DIFF[k].s, 0)); });
 }
 
 /* ---------- compare ---------- */

@@ -2522,3 +2522,25 @@ body.axmodal .pinhead.lback:active { cursor: grabbing; }
 .rowsheet .rsadd { width: 100%; margin-top: 10px; min-height: 46px; color: var(--sky); }
 .rowsheet .pnote { width: 100%; min-height: 46px; font-size: 15px; padding: 10px 12px; }
 .rowsheet .rsrm { display: block; margin: 18px auto 6px; min-height: 44px; font-size: 15px; color: var(--bad, #ff453a); }
+
+/* ── Modifiers (v296): one row on the page, the full list in a pull-up panel with a live figure ── */
+.dopen { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 56px; padding: 10px 14px; border: 0; border-radius: var(--r-md); background: var(--panel); color: var(--text); text-align: left; cursor: pointer; font: inherit; }
+.dopen .dotxt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.dopen .dotxt b { font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dopen .dotxt small { color: var(--dim); font-size: 13px; }
+.dopen .dtot { color: var(--lav); font-weight: 700; font-size: 14px; white-space: nowrap; }
+.dopen > i { font-style: normal; color: var(--faint); font-size: 22px; line-height: 1; }
+.dsheet .dshb { display: inline-flex; align-items: center; gap: 4px; }
+.dsheet .dshb .linkbtn { min-height: 44px; padding: 0 8px; font-size: 15px; }
+.dsheet .dslive { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 2px 2px 4px; }
+.dsheet .dslive > span { color: var(--lav); font-weight: 700; font-size: 14px; }
+.dsheet .dslive b { font-family: var(--font-round); font-size: 28px; font-weight: 800; color: var(--glow); letter-spacing: -.01em; }
+.dsheet .dslive b .unit { font-size: 16px; font-weight: 600; color: rgba(255, 210, 63, .75); }
+.dsheet .dslive b small { font-family: var(--font); font-size: 13px; font-weight: 500; color: var(--faint); }
+.dsheet .dsort { margin-top: 8px; }
+.dsheet .dsort .seg button { min-height: 34px; padding: 0 12px; }
+.dsheet .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+.dsheet .chip { min-height: 40px; }
+.dsheet .dstep { min-width: 34px; height: 34px; }
+.dsheet .dsfoot { position: sticky; bottom: calc(-16px - var(--safe-b)); z-index: 2; margin: 14px -14px calc(-16px - var(--safe-b)); padding: 12px 14px calc(14px + var(--safe-b)); background: linear-gradient(180deg, rgba(28, 28, 30, 0), var(--panel) 30%); }
+.dsheet .dsdone { width: 100%; min-height: 50px; font-size: 16px; }
