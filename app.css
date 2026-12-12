@@ -2913,3 +2913,11 @@ label.toggle input[type="checkbox"]:checked::after { transform: translateX(16px)
 .plisthead[hidden] { display: none; }
 .pclear { min-height: 44px; padding: 0 16px; border: 1px solid rgba(255, 69, 58, .35); border-radius: 999px; background: rgba(255, 69, 58, .08); color: #ff6b61; font: inherit; font-size: 15px; font-weight: 650; cursor: pointer; }
 .pclear:active { background: rgba(255, 69, 58, .18); }
+
+/* v331: Done (Compare, Photometrics, Account) — a full 44px pill like the header's Save, not a 22px chip */
+.donerow, .modalhead { align-items: center; }
+.donerow .btn.small.donebtn, .modalhead .btn.small.donebtn { flex: none; min-height: 44px; line-height: 1; padding: 0 22px; font-size: 16px; font-weight: 700; letter-spacing: .01em; border-radius: 999px; margin-bottom: 0; border: 0; color: #fff;
+  background: linear-gradient(180deg, #9b74ff, #7a4dff); box-shadow: 0 8px 22px -10px rgba(141, 99, 255, .8), inset 0 1px 0 rgba(255, 255, 255, .18); }
+.donerow .btn.small.donebtn:active, .modalhead .btn.small.donebtn:active { transform: scale(.97); }
+.donebtn::after { content: none; }
+.donerow { margin-bottom: 10px; }
