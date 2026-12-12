@@ -2861,3 +2861,4 @@ label.toggle input[type="checkbox"]:checked::after { transform: translateX(16px)
 .hnow { align-self: flex-start; max-width: 100%; margin-top: 6px; padding: 4px 10px; font-size: 12.5px; }
 .home.v2 .htx small { white-space: normal; }
 .hlhead { align-items: flex-start; } .home.v2 .hmico { margin-top: 2px; } .hlhead > i { align-self: center; }
+.hlhead { align-items: center; } .home.v2 .hmico { margin-top: 0; }

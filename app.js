@@ -1301,7 +1301,7 @@ const HOME_ICO = {
   acc: '<path d="M7 10 16.5 3.5v17L7 14zM6.5 12H3"/><rect x="16.5" y="3.5" width="4" height="17" rx="1" fill="currentColor" fill-opacity=".35"/><path d="M11.75 17.5 10 21M11.75 17.5 13.5 21"/>',
 };
 // Home: the four levels nested like the real thing — a project holds orders, an order holds lights, a light
-// holds accessories. Each level is its own tappable row, showing where you are now (the active order).
+// holds accessories. Each level is its own tappable row.
 const HOME_STEPS = [
   { k: 'proj', t: 'Projects', d: 'The job', ex: 'a commercial, a series' },
   { k: 'pkg', t: 'Orders', d: 'One per unit or location', ex: 'Main unit, 2nd unit, Stage' },
@@ -1309,19 +1309,12 @@ const HOME_STEPS = [
   { k: 'acc', t: 'Accessories', d: 'What goes on each light', ex: 'softboxes, grids, rings' },
 ];
 function renderHome(view) {
-  const P = activePkg(), J = P ? projById(projOf(P)) : null;
+  const P = activePkg();
   const href = { proj: '#/package', pkg: P ? `#/package/${P.id}` : '#/package', light: '#/', acc: '#/accessories' };
-  const nAcc = P ? P.items.reduce((n, it) => n + (it.acc || []).length, (P.acc || []).length) : 0, nFix = P ? pkgFixtures(P) : 0, nProj = PKGS.projects.filter((j) => !isArchived(j)).length;
-  const now = {
-    proj: J ? projTitle(J) : nProj ? `${nProj} project${nProj === 1 ? '' : 's'}` : 'Start one',
-    pkg: P ? pkgTitle(P) : 'Pick one',
-    light: P ? `${nFix} fixture${nFix === 1 ? '' : 's'}` : 'Browse',
-    acc: P ? `${nAcc} added` : 'Browse',
-  };
   const ico = (k) => `<span class="hmico"><svg viewBox="0 0 24 24" aria-hidden="true">${HOME_ICO[k]}</svg></span>`;
   const level = (i) => {
     const st = HOME_STEPS[i]; if (!st) return '';
-    return `<div class="hlvl h-${st.k}" style="--i:${i}"><a class="hlhead" href="${href[st.k]}">${ico(st.k)}<span class="htx"><b>${st.t}</b><small>${st.d}</small><span class="hnow">${esc(now[st.k])}</span></span><i aria-hidden="true">›</i></a>${level(i + 1)}</div>`;
+    return `<div class="hlvl h-${st.k}" style="--i:${i}"><a class="hlhead" href="${href[st.k]}">${ico(st.k)}<span class="htx"><b>${st.t}</b><small>${st.d}</small></span><i aria-hidden="true">›</i></a>${level(i + 1)}</div>`;
   };
   view.innerHTML = `<div class="home v2">
     <div class="hhero"><span class="hbeam" aria-hidden="true"></span>
