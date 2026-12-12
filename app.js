@@ -681,15 +681,16 @@ const Sheets = (() => {
     .observe(document.body, { childList: true });
   // Last page position seen (the app numbers its history entries in state.ls), to tell Back from Forward.
   let lastLs = history.state?.ls;
-  const noteLs = () => { if (Number.isInteger(history.state?.ls)) lastLs = history.state.ls; };
+  // Only real page entries count: sheet entries share their page's number and would muddle the direction.
+  const noteLs = () => { if (Number.isInteger(history.state?.ls) && !history.state.lsSheet) lastLs = history.state.ls; };
   addEventListener('hashchange', () => setTimeout(noteLs, 0));
   addEventListener('popstate', () => {
     const st = history.state || {}, s = top();
     if (s && st.lsSheet !== s.id) { s.popping = true; dismiss(s); noteLs(); return; }
     // Landed on an entry left by a sheet that has since closed: step over it in the same direction.
     if (st.lsSheet && !stack.some((x) => x.id === st.lsSheet)) {
+      // Several in a row (stacked sheets) keep going the same way: lastLs stays the page we left.
       const back = Number.isInteger(lastLs) && st.ls < lastLs;
-      noteLs();
       if (back) history.back(); else history.forward();
       return;
     }
@@ -2208,6 +2209,12 @@ function groupedItemsHtml(items, editable, pid = '') {
     ${g.map(([it, i]) => pkgItemHtml(it, i, editable, pid)).join('')}</section>`).join('')}</div>`;
 }
 
+// Package rows show how many accessories a light carries; a tap opens the list in place (and it stays
+// open through redraws until closed again).
+const PKOPEN = new Set();
+const accTotal = (it) => [...accTally(it).values()].reduce((a, b) => a + b, 0);
+const accCountBtn = (it) => { const n = accTotal(it), on = PKOPEN.has(it.id);
+  return `<button type="button" class="acccount${on ? ' on' : ''}" data-pact="acctog" aria-expanded="${on}"><span>${n} accessor${n === 1 ? 'y' : 'ies'}</span><i aria-hidden="true">›</i></button>`; };
 function pkgItemHtml(it, idx, editable, pid = '') {
   const l = byId[it.id];
   const probs = editable ? lineProblems(it) : [];
@@ -2231,7 +2238,7 @@ function pkgItemHtml(it, idx, editable, pid = '') {
       ${l.battery ? `<div class="row2"><span class="seg mini" aria-label="Power"><button data-pact="ac" class="${it.batt ? '' : 'on'}">AC</button><button data-pact="batt" class="${it.batt ? 'on' : ''}">Battery</button></span></div>` : ''}
     </div>
     <button class="xbtn trashx" data-pact="rm" aria-label="Remove">${TRASH_ICO}</button>
-    ${chosen.length ? `<div class="chosen">${accRowsHtml(it, true)}</div>` : ''}
+    ${chosen.length ? `${accCountBtn(it)}<div class="chosen"${PKOPEN.has(it.id) ? '' : ' hidden'}>${accRowsHtml(it, true)}</div>` : ''}
     ${probs.length ? `<div class="accwarn">${probs.map((x) => `<div>⚠ ${esc(x)}</div>`).join('')}<button type="button" class="linkbtn" data-pact="addparts">Add the missing rings / adapters</button></div>` : ''}
     <div class="pvacts"><button type="button" class="btn small ghost axadd" data-act="accgo" data-id="${l.id}" data-pid="${pid}">+ accessories</button>${noteHtml}</div>
   </div>`;
@@ -2490,12 +2497,46 @@ function draftBarHtml(P) {
 function versionsHtml(P) {
   const vs = P.versions, n = vs.length;
   if (!n) return '';
-  const cards = vs.map((v, i) => { const sn = sentOf(P, v.n).length;
-    return `<a class="vchip vsq${sn ? ' sent' : ''}" style="--i:${i};--s:${i}" href="#/package/${P.id}/v/${v.n}" data-vcard title="v${v.n} · ${esc(fmtWhen(v.at))}${v.label ? ` · ${esc(v.label)}` : ''}"><b>v${v.n}</b><small>${shortDate(v.at)}</small>${sn ? '<i>Sent</i>' : ''}<button type="button" class="vdel" data-vdel="${v.n}" aria-label="Delete version ${v.n}">${TRASH_ICO}</button></a>`; }).join('');
-  return `<div class="vsec"><div class="vlist">
-      <div class="vstrip${VFAN ? ' fanned' : ''}" id="vstrip"><div class="vdeck" style="--n:${n}">${cards}</div>${VFAN ? '' : `<span class="vhint">${n} version${n === 1 ? '' : 's'} · tap to spread</span>`}</div>
-      ${n > 1 ? `<button type="button" class="linkbtn vdelold" data-vdelold${VFAN ? '' : ' hidden'}>Delete all previous versions</button>` : ''}
-    </div></div>`;
+  const lv = vs[n - 1], sent = vs.filter((v) => sentOf(P, v.n).length).length;
+  return `<button type="button" class="vopen" data-vsheet><span class="vbadge">v${lv.n}</span><span class="vot"><b>${n} saved version${n === 1 ? '' : 's'}</b><small>Latest ${esc(shortDate(lv.at))}${sent ? ` · ${sent} sent` : ''}</small></span><i aria-hidden="true">›</i></button>`;
+}
+// Saved versions in a sheet: newest first, each opens its page; trash deletes one, and the footer
+// compares two or clears out everything but the newest.
+function openVersions(P, rerender) {
+  const el = document.createElement('div');
+  el.className = 'sheetwrap';
+  const body = () => {
+    const vs = [...P.versions].reverse();
+    return `<div class="sheet vsheet" role="dialog" aria-label="Versions"><div class="sheethead"><b>Versions</b><button class="xbtn" data-s="close" aria-label="Close">×</button></div>
+      ${vs.length ? `<div class="vlistl">${vs.map((v) => { const sn = sentOf(P, v.n).length;
+        return `<div class="vli"><a class="sopt" href="#/package/${P.id}/v/${v.n}"><span class="vbadge${sn ? ' sent' : ''}">v${v.n}</span><span class="vot"><b>${v.label ? esc(v.label) : `Version ${v.n}`}</b><small>${esc(fmtWhen(v.at))}${sn ? ' · sent' : ''}</small></span></a>
+          <button type="button" class="xbtn trashx" data-vdel="${v.n}" aria-label="Delete version ${v.n}">${TRASH_ICO}</button></div>`; }).join('')}</div>` : '<p class="muted">No saved versions.</p>'}
+      <div class="vfoot">${vs.length > 1 || (vs.length && isDirty(P)) ? `<button type="button" class="btn ghost" data-vcmpx>Compare versions</button>` : ''}
+        ${vs.length > 1 ? `<button type="button" class="linkbtn danger" data-vdelold>Delete all previous versions</button>` : ''}</div></div>`;
+  };
+  el.innerHTML = body();
+  document.body.appendChild(el);
+  requestAnimationFrame(() => el.classList.add('open'));
+  let done = false;
+  const close = () => { if (done) return; done = true; removeEventListener('hashchange', close); el.classList.remove('open'); setTimeout(() => el.remove(), 250); };
+  addEventListener('hashchange', close);
+  const redraw = () => { const y = window.scrollY; rerender(); window.scrollTo(0, y); if (!P.versions.length) return close(); el.innerHTML = body(); el.classList.add('open'); };
+  el.onclick = async (e) => {
+    if (e.target === el || e.target.closest('[data-s="close"]')) return close();
+    if (e.target.closest('[data-vcmpx]')) { pickCompare(P, P.versions[P.versions.length - 1].n); return; }
+    if (e.target.closest('[data-vdelold]')) {
+      const lv = P.versions[P.versions.length - 1], gone = P.versions.filter((v) => v !== lv), sent = gone.filter((v) => sentOf(P, v.n).length).length;
+      const list = gone.length === 1 ? `v${gone[0].n}` : `${gone.length} versions (v${gone[0].n}–v${gone[gone.length - 1].n})`;
+      if (!await askConfirm({ title: `Delete ${list}?`, body: `Keeps v${lv.n}, the newest, and the draft.${sent ? ' Sent ones stay listed in the Sent log, marked deleted.' : ''} This can't be undone.`, ok: 'Delete', danger: true })) return;
+      tick(); P.versions = [lv]; touchPkg(P); toast(`Deleted ${gone.length} version${gone.length === 1 ? '' : 's'}`); redraw(); return;
+    }
+    const del = e.target.closest('[data-vdel]');
+    if (del) {
+      const n = +del.dataset.vdel, sent = sentOf(P, n).length;
+      if (!await askConfirm({ title: `Delete version ${n}?`, body: `${sent ? 'It stays listed in the Sent log, marked deleted. ' : ''}The draft and other versions aren't changed. This can't be undone.`, ok: 'Delete', danger: true })) return;
+      P.versions = P.versions.filter((v) => v.n !== n); touchPkg(P); toast(`Deleted v${n}`); redraw();
+    }
+  };
 }
 function setFan(on) {
   VFAN = on; const strip = $('#vstrip'); if (!strip) return;
@@ -2524,6 +2565,7 @@ async function pickCompare(P, base) {
 }
 function wireStrip(root, P, rerender) {
   root.querySelectorAll('[data-vcmp]').forEach((b) => { b.onclick = () => pickCompare(P, b.dataset.vcmp); });
+  const pv = root.querySelector('#pvers'); if (pv) pv.onclick = (e) => { if (e.target.closest('[data-vsheet]')) openVersions(P, rerender); }; // survives the strip being redrawn
   const strip = root.querySelector('#vstrip'); if (!strip) return;
   // Spread: one button clears out every version but the newest.
   const old = root.querySelector('[data-vdelold]');
@@ -2647,6 +2689,11 @@ function renderPackage(view, { id }) {
     const b = e.target.closest('[data-pact]'); if (!b) return;
     const idx = +b.closest('.pitem').dataset.idx; const it = PKG.items[idx];
     const act = b.dataset.pact;
+    if (act === 'acctog') {
+      if (PKOPEN.has(it.id)) PKOPEN.delete(it.id); else PKOPEN.add(it.id);
+      const pi = b.closest('.pitem'); pi.querySelector('.chosen')?.toggleAttribute('hidden', !PKOPEN.has(it.id));
+      b.outerHTML = accCountBtn(it); return;
+    }
     // Keep the tapped button under the finger: the redraw can add the "unsaved" bar or change marks above it.
     const sel = `.pitem[data-idx="${idx}"] [data-pact="${act}"]${b.dataset.acc ? `[data-acc="${b.dataset.acc}"]` : ''}`;
     const y0 = b.getBoundingClientRect().top;
@@ -2669,6 +2716,7 @@ function renderPackage(view, { id }) {
       let c = pi.querySelector('.chosen');
       if (has) { if (!c) { c = document.createElement('div'); c.className = 'chosen'; pi.insertBefore(c, pi.querySelector(':scope > .accwarn') || pi.querySelector(':scope > .pvacts')); } c.innerHTML = accRowsHtml(it, true); }
       else if (c) c.remove();
+      const cb = pi.querySelector('.acccount'); if (cb) { if (has) cb.outerHTML = accCountBtn(it); else cb.remove(); }
       paintPkgDiff(PKG); hold();
       return;
     }

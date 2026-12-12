@@ -2285,3 +2285,29 @@ body.axmodal .axhero .axhi { background: var(--panel2); }
 /* Tray of unsaved picks: navy instead of the old amber-brown */
 .axtray.has { background: #132440; }
 .axtray.has .axunsaved { color: var(--sky); }
+
+/* ── Phase 4: package page ───────────────────────────────────────────────────────────── */
+/* Accessory count on each row; the list opens in place */
+.pitem .chosen[hidden] { display: none; }
+.ptable .pitem.pv > .acccount { grid-column: 1 / -1; justify-self: start; display: inline-flex; align-items: center; gap: 6px; margin: 4px 0 0 calc(var(--qw, 0px) + var(--pvgap, 0px)); padding: 6px 12px; border: 0; border-radius: 99px; background: var(--panel2); color: var(--sky); font: 600 13px/1 var(--font); }
+.acccount i { font-style: normal; font-size: 16px; transition: transform .2s var(--ease); }
+.acccount.on i { transform: rotate(90deg); }
+.pitem:has(.chosen .xmark) .acccount::after { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--good); margin-left: 2px; }
+/* Totals stay pinned above the tab bar while the list scrolls */
+#ptotals { position: sticky; bottom: calc(var(--tab-h) + var(--safe-b) + 8px); z-index: 15; }
+#ptotals .totals.ptot { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 12px 0 6px; padding: 8px 10px; border-radius: 16px; background: rgba(17, 24, 39, .82); -webkit-backdrop-filter: blur(18px) saturate(1.6); backdrop-filter: blur(18px) saturate(1.6); box-shadow: 0 0 0 1px rgba(130, 150, 190, .16), 0 10px 30px rgba(0, 0, 0, .45); }
+#ptotals .totals.ptot::-webkit-scrollbar { display: none; }
+#ptotals .totals.ptot .stat { flex: none; background: var(--panel2); color: var(--dim); }
+#ptotals .totals.ptot .stat b { color: var(--text); font-family: var(--font-mono); }
+/* Versions: one row on the page, the list in a sheet */
+.vopen { display: flex; align-items: center; gap: 12px; width: 100%; margin: 4px 0 12px; padding: 10px 14px; border: 0; border-radius: var(--radius); background: var(--panel); color: var(--text); text-align: left; font: inherit; }
+.vopen .vot, .vli .vot { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.vopen .vot small, .vli .vot small { color: var(--dim); font-size: 12px; }
+.vopen > i { font-style: normal; color: var(--faint); font-size: 22px; }
+.vbadge { flex: none; display: inline-grid; place-items: center; min-width: 40px; height: 40px; padding: 0 6px; border-radius: 12px; background: rgba(31, 139, 255, .16); color: var(--sky); font: 700 15px/1 var(--font-mono); }
+.vbadge.sent { background: rgba(52, 211, 153, .16); color: var(--good); }
+.vlistl { display: flex; flex-direction: column; gap: 6px; }
+.vli { display: flex; align-items: center; gap: 6px; }
+.vli .sopt { flex: 1; min-width: 0; text-decoration: none; }
+.vfoot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+.linkbtn.danger { color: var(--bad); }
