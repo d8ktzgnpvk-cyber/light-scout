@@ -4073,21 +4073,31 @@ function pickLightSheet(onPick) {
   const el = document.createElement('div');
   el.className = 'sheetwrap';
   const P = axPkg(), inPkg = P ? P.items.map((it) => byId[it.id]).filter(Boolean) : [];
+  // A switch picks the list: just the lights in this order (the default), or every light. Search works in either.
+  let only = inPkg.length > 0;
   el.innerHTML = `<div class="sheet lpick" role="dialog" aria-label="Pick a light"><div class="sheethead"><b>Pick a light</b><button class="xbtn" data-s="close" aria-label="Close">×</button></div>
     <div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="lpq" type="search" placeholder="Search lights" autocomplete="off" enterkeyhint="search"></div>
+    ${inPkg.length ? `<div class="shsw lpscope"><label class="shck"><span><b>Only lights in ${esc(pkgTitle(P))}</b><small>Turn off to pick from all lights</small></span><input type="checkbox" id="lponly" role="switch" checked></label></div>` : ''}
     <div class="lplist"></div></div>`;
   document.body.appendChild(el);
   requestAnimationFrame(() => el.classList.add('open'));
   const close = () => { el.classList.remove('open'); setTimeout(() => el.remove(), 200); };
   const row = (l) => `<button type="button" class="lprow" data-lid="${l.id}"><img src="${esc(imgOf(l.id))}" alt=""><span><small>${esc(l.brand)}</small><b>${esc(nameTxt(l))}</b></span></button>`;
+  const ALL = [...LIGHTS].sort((x, y) => x.brand.localeCompare(y.brand, undefined, { sensitivity: 'base' }) || x.model.localeCompare(y.model, undefined, { numeric: true }));
   const draw = (q) => {
     const ws = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    const list = ws.length ? LIGHTS.filter((l) => ws.every((w) => `${l.brand} ${l.model} ${l.series || ''}`.toLowerCase().includes(w))).slice(0, 50) : [];
-    el.querySelector('.lplist').innerHTML = ws.length ? (list.length ? list.map(row).join('') : '<p class="hint">No lights match.</p>')
-      : inPkg.length ? `<div class="pklabel">In ${esc(pkgTitle(P))}</div>${inPkg.map(row).join('')}` : '<p class="hint">Type a brand or model.</p>';
+    const from = only ? inPkg : ALL;
+    const hit = (l) => ws.every((w) => `${l.brand} ${l.model} ${l.series || ''}`.toLowerCase().includes(w));
+    const list = (ws.length ? from.filter(hit) : from).slice(0, only ? 999 : 80);
+    const more = !only && (ws.length ? from.filter(hit).length : from.length) > list.length;
+    const head = only ? `<div class="pklabel">In ${esc(pkgTitle(P))}</div>` : `<div class="pklabel">All lights${ws.length ? '' : ` · ${ALL.length}`}</div>`;
+    el.querySelector('.lplist').innerHTML = list.length
+      ? `${head}${list.map(row).join('')}${more ? '<p class="hint">Type a brand or model to find more.</p>' : ''}`
+      : `<p class="hint">${ws.length ? (only ? `No lights in ${esc(pkgTitle(P))} match. Turn the switch off to search all lights.` : 'No lights match.') : 'Type a brand or model.'}</p>`;
   };
   draw('');
   const q = el.querySelector('#lpq'); q.oninput = () => draw(q.value);
+  const sw = el.querySelector('#lponly'); if (sw) sw.onchange = () => { only = sw.checked; draw(q.value); };
   setTimeout(() => q.focus(), 250);
   el.onclick = (e) => {
     if (e.target === el || e.target.closest('[data-s="close"]')) return close();

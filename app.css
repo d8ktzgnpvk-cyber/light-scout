@@ -2883,3 +2883,8 @@ label.toggle input[type="checkbox"]:checked::after { transform: translateX(16px)
 .axtags .afilter span { font-size: 16px; opacity: .8; }
 .axtags .linkbtn, .axtags [data-ax="clear"] { flex: none; min-height: 36px; padding: 0 8px; white-space: nowrap; }
 .axtags .afilter.clear { border: 0; background: none; color: var(--dim); font-weight: 600; padding: 0 8px; }
+
+/* v323: Pick a light — switch between this order's lights (default) and all lights */
+.lpscope { margin: 10px 0 4px; }
+.lpscope .shck { min-height: 60px; gap: 14px; padding: 10px 14px; border: 0; border-radius: 16px; background: var(--panel2); }
+.lpscope .shck b { font-size: 16px; font-weight: 650; color: var(--text); } .lpscope .shck small { font-size: 13px; color: var(--dim); margin-top: 2px; }
