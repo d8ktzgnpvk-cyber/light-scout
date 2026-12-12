@@ -3101,6 +3101,7 @@ function renderPackage(view, { id }) {
   // Same for the package's own accessories (their steppers are handled by the shared tile code).
   $('#ploose').addEventListener('click', (e) => {
     const b = e.target.closest('[data-act="tinc"], [data-act="tdec"]'); if (!b) return;
+    setTimeout(refreshVers, 0); // the step itself runs in the app-wide handler; then the draft bar and Save button catch up
     const aid = b.closest('.tstep')?.dataset.acc, act = b.dataset.act, y0 = b.getBoundingClientRect().top;
     requestAnimationFrame(() => { const n = view.querySelector(`#ploose .tstep[data-acc="${aid}"] [data-act="${act}"]`); if (n) { const d = n.getBoundingClientRect().top - y0; if (Math.abs(d) > 0.5) window.scrollBy(0, d); } });
   }, true);
