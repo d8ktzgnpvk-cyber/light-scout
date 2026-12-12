@@ -1085,7 +1085,7 @@ textarea.jnotes:focus, textarea.jnotes.has { height: 72px; overflow: auto; resiz
 /* Package button on its own: don't stretch across the whole column */
 .actions .bigpk:only-child { flex: 0 1 320px; }
 /* Larger phone text: keep "Package" clear of its + in half-width cards */
-@media (max-width: 619px) { .card-actions .pkadd .pkl { padding-right: 2em; letter-spacing: -.01em; } }
+@media (max-width: 619px) { .card-actions .pkadd .pkl { padding-right: .9em; letter-spacing: -.01em; } }
 /* Accessories on a light in a package: one highlighted row each, with its own − n + */
 .accrows { display: grid; gap: 6px; }
 .accrow { display: flex; align-items: center; gap: 6px; padding: 5px 0 5px 8px; border-radius: 12px; background: var(--panel2); border: 1px solid var(--line); border-left: 3px solid var(--accent); }
