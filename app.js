@@ -1560,6 +1560,32 @@ window.addEventListener('scroll', onPinScroll, { passive: true });
 const ISOS = [100, 200, 400, 640, 800, 1280, 1600, 2500, 3200, 6400];
 const STOPS = [1.4, 1.6, 1.8, 2, 2.2, 2.5, 2.8, 3.2, 3.5, 4, 4.5, 5, 5.6, 6.3, 7.1, 8, 9, 10, 11, 13, 14, 16, 18, 20, 22]; // ⅓ stops
 const FPSS = [24, 25, 30, 48, 60, 72, 96, 120, 140, 200, 240, 300, 400, 500, 600, 700, 800];
+// Camera settings and the light level they need: one row on the page; tapping it opens the full set of
+// controls in a pull-up panel. The settings are shared, so a change shows on every page.
+function expoRowHtml() {
+  const need = Math.round(fc() ? luxNeeded() / LUX_FC : luxNeeded());
+  return `<button type="button" class="exporow" data-act="expoopen" aria-haspopup="dialog"><span class="exneed"><small>Need</small><b class="num">${need.toLocaleString()} <span class="unit">${fc() ? 'fc' : 'lux'}</span></b></span>
+    <span class="exset">${SET.need > 0 ? '<b>Your typed-in level</b>' : `<b>T${SET.t} · ISO ${SET.iso}</b>`}<small>${SET.need > 0 ? `Camera at T${SET.t} · ISO ${SET.iso}` : `${SET.fps} fps · ${SET.ang}° shutter`}</small></span><i aria-hidden="true">›</i></button>`;
+}
+function openExpoSheet(rerender, live) {
+  const el = document.createElement('div');
+  el.className = 'sheetwrap';
+  const body = () => { const lv = live?.();
+    return `<div class="sheet exsheet" role="dialog" aria-label="Camera and light level"><div class="sheethead"><b>Camera and light level</b><button class="xbtn" data-s="close" aria-label="Close">×</button></div>
+      ${lv ? `<div class="dslive"><span>${lv.label}</span><b class="num">${bigNum(lv.fig)}</b></div>${lv.sub ? `<p class="exsub">${lv.sub}</p>` : ''}` : ''}
+      ${expoControls()}
+      <p class="exnote">Change the camera and the level it needs is worked out, or type the level you want and the camera follows.</p>
+      <div class="dsfoot"><button type="button" class="btn dsdone" data-s="close">Done</button></div></div>`; };
+  el.innerHTML = body();
+  document.body.appendChild(el);
+  requestAnimationFrame(() => el.classList.add('open'));
+  let done = false;
+  const close = () => { if (done) return; done = true; removeEventListener('hashchange', close); el.classList.remove('open'); setTimeout(() => el.remove(), 250); };
+  addEventListener('hashchange', close);
+  el.addEventListener('click', (e) => { if (e.target === el || e.target.closest('[data-s="close"]')) close(); });
+  const redraw = () => { rerender(); const sh = el.firstElementChild, t = document.createElement('div'); t.innerHTML = body(); sh.replaceChildren(...t.firstElementChild.childNodes); bindExpo(sh, redraw); };
+  bindExpo(el.firstElementChild, redraw);
+}
 function expoControls(extra = '') {
   const sel = (id, vals, cur, fmt) => `<select data-set="${id}">${vals.map((v) => `<option value="${v}"${v === cur ? ' selected' : ''}>${fmt(v)}</option>`).join('')}</select>`;
   return `<div class="expo">
@@ -1603,7 +1629,9 @@ function fitExpoSelects(root) {
   root.querySelectorAll('.expo [data-need]').forEach((i) => { i.style.width = `${Math.max(2, String(i.value).length) * 0.62 + 0.9}em`; });
 }
 addEventListener('resize', () => fitExpoSelects(document));
-function bindExpo(root, rerender) {
+function bindExpo(root, rerender, live = null) {
+  const eo = root.querySelector('[data-act="expoopen"]');
+  if (eo) { eo.onclick = () => openExpoSheet(rerender, live); return; }
   fitExpoSelects(root);
   root.querySelectorAll('select[data-set]').forEach((s) => {
     s.onchange = () => { SET[s.dataset.set] = +s.value; if (s.dataset.set === 'iso') SET.baseIso = +s.value; delete SET.need; save('ls.set', SET); rerender(); };
@@ -1725,14 +1753,12 @@ function renderDetail(view, { id }) {
       </div>
     </div>
 
-    <div class="section"><h2>Output & throw</h2><div class="box" id="expoBox">
-      ${expoControls(l.photo.length
-        ? `<a class="btn ghost photobtn" href="#/light/${l.id}/photometrics">${PHOTO_ICON}FULL PHOTOMETRICS</a>`
-        : `<button class="btn ghost photobtn" disabled title="No published photometric data">${PHOTO_ICON}FULL PHOTOMETRICS</button>`)}
+    <div class="section"><h2>Output & throw</h2>${expoRowHtml()}<div class="box" id="expoBox">
       ${l.photo.length ? `<table class="ptable"><thead><tr><th>Configuration</th><th class="n">${imp() ? '@ 10 ft' : '@ 3 m'}</th><th class="n">${fmtLux(luxNeeded())} at*</th></tr></thead><tbody>${photoRows}</tbody></table>
         <div class="note">* Farthest distance the center of the beam still gives ${fmtLux(luxNeeded())} — ${SET.need > 0 ? 'your typed-in target' : `enough for ${expoTxt()}`}. No diffusion. ★ = manufacturer's standard configuration.</div>`
         : `<div class="note">${esc(l.brand)} doesn't publish a single photometric figure for this fixture in our dataset. ${l.brand === 'ARRI' ? 'Use the ARRI Photometric app for exact numbers.' : 'Check the manufacturer photometric chart.'} Brightness tier is based on power and source type.</div>`}
-    </div></div>
+    </div>
+    ${l.photo.length ? `<a class="sopt phrow" href="#/light/${l.id}/photometrics"><span><b>${PHOTO_ICON}Full photometrics</b><small>Every distance, modifiers, beam size</small></span><i aria-hidden="true">›</i></a>` : ''}</div>
 
     <div class="section"><h2>Specs</h2><div class="box"><div class="kv">${kv.slice(0, SPEC_SHOWN).map(([k, v]) => `<div class="k">${k}</div><div>${v}</div>`).join('')}</div>
       <div class="kvmore"${SPECS_OPEN ? '' : ' hidden'}>${kv.length > SPEC_SHOWN ? `<div class="kv">${kv.slice(SPEC_SHOWN).map(([k, v]) => `<div class="k">${k}</div><div>${v}</div>`).join('')}</div>` : ''}<div id="moreslot" data-id="${l.id}">${moreHtml(l.id)}</div></div>
@@ -1779,7 +1805,10 @@ function renderDetail(view, { id }) {
     kt.classList.toggle('on', SPECS_OPEN); kt.setAttribute('aria-expanded', SPECS_OPEN);
     kt.querySelector('span').textContent = SPECS_OPEN ? 'Fewer specs' : 'All specs';
   };
-  bindExpo(view, () => { const y = window.scrollY; renderDetail(view, { id }); window.scrollTo(0, y); });
+  // The panel shows the standard configuration's output and throw as the settings change.
+  const stdP = l.photo.find((q) => q.std) || l.photo[0];
+  bindExpo(view, () => { const y = window.scrollY; renderDetail(view, { id }); window.scrollTo(0, y); },
+    stdP ? () => ({ label: `${esc(stdP.c)} reaches`, fig: fmtDist(throwM(norm3(stdP))), sub: `at ${esc(fmtLux(luxNeeded()))} · ${esc(fmtAt3(norm3(stdP)))} ${esc(at3())}` }) : null);
 }
 
 /* ---------- photometrics ---------- */
@@ -1989,7 +2018,7 @@ function renderPhoto(view, { id }) {
     <div class="pinhead lback">${backBtn()}</div>
     <div class="pinhead phpin"><div class="phead"><img src="${esc(imgOf(l.id))}" alt=""><div><div class="brand">${esc(l.brand)}${l.series && l.series !== l.model ? ` · ${esc(l.series)}` : ''}</div><h1>${esc(l.model)}${lenTag(l)}</h1><div class="faint" style="font-size:13px">Photometrics</div></div></div></div>
 
-    <div class="box" id="expoBox">${expoControls()}</div>
+    ${expoRowHtml()}
 
     <div class="section pinhead phcfg"><h2>Configuration</h2>
       <div class="opts cfgs">${l.photo.map((q, i) => `<button type="button" class="chip${i === ci ? ' on' : ''}" data-ci="${i}">${esc(q.c)}${q.std ? ' ★' : ''}</button>`).join('')}</div>
@@ -2011,7 +2040,8 @@ function renderPhoto(view, { id }) {
     </div></div>` : ''}`;
 
   const rerender = () => { const y = window.scrollY; renderPhoto(view, { id }); window.scrollTo(0, y); };
-  bindExpo(view, rerender);
+  bindExpo(view, rerender, () => { const q = l.photo[Math.min(PH.cfg[id] ?? stdIdx, l.photo.length - 1)], x = norm3(q) * 2 ** -DSTACK.reduce((a, k) => a + DIFF[k].s, 0);
+    return { label: `${esc(q.c)} reaches`, fig: fmtDist(throwM(x)), sub: `at ${esc(fmtLux(luxNeeded()))}${DSTACK.length ? ' with modifiers' : ''}` }; });
   view.querySelectorAll('[data-ci]').forEach((b) => { b.onclick = () => { PH.cfg[id] = +b.dataset.ci; rerender(); }; });
   // The panel shows the output at the reference distance with the current stack, as it changes.
   bindDiff(view, rerender, () => { const q = l.photo[Math.min(PH.cfg[id] ?? stdIdx, l.photo.length - 1)]; return fmtAt3(norm3(q) * 2 ** -DSTACK.reduce((a, k) => a + DIFF[k].s, 0)); });
@@ -2169,7 +2199,7 @@ function renderCphoto(view) {
     <div class="donerow"><nav class="crumbs" aria-label="Location"><a href="#/compare">Compare</a><span>›</span><b aria-current="page">Photometrics</b></nav>${DONE_BTN}</div>
     <div class="cmphead"><h1>${PHOTO_ICON.replace('class="ico"', 'class="ico h1ico"')}Compare photometrics</h1></div>
     </div>
-    <div class="box" id="expoBox">${expoControls()}</div>
+    ${expoRowHtml()}
     ${diffBoxHtml(dStops)}
     <div class="section"><h2>Side by side${dStops ? ' <span class="dtot sm">with modifiers</span>' : ''}</h2>
     <div class="pinhead pin2">${cmpHeadHtml('cphoto', cols.length, `<tr><th class="rl"><span class="lw">Tap a configuration to change it</span><span class="ln">Tap a setup to change it</span></th>
