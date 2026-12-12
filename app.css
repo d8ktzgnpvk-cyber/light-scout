@@ -2336,3 +2336,35 @@ body.axmodal .axhero .axhi { background: var(--panel2); }
   .pinhead.lacts .actions { margin-top: 8px; }
   .lacts .heroacc { margin-top: 2px; padding: 6px 0 2px; font-size: 14px; }
 }
+
+/* ── Phase 6: Projects, Compare, Account ─────────────────────────────────────────────── */
+/* Leftovers from the amber palette: tungsten keeps its warm tint; info notes read in sky blue */
+.tag.tung, .chip.tc.tung { background: rgba(255, 159, 10, .18); }
+.info { color: var(--sky); }
+/* Home: one colour per level — projects blue, packages green, lights yellow, accessories violet */
+.h-light { --c: var(--glow); } .h-acc { --c: var(--purple); }
+.hbox { background: color-mix(in srgb, var(--c) 9%, var(--panel)); border-color: color-mix(in srgb, var(--c) 45%, transparent); }
+.htitle { letter-spacing: .28em; }
+/* Projects list: package cards as one clean surface */
+.pkcard, .projcard { border: 0; }
+/* Compare: the pinned column heads take far less of a phone screen */
+@media (max-width: 759px) {
+  .cmphwrap .colhead img { height: 40px; margin-bottom: 2px; }
+  .cmphwrap .colhead a > span.faint { display: none; }
+  .cmphwrap .colhead a { font-size: 12px; line-height: 1.2; }
+  .cmphwrap .colhead .xbtn { padding: 0 4px; font-size: 14px; color: var(--faint); }
+  .cmphwrap .colhead { padding-top: 6px; padding-bottom: 6px; }
+  /* Photometrics, Differences only and Clear share one row: let it wrap rather than run off the edge */
+  span:has(> label.toggle) { flex-wrap: wrap; row-gap: 8px; }
+  label.toggle { font-size: 13px; }
+  .cmphwrap .colhead .btn.small { padding: 4px 8px; font-size: 12px; min-height: 0; }
+  .cmphwrap .rl { font-size: 11px; }
+}
+/* Compare: better-than marks in the new green, "differences only" as a pill */
+.cmp td .up, .cmp td b.better { color: var(--good); }
+/* Checkbox toggles read as iOS switches */
+label.toggle { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+label.toggle input[type="checkbox"] { appearance: none; -webkit-appearance: none; flex: none; width: 42px; height: 26px; margin: 0; border-radius: 13px; background: var(--panel3); position: relative; transition: background .2s var(--ease); cursor: pointer; }
+label.toggle input[type="checkbox"]::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 2px 4px rgba(0, 0, 0, .35); transition: transform .22s var(--spring); }
+label.toggle input[type="checkbox"]:checked { background: var(--good); }
+label.toggle input[type="checkbox"]:checked::after { transform: translateX(16px); }
