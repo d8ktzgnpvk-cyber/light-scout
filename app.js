@@ -663,6 +663,9 @@ const Sheets = (() => {
       const mm = (ev) => move(ev.clientY, ev.clientX, ev), mu = () => { end(); removeEventListener('mousemove', mm); removeEventListener('mouseup', mu); };
       addEventListener('mousemove', mm); addEventListener('mouseup', mu);
     });
+    // Wheel or trackpad scrolling a part-way sheet opens it fully first (its lower part is off the
+    // screen, so there is nothing to scroll to until it does); after that it scrolls as normal.
+    sheet.addEventListener('wheel', (e) => { if (s.pos > 0 && e.deltaY > 0) { e.preventDefault(); setPos(s, 0); } }, { passive: false });
     // A tap on the handle of a part-way sheet opens it fully.
     sheet.addEventListener('click', (e) => { if (s.pos > 0 && e.clientY - sheet.getBoundingClientRect().top < 28) setPos(s, 0); });
   }
