@@ -2578,3 +2578,19 @@ body.axmodal .pinhead.lback:active { cursor: grabbing; }
 .rowsheet .rsaddon { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; margin-top: 8px; padding: 8px 12px; border: 0; border-radius: 12px; background: rgba(141, 99, 255, .14); color: var(--lav); font: inherit; font-size: 14px; font-weight: 650; text-align: left; cursor: pointer; }
 .rowsheet .rsaddon span { color: var(--dim); font-weight: 500; font-size: 12.5px; }
 .rowsheet .rsaddon i { margin-left: auto; font-style: normal; font-size: 18px; }
+
+/* ── Light page / quick look: the Color tile wears the same colour coding as the colour tags (v299) ── */
+.qlstat.ccol.day { background: rgba(10, 132, 255, .22); }
+.qlstat.ccol.day b { color: #5eb0ff; }
+.qlstat.ccol.t32 { background: rgba(255, 214, 10, .16); }
+.qlstat.ccol.t32 b { color: #ffd60a; }
+.qlstat.ccol.bi { background: linear-gradient(120deg, rgba(255, 159, 10, .45), rgba(10, 132, 255, .5)); }
+.qlstat.ccol.full { background: linear-gradient(120deg, #7a1f33, #7a5a12, #1f6a3a, #1c4f86, #5a2a8a); }
+.qlstat.ccol.wht { background: linear-gradient(120deg, #4a3414, #3a3a3a 55%, #1c3150); }
+.qlstat.ccol:is(.bi, .full, .wht) b { color: #fff; }
+.qlstat.ccol:is(.bi, .full, .wht) small, .qlstat.ccol:is(.bi, .full, .wht) .faint { color: rgba(255, 255, 255, .82); }
+.qlstat.ccol:is(.day, .t32) small, .qlstat.ccol:is(.day, .t32) .faint { color: rgba(235, 235, 245, .75); }
+/* Specs: one "All specs" button opens the remaining rows and the maker's extra specs */
+.kvmore > #moreslot > .kv { border-top: 1px solid var(--line); }
+.kvtog[hidden] { display: none; }
+@media (max-width: 400px) { .bigpk .pkadd { font-size: 13px; } .bigpk .pkadd .pkl { padding-left: .4em; } }

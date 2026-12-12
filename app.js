@@ -235,6 +235,8 @@ function outTag(l) {
   const txt = `${num} ${fc() ? 'fc' : 'lux'}`;
   return `<span class="tag out" style="background:hsl(0 0% ${L}%);color:${L > 55 ? '#111' : '#eee'}" title="${esc(`${txt} ${at3()} · ${stdPhoto(l).c}`)}">${txt}</span>`;
 }
+// The colour-tag class for a light (daylight, tungsten, bi-colour, full colour, fixed white), for tiles too.
+const colCls = (l) => ({ daylight: 'day', tungsten: 't32', bicolor: 'bi', fullcolor: 'full', fixedwhite: 'wht' }[l.cctOpts ? 'fixedwhite' : l.color] || '');
 function tags(l) {
   const src = { LED: ['led', 'LED'], HMI: ['hmi', 'HMI'], Tungsten: ['tung', 'TUNG'] }[l.source] || ['led', l.source];
   const col = {
@@ -1403,7 +1405,7 @@ function quickLook(id) {
       <div class="qlstat wide"><small>Output ${esc(at3())}</small><b class="num">${lx != null ? bigNum(fmtAt3(lx)) : '—'}</b>${bars(l.tier, false, true)}</div>
       <div class="qlstat"><small>Power</small><b class="num">${esc(fmtW(l.powerW))}</b><span class="faint" title="${ampsOf(l).toFixed(1)} A @ 120V">${l.battery ? 'Battery or AC' : `${ampsOf(l).toFixed(1)} A`}</span></div>
       <div class="qlstat"><small>Weight</small><b class="num">${w != null ? esc(fmtKg(w)) : '—'}</b><span class="faint">${l.boxKg ? `+ ${esc(fmtKg(l.boxKg))} box` : 'head'}</span></div>
-      <div class="qlstat"><small>Color</small><b>${esc(cctShort(l))}</b><span class="faint">${esc(colorName(l))}</span></div>
+      <div class="qlstat ccol ${colCls(l)}"><small>Color</small><b>${esc(cctShort(l))}</b><span class="faint">${esc(colorName(l))}</span></div>
     </div>
     <div class="qllinks">${compatAccs(l).length ? `<button type="button" class="sopt" data-act="accgo" data-id="${id}"><span><b>Accessories</b><small>${compatAccs(l).length} that fit</small></span><i>›</i></button>` : accPanelHtml(l)}
       <a class="sopt" href="#/light/${id}"><span><b>Full details</b><small>Photometrics, specs, closest matches</small></span><i>›</i></a></div>
@@ -1630,7 +1632,7 @@ function moreHtml(id) {
       moreLoading = true;
       const s = document.createElement('script');
       s.src = 'data/more.js';
-      s.onload = () => { const slot = document.getElementById('moreslot'); if (slot && slot.dataset.id) slot.innerHTML = moreHtml(slot.dataset.id); };
+      s.onload = () => { const slot = document.getElementById('moreslot'); if (slot && slot.dataset.id) { slot.innerHTML = moreHtml(slot.dataset.id); specTogFit(); } };
       s.onerror = () => { moreLoading = false; };
       document.head.appendChild(s);
     }
@@ -1638,7 +1640,13 @@ function moreHtml(id) {
   }
   const secs = window.MORE[id] || [];
   if (!secs.length) return '';
-  return `<details class="more"><summary>More</summary><div class="kv">${secs.map(([k, v]) => `<div class="k">${esc(k)}</div><div>${esc(v).replace(/\n/g, '<br>')}</div>`).join('')}</div></details>`;
+  return `<div class="kv">${secs.map(([k, v]) => `<div class="k">${esc(k)}</div><div>${esc(v).replace(/\n/g, '<br>')}</div>`).join('')}</div>`;
+}
+// Specs show the first rows; one "All specs" button opens the rest and the maker's extra specs together.
+// Hidden when there turns out to be nothing more to show.
+function specTogFit() {
+  const t = document.querySelector('[data-kvtog]'), more = document.querySelector('.kvmore'); if (!t || !more) return;
+  t.hidden = !more.querySelector('.kv > div') && !!window.MORE;
 }
 
 // Specs on a light's page: the first few rows, the rest behind "All N specs" (stays open between lights).
@@ -1704,7 +1712,7 @@ function renderDetail(view, { id }) {
           <div class="qlstat wide"><small>Output ${esc(at3())}</small><b class="num">${lux3(l) != null ? bigNum(fmtAt3(lux3(l))) : '—'}</b>${bars(l.tier, false, true)}</div>
           <div class="qlstat"><small>Power</small><b class="num">${esc(fmtW(l.powerW))}</b><span class="faint" title="${ampsOf(l).toFixed(1)} A @ 120V">${l.battery ? 'Battery or AC' : `${ampsOf(l).toFixed(1)} A`}</span></div>
           <div class="qlstat"><small>Weight</small><b class="num">${weightKg(l) != null ? esc(fmtKg(weightKg(l))) : '—'}</b><span class="faint">${l.boxKg ? `+ ${esc(fmtKg(l.boxKg))} box` : 'head'}</span></div>
-          <div class="qlstat"><small>Color</small><b>${esc(cctShort(l))}</b><span class="faint">${esc(colorName(l))}</span></div>
+          <div class="qlstat ccol ${colCls(l)}"><small>Color</small><b>${esc(cctShort(l))}</b><span class="faint">${esc(colorName(l))}</span></div>
         </div>
         <div class="tierbox"><div class="tierhd">Brightness</div>${bars(l.tier, true)}<p><b style="color:var(--text)">${esc(t.eq)}.</b></p>${l.use ? `<p class="use">${esc(l.use)}</p>` : `<p>${esc(t.use)}</p>`}</div>
         <div class="pinhead lacts">
@@ -1727,11 +1735,10 @@ function renderDetail(view, { id }) {
     </div></div>
 
     <div class="section"><h2>Specs</h2><div class="box"><div class="kv">${kv.slice(0, SPEC_SHOWN).map(([k, v]) => `<div class="k">${k}</div><div>${v}</div>`).join('')}</div>
-      ${kv.length > SPEC_SHOWN ? `<div class="kv kvmore"${SPECS_OPEN ? '' : ' hidden'}>${kv.slice(SPEC_SHOWN).map(([k, v]) => `<div class="k">${k}</div><div>${v}</div>`).join('')}</div>
-      <button type="button" class="kvtog${SPECS_OPEN ? ' on' : ''}" data-kvtog aria-expanded="${SPECS_OPEN}"><span>${SPECS_OPEN ? 'Fewer specs' : `All ${kv.length} specs`}</span><i aria-hidden="true">›</i></button>` : ''}
+      <div class="kvmore"${SPECS_OPEN ? '' : ' hidden'}>${kv.length > SPEC_SHOWN ? `<div class="kv">${kv.slice(SPEC_SHOWN).map(([k, v]) => `<div class="k">${k}</div><div>${v}</div>`).join('')}</div>` : ''}<div id="moreslot" data-id="${l.id}">${moreHtml(l.id)}</div></div>
+      <button type="button" class="kvtog${SPECS_OPEN ? ' on' : ''}" data-kvtog aria-expanded="${SPECS_OPEN}"><span>${SPECS_OPEN ? 'Fewer specs' : 'All specs'}</span><i aria-hidden="true">›</i></button>
       ${l.notes ? `<div class="note">${esc(l.notes)}</div>` : ''}
       ${(l.approx || []).length ? `<div class="note"><span class="approx">≈</span> Approximate — not in the manufacturer's spec sheet.</div>` : ''}
-      <div id="moreslot" data-id="${l.id}">${moreHtml(l.id)}</div>
       <div class="note"><a href="${esc(l.url)}" target="_blank" rel="noopener" style="color:var(--accent)">Manufacturer page ↗</a></div>
     </div></div>
 
@@ -1765,11 +1772,12 @@ function renderDetail(view, { id }) {
     sw.querySelectorAll('[data-src]').forEach((x) => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-selected', on); });
     view.querySelectorAll('.cmpset').forEach((x) => { x.hidden = x.dataset.src !== b.dataset.src; });
   });
+  specTogFit();
   const kt = view.querySelector('[data-kvtog]');
   if (kt) kt.onclick = () => {
     SPECS_OPEN = !SPECS_OPEN; view.querySelector('.kvmore').hidden = !SPECS_OPEN;
     kt.classList.toggle('on', SPECS_OPEN); kt.setAttribute('aria-expanded', SPECS_OPEN);
-    kt.querySelector('span').textContent = SPECS_OPEN ? 'Fewer specs' : `All ${kv.length} specs`;
+    kt.querySelector('span').textContent = SPECS_OPEN ? 'Fewer specs' : 'All specs';
   };
   bindExpo(view, () => { const y = window.scrollY; renderDetail(view, { id }); window.scrollTo(0, y); });
 }
