@@ -2888,3 +2888,6 @@ label.toggle input[type="checkbox"]:checked::after { transform: translateX(16px)
 .lpscope { margin: 10px 0 4px; }
 .lpscope .shck { min-height: 60px; gap: 14px; padding: 10px 14px; border: 0; border-radius: 16px; background: var(--panel2); }
 .lpscope .shck b { font-size: 16px; font-weight: 650; color: var(--text); } .lpscope .shck small { font-size: 13px; color: var(--dim); margin-top: 2px; }
+
+/* v325: the order's own accessories use the light rows' layout — photo, name and type, tall + n − on the right */
+.loosegrp .pitem.looserow { display: block; position: relative; grid-template-columns: none; padding: 0; }

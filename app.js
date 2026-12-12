@@ -1069,7 +1069,11 @@ function accPkHtml(a) {
 function looseHtml(p, editable) {
   const t = [...accTally({ acc: p.acc || [] })]; if (!t.length) return '';
   return `<div class="ptable"><section class="srcgrp loosegrp"><h3 class="srchd"><span class="tag accsrc">Accessories</span><small>Not assigned to a light</small></h3>
-    ${editable ? `<div class="pitem loose"><div class="accsel">${t.map(([aid]) => `<div class="accopt pvrow"><span class="qcol">${tileStepHtml(aid, '', p.id)}</span><a class="acclink" href="#/acc/${aid}"><img loading="lazy" src="${esc(imgOf(aid))}" alt=""><span class="accnm">${esc(accBrandName(accById[aid]))}<span class="ty">${esc(accById[aid].type)}</span></span></a><span></span></div>`).join('')}</div></div>`
+    ${editable ? `<div class="looserows">${t.map(([aid, n]) => { const a = accById[aid], nm = esc(a.name);
+      // Same row as a light above it: photo, name and type, and the tall + n − stepper on the right.
+      return `<div class="pitem pv slim looserow"><div class="rowfg"><a class="pi" href="#/acc/${aid}"><img loading="lazy" src="${esc(imgOf(aid))}" alt=""></a>
+        <div class="pbody"><div class="nmrow"><span class="nmwrap"><a class="nm" href="#/acc/${aid}">${esc(a.name)}</a></span></div><div class="meta">${esc(a.brand)} · ${esc(a.type)}</div></div>
+        <span class="qcol"><span class="tstep" data-acc="${aid}" data-lid="" data-pid="${p.id}"><span class="stepper sm lq"><button type="button" data-act="tdec" aria-label="One less ${nm}">−</button><span>${n}</span><button type="button" data-act="tinc" aria-label="One more ${nm}">+</button></span></span></span></div></div>`; }).join('')}</div>`
       : `<div class="pitem loose">${accRowsHtml({ acc: p.acc }, false, true)}</div>`}</section></div>`;
 }
 // End of the package page: every accessory once, with its total across the package and the lights it's on.
@@ -1162,7 +1166,7 @@ function syncChrome() {
   }
   // Light page and accessory page steppers follow the active package too.
   document.querySelectorAll('.bigpk[data-pkl]').forEach((el) => { const h = pkCellHtml(el.dataset.pkl, 'Add to order'); if (el.innerHTML.replace(/\s+/g, ' ') !== h.replace(/\s+/g, ' ')) el.innerHTML = h; });
-  document.querySelectorAll('.tstep[data-acc]').forEach((el) => { const h = tileStepHtml(el.dataset.acc, el.dataset.lid, el.dataset.pid); if (el.outerHTML.replace(/\s+/g, ' ') !== h.replace(/\s+/g, ' ')) el.outerHTML = h; });
+  document.querySelectorAll('.tstep[data-acc]').forEach((el) => { if (el.closest('.looserow')) return; const h = tileStepHtml(el.dataset.acc, el.dataset.lid, el.dataset.pid); if (el.outerHTML.replace(/\s+/g, ' ') !== h.replace(/\s+/g, ' ')) el.outerHTML = h; });
   // Accessories page: follow a package switched from the header, so counts and saves stay on one package.
   if (currentRoute().name === 'accs' && AX.refresh) {
     const ap2 = activePkg();
@@ -2997,11 +3001,11 @@ function paintLooseDiff(PKG) {
   lo.querySelectorAll('.xup, .xdown').forEach((x) => x.classList.remove('xup', 'xdown'));
   const bv = baseVer(PKG); if (!bv) return;
   const was = accTally({ acc: bv.acc || [] }), now = accTally({ acc: PKG.acc || [] });
-  lo.querySelectorAll('.accopt').forEach((o) => {
+  lo.querySelectorAll('.looserow').forEach((o) => {
     const aid = o.querySelector('.tstep[data-acc]')?.dataset.acc; if (!aid) return;
     const d = (now.get(aid) || 0) - (was.get(aid) || 0); if (!d) return;
-    o.querySelector('.pkstep')?.classList.add(d > 0 ? 'xup' : 'xdown');
-    o.querySelector('.accnm')?.insertAdjacentHTML('beforeend', `<span class="xmark xline">${xTag(d > 0, xDelta(d, was.get(aid)))}</span>`);
+    o.querySelector('.stepper')?.classList.add(d > 0 ? 'xup' : 'xdown');
+    o.querySelector('.nmrow')?.insertAdjacentHTML('beforeend', `<span class="xmark xline">${xTag(d > 0, xDelta(d, was.get(aid)))}</span>`);
   });
 
 }
