@@ -2609,3 +2609,67 @@ label.toggle input[type="checkbox"]:checked::after { transform: translateX(16px)
 @media (max-width: 420px) { .pcard #ptop .dbar.dirty { padding-left: 14px; gap: 8px; } .pcard #ptop .dbar.dirty .dbt b { font-size: 13.5px; gap: 6px; } .pcard #ptop .dbar.dirty .vdbtns .btn { padding: 0 10px; font-size: 14px; } }
 .pcard #ptop .dbar.dirty .dbt { overflow: hidden; }
 .pasn { font-size: 14px; line-height: 1.25; } .pasn > span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* v307: the Add-ons link sits at the bottom of its accessory's box in the row panel */
+.rowsheet .accblock .rsaddon.inbox { margin: 4px 0 2px; min-height: 40px; width: auto; margin-left: 30px; margin-right: 8px; padding: 6px 12px; background: rgba(141, 99, 255, .12); }
+.rowsheet .accblock .rsaddon.inbox b { font-weight: 700; color: var(--lav); }
+
+/* v307: tray = light summary (tap for its panel) + Done on the right; the back link pins with search */
+.axbarrow { position: fixed; left: 8px; right: 8px; bottom: calc(var(--tab-h) + var(--safe-b) + 8px); z-index: 35; max-width: 760px; margin: 0 auto; display: flex; gap: 8px; align-items: stretch; }
+.axbarrow .axsumbar { position: static; flex: 1; min-width: 0; max-width: none; margin: 0; }
+.axdone { flex: none; min-width: 84px; padding: 0 18px; border: 0; border-radius: 16px; background: #fff; color: #1a0d3d; font: inherit; font-size: 16px; font-weight: 800; cursor: pointer; box-shadow: 0 10px 30px rgba(0, 0, 0, .6); }
+.axdone:active { transform: scale(.97); }
+.axpin .axback { margin: -2px 0 6px; }
+.axpin .axback .back { padding: 4px 0; }
+.phrow.phtop { margin: 12px 0 0; }
+
+/* ── Project page (v307): a hero card to start the job, roomier package cards ── */
+.jhero { position: relative; overflow: hidden; margin: 8px 0 14px; padding: 20px 18px 16px; border-radius: 24px; color: #fff; isolation: isolate;
+  background: radial-gradient(90% 120% at 100% 0%, rgba(255, 140, 220, .35), transparent 55%), radial-gradient(80% 90% at 0% 100%, rgba(80, 170, 255, .35), transparent 60%), linear-gradient(150deg, #5b2bf0 0%, #3a1aa8 55%, #1d0f5c 100%);
+  box-shadow: 0 18px 40px -18px rgba(110, 60, 255, .7), inset 0 1px 0 rgba(255, 255, 255, .18); }
+.jhero::before { content: ""; position: absolute; z-index: -1; right: -40px; top: -60px; width: 260px; height: 260px; border-radius: 50%;
+  background: conic-gradient(from 200deg, transparent 0 20%, rgba(255, 230, 160, .35) 26%, transparent 34% 52%, rgba(255, 255, 255, .22) 58%, transparent 66%); filter: blur(6px); opacity: .9; }
+.jhero::after { content: ""; position: absolute; z-index: -1; inset: 0; background: repeating-linear-gradient(115deg, rgba(255, 255, 255, .035) 0 2px, transparent 2px 14px); pointer-events: none; }
+.jkick { font-size: 11.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: rgba(255, 255, 255, .72); }
+.jhero .jname { display: block; width: 100%; margin: 4px 0 8px; padding: 0; border: 0; background: none; color: #fff; font-size: 32px; font-weight: 850; letter-spacing: -.02em; line-height: 1.1; }
+.jhero .jname::placeholder { color: rgba(255, 255, 255, .5); }
+.jhero .jname:focus { outline: none; box-shadow: 0 2px 0 rgba(255, 255, 255, .5); }
+.jmeta { display: flex; flex-wrap: wrap; gap: 6px; min-height: 28px; align-items: center; }
+.jchip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; background: rgba(255, 255, 255, .16); font-size: 13px; font-weight: 650; }
+.jchip .calico { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; }
+.jhint { font-size: 13px; color: rgba(255, 255, 255, .7); }
+.jstats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 16px; }
+.jst { padding: 10px 10px 9px; border-radius: 14px; background: rgba(10, 0, 40, .28); backdrop-filter: blur(6px); min-width: 0; }
+.jst b { display: block; font-size: 21px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.jst small { display: block; margin-top: 1px; font-size: 11.5px; color: rgba(255, 255, 255, .72); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.jpage .jpkhead { display: flex; align-items: center; justify-content: space-between; margin-top: 18px; }
+.jnewpk { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border: 0; border-radius: 999px; background: rgba(141, 99, 255, .18); color: var(--lav); font: inherit; font-size: 14.5px; font-weight: 750; cursor: pointer; }
+.jnewpk span { font-size: 19px; line-height: 1; }
+.jpage .pkcard { position: relative; border: 1px solid rgba(141, 99, 255, .28); background: linear-gradient(160deg, rgba(141, 99, 255, .16), rgba(141, 99, 255, .03) 55%), var(--panel); box-shadow: 0 10px 26px -18px rgba(110, 60, 255, .8); }
+.jpage .pkcard .pkthumbs { background: radial-gradient(circle at 50% 40%, rgba(255, 255, 255, .1), rgba(0, 0, 0, .25)); }
+.jempty { display: flex; flex-direction: column; gap: 4px; align-items: center; padding: 28px 16px; border: 1.5px dashed rgba(141, 99, 255, .4); border-radius: 18px; color: var(--dim); text-align: center; }
+.jempty b { color: var(--text); font-size: 16px; }
+.jacts { margin-top: 18px; }
+.jacts .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.jacts .btn span { font-weight: 700; }
+@media (min-width: 620px) { .jhero { padding: 26px 26px 20px; } .jhero .jname { font-size: 40px; } .jst b { font-size: 26px; } }
+
+/* v307: TUNG / HMI / LED sit at the top of the Filters panel; Brightness as icons with short hints */
+.fsheet .fsrcg { padding-top: 2px; }
+.fsheet .fsrcg .srcbar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.fsheet .fsrcg .srcbar .chip { justify-content: center; min-height: 52px; font-size: 16px; font-weight: 800; letter-spacing: .04em; border-radius: 14px; }
+.ftier .opts { display: grid !important; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.chip.tierchip { flex-direction: column; justify-content: center; align-items: center; gap: 4px; min-height: 64px; padding: 8px 4px; border-radius: 14px; text-align: center; }
+.chip.tierchip small { display: block; margin: 0; font-size: 11.5px; line-height: 1.2; color: var(--dim); white-space: nowrap; }
+.tierico { width: 44px; height: 24px; }
+.tierico rect { fill: rgba(255, 255, 255, .14); }
+.tierico rect.f { fill: #ffcf5a; }
+.chip.tierchip.on { background: rgba(255, 207, 90, .16); border-color: #ffcf5a; }
+.chip.tierchip.on small { color: #ffe3a1; }
+@media (max-width: 480px) { .jstats { grid-template-columns: 1fr 1fr; } .jst { display: flex; align-items: baseline; gap: 8px; padding: 10px 12px; } .jst b { font-size: 22px; } .jst small { margin: 0; font-size: 12.5px; } }
+.jst b .unit { font-size: .6em; font-weight: 700; opacity: .8; margin-left: 2px; }
+.fsheet .fsrcg .srcbar .chip { display: flex; align-items: center; text-align: center; }
+.axbackpin { margin: -12px -14px 0; padding: 8px 14px 6px; border-bottom: 0; box-shadow: none; z-index: 23; }
+.axbackpin .back { padding: 4px 0; }
+.axpin.under { top: calc(var(--hdr-h, 56px) + 42px); }
+.axbarrow .axsumbar { gap: 10px; padding: 8px 10px 8px 10px; } .axbarrow .axsumbar img { width: 34px; height: 34px; } .axbarrow .axsumbar > i { font-size: 18px; } .axdone { min-width: 0; padding: 0 16px; }

@@ -869,7 +869,8 @@ function accBlocks(tally, l) {
   tally.forEach(([aid]) => { if (kidOf.has(aid)) return; const kids = [...kidOf].filter(([, pid]) => pid === aid).map(([k]) => [k, n.get(k)]); out.push({ main: [aid, n.get(aid)], kids }); });
   return out.filter(() => here.size);
 }
-function accRowsHtml(it, editable, brand = false) {
+function accRowsHtml(it, editable, brand = false, addons = null) {
+  // addons(mainAid): optional html for the bottom of that accessory's box (the row panel's "Add-ons" link)
   // editable: true = package page (− n + ×), 'light' = a light's own page (− n +, reaching 0 removes it), false = read-only count
   // Hearts only on a light's own page: the package list stays a plain order.
   const t = [...accTally(it)]; if (!t.length) return '';
@@ -879,7 +880,8 @@ function accRowsHtml(it, editable, brand = false) {
       ? `<span class="stepper sm"><button data-pact="accdec" data-acc="${aid}" aria-label="One less ${esc(a.name)}">−</button><span>${n}</span><button data-pact="accinc" data-acc="${aid}" aria-label="One more ${esc(a.name)}">+</button></span>`
       : `<b class="roq">${n}</b>`}</span><a class="acclink" href="#/acc/${aid}"><img loading="lazy" src="${esc(imgOf(aid))}" alt=""><span class="accnm">${esc(kid ? kidName(a, accById[par]) : accBrandName(a))}<span class="ty">${kid ? `${isAddon(a) ? 'Add-on' : 'Needed'} · ` : ''}${esc(a.type)}</span></span></a></div>`;
     return `<div class="accrow${kid ? ' kid' : ''}"><a class="acclink" href="#/acc/${aid}"><img loading="lazy" src="${esc(imgOf(aid))}" alt=""><span class="accnm">${esc(accBrandName(a))}<span class="ty">${kid ? `${isAddon(a) ? 'Add-on' : 'Needed'} · ` : ''}${esc(a.type)}</span></span></a>${editable === 'light' ? favBtn(aid, true) : ''}${editable === 'light' ? `<span class="stepper sm"><button data-act="accdec" data-id="${it.id}" data-acc="${aid}" aria-label="One less ${esc(a.name)}">−</button><span>${n}</span><button data-act="accinc" data-id="${it.id}" data-acc="${aid}" aria-label="One more ${esc(a.name)}">+</button></span>` : editable ? `<span class="stepper sm"><button data-pact="accdec" data-acc="${aid}" aria-label="One less ${esc(a.name)}">−</button><span>${n}</span><button data-pact="accinc" data-acc="${aid}" aria-label="One more ${esc(a.name)}">+</button></span><button class="xbtn trashx" data-pact="accrm" data-acc="${aid}" aria-label="Remove ${esc(a.name)}">${TRASH_ICO}</button>` : `<b class="accqty roq">${n}</b>`}</div>`; };
-  return `<div class="accrows">${accBlocks(t, byId[it.id]).map((b) => (b.kids.length ? `<div class="accblock">${row(b.main)}${b.kids.map((x) => row(x, true, b.main[0])).join('')}</div>` : row(b.main))).join('')}</div>`;
+  return `<div class="accrows">${accBlocks(t, byId[it.id]).map((b) => { const ad = addons ? addons(b.main[0]) : '';
+    return b.kids.length || ad ? `<div class="accblock">${row(b.main)}${b.kids.map((x) => row(x, true, b.main[0])).join('')}${ad}</div>` : row(b.main); }).join('')}</div>`;
 }
 // A loose accessory (not on a light) says whose it is, unless its name already starts with the brand.
 // An add-on or ring listed under its accessory drops what the parent already says: the brand,
@@ -1394,7 +1396,7 @@ function matches(l) {
   return true;
 }
 // Tier and source have their own buttons above the results, so they aren't counted in or listed under Filters.
-const QUICK_GROUPS = ['source']; // on the page; Brightness and the rest live in More filters
+const QUICK_GROUPS = []; // every filter lives in the Filters panel (source first, as the big TUNG / HMI / LED buttons)
 const activeFilterCount = () => GROUPS.reduce((n, g) => n + (QUICK_GROUPS.includes(g.k) ? 0 : F[g.k].length), 0);
 const saveF = () => save('ls.filters', F);
 
@@ -1462,18 +1464,18 @@ function quickLook(id) {
 // "11,196 fc" → big figure with the unit set smaller and dimmer (Flighty-style headline number).
 const bigNum = (txt) => esc(txt).replace(/\s+([^\s\d][^\s]*)$/, ' <span class="unit">$1</span>');
 
+// Brightness in the Filters panel: an icon (beam strength, 1–6) plus the shortest tungsten / HMI equivalent.
+const TIER_SHORT = { 1: '150–300W', 2: '650W–1K', 3: '2K · 575W HMI', 4: '5K · 1.2K HMI', 5: '2.5–4K HMI', 6: '6–18K HMI' };
+const tierIco = (n) => `<svg class="tierico" viewBox="0 0 44 24" aria-hidden="true">${[0, 1, 2, 3, 4, 5].map((i) => { const h = 6 + i * 3.4; return `<rect x="${2 + i * 7}" y="${22 - h}" width="5" height="${h}" rx="1.6" class="${i < n ? 'f' : ''}"/>`; }).join('')}</svg>`;
 function renderCatalog(view) {
   view.innerHTML = `
     <div class="searchrow">
       <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
         <input id="q" type="search" placeholder="Search lights…" value="${esc(F.q)}" autocomplete="off" enterkeyhint="search"></label>
     </div>
-    <section class="step1" aria-label="Source">
-    <div class="srcbar">${[['Tungsten', 'TUNG'], ['HMI', 'HMI'], ['LED', 'LED']].map(([v, lab]) => `<button type="button" class="chip tc ${CHIPCLS.source[v]}" data-g="source" data-v="${v}" aria-label="${v} only">${lab}</button>`).join('')}</div>
-    </section>
     <div class="resultbar">
       <span class="fleft"><button class="fbtn" id="ftoggle" type="button" aria-haspopup="dialog">
-        <svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>More filters <span class="countpill" id="fcount"></span></button>
+        <svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filters <span class="countpill" id="fcount"></span></button>
         <span class="active" id="active" hidden></span></span>
       <span style="display:flex;gap:6px;align-items:center">
         <select id="sort" aria-label="Sort">${Object.entries(SORTS).map(([k, [lab]]) => `<option value="${k}"${F.sort === k ? ' selected' : ''}>${lab}</option>`).join('')}</select>
@@ -1483,8 +1485,10 @@ function renderCatalog(view) {
       </span>
     </div>
     <div class="filters" id="filters" hidden>
-      ${GROUPS.filter((g) => !QUICK_GROUPS.includes(g.k)).map((g) => `<div class="fgroup">${g.k === 'fav' ? '' : `<h4>${esc(g.label)}</h4>`}<div class="opts">
-        ${g.opts.map(([v, lab, hint]) => `<button type="button" class="chip${CHIPCLS[g.k]?.[v] ? ` tc ${CHIPCLS[g.k][v]}` : ''}" data-g="${g.k}" data-v="${esc(v)}">${esc(lab)}${hint ? `<small>${esc(hint)}</small>` : ''}</button>`).join('')}
+      <div class="fgroup fsrcg"><div class="srcbar">${[['Tungsten', 'TUNG'], ['HMI', 'HMI'], ['LED', 'LED']].map(([v, lab]) => `<button type="button" class="chip tc ${CHIPCLS.source[v]}" data-g="source" data-v="${v}" aria-label="${v} only">${lab}</button>`).join('')}</div></div>
+      ${GROUPS.filter((g) => g.k !== 'source').map((g) => `<div class="fgroup${g.k === 'tier' ? ' ftier' : ''}">${g.k === 'fav' ? '' : `<h4>${esc(g.label)}</h4>`}<div class="opts">
+        ${g.k === 'tier' ? g.opts.map(([v, lab]) => `<button type="button" class="chip tierchip" data-g="tier" data-v="${esc(v)}" aria-label="${esc(lab)} (${esc(TIER_SHORT[v])})" title="${esc(lab)}">${tierIco(+v)}<small>${esc(TIER_SHORT[v])}</small></button>`).join('')
+        : g.opts.map(([v, lab, hint]) => `<button type="button" class="chip${CHIPCLS[g.k]?.[v] ? ` tc ${CHIPCLS[g.k][v]}` : ''}" data-g="${g.k}" data-v="${esc(v)}">${esc(lab)}${hint ? `<small>${esc(hint)}</small>` : ''}</button>`).join('')}
       </div></div>`).join('')}
       <div class="foot"><button type="button" class="linkbtn" id="fclear">Clear all</button><button type="button" class="btn" id="fdone">Show lights</button></div>
     </div>
@@ -1499,7 +1503,7 @@ function renderCatalog(view) {
     $('#fdone').textContent = list.length ? `Show ${list.length} light${list.length === 1 ? '' : 's'}` : 'No lights match';
     const n = activeFilterCount(); $('#fcount').textContent = n || ''; $('#fcount').hidden = !n;
     // Summary of every selection (source first), in accent color; tap one to remove it.
-    const sel = [...QUICK_GROUPS.map((k) => GROUPS.find((g) => g.k === k)), ...GROUPS.filter((g) => !QUICK_GROUPS.includes(g.k))].flatMap((g) => F[g.k].map((v) => [g.k, v, (g.opts.find((o) => o[0] === v) || [v, v])[1]]));
+    const sel = [GROUPS.find((g) => g.k === 'source'), ...GROUPS.filter((g) => g.k !== 'source')].flatMap((g) => F[g.k].map((v) => [g.k, v, (g.opts.find((o) => o[0] === v) || [v, v])[1]]));
     const q = F.q.trim();
     $('#active').hidden = !sel.length && !q;
     $('#active').innerHTML = (q ? `<button type="button" class="afilter" data-rm-q="1" aria-label="Clear search ${esc(q)}">“${esc(q)}”<span aria-hidden="true">×</span></button>` : '') + sel.map(([g, v, lab]) => `<button type="button" class="afilter" data-rm-g="${g}" data-rm-v="${esc(v)}" aria-label="Remove filter ${esc(lab)}">${esc(lab)}<span aria-hidden="true">×</span></button>`).join('')
@@ -1786,6 +1790,7 @@ function renderDetail(view, { id }) {
           <button class="btn ghost" data-act="cmp" data-id="${l.id}">${CMP.includes(l.id) ? '✓ In compare' : 'Add to compare'}</button>
         </div>
         </div>
+        ${l.photo.length ? `<a class="sopt phrow phtop" href="#/light/${l.id}/photometrics"><span><b>${PHOTO_ICON}Full photometrics</b><small>Every distance, modifiers, beam size</small></span><i aria-hidden="true">›</i></a>` : ''}
       </div>
     </div>
 
@@ -1794,7 +1799,7 @@ function renderDetail(view, { id }) {
         <div class="note">* Farthest distance the center of the beam still gives ${fmtLux(luxNeeded())} — ${SET.need > 0 ? 'your typed-in target' : `enough for ${expoTxt()}`}. No diffusion. ★ = manufacturer's standard configuration.</div>`
         : `<div class="note">${esc(l.brand)} doesn't publish a single photometric figure for this fixture in our dataset. ${l.brand === 'ARRI' ? 'Use the ARRI Photometric app for exact numbers.' : 'Check the manufacturer photometric chart.'} Brightness tier is based on power and source type.</div>`}
     </div>
-    ${l.photo.length ? `<a class="sopt phrow" href="#/light/${l.id}/photometrics"><span><b>${PHOTO_ICON}Full photometrics</b><small>Every distance, modifiers, beam size</small></span><i aria-hidden="true">›</i></a>` : ''}</div>
+    </div>
 
     <div class="section"><h2>Specs</h2><div class="box"><div class="kv">${kv.slice(0, SPEC_SHOWN).map(([k, v]) => `<div class="k">${k}</div><div>${v}</div>`).join('')}</div>
       <div class="kvmore"${SPECS_OPEN ? '' : ' hidden'}>${kv.length > SPEC_SHOWN ? `<div class="kv">${kv.slice(SPEC_SHOWN).map(([k, v]) => `<div class="k">${k}</div><div>${v}</div>`).join('')}</div>` : ''}<div id="moreslot" data-id="${l.id}">${moreHtml(l.id)}</div></div>
@@ -2480,7 +2485,10 @@ function openRowSheet(PKG, it, changed, opts = {}) {
   const el = document.createElement('div');
   el.className = 'sheetwrap';
   const body = () => {
-    const probs = lineProblems(it), rows = accRowsHtml(it, true);
+    const addLink = (x) => { const a = accById[x]; if (!a || isAddon(a)) return ''; const ad = addonsFor(x, l); if (!ad.length) return '';
+      const got = ad.reduce((n, y) => n + accCount(it, y.id), 0);
+      return `<button type="button" class="rsaddon inbox" data-addgo="${x}"><b>+ Add-ons</b> <span>${got ? `${got} added · ` : ''}${ad.length} made for it</span><i aria-hidden="true">›</i></button>`; };
+    const probs = lineProblems(it), rows = accRowsHtml(it, true, false, addLink);
     return `<div class="sheet rowsheet" role="dialog" aria-label="${esc(l.model)}">
       <div class="sheethead"><span class="rshd"><img src="${esc(imgOf(l.id))}" alt=""><span><b>${esc(l.model)}</b>${opts.qty
         ? `<small class="rsqty"><span class="stepper sm"><button type="button" data-rs="qdec" aria-label="Fewer ${esc(l.model)}">−</button><span>${it.qty}</span><button type="button" data-rs="qinc" aria-label="More ${esc(l.model)}">+</button></span> in ${esc(pkgTitle(PKG))}</small>`
@@ -2488,8 +2496,6 @@ function openRowSheet(PKG, it, changed, opts = {}) {
       <h4 class="rslab">Accessories</h4>
       ${rows ? `<div class="chosen">${rows}</div>` : '<p class="muted rsnone">None on this light yet.</p>'}
       ${probs.length ? `<div class="accwarn">${probs.map((x) => `<div>⚠ ${esc(x)}</div>`).join('')}<button type="button" class="linkbtn" data-pact="addparts">Add the missing rings / adapters</button></div>` : ''}
-      ${[...new Set(it.acc || [])].filter((x) => accById[x] && !isAddon(accById[x]) && addonsFor(x, l).length).map((x) => { const ad = addonsFor(x, l), got = ad.reduce((n, y) => n + accCount(it, y.id), 0);
-        return `<button type="button" class="rsaddon" data-addgo="${x}">Add-ons for ${esc(accById[x].name)} <span>${got ? `${got} added · ` : ''}${ad.length} made for it</span><i aria-hidden="true">›</i></button>`; }).join('')}
       ${opts.noAdd ? '' : accEntryHtml(l, PKG.id)}
       <h4 class="rslab">Note</h4>
       <input class="pnote" data-rs="note" placeholder="e.g. bring spare bulb, needs 100A feed" value="${esc(it.note || '')}" aria-label="Note for ${esc(l.model)}">
@@ -2608,6 +2614,7 @@ const MOVE_ICO = '<svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path 
 const TRASH_ICO = '<svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>';
 const CHEV_ICO = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 const EYE_ICO = '<svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+const CAL_ICO = '<svg viewBox="0 0 24 24" aria-hidden="true" class="calico"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>';
 const actRow = (k, canShare) => `<div class="actrow">
     ${canShare && k === 'p' ? `<button class="btn ghost" id="pview" aria-label="View PDF" title="View PDF">${EYE_ICO}</button>` : ''}
     ${canShare ? `<button class="btn" id="${k}share" aria-label="Share" title="Share">${SHARE_ICO}</button>` : ''}
@@ -2747,13 +2754,30 @@ function wireProjInfo(J, touch) {
 
 function renderProject(view, { id }) {
   const J = projById(id), ps = pkgsIn(id);
-  view.innerHTML = `
+  // The start of a job: a hero card with the name, shoot dates and what the whole project adds up to.
+  const f = J.info || {}, fx = ps.reduce((n, p) => n + pkgFixtures(p), 0);
+  const kw = ps.reduce((n, p) => n + pkgTotals(p.items).acW, 0), acc = ps.reduce((n, p) => n + accTotals(p).reduce((t, x) => t + x.q, 0), 0);
+  const dd = (v) => (v ? new Date(`${v}T12:00`).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : '');
+  const when = f.shootFrom ? `${dd(f.shootFrom)}${f.shootTo && f.shootTo !== f.shootFrom ? ` – ${dd(f.shootTo)}` : ''}` : '';
+  const meta = [when && `<span class="jchip">${CAL_ICO}${esc(when)}</span>`, f.mode && `<span class="jchip">${f.mode === 'pickup' ? 'Pickup' : 'Delivery'}</span>`, f.po && `<span class="jchip">PO ${esc(f.po)}</span>`].filter(Boolean).join('');
+  const stat = (n, lab) => `<div class="jst"><b>${bigNum(String(n))}</b><small>${lab}</small></div>`;
+  const canShare = ps.some((p) => p.items.length);
+  view.innerHTML = `<div class="jpage">
     ${projCrumbsHtml(J)}
-    <input class="pkgname" id="jname" placeholder="Project name (e.g. Taco Bell commercial)" value="${esc(J.name)}">
+    <div class="jhero">
+      <div class="jkick">Project${f.company ? ` · ${esc(f.company)}` : ''}</div>
+      <input class="pkgname jname" id="jname" placeholder="Project name (e.g. Taco Bell commercial)" value="${esc(J.name)}" aria-label="Project name">
+      <div class="jmeta">${meta || '<span class="jhint">Add shoot dates, company and PO in Production details</span>'}</div>
+      <div class="jstats">${stat(ps.length, `package${ps.length === 1 ? '' : 's'}`)}${stat(fx, `fixture${fx === 1 ? '' : 's'}`)}${stat(kw ? fmtW(kw) : '—', 'draw')}${stat(acc, `accessor${acc === 1 ? 'y' : 'ies'}`)}</div>
+    </div>
     ${projInfoHtml(J)}
-    <div class="pkhead sub jpkhead"><h2>Packages</h2><button class="addplus" id="jpadd" aria-label="New package" title="New package">+</button></div>
-    ${ps.length ? `<div class="pkcards">${ps.map(pkCardHtml).join('')}</div>` : '<div class="empty" style="padding:24px 16px">No packages in this project yet.<br>Add one for each unit, stage or location.</div>'}
-    ${actRow('j', ps.some((p) => p.items.length))}`;
+    <div class="pkhead sub jpkhead"><h2>Packages</h2><button class="jnewpk" id="jpadd"><span>+</span> New package</button></div>
+    ${ps.length ? `<div class="pkcards">${ps.map(pkCardHtml).join('')}</div>` : '<div class="jempty"><b>No packages yet</b><span>Add one for each unit, stage or location.</span></div>'}
+    <div class="actrow jacts">
+      ${canShare ? `<button class="btn" id="jshare">${SHARE_ICO}<span>Share</span></button>` : ''}
+      <button class="btn ghost" id="jdup">${DUP_ICO}<span>Duplicate</span></button>
+      <button class="btn ghost delbtn" id="jdel">${TRASH_ICO}<span>Delete</span></button></div>
+  </div>`;
   const touch = () => { J.updated = Date.now(); savePkgs(); };
   $('#jname').oninput = (e) => { J.name = e.target.value; touch(); const c = view.querySelector('.crumbs b'); if (c) c.textContent = projTitle(J); };
   $('#jnotes').oninput = (e) => { J.notes = e.target.value; touch(); };
@@ -3953,14 +3977,17 @@ function axListHtml() {
 // Filters set in the panel (Type counts once, with its kinds).
 const axFilterCount = () => AX.fit.length + AX.grp.length + AX.kind.length + AX.brand.length + (AX.fav ? 1 : 0);
 // Pinned to the bottom: where these accessories go. Tapping it opens the light's panel (the one the Package page uses).
+// A line's accessories split into the main pieces and what hangs off them (add-ons, needed rings / adapters).
+function accSplit(it) { let main = 0, add = 0; accBlocks([...accTally(it)], byId[it.id]).forEach((b) => { main += b.main[1]; b.kids.forEach(([, n]) => { add += n; }); }); return { main, add }; }
 function axBarHtml() {
   const l = byId[AX.lid], P = axPkg();
   if (!P) return '<button type="button" class="axsumbar" data-ax="pkpick"><span><b>Pick a package</b><small>Accessories are added to a package</small></span><i aria-hidden="true">›</i></button>';
   if (!l) { const n = (P.acc || []).length; return `<div class="axsumbar static"><span><b>Package extras · ${n} accessor${n === 1 ? 'y' : 'ies'}</b><small>In ${esc(fullTitle(P))} · not on a light</small></span></div>`; }
   const it = axItem();
   if (!it) return `<div class="axsumbar static"><span><b>${esc(l.model)} isn't in ${esc(pkgTitle(P))} yet</b><small>Adding an accessory adds the light too</small></span></div>`;
-  const n = accTotal(it), probs = lineProblems(it);
-  return `<button type="button" class="axsumbar${probs.length ? ' warn' : ''}" data-ax="onlight" aria-haspopup="dialog"><img src="${esc(imgOf(l.id))}" alt=""><span><b>${probs.length ? '⚠ ' : ''}${esc(l.model)} · ${n} accessor${n === 1 ? 'y' : 'ies'}</b><small>${it.qty}× in ${esc(pkgTitle(P))} · review, add-ons, note</small></span><i aria-hidden="true">›</i></button>`;
+  const { main, add } = accSplit(it), probs = lineProblems(it);
+  // Left: the light's summary (tap for its panel). Right: Done, back to where you came from.
+  return `<div class="axbarrow"><button type="button" class="axsumbar${probs.length ? ' warn' : ''}" data-ax="onlight" aria-haspopup="dialog"><img src="${esc(imgOf(l.id))}" alt=""><span><b>${probs.length ? '⚠ ' : ''}${esc(l.model)}</b><small>${main} accessor${main === 1 ? 'y' : 'ies'}${add ? ` · ${add} add-on${add === 1 ? '' : 's'}` : ''}</small></span><i aria-hidden="true">›</i></button><button type="button" class="axdone" data-act="back">Done</button></div>`;
 }
 // Make sure a package line has the rings and adapters its accessories need: one per accessory that uses it,
 // but never more than the number of lights (banks on the same light swap onto the same ring).
@@ -4024,11 +4051,11 @@ function renderAccs(view, r) {
     ? `<div class="axscopew"><button type="button" class="axscope" data-ax="pick" aria-haspopup="dialog" aria-label="Change light"><img src="${esc(imgOf(l.id))}" alt=""><span><small>For</small><b>${esc(l.model)}</b><small>${it ? `${it.qty}× in ${esc(pkgTitle(P))}` : P ? `Not in ${esc(pkgTitle(P))} yet` : 'No package picked'}</small></span><i aria-hidden="true">▾</i></button><button type="button" class="axscopex" data-ax="nolight" aria-label="Accessories not for a particular light">×</button></div>`
     : `<div class="axscopew"><button type="button" class="axscope none" data-ax="pick" aria-haspopup="dialog"><span><small>For</small><b>Package extras</b><small>Not on a light · tap to pick a light</small></span><i aria-hidden="true">▾</i></button></div>`;
   view.innerHTML = `
-    ${l ? `<div class="axtop">${backBtn()}${DONE_BTN}</div>` : ''}
+    ${l ? `<div class="pinhead axbackpin">${backBtn()}</div>` : ''}
     <h1 class="axh1">Accessories</h1>
     ${scope}
     <p class="axhelp">Quantities are totals for the package. Changes save as you tap.</p>
-    <div class="pinhead axpin"><div class="axsrow"><div class="search axsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="axq" type="search" placeholder="Search softboxes, grids, brands, SKUs" autocomplete="off" enterkeyhint="search" value="${esc(AX.q)}"></div>
+    <div class="pinhead axpin${l ? ' under' : ''}"><div class="axsrow"><div class="search axsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="axq" type="search" placeholder="Search softboxes, grids, brands, SKUs" autocomplete="off" enterkeyhint="search" value="${esc(AX.q)}"></div>
       <button type="button" class="fbtn axfbtn" data-ax="filters" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filters <span class="countpill" id="axfcount"${axFilterCount() ? '' : ' hidden'}>${axFilterCount() || ''}</span></button></div></div>
     <div class="axquick" id="axquick">${AL.quick}</div>
     <div class="axcount" id="axcount">${AL.count}</div>
