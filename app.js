@@ -1322,7 +1322,6 @@ function renderHome(view) {
       <p class="hsub">Put your lighting in order.<br>And put your lighting order in.</p>
     </div>
     <div class="hnest">${level(0)}</div>
-    <p class="hfoot">Each one holds the next. Tap any level to go there.</p>
   </div>`;
 }
 

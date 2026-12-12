@@ -2862,3 +2862,14 @@ label.toggle input[type="checkbox"]:checked::after { transform: translateX(16px)
 .home.v2 .htx small { white-space: normal; }
 .hlhead { align-items: flex-start; } .home.v2 .hmico { margin-top: 2px; } .hlhead > i { align-self: center; }
 .hlhead { align-items: center; } .home.v2 .hmico { margin-top: 0; }
+
+/* v320: home — the nested levels fill the rest of the screen; each level's own row takes an equal share */
+.home.v2 { display: flex; flex-direction: column; min-height: calc(100dvh - var(--hdr-h, 56px) - var(--tab-h, 64px) - var(--safe-b, 0px) - 58px); margin-bottom: 12px; }
+.home.v2 .hhero { flex: none; padding-bottom: 20px; }
+.hnest { flex: 1; display: flex; flex-direction: column; min-height: 420px; }
+.hnest > .hlvl { flex: 1; }
+.hlvl { display: flex; flex-direction: column; }
+.hlvl > .hlvl { flex: calc(4 - var(--i)) 1 0; }
+.hlhead { flex: 1 1 0; min-height: 76px; align-items: center; padding: 12px 10px 12px 12px; }
+.home.v2 .hmico { width: 52px; height: 52px; border-radius: 15px; } .home.v2 .hmico svg { width: 26px; height: 26px; }
+.home.v2 .htx b { font-size: 21px; } .home.v2 .htx small { font-size: 14.5px; }
