@@ -1065,6 +1065,8 @@ const switchPkg = () => { const r = currentRoute(), P = (r.id && pkgById(r.id)) 
 }); };
 
 // Dropdown under the package name's arrow: the other packages in this project, tap one to go there.
+// Set by the package page: what its ⌄ menu's Compare and Clear do.
+let PKG_ACTS = null;
 function pkgMenu(btn) {
   const old = document.querySelector('.pkmenu'); if (old) { old.remove(); return; }
   const P = pkgById(currentRoute().id); if (!P) return;
@@ -1073,7 +1075,8 @@ function pkgMenu(btn) {
   m.className = 'pkmenu'; m.setAttribute('role', 'menu');
   m.innerHTML = `<div class="pkmhead">${j ? esc(projTitle(projById(j))) : 'Not in a project'}</div>
     ${ps.map((p) => `<button role="menuitem" class="pkmi${p === P ? ' on' : ''}" data-pid="${p.id}"><span class="pkmck">${p === P ? '✓' : ''}</span><span class="pkmnm">${esc(pkgTitle(p))}</span><small>${pkgFixtures(p)}</small></button>`).join('')}
-    <button role="menuitem" class="pkmi pkmnew" data-new="1"><span class="pkmck">+</span><span class="pkmnm">New package</span></button>`;
+    <button role="menuitem" class="pkmi pkmnew" data-new="1"><span class="pkmck">+</span><span class="pkmnm">New package</span></button>
+    ${PKG_ACTS?.id === P.id ? `${P.versions.length ? `<button role="menuitem" class="pkmi pkmact" data-pa="cmp"><span class="pkmck">⇄</span><span class="pkmnm">Compare versions</span></button>` : ''}${P.items.length || P.acc?.length ? `<button role="menuitem" class="pkmi pkmact danger" data-pa="clear"><span class="pkmck">⌫</span><span class="pkmnm">Clear list</span></button>` : ''}` : ''}`;
   document.body.appendChild(m);
   const r = btn.getBoundingClientRect(), w = m.offsetWidth;
   m.style.top = `${r.bottom + 6}px`; m.style.left = `${Math.max(8, Math.min(r.left - 12, innerWidth - w - 8))}px`;
@@ -1085,6 +1088,7 @@ function pkgMenu(btn) {
   m.onclick = async (e) => {
     const b = e.target.closest('button'); if (!b) return;
     close();
+    if (b.dataset.pa) { PKG_ACTS?.[b.dataset.pa]?.(); return; }
     if (b.dataset.new) {
       const name = await askText({ title: 'New package', placeholder: 'e.g. Main unit', ok: 'Create', hint: j ? `In ${projTitle(projById(j))}` : '' });
       if (!name) return; const np = createPkg(name, null, j); setActivePkg(np); location.hash = `#/package/${np.id}`; return;
@@ -2648,16 +2652,14 @@ function renderProject(view, { id }) {
 // Versions section on the package screen: the draft's state, then the versions as a stack of small cards
 // (newest on top; spread out oldest to newest, left to right). Tap the stack to fan it out; tap a card to open that version (read-only).
 let VFAN = false;
-// Package header (pinned): Clear list · Compare next to Switch, and one compact Draft line under the name.
-function pkgActsHtml(P) {
-  const vs = P.versions, lv = lastVer(P);
-  return `${P.items.length || P.acc?.length ? '<button class="btn small ghost clearbtn" data-vclear>Clear<span class="wl"> list</span></button>' : ''}${vs.length ? `<button class="btn small ghost" data-vcmp="${isDirty(P) ? 'now' : lv.n}">Compare</button>` : ''}`;
-}
+// Package header (pinned): just the name, the ⌄ menu (switch package, compare, clear) and, with unsaved
+// changes, a Save pill that stays in reach while scrolling. The draft's state and Discard sit on the summary card.
+const hdrSaveHtml = (P) => (isDirty(P) ? `<button class="btn small savebtn hsave" data-vsave>Save v${nextVerN(P)}</button>` : '');
 function draftBarHtml(P) {
-  const vs = P.versions, dirty = isDirty(P), lv = lastVer(P);
-  if (!vs.length && !P.items.length && !P.acc?.length) return '';
-  return `<div class="vrow draft dbar${dirty ? ' dirty' : ''}"><b>Draft</b><small>${dirty ? (lv ? `<span class="dw">Changes </span>since v${lv.n}` : 'Not saved yet') : `Same as v${lv.n}`}</small>
-    ${dirty ? `<span class="vdbtns">${lv ? '<button class="btn small ghost" data-vrevert>Discard</button>' : ''}<button class="btn small savebtn" data-vsave>Save as v${nextVerN(P)}</button></span>` : ''}</div>`;
+  if (!isDirty(P)) return '';
+  const lv = lastVer(P);
+  return `<div class="vrow draft dbar dirty"><span class="dbt"><b>Unsaved changes</b><small>${lv ? `Since v${lv.n}` : 'Not saved yet'}</small></span>
+    <span class="vdbtns">${lv ? '<button class="btn small ghost" data-vrevert>Discard</button>' : ''}<button class="btn small savebtn" data-vsave>Save as v${nextVerN(P)}</button></span></div>`;
 }
 // Saved versions, below the pinned header: the card deck.
 function versionsHtml(P) {
@@ -2850,12 +2852,11 @@ function renderPackage(view, { id }) {
   view.innerHTML = `
     <div class="pinhead pkcrumb">${crumbsHtml(PKG)}</div>
     <div class="pinhead pin2 pkhdr">
-      <div class="pkghero"><span class="pkglab">Package</span>
-        <div class="pkgnamerow"><span class="pknamewrap"><input class="pkgname big" id="pname" aria-label="Package name" placeholder="Package name (e.g. Main unit, 2nd unit, Stage 5)" value="${esc(PKG.name)}"><button type="button" class="pkswico" data-act="pkswitch" aria-label="Switch package" title="Switch package" aria-haspopup="menu">${CHEV_ICO}</button></span>
-        <div id="ptop">${draftBarHtml(PKG)}</div>
-        <span class="pkacts"><span id="pacts">${pkgActsHtml(PKG)}</span></span></div></div>
+      <div class="pkghero">
+        <div class="pkgnamerow"><span class="pknamewrap"><input class="pkgname big" id="pname" aria-label="Package name" placeholder="Package name (e.g. Main unit, 2nd unit, Stage 5)" value="${esc(PKG.name)}"><button type="button" class="pkswico" data-act="pkswitch" aria-label="Switch package, compare or clear" title="Switch package, compare or clear" aria-haspopup="menu">${CHEV_ICO}</button></span>
+        <span id="psave">${hdrSaveHtml(PKG)}</span></div></div>
     </div>
-    <div class="pcard"><div id="psum">${pkgSummaryHtml(PKG)}</div><div id="pvers">${versionsHtml(PKG)}</div></div>
+    <div class="pcard"><div id="psum">${pkgSummaryHtml(PKG)}</div><div id="ptop">${draftBarHtml(PKG)}</div><div id="pvers">${versionsHtml(PKG)}</div></div>
     ${PKG.items.length ? '' : `<div class="empty">This package is empty.<br>Tap <b>Add Lights to Package</b>, then <b>+ Package</b> on any light.</div>`}
     <div id="pitems">${groupedItemsHtml(PKG.items, true, PKG.id)}</div>
     <div id="ploose" data-pid="${PKG.id}">${looseHtml(PKG, true)}</div>
@@ -2866,7 +2867,7 @@ function renderPackage(view, { id }) {
 
   const refreshTotals = () => { const s = $('#psum'); if (s) s.innerHTML = pkgSummaryHtml(PKG); };
   // Typing doesn't redraw the page, but the "Current / edited since" chip should follow along.
-  const refreshVers = () => { const v = $('#pvers'); if (v) { v.innerHTML = versionsHtml(PKG); $('#ptop').innerHTML = draftBarHtml(PKG); $('#pacts').innerHTML = pkgActsHtml(PKG); $('#vsave2w').innerHTML = isDirty(PKG) ? `<button class="btn savebtn" data-vsave>Save as v${nextVerN(PKG)}</button>` : ''; wireVers(); } paintPkgDiff(PKG); };
+  const refreshVers = () => { const v = $('#pvers'); if (v) { v.innerHTML = versionsHtml(PKG); $('#ptop').innerHTML = draftBarHtml(PKG); $('#psave').innerHTML = hdrSaveHtml(PKG); $('#vsave2w').innerHTML = isDirty(PKG) ? `<button class="btn savebtn" data-vsave>Save as v${nextVerN(PKG)}</button>` : ''; wireVers(); } paintPkgDiff(PKG); };
   // The name box is as wide as its text, so the switch arrow sits right after the name.
   const fitName = () => { const i = $('#pname'); if (!i) return; const cs = getComputedStyle(i), c = fitName.c || (fitName.c = document.createElement('canvas').getContext('2d'));
     c.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; c.letterSpacing = cs.letterSpacing;
@@ -2930,10 +2931,10 @@ function renderPackage(view, { id }) {
     if (!await askConfirm({ title: `Discard changes since v${bv.n}?`, body: `The draft goes back to v${bv.n} as it was saved. This can't be undone.`, ok: 'Discard changes', danger: true })) return;
     loadVersion(PKG, bv.n); renderPackage(view, { id }); toast(`Draft is back to v${bv.n}`);
   }
+  PKG_ACTS = { id: PKG.id, clear: clearList, cmp: () => pickCompare(PKG, isDirty(PKG) ? 'now' : lastVer(PKG).n) };
   function wireVers() {
     wireStrip(view, PKG, () => renderPackage(view, { id }));
     view.querySelectorAll('[data-vsave]').forEach((b) => { b.onclick = saveVer; });
-    view.querySelectorAll('[data-vclear]').forEach((b) => { b.onclick = clearList; });
     view.querySelectorAll('[data-vrevert]').forEach((b) => { b.onclick = revertList; });
     const log = $('#psent .sentlog');
     if (log) log.onclick = async (e) => {

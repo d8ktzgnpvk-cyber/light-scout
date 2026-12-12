@@ -2544,3 +2544,27 @@ body.axmodal .pinhead.lback:active { cursor: grabbing; }
 .dsheet .dstep { min-width: 34px; height: 34px; }
 .dsheet .dsfoot { position: sticky; bottom: calc(-16px - var(--safe-b)); z-index: 2; margin: 14px -14px calc(-16px - var(--safe-b)); padding: 12px 14px calc(14px + var(--safe-b)); background: linear-gradient(180deg, rgba(28, 28, 30, 0), var(--panel) 30%); }
 .dsheet .dsdone { width: 100%; min-height: 50px; font-size: 16px; }
+
+/* ── Package header (v297): name + ⌄ menu, a Save pill only when there are changes; draft strip on the card ── */
+.pkhdr .pkgnamerow { flex-wrap: nowrap; padding-bottom: 0; border-bottom: 0; }
+.pkhdr .pkgnamerow .pkgname.big { flex: 0 1 auto; }
+.pkhdr #psave { margin-left: auto; flex: none; }
+.pkhdr .hsave { min-height: 38px; padding: 0 16px; border-radius: 99px; font-size: 14px; }
+.pinhead.pkhdr .pkghero { margin-bottom: 4px; }
+.pcard:not(:has(.psum, .vopen, .dbar)) { display: none; }
+.pcard #ptop:empty { display: none; }
+.pcard #ptop .dbar { position: relative; z-index: 1; display: flex; align-items: center; gap: 10px; margin: 0; padding: 10px 12px 10px 18px; border: 0; border-radius: 0; border-top: 1px solid rgba(255, 255, 255, .14); background: rgba(0, 0, 0, .18); color: #fff; }
+.pcard #ptop .dbt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.pcard #ptop .dbt b { font-size: 14px; font-weight: 700; }
+.pcard #ptop .dbt small { font-size: 12px; color: rgba(255, 255, 255, .7); font-weight: 500; }
+.pcard #ptop .vdbtns { flex: none; display: flex; gap: 6px; }
+.pcard #ptop .vdbtns .btn { flex: none; min-height: 38px; padding: 0 12px; white-space: nowrap; }
+.pcard #ptop .vdbtns .btn.ghost { background: rgba(255, 255, 255, .14); color: #fff; }
+.pcard:not(:has(.psum)) #ptop .dbar { border-top: 0; background: none; color: var(--text); }
+.pcard:not(:has(.psum)) #ptop .dbt small { color: var(--dim); }
+.pkmact { border-top: 1px solid var(--line); border-radius: 0; }
+.pkmact + .pkmact { border-top: 0; }
+.pkmact.danger { color: #ff6961; }
+.pkmact .pkmck { font-size: 14px; }
+.pkhdr .pkghero, .pkhdr .pkghero:is(*) { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name save"; row-gap: 0; column-gap: 10px; }
+.pkhdr #psave { grid-area: save; margin-left: 0; }
