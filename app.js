@@ -478,7 +478,13 @@ function toggleCmp(id) {
   tick(); save('ls.cmp', CMP); syncChrome(); return true;
 }
 const savePkgs = (quiet = false) => { save('ls.pkgs', PKGS); syncChrome(); if (!quiet) syncSoon(); };
-const touchPkg = (p) => { p.updated = Date.now(); savePkgs(); };
+// Any change to an order brings its project back out of the archive, with a note saying so.
+const touchPkg = (p) => {
+  p.updated = Date.now();
+  const j = p.project ? projById(p.project) : null;
+  if (isArchived(j)) { setArchived(j, false); setTimeout(() => toast(`${projTitle(j)} moved out of the archive`), 900); }
+  savePkgs();
+};
 const pkgById = (id) => PKGS.list.find((p) => p.id === id);
 const pkgsByRecent = () => [...PKGS.list].sort((a, b) => b.updated - a.updated);
 const pkgTitle = (p) => (p.name || '').trim() || 'Untitled order';
@@ -2675,7 +2681,7 @@ function renderPackages(view) {
         <button class="addpk" data-jadd="${j.id}">+ Order</button></div>` : ''}</div>`;
   };
   view.innerHTML = `
-    <div class="pkhead jlhero"><div class="jlhtop"><div><span class="jkick">Your work</span><h1>Projects</h1></div></div><div class="jlstats"><div class="jst"><b>${projs.length}</b><small>project${projs.length === 1 ? '' : 's'}</small></div><div class="jst"><b>${PKGS.list.length}</b><small>order${PKGS.list.length === 1 ? '' : 's'}</small></div></div><div class="pkheadbtns">${PKGS.projects.length > 1 ? `<select id="jsort" class="jsort" aria-label="Sort projects">${Object.entries(PROJ_SORTS).map(([k, lab]) => `<option value="${k}"${projSortKey() === k ? ' selected' : ''}>${lab}</option>`).join('')}</select>` : ''}<button class="btn jnewbtn" id="jnew"><span>+</span> New project</button></div></div>
+    <div class="pkhead jlhero"><div class="jlhtop"><h1>Projects</h1></div><div class="jlstats"><div class="jst"><b>${projs.length}</b><small>project${projs.length === 1 ? '' : 's'}</small></div><div class="jst"><b>${PKGS.list.length}</b><small>order${PKGS.list.length === 1 ? '' : 's'}</small></div></div><div class="pkheadbtns">${PKGS.projects.length > 1 ? `<select id="jsort" class="jsort" aria-label="Sort projects">${Object.entries(PROJ_SORTS).map(([k, lab]) => `<option value="${k}"${projSortKey() === k ? ' selected' : ''}>${lab}</option>`).join('')}</select>` : ''}<button class="btn jnewbtn" id="jnew"><span>+</span> New project</button></div></div>
     ${projs.length || loose.length || arch.length ? `<div class="projlist">${projs.map(projRow).join('')}</div>
       ${loose.length ? `<section class="projsec"><div class="projhd"><div class="projname"><b class="noproj">No project</b>
         <span class="projmeta"><button class="addpk" data-jadd="">+ Order</button><small>${loose.length} order${loose.length === 1 ? '' : 's'}</small></span></div></div>
@@ -3035,12 +3041,12 @@ function renderPackage(view, { id }) {
         <span id="psave">${hdrSaveHtml(PKG)}</span></div></div>
     </div>
     <div class="pcard"><div id="psum">${pkgSummaryHtml(PKG)}</div><div id="ptop">${draftBarHtml(PKG)}</div><div id="pvers">${versionsHtml(PKG)}</div></div>
-    ${PKG.items.length ? '' : `<div class="empty">This order is empty.<br>Tap <b>Add Lights to Order</b>, then <b>+ Order</b> on any light.</div>`}
+    ${PKG.items.length ? '' : `<div class="empty">This order is empty.<br>Tap <b>+ Lights</b>, then <b>+ Order</b> on any light.</div>`}
     <div id="pitems">${groupedItemsHtml(PKG.items, true, PKG.id)}</div>
     <div id="ploose" data-pid="${PKG.id}">${looseHtml(PKG, true)}</div>
     <div id="paccsum" data-pid="${PKG.id}">${pkgAccSumHtml(PKG)}</div>
     ${PKG.items.length ? `<div class="section"><h2>Notes</h2><textarea class="pnote" id="pnotes" placeholder="Location power, access, call times…">${esc(PKG.notes)}</textarea></div>` : ''}
-    <div class="addrow"><button class="btn ghost addto${activePkg() === PKG ? ' on' : ''}" id="paddto">${activePkg() === PKG ? 'Add Lights to Order' : '+ Add Lights to Order'}</button>
+    <div class="addrow"><button class="btn ghost addto${activePkg() === PKG ? ' on' : ''}" id="paddto">+ Lights</button>
       <span id="vsave2w">${isDirty(PKG) ? `<button class="btn savebtn" data-vsave>Save as v${nextVerN(PKG)}</button>` : ''}</span></div>
     ${actRow('p', PKG.items.length)}`;
 
