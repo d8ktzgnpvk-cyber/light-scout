@@ -1698,7 +1698,7 @@ function renderDetail(view, { id }) {
     ['Color', colorStr(l)],
     ['CRI / TLCI', [l.cri, l.tlci].map((v) => v ?? '—').join(' / ') + (l.tm30 ? ` · TM-30 Rf ${l.tm30}` : '')],
     l.gm ? ['Green / magenta', esc(l.gm)] : null,
-    l.engine ? ['Light engine', esc(l.engine)] : null,
+    l.engine ? ['Light engine', esc(l.engine) + ax('engine')] : null,
     ['Power draw', `${fmtW(l.powerW)}${l.source === 'HMI' ? ' lamp' : ''} · ${ampsOf(l).toFixed(1)} A @ 120V`],
     ['Battery', l.battery ? esc(l.battery) : 'No — AC only'],
     ['Head weight', `${fmtKg(weightKg(l))}${ax('headKg')}${l.headKg == null && l.systemKg ? ' (system)' : ''}`],
