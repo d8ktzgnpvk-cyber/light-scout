@@ -2700,8 +2700,9 @@ function projInfoHtml(J) {
   const inp = (k, label, type = 'text', ph = '') => `<label class="jf"><span>${label}</span><input data-jf="${k}" type="${type}" value="${esc(f[k] || '')}" placeholder="${esc(ph)}"${type === 'text' ? ' autocomplete="off"' : ''}></label>`;
   // Folded out of the way once filled in; the summary line shows the essentials.
   // Always starts folded; the summary line shows the essentials.
-  return `<details class="jinfo">
-    <summary><h2>Production details</h2><span class="jsum">${esc(projSummary(J) || 'Company, PO, shoot dates, pickup, notes')}</span></summary>
+  // A row on the project page; the form itself opens in a pull-up panel (see renderProject).
+  return `<button type="button" class="sopt jinforow" id="jinfoopen" aria-haspopup="dialog"><span><b>Production details</b><small id="jinfosum">${esc(projSummary(J) || 'Company, PO, shoot dates, pickup, notes')}</small></span><i aria-hidden="true">›</i></button>
+  <div class="jinfo" hidden>
     <div class="jgrid">
       ${inp('company', 'Production company', 'text', 'Company name')}
       ${inp('po', 'Purchase order #')}
@@ -2721,7 +2722,7 @@ function projInfoHtml(J) {
       ${inp('pcPhone', 'Phone', 'tel', '(555) 555-0123')}
     </div>
     <label class="jf wide jnotesf"><span>Project notes</span><textarea class="pnote jnotes${J.notes ? ' has' : ''}" id="jnotes" rows="2" placeholder="Anything else about this project (optional)">${esc(J.notes || '')}</textarea></label>
-  </details>`;
+  </div>`;
 }
 function projSummary(J) {
   const f = J.info || {};
@@ -2739,7 +2740,7 @@ function projLogHtml(f) {
 }
 function wireProjInfo(J, touch) {
   const box = $('.jinfo'); if (!box) return;
-  const sum = box.querySelector('.jsum');
+  const sum = $('#jinfosum');
   const set = (k, v) => { J.info = { ...(J.info || {}), [k]: v }; touch(); if (sum) sum.textContent = projSummary(J); };
   box.addEventListener('input', (e) => { const k = e.target.dataset.jf; if (k) set(k, e.target.value); });
   box.addEventListener('change', (e) => {
@@ -2782,6 +2783,20 @@ function renderProject(view, { id }) {
   $('#jname').oninput = (e) => { J.name = e.target.value; touch(); const c = view.querySelector('.crumbs b'); if (c) c.textContent = projTitle(J); };
   $('#jnotes').oninput = (e) => { J.notes = e.target.value; touch(); };
   wireProjInfo(J, touch);
+  // Production details: the form moves into a pull-up panel and back; closing redraws the page so the hero's chips follow.
+  $('#jinfoopen').onclick = () => {
+    const form = $('.jinfo'), home = form.parentNode, next = form.nextSibling, el = document.createElement('div');
+    el.className = 'sheetwrap';
+    el.innerHTML = `<div class="sheet jsheet" role="dialog" aria-label="Production details"><div class="sheethead"><b>Production details</b><button class="xbtn" data-s="close" aria-label="Close">×</button></div></div>`;
+    el.firstChild.appendChild(form); form.hidden = false;
+    const foot = document.createElement('div'); foot.className = 'jfoot'; foot.innerHTML = '<button type="button" class="btn" data-s="close">Done</button>'; el.firstChild.appendChild(foot);
+    document.body.appendChild(el); requestAnimationFrame(() => el.classList.add('open'));
+    let done = false;
+    const close = () => { if (done) return; done = true; removeEventListener('hashchange', close); el.classList.remove('open');
+      setTimeout(() => { el.remove(); if (currentRoute().name === 'project' && currentRoute().id === id) { const y = window.scrollY; renderProject(view, { id }); window.scrollTo(0, y); } else if (home.isConnected) { form.hidden = true; home.insertBefore(form, next); } }, 250); };
+    addEventListener('hashchange', close);
+    el.addEventListener('click', (e) => { if (e.target === el || e.target.closest('[data-s="close"]')) close(); });
+  };
   setLastProj(id);
   $('#jpadd').onclick = async () => {
     const name = await askText({ title: `New package in ${projTitle(J)}`, placeholder: 'e.g. Main unit, 2nd unit, Stage 5', ok: 'Create' });
