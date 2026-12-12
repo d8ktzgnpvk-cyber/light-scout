@@ -4111,14 +4111,13 @@ function renderAccs(view, r) {
     <p class="axhelp">Quantities are totals for the order. Changes save as you tap.</p>
     <div class="pinhead axpin${l ? ' under' : ''}"><div class="axsrow"><div class="search axsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="axq" type="search" placeholder="Search softboxes, grids, brands, SKUs" autocomplete="off" enterkeyhint="search" value="${esc(AX.q)}"></div>
       <button type="button" class="fbtn axfbtn" data-ax="filters" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filters <span class="countpill" id="axfcount"${axFilterCount() ? '' : ' hidden'}>${axFilterCount() || ''}</span></button></div></div>
-    <div class="axquick" id="axquick">${AL.quick}</div>
     <div class="axcount" id="axcount">${AL.count}</div>
     <div class="filters axfilters" id="axfilt" hidden>${AL.filt}</div>
     <div id="axlist">${AL.body}</div>
     <div id="axbarw">${axBarHtml()}</div>`;
   document.body.classList.add('has-axtray');
   const refresh = (keepY = true) => { AX.pkSeen = activePkg()?.id || ''; const y = window.scrollY; const AL = axListHtml();
-    $('#axquick').innerHTML = AL.quick; $('#axcount').innerHTML = AL.count; $('#axfilt').innerHTML = AL.filt; $('#axlist').innerHTML = AL.body; $('#axbarw').innerHTML = axBarHtml();
+    $('#axcount').innerHTML = AL.count; $('#axfilt').innerHTML = AL.filt; $('#axlist').innerHTML = AL.body; $('#axbarw').innerHTML = axBarHtml();
     const fc2 = $('#axfcount'); if (fc2) { fc2.textContent = axFilterCount() || ''; fc2.hidden = !axFilterCount(); }
     const sc = $('.axscope small:last-of-type'); if (sc && l) { const it2 = axItem(), P2 = axPkg(); sc.textContent = it2 ? `${it2.qty}× in ${pkgTitle(P2)}` : P2 ? `Not in ${pkgTitle(P2)} yet` : 'No order picked'; }
     if (keepY) window.scrollTo(0, y); };
