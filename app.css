@@ -2476,3 +2476,49 @@ body.axmodal .pinhead.lback:active { cursor: grabbing; }
 /* Desktop: sheets are centred panels, so no drag handle */
 @media (min-width: 760px) { .sheetwrap:not(.pop) .sheet::before { content: none; } }
 .sheet:focus { outline: none; }
+
+/* ── Package rows (v295): one compact line per light; accessories, note and Remove in a pull-up panel ── */
+.ptable.slimrows { background: none; border: 0; box-shadow: none; overflow: visible; }
+.ptable.slimrows .srcgrp { margin-bottom: 14px; }
+.ptable.slimrows .srchd, .ptable.slimrows .srchd:has(.tag) { margin: 0 4px 6px; padding: 0; background: none; border: 0; }
+.ptable.slimrows .srchd .tag { background: none; padding: 0; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.ptable.slimrows .pitem.pv.slim { display: block; position: relative; overflow: hidden; padding: 0; margin-bottom: 6px; border: 0; border-radius: 16px; background: #3a1414; }
+.pitem.slim .rowfg { position: relative; z-index: 1; display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; column-gap: 12px; align-items: center; padding: 10px 10px 10px 12px; background: var(--panel); border-radius: 16px; transition: transform .25s var(--ease); touch-action: pan-y; }
+.pitem.slim .pi { width: 52px; height: 52px; border-radius: 12px; overflow: hidden; align-self: start; }
+.pitem.slim .pi img { width: 100%; height: 100%; object-fit: cover; }
+.pitem.slim .nm { font-size: 16px; font-weight: 700; letter-spacing: -.01em; }
+.pitem.slim .meta { margin-top: 2px; font-size: 13px; line-height: 1.35; color: var(--dim); }
+.pitem.slim .row2 { margin-top: 6px; }
+.pitem.slim > .rowfg > .qcol { align-self: center; padding: 0; }
+.pitem.slim .stepper.lq { display: flex; flex-direction: column-reverse; align-items: center; width: 44px; border-radius: 14px; }
+.pitem.slim .stepper.lq button { width: 44px; height: 36px; font-size: 18px; }
+.pitem.slim .stepper.lq span { min-width: 0; line-height: 1; padding: 1px 0; }
+.rowchip { display: inline-flex; align-items: center; gap: 4px; margin-top: 7px; min-height: 30px; padding: 4px 11px; border: 0; border-radius: 99px; background: var(--panel2); color: var(--dim); font-size: 13px; font-weight: 600; cursor: pointer; position: relative; }
+.rowchip::after { content: ""; position: absolute; inset: -7px -4px; }
+.rowchip.has { background: rgba(141, 99, 255, .18); color: var(--lav); }
+.rowchip.warn { background: rgba(255, 159, 10, .18); color: #ffb340; }
+.rowchip.xchg { box-shadow: 0 0 0 1.5px var(--good); }
+.rowchip i { font-style: normal; font-size: 16px; line-height: 1; opacity: .8; }
+.pitem.slim .swiperm { position: absolute; right: 0; top: 0; bottom: 0; width: 96px; border: 0; background: #ff453a; color: #fff; font-weight: 700; font-size: 14px; border-radius: 0 16px 16px 0; cursor: pointer; }
+.pitem.slim:not(.open) .swiperm { visibility: hidden; }
+.pitem.slim .swipebg { display: none; }
+.pitem.slim .xline { margin-top: 4px; }
+/* The row panel */
+.rowsheet .rshd { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.rowsheet .rshd img { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; background: var(--panel2); }
+.rowsheet .rshd b { display: block; font-size: 18px; font-weight: 800; }
+.rowsheet .rshd small { color: var(--dim); font-size: 13px; }
+.rowsheet .rslab { margin: 16px 2px 8px; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+.rowsheet .rsnone { margin: 0 2px 4px; }
+.rowsheet .chosen { display: grid; gap: 6px; }
+.rowsheet .accrow.pvrow { display: grid; grid-template-columns: 96px minmax(0, 1fr); column-gap: 10px; align-items: center; padding: 0; border: 0; background: none; }
+.rowsheet .accrow.pvrow .acclink { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 7px 10px; background: var(--panel2); border-radius: 12px; font-size: 15px; font-weight: 600; line-height: 1.3; color: var(--text); text-decoration: none; }
+.rowsheet .accrow.pvrow .acclink img { width: 34px; height: 34px; border-radius: 8px; }
+.rowsheet .accrow.pvrow .qcol { display: flex; justify-content: center; }
+.rowsheet .accrow.pvrow .stepper.sm button { width: 32px; height: 40px; }
+.rowsheet .accrow.pvrow .trashx { min-width: 44px; min-height: 44px; display: grid; place-items: center; }
+.rowsheet .accrow.kid { padding-left: 14px; }
+.rowsheet .accwarn { margin-top: 10px; }
+.rowsheet .rsadd { width: 100%; margin-top: 10px; min-height: 46px; color: var(--sky); }
+.rowsheet .pnote { width: 100%; min-height: 46px; font-size: 15px; padding: 10px 12px; }
+.rowsheet .rsrm { display: block; margin: 18px auto 6px; min-height: 44px; font-size: 15px; color: var(--bad, #ff453a); }
