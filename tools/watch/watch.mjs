@@ -257,7 +257,7 @@ const writeJson = (f, v) => fs.writeFileSync(f, JSON.stringify(v, null, 1) + '\n
 const baseline = readJson(BASELINE, {});
 
 if (flag('--mark')) {
-  const urls = many('--mark');
+  const urls = args.filter((a) => /^https?:\/\//.test(a)); // every address given, after one --mark or several
   const brands = loadApp();
   const cfgs = readJson(SOURCES, {}).brands || {};
   for (const u of urls) {

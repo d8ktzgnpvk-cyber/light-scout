@@ -124,7 +124,7 @@ PARENT_RULES = [
     (r'light box 30120|light box 30x120', ['light-box-30x120']), (r'light box 6090|light box 60x90', ['light-box-60x90']),
     (r'light box 45x45', ['light-box-45x45']), (r'lantern 90', ['lantern-90']), (r'lantern \(26', ['lantern']),
     (r'light dome 150', ['light-dome-150']), (r'light dome mini iii', ['light-dome-mini-iii']), (r'light dome iii', ['light-dome-iii']),
-    (r'light dome se', ['light-dome-se']), (r'quick dome 40', ['quick-dome-40']),
+    (r'light dome se', ['light-dome-se']), (r'quick dome 40', ['quick-dome-40']), (r'quick dome 90 bag|bag for quick dome 90', ['quick-dome-90']),
     (r'hyper reflector handbag', ['storm-400x-hyper-reflectorspot', 'hyper-reflector-spot', 'hyper-reflector-for-600-series']),
 ]
 # Matches the wizard misses but Aputure lists elsewhere (the product page's compatibility list,
