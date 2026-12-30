@@ -543,6 +543,8 @@ window.ACCESSORIES = [
     img: "https://cdn.shopify.com/s/files/1/1343/1935/files/CarryingBagForLightDome150.png?v=1745224955", url: "https://www.aputure.com/en-US/products/carrying-bag-for-light-dome-150" },
   { id: "ap-carrying-bag-for-light-dome-iii", brand: "Aputure", name: "Carrying Bag For Light Dome III", type: "Case", cat: "Cases", for: ["ap-light-dome-iii"], sku: "AS0806027W",
     img: "https://cdn.shopify.com/s/files/1/1343/1935/files/CarryingBagForLightDomeIII.png?v=1745224686", url: "https://www.aputure.com/en-US/products/carrying-bag-for-light-dome-iii" },
+  { id: "ap-carrying-bag-for-quick-dome-90", brand: "Aputure", name: "Carrying Bag for Quick Dome 90", type: "Case", cat: "Cases", for: ["ap-quick-dome-90"], sku: "AS0706056C",
+    img: "https://cdn.shopify.com/s/files/1/1343/1935/files/QuickDome90-5_09ce8d39-feea-45a9-b2cf-1eef4f0fd8e8.png?v=1796891275", url: "https://www.aputure.com/en-US/products/carrying-bag-for-quick-dome-90" },
   { id: "ap-carrying-case-for-control-grid-8x8", brand: "Aputure", name: "Carrying Case for Control Grid 8'x8'", type: "Case", cat: "Cases", sku: "AS0506014W",
     img: "https://cdn.shopify.com/s/files/1/1343/1935/files/CarryingCaseforControlGrid8x8.png?v=1744712003", url: "https://www.aputure.com/en-US/products/carrying-case-for-control-grid-8x8" },
   { id: "ap-case-for-spotlight-mount", brand: "Aputure", name: "Case for Spotlight Mount", type: "Case", cat: "Cases", for: ["ap-spotlight-mount-19-lens-kit", "ap-spotlight-mount-26-lens-kit", "ap-spotlight-mount-36-lens-kit"], sku: "AS0806027P",

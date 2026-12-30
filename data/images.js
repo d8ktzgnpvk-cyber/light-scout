@@ -36,6 +36,7 @@ window.IMAGES = {
  "ap-bowens-mount-standard-reflector": "img/acc/ap-bowens-mount-standard-reflector.webp",
  "ap-carrying-bag-for-light-dome-150": "img/acc/ap-carrying-bag-for-light-dome-150.webp",
  "ap-carrying-bag-for-light-dome-iii": "img/acc/ap-carrying-bag-for-light-dome-iii.webp",
+ "ap-carrying-bag-for-quick-dome-90": "img/acc/ap-carrying-bag-for-quick-dome-90.webp",
  "ap-carrying-case-for-control-grid-8x8": "img/acc/ap-carrying-case-for-control-grid-8x8.webp",
  "ap-carrying-case-for-ls-300-series": "img/acc/ap-carrying-case-for-ls-300-series.webp",
  "ap-case-for-spotlight-mount": "img/acc/ap-case-for-spotlight-mount.webp",
